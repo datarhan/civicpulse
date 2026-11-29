@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-11-25T15:01:14.856Z",
+  "generatedAt": "2026-11-29T13:54:40.192Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
     "listEndpoint": "https://ribaocupacio.portalemp.com/ofertas.html?acc=tableData"
   },
   "stats": {
-    "total": 51,
-    "openTotal": 51,
-    "inRibaRoja": 38,
-    "closingSoon": 8,
-    "withDetail": 51,
+    "total": 49,
+    "openTotal": 49,
+    "inRibaRoja": 36,
+    "closingSoon": 5,
+    "withDetail": 49,
     "byMonth": {
       "2026-11": 18,
       "2026-10": 27,
-      "2026-09": 4,
-      "2026-05": 2
+      "2026-09": 3,
+      "2026-05": 1
     }
   },
   "items": [
@@ -3803,162 +3803,6 @@
         "observaciones": "Personal de limpieza para Comunidades de vecinos y Casas particulares Requiere vehículo propio",
         "horario": "15 horas semanales con posibilidad de media jornada",
         "salario": "Según convenio",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2540",
-      "fo": 2540,
-      "codigo": "2026/00239",
-      "titulo": "Personal de limpieza",
-      "publishedAt": "2026-09-25",
-      "deadline": "2026-11-25",
-      "location": "POLÍGONO OLIVERAL DE RIBA-ROJA DE TÚRIA Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2540",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00239"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Personal de limpieza"
-          },
-          {
-            "label": "Observaciones",
-            "value": "IMPRESCINDIBLE VEHÍCULO PROPIO"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "POLÍGONO OLIVERAL DE RIBA-ROJA DE TÚRIA, Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Parcial"
-          },
-          {
-            "label": "Horario",
-            "value": "Lunes: 12:00-16:00h Miércoles: 12:00-16:00h Jueves: 15:30-18:00h Viernes: 12:00-16:00h"
-          },
-          {
-            "label": "Salario",
-            "value": "415 € brutos con 14 pagas"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "1",
-        "observaciones": "IMPRESCINDIBLE VEHÍCULO PROPIO",
-        "jornada": "Parcial",
-        "horario": "Lunes: 12:00-16:00h Miércoles: 12:00-16:00h Jueves: 15:30-18:00h Viernes: 12:00-16:00h",
-        "salario": "415 € brutos con 14 pagas",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2444",
-      "fo": 2444,
-      "codigo": "2026/00144",
-      "titulo": "Fontanero/a de 1ª y 2ª",
-      "publishedAt": "2026-05-26",
-      "deadline": "2026-11-27",
-      "location": "Provincia de Valencia Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2444",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00144"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Fontanero/a de 1ª y 2ª"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Empresa seria con continuidad y cartera fija de clientes ofrece flexibilidad horaria, seguiridad laboral, muy bien ambiente de trabajo e incentivos. Requisitos: Experiencia mínima de 2 años como fontanero Experiencia demostrable en reformas de viviendas y mantenimiento de instalaciones PRL Construcción 20 horas (imprescindible) Carnet de conducir B Capacidad para trabajar en equipo Persona organizada, polivalente y responsable Compromiso y profesionalidad"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "CONSTRUCCIÓN"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "OFICIAL DE 2ª"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Provincia de Valencia, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "Estabilidad laboral real (no por obra)"
-          },
-          {
-            "label": "Horario",
-            "value": "Lunes a Jueves 8:00-18:00 Viernes 8:00-14:00"
-          },
-          {
-            "label": "Salario",
-            "value": "20.000-22.000 brutos"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "1",
-        "categoria": "OFICIAL DE 2ª",
-        "observaciones": "Empresa seria con continuidad y cartera fija de clientes ofrece flexibilidad horaria, seguiridad laboral, muy bien ambiente de trabajo e incentivos. Requisitos: Experiencia mínima de 2 años como fontanero Experiencia demostrable en reformas de viviendas y mantenimiento de instalaciones PRL Construcción 20 horas (imprescindible) Carnet de conducir B Capacidad para trabajar en equipo Persona organizada, polivalente y responsable Compromiso y profesionalidad",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "Lunes a Jueves 8:00-18:00 Viernes 8:00-14:00",
-        "salario": "20.000-22.000 brutos",
         "vehiculo": "Sí",
         "ocupaciones": []
       }

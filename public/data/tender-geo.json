@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-28T13:53:15.932Z",
+  "generatedAt": "2026-11-29T13:56:04.134Z",
   "source": {
-    "tenders": "2026-11-28T13:30:01.521Z",
-    "geo": "2026-11-25T14:55:03.719Z"
+    "tenders": "2026-11-29T13:41:53.858Z",
+    "geo": "2026-11-29T13:44:58.071Z"
   },
   "universe": {
     "totalContracts": 707,
@@ -687,8 +687,8 @@
       "name": "Carrer del Mas de Montes",
       "kind": "street",
       "point": [
-        39.4832932,
-        -0.5874328
+        39.4805062,
+        -0.5875882
       ],
       "contractCount": 1,
       "amount": 20661.16,
@@ -783,8 +783,8 @@
       "name": "Carretera de Vilamarxant",
       "kind": "street",
       "point": [
-        39.5492186,
-        -0.5827079
+        39.5484923,
+        -0.5816335
       ],
       "contractCount": 1,
       "amount": 12201,
@@ -1016,8 +1016,8 @@
       "contractType": "construction",
       "categoryTitle": "construction",
       "point": [
-        39.4832932,
-        -0.5874328
+        39.4805062,
+        -0.5875882
       ],
       "place": {
         "kind": "street",
@@ -1377,8 +1377,8 @@
       "contractType": "supplies",
       "categoryTitle": "industry",
       "point": [
-        39.5492186,
-        -0.5827079
+        39.5484923,
+        -0.5816335
       ],
       "place": {
         "kind": "street",
@@ -3593,11 +3593,11 @@
     }
   ],
   "builtFrom": {
-    "civic-poi.json": "78511cd789cc",
+    "civic-poi.json": "421e1253c227",
     "gazetteer-supplement.json": "b3013a1e0efe",
-    "geo.json": "5966c46c938c",
+    "geo.json": "04aa27d178e9",
     "place-overrides.json": "5878849f1684",
-    "streets.json": "475482763cad",
-    "tenders.json": "cb0bf3362afa"
+    "streets.json": "70a3f0637726",
+    "tenders.json": "421f7c9e7b39"
   }
 }

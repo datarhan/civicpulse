@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T15:02:58.524Z",
+  "generatedAt": "2026-11-29T13:55:49.465Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -28,21 +28,10 @@
             "euro",
             "economica"
           ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/riba-roja-destina-una-partida-de-7.000-euros-en-subvenciones-para-fomentar-la-pr%C3%A1ctica-del-deporte-y-mejorar-el-rendimiento-en-las-competiciones-oficiales",
-          "date": "2026-09-16",
-          "quote": "Riba-roja destina una partida de 7.000 euros en subvenciones para fomentar la práctica del deporte y mejorar el rendimiento en las competiciones oficiales",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "subvencion",
-            "euro"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -61,7 +50,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -92,7 +81,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -100,7 +89,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -108,7 +97,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -127,7 +116,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -148,7 +137,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -212,7 +201,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -296,7 +285,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -364,28 +353,13 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
       "proposedStatus": "en-progreso",
-      "confidence": 0.7,
+      "confidence": 0.575,
       "reasoning": [
-        {
-          "url": "https://www.ribarroja.es/es/noticia/riba-roja-destina-una-partida-de-7.000-euros-en-subvenciones-para-fomentar-la-pr%C3%A1ctica-del-deporte-y-mejorar-el-rendimiento-en-las-competiciones-oficiales",
-          "date": "2026-09-16",
-          "quote": "Riba-roja destina una partida de 7.000 euros en subvenciones para fomentar la práctica del deporte y mejorar el rendimiento en las competiciones oficiales",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "subvencion",
-            "euro",
-            "partida",
-            "competicion",
-            "oficial",
-            "deporte"
-          ]
-        },
         {
           "url": "https://www.ribarroja.es/es/noticia/adjudicaci%C3%B3n-provisional-subvenciones-deportistas-locales-a%C3%B1o-2026",
           "date": "2026-11-25",
@@ -422,19 +396,30 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcjJEMFZZWS1hZzd0Ymxqdi1semVpSTJUY0NFOUdGcnQ0R1hpV2NYamJKTTY4WGVDMFkwSGlzLUpoOHhzZnBfWWtKZ1VwRjlKT0Q2NzJwS1ZRbEtsSUpaaTRlLUEtZFJiSVNJU3hWa2MteHRYakdXTWxtNVdLVGpNX0RsdHZvUDU4Ykx0RTM1cmhFSW5wNU0teC1oOEJkVTVwNzVWdmUwZzRaV3JDU0R1TENxSDVQcHhoeFNMODlIdktyVFF2U0NYN3U1WV9EbTQzOXpfRVBGUlZjb20wSXhmZldmcHJFdw?oc=5",
-          "date": "2026-11-13",
-          "quote": "Riba-roja de Túria felicita al alumnado de la localidad con expedientes académicos de excelencia durante el curso 2025-2026",
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-aprueba-la-cuenta-general-del-a%C3%B1o-2025-que-certifica-un-super%C3%A1vit-de-4%E2%80%995-millones-de-euros-y-un-remanente-de-3%273-millones-en-el-presupuesto-econ%C3%B3mico",
+          "date": "2026-10-13",
+          "quote": "Riba-roja de Túria aprueba la cuenta general del año 2025 que certifica un superávit de 4’5 millones de euros y un remanente de 3'3 millones en el presupuesto económico",
           "kind": "press",
-          "publisher": "elperiodic.com",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
           "matchedKeywords": [
-            "2025",
-            "localidad"
+            "euro",
+            "2025"
+          ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-destina-104.605-euros-al-cheque-beb%C3%A9-%2B25-para-apoyar-a-las-familias-y-dinamizar-el-comercio-local",
+          "date": "2026-10-01",
+          "quote": "Riba-roja destina 104.605 euros al Cheque Bebé +25 para apoyar a las familias y dinamizar el comercio local",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "euro",
+            "local"
           ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -456,7 +441,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -478,6 +463,17 @@
             "temporada",
             "financiar",
             "actividad",
+            "programa"
+          ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/listado-de-alumnado-trabajador-preseleccionado-para-participar-en-el-proceso-de-selecci%C3%B3n-del-programa-talent-jove-ribactiva%2C-correspondiente-al-expediente-fotav/2026/17/46",
+          "date": "2026-11-27",
+          "quote": "Listado de alumnado-trabajador preseleccionado para participar en el proceso de selección del programa TALENT JOVE RIBACTIVA, correspondiente al expediente FOTAV/2026/17/46",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "2026",
             "programa"
           ]
         },
@@ -513,42 +509,16 @@
             "2025",
             "2026"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPcjJEMFZZWS1hZzd0Ymxqdi1semVpSTJUY0NFOUdGcnQ0R1hpV2NYamJKTTY4WGVDMFkwSGlzLUpoOHhzZnBfWWtKZ1VwRjlKT0Q2NzJwS1ZRbEtsSUpaaTRlLUEtZFJiSVNJU3hWa2MteHRYakdXTWxtNVdLVGpNX0RsdHZvUDU4Ykx0RTM1cmhFSW5wNU0teC1oOEJkVTVwNzVWdmUwZzRaV3JDU0R1TENxSDVQcHhoeFNMODlIdktyVFF2U0NYN3U1WV9EbTQzOXpfRVBGUlZjb20wSXhmZldmcHJFdw?oc=5",
-          "date": "2026-11-13",
-          "quote": "Riba-roja de Túria felicita al alumnado de la localidad con expedientes académicos de excelencia durante el curso 2025-2026",
-          "kind": "press",
-          "publisher": "elperiodic.com",
-          "matchedKeywords": [
-            "2025",
-            "2026"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
       "proposedStatus": "documentada",
       "confidence": 0.4,
       "reasoning": [
-        {
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRkJzOEJZYVpFNXZhaUFHaVQ1MmZ1engyeWJwcmx4aFYyVjc3MS1tckQ4Sng1azJiWk8tbjB6VVh6QzlPdkJFR09qZ016V00zaVFmeWZSS2JEaGFsRy1zd0lRUGpoRWQxLVIyaG1jN0ZMN0p2c2JNZlBsNWlqZGkyQVpiTnUxUU9ma28tbktR?oc=5",
-          "date": "2026-11-09",
-          "quote": "Riba-roja levantará 40 viviendas públicas y priorizará a los vecinos que perdieron su casa en la dana",
-          "kind": "press",
-          "publisher": "Actualidad Valencia",
-          "matchedKeywords": [
-            "vivienda",
-            "publica",
-            "dana",
-            "vecino",
-            "perdieron",
-            "casa"
-          ]
-        },
         {
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOY3JyRWF4YllvU0o0UWEyV05ILVAtMmJDa19DWHZYVmNHV1NNbE14RWJqTjBCM1pKWW04V3pLZHdHNjdRZ3R1VXpKbjAwaHZlS3dMOExDeFljWFIzN0dpYU9BdV9JOUZHWDBwS3NuZHRGNWEwdTk1elJmTXloYUJNM21RX3VFSWlrZ2ZhUVJ4V1NBbEx3WVdIcWNQVGFZVEFQUFg2N3JSbUN5NXVYWFZtN2dwMnNtMmFGN2xF?oc=5",
           "date": "2026-11-09",
@@ -603,20 +573,38 @@
           ]
         },
         {
-          "url": "https://www.infoturia.com/riba-roja-de-turia/87154-riba-roja-construira-40-vpp-amb-prioritat-als-veins-que-van-perdre-la-casa-en-la-dana.html",
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQcHZEQUFUMnBJcE5LaEdqUFhZeDJfdG1ETFVVVXNCd2czMTZla1NFV0hZNG15bkxSc3RITFI3NmxZNGk5SS1OZzZVekhqcWQ1bGcxaWpzLUI4cTRFaXQ1Z1lIV3BZYkkxRlRyVjktb3NfMjlURmFzN2E3NEhtTEJkTDhaMHY3YW9vVjJTeU1wS2poYmlxTXR0azBxYmZsMkREelhNSlJOa3BMQ0xWN3BMeDUya2licXN0YkxoenhhYmtPRXBySWxDUVlrdzJTbnRHTXhrNi16TUN3OE5raWdiRFQweUFGUzlHVWpNTDRB0gHzAUFVX3lxTFBvakJjWENicjNHZW9VLXBOMXFWM1FOVUJBWXRab0RyTndKc2NRM3hhRXBMNlN0RVg5aFJ6VGE5cVBaUjJuVjA1WjNfdEJpenUwUjdCQjI0STVkSjJHcWNSalphNVpGZDBGS3pLckZMZzlVOHo1NnR2LU9Cc01mN3ZDMV9uT3EyUHExdklmb1U5N21lZDVCUmFwcmYwRWFfUHVZS0J0QjlLUUxWSjJhdUVrVGdVdDZoWVpEemtjTDROYkRheVJGdDdXdUNyX0xERlJzM1pWOTJtbXRVenBxWmF1NlVyNVJ6cENxNWZzTGU5MGRxMA?oc=5",
           "date": "2026-11-09",
-          "quote": "Riba-roja construirà 40 VPP amb prioritat als veïns que van perdre la casa en la dana",
+          "quote": "Riba-roja cede un solar para construir 40 viviendas protegidas con prioridad para los afectados por la dana que perdieron su casa",
           "kind": "press",
-          "publisher": "Periòdic del Camp de Túria",
+          "publisher": "Levante-EMV",
           "matchedKeywords": [
+            "vivienda",
+            "prioridad",
+            "afectado",
             "dana",
-            "construira",
+            "perdieron",
+            "casa"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRkJzOEJZYVpFNXZhaUFHaVQ1MmZ1engyeWJwcmx4aFYyVjc3MS1tckQ4Sng1azJiWk8tbjB6VVh6QzlPdkJFR09qZ016V00zaVFmeWZSS2JEaGFsRy1zd0lRUGpoRWQxLVIyaG1jN0ZMN0p2c2JNZlBsNWlqZGkyQVpiTnUxUU9ma28tbktR?oc=5",
+          "date": "2026-11-09",
+          "quote": "Riba-roja levantará 40 viviendas públicas y priorizará a los vecinos que perdieron su casa en la dana",
+          "kind": "press",
+          "publisher": "Actualidad Valencia",
+          "matchedKeywords": [
+            "vivienda",
+            "publica",
+            "dana",
+            "vecino",
+            "perdieron",
             "casa"
           ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-11-25T15:02:58.390Z"
+      "generatedAt": "2026-11-29T13:55:49.371Z"
     }
   ],
   "llmEvidence": [],
