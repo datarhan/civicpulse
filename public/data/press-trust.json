@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T05:48:57.556Z",
+  "generatedAt": "2026-11-29T12:51:55.544Z",
   "windowDays": 30,
   "articles": [
     {
@@ -698,39 +698,22 @@
         "opinionFraction": 0
       },
       "score": 3
-    },
-    {
-      "articleId": "2m7xhk",
-      "articleFingerprint": "m6lwg4",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/riba-roja-incrementa-hasta-un-41%25-la-contrataci%C3%B3n-laboral-en-2026-y-contabiliza-hasta-1.604-contratos-en-los-tres-primeros-trimestres-del-a%C3%B1o",
-      "date": "2026-10-30T10:42:02.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 26,
+      "articleCount": 25,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 2,
         "contradicho": 0,
-        "sin-datos": 35,
+        "sin-datos": 33,
         "promesa-repetida": 0
       },
       "checkedClaims": 9,
-      "meanTrustScore": 1.58,
+      "meanTrustScore": 1.52,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -832,7 +815,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "ac7eda88eb0b",
+    "plenos-agendas.json": "b9dde76099e7",
     "press-claims-verified.json": "10e308fc2880",
     "press.json": "2ab0090e6b1a",
     "promises.json": "78479b1377ce"
