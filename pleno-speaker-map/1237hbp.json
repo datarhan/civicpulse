@@ -1,0 +1,2770 @@
+{
+  "plenoId": "1237hbp",
+  "generatedAt": "2026-11-30T08:46:03.955Z",
+  "model": "gemini-3.5-flash",
+  "promptVersion": "speaker-map-v2",
+  "chunkSeconds": 600,
+  "segments": [
+    {
+      "start": 600,
+      "end": 607.6,
+      "speaker": "c01/SPEAKER_01",
+      "text": "En estos días, per esta calor i per estes festes, desplenar eixe contenidor, menjar al costat de basura no és normal."
+    },
+    {
+      "start": 607.6,
+      "end": 616.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Troben vostès normal que en els bars, en lloc de parlar de la selecció espanyola i de que ahir guanyà, es parle de la basura?"
+    },
+    {
+      "start": 616.5,
+      "end": 623.9,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Tan jóvens, com majors, com adults, com xiquets. No és normal."
+    },
+    {
+      "start": 623.9,
+      "end": 630,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Nosaltres no trobem que estes coses siguen normals i les estem normalitzant."
+    },
+    {
+      "start": 630,
+      "end": 646.8,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Què dirien vostès, què diríem tots si anàrem a un poble de visita, a Manises, a Almoines, o on vulgam anar, a València ciutat, a qualsevol poble d'Espanya i veguérem els contenidors conforme els veiem ací en Riba-roja?"
+    },
+    {
+      "start": 646.8,
+      "end": 656.4,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Què diríem? Este poble està brut. Això no és normal. Pues això és lo que està passant hui en dia en Riba-roja."
+    },
+    {
+      "start": 656.4,
+      "end": 671,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Està clar que vostès o la empresa o qui dirigisca la empresa o les ordres que donen s'apanyen per mig buidar uns contenidors i anar a depositar eixa basura en altres contenidors on la ciutadania és menor, el número de veïns és menor i lleven contenidor, basura d'un contenidor en basura d'altres contenidors."
+    },
+    {
+      "start": 671,
+      "end": 677.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Això ho vàrem veure en Nadals, però és que esta setmana està tornant a passar."
+    },
+    {
+      "start": 677.2,
+      "end": 690,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Colles de treballadors en una furgoneta, en una furgoneta no preparada per a recollir fem, replegant, mig buidant contenidors de uns carrers i transportant-la a altres contenidors de altres carrers, de altres zones menys concorregudes."
+    },
+    {
+      "start": 690,
+      "end": 704.9,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Com nosaltres, el Partit Popular, això no ho volem, i son molts els ciutadans de Riba-roja que això no ho volen, ens hem vist obligats a sol·licitar este ple extraordinari."
+    },
+    {
+      "start": 704.9,
+      "end": 718.8,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Un ple que mai haguérem volgut sol·licitar, però que ens hem vist abocats a ell perquè Riba-roja està plena de basura, de fem, d'insalubritat, i és algo que no volem per a Riba-roja."
+    },
+    {
+      "start": 718.8,
+      "end": 725.7,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Volem tindre informació de com està tots aquells temes que preocupen als ciutadans i en especial el de la basura."
+    },
+    {
+      "start": 725.7,
+      "end": 739.7,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Eh... ací ha d'exposar-ho, vale. I volem que la gent, els responsables polítics donen la cara."
+    },
+    {
+      "start": 739.7,
+      "end": 751.7,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Han sigut ja varios grups els que han demanat en repetides ocasions, tant Vox com Esquerra Unida, responsabilitats polítiques perquè això no és un problema puntual."
+    },
+    {
+      "start": 751.7,
+      "end": 764.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "No és ho de desembre i el ple del vint-i-tres de desembre. No, açò va començar el u de desembre i hui estem a tres de juliol i el problema no s'ha gravat, però no s'ha solucionat."
+    },
+    {
+      "start": 764.5,
+      "end": 769.3,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Eixa és la veritat. Qui no té en el mòbil fotos de contenidors de basura?"
+    },
+    {
+      "start": 769.3,
+      "end": 777.3,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Vostès troben això normal, tindre en un mòbil fotos de contenidors de basura, fotos, vídeos de rates?"
+    },
+    {
+      "start": 777.3,
+      "end": 784.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Vídeos de camions on els contenidors cauen i se queden escampats?"
+    },
+    {
+      "start": 784.2,
+      "end": 788,
+      "speaker": "c01/SPEAKER_01",
+      "text": "No ho sé. Nosaltres no volem a un equip de..."
+    },
+    {
+      "start": 788,
+      "end": 797.8,
+      "speaker": "c01/SPEAKER_01",
+      "text": "...govern que ens enganye, que amague el cap o mire a altre lloc. Volem que afronten la realitat,"
+    },
+    {
+      "start": 797.8,
+      "end": 807.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "les responsabilitats que tenen que agarrar, perquè des de Nadals ací han passat set mesos."
+    },
+    {
+      "start": 807.2,
+      "end": 816.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Set mesos i el problema de la basura seguix igual. Volem solucions a un tema"
+    },
+    {
+      "start": 816.5,
+      "end": 829,
+      "speaker": "c01/SPEAKER_01",
+      "text": "tan important i a la vegada tan preocupant. I volem solucions vàlides i entenent que no poden ser..."
+    },
+    {
+      "start": 829,
+      "end": 839.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "ràpides, quant antans millor. Gràcies, continuaré després."
+    },
+    {
+      "start": 839.5,
+      "end": 856.7,
+      "speaker": "c01/SPEAKER_02",
+      "text": "Bueno, pues has tingut vuit minuts aproximadament. Ho dic per... Cinc? O cinc, cinc. Cinc per dos, cinc. De igual, però a veure si ho faig igual, eh? Tens ahí... Te'n queden tres, t'anava a dir cinc, però... He pogut fer vuit. Ho dic pels temps dels demés, que no ens sàpiga mal. Eh, Teresa, grup socialista."
+    },
+    {
+      "start": 856.7,
+      "end": 862.3,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Sí, buenos días. Me quedo con dos cosas que has comentado."
+    },
+    {
+      "start": 862.3,
+      "end": 873.7,
+      "speaker": "c01/SPEAKER_03",
+      "text": "\"El problema no se ha agravado, pero no se ha solucionado\" y \"entienden que no pueden ser rápidas, pero que se hagan lo antes posible\"."
+    },
+    {
+      "start": 873.7,
+      "end": 884.1,
+      "speaker": "c01/SPEAKER_03",
+      "text": "A partir de ahí, a partir de ahí, el discurso que has comentado lo puedo entender de un vecino que que no que no está al corriente"
+    },
+    {
+      "start": 884.1,
+      "end": 892.9,
+      "speaker": "c01/SPEAKER_03",
+      "text": "ni tiene la documentación del día a día, ni está convocado a las reuniones de gobierno, ni tiene acceso a los expedientes,"
+    },
+    {
+      "start": 892.9,
+      "end": 903.4,
+      "speaker": "c01/SPEAKER_03",
+      "text": "ni se le ni se le cita a las juntas de portavoces. Puedo entender esa esa postura tuya del vecino que sufre la situación que tenemos."
+    },
+    {
+      "start": 903.4,
+      "end": 913.3,
+      "speaker": "c01/SPEAKER_03",
+      "text": "De un concejal, de un portavoz, de un componente de la corporación municipal no lo puedo entender. Estás haciendo demagogia pura."
+    },
+    {
+      "start": 913.3,
+      "end": 924.7,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Y claro, yo cuando recibimos la propuesta del pleno de de vuestra propuesta, francamente esperaba sorprenderme, pero claro es que he buscado en la propuesta"
+    },
+    {
+      "start": 924.7,
+      "end": 934.3,
+      "speaker": "c01/SPEAKER_03",
+      "text": "cuáles eran las opciones que dabas. Quiero decir, como como responsable político, como perteneciente a la corporación municipal,"
+    },
+    {
+      "start": 934.3,
+      "end": 944.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "esperaba ver tus propuestas dentro de esa preocupación que todos tenemos, esperaba ver qué propuestas planteabas,"
+    },
+    {
+      "start": 944.5,
+      "end": 953.4,
+      "speaker": "c01/SPEAKER_03",
+      "text": "siendo conocedor de primera mano de todo lo que pasa, decir: \"Bueno, nosotros pensamos que esto no lo estáis haciendo y nuestra propuesta es esta\","
+    },
+    {
+      "start": 953.4,
+      "end": 962.4,
+      "speaker": "c01/SPEAKER_03",
+      "text": "porque quiero decirles a los que nos están oyendo que en este pleno no se va a votar nada. O sea, esta reunión podíamos tenerla aquí o en la plaza del Ayuntamiento o ayer viendo el partido."
+    },
+    {
+      "start": 962.4,
+      "end": 971.4,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Porque no vamos a votar nada, porque no se propone nada nada en absoluto, que es para lo que valen los plenos: traer propuestas,"
+    },
+    {
+      "start": 971.4,
+      "end": 978.8,
+      "speaker": "c01/SPEAKER_03",
+      "text": "traer opciones y que la corporación vote si le parecen bien o mal."
+    },
+    {
+      "start": 978.8,
+      "end": 988.9,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Eso eso francamente me me ha faltado, porque la documentación la tenéis. El resumen de todo el proceso y del trámite desde el inicio"
+    },
+    {
+      "start": 988.9,
+      "end": 998.8,
+      "speaker": "c01/SPEAKER_03",
+      "text": "lo tenéis. Un expediente de mil y pico folios que parece ser que no os lo habéis leído y entonces pedís un pleno para que los habilitados nacionales"
+    },
+    {
+      "start": 998.8,
+      "end": 1008,
+      "speaker": "c01/SPEAKER_03",
+      "text": "dejen de hacer lo que están haciendo, que sois conocedores de la situación en la que tenemos, para que os hagan un resumen de cuatro folios,"
+    },
+    {
+      "start": 1008,
+      "end": 1017.8,
+      "speaker": "c01/SPEAKER_03",
+      "text": "que es el que os ha... está en el expediente seiscientos quince que habréis podido ver todos, cuatro folios para que os resuman. Se ve que los mil y pico del expediente no sois capaces"
+    },
+    {
+      "start": 1017.8,
+      "end": 1023.8,
+      "speaker": "c01/SPEAKER_03",
+      "text": "de mirar. Y entonces, claro, me sorprende que propuestas, cero."
+    },
+    {
+      "start": 1023.8,
+      "end": 1034.6,
+      "speaker": "c01/SPEAKER_03",
+      "text": "¿Vais a apoyar al gobierno en esta situación tan comprometida y tan preocupante para todos? Porque nosotros estamos preocupados, ¿eh?, igual que vosotros. Lo que pasa es que no solamente hablamos del sexo de los ángeles,"
+    },
+    {
+      "start": 1034.6,
+      "end": 1047.1,
+      "speaker": "c01/SPEAKER_03",
+      "text": "sino que tenemos que dar soluciones. Porque vuestro voto a a un contrato que mejorara lo que teníamos fue en contra."
+    },
+    {
+      "start": 1047.1,
+      "end": 1057.9,
+      "speaker": "c01/SPEAKER_03",
+      "text": "El resto de plenos que hemos tenido en el que teníamos que tomar cartas en el asunto y las cartas tenían que ser con la garantía jurídica y técnica de"
+    },
+    {
+      "start": 1057.9,
+      "end": 1071.1,
+      "speaker": "c01/SPEAKER_03",
+      "text": "proponer penalidades, de hacer un seguimiento, de rescindir el contrato, vuestro voto ha sido la abstención. O sea, quiero decir, vuestra preocupación es absteneros a cualquier propuesta de actuación que se tenga que hacer ante el problema. Sí, hablar del problema pero no intentar ver cómo puedo participar en la solución, porque vosotros podéis participar con vuestro voto, y vuestro voto ha sido en contra o absteneros."
+    },
+    {
+      "start": 1071.1,
+      "end": 1084.2,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Os molesta el trabajo del del Ayuntamiento, del equipo de gobierno. Os molesta que el gobierno, incluso en las propuestas que ha hecho, decir: \"Oye, somos conocedores"
+    },
+    {
+      "start": 1084.2,
+      "end": 1096,
+      "speaker": "c01/SPEAKER_03",
+      "text": "que francamente en este contrato que queríamos mejorar la empresa no ha respondido, pero en esa tasa de basura que tiene que pagar el vecino vamos a intentar que en esos meses en los que fue"
+    },
+    {
+      "start": 1096,
+      "end": 1107,
+      "speaker": "c01/SPEAKER_03",
+      "text": "terrible, porque fue terrible, hacer una bonificación\". Tampoco os preocupa eso, os preocupa preguntar a ver si jurídicamente eso está bien hecho, si se ha pedido como toca. O sea, esa es vuestra preocupación."
+    },
+    {
+      "start": 1107,
+      "end": 1118.2,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Tengo que deciros que sois los concejales del voto en contra y de la abstención constante. Pero de todos los plenos. Vuestro porcentaje está en un noventa por cien aproximadamente."
+    },
+    {
+      "start": 1118.2,
+      "end": 1127.1,
+      "speaker": "c01/SPEAKER_03",
+      "text": "O sea, vuestra participación en el gobierno es o en contra o abstención. De la crítica demagógica. De la crítica no constructiva."
+    },
+    {
+      "start": 1127.1,
+      "end": 1138.1,
+      "speaker": "c01/SPEAKER_03",
+      "text": "De propuestas cero para mejorar la calidad de vida de nuestros vecinos, porque venir aquí a presentar un pleno para que hablemos de la basura sin ninguna propuesta, porque no he visto ninguna propuesta, solo hablar de la basura que la vemos todos."
+    },
+    {
+      "start": 1138.1,
+      "end": 1148.8,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Que la vemos todos. Que se alegran de esa situación. Es que da la sensación de que de que festejan que nos haya salido mal la empresa. Porque no nos ha salido al gobierno, nos ha salido al municipio,"
+    },
+    {
+      "start": 1148.8,
+      "end": 1158,
+      "speaker": "c01/SPEAKER_03",
+      "text": "al Ayuntamiento. Nos ha salido mal la adjudicación de la empresa, pues sí, desgraciadamente. Y no se puede hacer como la empresa privada que dices: \"Oye, tú mañana no vengas\"."
+    },
+    {
+      "start": 1158,
+      "end": 1168.2,
+      "speaker": "c01/SPEAKER_03",
+      "text": "No se puede hacer así. Deberías de saberlo. El vecino de la calle puedes entender que eso no lo comprenda, pero vosotros sí. Vosotros sí que tenéis que comprender que no podemos hacer eso."
+    },
+    {
+      "start": 1168.2,
+      "end": 1177.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Hacéis uso de la mala política. Hacéis uso de la política de la mala fe, francamente."
+    },
+    {
+      "start": 1177.5,
+      "end": 1187.3,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Este este pleno demuestra esa situación. Y y por poner un poco en antecedentes, porque es que parece que venís a informaros ahora como si no hubiéramos estado desde el minuto uno"
+    },
+    {
+      "start": 1187.3,
+      "end": 1199,
+      "speaker": "c01/SPEAKER_03",
+      "text": "informando a todo el mundo. A vosotros principalmente como corporación municipal y a los vecinos en todo momento. Porque si algo hay en este Ayuntamiento es la comunicación directa con todos los vecinos."
+    },
+    {
+      "start": 1200,
+      "end": 1202.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "voto fue no mejorar el servicio de basura."
+    },
+    {
+      "start": 1202.3,
+      "end": 1204.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Luego tuvimos el tres de noviembre"
+    },
+    {
+      "start": 1204.5,
+      "end": 1206.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "el tres de noviembre una providencia del alcalde una vez adjudicado"
+    },
+    {
+      "start": 1206.7,
+      "end": 1208.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "porque la empresa y así"
+    },
+    {
+      "start": 1208.2,
+      "end": 1209.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "lo presentaron y se valoró,"
+    },
+    {
+      "start": 1209.6,
+      "end": 1211.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que no empezara el quince de noviembre,"
+    },
+    {
+      "start": 1211.8,
+      "end": 1214.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que necesitaba los medios porque es verdad es una infraestructura"
+    },
+    {
+      "start": 1214.5,
+      "end": 1216.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que una empresa no tiene los camiones ni el personal"
+    },
+    {
+      "start": 1216.7,
+      "end": 1218.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ahí nada más en el punto de salida para empezar al día siguiente."
+    },
+    {
+      "start": 1218.9,
+      "end": 1223.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Se le da el plazo para el uno de diciembre para garantizar su puesta en marcha."
+    },
+    {
+      "start": 1223.3,
+      "end": 1227.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El dieciocho de diciembre, o sea dieciocho días después de empezar,"
+    },
+    {
+      "start": 1227.6,
+      "end": 1229.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ya hay una providencia del alcalde pidiendo"
+    },
+    {
+      "start": 1229.5,
+      "end": 1231,
+      "speaker": "c02/SPEAKER_00",
+      "text": "informes de esa asesoría"
+    },
+    {
+      "start": 1231,
+      "end": 1233.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "externa que teníamos, esa auditoría, para ver"
+    },
+    {
+      "start": 1233.2,
+      "end": 1235.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "qué estaba pasando con el tema de la basura."
+    },
+    {
+      "start": 1235.5,
+      "end": 1237.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "No sé si vosotros todo eso no habéis estado en esos"
+    },
+    {
+      "start": 1237.9,
+      "end": 1240,
+      "speaker": "c02/SPEAKER_00",
+      "text": "plenos, no lo sé si es que alguno o no lo habéis sabido ver."
+    },
+    {
+      "start": 1240,
+      "end": 1244.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El veintitrés de diciembre se inicia el expediente de imposición de penalidades."
+    },
+    {
+      "start": 1244.5,
+      "end": 1246.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Informe a los quince días primeros, informe al segundo."
+    },
+    {
+      "start": 1246.8,
+      "end": 1249.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Vuestro voto fue abstención."
+    },
+    {
+      "start": 1249.3,
+      "end": 1252.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "O sea, contratamos un servicio nuevo de mejora y vuestro voto es en contra."
+    },
+    {
+      "start": 1252.6,
+      "end": 1255.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Vemos que no funciona y que hay que aplicar penalidades,"
+    },
+    {
+      "start": 1255.4,
+      "end": 1257.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "vuestro voto es abstención."
+    },
+    {
+      "start": 1257.6,
+      "end": 1259.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Por favor, ¿cómo explicáis eso? ¿Esa es vuestra preocupación?"
+    },
+    {
+      "start": 1259.9,
+      "end": 1262.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "¿Esa es vuestra acción política? ¿Esa es vuestra"
+    },
+    {
+      "start": 1262.1,
+      "end": 1264.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "responsabilidad política? Porque fue abstención, ¿eh?"
+    },
+    {
+      "start": 1264.6,
+      "end": 1267.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "O sea, hacer penalidad a una empresa que desgraciadamente no estaba funcionando,"
+    },
+    {
+      "start": 1267.4,
+      "end": 1269.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "no, yo me abstengo."
+    },
+    {
+      "start": 1269.3,
+      "end": 1271.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Me abstengo, pero luego me voy al bar a hablar de que la basura"
+    },
+    {
+      "start": 1271.3,
+      "end": 1273.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "o a hacer una foto al contenedor que que tiene"
+    },
+    {
+      "start": 1273.6,
+      "end": 1275.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "desbordes."
+    },
+    {
+      "start": 1275.3,
+      "end": 1277.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "O sea, esa esa política es un poco"
+    },
+    {
+      "start": 1277.2,
+      "end": 1279.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "¿qué quieres que te diga?"
+    },
+    {
+      "start": 1279.1,
+      "end": 1281.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Luego, eh si os ha pasado porque tenéis el expediente,"
+    },
+    {
+      "start": 1281.3,
+      "end": 1283,
+      "speaker": "c02/SPEAKER_00",
+      "text": "yo me lo he mirado, mil y pico folios"
+    },
+    {
+      "start": 1283,
+      "end": 1284.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "el expediente primero,"
+    },
+    {
+      "start": 1284.8,
+      "end": 1287,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ciento sesenta y tres el segundo que se ha tenido que preparar"
+    },
+    {
+      "start": 1287,
+      "end": 1289.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "para que hoy hablemos de la basura como podíamos hablar"
+    },
+    {
+      "start": 1289.2,
+      "end": 1290.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "un día de Pascua."
+    },
+    {
+      "start": 1290.7,
+      "end": 1293.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Se hace control de seguimiento por auditoría externa"
+    },
+    {
+      "start": 1293.3,
+      "end": 1295.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y nuestra propia de nuestro técnico y de los jurídicos."
+    },
+    {
+      "start": 1295.3,
+      "end": 1298.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El pleno del siete de enero volvemos a tener el voto"
+    },
+    {
+      "start": 1298.4,
+      "end": 1300.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "en abstención vuestra. Digo vuestra,"
+    },
+    {
+      "start": 1300.8,
+      "end": 1302.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "porque sois los que habéis presentado hoy para que hablemos hoy"
+    },
+    {
+      "start": 1302.7,
+      "end": 1305.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de esto y no del Partido del Tercer Sector de España de ayer."
+    },
+    {
+      "start": 1305.1,
+      "end": 1308.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Y se hace la elevación definitiva de la penalización con informes,"
+    },
+    {
+      "start": 1308.5,
+      "end": 1310.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "porque cuando tú resuelves un contrato tienes que"
+    },
+    {
+      "start": 1310.8,
+      "end": 1313.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "tener todas las garantías, eso pasa en las administraciones"
+    },
+    {
+      "start": 1313.1,
+      "end": 1314.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "públicas, todas las garantías,"
+    },
+    {
+      "start": 1314.9,
+      "end": 1317,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de ver las justificaciones, los informes técnicos,"
+    },
+    {
+      "start": 1317,
+      "end": 1319.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "los informes jurídicos y el nueve de marzo tenéis a vuestra"
+    },
+    {
+      "start": 1319.5,
+      "end": 1321.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "disposición, porque lo habéis tenido, un informe técnico"
+    },
+    {
+      "start": 1321.7,
+      "end": 1324,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y jurídico donde resolvemos con el con el"
+    },
+    {
+      "start": 1324,
+      "end": 1325.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "anterior contrata, con Garvialdi."
+    },
+    {
+      "start": 1325.7,
+      "end": 1328.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Resolvemos el día nueve y somos"
+    },
+    {
+      "start": 1328.5,
+      "end": 1330.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "tan ineptos para vosotros que tres días después,"
+    },
+    {
+      "start": 1330.6,
+      "end": 1333,
+      "speaker": "c02/SPEAKER_00",
+      "text": "el día doce, ya está otra empresa con contrato de emergencia"
+    },
+    {
+      "start": 1333,
+      "end": 1335,
+      "speaker": "c02/SPEAKER_00",
+      "text": "funcionando, que es FCC."
+    },
+    {
+      "start": 1335,
+      "end": 1337.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Por favor, preguntar en cualquier ayuntamiento lo que cuesta"
+    },
+    {
+      "start": 1337.9,
+      "end": 1339.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "la resolución de un contrato."
+    },
+    {
+      "start": 1339.8,
+      "end": 1342.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "No tenéis en comunicación e información, tenéis"
+    },
+    {
+      "start": 1342.1,
+      "end": 1344.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "toda la vida y por haber como concejales que sois, pero es que además"
+    },
+    {
+      "start": 1344.3,
+      "end": 1346.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "desde el área de comunicaciones se han hecho notas de prensa,"
+    },
+    {
+      "start": 1346.7,
+      "end": 1348.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "retransmisiones en del alcalde dando explicaciones,"
+    },
+    {
+      "start": 1348.9,
+      "end": 1351.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de mi compañero Rafa, el concejal del área,"
+    },
+    {
+      "start": 1351.1,
+      "end": 1353.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "vídeos informativos. En todos los Esppai Verd,"
+    },
+    {
+      "start": 1353.2,
+      "end": 1355.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "en todos, que se han hecho dos rondas en urbanizaciones"
+    },
+    {
+      "start": 1355.6,
+      "end": 1357.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y en el casco urbano, se ha explicado"
+    },
+    {
+      "start": 1357.6,
+      "end": 1359.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "el tema de la basura porque no nos escondemos, como has dicho tú,"
+    },
+    {
+      "start": 1359.9,
+      "end": 1361.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "la cabeza debajo del ala."
+    },
+    {
+      "start": 1361.7,
+      "end": 1364,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Se se ha dado las explicaciones por parte del alcalde y el concejal."
+    },
+    {
+      "start": 1364,
+      "end": 1366.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Lo primero que se ha tratado: explicar el problema"
+    },
+    {
+      "start": 1366.4,
+      "end": 1368.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y y explicar cómo intentamos resolver."
+    },
+    {
+      "start": 1368.8,
+      "end": 1371.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "No hemos escondido absolutamente nada."
+    },
+    {
+      "start": 1371.1,
+      "end": 1373.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Y claro, hoy venís al pleno,"
+    },
+    {
+      "start": 1373.1,
+      "end": 1375.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "un pleno en el que presentáis una propuesta"
+    },
+    {
+      "start": 1375.7,
+      "end": 1377.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que bueno, es una instancia, una declaración de intenciones,"
+    },
+    {
+      "start": 1377.9,
+      "end": 1380.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "con ocho puntos de los cuales cuatro"
+    },
+    {
+      "start": 1380.2,
+      "end": 1382.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de ellos ya los tenéis en el expediente del último pleno,"
+    },
+    {
+      "start": 1382.4,
+      "end": 1384.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "cuatro de ellos, ¿eh?"
+    },
+    {
+      "start": 1384.2,
+      "end": 1386.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Porque la resolución del contrato del RSU,"
+    },
+    {
+      "start": 1386.2,
+      "end": 1388.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "las funciones de la de Auditesa,"
+    },
+    {
+      "start": 1388.1,
+      "end": 1390.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "si FCC hace no, todo eso estaba pendiente"
+    },
+    {
+      "start": 1390.4,
+      "end": 1392.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y todo lo que habéis pedido ha hecho falta que nuestros"
+    },
+    {
+      "start": 1392.6,
+      "end": 1394.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "nuestro equipo eh jurídico,"
+    },
+    {
+      "start": 1394.2,
+      "end": 1396.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "todos los habilitados, tanto eh la secretaria"
+    },
+    {
+      "start": 1396.4,
+      "end": 1398.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "como la tesorera, tengan que haceros"
+    },
+    {
+      "start": 1398.6,
+      "end": 1400.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "un expediente para que para haceros"
+    },
+    {
+      "start": 1400.7,
+      "end": 1403,
+      "speaker": "c02/SPEAKER_00",
+      "text": "vuestro trabajo, que es leeros el expediente como todo el mundo, o haber venido a preguntar,"
+    },
+    {
+      "start": 1403,
+      "end": 1405.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que es muy sencillo, pero a lo mejor es más bonito montar aquí en la plaza del pueblo para decir"
+    },
+    {
+      "start": 1405.2,
+      "end": 1406.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "«vamos a hablar de la basura»."
+    },
+    {
+      "start": 1406.8,
+      "end": 1409.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El punto uno, dos, tres, cuatro y cinco"
+    },
+    {
+      "start": 1409.4,
+      "end": 1411.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de los ocho que presentáis, la la secretaria"
+    },
+    {
+      "start": 1411.9,
+      "end": 1413.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de este ayuntamiento os lo explica en dos hojas."
+    },
+    {
+      "start": 1413.9,
+      "end": 1415.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Lo que pasa es que hay que leerse el expediente,"
+    },
+    {
+      "start": 1415.8,
+      "end": 1417.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "en dos hojas."
+    },
+    {
+      "start": 1417.1,
+      "end": 1419.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El tema de las bonificaciones de la basura"
+    },
+    {
+      "start": 1419.7,
+      "end": 1421.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "¿cómo lo vamos a hacer? Porque claro, como el alcalde"
+    },
+    {
+      "start": 1421.7,
+      "end": 1423.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ha dicho que vamos a hacer una bonificación porque entendemos"
+    },
+    {
+      "start": 1423.8,
+      "end": 1425.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que ha habido un mal servicio y que tampoco tiene que repercutir a los vecinos,"
+    },
+    {
+      "start": 1425.8,
+      "end": 1427.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "dos folios."
+    },
+    {
+      "start": 1427.1,
+      "end": 1429.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Dos folios que son las líneas que se ven fosforescente,"
+    },
+    {
+      "start": 1429.4,
+      "end": 1431.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "porque hasta eso parece que os sabe mal. «Vamos a ver"
+    },
+    {
+      "start": 1431.8,
+      "end": 1433.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "si ha dicho que va a haber una de reducción de basura"
+    },
+    {
+      "start": 1433.9,
+      "end": 1436,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y no lo ha consultado con la tesorera y ahí le pillamos y decimos"
+    },
+    {
+      "start": 1436,
+      "end": 1437.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que no va a cumplir»."
+    },
+    {
+      "start": 1437.5,
+      "end": 1439.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Venga, por favor."
+    },
+    {
+      "start": 1439.5,
+      "end": 1441.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Entonces, eh perdonarme, pero creo que"
+    },
+    {
+      "start": 1441.9,
+      "end": 1444.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "tenéis que cambiar esa postura"
+    },
+    {
+      "start": 1444.2,
+      "end": 1446.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y y sobre todo el desaliento de ver"
+    },
+    {
+      "start": 1446.5,
+      "end": 1448.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que no habéis traído ninguna propuesta. No habéis"
+    },
+    {
+      "start": 1448.9,
+      "end": 1451.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "reunido hoy aquí como podíamos habernos reunido en la plaza del pueblo, porque propuestas,"
+    },
+    {
+      "start": 1451.2,
+      "end": 1453.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ninguna."
+    },
+    {
+      "start": 1453.1,
+      "end": 1455.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "No habéis presentado ninguna opción. O sea, como"
+    },
+    {
+      "start": 1455.4,
+      "end": 1457.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "teníais dos opciones:"
+    },
+    {
+      "start": 1457.6,
+      "end": 1459.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "una, como responsables políticos que sois de la corporación municipal,"
+    },
+    {
+      "start": 1459.8,
+      "end": 1462.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "hoy aprovecháis y decís «oye, mira, antes de este problema, nosotros"
+    },
+    {
+      "start": 1462.1,
+      "end": 1464.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "creemos que no habéis puesto el enfoque o que la propuesta podría"
+    },
+    {
+      "start": 1464.4,
+      "end": 1466.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ser esta, esta o esta». Y la hubiéramos"
+    },
+    {
+      "start": 1466.6,
+      "end": 1468,
+      "speaker": "c02/SPEAKER_00",
+      "text": "votado, ¿no?"
+    },
+    {
+      "start": 1468,
+      "end": 1470.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Estamos aquí hablando de la basura porque no os habéis leído el expediente"
+    },
+    {
+      "start": 1470.3,
+      "end": 1471.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "o no lo habéis querido mirar."
+    },
+    {
+      "start": 1471.7,
+      "end": 1474,
+      "speaker": "c02/SPEAKER_00",
+      "text": "O la que habéis hecho, la propuesta: «No, vamos a montar"
+    },
+    {
+      "start": 1474,
+      "end": 1476.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "un pleno, vamos a remover la basura"
+    },
+    {
+      "start": 1476.1,
+      "end": 1478.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "para ver si conseguimos que huela más, para ver"
+    },
+    {
+      "start": 1478.4,
+      "end": 1480.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "si conseguimos que huela más». Esa es la solución que dais."
+    },
+    {
+      "start": 1480.6,
+      "end": 1482.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Nosotros"
+    },
+    {
+      "start": 1482.1,
+      "end": 1484.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y me dirijo a nuestros vecinos y a los que nos estén oyendo,"
+    },
+    {
+      "start": 1484.4,
+      "end": 1486.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "el objetivo sigue siendo el mismo: el que el que empezamos"
+    },
+    {
+      "start": 1486.7,
+      "end": 1489,
+      "speaker": "c02/SPEAKER_00",
+      "text": "a principio del dos mil veinticinco con el inicio del contrato, mejorar"
+    },
+    {
+      "start": 1489,
+      "end": 1491.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "el contrato de la basura. ¿Qué ha pasado?"
+    },
+    {
+      "start": 1491.2,
+      "end": 1493.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Pues que la empresa no no no no ha sido"
+    },
+    {
+      "start": 1493.4,
+      "end": 1495.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "lo que esperábamos que fuera y eso tiene que tener"
+    },
+    {
+      "start": 1495.6,
+      "end": 1497.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "unas garantías jurídicas y técnicas para poder"
+    },
+    {
+      "start": 1497.8,
+      "end": 1500,
+      "speaker": "c02/SPEAKER_00",
+      "text": "resolver con ellos y poder contratar con otra empresa."
+    },
+    {
+      "start": 1500,
+      "end": 1502.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "No es más, no se puede hacer de otra manera en"
+    },
+    {
+      "start": 1502.2,
+      "end": 1504.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "la administración. Y por parte de de todo este"
+    },
+    {
+      "start": 1504.3,
+      "end": 1506.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "problema que hemos tenido desde el uno de diciembre que empezaron,"
+    },
+    {
+      "start": 1506.4,
+      "end": 1508.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "dar información a nuestros vecinos de primera mano, primero"
+    },
+    {
+      "start": 1508.7,
+      "end": 1510.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "a la corporación municipal, que lo saben. Y si no es"
+    },
+    {
+      "start": 1510.9,
+      "end": 1513,
+      "speaker": "c02/SPEAKER_00",
+      "text": "así, que lo digan los los compañeros de los otros partidos"
+    },
+    {
+      "start": 1513,
+      "end": 1514.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ahora cuando les toque el turno, de primera mano en todo"
+    },
+    {
+      "start": 1514.9,
+      "end": 1516.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "momento. Hemos las comparecencias"
+    },
+    {
+      "start": 1516.5,
+      "end": 1518.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de nuestro alcalde, comparecencias en todos los barrios"
+    },
+    {
+      "start": 1518.7,
+      "end": 1520.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "para explicar lo que estaba pasando, siendo el punto principal"
+    },
+    {
+      "start": 1520.9,
+      "end": 1522.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y primero la basura."
+    },
+    {
+      "start": 1522.8,
+      "end": 1525.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El punto primero y principal, la basura. Entonces,"
+    },
+    {
+      "start": 1525.2,
+      "end": 1527.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "perdonarme, pero ha sido muy"
+    },
+    {
+      "start": 1527.3,
+      "end": 1529.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "triste que nos reunáis hoy aquí para"
+    },
+    {
+      "start": 1529.5,
+      "end": 1531.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "para no traer ninguna propuesta en absoluto,"
+    },
+    {
+      "start": 1531.6,
+      "end": 1533.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "salvo, como he dicho antes, remover y remover la basura"
+    },
+    {
+      "start": 1533.8,
+      "end": 1536,
+      "speaker": "c02/SPEAKER_00",
+      "text": "porque porque eso vende mucho, nada más."
+    },
+    {
+      "start": 1540,
+      "end": 1542.1,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Més paraules? Vos."
+    },
+    {
+      "start": 1542.1,
+      "end": 1545.9,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Muchas gracias, señor alcalde. Señoras y señores concejales,"
+    },
+    {
+      "start": 1545.9,
+      "end": 1548.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "queridísimos vecinos. Después de la intervención"
+    },
+    {
+      "start": 1548.6,
+      "end": 1551,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de la portavoz del grupo socialista, creo que nos"
+    },
+    {
+      "start": 1551,
+      "end": 1553.4,
+      "speaker": "c02/SPEAKER_02",
+      "text": "queda levantarnos, aplaudir y, por supuesto,"
+    },
+    {
+      "start": 1553.4,
+      "end": 1555.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "la falta de recogida de basuras es una"
+    },
+    {
+      "start": 1555.7,
+      "end": 1558,
+      "speaker": "c02/SPEAKER_02",
+      "text": "culpa del Partido Popular. Claro,"
+    },
+    {
+      "start": 1558,
+      "end": 1560.5,
+      "speaker": "c02/SPEAKER_02",
+      "text": "ha quedado claro. La situación de la recogida"
+    },
+    {
+      "start": 1558,
+      "end": 1563.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de residuos poda y voluminosos en Riba-roja de Túria no admite más excusas,"
+    },
+    {
+      "start": 1563.3,
+      "end": 1565.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "ni más desidia, ni más improvisación."
+    },
+    {
+      "start": 1565.8,
+      "end": 1568.5,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Estamos a un servicio esencial, pero también"
+    },
+    {
+      "start": 1568.5,
+      "end": 1571.1,
+      "speaker": "c02/SPEAKER_02",
+      "text": "estamos ante un problema real de gestión pública"
+    },
+    {
+      "start": 1571.1,
+      "end": 1573.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "que afecta al bolsillo de los vecinos, a la limpieza de las"
+    },
+    {
+      "start": 1573.6,
+      "end": 1576,
+      "speaker": "c02/SPEAKER_02",
+      "text": "calles y a la credibilidad de este ayuntamiento."
+    },
+    {
+      "start": 1576,
+      "end": 1578.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Venimos a decir algo con claridad: cuando un gobierno"
+    },
+    {
+      "start": 1578.8,
+      "end": 1581.1,
+      "speaker": "c02/SPEAKER_02",
+      "text": "local administra tan deficientemente porque están"
+    },
+    {
+      "start": 1581.1,
+      "end": 1583.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "en el gobierno sobre algo tan importante o con decisiones"
+    },
+    {
+      "start": 1583.6,
+      "end": 1586,
+      "speaker": "c02/SPEAKER_02",
+      "text": "que no se explican con suficiente rigor,"
+    },
+    {
+      "start": 1586,
+      "end": 1588.4,
+      "speaker": "c02/SPEAKER_02",
+      "text": "a pesar de que ustedes digan lo contrario, como hemos"
+    },
+    {
+      "start": 1588.4,
+      "end": 1590.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "podido comprobar, lo que se erosiona no es solo"
+    },
+    {
+      "start": 1590.8,
+      "end": 1593.2,
+      "speaker": "c02/SPEAKER_02",
+      "text": "un contrato o un expediente, sino la confianza de todo"
+    },
+    {
+      "start": 1593.2,
+      "end": 1594.4,
+      "speaker": "c02/SPEAKER_02",
+      "text": "un pueblo."
+    },
+    {
+      "start": 1594.4,
+      "end": 1597,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Esa confianza ya está muy dañada en España."
+    },
+    {
+      "start": 1597,
+      "end": 1599.5,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Los casos de corrupción, porque es que no se puede"
+    },
+    {
+      "start": 1599.5,
+      "end": 1601.9,
+      "speaker": "c02/SPEAKER_02",
+      "text": "evitar, que cercan al PSOE, el mismo"
+    },
+    {
+      "start": 1601.9,
+      "end": 1604.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "partido que está en el gobierno en el Ayuntamiento de Riba-roja"
+    },
+    {
+      "start": 1604.3,
+      "end": 1606.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "y el entorno al presidente del gobierno, con procedimientos"
+    },
+    {
+      "start": 1606.7,
+      "end": 1609,
+      "speaker": "c02/SPEAKER_02",
+      "text": "que han alcanzado a ministros, altos cargos"
+    },
+    {
+      "start": 1609,
+      "end": 1611.4,
+      "speaker": "c02/SPEAKER_02",
+      "text": "y personas del círculo de Pedro Sánchez. La Guardia"
+    },
+    {
+      "start": 1611.4,
+      "end": 1613.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Civil, nos hemos enterado ahora, y la Agencia Tributaria,"
+    },
+    {
+      "start": 1613.7,
+      "end": 1616,
+      "speaker": "c02/SPEAKER_02",
+      "text": "personas que hasta hace nada dirigían ese partido"
+    },
+    {
+      "start": 1616,
+      "end": 1618.5,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de una forma criminal, hoy muchos de"
+    },
+    {
+      "start": 1618.5,
+      "end": 1620.2,
+      "speaker": "c02/SPEAKER_02",
+      "text": "ellos están en prisión."
+    },
+    {
+      "start": 1620.2,
+      "end": 1622.5,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Permítanme que les indique lo que es la"
+    },
+    {
+      "start": 1622.5,
+      "end": 1624.9,
+      "speaker": "c02/SPEAKER_02",
+      "text": "palabra criminal, que tiene tres acepciones: una,"
+    },
+    {
+      "start": 1624.9,
+      "end": 1627.1,
+      "speaker": "c02/SPEAKER_02",
+      "text": "delito grave, como parte de la cúpula"
+    },
+    {
+      "start": 1627.1,
+      "end": 1629.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "del PSOE actúa con varios dirigentes que están hoy en"
+    },
+    {
+      "start": 1629.3,
+      "end": 1631.5,
+      "speaker": "c02/SPEAKER_02",
+      "text": "prisión; y dos, que es la más importante"
+    },
+    {
+      "start": 1631.5,
+      "end": 1633.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "y la que se refiere a este pleno: acción indebida"
+    },
+    {
+      "start": 1633.8,
+      "end": 1636.1,
+      "speaker": "c02/SPEAKER_02",
+      "text": "o reprensible. Y en mi opinión,"
+    },
+    {
+      "start": 1636.1,
+      "end": 1638.4,
+      "speaker": "c02/SPEAKER_02",
+      "text": "la segunda acepción es la que responde al punto único"
+    },
+    {
+      "start": 1638.4,
+      "end": 1640.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de este pleno: se ha tratado de forma criminal"
+    },
+    {
+      "start": 1638.4,
+      "end": 1642.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "para los vecinos."
+    },
+    {
+      "start": 1642.8,
+      "end": 1645.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "No estamos ante una cuestión menor ni ante un trámite burocrático,"
+    },
+    {
+      "start": 1645.3,
+      "end": 1647.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "como intentaban explicar. Si algo se ha hecho"
+    },
+    {
+      "start": 1647.6,
+      "end": 1649.9,
+      "speaker": "c02/SPEAKER_02",
+      "text": "mal, hay que asumirlo, para eso está uno en el gobierno."
+    },
+    {
+      "start": 1649.9,
+      "end": 1652.2,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Pedimos que el equipo de gobierno detalle"
+    },
+    {
+      "start": 1652.2,
+      "end": 1654.4,
+      "speaker": "c02/SPEAKER_02",
+      "text": "con absoluta precisión por qué se está prestando"
+    },
+    {
+      "start": 1654.4,
+      "end": 1656.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "actualmente y de forma tan nefasta el servicio"
+    },
+    {
+      "start": 1656.7,
+      "end": 1658.9,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de recogida de basuras, de podas y voluminosos."
+    },
+    {
+      "start": 1658.9,
+      "end": 1661.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Los vecinos deben saber quién y cómo se recogió"
+    },
+    {
+      "start": 1661.3,
+      "end": 1663.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "la basura. Esto de momento prácticamente"
+    },
+    {
+      "start": 1663.3,
+      "end": 1665,
+      "speaker": "c02/SPEAKER_02",
+      "text": "ni se sabe."
+    },
+    {
+      "start": 1665,
+      "end": 1667.4,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Hay una necesidad inmediata: cuando una administración"
+    },
+    {
+      "start": 1667.4,
+      "end": 1669.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "recurre de forma reiterada a la fórmula excepcional,"
+    },
+    {
+      "start": 1669.7,
+      "end": 1672,
+      "speaker": "c02/SPEAKER_02",
+      "text": "como ha pasado con la recogida de basuras, lo"
+    },
+    {
+      "start": 1672,
+      "end": 1674.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "que transmite es improvisación, debilidad política"
+    },
+    {
+      "start": 1674.3,
+      "end": 1676.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "y, en el peor de los casos, desprecio a los"
+    },
+    {
+      "start": 1676.6,
+      "end": 1677.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "ciudadanos."
+    },
+    {
+      "start": 1677.7,
+      "end": 1680.2,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Hoy celebramos este pleno porque la situación de recogida de poda"
+    },
+    {
+      "start": 1680.2,
+      "end": 1682.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "y voluminosos en Riba-roja es el resultado directo"
+    },
+    {
+      "start": 1682.6,
+      "end": 1684.9,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de una gestión política deficiente, desordenada"
+    },
+    {
+      "start": 1684.9,
+      "end": 1687.3,
+      "speaker": "c02/SPEAKER_02",
+      "text": "y profundamente irresponsable. Y conviene decirlo"
+    },
+    {
+      "start": 1687.3,
+      "end": 1689.6,
+      "speaker": "c02/SPEAKER_02",
+      "text": "con claridad: los vecinos no están sufriendo un problema"
+    },
+    {
+      "start": 1689.6,
+      "end": 1691.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "técnico aislado, están sufriendo consecuencias"
+    },
+    {
+      "start": 1691.7,
+      "end": 1693.9,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de un gobierno que ha sido incapaz de anticiparse,"
+    },
+    {
+      "start": 1693.9,
+      "end": 1696.2,
+      "speaker": "c02/SPEAKER_02",
+      "text": "de resolver a tiempo,"
+    },
+    {
+      "start": 1800,
+      "end": 1802.7,
+      "speaker": "c03/SPEAKER_01",
+      "text": "y de dar respuestas serias a un servicio esencial."
+    },
+    {
+      "start": 1802.7,
+      "end": 1807,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Desde el grupo municipal Vox no vamos a participar en el juego de las excusas."
+    },
+    {
+      "start": 1807,
+      "end": 1813.1,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Cuando un Ayuntamiento no consigue garantizar algo tan básico como es la recogida de basuras,"
+    },
+    {
+      "start": 1813.1,
+      "end": 1818,
+      "speaker": "c03/SPEAKER_01",
+      "text": "la falta lo que falta no es un contrato, falta una dirección política real."
+    },
+    {
+      "start": 1818,
+      "end": 1823.3,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Falla la previsión, falla la coordinación y falla sobre todo la responsabilidad."
+    },
+    {
+      "start": 1823.3,
+      "end": 1830.6,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Este pleno extraordinario no debía existir si el equipo de gobierno hubiera gestionado con eficacia, con rigor y por supuesto con sentido común."
+    },
+    {
+      "start": 1830.6,
+      "end": 1837.6,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Pero como no lo han hecho, hoy están obligados a dar explicaciones políticas, no evasivas ni administrativas."
+    },
+    {
+      "start": 1837.6,
+      "end": 1839.3,
+      "speaker": "c03/SPEAKER_01",
+      "text": "La realidad es sencilla:"
+    },
+    {
+      "start": 1839.3,
+      "end": 1844,
+      "speaker": "c03/SPEAKER_01",
+      "text": "han convertido un servicio esencial en un problema permanente para los ciudadanos,"
+    },
+    {
+      "start": 1844,
+      "end": 1848.7,
+      "speaker": "c03/SPEAKER_01",
+      "text": "con una imagen de improvisación que perjudica a vecinos y comercio,"
+    },
+    {
+      "start": 1848.7,
+      "end": 1851.5,
+      "speaker": "c03/SPEAKER_01",
+      "text": "y eso tiene responsables en política."
+    },
+    {
+      "start": 1851.5,
+      "end": 1857,
+      "speaker": "c03/SPEAKER_01",
+      "text": "No se puede esconder la mala gestión detrás de trámites, de subcontratas, de cambio de empresas o de fórmulas excepcionales."
+    },
+    {
+      "start": 1857,
+      "end": 1864.6,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Cuando un gobierno local funciona mal, el primer deber democrático es asumirlo y el siguiente es dimitir."
+    },
+    {
+      "start": 1864.6,
+      "end": 1867.9,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Además, no hablamos de un contexto cualquiera."
+    },
+    {
+      "start": 1867.9,
+      "end": 1872.8,
+      "speaker": "c03/SPEAKER_01",
+      "text": "En España, como he comentado antes, acumulan escándalos, casos de corrupción,"
+    },
+    {
+      "start": 1872.8,
+      "end": 1881.3,
+      "speaker": "c03/SPEAKER_01",
+      "text": "una forma de gobernar marcada por la degeneración institucional, el amiguismo y la pérdida de credibilidad pública."
+    },
+    {
+      "start": 1881.3,
+      "end": 1885.9,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Ese clima político nacional desde luego no les ayuda absolutamente nada"
+    },
+    {
+      "start": 1885.9,
+      "end": 1892.5,
+      "speaker": "c03/SPEAKER_01",
+      "text": "a gobiernos como el del PSOE y con ayudas, por qué no decirlo, de satélites como Compromís y la extrema izquierda radical."
+    },
+    {
+      "start": 1892.5,
+      "end": 1896.6,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Actúan tarde, mal y sin rendir cuentas con claridad."
+    },
+    {
+      "start": 1896.6,
+      "end": 1900.8,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Cuando la corrupción y la mala gestión se normalizan arriba,"
+    },
+    {
+      "start": 1900.8,
+      "end": 1905.4,
+      "speaker": "c03/SPEAKER_01",
+      "text": "en sus dirigentes, lamentablemente acaba contaminando toda la organización."
+    },
+    {
+      "start": 1905.4,
+      "end": 1909.9,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Por eso hoy, desde el grupo municipal Vox Riba-roja de Túria, decimos basta."
+    },
+    {
+      "start": 1909.9,
+      "end": 1913.8,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Basta de improvisación, basta de excusas y basta de despreciar la paciencia de los vecinos."
+    },
+    {
+      "start": 1913.8,
+      "end": 1919.8,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Basta de seguir cargando sobre los ciudadanos el coste de una gestión totalmente incompetente"
+    },
+    {
+      "start": 1919.8,
+      "end": 1925.7,
+      "speaker": "c03/SPEAKER_01",
+      "text": "y de un fanatismo climático que arruina a las personas, a las familias, a los comercios y a nuestra nación."
+    },
+    {
+      "start": 1925.7,
+      "end": 1931.5,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Exigimos que el equipo de gobierno asuma su responsabilidad política por este fracaso, porque lo es."
+    },
+    {
+      "start": 1931.5,
+      "end": 1935.5,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Porque cuando un servicio básico se deteriora hasta este punto,"
+    },
+    {
+      "start": 1935.5,
+      "end": 1939.7,
+      "speaker": "c03/SPEAKER_01",
+      "text": "cuando se encadenan problemas, contratos fallidos y soluciones provisionales,"
+    },
+    {
+      "start": 1939.7,
+      "end": 1941.7,
+      "speaker": "c03/SPEAKER_01",
+      "text": "la conclusión es evidente:"
+    },
+    {
+      "start": 1941.7,
+      "end": 1947.2,
+      "speaker": "c03/SPEAKER_01",
+      "text": "han demostrado que no están capacitados para gestionar con solvencia una cuestión tan sensible y tan importante."
+    },
+    {
+      "start": 1947.2,
+      "end": 1952,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Y si no tienen la valentía de reconocerlo por iniciativa propia, deberán hacerlo hoy ante este pleno y ante los vecinos."
+    },
+    {
+      "start": 1952,
+      "end": 1957,
+      "speaker": "c03/SPEAKER_01",
+      "text": "La dignidad institucional no consiste en resistir a cualquier precio, como está haciendo el señor presidente del Gobierno Pedro Sánchez,"
+    },
+    {
+      "start": 1957,
+      "end": 1962.9,
+      "speaker": "c03/SPEAKER_01",
+      "text": "sino en saber hacerse a un lado cuando se ha perdido la confianza y se ha deteriorado de tal manera un servicio público."
+    },
+    {
+      "start": 1962.9,
+      "end": 1967.6,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Riba-roja necesita un gobierno que resuelva problemas, no que los cree ni los multiplique."
+    },
+    {
+      "start": 1967.6,
+      "end": 1971.7,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Necesita seriedad, responsabilidad y respeto a los vecinos."
+    },
+    {
+      "start": 1971.7,
+      "end": 1976.3,
+      "speaker": "c03/SPEAKER_01",
+      "text": "Y hoy lamentablemente el equipo de gobierno no está dando ninguna de esas tres cosas. Muchas gracias."
+    },
+    {
+      "start": 1987.8,
+      "end": 1991.2,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Més paraules? Compromís, Rafa."
+    },
+    {
+      "start": 1992,
+      "end": 1994.2,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Bon dia, moltes gràcies."
+    },
+    {
+      "start": 1994.2,
+      "end": 2000.7,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Bueno, en primer lloc, com hem parlat de lo que estem parlant, la recollida de residus, la poda i els voluminosos són serveis essencials"
+    },
+    {
+      "start": 2000.7,
+      "end": 2007.2,
+      "speaker": "c03/SPEAKER_03",
+      "text": "i de fet són un servei que probablement siguen el servei que més es veu, no? I per tant el veí o la veïna més pot veure"
+    },
+    {
+      "start": 2007.2,
+      "end": 2014.3,
+      "speaker": "c03/SPEAKER_03",
+      "text": "i quan no està funcionant bé, pos més criticat és. De fet, lo que estem trobant és que hi ha diferents queixes veïnals i això és una realitat"
+    },
+    {
+      "start": 2014.3,
+      "end": 2022,
+      "speaker": "c03/SPEAKER_03",
+      "text": "i per tant hem de parlar-la, hem d'abordar-la i hem de donar-li este, o siga, el espai. És veritat que amb propostes."
+    },
+    {
+      "start": 2022,
+      "end": 2029,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Durant estos últims mesos lo que hem viscut és que el servei de recollida de residus no ha funcionat."
+    },
+    {
+      "start": 2029,
+      "end": 2034.3,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Ha sigut, és veritat, un problema amb l'empresa adjudicatària"
+    },
+    {
+      "start": 2034.3,
+      "end": 2038.4,
+      "speaker": "c03/SPEAKER_03",
+      "text": "i sí també és veritat que l'Ajuntament va donar resposta a esta realitat."
+    },
+    {
+      "start": 2038.4,
+      "end": 2044.3,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Actualment tenim un contracte d'emergència amb la segona empresa que va quedar, FCC,"
+    },
+    {
+      "start": 2044.3,
+      "end": 2050.7,
+      "speaker": "c03/SPEAKER_03",
+      "text": "però també és veritat que el servei no està funcionant de la manera correcta. Trobem també el tema del poema dels contenidors"
+    },
+    {
+      "start": 2050.7,
+      "end": 2056.4,
+      "speaker": "c03/SPEAKER_03",
+      "text": "i trobem que bueno, pos que hi ha basura i que és una realitat que es veu i que totes i tots sabem."
+    },
+    {
+      "start": 2056.4,
+      "end": 2063.8,
+      "speaker": "c03/SPEAKER_03",
+      "text": "En este sentit, la meua intervenció es basa en intentar aclarir diferents qüestions i poder, bueno, pos resoldre"
+    },
+    {
+      "start": 2063.8,
+      "end": 2070.8,
+      "speaker": "c03/SPEAKER_03",
+      "text": "dubtes i també que la ciutadania tinga, o per lo menys servisca este ple per aclarir diferents qüestions, per lo menys"
+    },
+    {
+      "start": 2070.8,
+      "end": 2077.5,
+      "speaker": "c03/SPEAKER_03",
+      "text": "ja que no es vota, no? Sí que tinguam qüestions que se puguen aclarir."
+    },
+    {
+      "start": 2077.5,
+      "end": 2084.1,
+      "speaker": "c03/SPEAKER_03",
+      "text": "En primer lloc, actualment hi ha un contracte d'emergència amb la segona empresa que va quedar en esta licitació i és un contracte d'una duració d'un any,"
+    },
+    {
+      "start": 2084.1,
+      "end": 2090.4,
+      "speaker": "c03/SPEAKER_03",
+      "text": "però crec que sí que és important parlar de la nova licitació, perquè sincerament pense que esta nova licitació lo que farà"
+    },
+    {
+      "start": 2090.4,
+      "end": 2096.7,
+      "speaker": "c03/SPEAKER_03",
+      "text": "és, bueno, que la empresa siga responsable i que assumisca, no? A lo que es presenta,"
+    },
+    {
+      "start": 2096.7,
+      "end": 2103.8,
+      "speaker": "c03/SPEAKER_03",
+      "text": "però que tinga un servei molt molt més regular i amb molta més solvència i que solucione el problema. Per tant, crec que és important, u,"
+    },
+    {
+      "start": 2103.8,
+      "end": 2109.8,
+      "speaker": "c03/SPEAKER_03",
+      "text": "que eixa nova licitació, bueno, pos una calendarització de quan va a estar i que siga una realitat,"
+    },
+    {
+      "start": 2109.8,
+      "end": 2114.9,
+      "speaker": "c03/SPEAKER_03",
+      "text": "perquè jo crec que lo important seria que quan acabe este contracte d'emergència, la nova licitació estiga preparada"
+    },
+    {
+      "start": 2114.9,
+      "end": 2119.4,
+      "speaker": "c03/SPEAKER_03",
+      "text": "per a que no se tinga que allargar este contracte d'emergència."
+    },
+    {
+      "start": 2119.4,
+      "end": 2125.2,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Dins òbviament de la part administrativa d'un ajuntament, etcètera, però crec que això és molt important."
+    },
+    {
+      "start": 2125.2,
+      "end": 2127.9,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Dos, els nous contenidors."
+    },
+    {
+      "start": 2127.9,
+      "end": 2133.6,
+      "speaker": "c03/SPEAKER_03",
+      "text": "En el propi informe municipal indica que existeix una memòria justificativa,"
+    },
+    {
+      "start": 2133.6,
+      "end": 2139.4,
+      "speaker": "c03/SPEAKER_03",
+      "text": "però encara falta eixa consignació pressupostària, no? Per a estos nous contenidors."
+    },
+    {
+      "start": 2139.4,
+      "end": 2144.7,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Per tant, si es va assumir des de l'Ajuntament esta compra o esta inversió,"
+    },
+    {
+      "start": 2144.7,
+      "end": 2150.5,
+      "speaker": "c03/SPEAKER_03",
+      "text": "saber de on, eixa inversió de on va a estar, com se va a fer, com se va a pagar"
+    },
+    {
+      "start": 2150.5,
+      "end": 2157.2,
+      "speaker": "c03/SPEAKER_03",
+      "text": "i sobretot també, en eixa nova licitació que se va a fer, entenc entenem que s'ha de reduir eixa eixa inversió que se va a fer en estos contenidors que anem a comprar nous"
+    },
+    {
+      "start": 2157.2,
+      "end": 2162.4,
+      "speaker": "c03/SPEAKER_03",
+      "text": "perquè va a canviar eixa nova licitació, per tant aclarir estes dues qüestions"
+    },
+    {
+      "start": 2162.4,
+      "end": 2168.5,
+      "speaker": "c03/SPEAKER_03",
+      "text": "i quan es va a fer la compra i la nova licitació. I per altra banda, el tema de la taxa de residus."
+    },
+    {
+      "start": 2168.5,
+      "end": 2173.8,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Lo que trobem és que en el informe es parla de que"
+    },
+    {
+      "start": 2173.8,
+      "end": 2179.8,
+      "speaker": "c03/SPEAKER_03",
+      "text": "en l'informe de Tresoreria que confirma que sí que existeix una voluntat d'estudiar una possible compensació o devolució"
+    },
+    {
+      "start": 2179.8,
+      "end": 2185,
+      "speaker": "c03/SPEAKER_03",
+      "text": "de la taxa per les deficiències del servei i fins i tot assenyala que es podria existir cobertura legal"
+    },
+    {
+      "start": 2185,
+      "end": 2189.9,
+      "speaker": "c03/SPEAKER_03",
+      "text": "si s'acredita, no? Però també és veritat que indica l'informe que abans de de de que això"
+    },
+    {
+      "start": 2189.9,
+      "end": 2196.1,
+      "speaker": "c03/SPEAKER_03",
+      "text": "pugues ser una realitat fa falta un informe tècnic que determine exactament quins serveis són els que no s'han prestat i que tot estiga molt ben tancat per a que se puga fer."
+    },
+    {
+      "start": 2196.1,
+      "end": 2202.1,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Per tant, crec que també és important, bueno, ser clars perquè, claro, no fer un falses il·lusions"
+    },
+    {
+      "start": 2202.1,
+      "end": 2207.9,
+      "speaker": "c03/SPEAKER_03",
+      "text": "també als veïns i les veïnes per a que tot estiga tancat i que no siga se va a reduir o no, perquè"
+    },
+    {
+      "start": 2207.9,
+      "end": 2213.2,
+      "speaker": "c03/SPEAKER_03",
+      "text": "de fet té que tindre un informe tècnic i tot ha de estar ben avalat."
+    },
+    {
+      "start": 2213.2,
+      "end": 2217.6,
+      "speaker": "c03/SPEAKER_03",
+      "text": "Per tant, crec que és important, bueno, hui"
+    },
+    {
+      "start": 2217.6,
+      "end": 2223.8,
+      "speaker": "c03/SPEAKER_03",
+      "text": "aclarir estes tres qüestions: u, quan es va a fer la nova licitació per a tindre un servei com el que tots i totes volem;"
+    },
+    {
+      "start": 2223.8,
+      "end": 2228.5,
+      "speaker": "c03/SPEAKER_03",
+      "text": "dos, de on van a eixir els diners per a pagar els nous contenidors; tres, si se va a reduir de eixa nova licitació la compra de contenidors i quatre,"
+    },
+    {
+      "start": 2228.5,
+      "end": 2239.1,
+      "speaker": "c03/SPEAKER_03",
+      "text": "calendarització per a fer eixos informes tècnics per a que siga una realitat que la taxa del dos mil vint-i-cinc i vint-i-sis es puga reduir. Gràcies."
+    },
+    {
+      "start": 2240.1,
+      "end": 2243,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Gràcies, Compromís. Rafa."
+    },
+    {
+      "start": 2245.6,
+      "end": 2248.9,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Gràcies, senyor alcalde. Bon dia a totes i a tots."
+    },
+    {
+      "start": 2248.9,
+      "end": 2251.7,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Uf. Tela."
+    },
+    {
+      "start": 2251.7,
+      "end": 2254.4,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Hui és divendres, tretze de juliol."
+    },
+    {
+      "start": 2254.4,
+      "end": 2259.7,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Tenim un ple extraordinari que, la veritat,"
+    },
+    {
+      "start": 2259.7,
+      "end": 2262.6,
+      "speaker": "c03/SPEAKER_04",
+      "text": "a mi, pues,"
+    },
+    {
+      "start": 2262.6,
+      "end": 2268.2,
+      "speaker": "c03/SPEAKER_04",
+      "text": "tinc sensacions contraïda, contraïdes, no?"
+    },
+    {
+      "start": 2268.2,
+      "end": 2274.7,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Jo entenc que demanar un ple extraordinari per a control i fiscalització"
+    },
+    {
+      "start": 2274.7,
+      "end": 2278.4,
+      "speaker": "c03/SPEAKER_04",
+      "text": "al equip de govern seria lo més normal,"
+    },
+    {
+      "start": 2278.4,
+      "end": 2284.7,
+      "speaker": "c03/SPEAKER_04",
+      "text": "però demanar un ple extraordinari per a un punt com este, que és la recollida"
+    },
+    {
+      "start": 2284.7,
+      "end": 2289.1,
+      "speaker": "c03/SPEAKER_04",
+      "text": "de residus sòlids, o siga, la taxa de de basura,"
+    },
+    {
+      "start": 2289.1,
+      "end": 2294.6,
+      "speaker": "c03/SPEAKER_04",
+      "text": "la veritat, tenint un ple el proper dilluns, un ple ordinari,"
+    },
+    {
+      "start": 2294.6,
+      "end": 2299.7,
+      "speaker": "c03/SPEAKER_04",
+      "text": "pues se podia haver portat una moció per a que se donaren les explicacions pertinents."
+    },
+    {
+      "start": 2299.7,
+      "end": 2302.8,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Dita això,"
+    },
+    {
+      "start": 2302.8,
+      "end": 2307.9,
+      "speaker": "c03/SPEAKER_04",
+      "text": "vaig a intentar contestar algunes afirmacions que se han fet en este ple per part"
+    },
+    {
+      "start": 2307.9,
+      "end": 2312.6,
+      "speaker": "c03/SPEAKER_04",
+      "text": "dels distints portaveus dels grups municipals."
+    },
+    {
+      "start": 2312.6,
+      "end": 2315.6,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Jo pense que,"
+    },
+    {
+      "start": 2315.6,
+      "end": 2320.4,
+      "speaker": "c03/SPEAKER_04",
+      "text": "per a que la gent sàpiga la situació que tenim en la recollida de de basura,"
+    },
+    {
+      "start": 2320.4,
+      "end": 2324.7,
+      "speaker": "c03/SPEAKER_04",
+      "text": "crec que hem de saber d'on venim."
+    },
+    {
+      "start": 2324.7,
+      "end": 2328.2,
+      "speaker": "c03/SPEAKER_04",
+      "text": "I venim d'un contracte que,"
+    },
+    {
+      "start": 2328.2,
+      "end": 2333.9,
+      "speaker": "c03/SPEAKER_04",
+      "text": "a banda d'estar molts d'anys i estar ja pràcticament obsolet,"
+    },
+    {
+      "start": 2333.9,
+      "end": 2338,
+      "speaker": "c03/SPEAKER_04",
+      "text": "necessitàvem millorar i tots ho sabíem."
+    },
+    {
+      "start": 2338,
+      "end": 2342.4,
+      "speaker": "c03/SPEAKER_04",
+      "text": "I d'ahí que se fera el nou contracte."
+    },
+    {
+      "start": 2342.4,
+      "end": 2347.4,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Eixe contracte m'agradaria dir-li a tots els veïns i veïnes"
+    },
+    {
+      "start": 2347.4,
+      "end": 2350.9,
+      "speaker": "c03/SPEAKER_04",
+      "text": "que en este Ajuntament tenim una comissió de contractació,"
+    },
+    {
+      "start": 2350.9,
+      "end": 2355.2,
+      "speaker": "c03/SPEAKER_04",
+      "text": "una comissió de contractació on estan representats"
+    },
+    {
+      "start": 2355.2,
+      "end": 2358,
+      "speaker": "c03/SPEAKER_04",
+      "text": "tots els partits que componen este ple:"
+    },
+    {
+      "start": 2358,
+      "end": 2361.4,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Partido Popular, Vox,"
+    },
+    {
+      "start": 2361.4,
+      "end": 2365.4,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Esquerra Unida Unides Podem,"
+    },
+    {
+      "start": 2365.4,
+      "end": 2370,
+      "speaker": "c03/SPEAKER_04",
+      "text": "el Partit Socialista i com no, Compromís."
+    },
+    {
+      "start": 2370,
+      "end": 2373,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Eixe contracte..."
+    },
+    {
+      "start": 2400,
+      "end": 2405.3,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Que el contracte nou de basura ha passat per eixa comissió abans que per el per els plens."
+    },
+    {
+      "start": 2405.3,
+      "end": 2418,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Ha passat per plens, per comissió de contractació. Ah, n'hi ha hagut diferències entre els membres, però eh en els plens se vota i la majoria decidix. Estem en un estat democràtic."
+    },
+    {
+      "start": 2418,
+      "end": 2429.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "I això pense que alguns no ho entenen. Pero en fi, eh mentre tinguem democràcia seguirem fent les coses com les estem fent."
+    },
+    {
+      "start": 2429.8,
+      "end": 2444.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Volguera comentar que este nou contracte, val?, tenia una particularitat per a almenys per al grup municipal de Compromís una particularitat molt positiva i era"
+    },
+    {
+      "start": 2444.5,
+      "end": 2454,
+      "speaker": "c04/SPEAKER_01",
+      "text": "que a la vegada que es feia este contracte se feia un contracte per a auditar el servici de la recollida de basura."
+    },
+    {
+      "start": 2454,
+      "end": 2468.3,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Un contracte que tots en la comissió de contractació vàrem creure que era idoni i que a la vista de tot lo que ha ocorregut ha servit per a que l'Ajuntament de Riba-roja tinguera ferramentes per a poder rescindir"
+    },
+    {
+      "start": 2468.3,
+      "end": 2477,
+      "speaker": "c04/SPEAKER_01",
+      "text": "el contracte amb l'empresa licitadora que no estava complint."
+    },
+    {
+      "start": 2477,
+      "end": 2489.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "A banda del informe tècnic del responsable del contracte, Felipe García, que ha crec que ha sigut mm determinant."
+    },
+    {
+      "start": 2489.2,
+      "end": 2503.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Jo eh m'agradaria explicar un poc als veïns i veïnes que com ha dit la portaveu del Partit Socialista la administració pública funciona a un altre ritme i en unes altres circumstàncies."
+    },
+    {
+      "start": 2503.5,
+      "end": 2517.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Jo, com tots i totes sabeu, tinc una empresa, sóc autònom, hui hauria d'estar treballant. Ahir podia haver estat eh mirant el partit d'Espanya, però eh em vaig tindre que llegir les sis-centes seixanta-cinc fulles del del informe"
+    },
+    {
+      "start": 2517.8,
+      "end": 2529.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "o del expedient que que anava per a per a este ple, però bueno, almenys escoltava com celebraven els gols en la plaça."
+    },
+    {
+      "start": 2529.5,
+      "end": 2541.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "En fi, eh la administració pública funciona de diferent forma. Jo en el meu negoci si una cosa no em funciona la canvie automàticament. Si jo demane un servici extern i no em complix busque un altre."
+    },
+    {
+      "start": 2541.2,
+      "end": 2553.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Pero en la administració no passa això. La administració té uns temps i unes condicions totalment diferents."
+    },
+    {
+      "start": 2553.2,
+      "end": 2565.7,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Per a rescindir el contracte, tots i totes sabem, almenys els que estem en esta corporació, tots els passos que han que s'han de seguir."
+    },
+    {
+      "start": 2565.7,
+      "end": 2571.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Informes jurídics, informes tècnics,"
+    },
+    {
+      "start": 2571.8,
+      "end": 2584.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "i així i tot, així i tot, de vegades eh s'allarguen en el temps. I me puc remitir al contracte de de l'aigua."
+    },
+    {
+      "start": 2584.8,
+      "end": 2597.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Que portem anys i anys i fins ara no hem tingut una resolució, perquè les empreses al final pues com volen emportar-se el gat a l'aigua"
+    },
+    {
+      "start": 2597.8,
+      "end": 2611.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "pues impugnen els contractes, eh ho denuncien i entrem en un procés que es dilata en el temps."
+    },
+    {
+      "start": 2611.2,
+      "end": 2623.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "No obstant això, eh des del grup municipal de Compromís reconeguem que el servici de prestació de recollida de basura, la meitat és que no està funcionant"
+    },
+    {
+      "start": 2623.8,
+      "end": 2633,
+      "speaker": "c04/SPEAKER_01",
+      "text": "com en principi se creia que anava a funcionar, i més donat el contracte que s'havia realitzat."
+    },
+    {
+      "start": 2633,
+      "end": 2646.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "És cert que els primers mesos o el primer mes tinguérem unes deficiències molt importants i això va portar a la eh cancel·lació del del contracte amb l'empresa adjudicatària,"
+    },
+    {
+      "start": 2646.2,
+      "end": 2658.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "se féu un contracte d'emergència amb la segona empresa que havia quedat en la licitació per a poder subsanar, però claro,"
+    },
+    {
+      "start": 2658.8,
+      "end": 2668.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "eh el tema està en què eixa empresa eh té que funcionar lo millor possible."
+    },
+    {
+      "start": 2668.2,
+      "end": 2681,
+      "speaker": "c04/SPEAKER_01",
+      "text": "És cert que n'hi han contenidors que estan destrossats, jo que visc en el centre del del poble eh al voltant de de on visc estan tots destrossats."
+    },
+    {
+      "start": 2681,
+      "end": 2694,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Parlant amb membres de l'equip de govern m'han dit que que van a fer la compra dels contenidors en recursos propis, supose que explicaran ara de quina forma ho van a fer."
+    },
+    {
+      "start": 2694,
+      "end": 2703.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Pero bueno, eh és lo que tenim. Jo com a veí eh puc estar cabrejat com funciona com funciona el servici de recollida de basura,"
+    },
+    {
+      "start": 2703.8,
+      "end": 2718.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "però entenc que com a membre d'esta corporació i sabedor de tots els passos que s'han fet en este procés, pues he de dir que mm no no és normal,"
+    },
+    {
+      "start": 2718.8,
+      "end": 2732.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "però mm tenim lo que tenim, ens ha tocat eh patir un una empresa que no ha que no ha funcionat i això ha vengut eh donat que les demés"
+    },
+    {
+      "start": 2732.2,
+      "end": 2744.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "la segona tinga que accedir a un contracte d'emergència per a poder solucionar-ho, perquè entre altres coses eh no m'imagine a l'equip de govern recollint la basura tots els dies."
+    },
+    {
+      "start": 2744.2,
+      "end": 2746,
+      "speaker": "c04/SPEAKER_01",
+      "text": "En fi."
+    },
+    {
+      "start": 2746,
+      "end": 2756,
+      "speaker": "c04/SPEAKER_01",
+      "text": "A al portaveu de Vox he de dir-li que la seua intervenció la veritat és que a banda de lamentable, per a mi, eh?, és una opinió pròpia,"
+    },
+    {
+      "start": 2756,
+      "end": 2767,
+      "speaker": "c04/SPEAKER_01",
+      "text": "eh pues bueno, és la que vostés estan fent en tots els llocs on estan representats. Demanar la dimissió de l'equip de govern, a demanar la dimissió de tots per per perquè no han actuat correctament."
+    },
+    {
+      "start": 2767,
+      "end": 2781.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Jo això de no actuar correctament quan en un termini rècord s'ha pogut concloure el contracte que n'hi havia en la empresa que es quedà la licitació pues la veritat és que no sé fins a quin punt n'hi han opinions diferencials,"
+    },
+    {
+      "start": 2781.8,
+      "end": 2787,
+      "speaker": "c04/SPEAKER_01",
+      "text": "fins a quin punt pot ser normal."
+    },
+    {
+      "start": 2787,
+      "end": 2800,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Pero bueno, vostés eh lo únic que fan en el seu discurs és eh moscavar la democràcia en este país, eh atxaquen els problemes de de les agrupacions polítiques"
+    },
+    {
+      "start": 2800,
+      "end": 2812.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "en la falta de de transparència i que i al final eixe missatge que està calant en la gent és que la democràcia no servix per a res, i és un missatge molt perillós."
+    },
+    {
+      "start": 2812.5,
+      "end": 2825.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "I jo des d'ací m'agradaria que mm pues se replantejaren eixe tipo de discurs que no fan només que crear odi entre tots i totes."
+    },
+    {
+      "start": 2825.2,
+      "end": 2828.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Després seguiré, gràcies."
+    },
+    {
+      "start": 2881,
+      "end": 2888.5,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Té més paraules. Seua intervenció. Ja ajustem els temps. En tenim la primera que cal que ho haja considerat."
+    },
+    {
+      "start": 2888.5,
+      "end": 2897,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Gràcies, senyor alcalde. Vaig a ajustar-me als temps, però la senyora portaveu del PSOE ha parlat sis minuts més que jo i el senyor Rafa Compromís cinc minuts més que jo."
+    },
+    {
+      "start": 2897,
+      "end": 2907,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Havent vingut a este pleno a parlar de la basura i si te resta, si estàs enojado o enfadada por tu salud, relájate. ¿Sabes?"
+    },
+    {
+      "start": 2907,
+      "end": 2917,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Porque yo traslado la voz del pueblo, la preocupación y la falta de información que tienen los vecinos. Y no solo el Partido Popular,"
+    },
+    {
+      "start": 2917,
+      "end": 2927,
+      "speaker": "c04/SPEAKER_02",
+      "text": "porque Esquerra Unida Podem también ha hablado que desconoce muchos puntos, porque Vox ha hablado que desconoce muchos puntos, porque ustedes nos dan la información que nos dan"
+    },
+    {
+      "start": 2927,
+      "end": 2937,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y gracias a este pleno nosotros tenemos más información hoy que hace una semana. Gracias a este pleno hoy tenemos más información que hace una semana y eso es así."
+    },
+    {
+      "start": 2937,
+      "end": 2947,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Ya que tú te hacías una cronología de los actos te voy a decir: en el pleno del veintitrés de diciembre, que es cuando se inicia todo esto, bueno antes con el comunicado del señor alcalde,"
+    },
+    {
+      "start": 2947,
+      "end": 2955,
+      "speaker": "c04/SPEAKER_02",
+      "text": "afirmaba que se estaban poniendo había se estaban teniendo problemas con la empresa Garbialdi."
+    },
+    {
+      "start": 2955,
+      "end": 2965,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Siempre os habéis quejado de que el contrato antiguo, el firmado por el antiguo gobierno del Partido Popular, que estaba catorce años, estaba caduco y había que mejorarlo, por supuesto."
+    },
+    {
+      "start": 2965,
+      "end": 2975,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Y siempre hemos afirmado desde el Partido Popular que si quince años después no vamos a firmar un contrato un servicio que mejore el antiguo, ¿para qué? ¿Para qué firmarlo?"
+    },
+    {
+      "start": 2975,
+      "end": 2986,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Ha estado catorce años también por falta de planificación y falta de gestión del equipo de gobierno, porque el contrato del PP finalizaba en el año dos mil veintiuno, a todos los vecinos,"
+    },
+    {
+      "start": 2986,
+      "end": 2998,
+      "speaker": "c04/SPEAKER_02",
+      "text": "en el año dos mil veintiuno, y fue prorrogado por ustedes el veintidós, el veintitrés, el veintiquatro, hasta diciembre del veinticinco. Cuatro años de prórroga hecha por ustedes."
+    }
+  ],
+  "rows": [
+    {
+      "label": "c01/SPEAKER_03",
+      "bloc": "PSOE",
+      "slug": "teresa-pozuelo-martin",
+      "heardAs": "Teresa",
+      "evidence": [
+        {
+          "spokenBy": "c01/SPEAKER_02",
+          "at": 854.5,
+          "quote": "Teresa, grup socialista",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c03/SPEAKER_01",
+      "bloc": "VOX",
+      "slug": "jose-luis-fernandez-santamaria",
+      "heardAs": "portavoz",
+      "evidence": [
+        {
+          "spokenBy": "c03/SPEAKER_01",
+          "at": 1907,
+          "quote": "desde el grupo municipal Vox Riba-roja de Túria decimos basta",
+          "relation": "back-reference"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c03/SPEAKER_03",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": "portavoz",
+      "evidence": [
+        {
+          "spokenBy": "c03/SPEAKER_02",
+          "at": 1991,
+          "quote": "Compromís, Rafa.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    }
+  ],
+  "rejected": [
+    {
+      "label": "c01/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c01/SPEAKER_02",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 254.5s is followed by SPEAKER_03"
+    },
+    {
+      "label": "c03/SPEAKER_02",
+      "reason": "unresolvable",
+      "detail": "heard \"alcalde\" matches nobody"
+    },
+    {
+      "label": "c03/SPEAKER_04",
+      "reason": "ambiguous",
+      "detail": "heard \"Rafa\" fits 2: Rafael Gómez Sánchez, Rafael Folgado Navarro"
+    },
+    {
+      "label": "c04/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "heard \"alcalde\" matches nobody"
+    },
+    {
+      "label": "c04/SPEAKER_02",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    }
+  ],
+  "stats": {
+    "chunksExpected": 11,
+    "chunksTranscribed": 4,
+    "failedChunks": [
+      {
+        "chunk": 0,
+        "why": "covered 20% (floor 85%)",
+        "attempts": 1,
+        "givenUpUnder": {
+          "prompt": "speaker-map-v2",
+          "floor": 0.85,
+          "thinking": "low"
+        }
+      },
+      {
+        "chunk": 5,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 6,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 7,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 8,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 9,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 10,
+        "why": "never attempted (call budget spent; resumes next run)"
+      }
+    ],
+    "labelsSeen": 13,
+    "rowsAccepted": 3,
+    "rowsRejected": 6,
+    "rejectedBy": {
+      "unresolvable": 4,
+      "relation-contradicted": 1,
+      "ambiguous": 1
+    },
+    "attemptedThisRun": 5,
+    "apiCalls": 8,
+    "coverage": 0.43924316748423237
+  }
+}
