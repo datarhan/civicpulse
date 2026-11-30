@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-11-29T13:54:40.192Z",
+  "generatedAt": "2026-11-30T16:13:59.275Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
     "listEndpoint": "https://ribaocupacio.portalemp.com/ofertas.html?acc=tableData"
   },
   "stats": {
-    "total": 49,
-    "openTotal": 49,
-    "inRibaRoja": 36,
-    "closingSoon": 5,
-    "withDetail": 49,
+    "total": 46,
+    "openTotal": 46,
+    "inRibaRoja": 34,
+    "closingSoon": 4,
+    "withDetail": 46,
     "byMonth": {
       "2026-11": 18,
-      "2026-10": 27,
-      "2026-09": 3,
+      "2026-10": 26,
+      "2026-09": 1,
       "2026-05": 1
     }
   },
@@ -2386,96 +2386,6 @@
       }
     },
     {
-      "id": "2553",
-      "fo": 2553,
-      "codigo": "2026/00251",
-      "titulo": "Pinche de cocina",
-      "publishedAt": "2026-10-27",
-      "deadline": "2026-12-27",
-      "location": "San Antonio de Benagéber (Valencia)",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2553",
-      "inRibaRoja": false,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00251"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Pinche de cocina"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Sustitución de licencia de un mes de duración desde el 17/12/26, jornada completa, turno partido."
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "ACTIVIDADES SANITARIAS Y DE SERVICIOS SOCIALES"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO DE RELEVO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "Ayudantes no titulados"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: San Antonio de Benagéber, Provincia: Valencia, CP: 46184"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno partido"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "Jornada partida"
-          },
-          {
-            "label": "Horario",
-            "value": "Mañanas de 09:30 A 15:00 H. Tardes de 19:00 A 21:30 H."
-          },
-          {
-            "label": "Salario",
-            "value": "1.331 € BRUTO MES"
-          },
-          {
-            "label": "Funciones",
-            "value": "LIMPIEZA DE COCINA Y DE OFFICE, Y AYUDA A LA COCINERA EN LA ELABORACIÓN DE LOS MENÚS"
-          }
-        ],
-        "tipoContrato": "CONTRATO DE RELEVO",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "1",
-        "categoria": "Ayudantes no titulados",
-        "observaciones": "Sustitución de licencia de un mes de duración desde el 17/12/26, jornada completa, turno partido.",
-        "municipio": "San Antonio de Benagéber",
-        "provincia": "Valencia",
-        "cp": "46184",
-        "jornada": "Completa Turnos: Turno partido",
-        "horario": "Mañanas de 09:30 A 15:00 H. Tardes de 19:00 A 21:30 H.",
-        "salario": "1.331 € BRUTO MES",
-        "funciones": "LIMPIEZA DE COCINA Y DE OFFICE, Y AYUDA A LA COCINERA EN LA ELABORACIÓN DE LOS MENÚS",
-        "ocupaciones": [
-          {
-            "nombre": "PINCHES DE COCINA"
-          }
-        ]
-      }
-    },
-    {
       "id": "2552",
       "fo": 2552,
       "codigo": "2026/00250",
@@ -3665,144 +3575,6 @@
         "jornada": "Completa",
         "horario": "De lunes a jueves de 8:30-14:00 y 15:30-18:30 Los viernes de 7:00-15:00",
         "salario": "SEGUN CONVENIO",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2543",
-      "fo": 2543,
-      "codigo": "2026/00242",
-      "titulo": "Cosedor/a",
-      "publishedAt": "2026-09-29",
-      "deadline": "2026-11-29",
-      "location": "Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2543",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00242"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Cosedor/a"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO A TIEMPO PARCIAL"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno mañana"
-          },
-          {
-            "label": "Horario",
-            "value": "Lunes a Viernes 06:00h a 14:15h Lunes a Jueves y Viernes 06:00h a 14:00h"
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "- Manejo de máquinas de costura triple arrastre. - Manipulación de piezas grandes de telas duras y pesadas, para ponerlas en las máquina y coserla."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO A TIEMPO PARCIAL",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "1",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa Turnos: Turno mañana",
-        "horario": "Lunes a Viernes 06:00h a 14:15h Lunes a Jueves y Viernes 06:00h a 14:00h",
-        "salario": "Según convenio",
-        "funciones": "- Manejo de máquinas de costura triple arrastre. - Manipulación de piezas grandes de telas duras y pesadas, para ponerlas en las máquina y coserla.",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2542",
-      "fo": 2542,
-      "codigo": "2026/00240",
-      "titulo": "Personal de limpieza",
-      "publishedAt": "2026-09-29",
-      "deadline": "2026-11-29",
-      "location": "Pobla Vallbona, Líria, Villamarchante, Torrente, Parque Tecnológico Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2542",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00240"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Personal de limpieza"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Personal de limpieza para Comunidades de vecinos y Casas particulares Requiere vehículo propio"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "2"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Pobla Vallbona, Líria, Villamarchante, Torrente, Parque Tecnológico, Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Horario",
-            "value": "15 horas semanales con posibilidad de media jornada"
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "2",
-        "observaciones": "Personal de limpieza para Comunidades de vecinos y Casas particulares Requiere vehículo propio",
-        "horario": "15 horas semanales con posibilidad de media jornada",
-        "salario": "Según convenio",
         "vehiculo": "Sí",
         "ocupaciones": []
       }

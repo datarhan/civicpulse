@@ -1,22 +1,25 @@
 {
-  "generatedAt": "2026-11-30T14:47:28.986Z",
+  "generatedAt": "2026-11-30T16:16:49.983Z",
   "clusters": [
     {
-      "clusterId": "6z1o74",
+      "clusterId": "1fjk2rc",
       "articleIds": [
-        "139t7yw",
-        "byu0fc",
-        "es76b4"
+        "1ilkqcw",
+        "44du5s",
+        "51kznk",
+        "6ag2pr",
+        "7x2o0w"
       ],
       "outlets": [
-        "Levante-EMV",
-        "Valencia Plaza"
+        "ABC",
+        "El Periódico de Aquí",
+        "LaSexta",
+        "Las Provincias",
+        "Levante-EMV"
       ],
-      "fuentesOficiales": [
-        "Ayuntamiento de Riba-roja de Túria"
-      ],
-      "earliestDate": "2026-11-27T10:21:14.000Z",
-      "latestDate": "2026-11-27T12:24:02.000Z",
+      "fuentesOficiales": [],
+      "earliestDate": "2026-11-29T16:30:00.000Z",
+      "latestDate": "2026-11-30T11:36:17.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -28,12 +31,12 @@
   ],
   "stats": {
     "totalClusters": 1,
-    "triangulated3Plus": 0
+    "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "6dcaeb5cedf2",
+    "plenos-agendas.json": "11054172a7fe",
     "press-claims-verified.json": "10e308fc2880",
-    "press.json": "58768ddc131c",
+    "press.json": "41017799862e",
     "promises.json": "78479b1377ce"
   }
 }

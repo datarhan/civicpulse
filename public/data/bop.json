@@ -1,18 +1,28 @@
 {
-  "generatedAt": "2026-11-29T13:42:41.386Z",
+  "generatedAt": "2026-11-30T16:02:45.273Z",
   "source": {
     "name": "Boletín Oficial de la Provincia de València",
     "home": "https://bop.dival.es/bop/",
     "note": "Last 30 days · anuncios del Ayuntamiento de Riba-roja de Túria"
   },
   "stats": {
-    "total": 6,
-    "daysCovered": 20,
+    "total": 7,
+    "daysCovered": 21,
     "daysRequested": 30,
     "fetchFailures": 0,
-    "latestDate": "2026-11-27"
+    "latestDate": "2026-11-30"
   },
   "anuncios": [
+    {
+      "id": "6138edc558a2",
+      "regNumber": "2026/14467",
+      "title": "Anuncio del Ayuntamiento de Riba-roja de Túria sobre las bases y la convocatoria de subvenciones destinadas al fomento del asociacionismo vecinal, en régimen de concurrencia competitiva, ejercicio 2026. Identificador BDNS: 942754",
+      "entity": "Ayuntamiento de Riba-roja de Túria",
+      "date": "2026-11-30",
+      "bulletinDate": "30/11/2026",
+      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F14467",
+      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=30%2F11%2F2026"
+    },
     {
       "id": "bfc970c3df09",
       "regNumber": "2026/14499",
