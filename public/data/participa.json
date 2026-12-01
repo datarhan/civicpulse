@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T16:02:52.244Z",
+  "generatedAt": "2026-12-01T23:04:03.042Z",
   "source": {
     "posts": "https://participa.ribarroja.es/wp-json/wp/v2/posts?per_page=100&_fields=id,date,title,link,excerpt,content,categories,slug,status",
     "categories": "https://participa.ribarroja.es/wp-json/wp/v2/categories?per_page=100",

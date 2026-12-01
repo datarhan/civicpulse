@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-11-30T16:02:25.065Z",
+  "generatedAt": "2026-12-01T23:03:22.585Z",
   "source": {
     "url": "https://www.boe.es/datosabiertos/api/boe/sumario/{YYYYMMDD}",
     "matchPattern": "riba-roja | ribarroja | ribaroja (case-insensitive)",
     "description": "BOE official daily gazette — open-data JSON. Matches Ayuntamiento + tribunal + GVA references to the municipality."
   },
   "stats": {
-    "daysFetched": 25,
+    "daysFetched": 26,
     "daysWithMatches": 0,
     "daysFailed": 0,
     "daysRequested": 30,

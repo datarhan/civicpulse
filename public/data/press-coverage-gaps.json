@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:08:09.952Z",
+  "generatedAt": "2026-12-01T23:16:46.856Z",
   "windowDays": 14,
   "items": [],
   "covered": [],
@@ -8,12 +8,12 @@
     "promisesUncovered": 0,
     "candidatesExamined": 0,
     "tramitesExcluidos": 0,
-    "titularesConsiderados": 17
+    "titularesConsiderados": 28
   },
   "builtFrom": {
-    "plenos-agendas.json": "2c03e0f602da",
+    "plenos-agendas.json": "39b22e58e689",
     "press-claims-verified.json": "10e308fc2880",
-    "press.json": "41017799862e",
+    "press.json": "011cb721569c",
     "promises.json": "78479b1377ce"
   }
 }

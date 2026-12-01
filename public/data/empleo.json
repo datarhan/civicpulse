@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T16:13:59.275Z",
+  "generatedAt": "2026-12-01T23:14:44.287Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
@@ -9,16 +9,176 @@
     "total": 46,
     "openTotal": 46,
     "inRibaRoja": 34,
-    "closingSoon": 4,
+    "closingSoon": 3,
     "withDetail": 46,
     "byMonth": {
+      "2026-12": 2,
       "2026-11": 18,
-      "2026-10": 26,
-      "2026-09": 1,
+      "2026-10": 25,
       "2026-05": 1
     }
   },
   "items": [
+    {
+      "id": "2581",
+      "fo": 2581,
+      "codigo": "2026/00278",
+      "titulo": "Operario/a de limpiezas técnicas",
+      "publishedAt": "2026-12-01",
+      "deadline": "2027-02-01",
+      "location": "RIBA-ROJA DEL TURIA Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2581",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00278"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Operario/a de limpiezas técnicas"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Perfil requerido:"
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "ACTIVIDADES ADMINISTRATIVAS Y SERVICIOS AUXLIARES"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "2"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "PEONES"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "RIBA-ROJA DEL TURIA, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46396"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa Turnos: Turno rotativo"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "Jornada completa"
+          },
+          {
+            "label": "Horario",
+            "value": "Flexible, a turnos de día o de noche"
+          },
+          {
+            "label": "Salario",
+            "value": "18.500€ BRUTOS ANUALES"
+          },
+          {
+            "label": "Funciones",
+            "value": "Limpieza técnica industrial"
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "2",
+        "categoria": "PEONES",
+        "observaciones": "Perfil requerido:",
+        "municipio": "Riba-roja de Túria",
+        "provincia": "Valencia",
+        "cp": "46396",
+        "jornada": "Completa Turnos: Turno rotativo",
+        "horario": "Flexible, a turnos de día o de noche",
+        "salario": "18.500€ BRUTOS ANUALES",
+        "funciones": "Limpieza técnica industrial",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2586",
+      "fo": 2586,
+      "codigo": "2026/00277",
+      "titulo": "Limpieza mantenimientos farmacia/óptica",
+      "publishedAt": "2026-12-01",
+      "deadline": "2027-02-01",
+      "location": "SAN ANTONIO PRINCIPALMENTE, Y LLIRIA Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2586",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00277"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Limpieza mantenimientos farmacia/óptica"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO A TIEMPO PARCIAL"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "SAN ANTONIO PRINCIPALMENTE, Y LLIRIA, Municipio: Riba-roja de Túria, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Indiferente"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "3 servicios juntos en la misma calle"
+          },
+          {
+            "label": "Horario",
+            "value": "Lunes 10:00 a 13:30 y 17:00 a 19:30 + una comunidad sin horario 2h + martes y viernes 08:00 a 14:00 + jueves 10:00 a 13:30 y 17 a 19:30"
+          },
+          {
+            "label": "Salario",
+            "value": "934.83€ BRUTOS"
+          },
+          {
+            "label": "Funciones",
+            "value": "Se requiere vehículo para desplazamiento, limpieza en farmacias y ópticas, mantenimiento del lugar, y limpieza de mantenimiento en comunidad de propietarios."
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO A TIEMPO PARCIAL",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "1",
+        "jornada": "Indiferente",
+        "horario": "Lunes 10:00 a 13:30 y 17:00 a 19:30 + una comunidad sin horario 2h + martes y viernes 08:00 a 14:00 + jueves 10:00 a 13:30 y 17 a 19:30",
+        "salario": "934.83€ BRUTOS",
+        "funciones": "Se requiere vehículo para desplazamiento, limpieza en farmacias y ópticas, mantenimiento del lugar, y limpieza de mantenimiento en comunidad de propietarios.",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
     {
       "id": "2580",
       "fo": 2580,
@@ -3423,158 +3583,6 @@
         "horario": "08:30-14 / 16:00-19:00 de lunes a viernes",
         "salario": "Según convenio industria del metal",
         "funciones": "Desempeñará sus tareas de manera independiente o conjunta en trabajos dedicados al montaje, mantenimiento, diagnóstico, reparación y puesta en marcha de equipos y sistemas de climatización, aire acondicionado, calefacción, tratamiento de aire, ventilación.",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2517",
-      "fo": 2517,
-      "codigo": "2026/00216",
-      "titulo": "Peón de albañilería menor de 30 años",
-      "publishedAt": "2026-10-01",
-      "deadline": "2026-12-01",
-      "location": "Valencia y pueblos de alrededores Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2517",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00216"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Peón de albañilería menor de 30 años"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Se necesita peón con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después. Requisitos exigidos por el estado: DEBE SER MENOR A 30 AÑOS ESTAR INSCRITO COMO DEMANDANTE DE EMPLEO EN EL MOMENTO DE LA CONTRATACIÓN CONTRATACIÓN EN LAS MISMAS CONDICIONES QUE LA PERSONA SUSTITUIDA (CATEGORIA, JORNADA, FUNCIONES, ETC)"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "CONSTRUCCIÓN"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "INDIFERENTE"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "PEONES"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Valencia y pueblos de alrededores, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Horario",
-            "value": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso."
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "Peón de albañilería"
-          }
-        ],
-        "tipoContrato": "INDIFERENTE",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "1",
-        "categoria": "PEONES",
-        "observaciones": "Se necesita peón con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después. Requisitos exigidos por el estado: DEBE SER MENOR A 30 AÑOS ESTAR INSCRITO COMO DEMANDANTE DE EMPLEO EN EL MOMENTO DE LA CONTRATACIÓN CONTRATACIÓN EN LAS MISMAS CONDICIONES QUE LA PERSONA SUSTITUIDA (CATEGORIA, JORNADA, FUNCIONES, ETC)",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso.",
-        "salario": "Según convenio",
-        "funciones": "Peón de albañilería",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2544",
-      "fo": 2544,
-      "codigo": "2026/00243",
-      "titulo": "Mecánico de automoción",
-      "publishedAt": "2026-09-30",
-      "deadline": "2026-11-30",
-      "location": "Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2544",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00243"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Mecánico de automoción"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Se precisa mecánico de automóvil, con grado medio o grado superior de automoción, valorable experiencia. Imprescindible carnet de conducir."
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Horario",
-            "value": "De lunes a jueves de 8:30-14:00 y 15:30-18:30 Los viernes de 7:00-15:00"
-          },
-          {
-            "label": "Salario",
-            "value": "SEGUN CONVENIO"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "1",
-        "observaciones": "Se precisa mecánico de automóvil, con grado medio o grado superior de automoción, valorable experiencia. Imprescindible carnet de conducir.",
-        "jornada": "Completa",
-        "horario": "De lunes a jueves de 8:30-14:00 y 15:30-18:30 Los viernes de 7:00-15:00",
-        "salario": "SEGUN CONVENIO",
         "vehiculo": "Sí",
         "ocupaciones": []
       }
