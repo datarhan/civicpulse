@@ -311,7 +311,11 @@
         "enviadaEl": "2026-09-09",
         "via": "correo electrónico",
         "pide": "El mismo escrito, como gestora del Plan Territorial de Sostenibilidad Turística en Destino de la Comunitat Valenciana — Programa 2022, en el que se integra el plan de Riba-roja.",
-        "respuesta": null,
+        "respuesta": {
+          "fecha": "2026-11-25",
+          "sentido": "concedido",
+          "resumen": "Turisme Comunitat Valenciana no la resolvió por separado: la Generalitat incorporó el texto de este correo a la solicitud presentada por registro el 21 de septiembre (expediente GVAGIP/2026/774), y la resolución de esa solicitud, que se cuenta en su fila, contesta a los dos."
+        },
         "incidencias": [
           {
             "fecha": "2026-09-21",
@@ -326,7 +330,11 @@
         "via": "el registro electrónico de la Generalitat",
         "registro": "GVRTE/2026/4309357",
         "pide": "El mismo escrito del 9 de septiembre, presentado por el trámite que Turisme Comunitat Valenciana indicó al contestar que por correo no podía atenderlo. Añade una pregunta que no existía entonces: si la ampliación del plazo del plan hasta agosto de 2026 —que la Secretaría de Estado de Turismo confirmó el 16 de septiembre— se tramitó a través de Turisme Comunitat Valenciana, copia de la solicitud y de la resolución.",
-        "respuesta": null,
+        "respuesta": {
+          "fecha": "2026-11-25",
+          "sentido": "concedido",
+          "resumen": "La resolvió la presidenta de Turisme Comunitat Valenciana, y se notificó el 26 de noviembre (expediente GVAGIP/2026/774). La resolución estima la solicitud —a la que la Generalitat incorporó también el texto del correo del 9 de septiembre— pero no acompaña ningún documento: contesta por escrito a cada punto. Lo que afirma: que la justificación final de la ayuda no se ha verificado ni aprobado todavía, porque el plazo para que el Ayuntamiento presentara esa documentación seguía abierto hasta el 30 de noviembre de 2026, y que por eso no hay aún una lista de comprobación cumplimentada ni una certificación que la declare aprobada; que las memorias publicadas en la Plataforma de Contratación son documentos del Ayuntamiento anteriores a los contratos, no la justificación de la ayuda, y que una referencia errónea o procedente de otra actuación en ellas «no supone, por sí misma», que Turisme la haya validado, porque la correspondencia entre lo aprobado, lo ejecutado y lo justificado se comprueba al justificar; que, para el seguimiento del Plan de Recuperación, el Ayuntamiento aportó en el sistema CoFFEE un acta de recepción de suministros firmada el 3 de julio de 2026 para el expediente 98/2025 y un acta de finalización de servicios firmada el 19 de junio de 2026 para el 100/2025; que el hito nº 220 se eliminó con la adenda al Plan de Recuperación que aprobó el Consejo ECOFIN el 20 de enero de 2026, y que el nº 221 no fija un porcentaje para cada plan; que, según la información de seguimiento a agosto de 2026, el plan de Riba-roja había ejecutado el 94,8 % del presupuesto otorgado y el 100 % de las actuaciones previstas; y que el Ayuntamiento pidió ampliar el plazo de ejecución por la DANA y la Secretaría de Estado de Turismo lo estimó. Para los entregables exigidos en los contratos, la solicitud de ampliación y su resolución, y el resto de la documentación antifraude, remite al Ayuntamiento y a esa Secretaría de Estado; del plan antifraude municipal da el enlace a la web del Ayuntamiento. Se resolvió después del mes que la ley da para resolver, contado desde cualquiera de las fechas que constan en esta fila."
+        },
         "incidencias": [
           {
             "fecha": "2026-09-23",
