@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T05:49:27.562Z",
+  "generatedAt": "2026-12-03T03:21:33.985Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1208,39 +1208,22 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "1t3g13k",
-      "articleFingerprint": "butwtc",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/el-ayuntamiento-de-riba-roja-de-t%C3%BAria-asigna-140.000-euros-en-subvenciones-econ%C3%B3micas-a-los-clubes-y-entidades-deportivas-para-financiar-sus-actividades-y-programas-de-la-temporada-25/26",
-      "date": "2026-11-02T10:31:40.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": false,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 27,
+      "articleCount": 26,
       "verdictCounts": {
         "verificado": 0,
-        "parcial": 2,
+        "parcial": 1,
         "contradicho": 0,
-        "sin-datos": 33,
+        "sin-datos": 26,
         "promesa-repetida": 0
       },
-      "checkedClaims": 9,
-      "meanTrustScore": 1.48,
+      "checkedClaims": 7,
+      "meanTrustScore": 1.42,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1534,7 +1517,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "08a54c8276b8",
+    "plenos-agendas.json": "78758e2f8207",
     "press-claims-verified.json": "10e308fc2880",
     "press.json": "011cb721569c",
     "promises.json": "78479b1377ce"
