@@ -1,25 +1,15 @@
 {
-  "generatedAt": "2026-12-01T23:04:09.639Z",
+  "generatedAt": "2026-12-03T04:12:41.899Z",
   "source": {
     "url": "https://www.ribarroja.es/es/eventos/rss.xml",
     "platform": "Drupal RSS (oficial)"
   },
   "stats": {
     "total": 50,
-    "upcoming": 7,
-    "nextDate": "2027-02-20T18:00:00.000Z"
+    "upcoming": 9,
+    "nextDate": "2026-12-07T16:00:00.000Z"
   },
   "events": [
-    {
-      "id": "1j0i6w2",
-      "title": "Competiciones deportivas 13 de septiembre de 2026",
-      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-13-de-septiembre-de-2026",
-      "eventDate": "2026-09-13T07:00:00.000Z",
-      "eventDateText": "13 de septiembre de 2026 09:00",
-      "publishedDate": "2026-09-11T07:54:14.000Z",
-      "excerpt": null,
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_1_2.png?itok=xYsV38Yt"
-    },
     {
       "id": "1wt499i",
       "title": "Bous al carrer",
@@ -69,16 +59,6 @@
       "publishedDate": "2026-09-18T10:10:21.000Z",
       "excerpt": "&nbsp;",
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20260915%20IMG_0854%20Semana%20fotografica.jpg?itok=2b8zYTPb"
-    },
-    {
-      "id": "1ti535k",
-      "title": "Competiciones deportivas 19 de septiembre de 2026",
-      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-19-de-septiembre-de-2026",
-      "eventDate": "2026-09-19T07:00:00.000Z",
-      "eventDateText": "19 de septiembre de 2026 09:00",
-      "publishedDate": "2026-09-18T08:54:07.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_3.png?itok=hL64B-lS"
     },
     {
       "id": "18xsxmi",
@@ -439,6 +419,26 @@
       "publishedDate": "2026-11-26T11:00:54.000Z",
       "excerpt": "&nbsp;",
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_25.png?itok=6qryZ6Zw"
+    },
+    {
+      "id": "j5vmds",
+      "title": "Donación sangre 7 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento%2C-aviso/donaci%C3%B3n-sangre-7-de-diciembre-de-2026",
+      "eventDate": "2026-12-07T16:00:00.000Z",
+      "eventDateText": "07 de diciembre de 2026 17:00",
+      "publishedDate": "2026-12-02T08:30:38.000Z",
+      "excerpt": null,
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20261202%2012_%20Cartel%20Donaci%C3%B3n%207_DICIEMBRE%202026_0.jpg?itok=pMlFe0G9"
+    },
+    {
+      "id": "p83ow",
+      "title": "Donación sangre 28 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento%2C-aviso/donaci%C3%B3n-sangre-28-de-diciembre-de-2026",
+      "eventDate": "2026-12-28T08:30:00.000Z",
+      "eventDateText": "28 de diciembre de 2026 09:30",
+      "publishedDate": "2026-12-02T08:38:20.000Z",
+      "excerpt": null,
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20261202-2%20Cartel%20donaci%C3%B3n%20sangre%2028%20DICIEMBRE%20EXTRA.png?itok=HufcEPJN"
     },
     {
       "id": "6x69fs",

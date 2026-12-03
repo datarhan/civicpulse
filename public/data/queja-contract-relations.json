@@ -1,15 +1,36 @@
 {
-  "generatedAt": "2026-12-03T03:21:34.699Z",
+  "generatedAt": "2026-12-03T04:34:34.025Z",
   "source": "queja-contract-relations engine v1 (deterministic)",
   "stats": {
     "frozen": false,
     "quejasScanned": 1,
-    "contractsScanned": 712,
+    "contractsScanned": 715,
     "tierA": 3,
-    "tierB": 30,
+    "tierB": 33,
     "reason": null
   },
   "links": [
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iEEx8MGWc%2BKdkQsA7ROvsg%3D%3D",
+      "tenderId": "4889055#11125659",
+      "tenderTitle": "Servicio de auditoría externa de Carta de Servicios municipal, con el fin de verificar el cumplimiento de los requisitos establecidos en la Norma UNE 93200:2008, evaluar la eficacia de los compromisos asumidos y obtener o renovar la correspondiente certificación de calidad. Servicios de arquitectura e ingeniería, consultoría y asistencia técnica.(Ctto127/2026-SDA 1/2025).",
+      "tenderAwardDate": "2026-12-01",
+      "tenderAmount": 2400,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.0516604938271605
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
     {
       "quejaId": "Q-KJY6XSVG",
       "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8p%2Fwsq%2B3XH9eKgd8LfVV9g%3D%3D",
@@ -223,6 +244,48 @@
       "score": 0.85,
       "relationLabel": "misma zona y materia",
       "requiresHumanApproval": false
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eJtaf6IFJQyP66GS%2BONYvQ%3D%3D",
+      "tenderId": "5190772#10469513",
+      "tenderTitle": "Lote 1 - Kits indiciarios para análisis indiciarios de drogas en saliva a conductores",
+      "tenderAwardDate": "2026-12-02",
+      "tenderAmount": 7000,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.084993827160494
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eJtaf6IFJQyP66GS%2BONYvQ%3D%3D",
+      "tenderId": "5190772#10469514",
+      "tenderTitle": "Lote 2 - Servicio de laboratorio para el análisis de drogas en muestras de fluido oral",
+      "tenderAwardDate": "2026-12-02",
+      "tenderAmount": 6960,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.084993827160494
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
     },
     {
       "quejaId": "Q-KJY6XSVG",
@@ -608,7 +671,7 @@
       "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eJtaf6IFJQyP66GS%2BONYvQ%3D%3D",
       "tenderId": "5190772#10469515",
       "tenderTitle": "Lote 3 - Servicio de laboratorio para el análisis de sustancias decomisadas",
-      "tenderAwardDate": "2026-10-07",
+      "tenderAwardDate": "2026-12-02",
       "tenderAmount": 7000,
       "via": "deterministic",
       "signals": {
@@ -616,7 +679,7 @@
           "slug": "urbanismo"
         },
         "temporal": {
-          "monthsAfter": 3.218327160493827
+          "monthsAfter": 5.084993827160494
         }
       },
       "tier": "B",
@@ -713,7 +776,7 @@
   "builtFrom": {
     "promises.json": "78479b1377ce",
     "quejas.json": "901a664a9d3c",
-    "tender-geo.json": "1acf83f5ae74",
-    "tenders.json": "0e6878b60c21"
+    "tender-geo.json": "5490e8d9da0c",
+    "tenders.json": "2f7e02c0f5de"
   }
 }

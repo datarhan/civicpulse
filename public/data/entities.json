@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-01T23:16:46.163Z",
+  "generatedAt": "2026-12-03T04:34:32.755Z",
   "source": "derived: tenders.json assignees + officials.json · overrides: entity-overrides.json",
   "stats": {
-    "companies": 380,
+    "companies": 382,
     "people": 21,
     "variantsMerged": 2,
-    "contractRefs": 712
+    "contractRefs": 715
   },
   "companies": [
     {
-      "id": "co-1o3fcts",
-      "nameKey": "hidraqua sa",
-      "canonicalName": "HIDRAQUA,SAU",
+      "id": "co-79ldtg",
+      "nameKey": "hidraqua gestion integral de aguas de levante sa",
+      "canonicalName": "HIDRAQUA GESTION INTEGRAL DE AGUAS DE LEVANTE, S.A.",
       "variants": [
-        "HIDRAQUA,SAU"
+        "HIDRAQUA GESTION INTEGRAL DE AGUAS DE LEVANTE, S.A."
       ],
       "contractIds": [
         "1888628",
@@ -49,18 +49,18 @@
       "lastAwardDate": "2025-09-10"
     },
     {
-      "id": "co-gstnhv",
-      "nameKey": "s a agricultores de la vega de valencia",
-      "canonicalName": "S.A. AGRICULTORES DE LA VEGA DE VALENCIA",
+      "id": "co-5cbv2w",
+      "nameKey": "sociedad de agricultores de la vega de valencia",
+      "canonicalName": "Sociedad de Agricultores de la Vega de Valencia",
       "variants": [
-        "S.A. AGRICULTORES DE LA VEGA DE VALENCIA"
+        "Sociedad de Agricultores de la Vega de Valencia"
       ],
       "contractIds": [
-        "4584100",
         "285368",
         "1417918",
         "1499883",
-        "4205961"
+        "4205961",
+        "4584100"
       ],
       "contractCount": 5,
       "awardedTotalEur": 6845515.99,
@@ -70,9 +70,9 @@
     {
       "id": "co-4b10do",
       "nameKey": "pavasal empresa constructora sa",
-      "canonicalName": "Pavasal Empresa Constructora SA",
+      "canonicalName": "PAVASAL EMPRESA CONSTRUCTORA, S.A.U.",
       "variants": [
-        "Pavasal Empresa Constructora SA"
+        "PAVASAL EMPRESA CONSTRUCTORA, S.A.U."
       ],
       "contractIds": [
         "86685",
@@ -224,9 +224,9 @@
     {
       "id": "co-15hxdwb",
       "nameKey": "becsa sa",
-      "canonicalName": "BECSA, S.A.",
+      "canonicalName": "BECSA, SA",
       "variants": [
-        "BECSA, S.A."
+        "BECSA, SA"
       ],
       "contractIds": [
         "62507",
@@ -316,9 +316,9 @@
     {
       "id": "co-1lug66s",
       "nameKey": "naturgy clientes empresas sa",
-      "canonicalName": "Naturgy clientes Empresas SAU",
+      "canonicalName": "Naturgy Clientes Empresas S.A.U.",
       "variants": [
-        "Naturgy clientes Empresas SAU"
+        "Naturgy Clientes Empresas S.A.U."
       ],
       "contractIds": [
         "4325456",
@@ -445,9 +445,9 @@
     {
       "id": "co-1ssdab8",
       "nameKey": "transtel sa",
-      "canonicalName": "TRANSTEL SA",
+      "canonicalName": "TRANSTEL,S.A.",
       "variants": [
-        "TRANSTEL SA"
+        "TRANSTEL,S.A."
       ],
       "contractIds": [
         "4474601",
@@ -486,9 +486,9 @@
         "SEÑALIZACIONES TRILLO"
       ],
       "contractIds": [
-        "2517549",
         "2064843",
         "2064781",
+        "2517549",
         "2520567",
         "4881951"
       ],
@@ -551,9 +551,9 @@
     {
       "id": "co-1u0pis8",
       "nameKey": "sulo iberica sa",
-      "canonicalName": "SULO IBERICA SA",
+      "canonicalName": "SULO IBÉRICA, S.A",
       "variants": [
-        "SULO IBERICA SA"
+        "SULO IBÉRICA, S.A"
       ],
       "contractIds": [
         "10559259"
@@ -674,11 +674,11 @@
       "lastAwardDate": "2024-01-02"
     },
     {
-      "id": "co-1c8puro",
-      "nameKey": "andacar 2000 sl",
-      "canonicalName": "ANDACAR 2000 SL",
+      "id": "co-196u850",
+      "nameKey": "andacar 2000 sa",
+      "canonicalName": "ANDACAR 2000, S.A.",
       "variants": [
-        "ANDACAR 2000 SL"
+        "ANDACAR 2000, S.A."
       ],
       "contractIds": [
         "67336#125442",
@@ -712,9 +712,9 @@
     {
       "id": "co-c37m2w",
       "nameKey": "satara seguridad sl",
-      "canonicalName": "SATARA SEGURIDAD, SL",
+      "canonicalName": "SATARA SEGURIDAD, S.L.",
       "variants": [
-        "SATARA SEGURIDAD, SL"
+        "SATARA SEGURIDAD, S.L."
       ],
       "contractIds": [
         "1216657#2800781",
@@ -851,9 +851,9 @@
     {
       "id": "co-xsjdzr",
       "nameKey": "vodafone espana sa",
-      "canonicalName": "Vodafone España, S.A.U.",
+      "canonicalName": "Vodafone España S.A.U",
       "variants": [
-        "Vodafone España, S.A.U."
+        "Vodafone España S.A.U"
       ],
       "contractIds": [
         "4415701",
@@ -944,11 +944,11 @@
       "lastAwardDate": "2024-12-10"
     },
     {
-      "id": "co-1jn7e00",
-      "nameKey": "sociedad espanola de construcciones electricas sa",
-      "canonicalName": "SOCIEDAD ESPAÑOLA DE CONSTRUCCIONES ELÉCTRICAS, S.A.",
+      "id": "co-15ou5sz",
+      "nameKey": "sece",
+      "canonicalName": "SECE",
       "variants": [
-        "SOCIEDAD ESPAÑOLA DE CONSTRUCCIONES ELÉCTRICAS, S.A."
+        "SECE"
       ],
       "contractIds": [
         "58428"
@@ -1001,8 +1001,8 @@
         "Ribamon"
       ],
       "contractIds": [
-        "1794430#6386179",
         "1794430#9820405",
+        "1794430#6386179",
         "1794430#8603776",
         "67350",
         "77240",
@@ -1016,11 +1016,11 @@
       "lastAwardDate": "2026-07-02"
     },
     {
-      "id": "co-edg0f0",
-      "nameKey": "ute baix corbera",
-      "canonicalName": "UTE BAIX CORBERA",
+      "id": "co-hpdac0",
+      "nameKey": "ute lote escolar 8",
+      "canonicalName": "UTE LOTE ESCOLAR 8",
       "variants": [
-        "UTE BAIX CORBERA"
+        "UTE LOTE ESCOLAR 8"
       ],
       "contractIds": [
         "4802817"
@@ -1070,8 +1070,8 @@
         "VIVERS CENTRE VERD"
       ],
       "contractIds": [
-        "62344#124025",
         "695744",
+        "62344#124025",
         "1478484"
       ],
       "contractCount": 3,
@@ -1248,11 +1248,11 @@
       "lastAwardDate": "2026-04-20"
     },
     {
-      "id": "co-1xepcko",
-      "nameKey": "saludes parques infantiles sl",
-      "canonicalName": "Saludes parques infantiles SL",
+      "id": "co-1vgqwy8",
+      "nameKey": "industrias saludes s l con cif",
+      "canonicalName": "INDUSTRIAS SALUDES, S.L. con CIF:",
       "variants": [
-        "Saludes parques infantiles SL"
+        "INDUSTRIAS SALUDES, S.L. con CIF:"
       ],
       "contractIds": [
         "63376",
@@ -1298,9 +1298,9 @@
     {
       "id": "co-3eqrnc",
       "nameKey": "otis mobility sa",
-      "canonicalName": "OTIS MOBILITY SA",
+      "canonicalName": "OTIS MOBILITY S.A.",
       "variants": [
-        "OTIS MOBILITY SA"
+        "OTIS MOBILITY S.A."
       ],
       "contractIds": [
         "4570383",
@@ -1383,9 +1383,9 @@
     {
       "id": "co-ph82i8",
       "nameKey": "urbeadapta sl",
-      "canonicalName": "URBEADAPTA SOCIEDAD LIMITADA",
+      "canonicalName": "URBEADAPTA, S.L.",
       "variants": [
-        "URBEADAPTA SOCIEDAD LIMITADA"
+        "URBEADAPTA, S.L."
       ],
       "contractIds": [
         "4973577#9081638",
@@ -1403,11 +1403,12 @@
     {
       "id": "co-1ho3ebw",
       "nameKey": "formacion informatica desarrollo y comunicaciones sl",
-      "canonicalName": "FORMACION, INFORMATICA, DESARROLLO Y COMUNICACIONES SL",
+      "canonicalName": "FORMACION INFORMATICA, DESARROLLO Y COMUNICACIONES SL",
       "variants": [
-        "FORMACION, INFORMATICA, DESARROLLO Y COMUNICACIONES SL"
+        "FORMACION INFORMATICA, DESARROLLO Y COMUNICACIONES SL"
       ],
       "contractIds": [
+        "10517717",
         "1701582#3707306",
         "1701582#3707300",
         "4032354",
@@ -1415,8 +1416,7 @@
         "1936305",
         "2678021",
         "1719226#3661195",
-        "9492398",
-        "10517717"
+        "9492398"
       ],
       "contractCount": 9,
       "awardedTotalEur": 125595.8,
@@ -1424,11 +1424,11 @@
       "lastAwardDate": "2026-07-20"
     },
     {
-      "id": "co-815zb8",
-      "nameKey": "sociedad iberica de construcciones electricas s a sice",
-      "canonicalName": "Sociedad Ibérica de Construcciones Eléctricas, S.A. (SICE)",
+      "id": "co-p3pkfc",
+      "nameKey": "sice",
+      "canonicalName": "SICE",
       "variants": [
-        "Sociedad Ibérica de Construcciones Eléctricas, S.A. (SICE)"
+        "SICE"
       ],
       "contractIds": [
         "132946",
@@ -1440,11 +1440,11 @@
       "lastAwardDate": "2019-01-10"
     },
     {
-      "id": "co-3f1ql4",
-      "nameKey": "noguera abogados amp asesores sl",
-      "canonicalName": "NOGUERA ABOGADOS &amp; ASESORES, S.L.",
+      "id": "co-13m6v4o",
+      "nameKey": "noguera abogados y asesores slp",
+      "canonicalName": "NOGUERA ABOGADOS Y ASESORES, SLP",
       "variants": [
-        "NOGUERA ABOGADOS &amp; ASESORES, S.L."
+        "NOGUERA ABOGADOS Y ASESORES, SLP"
       ],
       "contractIds": [
         "1216853",
@@ -1620,11 +1620,11 @@
       "lastAwardDate": "2026-04-08"
     },
     {
-      "id": "co-1os4puo",
-      "nameKey": "rande arquitectura e ingenieria de la construccion sl",
-      "canonicalName": "RANDE ARQUITECTURA E INGENIERIA DE LA CONSTRUCCION SOCIEDAD LIMITADA",
+      "id": "co-git9jw",
+      "nameKey": "rande aic sl",
+      "canonicalName": "RANDE-AIC, S.L.",
       "variants": [
-        "RANDE ARQUITECTURA E INGENIERIA DE LA CONSTRUCCION SOCIEDAD LIMITADA"
+        "RANDE-AIC, S.L."
       ],
       "contractIds": [
         "1544478",
@@ -1750,9 +1750,9 @@
     {
       "id": "co-13hmnm0",
       "nameKey": "f iniciativas espana i mas d mas i sl",
-      "canonicalName": "F INICIATIVAS ESPAÑA I MAS D MAS I, S.L.U.",
+      "canonicalName": "F. INICIATIVAS ESPAÑA I MAS D MAS I, SL",
       "variants": [
-        "F INICIATIVAS ESPAÑA I MAS D MAS I, S.L.U."
+        "F. INICIATIVAS ESPAÑA I MAS D MAS I, SL"
       ],
       "contractIds": [
         "962109"
@@ -1781,11 +1781,11 @@
       "lastAwardDate": "2024-11-12"
     },
     {
-      "id": "co-pn1o2z",
-      "nameKey": "universidad de valencia",
-      "canonicalName": "UNIVERSIDAD DE VALENCIA",
+      "id": "co-wg9zyw",
+      "nameKey": "universitat de valencia",
+      "canonicalName": "UNIVERSITAT DE VALENCIA",
       "variants": [
-        "UNIVERSIDAD DE VALENCIA"
+        "UNIVERSITAT DE VALENCIA"
       ],
       "contractIds": [
         "1697425",
@@ -1797,11 +1797,11 @@
       "lastAwardDate": "2022-03-04"
     },
     {
-      "id": "co-12szli0",
-      "nameKey": "zurich insurance europe ag",
-      "canonicalName": "ZURICH INSURANCE EUROPE AG",
+      "id": "co-2rq9br",
+      "nameKey": "zurich insurance europe ag sucursal en espana",
+      "canonicalName": "ZURICH INSURANCE EUROPE AG, SUCURSAL EN ESPAÑA",
       "variants": [
-        "ZURICH INSURANCE EUROPE AG"
+        "ZURICH INSURANCE EUROPE AG, SUCURSAL EN ESPAÑA"
       ],
       "contractIds": [
         "54281"
@@ -2033,11 +2033,11 @@
       "lastAwardDate": "2020-03-06"
     },
     {
-      "id": "co-1g9z1w",
-      "nameKey": "techfriendly sl",
-      "canonicalName": "TECHFRIENDLY S.L.",
+      "id": "co-yen1xc",
+      "nameKey": "techfrienly sl",
+      "canonicalName": "TECHFRIENLY SOCIEDAD LIMITADA",
       "variants": [
-        "TECHFRIENDLY S.L."
+        "TECHFRIENLY SOCIEDAD LIMITADA"
       ],
       "contractIds": [
         "4889055#9504648",
@@ -2051,11 +2051,11 @@
       "lastAwardDate": "2026-10-05"
     },
     {
-      "id": "co-y5i0zc",
-      "nameKey": "exercycle sl",
-      "canonicalName": "EXERCYCLE S.L.",
+      "id": "co-c3ayi1",
+      "nameKey": "exercycle s l bh fitness",
+      "canonicalName": "EXERCYCLE,S.L (BH FITNESS)",
       "variants": [
-        "EXERCYCLE S.L."
+        "EXERCYCLE,S.L (BH FITNESS)"
       ],
       "contractIds": [
         "4363449#6038612"
@@ -2083,14 +2083,14 @@
     {
       "id": "co-x1mooj",
       "nameKey": "asfaltos y construcciones elsan sa",
-      "canonicalName": "ASFALTOS Y CONSTRUCCIONES ELSAN, SA",
+      "canonicalName": "ASFALTOS Y CONSTRUCCIONES ELSAN, S.A.",
       "variants": [
-        "ASFALTOS Y CONSTRUCCIONES ELSAN, SA"
+        "ASFALTOS Y CONSTRUCCIONES ELSAN, S.A."
       ],
       "contractIds": [
+        "1561143#2858634",
         "1561143#2858686",
-        "1561143#2858671",
-        "1561143#2858634"
+        "1561143#2858671"
       ],
       "contractCount": 3,
       "awardedTotalEur": 66604.75,
@@ -2100,9 +2100,9 @@
     {
       "id": "co-vmkwj4",
       "nameKey": "t systems itc iberia sa",
-      "canonicalName": "T-SYSTEMS ITC IBERIA, S.A.U",
+      "canonicalName": "T-SYSTEMS ITC IBERIA, S.A.U,",
       "variants": [
-        "T-SYSTEMS ITC IBERIA, S.A.U"
+        "T-SYSTEMS ITC IBERIA, S.A.U,"
       ],
       "contractIds": [
         "1701582#3707296"
@@ -2657,9 +2657,9 @@
     {
       "id": "co-jljz5o",
       "nameKey": "mondo iberica sa",
-      "canonicalName": "MONDO IBÉRICA SAU",
+      "canonicalName": "MONDO IBERICA, S.A.U.",
       "variants": [
-        "MONDO IBÉRICA SAU"
+        "MONDO IBERICA, S.A.U."
       ],
       "contractIds": [
         "3925762"
@@ -3553,9 +3553,9 @@
     {
       "id": "co-193x1lk",
       "nameKey": "imesapi sa",
-      "canonicalName": "IMESAPI SA",
+      "canonicalName": "IMESAPI, S.A.",
       "variants": [
-        "IMESAPI SA"
+        "IMESAPI, S.A."
       ],
       "contractIds": [
         "1591482",
@@ -3644,11 +3644,11 @@
       "lastAwardDate": "2023-01-25"
     },
     {
-      "id": "co-g4zfgg",
-      "nameKey": "bilbao compania anomina de seguros y reaseguros sa",
-      "canonicalName": "BILBAO COMPAÑIA ANOMINA DE SEGUROS Y REASEGUROS SA",
+      "id": "co-t72iu8",
+      "nameKey": "bilbao compania anonima de seguros y reaseguros sa",
+      "canonicalName": "Bilbao compañía anónima de Seguros y Reaseguros S.A.",
       "variants": [
-        "BILBAO COMPAÑIA ANOMINA DE SEGUROS Y REASEGUROS SA"
+        "Bilbao compañía anónima de Seguros y Reaseguros S.A."
       ],
       "contractIds": [
         "4163363"
@@ -3675,11 +3675,11 @@
       "lastAwardDate": "2024-12-10"
     },
     {
-      "id": "co-vmwp8c",
-      "nameKey": "occident gco s a de seguros y reaseguros sociedad unipersonal",
-      "canonicalName": "OCCIDENT GCO, S.A. De Seguros y Reaseguros, Sociedad Unipersonal",
+      "id": "co-ns1j48",
+      "nameKey": "seguros catalana occidente sa",
+      "canonicalName": "SEGUROS CATALANA OCCIDENTE, S.A.",
       "variants": [
-        "OCCIDENT GCO, S.A. De Seguros y Reaseguros, Sociedad Unipersonal"
+        "SEGUROS CATALANA OCCIDENTE, S.A."
       ],
       "contractIds": [
         "auto-tkb2py"
@@ -3821,9 +3821,9 @@
     {
       "id": "co-1kor2p4",
       "nameKey": "espublico servicios para la administracion sa",
-      "canonicalName": "ESPUBLICO SERVICIOS PARA LA ADMINISTRACIÓN, S.A.",
+      "canonicalName": "ESPUBLICO SERVICIOS PARA LA ADMINISTRACIÓN, SA",
       "variants": [
-        "ESPUBLICO SERVICIOS PARA LA ADMINISTRACIÓN, S.A."
+        "ESPUBLICO SERVICIOS PARA LA ADMINISTRACIÓN, SA"
       ],
       "contractIds": [
         "2989478"
@@ -3836,9 +3836,9 @@
     {
       "id": "co-1y04a80",
       "nameKey": "aranzadi la ley sa",
-      "canonicalName": "ARANZADI LA LEY, S.A.",
+      "canonicalName": "ARANZADI LA LEY, S.A.U.",
       "variants": [
-        "ARANZADI LA LEY, S.A."
+        "ARANZADI LA LEY, S.A.U."
       ],
       "contractIds": [
         "7484485",
@@ -3927,11 +3927,11 @@
       "lastAwardDate": "2025-07-29"
     },
     {
-      "id": "co-b1sffs",
-      "nameKey": "jose manuel rubio balaguer",
-      "canonicalName": "JOSE MANUEL RUBIO BALAGUER",
+      "id": "co-3a4wxj",
+      "nameKey": "consultora valenciana d enginyeria sl",
+      "canonicalName": "CONSULTORA VALENCIANA D´ENGINYERIA, S.L.",
       "variants": [
-        "JOSE MANUEL RUBIO BALAGUER"
+        "CONSULTORA VALENCIANA D´ENGINYERIA, S.L."
       ],
       "contractIds": [
         "5106848#9743661",
@@ -4337,6 +4337,22 @@
       "lastAwardDate": "2023-02-07"
     },
     {
+      "id": "co-9tqc8",
+      "nameKey": "cerba internacional s a e",
+      "canonicalName": "CERBA INTERNACIONAL, S.A.E.",
+      "variants": [
+        "CERBA INTERNACIONAL, S.A.E."
+      ],
+      "contractIds": [
+        "5190772#10469514",
+        "5190772#10469515"
+      ],
+      "contractCount": 2,
+      "awardedTotalEur": 13960,
+      "firstAwardDate": "2026-12-02",
+      "lastAwardDate": "2026-12-02"
+    },
+    {
       "id": "co-aly01s",
       "nameKey": "taxis mota",
       "canonicalName": "TAXIS MOTA",
@@ -4399,9 +4415,9 @@
     {
       "id": "co-1rq04dc",
       "nameKey": "bl espana software sl",
-      "canonicalName": "BL ESPAÑA SOFTWARE, S.L.U.",
+      "canonicalName": "BL ESPAÑA SOFTWARE S.L.U.",
       "variants": [
-        "BL ESPAÑA SOFTWARE, S.L.U."
+        "BL ESPAÑA SOFTWARE S.L.U."
       ],
       "contractIds": [
         "9775650"
@@ -4473,11 +4489,11 @@
       "lastAwardDate": "2025-05-12"
     },
     {
-      "id": "co-4w6dsw",
-      "nameKey": "viator plus ultra",
-      "canonicalName": "VIATOR PLUS ULTRA",
+      "id": "co-r0qalb",
+      "nameKey": "viatorplusultra sl",
+      "canonicalName": "VIATORPLUSULTRA S.L.",
       "variants": [
-        "VIATOR PLUS ULTRA"
+        "VIATORPLUSULTRA S.L."
       ],
       "contractIds": [
         "9049099"
@@ -4748,11 +4764,11 @@
       "lastAwardDate": "2021-07-07"
     },
     {
-      "id": "co-1gdtq1c",
-      "nameKey": "empresa a41810920",
-      "canonicalName": "Empresa A41810920",
+      "id": "co-ohksrg",
+      "nameKey": "viva aquaservice spain sa",
+      "canonicalName": "VIVA AQUASERVICE SPAIN SA",
       "variants": [
-        "Empresa A41810920"
+        "VIVA AQUASERVICE SPAIN SA"
       ],
       "contractIds": [
         "3370373"
@@ -4928,11 +4944,11 @@
       "lastAwardDate": "2026-05-29"
     },
     {
-      "id": "co-1pux9j4",
-      "nameKey": "sociedad estatal correos y telegrafos s a s m e",
-      "canonicalName": "SOCIEDAD ESTATAL CORREOS Y TELEGRAFOS,  S.A. S.M.E.",
+      "id": "co-2x4f48",
+      "nameKey": "sociedad estatal correos y telegrafos sa",
+      "canonicalName": "SOCIEDAD ESTATAL CORREOS Y TELÉGRAFOS, S.A.",
       "variants": [
-        "SOCIEDAD ESTATAL CORREOS Y TELEGRAFOS,  S.A. S.M.E."
+        "SOCIEDAD ESTATAL CORREOS Y TELÉGRAFOS, S.A."
       ],
       "contractIds": [
         "2597134",
@@ -5156,26 +5172,26 @@
       "lastAwardDate": "2022-04-01"
     },
     {
-      "id": "co-bs0z40",
-      "nameKey": "cerba internacional sae",
-      "canonicalName": "CERBA INTERNACIONAL SAE",
+      "id": "co-iapv34",
+      "nameKey": "concile diagnostics sl",
+      "canonicalName": "CONCILE DIAGNOSTICS SL",
       "variants": [
-        "CERBA INTERNACIONAL SAE"
+        "CONCILE DIAGNOSTICS SL"
       ],
       "contractIds": [
-        "5190772#10469515"
+        "5190772#10469513"
       ],
       "contractCount": 1,
       "awardedTotalEur": 7000,
-      "firstAwardDate": "2026-10-07",
-      "lastAwardDate": "2026-10-07"
+      "firstAwardDate": "2026-12-02",
+      "lastAwardDate": "2026-12-02"
     },
     {
-      "id": "co-ub3zs0",
-      "nameKey": "equality research strategy consulting sl",
-      "canonicalName": "EQUALITY RESEARCH & STRATEGY CONSULTING,S.L.",
+      "id": "co-yl3nx4",
+      "nameKey": "equality research amp strategy consulting sl",
+      "canonicalName": "EQUALITY RESEARCH &amp; STRATEGY CONSULTING, S.L.",
       "variants": [
-        "EQUALITY RESEARCH & STRATEGY CONSULTING,S.L."
+        "EQUALITY RESEARCH &amp; STRATEGY CONSULTING, S.L."
       ],
       "contractIds": [
         "2801214"
@@ -5336,11 +5352,11 @@
       "lastAwardDate": "2018-11-27"
     },
     {
-      "id": "co-o7zigk",
-      "nameKey": "master application service provider sl",
-      "canonicalName": "Master Application Service Provider, S.L.",
+      "id": "co-1eugwmw",
+      "nameKey": "masterasp",
+      "canonicalName": "MASTERASP",
       "variants": [
-        "Master Application Service Provider, S.L."
+        "MASTERASP"
       ],
       "contractIds": [
         "1701582#3707288"
@@ -5351,11 +5367,11 @@
       "lastAwardDate": "2022-08-10"
     },
     {
-      "id": "co-paw0x4",
-      "nameKey": "ute orange espagne sau mainjobs internacional educativa y tecnologica sa cat",
-      "canonicalName": "UTE ORANGE ESPAGNE SAU - Mainjobs Internacional Educativa y Tecnológica, SA -CAT",
+      "id": "co-ktowjc",
+      "nameKey": "orange espagne sa",
+      "canonicalName": "ORANGE ESPAGNE SA",
       "variants": [
-        "UTE ORANGE ESPAGNE SAU - Mainjobs Internacional Educativa y Tecnológica, SA -CAT"
+        "ORANGE ESPAGNE SA"
       ],
       "contractIds": [
         "1794430#10148923"
@@ -5489,9 +5505,9 @@
     {
       "id": "co-dc3lks",
       "nameKey": "check video and security sl",
-      "canonicalName": "CHECK VIDEO AND SECURITY SOCIEDAD LIMITADA",
+      "canonicalName": "CHECK VIDEO AND SECURITY SL",
       "variants": [
-        "CHECK VIDEO AND SECURITY SOCIEDAD LIMITADA"
+        "CHECK VIDEO AND SECURITY SL"
       ],
       "contractIds": [
         "4569365"
@@ -5685,9 +5701,9 @@
     {
       "id": "co-ktme8",
       "nameKey": "cooltra motos sl",
-      "canonicalName": "COOLTRA MOTOS,SL",
+      "canonicalName": "Cooltra Motos SL",
       "variants": [
-        "COOLTRA MOTOS,SL"
+        "Cooltra Motos SL"
       ],
       "contractIds": [
         "4493453#6460738"
@@ -5756,6 +5772,21 @@
       "awardedTotalEur": 2514,
       "firstAwardDate": "2022-08-10",
       "lastAwardDate": "2022-08-10"
+    },
+    {
+      "id": "co-mfth0g",
+      "nameKey": "aenor confia sa",
+      "canonicalName": "AENOR CONFIA S.A.U.",
+      "variants": [
+        "AENOR CONFIA S.A.U."
+      ],
+      "contractIds": [
+        "4889055#11125659"
+      ],
+      "contractCount": 1,
+      "awardedTotalEur": 2400,
+      "firstAwardDate": "2026-12-01",
+      "lastAwardDate": "2026-12-01"
     },
     {
       "id": "co-1p78e7s",
@@ -6173,7 +6204,7 @@
   ],
   "builtFrom": {
     "entity-overrides.json": "a41cc20172e9",
-    "officials.json": "aea27982c35c",
-    "tenders.json": "0e6878b60c21"
+    "officials.json": "ab5a1e077bf0",
+    "tenders.json": "2f7e02c0f5de"
   }
 }

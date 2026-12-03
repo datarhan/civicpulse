@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-01T23:16:45.457Z",
+  "generatedAt": "2026-12-03T04:34:32.060Z",
   "source": {
-    "tenders": "2026-12-01T23:02:43.869Z",
+    "tenders": "2026-12-03T04:11:26.285Z",
     "geo": "2026-12-01T23:06:53.931Z"
   },
   "universe": {
-    "totalContracts": 707,
-    "totalAmount": 126491325.77999994,
+    "totalContracts": 710,
+    "totalAmount": 126507685.77999994,
     "locatedContracts": 40,
     "locatedAmount": 3469216.14,
     "situatedContracts": 116,
@@ -18,7 +18,7 @@
     "dateMin": "2018-01-18",
     "dateMax": "2026-05-27",
     "totalDateMin": "2017-07-03",
-    "totalDateMax": "2026-11-17"
+    "totalDateMax": "2026-12-02"
   },
   "zones": [
     {
@@ -1174,6 +1174,31 @@
       }
     },
     {
+      "id": "695744",
+      "zones": [
+        "el-molinet"
+      ],
+      "matchedAlias": {
+        "el-molinet": "molinet"
+      },
+      "dana": false,
+      "amount": 10807.16,
+      "amountKind": "final",
+      "date": "2019-08-05",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.5544196,
+        -0.5510476
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "el Molinet",
+        "matchedText": "el Molinet",
+        "sourceId": "el-molinet"
+      }
+    },
+    {
       "id": "555312",
       "zones": [],
       "matchedAlias": {},
@@ -1385,31 +1410,6 @@
         "name": "Carretera de Vilamarxant",
         "matchedText": "Carretera de Vilamarxant",
         "sourceId": "carretera-de-vilamarxant"
-      }
-    },
-    {
-      "id": "695744",
-      "zones": [
-        "el-molinet"
-      ],
-      "matchedAlias": {
-        "el-molinet": "molinet"
-      },
-      "dana": false,
-      "amount": 10807.16,
-      "amountKind": "final",
-      "date": "2019-08-05",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5544196,
-        -0.5510476
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "el Molinet",
-        "matchedText": "el Molinet",
-        "sourceId": "el-molinet"
       }
     },
     {
@@ -1740,31 +1740,6 @@
       }
     },
     {
-      "id": "7482558",
-      "zones": [
-        "urbanitzacio-els-pous"
-      ],
-      "matchedAlias": {
-        "urbanitzacio-els-pous": "els pous"
-      },
-      "dana": false,
-      "amount": 7062.52,
-      "amountKind": "final",
-      "date": "2025-02-20",
-      "contractType": "services",
-      "categoryTitle": "agriculture",
-      "point": [
-        39.5233167,
-        -0.5191743
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Urbanització Els Pous",
-        "matchedText": "Urbanització Els Pous",
-        "sourceId": "urbanitzacio-els-pous"
-      }
-    },
-    {
       "id": "9895895",
       "zones": [],
       "matchedAlias": {},
@@ -2005,6 +1980,31 @@
         "name": "Polígono Industrial Masía Baló",
         "matchedText": "Polígono Industrial Masía Baló",
         "sourceId": "poligon-industrial-masia-balo"
+      }
+    },
+    {
+      "id": "7482558",
+      "zones": [
+        "urbanitzacio-els-pous"
+      ],
+      "matchedAlias": {
+        "urbanitzacio-els-pous": "els pous"
+      },
+      "dana": false,
+      "amount": 7062.52,
+      "amountKind": "final",
+      "date": "2025-02-20",
+      "contractType": "services",
+      "categoryTitle": "agriculture",
+      "point": [
+        39.5233167,
+        -0.5191743
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Urbanització Els Pous",
+        "matchedText": "Urbanització Els Pous",
+        "sourceId": "urbanitzacio-els-pous"
       }
     },
     {
@@ -3598,6 +3598,6 @@
     "geo.json": "27102dc1f4e7",
     "place-overrides.json": "5878849f1684",
     "streets.json": "5872340348bc",
-    "tenders.json": "0e6878b60c21"
+    "tenders.json": "2f7e02c0f5de"
   }
 }
