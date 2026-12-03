@@ -27582,7 +27582,7 @@
       "plenoDate": "2026-07-03",
       "segmentIndex": 88,
       "type": "acusacion_publica",
-      "speakerGroup": null,
+      "speakerGroup": "PP",
       "verbatim": "no nos ponéis nada en el pleno del 9 de marzo",
       "context": "y ahora está trabajando en la elaboración de los nuevos pliegos del contrato de auditar a la empresa actual que realiza el servicio, no nos ponéis nada en el pleno del 9 de marzo, José Ángel, en el expediente que se nos pasó de urgencia cinco horas antes del pleno, si llegó al que todos votamos a favor de esa urgencia porque era la rescisión del contrato había un punto en el que se decía que si",
       "topic": "transparencia",
@@ -27600,7 +27600,7 @@
       "plenoDate": "2026-07-03",
       "segmentIndex": 88,
       "type": "acusacion_publica",
-      "speakerGroup": null,
+      "speakerGroup": "PP",
       "verbatim": "si llegó al que todos votamos a favor de esa urgencia porque era la rescisión del contrato",
       "context": "en el expediente que se nos pasó de urgencia cinco horas antes del pleno, si llegó al que todos votamos a favor de esa urgencia porque era la rescisión del contrato había un punto en el que se decía que si",
       "topic": "transparencia",
@@ -163830,5 +163830,13 @@
       "reasoning": "Es un compromiso para llevar a pleno dos de las comisiones en una fecha específica (26 de julio de 2023), verificable en las actas de dicho pleno.",
       "requiresHumanApproval": true
     }
-  ]
+  ],
+  "builtFrom": {
+    "officials.json": "ab5a1e077bf0",
+    "pleno-findings.json": "18022b5a343f",
+    "pleno-speaker-map/": "4753ad68f906",
+    "pleno-transcripts/": "64500c451e0b",
+    "plenos-agendas.json": "e109324422b8",
+    "plenos.json": "4ed1a990ccdd"
+  }
 }

@@ -1,6 +1,6 @@
 {
   "plenoId": "51k7yx",
-  "generatedAt": "2026-11-30T08:34:27.016Z",
+  "generatedAt": "2026-12-03T08:34:59.474Z",
   "model": "gemini-3.5-flash",
   "promptVersion": "speaker-map-v2",
   "chunkSeconds": 600,
@@ -7679,8 +7679,8 @@
     "failedChunks": [
       {
         "chunk": 14,
-        "why": "covered 75% (floor 85%)",
-        "attempts": 2,
+        "why": "covered 64% (floor 85%)",
+        "attempts": 3,
         "givenUpUnder": {
           "prompt": "speaker-map-v2",
           "floor": 0.85,

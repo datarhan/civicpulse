@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T09:28:05.459Z",
+  "generatedAt": "2026-11-30T09:15:38.274Z",
   "source": {
     "description": "Press claims extracted by the laboratory pipeline",
     "contract": "src/scraper/press-claim.ts"
@@ -49,12 +49,12 @@
       "unspecified": 13
     },
     "articlesProcessed": 25,
-    "articlesAvailable": 113,
-    "llmUnavailable": 0,
+    "articlesAvailable": 156,
+    "llmUnavailable": 25,
     "extraccionesSinRespuesta": 0,
-    "windowFrom": "2026-07-01T07:00:00.000Z",
-    "windowTo": "2026-11-20T05:03:28.000Z",
-    "articulosVistos": 157
+    "windowFrom": "2026-11-23T10:26:47.000Z",
+    "windowTo": "2026-11-27T17:44:12.000Z",
+    "articulosVistos": 182
   },
   "articulos": [
     {
@@ -86,6 +86,12 @@
       "fingerprint": "ep2yjc",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-16T09:28:33.155Z"
+    },
+    {
+      "articleId": "139t7yw",
+      "fingerprint": "6z1o74",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "13zosn4",
@@ -134,6 +140,12 @@
       "fingerprint": "833w2x",
       "desenlace": "sin-afirmaciones",
       "procesadoEl": "2026-11-09T09:31:44.266Z"
+    },
+    {
+      "articleId": "16nznw2",
+      "fingerprint": "1s6nnnv",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "16twcj4",
@@ -208,6 +220,18 @@
       "procesadoEl": "2026-11-16T09:28:33.155Z"
     },
     {
+      "articleId": "1aq15hs",
+      "fingerprint": "gaotcc",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "1b317gg",
+      "fingerprint": "1o0zzh4",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "1b8xp5w",
       "fingerprint": "16ixve",
       "desenlace": "sin-afirmaciones",
@@ -272,6 +296,18 @@
       "fingerprint": "13vj4ds",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-23T09:28:05.459Z"
+    },
+    {
+      "articleId": "1ficc0v",
+      "fingerprint": "yrm130",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "1g1feij",
+      "fingerprint": "1s5y8j8",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "1gnmztq",
@@ -388,6 +424,12 @@
       "procesadoEl": "2026-11-02T09:21:51.958Z"
     },
     {
+      "articleId": "1n25k1v",
+      "fingerprint": "v5pkd0",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "1n4h2ak",
       "fingerprint": "1mm0diu",
       "desenlace": "sin-afirmaciones",
@@ -446,6 +488,12 @@
       "fingerprint": "u7egr0",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "1rq7ruk",
+      "fingerprint": "7pmv6c",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "1s3psp4",
@@ -514,6 +562,36 @@
       "procesadoEl": "2026-10-19T08:28:17.385Z"
     },
     {
+      "articleId": "1x96j58",
+      "fingerprint": "yv1h08",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "1xihayc",
+      "fingerprint": "1skwbcf",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "1y0t4r4",
+      "fingerprint": "r18xie",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "1yhvwnj",
+      "fingerprint": "2xlobs",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "1yvasnz",
+      "fingerprint": "36x7ew",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "1ywxxln",
       "fingerprint": "9bm4gp",
       "desenlace": "extraido",
@@ -538,6 +616,12 @@
       "procesadoEl": "2026-10-26T09:27:06.953Z"
     },
     {
+      "articleId": "3hbepa",
+      "fingerprint": "9mx69t",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "3jikj8",
       "fingerprint": "1haxv4s",
       "desenlace": "extraido",
@@ -550,6 +634,12 @@
       "procesadoEl": "2026-10-12T08:31:15.395Z"
     },
     {
+      "articleId": "3r1prs",
+      "fingerprint": "qz9kns",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "3r3ub6",
       "fingerprint": "101nprs",
       "desenlace": "descartado-en-triaje",
@@ -560,6 +650,18 @@
       "fingerprint": "1n28ylo",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-16T09:28:33.155Z"
+    },
+    {
+      "articleId": "4ta6o2",
+      "fingerprint": "11tus0w",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "57l8oi",
+      "fingerprint": "1mm0diu",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "58bxjw",
@@ -610,10 +712,22 @@
       "procesadoEl": "2026-11-09T09:31:44.266Z"
     },
     {
+      "articleId": "8jv1ic",
+      "fingerprint": "1dm74no",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "8m0mzw",
       "fingerprint": "38pdig",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-23T09:28:05.459Z"
+    },
+    {
+      "articleId": "9492vp",
+      "fingerprint": "v0n624",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "9gy4nc",
@@ -646,6 +760,12 @@
       "procesadoEl": "2026-11-09T09:31:44.266Z"
     },
     {
+      "articleId": "b240d4",
+      "fingerprint": "u3cf6o",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "b8rw3f",
       "fingerprint": "1jpl94s",
       "desenlace": "descartado-en-triaje",
@@ -662,6 +782,12 @@
       "fingerprint": "1ato0ec",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-23T09:28:05.459Z"
+    },
+    {
+      "articleId": "byu0fc",
+      "fingerprint": "jlbf9k",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "ccsnc0",
@@ -700,10 +826,22 @@
       "procesadoEl": "2026-10-19T08:28:17.385Z"
     },
     {
+      "articleId": "edut7o",
+      "fingerprint": "zcb4h0",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "eg0h5w",
       "fingerprint": "o6da4r",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-10-26T09:27:06.953Z"
+    },
+    {
+      "articleId": "es76b4",
+      "fingerprint": "9gagp4",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "f9c0sf",
@@ -916,10 +1054,22 @@
       "procesadoEl": "2026-10-12T08:31:15.395Z"
     },
     {
+      "articleId": "rubsig",
+      "fingerprint": "1v2m3ps",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
       "articleId": "t63w7o",
       "fingerprint": "1md5faw",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "tv7wn4",
+      "fingerprint": "q1oww8",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
       "articleId": "uacj7g",

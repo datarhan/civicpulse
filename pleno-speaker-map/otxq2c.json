@@ -1,6 +1,6 @@
 {
   "plenoId": "otxq2c",
-  "generatedAt": "2026-11-23T18:35:10.008Z",
+  "generatedAt": "2026-12-03T08:46:34.800Z",
   "model": "gemini-3.5-flash",
   "promptVersion": "speaker-map-v2",
   "chunkSeconds": 600,
@@ -5776,6 +5776,960 @@
       "end": 5868.9,
       "speaker": "c09/SPEAKER_05",
       "text": "pel mer fet de tindre una nacionalitat, i policies?"
+    },
+    {
+      "start": 6000,
+      "end": 6007.6,
+      "speaker": "c10/SPEAKER_01",
+      "text": "A això de final... A això de final, ¿va a ser este govern el que puga organitzar el Mundial del 2030?"
+    },
+    {
+      "start": 6007.6,
+      "end": 6019.9,
+      "speaker": "c10/SPEAKER_01",
+      "text": "¿Va a ser este govern el que diga a la selecció espanyola de futbol en el 2026 \"no vages al Mundial perquè va la selecció israeliana\"? ¿Va a ser este govern?"
+    },
+    {
+      "start": 6019.9,
+      "end": 6029.8,
+      "speaker": "c10/SPEAKER_01",
+      "text": "Vostés lo que fan és seguir els passos del PSOE. El PSOE té problemes en tot lo que ha dit Sir Luis, aixina és, i el PSOE crea cortines de fum una i altra vegada per no afrontar la realitat."
+    },
+    {
+      "start": 6029.8,
+      "end": 6035.5,
+      "speaker": "c10/SPEAKER_01",
+      "text": "I vostés se unixen a ells. Nosaltres estem en contra de la guerra, de qualsevol guerra, ho he dit i ho torne a dir,"
+    },
+    {
+      "start": 6035.5,
+      "end": 6051.3,
+      "speaker": "c10/SPEAKER_01",
+      "text": "i estem en contra del genocidi vinga d'una banda o d'altra, però pensem lo mateix que pensava Pedro Sánchez abans de canviar, com he dit per enèsima vegada, d'opinió. Gràcies."
+    },
+    {
+      "start": 6051.3,
+      "end": 6058.2,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Bueno, en cada intervenció et veig... m'has emocionat hui."
+    },
+    {
+      "start": 6058.2,
+      "end": 6068.7,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Et veig tan sens... et creus... et creus que este... et creus que este... que açò li lleva el temps a la gent? Per tant, ja que hem rebut les intervencions,"
+    },
+    {
+      "start": 6068.7,
+      "end": 6110.8,
+      "speaker": "c10/SPEAKER_02",
+      "text": "José Luis, por favor."
+    },
+    {
+      "start": 6110.8,
+      "end": 6114.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Me voy a ceñir al tiempo, muchas gracias."
+    },
+    {
+      "start": 6114.7,
+      "end": 6135.5,
+      "speaker": "c10/SPEAKER_03",
+      "text": "La bajeza del Partido Socialista que está gobernando con terrori- con antiguos terroristas de ETA y con partidos que pretenden la ruptura de España a mí me parece deplorable, por lo tanto no le voy a consentir ningún tipo de insulto a nuestras ideas porque además es que no escuchan."
+    },
+    {
+      "start": 6135.5,
+      "end": 6151.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "No escuchan lo que hemos dicho. Esta guerra la ha provocado el grupo terrorista Hamás, no el conflicto en general, esta guerra en concreto la ha provocado el grupo terrorista Hamás el siete de octubre. Y está en manos de Hamás liberarlos."
+    },
+    {
+      "start": 6151.7,
+      "end": 6165.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Y además he dicho: ojalá se acabe pronto y no muera una sola persona más. Vamos, ojalá no hubiera muerto ni un solo niño como se pueden imaginar, ni un niño ni un adulto ni ninguna mujer ni ningún hombre ni ningún animal tampoco."
+    },
+    {
+      "start": 6165.7,
+      "end": 6180.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Pero ahora la izquierda tiene un doble rasero que a mí me llama la atención: quinientos mil muertos en Siria, silencio absoluto; trescientos setenta y siete mil en Yemen, nadie se inmuta; cinco millones cuatrocientos mil euros de muertos en el Congo, ni un hashtag;"
+    },
+    {
+      "start": 6180.7,
+      "end": 6207.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "doscientos treinta y seis mil en Afganistán, cero pancartas; medio millón de muertos en Sudán, silencio tronador; trescientos mil muertos en Irak, ni lágrimas ni titulares; quinientos mil cristianos masacrados en Nigeria en dos mil veintitrés, indiferencia total;"
+    },
+    {
+      "start": 6207.7,
+      "end": 6221.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "diecisiete mil muertos en Gaza, horriblemente y ojalá no hubiera muerto ni uno solo, furia máxima, marchas, consignas, portadas, flotillas, etcétera, etcétera."
+    },
+    {
+      "start": 6221.7,
+      "end": 6232,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Ustedes tienen una doble moral, una doble moral contemporánea. La indignación no se cuenta por muertos, ustedes la cuentan por beneficios políticos. Gracias."
+    },
+    {
+      "start": 6232,
+      "end": 6234.5,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Més paraules?"
+    },
+    {
+      "start": 6234.5,
+      "end": 6243.2,
+      "speaker": "c10/SPEAKER_04",
+      "text": "Jo considere que és important parlar de condemnar el genocidi, com se parla, però clar..."
+    },
+    {
+      "start": 6243.2,
+      "end": 6255.2,
+      "speaker": "c10/SPEAKER_04",
+      "text": "Al final també lo que hem de contar és la història. És a dir, no se pot dir que condemnem un genocidi, però al mateix temps parlar de guerra, que és lo que fa el Partit Popular i Vox municipalment, val?"
+    },
+    {
+      "start": 6255.2,
+      "end": 6276.5,
+      "speaker": "c10/SPEAKER_04",
+      "text": "Perquè els dos esteu parlant d'una guerra, però al mateix temps el Partit Popular també està condemnant un genocidi. Aleshores no se pot parlar de dues coses que no tenen res que veure. Si se condemna un genocidi, si el Partit Popular vol condemnar el genocidi que està fent el govern israelià, lo que ha de fer és donar el seu suport a esta proposta i a més deixar de parlar de guerra, perquè no és una guerra."
+    },
+    {
+      "start": 6276.5,
+      "end": 6300.8,
+      "speaker": "c10/SPEAKER_04",
+      "text": "I si nosaltres condemnem una causa, en este cas la causa palestina, lo que hem de fer és també contar la seua història i des de quan va començar esta situació que és absolutament negativa per a la població palestina."
+    },
+    {
+      "start": 6300.8,
+      "end": 6328.5,
+      "speaker": "c10/SPEAKER_04",
+      "text": "A més, també vull destacar una cosa molt important, i és que nosaltres sí que estem ací a Riba-roja i estem representem grups municipals, però és clar que cadascú representa un espai polític que té unes idees polítiques i, bueno, que si no li representaren eixes idees polítiques estarien en altre espai polític o fora de la política. Lo que ací representa José Luis, Alberto i els regidors del Partit Popular és al Partit Popular i a Vox."
+    },
+    {
+      "start": 6328.5,
+      "end": 6354.7,
+      "speaker": "c10/SPEAKER_04",
+      "text": "És clar. I lo que representeu és, pues bueno, una vergonya per a Espanya, però lo que representeu és foto en Netanyahu. A mi em donaria moltíssima vergonya representar, defensar i donar suport a un genocida que lo que està fent és no deixar entrar la ajuda humanitaria, és tindre presos palestins des de fa moltíssims anys, presos a més menors d'edat,"
+    },
+    {
+      "start": 6354.7,
+      "end": 6382,
+      "speaker": "c10/SPEAKER_04",
+      "text": "i no condemnar-ho. Perquè torne a reiterar lo mateix: nosaltres clar que condemnem el terrorisme per descomptat i a més jo no em faig fotos en Hamás, cosa que, torne a reiterar, la dreta i l'extrema dreta sí. Per tant hi ha un problema, hi ha un problema que jo crec que lo que fa falta és que la dreta i l'extrema dreta puga llegir un poquet més i puga conéixer la història de la causa palestina. Per què? Perquè torne a repetir lo mateix que he repetit en altres qüestions: vosaltres solteu una idea política sense rigor i sense res. \"Es una guerra, volem que tots estiguen bé\". Ja, però això en què... hem de basar les coses en coses que siguen que siguen objectives i que se puguen corroborar. Perquè vosaltres solteu una idea a lo loco i després hi ha gent que se la creu al carrer. Per tant tenim un problema perquè vosaltres lo que... igual que la immigració il·legal, no sé quantos, el mateix concepte, solteu la idea i després hi ha gent que se la creu i després lo que passa és que en els carrers"
+    },
+    {
+      "start": 6382,
+      "end": 6418.7,
+      "speaker": "c10/SPEAKER_04",
+      "text": "pues ací està el problema. Aleshores jo crec que lo que heu d'estar és a l'altura, a l'altura també de moltíssima gent que se està reivindicant tant en tota Espanya i també, per exemple, en Itàlia, que tenim allà a l'extrema dreta també en Meloni, i lo que tenen que fer és, per supost, mira, l'únic bo que té Itàlia és el seu poble, que està reivindicant-se per una causa que és digna. Per tant, dreta i extrema dreta,"
+    },
+    {
+      "start": 6418.7,
+      "end": 6430,
+      "speaker": "c10/SPEAKER_04",
+      "text": "molt indigna, lo que heu de fer és aprendre, llegir i no representar lo que està fent el Partit Popular i Vox a nivell estatal. Gràcies."
+    },
+    {
+      "start": 6430,
+      "end": 6434,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Més paraules? Rafa, Compromís, dos minuts."
+    },
+    {
+      "start": 6434,
+      "end": 6435.8,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Vale, gràcies."
+    },
+    {
+      "start": 6435.8,
+      "end": 6451,
+      "speaker": "c10/SPEAKER_05",
+      "text": "La privació sistemàtica d'ajuda, incloent-hi aliments, aigua, electricitat i subministraments mèdics, ha provocat morts evitables, desnutrició i traumes profunds que marcaran a la població de Gaza durant generacions."
+    },
+    {
+      "start": 6451,
+      "end": 6494,
+      "speaker": "c10/SPEAKER_05",
+      "text": "La ajuda humanitària, especialment els aliments, se està utilitzant com a arma. Se està utilitzant com a esquer per a desplançar per la força a la població, per a complir objectius militars o és bloqueja per complet. L'ajuda no és una moneda de canvi, és un salvavides. Negar-la és un castig col·lectiu i és un crim de guerra."
+    },
+    {
+      "start": 6494,
+      "end": 6501.2,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Miren, des de l'inici de la guerra els palestins han sigut desplaçats per la força en repetides ocasions,"
+    },
+    {
+      "start": 6501.2,
+      "end": 6514,
+      "speaker": "c10/SPEAKER_05",
+      "text": "i molts han fugit per a salvar les seues vides en múltiples ocasions, inclòs gran part del personal de la que jo els he dit abans de la Associació Metges Sense Fronteres."
+    },
+    {
+      "start": 6514,
+      "end": 6522,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Entre el divuit de març i l'u d'octubre la ONU ha registrat més d'un milió dos-cents mil desplaçaments."
+    },
+    {
+      "start": 6522,
+      "end": 6537,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Des de mitjans d'agost quan es van intensificar les hostilitats en el nord de Gaza es van registrar quatre-cents quatre mil desplaçaments del nord del sud de Gaza,"
+    },
+    {
+      "start": 6537,
+      "end": 6564,
+      "speaker": "c10/SPEAKER_05",
+      "text": "i en l'actualitat més del huitanta-set percent de Gaza està baix ordres de desplaçament, la qual cosa obliga a dos milions de persones a concentrar-se en sol el tretze percent de la franja, una superfície d'uns quaranta-tres quilòmetres quadrats. Això suposa, fent comptes, al voltant de quaranta-set mil habitants per metre quadrat."
+    },
+    {
+      "start": 6564,
+      "end": 6576,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Per a que es facen una idea Riba-roja té cinquanta-set coma quaranta-nou quilòmetres per metre quar- quara- cinquanta-set coma quaranta-nou quilòmetres quadrats, perdó."
+    },
+    {
+      "start": 6576,
+      "end": 6594,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Això suposa entre quatre-cents trenta i quatre-cents quaranta habitants per quilòmetre quadrat. Estan confinar-lo, estan reprimint-lo. Això és un genocidi, no és una guerra, és un genocidi."
+    },
+    {
+      "start": 6594,
+      "end": 6601,
+      "speaker": "c10/SPEAKER_05",
+      "text": "I aixina ho creu el huitanta-dos percent de la població d'este país."
+    },
+    {
+      "start": 6601,
+      "end": 6613,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Lo que passa és que vostés seguixen sense reconéixer que és un genocidi i que la culpa de tot açò comença en un atac terrorista que tots i totes hem denunciat."
+    },
+    {
+      "start": 6613,
+      "end": 6620,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Tots i totes hem denunciat."
+    },
+    {
+      "start": 6620,
+      "end": 6651,
+      "speaker": "c10/SPEAKER_05",
+      "text": "Se estan matant xiquets. Vostés, vostés, la dreta i l'extrema dreta, que com ha dit alguna vegada el senyor alcalde, han votat en contra de l'avort, val? Estan a favor de que un xicot de quinze dies puga viure i estan donant ales o justificant la mort de més de divuit mil xiquets i xiquetes gazatís. Gràcies."
+    },
+    {
+      "start": 6651,
+      "end": 6656,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Més paraules? Teresa, última intervenció."
+    },
+    {
+      "start": 6600,
+      "end": 6605,
+      "speaker": "c11/SPEAKER_01",
+      "text": "no podemos frivolizar con una tragedia, ni hablar de vueltas ciclistas, ni de mundiales."
+    },
+    {
+      "start": 6605,
+      "end": 6611.2,
+      "speaker": "c11/SPEAKER_01",
+      "text": "Nosotros hablamos, como han comentado mis compañeros que compartimos la moción,"
+    },
+    {
+      "start": 6611.2,
+      "end": 6615.3,
+      "speaker": "c11/SPEAKER_01",
+      "text": "de más de sesenta y seis mil muertos, entre ellos dieciocho mil niños y niñas,"
+    },
+    {
+      "start": 6615.3,
+      "end": 6620.2,
+      "speaker": "c11/SPEAKER_01",
+      "text": "decenas de miles de heridos y centenares de miles de personas desplazadas sin refugio seguro."
+    },
+    {
+      "start": 6620.2,
+      "end": 6626.1,
+      "speaker": "c11/SPEAKER_01",
+      "text": "Hablamos del uso del hambre como un arma y queremos que quede claro que hablamos de un genocidio."
+    },
+    {
+      "start": 6626.1,
+      "end": 6633.3,
+      "speaker": "c11/SPEAKER_01",
+      "text": "Y esa es nuestra moción, el el repulso, el rebuig de de un genocidio que se está produciendo en el pueblo de Palestina"
+    },
+    {
+      "start": 6633.3,
+      "end": 6640,
+      "speaker": "c11/SPEAKER_01",
+      "text": "y salimos a decirlo con la boca eh con voz muy alta y venimos a reivindicarlo y a invitarlos"
+    },
+    {
+      "start": 6640,
+      "end": 6647.9,
+      "speaker": "c11/SPEAKER_01",
+      "text": "a que vengan a las reivindicaciones que hacemos desde hace ya tiempo en la plaza, como en los actos que hemos comentado anteriormente. Y eso es lo que lleva esta moción,"
+    },
+    {
+      "start": 6647.9,
+      "end": 6654.8,
+      "speaker": "c11/SPEAKER_01",
+      "text": "ni bombas de humo ni nada. Queremos que es una injusticia lo que está habiendo y lo que está pasando"
+    },
+    {
+      "start": 6654.8,
+      "end": 6661.9,
+      "speaker": "c11/SPEAKER_01",
+      "text": "y creemos que nuestro deber y nuestra obligación es reivindicar y decir que se pare ya este este genocidio. Nada más."
+    },
+    {
+      "start": 6663.8,
+      "end": 6670.3,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Bueno, la intención nuestra de las dos mil veinte vecinas que hemos escuchado es de una moción"
+    },
+    {
+      "start": 6670.3,
+      "end": 6677,
+      "speaker": "c11/SPEAKER_02",
+      "text": "en este caso los grupos políticos que tenemos acuerdo plenamente sobre este tema que está pasando"
+    },
+    {
+      "start": 6677,
+      "end": 6680.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "el genocidio sobre el pueblo palestino y los gazaís,"
+    },
+    {
+      "start": 6680.8,
+      "end": 6686.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "en el sentido de que permanentemente, hasta que"
+    },
+    {
+      "start": 6686.6,
+      "end": 6694.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "primero, que res respecte hoy, mientras que nosotros hablamos, pues a lo mejor setenta, ochenta eh palestinos han muerto a manos de Israel,"
+    },
+    {
+      "start": 6694.6,
+      "end": 6700.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "y mañana y hasta que lleguen a ese propuesta de acuerdo de paz que nosotros, a pesar de que en el fondo"
+    },
+    {
+      "start": 6700.8,
+      "end": 6706.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "posiblemente matizaríamos, lo importante es que paren de tirar eh cañonazos y que la gente no muera. Lo segundo importante"
+    },
+    {
+      "start": 6706.8,
+      "end": 6710.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "es que entre la ayuda humanitaria."
+    },
+    {
+      "start": 6710.1,
+      "end": 6713.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Eso es lo segundo importante. Lo tercero importante es que me suelten a los"
+    },
+    {
+      "start": 6713.8,
+      "end": 6719.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "secuestrados, los de los palestinos que están en las cárceles y los que tiene también Hamás."
+    },
+    {
+      "start": 6719.8,
+      "end": 6725.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Y lo cuarto importante y fundamental es la declaración de un Estado palestino libre."
+    },
+    {
+      "start": 6725.7,
+      "end": 6727.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "En derecho."
+    },
+    {
+      "start": 6727.8,
+      "end": 6731,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Porque esa es la clave de todo lo que está pasando."
+    },
+    {
+      "start": 6731,
+      "end": 6733.9,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Entonces, esta es la función que ha tenido el Gobierno,"
+    },
+    {
+      "start": 6733.9,
+      "end": 6739.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "porque todo lo que estén diciendo, la gente os ha mirado en las televisiones, ya saben la posición de Vox, pero por mucho que oiga blanquear al PP ahora, no va a blanquear a Feijóo."
+    },
+    {
+      "start": 6739.7,
+      "end": 6745.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Feijóo va a desautorizar claramente al presidente de Galicia por decir genocidio"
+    },
+    {
+      "start": 6745.4,
+      "end": 6751.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "y a y a Bonilla, el de el de Andalucía por decir genocidio, entre otras cosas, porque quieren ganar las elecciones en Galicia"
+    },
+    {
+      "start": 6751.7,
+      "end": 6757.9,
+      "speaker": "c11/SPEAKER_02",
+      "text": "y en Andalucía y saben que el ochenta por ciento de los españoles, esto va por el Partido Popular para que lo tenga, están en contra"
+    },
+    {
+      "start": 6757.9,
+      "end": 6764.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "del genocidio que está haciendo Israel sobre los palestinos y por eso a unos presidentes,"
+    },
+    {
+      "start": 6764.7,
+      "end": 6770.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "en términos electorales que ahí sí del Partido Popular, están diciendo que es un genocidio."
+    },
+    {
+      "start": 6770.8,
+      "end": 6776.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Lo ha desautorizado este fin de semana. Bueno, sobre todo Aznar, que es el que y además de las armas masivas, nuestro ideólogo,"
+    },
+    {
+      "start": 6776.4,
+      "end": 6781.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "el de Abascal también, porque Aznar era el ideólogo de Abascal, el del chiringuito, que también ha trabajado en la vida Abascal, entraba en el chiringuito de Aznar."
+    },
+    {
+      "start": 6781.8,
+      "end": 6787.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Después en el chiringuito de Ayuso, que, por cierto, ha recibido a la comercial del pueblo de Israel a ver si hace negocios mientras, mientras que mueren unos a ver si sigue haciendo negocios el Partido Popular"
+    },
+    {
+      "start": 6787.6,
+      "end": 6790.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "en Madrid, que lo está haciendo,"
+    },
+    {
+      "start": 6790.6,
+      "end": 6793.3,
+      "speaker": "c11/SPEAKER_02",
+      "text": "con el lobby judío."
+    },
+    {
+      "start": 6793.3,
+      "end": 6796.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Y el y el lobby sionista."
+    },
+    {
+      "start": 6796.2,
+      "end": 6798.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Eso sí que es una vergüenza."
+    },
+    {
+      "start": 6798.8,
+      "end": 6804,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Pero no decís nada, calláis porque sabéis que os va bien"
+    },
+    {
+      "start": 6804,
+      "end": 6810,
+      "speaker": "c11/SPEAKER_02",
+      "text": "y la y el copia y pega del Partido Popular, y que se lo apunte Hoy, lo vais a ganar vosotros"
+    },
+    {
+      "start": 6810,
+      "end": 6816.5,
+      "speaker": "c11/SPEAKER_02",
+      "text": "porque por mucho que quieran radicalizar los mensajes para pareceros, los originales sois vosotros."
+    },
+    {
+      "start": 6816.5,
+      "end": 6822.9,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Y desgraciadamente, bueno, ya muchos nos ocuparemos de que no gobernéis nunca jamás."
+    },
+    {
+      "start": 6822.9,
+      "end": 6828.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Nos vamos a ocupar democráticamente, no con las armas como nos se ocuparon y dieron el golpe, democráticamente lo haremos."
+    },
+    {
+      "start": 6828.4,
+      "end": 6835,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Pero la copia y pega del Partido Popular le va a ir mal. Bueno, le está yendo ya mal."
+    },
+    {
+      "start": 6835,
+      "end": 6841.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Por tanto, a cada animalada que digas tú y dos veces más el PP, peor para ellos. Tú más votos y ellos menos."
+    },
+    {
+      "start": 6841.6,
+      "end": 6844.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Le quitas electorado, que es lo que está pasando."
+    },
+    {
+      "start": 6844.6,
+      "end": 6851.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Porque claro, si en toda esta discusión se circunscribe a que uno resulta que el sanchismo ha parao la vuelta,"
+    },
+    {
+      "start": 6851.2,
+      "end": 6857.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "primero que es una demagogia absoluta, que no ha sido así, todo el mundo lo sabe, es decir, la ciudadanía que ha salido a la calle a reivindicar con hechos, que a veces son lamentables,"
+    },
+    {
+      "start": 6857.6,
+      "end": 6862.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "lamentamos todos pues que se hayan interrumpido por no sé qué."
+    },
+    {
+      "start": 6862.8,
+      "end": 6867.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Pero es que han muerto dieciocho mil niños y niñas,"
+    },
+    {
+      "start": 6867.4,
+      "end": 6870.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "de hambre."
+    },
+    {
+      "start": 6870.8,
+      "end": 6876.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "¿Hambre? ¿Tú sabes lo que significa el hambre? ¿Morir de hambre? ¿Te has parado a pensar alguna vez eso? Alberto, ¿tú te has parado a pensar lo que significa la fam?"
+    },
+    {
+      "start": 6876.1,
+      "end": 6885,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Pues calle calle la boca. Pues no no no no no. Quan quan li toque el torn, vostè té de parlar després. Sí, per al·lusions sí."
+    },
+    {
+      "start": 6885,
+      "end": 6888.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Com sempre, però guardant les formes, per favor, yo no le he interrumpido a usted, ha dicho lo que ha querido hoy, de Sánchez, de tal, ¿vale?"
+    },
+    {
+      "start": 6888.6,
+      "end": 6895.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Per tant, en eixe sentit, el seu partit no té una posició clara i vostè pot blanquear el que vulga ara,"
+    },
+    {
+      "start": 6895.2,
+      "end": 6898.5,
+      "speaker": "c11/SPEAKER_02",
+      "text": "però té a Ayuso, té a Aznar,"
+    },
+    {
+      "start": 6898.5,
+      "end": 6903.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "té per l'altra banda els altres, té a Feijóo que està enmig, té a Abascal que està pegant-los."
+    },
+    {
+      "start": 6903.4,
+      "end": 6908.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I per tant és una posició erràtica i que la paguen els espanyols."
+    },
+    {
+      "start": 6908.2,
+      "end": 6911.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I nosaltres hem sigut clars, el Govern d'Espanya."
+    },
+    {
+      "start": 6911.2,
+      "end": 6915.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I per tant, hi ha un moviment cívic que eixida al carrer,"
+    },
+    {
+      "start": 6915.6,
+      "end": 6921,
+      "speaker": "c11/SPEAKER_02",
+      "text": "com sempre ha passat en la història, de tots els moviments, a reivindicar per lo que estan reivindicant."
+    },
+    {
+      "start": 6921,
+      "end": 6926.3,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Primer, que paren de matar gent, segon, que entre l'ajuda humanitària i que salven vides, tercera, que eixquen tots de les càrcels"
+    },
+    {
+      "start": 6926.3,
+      "end": 6932.9,
+      "speaker": "c11/SPEAKER_02",
+      "text": "i els i els ostatges que té que ha segrestat Hamàs, i nosaltres anem a estar en eixe numantra ací que ho repetim una vegada i una altra."
+    },
+    {
+      "start": 6932.9,
+      "end": 6938.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "De primera hora vam condemnar... si hagueres vingut a alguna concentració a la plaça, hagueres vist que de primera hora, bueno, primera y en el ple, en dos mil vint-i-tres que vam dur ja la primera moció,"
+    },
+    {
+      "start": 6938.4,
+      "end": 6944.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "condemnàvem els atemptats efectivament de Hamàs per ser... i apunta-t'ho ahir també per a llegir, què és el sionisme,"
+    },
+    {
+      "start": 6944.6,
+      "end": 6950.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "i apunta que Hamàs el va crear Israel, perquè enfront de tenir l'Autoritat Palestina,"
+    },
+    {
+      "start": 6950.2,
+      "end": 6954.5,
+      "speaker": "c11/SPEAKER_02",
+      "text": "l'Autoritat Palestina, vale? que és Al Fatah,"
+    },
+    {
+      "start": 6954.5,
+      "end": 6958.5,
+      "speaker": "c11/SPEAKER_02",
+      "text": "és la que representa per a nosaltres els palestins."
+    },
+    {
+      "start": 6958.5,
+      "end": 6965.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I Hamàs és una escissió que es fa quan estava fort Iàsser Arafat negociant els Acords d'Oslo per a debilitar el poble palestí i el finançar els sionistes."
+    },
+    {
+      "start": 6965.1,
+      "end": 6968.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Els terroristes eixos que tu dius els finançava Netanyahu."
+    },
+    {
+      "start": 6968.6,
+      "end": 6971.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Els sionistes."
+    },
+    {
+      "start": 6971.1,
+      "end": 6976.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Com també van secundar part de la Segona Guerra Mundial en el nazisme, eren còmplices de Hitler."
+    },
+    {
+      "start": 6976.6,
+      "end": 6979.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Els sionistes israelians."
+    },
+    {
+      "start": 6979.7,
+      "end": 6983.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "No és la matança i l'holocaust que van fer contra el poble d'Israel."
+    },
+    {
+      "start": 6983.6,
+      "end": 6987.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I per tant d'això, per lo menys ja que hagueres llegit."
+    },
+    {
+      "start": 6987.8,
+      "end": 6991,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Si no ho compreneu, llegiu-ho."
+    },
+    {
+      "start": 6991,
+      "end": 6997,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I en eixe sentit, pues són posicions, diríem, bueno, respectables, i dir «jo no estic d'acord amb lo que està passant, és una massacre». Uy, qué malo, qué malos son los... No, no, esto es un genocidio,"
+    },
+    {
+      "start": 6997,
+      "end": 7004.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "digueu-ho clar i i ja està, i no passa res, com ho ha dit eh eh eh el president de Galícia o ho ha dit el d'Andalusia o ho ha dit el de Melilla."
+    },
+    {
+      "start": 7004.1,
+      "end": 7010.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I després queden ací i et peguen un carxot ni Monpó, ni Mazón, ni Feijóo per lo que has dit,"
+    },
+    {
+      "start": 7010.6,
+      "end": 7015.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "de denúncia, home, no tingues que et quedaràs més a gust. Si realment sents lo que està passant,"
+    },
+    {
+      "start": 7015.7,
+      "end": 7021.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "descansaràs intel·lectualment si dius que és un genocidio, vale? A tu i i te ho dic pel Partit Popular de la posició"
+    },
+    {
+      "start": 7021.4,
+      "end": 7026.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "que estàs sempre forçada per Vox, sempre forçada per Vox."
+    },
+    {
+      "start": 7026.6,
+      "end": 7032.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Vale? I això és un problema per a Espanya, no per al PP, eh, el problema que tenim és per a Espanya, lo que està passant entre Vox i vosaltres."
+    },
+    {
+      "start": 7032.2,
+      "end": 7036.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Però en fi, allà cadascú les posicions. No heu estat ni de primera hora"
+    },
+    {
+      "start": 7036.8,
+      "end": 7042.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "en la Democràcia Cristiana Europea, que ha sigut tímida, pues ni de primera hora Feijóo ha recolzat"
+    },
+    {
+      "start": 7042.2,
+      "end": 7047.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "a la presidenta de la Unió Europea, ni de primera hora."
+    },
+    {
+      "start": 7047.8,
+      "end": 7053.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Heu tingut una posició meandre, erràtica, que no du a res, i així queda, que estàs més pitjor valorat"
+    },
+    {
+      "start": 7053.6,
+      "end": 7058.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "que Pedro en estos moments, i que puja és Vox, i segueix, i segueix,"
+    },
+    {
+      "start": 7058.1,
+      "end": 7060.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "que estos aniran cap a dalt."
+    },
+    {
+      "start": 7060.7,
+      "end": 7063.3,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Eh, anem a la votació?"
+    },
+    {
+      "start": 7063.3,
+      "end": 7067.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Vale, ara que ho has demanat, et do la paraula per al·lusions."
+    },
+    {
+      "start": 7067.4,
+      "end": 7071.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Però curteta, eh? Que siga només dir una coseta."
+    },
+    {
+      "start": 7101,
+      "end": 7103.7,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Sí, sí."
+    },
+    {
+      "start": 7103.7,
+      "end": 7105.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "No, no."
+    },
+    {
+      "start": 7105.5,
+      "end": 7109.7,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Mire, per al·lusions li vaig a dir: posició erràtica la del seu govern del PSOE."
+    },
+    {
+      "start": 7109.7,
+      "end": 7115.6,
+      "speaker": "c11/SPEAKER_03",
+      "text": "El setanta-huit per cent de les armes que compra la Unió Europea van a Espanya, senyor,"
+    },
+    {
+      "start": 7115.6,
+      "end": 7120.2,
+      "speaker": "c11/SPEAKER_03",
+      "text": "i no estic parlant-li d'història, en el dos mil vint-i-cinc."
+    },
+    {
+      "start": 7122.4,
+      "end": 7127.2,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Per al·lusions. Objectivament parlant, tinc més estudis que vostè, objectivament parlant,"
+    },
+    {
+      "start": 7127.2,
+      "end": 7132.7,
+      "speaker": "c11/SPEAKER_03",
+      "text": "i probablement la comprensió lectora que tinga jo siga major també que la de vostè."
+    },
+    {
+      "start": 7132.7,
+      "end": 7136,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Sí, sí, ací qui em dóna, rep, i si no, no en donem."
+    },
+    {
+      "start": 7136,
+      "end": 7138.2,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Sé lo que és el sionisme."
+    },
+    {
+      "start": 7138.2,
+      "end": 7141.2,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Sé que atacant a Vox no em puix atacar a mi,"
+    },
+    {
+      "start": 7141.2,
+      "end": 7146.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "perquè el PP estarà on està i Vox créixerà, i vostès van cap a baix,"
+    },
+    {
+      "start": 7146.5,
+      "end": 7150.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "i ara s'agarren a lo que s'agarren perquè no tenen on agarrar-se."
+    },
+    {
+      "start": 7150.5,
+      "end": 7155.2,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Pues al·lusions personals li ho dic, objectivament parlant, tinc més estudis que vostè i com a comprensió lectora"
+    },
+    {
+      "start": 7155.2,
+      "end": 7160.1,
+      "speaker": "c11/SPEAKER_03",
+      "text": "estic on estic i no em fa falta el vistiplau ni de Monpó, ni de Mazón, ni de Feijóo per a dir lo que pense."
+    },
+    {
+      "start": 7163.8,
+      "end": 7168.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Vale, però ja que la té clara eixa al·lusió,"
+    },
+    {
+      "start": 7168.1,
+      "end": 7172.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "jo igual no m'he expressat bé o vostè ho ha entès mal."
+    },
+    {
+      "start": 7172.8,
+      "end": 7176.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Li he dit que no ha llegit lo suficient sobre el sionisme i crec que no ho ha fet."
+    },
+    {
+      "start": 7176.7,
+      "end": 7180.4,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Perquè si ho haguera fet, ho hauria omés de la seua intervenció."
+    },
+    {
+      "start": 7180.4,
+      "end": 7185.1,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I per tant, eixe sentit, crec que no. I per molts estudis que tinga de més,"
+    },
+    {
+      "start": 7185.1,
+      "end": 7189.6,
+      "speaker": "c11/SPEAKER_02",
+      "text": "ací tots nos coneixem la història, Alberto, de cadascú."
+    },
+    {
+      "start": 7189.6,
+      "end": 7193.5,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Tindre més estudis no significa ser millor persona, això ho vas començar tu."
+    },
+    {
+      "start": 7193.5,
+      "end": 7196.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Jo et dic lo que dic jo, no lo que dius tu."
+    },
+    {
+      "start": 7196.8,
+      "end": 7201.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Per tant, tindre millors estudis significa que tens"
+    },
+    {
+      "start": 7201.7,
+      "end": 7204.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "més estudis i ja està."
+    },
+    {
+      "start": 7204.2,
+      "end": 7207.7,
+      "speaker": "c11/SPEAKER_02",
+      "text": "I i saps lo que et vull dir? Que a millor Netanyahu també té més"
+    },
+    {
+      "start": 7207.7,
+      "end": 7214,
+      "speaker": "c11/SPEAKER_02",
+      "text": "estudis."
     }
   ],
   "rows": [
@@ -5906,6 +6860,22 @@
       ],
       "namesIndividual": false,
       "weak": false
+    },
+    {
+      "label": "c10/SPEAKER_05",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": "Rafa",
+      "evidence": [
+        {
+          "spokenBy": "c10/SPEAKER_02",
+          "at": 6430,
+          "quote": "Rafa, Compromís, dos minuts.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
     }
   ],
   "rejected": [
@@ -6028,51 +6998,13 @@
       "label": "c08/SPEAKER_03",
       "reason": "unresolvable",
       "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c10/SPEAKER_03",
+      "reason": "ambiguous",
+      "detail": "heard \"José Luis\" fits 2: José Luis Ramos March, José Luis Fernández Santamaría"
     }
   ],
-  "stats": {
-    "chunksExpected": 16,
-    "chunksTranscribed": 10,
-    "failedChunks": [
-      {
-        "chunk": 10,
-        "why": "quota exhausted, never attempted further"
-      },
-      {
-        "chunk": 11,
-        "why": "never attempted (quota exhausted earlier in the run)"
-      },
-      {
-        "chunk": 12,
-        "why": "never attempted (quota exhausted earlier in the run)"
-      },
-      {
-        "chunk": 13,
-        "why": "never attempted (quota exhausted earlier in the run)"
-      },
-      {
-        "chunk": 14,
-        "why": "never attempted (quota exhausted earlier in the run)"
-      },
-      {
-        "chunk": 15,
-        "why": "never attempted (quota exhausted earlier in the run)"
-      }
-    ],
-    "labelsSeen": 0,
-    "rowsAccepted": 8,
-    "rowsRejected": 24,
-    "rejectedBy": {
-      "evidence-speaker-mismatch": 9,
-      "unresolvable": 7,
-      "relation-contradicted": 2,
-      "evidence-outside-transcript": 5,
-      "ambiguous": 1
-    },
-    "attemptedThisRun": 1,
-    "apiCalls": 1,
-    "coverage": 0.693242146440116
-  },
   "revalidaciones": [
     {
       "fecha": "2026-11-24",
@@ -6080,5 +7012,40 @@
       "retiradas": 0,
       "noEvaluadas": 0
     }
-  ]
+  ],
+  "stats": {
+    "chunksExpected": 16,
+    "chunksTranscribed": 12,
+    "failedChunks": [
+      {
+        "chunk": 12,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 13,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 14,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 15,
+        "why": "never attempted (call budget spent; resumes next run)"
+      }
+    ],
+    "labelsSeen": 8,
+    "rowsAccepted": 9,
+    "rowsRejected": 25,
+    "rejectedBy": {
+      "evidence-speaker-mismatch": 9,
+      "unresolvable": 7,
+      "relation-contradicted": 2,
+      "evidence-outside-transcript": 5,
+      "ambiguous": 2
+    },
+    "attemptedThisRun": 2,
+    "apiCalls": 3,
+    "coverage": 0.849821041286903
+  }
 }

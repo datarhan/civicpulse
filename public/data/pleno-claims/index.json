@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-24T13:28:19.813Z",
+  "generatedAt": "2026-12-03T08:47:43.430Z",
   "version": "1",
   "plenos": [
     {
@@ -123,7 +123,7 @@
         "movilidad": 4,
         "salud": 1
       },
-      "bytes": 416000
+      "bytes": 416078
     },
     {
       "plenoId": "brxx5g",
@@ -264,7 +264,7 @@
         "empleo": 3,
         "movilidad": 1
       },
-      "bytes": 324581
+      "bytes": 324607
     },
     {
       "plenoId": "ma87e0",
@@ -356,7 +356,7 @@
         "cultura": 2,
         "vivienda": 2
       },
-      "bytes": 399016
+      "bytes": 399020
     },
     {
       "plenoId": "19gax3o",
@@ -458,7 +458,7 @@
         "salud": 1,
         "cultura": 2
       },
-      "bytes": 204154
+      "bytes": 204152
     },
     {
       "plenoId": "qz6weg",
