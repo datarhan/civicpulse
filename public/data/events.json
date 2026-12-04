@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-03T04:12:41.899Z",
+  "generatedAt": "2026-12-04T05:32:22.569Z",
   "source": {
     "url": "https://www.ribarroja.es/es/eventos/rss.xml",
     "platform": "Drupal RSS (oficial)"
   },
   "stats": {
     "total": 50,
-    "upcoming": 9,
-    "nextDate": "2026-12-07T16:00:00.000Z"
+    "upcoming": 13,
+    "nextDate": "2026-12-04T19:45:00.000Z"
   },
   "events": [
     {
@@ -21,26 +21,6 @@
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20260915%20IMG_0853.jpg?itok=XqSx2H2E"
     },
     {
-      "id": "al8y3b",
-      "title": "Encuentro coral 'Voces de la Memoria'",
-      "link": "https://www.ribarroja.es/es/evento/encuentro-coral-%27voces-de-la-memoria%27",
-      "eventDate": "2026-09-17T17:00:00.000Z",
-      "eventDateText": "17 de septiembre de 2026 19:00",
-      "publishedDate": "2026-09-18T10:05:56.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20260915%202026%20SEPTIEMBRE%20VOCES%20DE%20LA%20MEMORIA%20copia%20%281%29.jpg?itok=0r2CM5Iy"
-    },
-    {
-      "id": "1u45itn",
-      "title": "Actuación del Grupo Besarabia",
-      "link": "https://www.ribarroja.es/es/evento/actuaci%C3%B3n-del-grupo-besarabia",
-      "eventDate": "2026-09-17T17:00:00.000Z",
-      "eventDateText": "17 de septiembre de 2026 19:00",
-      "publishedDate": "2026-09-18T09:52:41.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20260915%20IMG_0855%20Grupo%20Besarabia.jpg?itok=LmOsXLY-"
-    },
-    {
       "id": "1pkh0hc",
       "title": "Riba-rock 2026",
       "link": "https://www.ribarroja.es/es/evento/riba-rock-2026",
@@ -49,26 +29,6 @@
       "publishedDate": "2026-09-18T10:15:01.000Z",
       "excerpt": "&nbsp;",
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20260915%20Riba_roc%20_2874543723519142061_n.jpeg?itok=GI6XBD1-"
-    },
-    {
-      "id": "12gjcdw",
-      "title": "Inauguración de la III Semana Fotográfica 'RibaFoto 2026'",
-      "link": "https://www.ribarroja.es/es/evento/inauguraci%C3%B3n-de-la-iii-semana-fotogr%C3%A1fica-%27ribafoto-2026%27",
-      "eventDate": "2026-09-18T16:30:00.000Z",
-      "eventDateText": "18 de septiembre de 2026 18:30",
-      "publishedDate": "2026-09-18T10:10:21.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20260915%20IMG_0854%20Semana%20fotografica.jpg?itok=2b8zYTPb"
-    },
-    {
-      "id": "18xsxmi",
-      "title": "Competiciones deportivas 20 de septiembre de 2026",
-      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-20-de-septiembre-de-2026",
-      "eventDate": "2026-09-20T07:00:00.000Z",
-      "eventDateText": "20 de septiembre de 2026 09:00",
-      "publishedDate": "2026-09-18T08:58:36.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_4.png?itok=KF0Qr3Yz"
     },
     {
       "id": "6vv8sw",
@@ -421,6 +381,26 @@
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_25.png?itok=6qryZ6Zw"
     },
     {
+      "id": "16cr9m8",
+      "title": "Competiciones deportivas viernes 4 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-viernes-4-de-diciembre-de-2026",
+      "eventDate": "2026-12-04T19:45:00.000Z",
+      "eventDateText": "04 de diciembre de 2026 20:45",
+      "publishedDate": "2026-12-03T11:32:50.000Z",
+      "excerpt": "&nbsp;",
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_25.png?itok=6qryZ6Zw"
+    },
+    {
+      "id": "1k2smyy",
+      "title": "Competiciones deportivas sábado 5 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-s%C3%A1bado-5-de-diciembre-de-2026",
+      "eventDate": "2026-12-05T08:00:00.000Z",
+      "eventDateText": "05 de diciembre de 2026 09:00",
+      "publishedDate": "2026-12-03T11:36:03.000Z",
+      "excerpt": "&nbsp;",
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_25.png?itok=6qryZ6Zw"
+    },
+    {
       "id": "j5vmds",
       "title": "Donación sangre 7 de diciembre de 2026",
       "link": "https://www.ribarroja.es/es/evento%2C-aviso/donaci%C3%B3n-sangre-7-de-diciembre-de-2026",
@@ -429,6 +409,26 @@
       "publishedDate": "2026-12-02T08:30:38.000Z",
       "excerpt": null,
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20261202%2012_%20Cartel%20Donaci%C3%B3n%207_DICIEMBRE%202026_0.jpg?itok=pMlFe0G9"
+    },
+    {
+      "id": "tbmnli",
+      "title": "Competiciones deportivas lunes 7 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-lunes-7-de-diciembre-de-2026",
+      "eventDate": "2026-12-07T19:30:00.000Z",
+      "eventDateText": "07 de diciembre de 2026 20:30",
+      "publishedDate": "2026-12-03T11:37:33.000Z",
+      "excerpt": "&nbsp;",
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_25.png?itok=6qryZ6Zw"
+    },
+    {
+      "id": "1hsk1go",
+      "title": "Competiciones deportivas miércoles 9 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-mi%C3%A9rcoles-9-de-diciembre-de-2026",
+      "eventDate": "2026-12-09T19:00:00.000Z",
+      "eventDateText": "09 de diciembre de 2026 20:00",
+      "publishedDate": "2026-12-03T11:39:11.000Z",
+      "excerpt": "&nbsp;",
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_25.png?itok=6qryZ6Zw"
     },
     {
       "id": "p83ow",

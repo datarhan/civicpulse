@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:14:44.287Z",
+  "generatedAt": "2026-12-04T05:40:16.146Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
@@ -12,13 +12,86 @@
     "closingSoon": 3,
     "withDetail": 46,
     "byMonth": {
-      "2026-12": 2,
+      "2026-12": 3,
       "2026-11": 18,
-      "2026-10": 25,
-      "2026-05": 1
+      "2026-10": 25
     }
   },
   "items": [
+    {
+      "id": "2587",
+      "fo": 2587,
+      "codigo": "2026/00279",
+      "titulo": "Carretillero/a retráctil con discapacidad",
+      "publishedAt": "2026-12-02",
+      "deadline": "2027-02-02",
+      "location": "Área industrial Riba-roja Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2587",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00279"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Carretillero/a retráctil con discapacidad"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Imprescindible, vehículo para acceder al puesto de trabajo, no hay transporte. Imprescindible discapacidad o incapacidad"
+          },
+          {
+            "label": "Porcentaje de discapacidad",
+            "value": "Igual o superior a 33%"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "FIJOS DISCONTINUOS"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "5"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Área industrial Riba-roja, Municipio: Riba-roja de Túria, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Horario",
+            "value": "Jornada laboral de 8 horas en turnos rotativos de mañana/tarde/noche"
+          },
+          {
+            "label": "Salario",
+            "value": "de 18000 a 22000"
+          },
+          {
+            "label": "Funciones",
+            "value": "Carretillero retractil y frontal"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "FIJOS DISCONTINUOS",
+        "numPuestos": "5",
+        "observaciones": "Imprescindible, vehículo para acceder al puesto de trabajo, no hay transporte. Imprescindible discapacidad o incapacidad",
+        "jornada": "Completa",
+        "horario": "Jornada laboral de 8 horas en turnos rotativos de mañana/tarde/noche",
+        "salario": "de 18000 a 22000",
+        "funciones": "Carretillero retractil y frontal",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
     {
       "id": "2581",
       "fo": 2581,
@@ -3583,89 +3656,6 @@
         "horario": "08:30-14 / 16:00-19:00 de lunes a viernes",
         "salario": "Según convenio industria del metal",
         "funciones": "Desempeñará sus tareas de manera independiente o conjunta en trabajos dedicados al montaje, mantenimiento, diagnóstico, reparación y puesta en marcha de equipos y sistemas de climatización, aire acondicionado, calefacción, tratamiento de aire, ventilación.",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2367",
-      "fo": 2367,
-      "codigo": "2026/00071",
-      "titulo": "Oficiales albañilería para obra civil",
-      "publishedAt": "2026-05-25",
-      "deadline": "2026-12-03",
-      "location": "Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2367",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00071"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Oficiales albañilería para obra civil"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Oficial de Albañileria para obra civil (Gasolineras, Naves...)"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "4"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "OFICIAL DE 3ª y ESPECIALISTAS"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46370"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno partido"
-          },
-          {
-            "label": "Horario",
-            "value": "Lunes a jueves de 08:00 a 18:00 Viernes de: 08:00 a 15:30 1 hora de almuerzo + 1 hora de comida (Excepto viernes)"
-          },
-          {
-            "label": "Salario",
-            "value": "Competitivo"
-          },
-          {
-            "label": "Funciones",
-            "value": "Oficial para Obra Civil"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "4",
-        "categoria": "OFICIAL DE 3ª y ESPECIALISTAS",
-        "observaciones": "Oficial de Albañileria para obra civil (Gasolineras, Naves...)",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46370",
-        "jornada": "Completa Turnos: Turno partido",
-        "horario": "Lunes a jueves de 08:00 a 18:00 Viernes de: 08:00 a 15:30 1 hora de almuerzo + 1 hora de comida (Excepto viernes)",
-        "salario": "Competitivo",
-        "funciones": "Oficial para Obra Civil",
         "vehiculo": "Sí",
         "ocupaciones": []
       }

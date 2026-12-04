@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:34:32.755Z",
+  "generatedAt": "2026-12-04T05:42:26.560Z",
   "source": "derived: tenders.json assignees + officials.json · overrides: entity-overrides.json",
   "stats": {
     "companies": 382,
@@ -6204,7 +6204,7 @@
   ],
   "builtFrom": {
     "entity-overrides.json": "a41cc20172e9",
-    "officials.json": "ab5a1e077bf0",
-    "tenders.json": "2f7e02c0f5de"
+    "officials.json": "cc6a0f082ede",
+    "tenders.json": "ad4fe1efed43"
   }
 }
