@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-05T12:51:03.659Z",
+  "generatedAt": "2026-12-05T13:50:53.186Z",
   "clusters": [
     {
       "clusterId": "1fjk2rc",
       "articleIds": [
         "1ilkqcw",
+        "1jyax7s",
         "44du5s",
         "6ag2pr",
         "7x2o0w",
@@ -17,11 +18,54 @@
         "LaSexta",
         "Las Provincias",
         "Levante-EMV",
-        "Libertad Digital"
+        "Libertad Digital",
+        "Mundo Deportivo"
       ],
       "fuentesOficiales": [],
       "earliestDate": "2026-11-29T16:30:00.000Z",
       "latestDate": "2026-11-30T11:36:17.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      }
+    },
+    {
+      "clusterId": "1no1xno",
+      "articleIds": [
+        "1mtw29o",
+        "llcrey"
+      ],
+      "outlets": [
+        "El Periódico de Aquí",
+        "Levante-EMV"
+      ],
+      "fuentesOficiales": [],
+      "earliestDate": "2026-12-02T15:29:17.000Z",
+      "latestDate": "2026-12-05T07:00:00.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      }
+    },
+    {
+      "clusterId": "1o0zzh4",
+      "articleIds": [
+        "1b317gg",
+        "9m3zqf"
+      ],
+      "outlets": [
+        "Cuestiones Laborales",
+        "La Vanguardia"
+      ],
+      "fuentesOficiales": [],
+      "earliestDate": "2026-11-16T10:17:05.000Z",
+      "latestDate": "2026-12-04T04:52:19.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -56,13 +100,13 @@
     }
   ],
   "stats": {
-    "totalClusters": 2,
+    "totalClusters": 4,
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "1a95643e7ebe",
+    "plenos-agendas.json": "9f0b425132a4",
     "press-claims-verified.json": "10e308fc2880",
-    "press.json": "48026b7029d5",
+    "press.json": "85985ffb8a53",
     "promises.json": "78479b1377ce"
   }
 }

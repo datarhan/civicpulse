@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-04T05:32:06.155Z",
+  "generatedAt": "2026-12-05T13:41:44.129Z",
   "source": {
     "name": "Boletín Oficial de la Provincia de València",
     "home": "https://bop.dival.es/bop/",
     "note": "Last 30 days · anuncios del Ayuntamiento de Riba-roja de Túria"
   },
   "stats": {
-    "total": 9,
-    "daysCovered": 22,
+    "total": 8,
+    "daysCovered": 21,
     "daysRequested": 30,
     "fetchFailures": 0,
     "latestDate": "2026-12-03"
@@ -92,16 +92,6 @@
       "bulletinDate": "06/11/2026",
       "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F13421",
       "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=06%2F11%2F2026"
-    },
-    {
-      "id": "31031984d7a1",
-      "regNumber": "2026/13391",
-      "title": "Anuncio del Ayuntamiento de Riba-roja de Túria sobre la delegación de competencias para la celebración de matrimonios civiles",
-      "entity": "Ayuntamiento de Riba-roja de Túria",
-      "date": "2026-11-05",
-      "bulletinDate": "05/11/2026",
-      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F13391",
-      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=05%2F11%2F2026"
     }
   ]
 }
