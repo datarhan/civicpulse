@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:05:59.242Z",
+  "generatedAt": "2026-12-05T12:51:03.645Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1191,39 +1191,22 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "ux557c",
-      "articleFingerprint": "1wtaebr",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/riba-roja-habilita-en-la-web-municipal-un-enlace-para-conocer-en-qu%C3%A9-mesa-votar-en-las-pr%C3%B3ximas-elecciones-generales",
-      "date": "2026-11-05T12:04:48.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 27,
+      "articleCount": 26,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
         "contradicho": 0,
-        "sin-datos": 26,
+        "sin-datos": 25,
         "promesa-repetida": 0
       },
       "checkedClaims": 7,
-      "meanTrustScore": 1.41,
+      "meanTrustScore": 1.35,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1501,7 +1484,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "a27a3ead3d89",
+    "plenos-agendas.json": "1a95643e7ebe",
     "press-claims-verified.json": "10e308fc2880",
     "press.json": "48026b7029d5",
     "promises.json": "78479b1377ce"
