@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T07:02:02.317Z",
+  "generatedAt": "2026-12-06T12:48:52.002Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1310,30 +1310,13 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "164g66f",
-      "articleFingerprint": "833w2x",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/listado-admitidos-y-excluidos-cheque-beb%C3%A9-%2B-2025",
-      "date": "2026-11-06T10:31:56.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 29,
+      "articleCount": 28,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
@@ -1342,7 +1325,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 7,
-      "meanTrustScore": 1.31,
+      "meanTrustScore": 1.32,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1684,7 +1667,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "8c00eca53896",
+    "plenos-agendas.json": "25317cb88d55",
     "press-claims-verified.json": "10e308fc2880",
     "press.json": "85985ffb8a53",
     "promises.json": "78479b1377ce"
