@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:48:52.019Z",
+  "generatedAt": "2026-12-06T14:03:35.217Z",
   "windowDays": 14,
   "items": [],
   "covered": [],
@@ -11,9 +11,9 @@
     "titularesConsiderados": 33
   },
   "builtFrom": {
-    "plenos-agendas.json": "25317cb88d55",
+    "plenos-agendas.json": "8b88578c84d9",
     "press-claims-verified.json": "10e308fc2880",
-    "press.json": "85985ffb8a53",
+    "press.json": "9c57848b50a1",
     "promises.json": "78479b1377ce"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:48:52.018Z",
+  "generatedAt": "2026-12-06T14:03:35.215Z",
   "clusters": [
     {
       "clusterId": "1fjk2rc",
@@ -24,6 +24,27 @@
       "fuentesOficiales": [],
       "earliestDate": "2026-11-29T16:30:00.000Z",
       "latestDate": "2026-11-30T11:36:17.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      }
+    },
+    {
+      "clusterId": "15my8hc",
+      "articleIds": [
+        "1gb260w",
+        "jjky0"
+      ],
+      "outlets": [
+        "7TeleValencia",
+        "elperiodic.com"
+      ],
+      "fuentesOficiales": [],
+      "earliestDate": "2026-12-04T15:18:17.000Z",
+      "latestDate": "2026-12-04T18:30:18.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -88,7 +109,7 @@
       "fuentesOficiales": [
         "Ayuntamiento de Riba-roja de Túria"
       ],
-      "earliestDate": "2026-11-27T10:21:14.000Z",
+      "earliestDate": "2026-11-27T08:00:00.000Z",
       "latestDate": "2026-11-27T12:24:02.000Z",
       "verdictMix": {
         "verificado": 0,
@@ -100,13 +121,13 @@
     }
   ],
   "stats": {
-    "totalClusters": 4,
+    "totalClusters": 5,
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "25317cb88d55",
+    "plenos-agendas.json": "8b88578c84d9",
     "press-claims-verified.json": "10e308fc2880",
-    "press.json": "85985ffb8a53",
+    "press.json": "9c57848b50a1",
     "promises.json": "78479b1377ce"
   }
 }

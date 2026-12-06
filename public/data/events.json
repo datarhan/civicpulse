@@ -1,25 +1,15 @@
 {
-  "generatedAt": "2026-12-05T13:41:57.217Z",
+  "generatedAt": "2026-12-06T13:54:01.732Z",
   "source": {
     "url": "https://www.ribarroja.es/es/eventos/rss.xml",
     "platform": "Drupal RSS (oficial)"
   },
   "stats": {
     "total": 50,
-    "upcoming": 22,
+    "upcoming": 23,
     "nextDate": "2026-12-07T16:00:00.000Z"
   },
   "events": [
-    {
-      "id": "1dmiakc",
-      "title": "Cine 'Scrooge y los fantasmas de la Navidad'",
-      "link": "https://www.ribarroja.es/es/evento/cine-%27scrooge-y-los-fantasmas-de-la-navidad%27",
-      "eventDate": "2026-01-08T21:00:00.000Z",
-      "eventDateText": "08 de enero de 2026 22:00",
-      "publishedDate": "2026-12-04T12:03:42.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/scroge%20y%20los%20fantasmas.jpg?itok=KaQ683LN"
-    },
     {
       "id": "1mzjkag",
       "title": "Competiciones deportivas 4 de octubre de 2026",
@@ -339,6 +329,16 @@
       "publishedDate": "2026-12-04T11:56:31.000Z",
       "excerpt": "&nbsp;",
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/ahora_los_suegros_son_ellos.jpg?itok=7ETroFkL"
+    },
+    {
+      "id": "1dmiakc",
+      "title": "Cine 'Scrooge y los fantasmas de la Navidad'",
+      "link": "https://www.ribarroja.es/es/evento/cine-%27scrooge-y-los-fantasmas-de-la-navidad%27",
+      "eventDate": "2027-01-08T21:00:00.000Z",
+      "eventDateText": "08 de enero de 2027 22:00",
+      "publishedDate": "2026-12-04T12:03:42.000Z",
+      "excerpt": "&nbsp;",
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/scroge%20y%20los%20fantasmas.jpg?itok=KaQ683LN"
     },
     {
       "id": "kkqx4g",

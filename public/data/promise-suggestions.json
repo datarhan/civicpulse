@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T13:50:36.796Z",
+  "generatedAt": "2026-12-06T14:03:17.760Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -42,7 +42,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -61,7 +61,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -92,7 +92,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -100,7 +100,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -108,7 +108,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -127,7 +127,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -148,7 +148,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -212,7 +212,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -291,26 +291,13 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
       "proposedStatus": "documentada",
-      "confidence": 0.4,
+      "confidence": 0.287,
       "reasoning": [
-        {
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPX0djQmtPeDg3NnNvVFlPZGpUN21OWmJvYW44amw5djJ6d2lPcXJMSjkyZmRQalVmdXRuenFiWndPZ2tCYnd0d05BVDgwT2Vzbi0yZlUydDc2M3NSUHRqTnhBTVlFZkFzcDR1WnA1NWFRbFBtQWhRQnEwWEt4S2JQaXZsRUtueTFTQVh2YVNfNXFKZl9oRklTeGNQX0YzdDZJN1NIbG8zQkFSQWwydWNaM3R3Zjg1V1JDQkxfSFFPZXBtbHRfcURkZDRqQ0JRRnZ0eVNkZFIwQ1loY3p6YURQcXB3bDXSAeoBQVVfeXFMT0ZWS1ZjMVEyalc0bGtoazFvRklDdmM3VXdsckpsWVNTR21qZXJ1S1YyQzRZQjh2cUs0dW5vNlhGdVVTQTU0T3hxc0lfNTZEWkZfSkJJUFJBTURxQmt4YkVsclhVU2NjVXFacEE1blR4cHBzdlc3eTlLOEhXalB3VjZ2MWZRQUplX0JIenAtdFEzV3BoQ3ZESk5UU19IRVhIUmhzQ0tfUFpnT1p5SVJvSjk0cWVWS0NfS0kzNjdPYTEwUXB1YWxGakd4cUlUblVBcXg1MzRCSUQ2QXFvQkdyOVBPcU9scTZPUEln?oc=5",
-          "date": "2026-09-25",
-          "quote": "Riba-roja instalará sensores en sus contenedores para conocer en tiempo real el nivel de llenado",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "contenedor",
-            "tiempo",
-            "real",
-            "llenado"
-          ]
-        },
         {
           "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOVTRzMU1WeWtleS1VNXF0UzhxX05lZlB3bmo0NkxMek9McWRaRkN0N1AxN21NSUUyMXRRYllpa3UxXzRhdFgyRGttOHpfajA0YnZ6TmJmVnh0S2hLQnV0WFFWbXd2N2tkX0g2enlKVEwySDVMWlp2eWhvMm1pWDhLQ19Yb0E0aGR1RDRCLUxWTXFYRDF5djVJa1puUDJHc0oxV3Z0NE5aUV8wMHV6OG9yX2N1YXRwSDNOZUdlWDZIMmF4aC1CbXlmNFdXWDM1b2VnVWRFWnFTM1dXaTVnSkVnMQ?oc=5",
           "date": "2026-09-25",
@@ -321,17 +308,6 @@
             "sensorizacion",
             "contenedor",
             "residuo"
-          ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxQdS1KWEd6U3RhYy1KMHdqM0k2SGdrLXp2ejFBWTNTLXdMSDhzMk96OE9tRnhQdTF5QlZQMDI5R1dTbjhnbUQtU1ZNX0k1bkJ1STBYc293ZG0yTkhyVUhfYklobU5EcnZZUVBvMHpjTHRCbzhXQUUxcm5BaTJjalludWsyMEFxd2ZmUWlLRkpKYmJ1UXBONy1hMkNOb04yV0pEQjBQa0Q5NEZnMkFsZUthcUw2eHFXRlR3dVkwWlV4MW93VUVscEl6TWI0SGZtOUp4cDRzbWVrUXN4Q2pMbkZsR0JLSEM0S2RxME9kX01YOTlUX3BPLV9Vc2duLXpTOGhhcGgwZHFsUnF3d2ZPNnNZ0gGjAkFVX3lxTFBobVBRTFgyUXlhWnhJcGMwRVhIMmpjVkxMODVpek9tNEhVeThWSTRBU21DYzVNUjUtazFOV3pzUTc0eDhpUFVWRG1uRVRPQXY1WGhxLUZQZzg5MTJOREFhNUd6a2MzSlZaZEY4MmMwRWt3ekxramUwYk5XaWhTbkdNWUpKSTdsX3R0UndaV0VVTURvdXZLS09sYlVZQTlNdEV2NXpra1Vib1doVC1xc0ZsaE9iVVJodXZSM3RUbzFxR1ZHZ1NfYzViMHlYbnJza0ljV2JXa2pVMmVlMmZoSTRPb2VnNlZoYVlUcWg5M19YS1M2Q3JiYkpRcGVZczdXc0RNbzlWeG5ua2Z3Y1ZUdC1GSGNqeUwxYy1OdlBPTVBmNk93Zw?oc=5",
-          "date": "2026-10-26",
-          "quote": "El proyecto europeo CircSyst impulsa la reutilización de agua industrial en Riba-roja con tecnología inteligente",
-          "kind": "press",
-          "publisher": "Cadena SER",
-          "matchedKeywords": [
-            "proyecto",
-            "europeo"
           ]
         },
         {
@@ -358,7 +334,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -424,26 +400,13 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
       "proposedStatus": "documentada",
       "confidence": 0.4,
       "reasoning": [
-        {
-          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOaFdsQmhCV1F2cHJvbHJ6RlU5bThHajduSi1BRW5ZczNXTzUzRlpYSUhndlBFOHRRZUFONzI2bFdDZFNHMDY4dUp5Yll6Rmt2UEkwdHNneUx4emltcmJKeWNTUHQ1akVqOHFOQVVIZzNXSkR5ZTc3WHJ1OXVJaGtGUUtUbmJRdHEtbGJHV2V4TXNWVmw2OXRIeDd5dzVIQXcxRExmc2ZtZHdDZjJ2RW03TG80QlFBMkZpM2ZqdUdibVc0ci1FN2dHd05HUWo4M3pZU3cwUUM3RXFIVnlRYjgxTF8yNG5mQW91cmdKcy1xbmlQZXNiRlptaEVGbDdEOWc?oc=5",
-          "date": "2026-10-15",
-          "quote": "Riba-roja formaliza con Veolia un nuevo contrato para la gestión integral del agua y modernizar infraestructuras",
-          "kind": "press",
-          "publisher": "Valencia Plaza",
-          "matchedKeywords": [
-            "agua",
-            "nuevo",
-            "contrato",
-            "veolia"
-          ]
-        },
         {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-formaliza-con-veolia-el-nuevo-contrato-del-ciclo-integral-del-agua-para-reforzar-la-sostenibilidad-y-modernizar-sus-infraestructuras",
           "date": "2026-10-08",
@@ -459,7 +422,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -530,7 +493,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -606,23 +569,19 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOY3JyRWF4YllvU0o0UWEyV05ILVAtMmJDa19DWHZYVmNHV1NNbE14RWJqTjBCM1pKWW04V3pLZHdHNjdRZ3R1VXpKbjAwaHZlS3dMOExDeFljWFIzN0dpYU9BdV9JOUZHWDBwS3NuZHRGNWEwdTk1elJmTXloYUJNM21RX3VFSWlrZ2ZhUVJ4V1NBbEx3WVdIcWNQVGFZVEFQUFg2N3JSbUN5NXVYWFZtN2dwMnNtMmFGN2xF?oc=5",
-          "date": "2026-11-09",
-          "quote": "VPP en Riba-roja: hasta 40 viviendas con prioridad para quienes perdieron su casa en la dana",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
+          "date": "2026-11-11",
+          "quote": "Riba-roja alcanza su máximo histórico de trabajadores autónomos, hasta 1.885 afiliaciones",
           "kind": "press",
-          "publisher": "El Periódico de Aquí",
+          "publisher": "Levante-EMV",
           "matchedKeywords": [
             "hasta",
-            "vivienda",
-            "prioridad",
-            "dana",
-            "perdieron",
-            "casa"
+            "maximo"
           ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-05T13:50:36.688Z"
+      "generatedAt": "2026-12-06T14:03:17.649Z"
     }
   ],
   "llmEvidence": [],
