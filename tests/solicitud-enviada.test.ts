@@ -13,7 +13,7 @@ import {
   vencimientoAfirmable,
   type EnvioSolicitud,
 } from '../src/scraper/solicitud-enviada'
-import { SENTIDOS_RESPUESTA } from '../src/scraper/solicitud-acceso'
+import { ORGANOS_RECLAMACION, SENTIDOS_RESPUESTA } from '../src/scraper/solicitud-acceso'
 
 /**
  * Las solicitudes que salieron POR CORREO, contadas en el propio reportaje.
@@ -989,6 +989,22 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
   // Una suspensión, igual que una remisión, mueve el reloj: tiene que decir
   // hasta qué, ir después del envío y constar dicha —quién la comunicó y con qué
   // palabras— en una incidencia de su misma fecha.
+  // Una reclamación por silencio presentada antes de que venza el plazo sería
+  // prematura: o la fila calcula mal su reloj, o la fecha está mal copiada. Y sin
+  // asiento no consta que se presentara.
+  it('cada reclamación lleva asiento, órgano del enum y llega con el plazo vencido o resuelto', () => {
+    for (const e of d.solicitudes.items.filter((x) => x.reclamada)) {
+      const r = e.reclamada!
+      expect(r.registro.trim(), `${e.organismo}: reclamada sin asiento`).not.toBe('')
+      expect(ORGANOS_RECLAMACION as readonly string[]).toContain(r.ante)
+      expect(r.fecha).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(
+        estadoDeEnvio(e, r.fecha),
+        `${e.organismo} · ${e.enviadaEl}: reclamada el ${r.fecha} con el plazo aún corriendo`,
+      ).not.toBe('en-plazo')
+    }
+  })
+
   it('cada suspensión dice hasta qué, va después del envío y consta dicha', () => {
     for (const e of d.solicitudes.items.filter((x) => x.suspendida)) {
       const s = e.suspendida!
@@ -1187,6 +1203,7 @@ describe('un apartado de solicitudes que se movió tras publicarse lo dice', () 
       e.remitida?.recibidaEl,
       e.suspendida?.fecha,
       e.ampliada?.fecha,
+      e.reclamada?.fecha,
       ...(e.incidencias ?? []).map((i) => i.fecha),
     ].filter((f): f is string => !!f)
 
@@ -1225,6 +1242,47 @@ describe('un apartado de solicitudes que se movió tras publicarse lo dice', () 
  * sigue «en plazo», y sin el rótulo se leería como si nadie hubiera dicho nada.
  * Así que el rótulo nombra cada fecha.
  */
+describe('una reclamación ante el Consell se dice y no mueve el reloj', () => {
+  const vencida: EnvioSolicitud = {
+    ...base,
+    via: 'la sede electrónica del Ayuntamiento',
+    enviadaEl: '2026-10-12',
+    registro: '2026015752',
+    entradaEl: '2026-10-13',
+  }
+  const reclamada: EnvioSolicitud = {
+    ...vencida,
+    reclamada: { fecha: '2026-12-07', ante: 'consell-cv', registro: 'GVRTE/2026/5650630' },
+  }
+
+  it('la frase añade cuándo, ante quién y con qué asiento, tras la del plazo', () => {
+    const f = fraseDeEnvio(reclamada, '2026-12-08')
+    expect(f.startsWith(fraseDeEnvio(vencida, '2026-12-08'))).toBe(true)
+    expect(f).toMatch(
+      /El 7 de diciembre de 2026 se presentó una reclamación ante el Consell de Transparència de la Comunitat Valenciana, con registro GVRTE\/2026\/5650630\.$/,
+    )
+  })
+
+  it('el estado y la pastilla no cambian: sigue sin resolverse', () => {
+    expect(estadoDeEnvio(reclamada, '2026-12-08')).toBe('vencida-sin-respuesta')
+    expect(etiquetaDeEnvio(reclamada, '2026-12-08')).toBe(etiquetaDeEnvio(vencida, '2026-12-08'))
+  })
+
+  it('con alcance, dice qué parte cubre', () => {
+    const parcial: EnvioSolicitud = {
+      ...reclamada,
+      reclamada: { ...reclamada.reclamada!, alcance: 'limitada a los nueve documentos' },
+    }
+    expect(fraseDeEnvio(parcial, '2026-12-08')).toMatch(
+      /con registro GVRTE\/2026\/5650630, limitada a los nueve documentos\.$/,
+    )
+  })
+
+  it('sin reclamación, la frase no la menciona', () => {
+    expect(fraseDeEnvio(vencida, '2026-12-08')).not.toMatch(/reclamaci/)
+  })
+})
+
 describe('rotuloDelDetalle · lo plegado se anuncia', () => {
   it('sin comunicaciones, sólo lo que se pidió', () => {
     expect(rotuloDelDetalle(base)).toBe('Lo que se pidió')

@@ -244,7 +244,7 @@
   "preguntasNota": "Estas preguntas se han remitido al Ayuntamiento de Riba-roja de Túria junto con una solicitud de acceso a la información amparada en la Ley 19/2013. Su respuesta se publicará íntegra y sin editar junto a este reportaje, y se hará constar qué preguntas quedaron sin responder.",
   "solicitudes": {
     "titulo": "Lo que se ha pedido, a quién y desde cuándo corre el plazo",
-    "nota": "El artículo 17.2 de la Ley 19/2013 admite «cualquier medio que permita tener constancia» de la identidad de quien pide, de la información solicitada y de una dirección de contacto: un correo que lleve las tres cosas es una vía válida de presentación. El artículo 20.1, en cambio, cuenta el mes «desde la recepción de la solicitud por el órgano competente para resolver», y de un correo consta el envío, no esa recepción. Por eso las fechas van contadas desde el envío y no se presentan como vencimientos acreditados. Una de ellas se presentó por el registro electrónico de la Generalitat y de ésa consta el asiento; pero la Generalitat la remitió después a Turisme Comunitat Valenciana por considerarlo el órgano competente, y de la fecha en que éste la recibió —la que cuenta para el artículo 20.1— todavía no hay constancia. Hasta que la haya, su plazo se cuenta desde que se comunicó la remisión y tampoco se presenta como vencimiento acreditado. La del Ayuntamiento se volvió a presentar por su Registro de Entrada, a petición suya: de ésa consta el asiento del mismo órgano que la resuelve, así que su plazo se cuenta desde la fecha de registro y se puede afirmar. La última a la Secretaría de Estado se presentó en el Registro de Entrada del Ayuntamiento, que la remitió por el registro electrónico de las entidades locales; el 6 de noviembre el Ministerio comunicó que la Secretaría de Estado la había aceptado y pasado a trámite ese día, así que su plazo se cuenta desde esa recepción y se puede afirmar. Este apartado se actualiza cuando hay movimiento, aunque las cifras de la pieza estén congeladas a su fecha: cada fila lleva la fecha de lo que cuenta.",
+    "nota": "El artículo 17.2 de la Ley 19/2013 admite «cualquier medio que permita tener constancia» de la identidad de quien pide, de la información solicitada y de una dirección de contacto: un correo que lleve las tres cosas es una vía válida de presentación. El artículo 20.1, en cambio, cuenta el mes «desde la recepción de la solicitud por el órgano competente para resolver», y de un correo consta el envío, no esa recepción. Por eso las fechas van contadas desde el envío y no se presentan como vencimientos acreditados. Una de ellas se presentó por el registro electrónico de la Generalitat y de ésa consta el asiento; pero la Generalitat la remitió después a Turisme Comunitat Valenciana por considerarlo el órgano competente, y de la fecha en que éste la recibió —la que cuenta para el artículo 20.1— todavía no hay constancia. Hasta que la haya, su plazo se cuenta desde que se comunicó la remisión y tampoco se presenta como vencimiento acreditado. La del Ayuntamiento se volvió a presentar por su Registro de Entrada, a petición suya: de ésa consta el asiento del mismo órgano que la resuelve, así que su plazo se cuenta desde la fecha de registro y se puede afirmar. La última a la Secretaría de Estado se presentó en el Registro de Entrada del Ayuntamiento, que la remitió por el registro electrónico de las entidades locales; el 6 de noviembre el Ministerio comunicó que la Secretaría de Estado la había aceptado y pasado a trámite ese día, así que su plazo se cuenta desde esa recepción y se puede afirmar. Este apartado se actualiza cuando hay movimiento, aunque las cifras de la pieza estén congeladas a su fecha: cada fila lleva la fecha de lo que cuenta. Las dos últimas se presentaron el 7 de diciembre de 2026: una por el Registro de Entrada del Ayuntamiento y otra por el registro electrónico de la Generalitat, dirigida a Turisme Comunitat Valenciana, que en otra solicitud de este medio contó el mes desde la entrada en ese registro. De las dos consta el asiento. Ese mismo día se presentó una reclamación ante el Consell de Transparència de la Comunitat Valenciana por la solicitud del Ayuntamiento que venció sin resolver tras su ampliación, limitada a los documentos; su fila dice el asiento.",
     "items": [
       {
         "organismo": "Ayuntamiento de Riba-roja de Túria",
@@ -277,6 +277,12 @@
         ],
         "ampliada": {
           "fecha": "2026-10-27"
+        },
+        "reclamada": {
+          "fecha": "2026-12-07",
+          "ante": "consell-cv",
+          "registro": "GVRTE/2026/5651111",
+          "alcance": "limitada a los nueve documentos de protección de datos; no incluye las ocho preguntas"
         }
       },
       {
@@ -370,6 +376,24 @@
           "recibidaEl": "2026-11-06",
           "porRegistro": true
         }
+      },
+      {
+        "organismo": "Ayuntamiento de Riba-roja de Túria",
+        "calendario": "ayuntamiento-de-riba-roja",
+        "enviadaEl": "2026-12-07",
+        "via": "la sede electrónica del Ayuntamiento",
+        "registro": "2026019723",
+        "respuesta": null,
+        "pide": "A raíz de la resolución de Turisme Comunitat Valenciana del 25 de noviembre: copia del acta de finalización de servicios del expediente 100/2025 (19 de junio de 2026); los informes de conformidad de cada contrato y las facturas conformadas; los documentos aportados al sistema CoFFEE como verificación de las actuaciones nº 8 y nº 9; la documentación justificativa del plan presentada ante Turisme Comunitat Valenciana sobre esas dos actuaciones; los entregables que los pliegos exigían a las adjudicatarias; la solicitud de ampliación del plazo del plan tras la DANA y su resolución, y las declaraciones de ausencia de conflicto de intereses y la evaluación del riesgo de fraude (artículo 6 de la Orden HFP/1030/2021). No repite lo ya pedido en las solicitudes 2026014913 y 2026015752."
+      },
+      {
+        "organismo": "Turisme Comunitat Valenciana",
+        "calendario": "generalitat-en-valencia",
+        "enviadaEl": "2026-12-07",
+        "via": "el registro electrónico de la Generalitat",
+        "registro": "GVRTE/2026/5649764",
+        "respuesta": null,
+        "pide": "A raíz de su resolución del 25 de noviembre (GVAGIP/2026/774): copia de las dos actas que cita, tal como constan en el sistema CoFFEE; la documentación justificativa que el Ayuntamiento presentara hasta el 30 de noviembre sobre las actuaciones nº 8 y nº 9; la información de seguimiento a agosto de 2026 de la que salen el 94,8 % del presupuesto y el 100 % de las actuaciones, actuación por actuación, y los requerimientos de subsanación dirigidos al Ayuntamiento y, si la verificación ha concluido, su resultado."
       }
     ]
   }

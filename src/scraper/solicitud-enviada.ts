@@ -41,12 +41,14 @@ import {
   type Calendario,
 } from './calendarios-inhabiles'
 import {
+  ORGANO_ETIQUETA,
   QUE_HICIERON,
   estadoDelMes,
   faltaElCalendario,
   fraseDeInhabiles,
   inhabilesQueSalta,
   venceEl,
+  type OrganoReclamacion,
   type SentidoRespuesta,
   type Vencimiento,
 } from './solicitud-acceso'
@@ -235,6 +237,30 @@ export interface EnvioSolicitud {
      */
     fecha: string
   }
+  /**
+   * Se presentó una RECLAMACIÓN contra la desestimación —presunta o expresa—
+   * ante el órgano de garantía (art. 24 de la Ley 19/2013; en la Comunitat,
+   * art. 38 de la Ley 1/2022, ante el Consell).
+   *
+   * Lo estrenaron las tres que se reclamaron el 07-12-2026 por silencio. Es un
+   * paso NUESTRO, no una comunicación suya, así que no cabe en `incidencias`
+   * («lo que contestaron sin resolver»). Y NO MUEVE EL RELOJ de esta fila: el
+   * plazo del art. 20 ya venció, y el de la reclamación es de otro órgano. Por
+   * eso el estado no cambia —sigue sin resolverse, que es la verdad— y la frase
+   * sólo añade que se reclamó, cuándo y con qué asiento.
+   */
+  reclamada?: {
+    /** La fecha de presentación de la reclamación, la de su justificante. */
+    fecha: string
+    ante: OrganoReclamacion
+    /** El asiento del justificante: sin él no consta que se presentara. */
+    registro: string
+    /**
+     * Si la reclamación cubre sólo parte de lo pedido, cuál, dicho para
+     * continuar la frase («limitada a …»). Sin él se lee que cubre todo.
+     */
+    alcance?: string
+  }
 }
 
 const MESES = [
@@ -383,6 +409,18 @@ function diaDelPlazo(v: Vencimiento, festivos: FestivosPorAnio): string {
  * falla con el primer organismo que no encaja.
  */
 export function fraseDeEnvio(e: EnvioSolicitud, hoy: string): string {
+  const frase = fraseDelPlazo(e, hoy)
+  if (!e.reclamada) return frase
+  const r = e.reclamada
+  return (
+    `${frase} El ${enCastellano(r.fecha)} se presentó una reclamación ante el ` +
+    `${ORGANO_ETIQUETA[r.ante]}, con registro ${r.registro}` +
+    (r.alcance ? `, ${r.alcance}.` : '.')
+  )
+}
+
+/** La frase sin la reclamación: el envío y su reloj. */
+function fraseDelPlazo(e: EnvioSolicitud, hoy: string): string {
   const cabeza =
     `${e.organismo} · enviada el ${enCastellano(e.enviadaEl)} por ${e.via}` +
     (e.registro ? `, con registro ${e.registro}` : '') +
