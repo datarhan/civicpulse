@@ -15,7 +15,7 @@ import { desenlaceVigente } from '../scraper/press-extraccion'
 import { esAnuncioClasificado } from '../scraper/press-clasificado'
 import { corpusMunicipales, corpusReales } from '../scraper/claim-verdicts'
 import { CATALOGUE } from '../i18n'
-import { rellena } from './formatters'
+import { rellena, truncateAtWord } from './formatters'
 
 /**
  * El catálogo castellano como `t`, para quien llama sin idioma: las pruebas, la e2e
@@ -68,7 +68,9 @@ function articulosDeLaVentana(press, verified, now) {
     if (esAnuncioClasificado({ sourceHost: c.articleSourceHost })) continue
     fuera.set(c.articleId, {
       id: c.articleId,
-      title: c.articleTitle ?? c.verbatim?.slice(0, 120) ?? null,
+      // Sin titular, la cita, cortada en palabra y con «…»: cortada a secas se
+      // leía como un titular que acaba a media frase.
+      title: c.articleTitle ?? (c.verbatim ? truncateAtWord(c.verbatim, 120) : null),
       link: c.articleUrl,
       source: c.articleSource,
       sourceHost: c.articleSourceHost ?? null,
