@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-11-16T07:30:12.070Z",
+  "generatedAt": "2026-12-07T07:30:10.007Z",
   "frozenUntil": null,
   "legalNotice": "CivicPulse es un proyecto de civic-tech independiente, sin vinculación con el Ayuntamiento de Riba-roja de Túria ni con ningún partido político. Las promesas listadas son compromisos públicos atribuidos a partidos y cargos, cada uno con su fuente enlazada: el documento oficial o la noticia de prensa que recoge la cita. Para correcciones, derecho de rectificación o propuesta de nuevas fuentes: abrir una issue en github.com/datarhan/civicpulse con la etiqueta correccion-promesa. Plazo de revisión: 24 h. Plazo de resolución: 72 h. Durante el periodo electoral oficial (LOREG art. 50), el tracker entra en modo solo-lectura y los estados quedan congelados a la fecha publicada en cada ficha.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new?labels=correccion-promesa",
@@ -507,10 +507,121 @@
       "status": "documentada",
       "evidence": [],
       "createdAt": "2026-11-16",
+      "response": null,
       "autoPublished": {
         "at": "2026-11-16T07:30:12.070Z",
         "by": "auto-curation-v1",
         "confidence": 0.85,
+        "reviewState": "pending-review"
+      }
+    },
+    {
+      "id": "ac-psoe-10lmeys",
+      "party": "PSOE",
+      "title": "Nueva campaña de bonos de comercio local: 2.000 bonos de 50€ por 100€",
+      "quote": "El Ayuntamiento de Riba-roja de Túria ha puesto en marcha una nueva edición de la campaña del Bono Comercio, una iniciativa destinada a incentivar las compras en los establecimientos locales y apoyar al tejido comercial del municipio.",
+      "source": {
+        "url": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio",
+        "publisher": "Ayuntamiento Riba-roja de Túria"
+      },
+      "madeAt": "2026-12-04",
+      "topic": "other",
+      "kind": "anuncio-gobierno",
+      "status": "documentada",
+      "evidence": [],
+      "createdAt": "2026-12-07",
+      "autoPublished": {
+        "at": "2026-12-07T07:30:10.007Z",
+        "by": "auto-curation-v1",
+        "confidence": 0.7,
+        "reviewState": "pending-review"
+      }
+    },
+    {
+      "id": "ac-psoe-1qvklf9",
+      "party": "PSOE",
+      "title": "Destino de 3,3 millones del remanente de 2025 a cancelar préstamos bancarios",
+      "quote": "El Ayuntamiento de Riba-roja de Túria ha aprobado esta mañana destinar los 3’3 millones de euros procedentes del remanente económico del pasado año 2025 a cancelar préstamos bancarios solicitados y a sanear la denominada “cuenta 555” por los pagos realizado hace 30 años pero que no se habían registrado en los asientos contables correspondientes.",
+      "source": {
+        "url": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+        "publisher": "Ayuntamiento Riba-roja de Túria"
+      },
+      "madeAt": "2026-12-01",
+      "topic": "fiscal",
+      "kind": "anuncio-gobierno",
+      "status": "documentada",
+      "evidence": [],
+      "createdAt": "2026-12-07",
+      "autoPublished": {
+        "at": "2026-12-07T07:30:10.007Z",
+        "by": "auto-curation-v1",
+        "confidence": 0.8,
+        "reviewState": "pending-review"
+      }
+    },
+    {
+      "id": "ac-psoe-144i36w",
+      "party": "PSOE",
+      "title": "Lanzamiento del programa municipal \"Encuentra Talento\" para jóvenes",
+      "quote": "El Ayuntamiento de Riba-roja de Túria ha dado un paso decisivo en su estrategia de desarrollo local y retención del capital humano cualificado con el lanzamiento de \"Encuentra Talento\".",
+      "source": {
+        "url": "https://www.ribarroja.es/es/noticia/riba-roja-conecta-el-talento-joven-con-su-motor-empresarial-a-trav%C3%A9s-del-nuevo-programa-%22encuentra-talento%22",
+        "publisher": "Ayuntamiento Riba-roja de Túria"
+      },
+      "madeAt": "2026-10-26",
+      "topic": "empleo",
+      "kind": "anuncio-gobierno",
+      "status": "documentada",
+      "evidence": [],
+      "createdAt": "2026-12-07",
+      "autoPublished": {
+        "at": "2026-12-07T07:30:10.007Z",
+        "by": "auto-curation-v1",
+        "confidence": 0.75,
+        "reviewState": "pending-review"
+      }
+    },
+    {
+      "id": "ac-psoe-1vhpk34",
+      "party": "PSOE",
+      "title": "Proyecto de 30 km de vías ciclo-peatonales con municipios limítrofes",
+      "quote": "El proyecto, que se ejecutará en los próximos años, prevé la conexión con l’ Eliana, la Pobla de Vallbona, Loriguilla, Vilamarxant, Benaguacil, Llíria y Manises.",
+      "source": {
+        "url": "https://www.ribarroja.es/es/noticia/riba-roja-proyecta-un-modelo-de-v%C3%ADas-ciclo-peatonales-de-30-kil%C3%B3metros-para-conectar-el-municipio-con-las-poblaciones-lim%C3%ADtrofes-y-recuperar-la-senda-del-parque-fluvial-del-t%C3%BAria",
+        "publisher": "Ayuntamiento Riba-roja de Túria"
+      },
+      "madeAt": "2026-10-23",
+      "topic": "movilidad",
+      "kind": "anuncio-gobierno",
+      "status": "documentada",
+      "evidence": [],
+      "createdAt": "2026-12-07",
+      "autoPublished": {
+        "at": "2026-12-07T07:30:10.007Z",
+        "by": "auto-curation-v1",
+        "confidence": 0.75,
+        "reviewState": "pending-review"
+      }
+    },
+    {
+      "id": "ac-psoe-hegbxs",
+      "party": "PSOE",
+      "title": "Renovación de la red municipal de contenedores: 320 nuevas unidades",
+      "quote": "Riba-roja de Túria ya cuenta con su nueva red de contenedores: 320 unidades de carga lateral, con un 40 % más de capacidad, fabricadas con un 70 % de material reciclado y con un diseño más accesible y ergonómico, pensado para que cualquier persona pueda usarlas con comodidad.",
+      "source": {
+        "url": "https://www.ribarroja.es/es/noticia/riba-roja-estrena-contenedores-en-todo-el-municipio%3A-320-unidades-con-m%C3%A1s-capacidad%2C-m%C3%A1s-accesibles-y-fabricadas-en-el-pol%C3%ADgono",
+        "publisher": "Ayuntamiento Riba-roja de Túria"
+      },
+      "madeAt": "2026-11-19",
+      "topic": "medio-ambiente",
+      "kind": "anuncio-gobierno",
+      "status": "documentada",
+      "evidence": [],
+      "createdAt": "2026-12-07",
+      "autoPublished": {
+        "at": "2026-12-07T07:30:10.007Z",
+        "by": "auto-curation-v1",
+        "confidence": 0.72,
         "reviewState": "pending-review"
       }
     }
