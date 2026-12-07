@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:49:20.372Z",
+  "generatedAt": "2026-12-07T09:33:43.813Z",
   "windowDays": 14,
   "items": [
     {
@@ -27,7 +27,7 @@
   },
   "builtFrom": {
     "plenos-agendas.json": "e9cfb4445d32",
-    "press-claims-verified.json": "10e308fc2880",
+    "press-claims-verified.json": "442acf726ab5",
     "press.json": "9c57848b50a1",
     "promises.json": "67c2a973c6b9"
   }

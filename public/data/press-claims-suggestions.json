@@ -1,60 +1,61 @@
 {
-  "generatedAt": "2026-11-30T09:15:38.274Z",
+  "generatedAt": "2026-12-07T09:27:28.352Z",
   "source": {
     "description": "Press claims extracted by the laboratory pipeline",
     "contract": "src/scraper/press-claim.ts"
   },
   "stats": {
-    "total": 222,
+    "total": 249,
     "byType": {
       "promesa": 23,
-      "afirmacion_numerica": 98,
+      "afirmacion_numerica": 111,
       "cita_obra": 6,
       "cita_convenio": 7,
       "acusacion_publica": 0,
-      "dato_municipal": 88
+      "dato_municipal": 102
     },
     "bySource": {
-      "Periòdic del Camp de Túria": 46,
+      "Periòdic del Camp de Túria": 53,
       "Levante-EMV": 11,
       "Actualidad Valencia": 2,
       "Valencia Plaza": 9,
-      "Ayuntamiento de Riba-roja de Túria": 147,
+      "Ayuntamiento de Riba-roja de Túria": 166,
       "Las Provincias": 2,
       "El Periódico de Aquí": 1,
       "elperiodic.com": 2,
       "Valencia Noticias": 1,
-      "ComarcalCV": 1
+      "ComarcalCV": 1,
+      "La Razón": 1
     },
     "byTopic": {
-      "fiscal": 20,
+      "fiscal": 30,
       "vivienda": 7,
       "movilidad": 24,
-      "medio-ambiente": 54,
-      "social": 12,
+      "medio-ambiente": 55,
+      "social": 15,
       "cultura": 10,
       "seguridad": 4,
-      "empleo": 7,
+      "empleo": 10,
       "urbanismo": 27,
       "salud": 1,
-      "transparencia": 6,
+      "transparencia": 9,
       "educacion": 12,
-      "demografia": 3,
-      "other": 35
+      "demografia": 4,
+      "other": 41
     },
     "byAttributedSource": {
-      "outlet": 103,
-      "municipal": 104,
+      "outlet": 119,
+      "municipal": 115,
       "opposition": 2,
       "unspecified": 13
     },
     "articlesProcessed": 25,
-    "articlesAvailable": 156,
-    "llmUnavailable": 25,
+    "articlesAvailable": 153,
+    "llmUnavailable": 0,
     "extraccionesSinRespuesta": 0,
-    "windowFrom": "2026-11-23T10:26:47.000Z",
-    "windowTo": "2026-11-27T17:44:12.000Z",
-    "articulosVistos": 182
+    "windowFrom": "2026-11-30T18:45:14.000Z",
+    "windowTo": "2026-12-05T07:00:00.000Z",
+    "articulosVistos": 207
   },
   "articulos": [
     {
@@ -178,10 +179,28 @@
       "procesadoEl": "2026-11-23T09:28:05.459Z"
     },
     {
+      "articleId": "17l6pcs",
+      "fingerprint": "wocd12",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "17vyk5k",
       "fingerprint": "15q20to",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "180jxqg",
+      "fingerprint": "tvpeyo",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
+      "articleId": "183jh20",
+      "fingerprint": "fe8l4c",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "18kyu4h",
@@ -200,6 +219,12 @@
       "fingerprint": "mns35o",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-16T09:28:33.155Z"
+    },
+    {
+      "articleId": "1a26xkg",
+      "fingerprint": "o59dva",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "1a3qtdm",
@@ -280,6 +305,12 @@
       "procesadoEl": "2026-11-09T09:31:44.266Z"
     },
     {
+      "articleId": "1davc74",
+      "fingerprint": "1y6z8gc",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "1dfdixf",
       "fingerprint": "1yzpxiw",
       "desenlace": "descartado-en-triaje",
@@ -308,6 +339,24 @@
       "fingerprint": "1s5y8j8",
       "desenlace": "llm-no-disponible",
       "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "1g5tom9",
+      "fingerprint": "13jr35m",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
+      "articleId": "1gb260w",
+      "fingerprint": "1i21my",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
+      "articleId": "1gng1qi",
+      "fingerprint": "bxtbwo",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "1gnmztq",
@@ -364,6 +413,12 @@
       "procesadoEl": "2026-11-23T09:28:05.459Z"
     },
     {
+      "articleId": "1j3hdf4",
+      "fingerprint": "1q7g4o4",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "1je9lnf",
       "fingerprint": "1vtkblg",
       "desenlace": "descartado-en-triaje",
@@ -376,6 +431,12 @@
       "procesadoEl": "2026-10-19T08:28:17.385Z"
     },
     {
+      "articleId": "1jyhxbu",
+      "fingerprint": "kfgsto",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "1kpsc1b",
       "fingerprint": "vyxa8w",
       "desenlace": "sin-afirmaciones",
@@ -386,6 +447,12 @@
       "fingerprint": "535kj8",
       "desenlace": "sin-afirmaciones",
       "procesadoEl": "2026-10-26T09:27:06.953Z"
+    },
+    {
+      "articleId": "1kva51g",
+      "fingerprint": "1qt1hh4",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "1kvsb24",
@@ -422,6 +489,12 @@
       "fingerprint": "16e2qve",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "1mtw29o",
+      "fingerprint": "1no1xno",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "1n25k1v",
@@ -536,6 +609,12 @@
       "fingerprint": "75fdnc",
       "desenlace": "sin-afirmaciones",
       "procesadoEl": "2026-10-19T08:28:17.385Z"
+    },
+    {
+      "articleId": "1use8yw",
+      "fingerprint": "9bywe0",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "1v0b3hs",
@@ -688,6 +767,12 @@
       "procesadoEl": "2026-11-23T09:28:05.459Z"
     },
     {
+      "articleId": "69r5xk",
+      "fingerprint": "t68les",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "6mxh64",
       "fingerprint": "v1pf50",
       "desenlace": "extraido",
@@ -748,6 +833,12 @@
       "procesadoEl": "2026-10-26T09:27:06.953Z"
     },
     {
+      "articleId": "9m3zqf",
+      "fingerprint": "1xc9s4w",
+      "desenlace": "sin-afirmaciones",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "a21vs4",
       "fingerprint": "13x15ss",
       "desenlace": "descartado-en-triaje",
@@ -788,6 +879,12 @@
       "fingerprint": "jlbf9k",
       "desenlace": "llm-no-disponible",
       "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "c0ikaw",
+      "fingerprint": "mw9fxu",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "ccsnc0",
@@ -850,6 +947,12 @@
       "procesadoEl": "2026-10-26T09:27:06.953Z"
     },
     {
+      "articleId": "fo1upo",
+      "fingerprint": "y9eusc",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "g1o0wg",
       "fingerprint": "1oq9rbg",
       "desenlace": "extraido",
@@ -892,6 +995,18 @@
       "procesadoEl": "2026-10-19T08:28:17.385Z"
     },
     {
+      "articleId": "jjky0",
+      "fingerprint": "15my8hc",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
+      "articleId": "jvnd4w",
+      "fingerprint": "lht9p0",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "jxh8xl",
       "fingerprint": "18i7oa8",
       "desenlace": "sin-afirmaciones",
@@ -926,6 +1041,12 @@
       "fingerprint": "1mwsfdl",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-23T09:28:05.459Z"
+    },
+    {
+      "articleId": "llcrey",
+      "fingerprint": "3vyxve",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "loiujc",
@@ -1060,10 +1181,22 @@
       "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
+      "articleId": "t0s9yz",
+      "fingerprint": "14wor20",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "t63w7o",
       "fingerprint": "1md5faw",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "tcpgps",
+      "fingerprint": "ibrvrw",
+      "desenlace": "sin-afirmaciones",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "tv7wn4",
@@ -1096,6 +1229,12 @@
       "procesadoEl": "2026-11-09T09:31:44.266Z"
     },
     {
+      "articleId": "veiqox",
+      "fingerprint": "1k6kd4e",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
       "articleId": "vibox0",
       "fingerprint": "3zj37c",
       "desenlace": "sin-afirmaciones",
@@ -1124,6 +1263,18 @@
       "fingerprint": "nrw0v7",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "y36ydc",
+      "fingerprint": "1ioq0m0",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
+      "articleId": "ycmko0",
+      "fingerprint": "7sqwc4",
+      "desenlace": "sin-afirmaciones",
+      "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
       "articleId": "ypkp7c",
@@ -6345,6 +6496,641 @@
       },
       "confidence": 0.5,
       "reasoning": "Cifra concreta (100.000 euros) y partida presupuestaria verificable en presupuestos municipales, aunque solo se dispone del titular sin cuerpo del artículo.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "c0ikaw-0-num",
+      "articleId": "c0ikaw",
+      "articleFingerprint": "mw9fxu",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87841-riba-roja-llanca-2-000-bons-que-dupliquen-el-poder-de-compra-per-50-euros-sobtenen-100.html",
+      "articleDate": "2026-12-04T17:34:26.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "un total de 2.000 bons que permeten als seus beneficiaris disposar de 100 euros per a consumir en els comerços adherits",
+      "context": "La campanya ha distribuït un total de 2.000 bons que permeten als seus beneficiaris disposar de 100 euros per a consumir en els comerços adherits, després de realitzar un desemborsament de tan sols 50 euros.",
+      "topic": "other",
+      "entities": {
+        "amountEuros": 100,
+        "count": 2000,
+        "countUnit": "bons",
+        "referencedEntity": "Bo Comerç"
+      },
+      "confidence": 0.9,
+      "reasoning": "Es una cifra concreta de bonos distribuidos y su valor, verificable con los registros del programa municipal.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "c0ikaw-1-num",
+      "articleId": "c0ikaw",
+      "articleFingerprint": "mw9fxu",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87841-riba-roja-llanca-2-000-bons-que-dupliquen-el-poder-de-compra-per-50-euros-sobtenen-100.html",
+      "articleDate": "2026-12-04T17:34:26.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "desemborsament de tan sols 50 euros",
+      "context": "...disposar de 100 euros per a consumir en els comerços adherits, després de realitzar un desemborsament de tan sols 50 euros.",
+      "topic": "other",
+      "entities": {
+        "amountEuros": 50,
+        "referencedEntity": "Bo Comerç"
+      },
+      "confidence": 0.9,
+      "reasoning": "Especifica el coste exacto que debe pagar el beneficiario, dato verificable con la convocatoria oficial.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "c0ikaw-2-num",
+      "articleId": "c0ikaw",
+      "articleFingerprint": "mw9fxu",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87841-riba-roja-llanca-2-000-bons-que-dupliquen-el-poder-de-compra-per-50-euros-sobtenen-100.html",
+      "articleDate": "2026-12-04T17:34:26.000Z",
+      "segmentIndex": 2,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "1.850 es van destinar al contingent general mitjançant sorteig notarial",
+      "context": "Del total de targetes disponibles, 1.850 es van destinar al contingent general mitjançant sorteig notarial, mentre que les 150 restants es van reservar per a persones majors de 65 anys.",
+      "topic": "other",
+      "entities": {
+        "count": 1850,
+        "countUnit": "bons",
+        "referencedEntity": "contingent general (sorteig notarial)"
+      },
+      "confidence": 0.85,
+      "reasoning": "Cifra concreta de bonos asignados por sorteo notarial, verificable con el acta del sorteo.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "c0ikaw-3-num",
+      "articleId": "c0ikaw",
+      "articleFingerprint": "mw9fxu",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87841-riba-roja-llanca-2-000-bons-que-dupliquen-el-poder-de-compra-per-50-euros-sobtenen-100.html",
+      "articleDate": "2026-12-04T17:34:26.000Z",
+      "segmentIndex": 3,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "les 150 restants es van reservar per a persones majors de 65 anys",
+      "context": "Del total de targetes disponibles, 1.850 es van destinar al contingent general mitjançant sorteig notarial, mentre que les 150 restants es van reservar per a persones majors de 65 anys, facilitant també la seua participació en aquesta iniciativa.",
+      "topic": "demografia",
+      "entities": {
+        "count": 150,
+        "countUnit": "bons",
+        "referencedEntity": "persones majors de 65 anys"
+      },
+      "confidence": 0.85,
+      "reasoning": "Cifra concreta de bonos reservados a un colectivo específico, verificable con las bases de la convocatoria.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "c0ikaw-4-dat",
+      "articleId": "c0ikaw",
+      "articleFingerprint": "mw9fxu",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87841-riba-roja-llanca-2-000-bons-que-dupliquen-el-poder-de-compra-per-50-euros-sobtenen-100.html",
+      "articleDate": "2026-12-04T17:34:26.000Z",
+      "segmentIndex": 4,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "El termini per a canviar el saldo romandrà obert fins al 31 de desembre de 2026",
+      "context": "El termini per a canviar el saldo romandrà obert fins al 31 de desembre de 2026, data límit per a utilitzar els 100 euros disponibles en cada targeta.",
+      "topic": "other",
+      "entities": {
+        "amountEuros": 100,
+        "date": "2026-12-31",
+        "referencedEntity": "Bo Comerç"
+      },
+      "confidence": 0.85,
+      "reasoning": "Establece una fecha límite administrativa concreta, verificable con las bases de la convocatoria municipal.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "c0ikaw-5-dat",
+      "articleId": "c0ikaw",
+      "articleFingerprint": "mw9fxu",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87841-riba-roja-llanca-2-000-bons-que-dupliquen-el-poder-de-compra-per-50-euros-sobtenen-100.html",
+      "articleDate": "2026-12-04T17:34:26.000Z",
+      "segmentIndex": 5,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "La campanya estableix un bo per persona, per a majors de 18 anys i amb DNI o NIE.",
+      "context": "La campanya estableix un bo per persona, per a majors de 18 anys i amb DNI o NIE. Les targetes, de caràcter prepagament físic, poden utilitzar-se exclusivament de manera presencial en els comerços adherits.",
+      "topic": "social",
+      "entities": {
+        "count": 1,
+        "countUnit": "bo per persona",
+        "referencedEntity": "Bo Comerç"
+      },
+      "confidence": 0.8,
+      "reasoning": "Son requisitos de elegibilidad verificables frente a las bases oficiales de la convocatoria.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1a26xkg-0-num",
+      "articleId": "1a26xkg",
+      "articleFingerprint": "o59dva",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-04T11:20:45.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "Se abre un plazo de 2 días hábiles para presentar reclamaciones, a contar desde el día siguiente al de la publicación de este anuncio.",
+      "context": "Se publica el acta provisional de baremación correspondiente al procedimiento de selección del alumnado/trabajador del programa TALENT JOVE RIBACTIVA. Se abre un plazo de 2 días hábiles para presentar reclamaciones, a contar desde el día siguiente al de la publicación de este anuncio.",
+      "topic": "empleo",
+      "entities": {
+        "count": 2,
+        "countUnit": "días hábiles",
+        "referencedEntity": "TALENT JOVE RIBACTIVA"
+      },
+      "confidence": 0.65,
+      "reasoning": "Es un plazo administrativo verificable comparando con la fecha real de publicación del anuncio.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1a26xkg-1-dat",
+      "articleId": "1a26xkg",
+      "articleFingerprint": "o59dva",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-04T11:20:45.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "Se publica el acta provisional de baremación correspondiente al procedimiento de selección del alumnado/trabajador del programa TALENT JOVE RIBACTIVA.",
+      "context": "Procedimiento de selección del alumnado/trabajador del programa TALENT JOVE RIBACTIVA (FOTAV_2026_17_46). Se publica el acta provisional de baremación correspondiente al procedimiento de selección del alumnado/trabajador del programa TALENT JOVE RIBACTIVA.",
+      "topic": "empleo",
+      "entities": {
+        "date": "04 de diciembre de 2026",
+        "referencedEntity": "TALENT JOVE RIBACTIVA (FOTAV/2026/17/46)"
+      },
+      "confidence": 0.6,
+      "reasoning": "Es un acto administrativo concreto (publicación de acta) contrastable con el expediente FOTAV/2026/17/46.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1kva51g-0-num",
+      "articleId": "1kva51g",
+      "articleFingerprint": "1qt1hh4",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio",
+      "articleDate": "2026-12-04T10:59:30.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "2.000 bonos que duplican el poder de compra",
+      "context": "Riba-roja activa el comercio local con 2.000 bonos que duplican el poder de compra: por 50 euros se obtienen 100 para gastar en los establecimientos del municipio",
+      "topic": "other",
+      "entities": {
+        "count": 2000,
+        "countUnit": "bonos",
+        "referencedEntity": "comercio local"
+      },
+      "confidence": 0.6,
+      "reasoning": "Cifra concreta del número de bonos emitidos, verificable contra los datos del programa municipal.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1kva51g-1-num",
+      "articleId": "1kva51g",
+      "articleFingerprint": "1qt1hh4",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio",
+      "articleDate": "2026-12-04T10:59:30.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "por 50 euros se obtienen 100 para gastar en los establecimientos del municipio",
+      "context": "Riba-roja activa el comercio local con 2.000 bonos que duplican el poder de compra: por 50 euros se obtienen 100 para gastar en los establecimientos del municipio",
+      "topic": "other",
+      "entities": {
+        "amountEuros": 100,
+        "countUnit": "euros",
+        "referencedEntity": "bono de comercio local"
+      },
+      "confidence": 0.6,
+      "reasoning": "Describe una relación numérica concreta (coste 50€ / valor 100€) contrastable con las bases del programa de bonos.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1j3hdf4-0-dat",
+      "articleId": "1j3hdf4",
+      "articleFingerprint": "1q7g4o4",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-provisional-de-baremaci%C3%B3n-del-personal-docente-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-03T12:49:59.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "Se publican las actas provisionales de baremación correspondientes al procedimiento de selección del personal docente del programa TALENT JOVE RIBACTIVA.",
+      "context": "Procedimiento de selección del personal docente del programa TALENT JOVE RIBACTIVA (FOTAV/2026/17/46) Se publican las actas provisionales de baremación correspondientes al procedimiento de selección del personal docente del programa TALENT JOVE RIBACTIVA.",
+      "topic": "empleo",
+      "entities": {
+        "date": "2026-12-03",
+        "referencedEntity": "Programa Talent Jove Ribactiva (FOTAV/2026/17/46)"
+      },
+      "confidence": 0.85,
+      "reasoning": "Es una publicación administrativa verificable contra el tablón/sede electrónica del Ayuntamiento y el expediente FOTAV/2026/17/46.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1j3hdf4-1-dat",
+      "articleId": "1j3hdf4",
+      "articleFingerprint": "1q7g4o4",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-provisional-de-baremaci%C3%B3n-del-personal-docente-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-03T12:49:59.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "Se abre un plazo de 2 días hábiles para presentar alegaciones, a contar desde el día siguiente al de la publicación de este anuncio.",
+      "context": "Se publican las actas provisionales de baremación correspondientes al procedimiento de selección del personal docente del programa TALENT JOVE RIBACTIVA. Se abre un plazo de 2 días hábiles para presentar alegaciones, a contar desde el día siguiente al de la publicación de este anuncio.",
+      "topic": "transparencia",
+      "entities": {
+        "count": 2,
+        "countUnit": "días hábiles",
+        "date": "2026-12-03",
+        "referencedEntity": "Programa Talent Jove Ribactiva (FOTAV/2026/17/46)"
+      },
+      "confidence": 0.85,
+      "reasoning": "El plazo de alegaciones es un dato administrativo con un valor numérico y fecha de inicio verificables en el anuncio oficial.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "180jxqg-0-num",
+      "articleId": "180jxqg",
+      "articleFingerprint": "tvpeyo",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87762-riba-roja-destinara-els-33-milions-del-romanent-de-2025-a-cancellar-prestecs-bancaris.html",
+      "articleDate": "2026-12-01T16:25:21.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "Riba-roja destinarà els 3,3 milions del romanent de 2025 a cancel·lar préstecs bancaris",
+      "context": "Titular: \"Riba-roja destinarà els 3,3 milions del romanent de 2025 a cancel·lar préstecs bancaris\" (Periòdic del Camp de Túria, 2026-12-01). No se dispone del cuerpo del artículo, sólo del titular.",
+      "topic": "fiscal",
+      "entities": {
+        "amountEuros": 3300000,
+        "date": "2025",
+        "referencedEntity": "Riba-roja de Túria"
+      },
+      "confidence": 0.55,
+      "reasoning": "Afirma una cifra concreta (3,3 millones de euros del romanent de 2025) destinada a cancelar préstamos bancarios, dato verificable contra el presupuesto o acuerdo municipal correspondiente.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-0-num",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "los 3’3 millones de euros procedentes del remanente económico del pasado año 2025",
+      "context": "El Ayuntamiento de Riba-roja de Túria ha aprobado esta mañana destinar los 3’3 millones de euros procedentes del remanente económico del pasado año 2025 a cancelar préstamos bancarios solicitados y a sanear la denominada “cuenta 555” por los pagos realizado hace 30 años pero que no se habían registrado en los asientos contables correspondientes.",
+      "topic": "fiscal",
+      "entities": {
+        "amountEuros": 3300000,
+        "date": "2025",
+        "referencedEntity": "remanente de tesorería 2025"
+      },
+      "confidence": 0.9,
+      "reasoning": "Cifra concreta del remanente destinado a cancelar deuda y sanear la contabilidad, verificable en el acuerdo plenario.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-1-num",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "la liquidación de Riba-roja de Túria del pasado año 2025 se saldó con un resultado positivo de 4’5 millones de euros en cuanto al superávit",
+      "context": "Cabe recordar que la liquidación de Riba-roja de Túria del pasado año 2025 se saldó con un resultado positivo de 4’5 millones de euros en cuanto al superávit que, tras los correspondientes procesos administrativos contables, se configuró en un remanente de 3’3 millones de euros.",
+      "topic": "fiscal",
+      "entities": {
+        "amountEuros": 4500000,
+        "date": "2025",
+        "referencedEntity": "superávit liquidación presupuestaria 2025"
+      },
+      "confidence": 0.88,
+      "reasoning": "Cifra de superávit de la liquidación presupuestaria 2025, comprobable en el expediente de liquidación municipal.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-2-num",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 2,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "aquellos pagos que se realizaron en su momento, entre los años 1993 y 2006, por valor de 2’3 millones de euros",
+      "context": "el equipo de gobierno de Riba-roja de Túria ha procedido a sanear la denominada “cuenta 555” para aplicar aquellos pagos que se realizaron en su momento, entre los años 1993 y 2006, por valor de 2’3 millones de euros pero que, en aquel periodo de tiempo, no se procedió a su aplicación en la correspondiente contabilidad del ayuntamiento.",
+      "topic": "fiscal",
+      "entities": {
+        "amountEuros": 2300000,
+        "date": "1993-2006",
+        "referencedEntity": "cuenta 555"
+      },
+      "confidence": 0.85,
+      "reasoning": "Cifra y periodo concreto de pagos no contabilizados en la cuenta 555, dato verificable en los asientos contables municipales.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-3-num",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 3,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "cancelar parte de la deuda contraída por la solicitud de diversos préstamos bancarios del Ayuntamiento de Riba-roja de Túria por un valor de 942.242 euros",
+      "context": "Además, el Ministerio de Hacienda instaba, en un segundo paso, a cancelar parte de la deuda contraída por la solicitud de diversos préstamos bancarios del Ayuntamiento de Riba-roja de Túria por un valor de 942.242 euros.",
+      "topic": "fiscal",
+      "entities": {
+        "amountEuros": 942242,
+        "referencedEntity": "Ministerio de Hacienda / préstamos bancarios municipales"
+      },
+      "confidence": 0.88,
+      "reasoning": "Importe exacto de deuda bancaria a cancelar según indicación del Ministerio de Hacienda, cifra contrastable en el expediente de modificación de crédito.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-4-dat",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 4,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "con los votos a favor del equipo de gobierno del PSPV a los que se han añadido, además, el grupo municipal de Cormpromís, Esquerra Unida-Unides Podem y Vox.",
+      "context": "La modificación de crédito se ha aprobado en el pleno municipal de Riba-roja de Túria con los votos a favor del equipo de gobierno del PSPV a los que se han añadido, además, el grupo municipal de Cormpromís, Esquerra Unida-Unides Podem y Vox.",
+      "topic": "fiscal",
+      "entities": {
+        "date": "2026-12-01",
+        "referencedEntity": "PSPV, Compromís, Esquerra Unida-Unides Podem, Vox"
+      },
+      "confidence": 0.9,
+      "reasoning": "Resultado de la votación plenaria es un hecho público verificable en el acta del pleno.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-5-dat",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 5,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "Por su parte, el Partido Popular se ha abstenido en este punto.",
+      "context": "Por su parte, el Partido Popular se ha abstenido en este punto. A partir de ahora se concede un plazo de quince días para consultas o presentar posibles reclamaciones.",
+      "topic": "fiscal",
+      "entities": {
+        "date": "2026-12-01",
+        "referencedEntity": "Partido Popular"
+      },
+      "confidence": 0.9,
+      "reasoning": "Sentido del voto de un grupo municipal en el pleno, verificable en el acta correspondiente.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-6-dat",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 6,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "A partir de ahora se concede un plazo de quince días para consultas o presentar posibles reclamaciones.",
+      "context": "Por su parte, el Partido Popular se ha abstenido en este punto. A partir de ahora se concede un plazo de quince días para consultas o presentar posibles reclamaciones.",
+      "topic": "transparencia",
+      "entities": {
+        "count": 15,
+        "countUnit": "días",
+        "referencedEntity": "modificación de crédito"
+      },
+      "confidence": 0.9,
+      "reasoning": "Plazo administrativo concreto de exposición pública, comprobable en el anuncio oficial del expediente.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-7-dat",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 7,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "La situación se arrastraba desde el año 2015 cuando el actual equipo de gobierno del PSPV de Riba-roja de Túria accedió al ejecutivo local",
+      "context": "La situación se arrastraba desde el año 2015 cuando el actual equipo de gobierno del PSPV de Riba-roja de Túria accedió al ejecutivo local y fue entonces cuando se destapó que pagos realizados por valor de 2’3 millones de euros no estaban en los asientos contables del ayuntamiento.",
+      "topic": "fiscal",
+      "entities": {
+        "date": "2015",
+        "referencedEntity": "equipo de gobierno PSPV"
+      },
+      "confidence": 0.85,
+      "reasoning": "Fecha concreta en la que se detectó la anomalía contable, dato verificable con los registros municipales de la época.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-8-dat",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 8,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "el Ayuntamiento de Riba-roja de Túria ha realizado una consulta este año al Ministerio de Hacienda para terminar de solucionar la situación generada al respecto",
+      "context": "Sin embargo, tras años de espera, el Ayuntamiento de Riba-roja de Túria ha realizado una consulta este año al Ministerio de Hacienda para terminar de solucionar la situación generada al respecto.",
+      "topic": "fiscal",
+      "entities": {
+        "date": "2026",
+        "referencedEntity": "Ministerio de Hacienda"
+      },
+      "confidence": 0.85,
+      "reasoning": "Afirma un trámite concreto (consulta formal al Ministerio) que debería dejar rastro documental contrastable.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1g5tom9-9-dat",
+      "articleId": "1g5tom9",
+      "articleFingerprint": "13jr35m",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+      "articleDate": "2026-12-01T15:49:37.000Z",
+      "segmentIndex": 9,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "La actual legislación prevé que el remanente debe destinarse, a su vez, a liquidar deudas pendientes o a inversiones financieramente sostenibles (IFS).",
+      "context": "La actual legislación prevé que el remanente debe destinarse, a su vez, a liquidar deudas pendientes o a inversiones financieramente sostenibles (IFS). Sin embargo, el equipo de gobierno de Riba-roja de Túria ha procedido a sanear la denominada “cuenta 555”.",
+      "topic": "fiscal",
+      "entities": {
+        "referencedEntity": "inversiones financieramente sostenibles (IFS)"
+      },
+      "confidence": 0.8,
+      "reasoning": "Afirmación sobre el marco legal aplicable al destino del remanente, verificable contra la normativa de estabilidad presupuestaria.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1davc74-0-num",
+      "articleId": "1davc74",
+      "articleFingerprint": "1y6z8gc",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/bases-para-la-concesi%C3%B3n-de-subvenciones-por-concurrencia-competitiva-para-el-fomento-del-asociacionismo-vecinal-2026",
+      "articleDate": "2026-12-01T07:22:04.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "Hasta 10.000 €, a repartir entre las solicitudes presentadas según los criterios de la convocatoria.",
+      "context": "Hasta 10.000 €, a repartir entre las solicitudes presentadas según los criterios de la convocatoria. Las asociaciones vecinales inscritas en el Registro Municipal de Asociaciones...",
+      "topic": "social",
+      "entities": {
+        "amountEuros": 10000,
+        "referencedEntity": "subvenciones para el fomento del asociacionismo vecinal 2026"
+      },
+      "confidence": 0.9,
+      "reasoning": "El importe máximo destinado a las subvenciones es una cifra concreta publicada oficialmente y verificable.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1davc74-1-dat",
+      "articleId": "1davc74",
+      "articleFingerprint": "1y6z8gc",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/bases-para-la-concesi%C3%B3n-de-subvenciones-por-concurrencia-competitiva-para-el-fomento-del-asociacionismo-vecinal-2026",
+      "articleDate": "2026-12-01T07:22:04.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "Plazo de presentación de solicitudes: del 1 al 15 de diciembre de 2026, ambos inclusive.",
+      "context": "Bases para la concesión de subvenciones por concurrencia competitiva para el fomento del asociacionismo vecinal 2026. Plazo de presentación de solicitudes: del 1 al 15 de diciembre de 2026, ambos inclusive.",
+      "topic": "social",
+      "entities": {
+        "date": "2026-12-01 a 2026-12-15",
+        "referencedEntity": "plazo de presentación de solicitudes de la convocatoria"
+      },
+      "confidence": 0.9,
+      "reasoning": "El plazo administrativo de solicitud con fechas concretas es un dato verificable en la Sede Electrónica municipal.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1davc74-2-dat",
+      "articleId": "1davc74",
+      "articleFingerprint": "1y6z8gc",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/bases-para-la-concesi%C3%B3n-de-subvenciones-por-concurrencia-competitiva-para-el-fomento-del-asociacionismo-vecinal-2026",
+      "articleDate": "2026-12-01T07:22:04.000Z",
+      "segmentIndex": 2,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "Publicación de las bases y convocatoria en el BOPV nº 230 de fecha 30-11-2026",
+      "context": "Bases de la convocatoria 2026. Publicación de las bases y convocatoria en el BOPV nº 230 de fecha 30-11-2026",
+      "topic": "transparencia",
+      "entities": {
+        "date": "2026-11-30",
+        "referencedEntity": "BOPV nº 230"
+      },
+      "confidence": 0.85,
+      "reasoning": "La referencia al número y fecha del boletín oficial donde se publicaron las bases es un dato comprobable públicamente.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "y36ydc-0-dat",
+      "articleId": "y36ydc",
+      "articleFingerprint": "1ioq0m0",
+      "articleSource": "La Razón",
+      "articleSourceHost": "larazon.es",
+      "articleUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxONjdOYks1X0dMemQ1MFpZdUxmX3hmZ1FFUVVCblVvd3BfMkNkSFRiM1pITG9hdmJ0SWlVQnVaLUI3QVI5aFJoT3pueF9fYTdYMVktaWtoTFBUeVBPT2I4YTdEUnJFMjNyb0dOSE1KNUZYVjk0RkF4eGYxTVV2bnBWcWxGWlQ4dVA2N241Z3ZqQWF3eHMxYVdDM2N4OXlHRHVxalVxY3JFLThsTWVtcWFkQUdOT0g3Mml0NEh1U3MyUlJmYkdLeGpRdU51cjJXLXVuREZaV0cxNDlmbWd2SmF3bjQ4VVc4R25zcTRJatIBgAJBVV95cUxQOXZYVFp5WXBzSVpFdU9MRHlObXNIbVJtMEtYSy11U2hrakFfRmVubUNtWW5rdURQc0dGS1F6VFlyM3FmTllFTDJLaHl2eHVudEtITTF6eEtITVNWbXVGbm5Ta3FOUzFJblk5WDM0NjFIVWVpN1hlbDRxaWZNSXdfV1FzaDBSdjV6NHBHWEp5T1h6LXFzdF9raWtZT0V4eC1KQkhISDZjWExMdVJWLUFzeVkzM0F4TG1NcmFNRVVUYWQyblJCVHROMlYwb1lCYXFDLXNzRVIzV2ZvbEJRZzhBT0NpMHVQdzQzR1JsNEJwNGYxOG53a2d2Ti1wZzZwSFZt?oc=5",
+      "articleDate": "2026-11-30T18:45:14.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "La policía de Riba-roja alertó de que \"no cabía más agua\" en el Poyo a mediodía del día de la dana",
+      "context": "Titular del artículo: la policía local de Riba-roja de Túria habría emitido una alerta señalando que el barranco del Poyo no tenía ya capacidad para más agua hacia el mediodía del día en que se produjo la dana.",
+      "topic": "medio-ambiente",
+      "entities": {
+        "referencedEntity": "Barranco del Poyo"
+      },
+      "confidence": 0.5,
+      "reasoning": "Es una afirmación factual y temporal (hora, estado del cauce) atribuida a la policía municipal que podría contrastarse con registros o partes policiales, aunque solo se dispone del titular, sin cuerpo del artículo.",
       "requiresHumanApproval": true
     }
   ]
