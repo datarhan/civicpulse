@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:47:43.430Z",
+  "generatedAt": "2026-12-07T08:47:22.937Z",
   "version": "1",
   "plenoId": "c8kr44",
   "plenoDate": "2025-09-08",
@@ -11,7 +11,7 @@
         "plenoDate": "2025-09-08",
         "segmentIndex": 8,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "se propone una retribución única de 91,98 euros por todo el proceso, es decir, tramitación y asistencia para el personal del ayuntamiento",
         "context": "Uno de ellos es el que se refiere a la tramitación de los expedientes y asistencia en ceremonias civiles y se propone una retribución única de 91,98 euros por todo el proceso, es decir, tramitación y asistencia para el personal del ayuntamiento. Hasta la fecha había dos remuneracione",
         "topic": "empleo",
@@ -44,7 +44,7 @@
         "plenoDate": "2025-09-08",
         "segmentIndex": 9,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "Hasta la fecha había dos remuneraciones, una por la actividad por realizar el expediente y otra para asistir.",
         "context": "se propone una retribución única de 91,98 euros por todo el proceso, es decir, tramitación y asistencia para el personal del ayuntamiento. Hasta la fecha había dos remuneraciones, una por la actividad por realizar el expediente y otra para asistir. En este caso se quedaría una retribución única de 91,98 euros.",
         "topic": "empleo",
@@ -140,7 +140,7 @@
         "plenoDate": "2025-09-08",
         "segmentIndex": 10,
         "type": "cita_convenio",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "esta propuesta ha sido aprobada en mesa por todos los sindicatos",
         "context": "También comentar que esta propuesta ha sido aprobada en mesa por todos los sindicatos.",
         "topic": "empleo",
@@ -196,7 +196,7 @@
         "plenoDate": "2025-09-08",
         "segmentIndex": 11,
         "type": "cita_convenio",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "También comentar que esta propuesta ha sido aprobada en mesa por todos los sindicatos.",
         "context": "También comentar que esta propuesta ha sido aprobada en mesa por todos los sindicatos. Gracias. SEÑOR PRESIDENTE. Gracias, señora Pérez.",
         "topic": "empleo",
@@ -224,7 +224,7 @@
         "plenoDate": "2025-09-08",
         "segmentIndex": 13,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "régimen de retribuciones, indemnizaciones y dietas y asignaciones económicas a los grupos municipales del ejercicio 2019-2023",
         "context": "propuesta de acuerdo para declarar válido, vigente y aplicable el acuerdo de legislatura sobre la fijación del régimen de retribuciones, indemnizaciones y dietas y asignaciones económicas a los grupos municipales del ejercicio 2019-2023, donde además",
         "topic": "fiscal",
@@ -4065,9 +4065,17 @@
       },
       "verification": {
         "claimId": "c8kr44-200-pro-281aac",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
+        "verdict": "parcial",
+        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
+        "evidence": [
+          {
+            "kind": "promise",
+            "ref": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio",
+            "snippet": "«El Ayuntamiento de Riba-roja de Túria ha puesto en marcha una nueva edición de la campaña del Bono Comercio, una iniciativa destinada a incentivar las compras e» · promesa ac-psoe-10lmeys (2026-12-04)",
+            "similarity": 0.5,
+            "stance": "checked"
+          }
+        ],
         "checkedAgainst": [
           "promises"
         ]

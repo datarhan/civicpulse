@@ -1,6 +1,6 @@
 {
   "plenoId": "1237hbp",
-  "generatedAt": "2026-12-03T08:42:22.874Z",
+  "generatedAt": "2026-12-07T08:32:16.052Z",
   "model": "gemini-3.5-flash",
   "promptVersion": "speaker-map-v2",
   "chunkSeconds": 600,
@@ -5494,6 +5494,186 @@
       "end": 5918.5,
       "speaker": "c09/SPEAKER_00",
       "text": "perquè esteu rient-se i jo quan un se riu, tanque el ple i s'ha acabat. Llevantem la sessió."
+    },
+    {
+      "start": 358.5,
+      "end": 363.8,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Bon dia a tots. Bon dia a totes. Anem a començar el ple extraordinari."
+    },
+    {
+      "start": 363.8,
+      "end": 373.2,
+      "speaker": "c00/SPEAKER_01",
+      "text": "El orde del dia primer és ratificar la sol·licitud per a la celebració del ple extraordinari presentat pel Grup Popular. Per tant tenim que ratificar esta celebració, no?"
+    },
+    {
+      "start": 373.2,
+      "end": 393.3,
+      "speaker": "c00/SPEAKER_02",
+      "text": "No, són els subscriguents de... com abans comentava que ha hagut un problema amb les firmes al escanejar el document, aleshores és simplement que els sol·licitants del ple, que són els regidors del Grup Popular, ratifiquen que sí que han sol·licitat el ple per a que me me quede a mi constància, és un requisit formal sense més."
+    },
+    {
+      "start": 393.3,
+      "end": 400.9,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Que siga tot... Vale. Que siga tot legal, eh, no tinguem ahí trampat de... Com ha hagut varies equivocacions..."
+    },
+    {
+      "start": 400.9,
+      "end": 404.1,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Se'n demana d'un en un, no, entenc? O jo ho dic de tots? Bueno..."
+    },
+    {
+      "start": 404.1,
+      "end": 410.7,
+      "speaker": "c00/SPEAKER_02",
+      "text": "O siga, entenc que si ningú us oposeu sí que doneu per afirmat lo que és... Al contrari, vale."
+    },
+    {
+      "start": 410.7,
+      "end": 413.5,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Vale. És que n'hi ha hagut un problema de... Sí."
+    },
+    {
+      "start": 413.5,
+      "end": 420.2,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Excepto Laura que no està. Sí, sí, sí, però amb sis com... com el tant per cent és suficient no hi ha problema."
+    },
+    {
+      "start": 420.2,
+      "end": 432.3,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Bueno, val, la resta de regidors... En principi si ha firmat el Grup Popular, ha firmat el portaveu i, espera, convocar un ple extraordinari tenen que firmar tots els regidors. Per això està esta rectificació, no? És per això, bàsicament?"
+    },
+    {
+      "start": 432.3,
+      "end": 433.2,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Sí."
+    },
+    {
+      "start": 433.2,
+      "end": 449,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Vale. Passem al segon punt important, que és el segon. L'expedient 3058 de debat i adopció d'acords en relació amb la gestió del servei de recollida de RSU, poda i voluminosos, la situació contractual del servei i la taxa de descombries. Té la paraula el regidor del Partit Popular, Alberto."
+    },
+    {
+      "start": 449,
+      "end": 454.4,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Bon dia, senyor alcalde. Moltes gràcies. Bon dia a tots i a totes. Eh, bueno..."
+    },
+    {
+      "start": 454.4,
+      "end": 463.3,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Tres de juliol. Estem ací per a tractar un dels temes més importants que a dia de hui pensem que preocupa a tota la ciutadania de Riba-roja."
+    },
+    {
+      "start": 463.3,
+      "end": 470,
+      "speaker": "c00/SPEAKER_03",
+      "text": "A tot el conjunt d'ella, dona igual, a majors, a joves, a xiquets, tots ho veuen, a comerços, a tots."
+    },
+    {
+      "start": 470,
+      "end": 477.8,
+      "speaker": "c00/SPEAKER_03",
+      "text": "El tema que hui volem tractar i que és el motiu del nostre ple extraordinari és la replega de la basura, la replega del fem."
+    },
+    {
+      "start": 477.8,
+      "end": 484.2,
+      "speaker": "c00/SPEAKER_03",
+      "text": "El contracte de la recollida de residus sòlids urbans, de poda i voluminosos."
+    },
+    {
+      "start": 484.2,
+      "end": 489.8,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Un tema que ja du rotant varios mesos i que no acaba de solucionar-se."
+    },
+    {
+      "start": 489.8,
+      "end": 497.1,
+      "speaker": "c00/SPEAKER_03",
+      "text": "És més, m'atreveria a dir que la societat de Riba-roja estem normalitzant una cosa que no és normal."
+    },
+    {
+      "start": 497.1,
+      "end": 503.2,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Una cosa que és veure basura pels carrers, veure contenidors arrebossar de bon de matí."
+    },
+    {
+      "start": 503.2,
+      "end": 505,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Ara venim per ací,"
+    },
+    {
+      "start": 505,
+      "end": 513.2,
+      "speaker": "c00/SPEAKER_03",
+      "text": "estem normalitzant un paisatge que no és normal i n'hi ha gent de Riba-roja que ja no fa cas, perquè pensem que és normal, com he dit."
+    },
+    {
+      "start": 513.2,
+      "end": 514.8,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Però no, no és aixina."
+    },
+    {
+      "start": 514.8,
+      "end": 524.2,
+      "speaker": "c00/SPEAKER_03",
+      "text": "No és normal veure contenidors trencats, bruts, destrossats, basura per el voltant d'ells, basura per... escampà pel carrer, rates,"
+    },
+    {
+      "start": 524.2,
+      "end": 528.8,
+      "speaker": "c00/SPEAKER_03",
+      "text": "rates correguent pel carrer d'un lloc a un altre."
+    },
+    {
+      "start": 528.8,
+      "end": 544.1,
+      "speaker": "c00/SPEAKER_03",
+      "text": "No és normal veure moltes nits baixar i no saber si han replegat la basura, si la van a replegar. Molts matins quan eixes de casa saber si hauran replegat la basura, si no l'habran replegat la basura. És més,"
+    },
+    {
+      "start": 544.1,
+      "end": 551.9,
+      "speaker": "c00/SPEAKER_03",
+      "text": "venim per ací, els contenidors del centre del poble estan plens de basura a estes hores."
+    },
+    {
+      "start": 551.9,
+      "end": 563.8,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Nosaltres no creguem normal com a nit, que eixia en meua germana, eixir i veure colles de treballadors mig buidant, mig buidant contenidors del centre del poble. No és normal."
+    },
+    {
+      "start": 563.8,
+      "end": 573.9,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Lo normal és que passe el camió, buide el contenidor sencer en la de la basura i el torne a deixar per poder utilitzar-lo al se'm demà."
+    },
+    {
+      "start": 573.9,
+      "end": 586,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Qui nos està acostumant a veure normal l'estat lamentable dels contenidors, la basura pels carrers, la insalubritat, senyor alcalde, la insalubritat? Ho torne a dir i ho tornaré a repetir."
+    },
+    {
+      "start": 586,
+      "end": 599.6,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Vostès troben normal que en el mercat ambulant dels dilluns estiga la parada de les olives o la parada de la fruita i al costat un contenidor ple de basura, ple no, arrebossar, en la olor que per..."
     }
   ],
   "rows": [
@@ -5576,6 +5756,22 @@
       ],
       "namesIndividual": false,
       "weak": false
+    },
+    {
+      "label": "c00/SPEAKER_03",
+      "bloc": "PP",
+      "slug": "alberto-gimeno-calvo",
+      "heardAs": "Alberto",
+      "evidence": [
+        {
+          "spokenBy": "c00/SPEAKER_01",
+          "at": 447.8,
+          "quote": "Té la paraula el regidor del Partit Popular, Alberto.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
     }
   ],
   "rejected": [
@@ -5653,34 +5849,28 @@
       "label": "c09/SPEAKER_02",
       "reason": "unresolvable",
       "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c00/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "heard \"alcalde\" matches nobody"
     }
   ],
   "stats": {
     "chunksExpected": 11,
-    "chunksTranscribed": 10,
-    "failedChunks": [
-      {
-        "chunk": 0,
-        "why": "covered 0% (floor 85%)",
-        "attempts": 2,
-        "givenUpUnder": {
-          "prompt": "speaker-map-v2",
-          "floor": 0.85,
-          "thinking": "low"
-        }
-      }
-    ],
-    "labelsSeen": 19,
-    "rowsAccepted": 5,
-    "rowsRejected": 15,
+    "chunksTranscribed": 11,
+    "failedChunks": [],
+    "labelsSeen": 3,
+    "rowsAccepted": 6,
+    "rowsRejected": 16,
     "rejectedBy": {
-      "unresolvable": 12,
+      "unresolvable": 13,
       "relation-contradicted": 1,
       "ambiguous": 1,
       "evidence-speaker-mismatch": 1
     },
-    "attemptedThisRun": 6,
-    "apiCalls": 10,
-    "coverage": 0.9823806186805477
+    "attemptedThisRun": 1,
+    "apiCalls": 1,
+    "coverage": 1
   }
 }

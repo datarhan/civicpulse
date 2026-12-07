@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T08:47:43.430Z",
+  "generatedAt": "2026-12-07T08:47:22.937Z",
   "version": "1",
   "plenos": [
     {
@@ -561,9 +561,9 @@
       "itemCount": 172,
       "toggleCount": 167,
       "byVerdict": {
-        "sin-datos": 167,
+        "sin-datos": 166,
         "verificado": 4,
-        "parcial": 1
+        "parcial": 2
       },
       "byType": {
         "afirmacion_numerica": 67,
@@ -584,7 +584,7 @@
         "movilidad": 12,
         "cultura": 1
       },
-      "bytes": 251105
+      "bytes": 251646
     },
     {
       "plenoId": "rmtyr",
@@ -808,8 +808,8 @@
     "literalesDistintos": 4726,
     "plenos": 28,
     "byVerdict": {
-      "sin-datos": 5017,
-      "parcial": 19,
+      "sin-datos": 5016,
+      "parcial": 20,
       "verificado": 9
     },
     "byTopicVerdict": {
@@ -842,7 +842,8 @@
         "sin-datos": 165
       },
       "other": {
-        "sin-datos": 385
+        "sin-datos": 384,
+        "parcial": 1
       },
       "social": {
         "sin-datos": 345,
@@ -1066,7 +1067,7 @@
     },
     "sinDatosPorque": {
       "sinCorpus": 2049,
-      "comprobadoSinHallar": 2214,
+      "comprobadoSinHallar": 2213,
       "noConsta": 754
     }
   }
