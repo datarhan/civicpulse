@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:47:22.937Z",
+  "generatedAt": "2026-12-07T18:43:26.621Z",
   "version": "1",
   "plenos": [
     {
@@ -584,7 +584,7 @@
         "movilidad": 12,
         "cultura": 1
       },
-      "bytes": 251646
+      "bytes": 251660
     },
     {
       "plenoId": "rmtyr",
