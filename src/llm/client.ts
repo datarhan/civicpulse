@@ -879,6 +879,19 @@ export const CLAUDE_CODE_DISALLOWED_TOOLS = [
   'NotebookEdit',
 ] as const
 
+/**
+ * El entorno de `claude -p`: el del proceso sin ANTHROPIC_API_KEY. El backend
+ * claude-code es la sesión de claude ($0); con la clave en el entorno (los
+ * planificadores cargan el `.env` con `set -a`) claude la prefiere, y se cobra
+ * por token o, si está rechazada, falla con «Invalid API key» — así cayeron dos
+ * pasadas de /hallazgos el 07-12-2026. El sondeo (`scripts/lib/claude-probe.sh`)
+ * hace lo mismo con `env -u`.
+ */
+export function claudeCodeEnv(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const { ANTHROPIC_API_KEY: _fuera, ...resto } = env
+  return resto
+}
+
 /** Los argumentos de `claude -p` para una llamada estructurada. Puro: se prueba solo. */
 export function claudeCodeArgs(
   req: Pick<RawCall, 'userPrompt' | 'systemPrompt'> & {
@@ -982,6 +995,7 @@ async function callClaudeCode(req: RawCall): Promise<RawResult> {
       const child = spawn(req.config.claudeCodeBin, args, {
         stdio: ['ignore', 'pipe', 'pipe'],
         cwd,
+        env: claudeCodeEnv(process.env),
       })
       const disarm = armCliWatchdog(child, 'claude-code', rejectPromise)
       let stdout = ''
