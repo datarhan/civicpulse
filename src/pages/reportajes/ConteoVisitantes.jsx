@@ -14,6 +14,7 @@ import {
   rotuloDelDetalle,
   ESTADO_ENVIO_TONO,
 } from '../../scraper/solicitud-enviada'
+import { hoyEnRibarroja } from '../../scraper/en-breve-portada'
 
 const SERIF = "'Fraunces', Georgia, serif"
 
@@ -335,7 +336,9 @@ export function Tabla({ cols, rows, caption, foco = [], compacta = false }) {
  * siempre.
  */
 export function SolicitudesEnviadas({ bloque }) {
-  const hoy = new Date().toISOString().slice(0, 10)
+  // El día de Riba-roja, no el de UTC: con `toISOString()`, entre la medianoche
+  // y la una (las dos en verano) un plazo que venció ayer seguía diciendo «vence».
+  const hoy = hoyEnRibarroja()
   const items = bloque?.items ?? []
   const resumen = resumirEnvios(items, hoy)
   // Sin solicitudes no se pinta una tarjeta vacía: un hueco se lee como limpio.
