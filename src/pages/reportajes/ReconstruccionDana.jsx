@@ -653,8 +653,9 @@ export default function ReconstruccionDana() {
           —2024 es el año de la riada— además de la revisión de los reparos de los interventores
           locales. La diferencia es el foco: esa fiscalización mira la contratación municipal en
           general y por muestreo, no el gasto de la reconstrucción como tal. Un contrato de
-          emergencia de Riba-roja puede entrar en ella, pero ningún informe publicado hasta hoy
-          responde a la pregunta de cuánto se gastó aquí en reconstruirse y en qué.
+          emergencia de Riba-roja puede entrar en ella, pero ningún informe publicado hasta el 6 de
+          julio de 2026, fecha de los datos de esta pieza, responde a la pregunta de cuánto se gastó
+          aquí en reconstruirse y en qué.
         </p>
 
         <SecHead num="07" kicker="Lo pendiente" title="Lo que sigue sin ejecutarse" />

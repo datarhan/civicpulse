@@ -1076,7 +1076,7 @@ export default function CosteEfectivo() {
           que sólo existe para nosotros. */}
       {data.solicitudes && (
         <>
-          <SecHead num="08" kicker="Lo que hemos preguntado" title="Tres escritos, y sus relojes" />
+          <SecHead num="08" kicker="Lo que hemos preguntado" title="Cada escrito, y su reloj" />
           <SolicitudesEnviadas bloque={data.solicitudes} />
         </>
       )}
