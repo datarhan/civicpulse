@@ -195,6 +195,29 @@ describe('la ventana de /laboratorio: las tarjetas que la lista pinta', () => {
     })
   })
 
+  // Sin titular en el feed, la tarjeta toma la cita como título. Se cortaba con
+  // `slice(0, 120)`: a media frase y sin «…», la portada de la tarjeta se leía
+  // como un titular que acaba en «d'execució de». La cita es la real del
+  // 07-12-2026 (press-claims-verified.json, lkm2pc-0-num).
+  it('sin titular, la cita larga se corta en palabra y lo dice con «…»', () => {
+    const verbatim =
+      "El projecte global de la Generalitat compta amb un pressupost estimat de 7,7 milions d'euros i un termini d'execució de 12 mesos."
+    const f = fila('o1', hace(1))
+    f.claim.verbatim = verbatim
+    const { title } = pressLabSummary({ press: [], verified: [f] }, AHORA).articulos[0]
+    expect(title.endsWith('…')).toBe(true)
+    expect(title.length).toBeLessThanOrEqual(121)
+    expect(verbatim.startsWith(title.slice(0, -1))).toBe(true)
+    // Corta en palabra: lo que queda antes de «…» acaba donde acababa una palabra.
+    expect(verbatim[title.length - 1]).toMatch(/[\s,.;:]/)
+  })
+
+  it('sin titular, una cita corta se pinta entera, sin «…»', () => {
+    const { title } = pressLabSummary({ press: [], verified: [fila('o1', hace(1))] }, AHORA)
+      .articulos[0]
+    expect(title).toBe('cita de o1')
+  })
+
   it('un artículo del feed con afirmaciones no se duplica como «fuera del feed»', () => {
     const s = pressLabSummary(
       { press: [{ id: 'p1', date: hace(1) }], verified: [fila('p1', hace(1))] },
