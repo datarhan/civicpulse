@@ -2,7 +2,7 @@
   {
     "path": "agua.boletines.calificacion",
     "values": {
-      "apta": 74,
+      "apta": 75,
       "no-apta": 2,
       "gestionada-consejeria": 2
     }
@@ -10,7 +10,7 @@
   {
     "path": "agua.boletines.calificacionTexto",
     "values": {
-      "AGUA APTA PARA EL CONSUMO": 74,
+      "AGUA APTA PARA EL CONSUMO": 75,
       "AGUA NO APTA PARA EL CONSUMO": 2,
       "Calificación gestionada por la Consejería": 2
     }
@@ -18,7 +18,7 @@
   {
     "path": "agua.boletines.tipo",
     "values": {
-      "control": 39,
+      "control": 40,
       "completo": 35,
       "radiactividad": 4
     }
@@ -65,7 +65,7 @@
   {
     "path": "promises.items.kind",
     "values": {
-      "anuncio-gobierno": 13,
+      "anuncio-gobierno": 18,
       "enmienda-pleno": 1
     }
   },
@@ -73,28 +73,30 @@
     "path": "promises.items.status",
     "values": {
       "en-progreso": 9,
-      "documentada": 5
+      "documentada": 10
     }
   },
   {
     "path": "promises.items.topic",
     "values": {
       "participacion": 1,
-      "movilidad": 1,
-      "fiscal": 2,
+      "movilidad": 2,
+      "fiscal": 3,
       "cultura": 2,
       "deporte": 3,
       "urbanismo": 1,
       "educacion": 1,
       "social": 1,
-      "medio-ambiente": 1,
-      "vivienda": 1
+      "medio-ambiente": 2,
+      "vivienda": 1,
+      "other": 1,
+      "empleo": 1
     }
   },
   {
     "path": "tenders.contracts.contractType",
     "values": {
-      "services": 422,
+      "services": 423,
       "other": 14,
       "supplies": 165,
       "construction": 198,
@@ -105,7 +107,7 @@
   {
     "path": "tenders.contracts.processType",
     "values": {
-      "restricted": 79,
+      "restricted": 80,
       "open": 205,
       "minor_contract": 191,
       "negotiated_without_publicity": 103,
@@ -116,12 +118,12 @@
   {
     "path": "tenders.contracts.status",
     "values": {
-      "awarded": 386,
+      "awarded": 389,
       "formalized": 326,
-      "unknown": 33,
+      "unknown": 28,
       "void": 49,
-      "revoked": 6,
-      "abandoned": 9
+      "abandoned": 12,
+      "revoked": 6
     }
   },
   {
@@ -150,20 +152,20 @@
   {
     "path": "tenders.tenders.sourceStatus",
     "values": {
-      "abandoned": 8,
-      "provisionally_awarded": 24,
+      "abandoned": 7,
+      "provisionally_awarded": 23,
+      "awarded": 281,
       "void": 5,
-      "revoked": 112,
-      "awarded": 280,
+      "revoked": 113,
       "formalized": 2
     }
   },
   {
     "path": "tenders.tenders.status",
     "values": {
-      "unknown": 9,
-      "evaluation": 29,
-      "awarded": 392,
+      "unknown": 8,
+      "evaluation": 28,
+      "awarded": 394,
       "annulled": 2
     }
   }
