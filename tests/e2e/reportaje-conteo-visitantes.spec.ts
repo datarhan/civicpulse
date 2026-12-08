@@ -112,13 +112,23 @@ test.describe('Reportaje · conteo de visitantes (/reportajes/conteo-visitantes)
     // en frases que no cambian cuando el estado pase a «sin respuesta»: la
     // aserción anterior, «vence el 21 de octubre», caducaba sola el día 22.
     expect(await page.getByText(/21 de octubre de 2026/).count()).toBe(0)
-    await expect(page.getByText(/se había remitido a Turisme Comunitat Valenciana/)).toBeVisible()
-    // Desde el 15-10 hay DOS filas remitidas —ésta y la de la Secretaría de
-    // Estado que remitió el Ayuntamiento—. El 6-11 la Secretaría de Estado
-    // aceptó la suya, así que desde entonces sólo ésta dice que no consta cuándo
+    // La remisión se ancla en su incidencia, que no cambia: la frase de estado
+    // («se había remitido a…») la sustituyó la resolución del 25-11 (#602), y
+    // esta aserción, anclada en ella, dejó la e2e de main en rojo desde el 3-12.
+    await expect(
+      page.getByText(/había remitido la solicitud a Turisme Comunitat Valenciana/),
+    ).toBeVisible()
+    await expect(
+      page.getByText(
+        /con registro GVRTE\/2026\/4309357\. El 25 de noviembre de 2026 lo concedieron/,
+      ),
+    ).toBeVisible()
+    // Hubo DOS filas remitidas —ésta y la de la Secretaría de Estado que remitió
+    // el Ayuntamiento—. El 6-11 la Secretaría de Estado aceptó la suya y el
+    // 25-11 Turisme resolvió ésta, así que ya ninguna dice que no consta cuándo
     // la recibió, y la otra afirma su recepción y su último día. Se cuentan las
     // dos cosas: contar sólo la cautela dejaría pasar una fila que la calla.
-    expect(await page.getByText(/no consta todavía cuándo la recibió/).count()).toBe(1)
+    expect(await page.getByText(/no consta todavía cuándo la recibió/).count()).toBe(0)
     expect(
       await page
         .getByText(
@@ -127,7 +137,8 @@ test.describe('Reportaje · conteo de visitantes (/reportajes/conteo-visitantes)
         )
         .count(),
     ).toBe(1)
-    await expect(page.getByText(/GVAGIP\/2026\/774/)).toBeVisible()
+    // Desde la resolución del 25-11 el expediente sale tres veces (incidencia, resumen, nota).
+    await expect(page.getByText(/GVAGIP\/2026\/774/).first()).toBeVisible()
 
     // LA CONTESTACIÓN QUE NO RESUELVE (21-09-2026). Turisme CV dijo que por
     // correo no la atiende y que hay que usar su trámite electrónico. Tiene que
