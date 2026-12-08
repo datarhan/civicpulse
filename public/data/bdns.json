@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T16:06:09.420Z",
+  "generatedAt": "2026-12-08T15:52:45.015Z",
   "source": {
     "url": "https://www.pap.hacienda.gob.es/bdnstrans/api/convocatorias/busqueda",
     "query": "riba-roja",
@@ -15,7 +15,7 @@
     "concesiones": {
       "total": 154,
       "convocatorias": 127,
-      "importe": 48319152.73,
+      "importe": 48173564.87,
       "otrosInstrumentos": 0,
       "sinImporte": 0,
       "desde": "2022-02-08",
@@ -2037,6 +2037,19 @@
       "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/895390"
     },
     {
+      "id": 160784039,
+      "codConcesion": "SB160784039",
+      "bdnsCode": "910567",
+      "convocatoria": "RESOLUCIÓN ACTIVIDADES EXTRAESCOLARES I COMPLEMENTARIAS - AYUNTAMIENTOS",
+      "fecha": "2026-11-03T00:00:00.000Z",
+      "importe": 6000,
+      "instrumento": "SUBVENCIÓN y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+      "esSubvencion": true,
+      "organ": "AUTONOMICA · COMUNITAT VALENCIANA · SECRETARÍA AUTONÓMICA DE EDUCACIÓN",
+      "level1": "AUTONOMICA",
+      "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/910567"
+    },
+    {
       "id": 160231361,
       "codConcesion": "SB160231361",
       "bdnsCode": "945597",
@@ -2087,19 +2100,6 @@
       "organ": "AUTONOMICA · COMUNITAT VALENCIANA · AGENCIA VALENCIANA DE LA INNOVACIÓN",
       "level1": "AUTONOMICA",
       "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/895060"
-    },
-    {
-      "id": 155934285,
-      "codConcesion": "SB155934285",
-      "bdnsCode": "895059",
-      "convocatoria": "Impulso a la compra pública innovadora (CPI) L2 NO AYUDAS DEL ESTADO",
-      "fecha": "2026-08-04T00:00:00.000Z",
-      "importe": 151587.86,
-      "instrumento": "SUBVENCIÓN y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
-      "esSubvencion": true,
-      "organ": "AUTONOMICA · COMUNITAT VALENCIANA · AGENCIA VALENCIANA DE LA INNOVACIÓN",
-      "level1": "AUTONOMICA",
-      "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/895059"
     },
     {
       "id": 155763459,
