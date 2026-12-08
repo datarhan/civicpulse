@@ -231,6 +231,32 @@ describe('claude_probe · corre como las llamadas que avala', () => {
     }
   })
 
+  it('no le pasa a claude la ANTHROPIC_API_KEY del .env, como las llamadas que avala', () => {
+    // El 07-12-2026 la pasada de las 09:30 y la relanzada a las 19:29 salieron
+    // DEGRADADAS con «Invalid API key · Fix external API key»: los planificadores
+    // cargan el `.env` con `set -a`, claude prefiere una clave del entorno a su
+    // sesión, y esa clave estaba rechazada. La extracción ya corría con
+    // `env -u ANTHROPIC_API_KEY`; el sondeo que la avala, no — y la tumbaba.
+    const g = mkdtempSync(join(tmpdir(), 'claude-probe-clave-'))
+    const bin = claudeFalso(`printf '%s' "\${ANTHROPIC_API_KEY-AUSENTE}" > "${g}/clave"\necho ok`)
+    const guion = [
+      'set -euo pipefail',
+      `. "${LIB}"`,
+      'if claude_probe claude modelo-de-prueba; then rc=0; else rc=$?; fi',
+      'printf "%s|%s" "$rc" "$ANTHROPIC_API_KEY"',
+    ].join('\n')
+    const out = execFileSync('bash', ['-c', guion], {
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${bin}:${process.env.PATH}`,
+        ANTHROPIC_API_KEY: 'sk-ant-rechazada',
+      },
+    })
+    expect(out).toBe('0|sk-ant-rechazada') // control: quien lo carga la conserva
+    expect(readFileSync(join(g, 'clave'), 'utf8')).toBe('AUSENTE')
+  })
+
   it('no mueve el directorio de quien lo carga', () => {
     // Los planificadores lo cargan con `.` y siguen trabajando en REPO_DIR: un
     // `cd` fuera de la subshell se los llevaría al temporal, y luego al vacío.

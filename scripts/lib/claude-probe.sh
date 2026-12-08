@@ -75,7 +75,11 @@ claude_probe() {
 
   # El `cd` va dentro de la sustitución, que es una subshell: quien carga este
   # fichero sigue en su directorio.
-  salida="$(cd "$dir" && "$bin" -p "ok" --system-prompt "Contesta: ok" \
+  # Sin ANTHROPIC_API_KEY, como las llamadas que avala (`env -u` en los guiones,
+  # `claudeCodeEnv` en el cliente): los planificadores cargan el `.env` con
+  # `set -a` y claude prefiere esa clave a su sesión. El 07-12-2026 estaba
+  # rechazada y el sondeo tumbó dos pasadas con «Invalid API key».
+  salida="$(cd "$dir" && env -u ANTHROPIC_API_KEY "$bin" -p "ok" --system-prompt "Contesta: ok" \
     --disable-slash-commands --strict-mcp-config \
     --settings "$CLAUDE_PROBE_AJUSTES" --disallowedTools "$CLAUDE_PROBE_VETADAS" \
     --model "$modelo" 2>&1)" && rc=0 || rc=$?
