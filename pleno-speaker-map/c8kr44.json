@@ -1,6 +1,6 @@
 {
   "plenoId": "c8kr44",
-  "generatedAt": "2026-12-07T18:41:23.688Z",
+  "generatedAt": "2026-12-07T23:52:21.099Z",
   "model": "gemini-3.5-flash",
   "promptVersion": "speaker-map-v2",
   "chunkSeconds": 600,
@@ -8542,6 +8542,108 @@
       "end": 9501.5,
       "speaker": "c15/SPEAKER_00",
       "text": "veréis que hay un problema Alberto en el en el contenedor amarillo porque se gasta mucho de envase y hay muchísima"
+    },
+    {
+      "start": 9600,
+      "end": 9602.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "s'omplin i no es descarreguen."
+    },
+    {
+      "start": 9602.1,
+      "end": 9605,
+      "speaker": "c16/SPEAKER_00",
+      "text": "I això és un problema important, val? I no veieu tot lo que passa,"
+    },
+    {
+      "start": 9605,
+      "end": 9607.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "però ho quedi Rafa, per quedar diners de l'Ajuntament"
+    },
+    {
+      "start": 9607.6,
+      "end": 9610.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "que no tindria que passar, un vint-i-tres per cent,"
+    },
+    {
+      "start": 9610.3,
+      "end": 9612.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "pot ser una quadrilla, diríem, una un servei"
+    },
+    {
+      "start": 9612.8,
+      "end": 9615.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "especial per a eixos desbordes que no es vegen."
+    },
+    {
+      "start": 9615.3,
+      "end": 9617.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Però si llogàrem a això,"
+    },
+    {
+      "start": 9617.5,
+      "end": 9622,
+      "speaker": "c16/SPEAKER_00",
+      "text": "tots els dilluns es vorien. Efectivament, desborde del contenidor gris"
+    },
+    {
+      "start": 9622,
+      "end": 9624.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "de la mescla, la que fa el treball de l'Ajuntament,"
+    },
+    {
+      "start": 9624.5,
+      "end": 9627.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "i vories superdesbordat tot lo altre, sobretot el groc,"
+    },
+    {
+      "start": 9627.6,
+      "end": 9633.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "val? I, en fi, vories això lo que vull puntualitzar,"
+    },
+    {
+      "start": 9633.7,
+      "end": 9636.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "perquè tots estem en el poble i evidentment"
+    },
+    {
+      "start": 9636.3,
+      "end": 9639,
+      "speaker": "c16/SPEAKER_00",
+      "text": "estem mirant que fa falta un canvi de servei."
+    },
+    {
+      "start": 9639,
+      "end": 9641.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "S'ha d'adjudicar, a veure si en novembre ja el tenim"
+    },
+    {
+      "start": 9641.8,
+      "end": 9644.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "i Llevant tot eixe problema, val?"
+    },
+    {
+      "start": 9644.9,
+      "end": 9646.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Alguna cosa més?"
+    },
+    {
+      "start": 9646.5,
+      "end": 9649.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Alcim el ple. Gràcies."
     }
   ],
   "rows": [
@@ -8913,29 +9015,29 @@
       "label": "c15/SPEAKER_05",
       "reason": "evidence-speaker-mismatch",
       "detail": "406.8s is SPEAKER_05, cited as SPEAKER_00"
+    },
+    {
+      "label": "c16/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
     }
   ],
   "stats": {
     "chunksExpected": 17,
-    "chunksTranscribed": 16,
-    "failedChunks": [
-      {
-        "chunk": 16,
-        "why": "never attempted (call budget spent; resumes next run)"
-      }
-    ],
-    "labelsSeen": 55,
+    "chunksTranscribed": 17,
+    "failedChunks": [],
+    "labelsSeen": 1,
     "rowsAccepted": 12,
-    "rowsRejected": 35,
+    "rowsRejected": 36,
     "rejectedBy": {
-      "unresolvable": 14,
+      "unresolvable": 15,
       "ambiguous": 4,
       "evidence-speaker-mismatch": 14,
       "roll-call": 1,
       "relation-contradicted": 2
     },
-    "attemptedThisRun": 12,
-    "apiCalls": 16,
+    "attemptedThisRun": 1,
+    "apiCalls": 1,
     "coverage": 1
   }
 }

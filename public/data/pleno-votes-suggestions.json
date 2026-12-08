@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-11-23T18:30:32.193Z",
+  "generatedAt": "2026-12-07T23:50:14.579Z",
   "source": {
     "description": "Vote suggestions inferred automatically from YouTube-derived pleno transcripts. Every record carries requiresHumanApproval:true and MUST be reviewed by a curator before promotion to pleno-votes.json via `npm run pleno-vote`.",
     "contract": "Machine-written; never substitutes for the published human-verified record."
   },
   "stats": {
-    "total": 20,
+    "total": 22,
     "byEngine": {
       "regex": 9,
-      "llm": 11
+      "llm": 13
     },
     "byPleno": {
       "51k7yx": 5,
@@ -17,6 +17,7 @@
       "k4olcs": 1,
       "19gax3o": 2,
       "c8kr44": 1,
+      "anrfd5": 2,
       "1sk3q3c": 6,
       "1ci5p5s": 1,
       "1uqimx0": 2
@@ -373,6 +374,81 @@
       "regmeetCheck": {
         "regmeetOutcome": "aprobada",
         "regmeetTitle": "Expedient: 4211/2025/GEN, Acord de Ple relatiu a autorització de compatibilitat per a l'acompliment de segona activitat laboral per a l'exercici 2025/2026 AJMH",
+        "status": "match"
+      }
+    },
+    {
+      "plenoId": "anrfd5",
+      "plenoDate": "2025-07-28",
+      "itemNumber": 7,
+      "excerpt": "Passem a la votació d'este punt, si vols pareix, que és reajustar les anualitats. Anem votant... Doncs ja s'ha votat per tot el món, s'aprova per unanimitat. Gràcies, passem al cinquè punt del dia.",
+      "outcome": "aprobado",
+      "votes": [
+        {
+          "bloc": "PSOE",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "PP",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "VOX",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "Compromís",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "EU-Podem",
+          "direction": "a_favor"
+        }
+      ],
+      "confidence": 0.75,
+      "requiresHumanApproval": true,
+      "engine": "llm",
+      "regmeetCheck": {
+        "regmeetOutcome": "aprobada",
+        "regmeetTitle": "Expedient 4490/2022/GEN, Reajustament d'anualitats del Conveni entre Presidència de la Generalitat i l'Ajuntament de Riba-roja de Túria per a la finalització del centre polivalent cultural a Riba-roja de Túria. (Sense dictaminar) .",
+        "status": "match"
+      }
+    },
+    {
+      "plenoId": "anrfd5",
+      "plenoDate": "2025-07-28",
+      "itemNumber": 8,
+      "excerpt": "11 votos a favor de dictaminar y 9 abstención, grupo socialista, partido popular. Vox, Esquerra ni Podemos, compromís, passem al punt de construir ramos.",
+      "outcome": "aprobado",
+      "votes": [
+        {
+          "bloc": "PSOE",
+          "direction": "a_favor",
+          "seats": 11
+        },
+        {
+          "bloc": "PP",
+          "direction": "abstencion"
+        },
+        {
+          "bloc": "VOX",
+          "direction": "abstencion"
+        },
+        {
+          "bloc": "EU-Podem",
+          "direction": "abstencion"
+        },
+        {
+          "bloc": "Compromís",
+          "direction": "abstencion"
+        }
+      ],
+      "confidence": 0.6,
+      "requiresHumanApproval": true,
+      "engine": "llm",
+      "regmeetCheck": {
+        "regmeetOutcome": "aprobada",
+        "regmeetTitle": "Expedient 3932/2025/GEN, Proposta al Ple de la instal·lació d'un gual inundable, en el tram que comunica les urbanitzacions Masia de Traver, València la Vella, Els Pous i les urbanitzacions de la zona nord que possibilite l'accés de vehicles d'emergència  (bombers, ambulàncies, policia local) (Sense dictaminar).",
         "status": "match"
       }
     },
