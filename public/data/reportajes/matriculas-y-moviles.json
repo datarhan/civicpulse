@@ -270,7 +270,7 @@
   "preguntasNota": "Las preguntas 1, 2 y 8 forman parte de la solicitud de acceso a la información registrada ante el Ayuntamiento de Riba-roja de Túria (abajo, con su plazo calculado el día que se lee). La 3 se le planteó a la adjudicataria, Gimeno Digital Technologies, el 11 de octubre. De la 4 a la 7 nacen de la visita del 11 de octubre y se remitieron al Ayuntamiento por correo electrónico ese mismo día, como preguntas de prensa; la 4 y la 8, también a la adjudicataria. Toda respuesta se publicará íntegra y sin editar junto a este reportaje.",
   "solicitudes": {
     "titulo": "Lo que se ha pedido y desde cuándo corre el plazo",
-    "nota": "La primera solicitud se envió por correo electrónico y, a indicación del Área de Transparencia del Ayuntamiento, se presentó después por su Registro de Entrada; la segunda, sobre el emplazamiento provisional, se presentó directamente por esa vía. De esas dos consta el asiento del mismo órgano que las resuelve, así que su plazo se cuenta desde la fecha de registro y se puede afirmar. La tercera se presentó por el registro electrónico de la Generalitat, que la remitió a Turisme Comunitat Valenciana: hasta que conste cuándo la recibió éste —la fecha que cuenta para el artículo 20.1—, su plazo se cuenta desde la comunicación de la remisión y no se presenta como vencimiento acreditado. Este apartado se actualiza cuando hay movimiento, aunque las cifras de la pieza estén congeladas a su fecha: cada fila lleva la fecha de lo que cuenta.",
+    "nota": "La primera solicitud se envió por correo electrónico y, a indicación del Área de Transparencia del Ayuntamiento, se presentó después por su Registro de Entrada; la segunda, sobre el emplazamiento provisional, se presentó directamente por esa vía. De esas dos consta el asiento del mismo órgano que las resuelve, así que su plazo se cuenta desde la fecha de registro y se puede afirmar. La tercera se presentó por el registro electrónico de la Generalitat, que la remitió a Turisme Comunitat Valenciana: hasta que conste cuándo la recibió éste —la fecha que cuenta para el artículo 20.1—, su plazo se cuenta desde la comunicación de la remisión y no se presenta como vencimiento acreditado. Este apartado se actualiza cuando hay movimiento, aunque las cifras de la pieza estén congeladas a su fecha: cada fila lleva la fecha de lo que cuenta. El 7 de diciembre de 2026 se presentó, por cada una de las tres, una reclamación ante el Consell de Transparència de la Comunitat Valenciana contra su desestimación por silencio (artículo 38 de la Ley 1/2022); cada fila dice su asiento.",
     "items": [
       {
         "organismo": "Ayuntamiento de Riba-roja de Túria",
@@ -289,6 +289,12 @@
         ],
         "ampliada": {
           "fecha": "2026-10-27"
+        },
+        "reclamada": {
+          "fecha": "2026-12-07",
+          "ante": "consell-cv",
+          "registro": "GVRTE/2026/5651111",
+          "alcance": "limitada a los nueve documentos de protección de datos; no incluye las ocho preguntas"
         }
       },
       {
@@ -299,7 +305,12 @@
         "registro": "2026015752",
         "entradaEl": "2026-10-13",
         "pide": "Copia de la aprobación del emplazamiento provisional de los dispositivos en el Valle de Porxinos y de la solicitud que la motivó; de los informes que valoraran alternativas —aplazar la actuación hasta la restauración del parque, reprogramarla o renunciar a ella—; del acta de recepción del suministro; de la justificación de la actuación nº 9 en lo que acredite dónde estaban instalados los dispositivos; y el calendario y el presupuesto previstos para trasladarlos al parque.",
-        "respuesta": null
+        "respuesta": null,
+        "reclamada": {
+          "fecha": "2026-12-07",
+          "ante": "consell-cv",
+          "registro": "GVRTE/2026/5650630"
+        }
       },
       {
         "organismo": "Turisme Comunitat Valenciana",
@@ -322,6 +333,11 @@
         "remitida": {
           "fecha": "2026-10-15",
           "a": "Turisme Comunitat Valenciana"
+        },
+        "reclamada": {
+          "fecha": "2026-12-07",
+          "ante": "consell-cv",
+          "registro": "GVRTE/2026/5650283"
         }
       }
     ]

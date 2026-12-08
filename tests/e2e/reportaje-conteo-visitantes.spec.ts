@@ -85,13 +85,17 @@ test.describe('Reportaje · conteo de visitantes (/reportajes/conteo-visitantes)
     // CoFFEE y la ampliación, por el Portal de la Transparencia. No entrega nada,
     // así que la fila sigue en plazo y lo que dijeron tiene que verse debajo.
     await expect(page.getByText(/plataforma CoFFEE/)).toBeVisible()
-    // A Turisme CV se le escribió DOS veces: el 9 de septiembre por correo y el
-    // 21 por la sede, después de que contestara que por correo no lo atendía.
-    // Dos filas, dos relojes — y un `getByText` suelto resolvería a las dos y
-    // rompería por modo estricto, que es como se vio esto la primera vez.
-    expect(await page.getByText(/Turisme Comunitat Valenciana · enviada el/).count()).toBe(2)
+    // A Turisme CV se le escribió TRES veces: el 9 de septiembre por correo, el
+    // 21 por la sede, después de que contestara que por correo no lo atendía, y
+    // el 7 de diciembre por registro, a raíz de su resolución. Tres filas, tres
+    // relojes — y un `getByText` suelto resolvería a todas y rompería por modo
+    // estricto, que es como se vio esto la primera vez.
+    expect(await page.getByText(/Turisme Comunitat Valenciana · enviada el/).count()).toBe(3)
     await expect(
       page.getByText(/Turisme Comunitat Valenciana · enviada el 21 de septiembre de 2026/),
+    ).toBeVisible()
+    await expect(
+      page.getByText(/Turisme Comunitat Valenciana · enviada el 7 de diciembre de 2026/),
     ).toBeVisible()
 
     // El asiento se sigue publicando: es cierto. El número sale DOS veces en la
