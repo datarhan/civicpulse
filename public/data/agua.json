@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-08T15:56:35.017Z",
-  "consultadoEl": "2026-12-08",
+  "generatedAt": "2026-12-09T18:31:49.897Z",
+  "consultadoEl": "2026-12-09",
   "fuente": {
     "nombre": "SINAC · Sistema de Información Nacional de Aguas de Consumo (Ministerio de Sanidad)",
     "url": "https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do",
-    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-08; cada boletín lleva su fecha de toma.",
+    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-09; cada boletín lleva su fecha de toma.",
     "licencia": "Aviso legal del Ministerio de Sanidad: reutilización permitida citando la fuente y la fecha de la última actualización, sin desnaturalizar la información"
   },
   "municipio": {
@@ -5818,7 +5818,7 @@
           "nombre": "Cloro libre residual",
           "valor": 0.9,
           "unidad": "mg/L",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "046",
@@ -5860,7 +5860,7 @@
           "nombre": "PH",
           "valor": 7.4,
           "unidad": "Unidades pH",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "052",
@@ -5881,7 +5881,7 @@
           "nombre": "Turbidez",
           "valor": 0,
           "unidad": "UNF",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "055",
@@ -5895,21 +5895,21 @@
           "nombre": "Color",
           "valor": 0,
           "unidad": "mg Pt-Co/L",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "057",
           "nombre": "Olor",
           "valor": 1,
           "unidad": "In. Dil.",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "058",
           "nombre": "Sabor",
           "valor": 2,
           "unidad": "In. Dil.",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "059",

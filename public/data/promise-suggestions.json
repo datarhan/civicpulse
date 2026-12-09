@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-08T15:56:35.720Z",
+  "generatedAt": "2026-12-09T18:31:50.598Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
   "counts": {
     "total": 19,
     "byProposedStatus": {
-      "documentada": 16,
-      "en-progreso": 3
+      "documentada": 15,
+      "en-progreso": 4
     },
     "llmEvidence": 0
   },
@@ -42,7 +42,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -61,7 +61,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -92,7 +92,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -100,7 +100,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -108,7 +108,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -127,7 +127,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -145,10 +145,21 @@
             "rehabilitacion",
             "fachada"
           ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
+          "date": "2026-12-09",
+          "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
+          "kind": "press",
+          "publisher": "València Extra",
+          "matchedKeywords": [
+            "euro",
+            "vivienda"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -212,7 +223,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -291,7 +302,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -308,6 +319,17 @@
             "sensorizacion",
             "contenedor",
             "residuo"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbFVhWGs3cnhvSWtlTDRhd2l3eE1lakdJMktZUG91aDhfS2ZDa1UzTmM3QXVyeklSTkpOVy1hRnhCdktLRUQxN1JhUU5YYWIzOXdHbDlGODNESmUxNm9MNGRUZTBhMUFKazB2eGw4OGc1c3NpeHYtbmQ4RGhIR255VUdiTVV2Y1FPd1FYYVNzVTRMVEVGLU1PTDhsRUlza2dUTkFzblc5c25JaWdSbXZyZW03NlVVNXN5S3RzRmpVeVo?oc=5",
+          "date": "2026-12-02",
+          "quote": "Distromel digitalizará la gestión de la recogida de residuos en Riba-roja de Túria",
+          "kind": "press",
+          "publisher": "Equipamiento y Servicios Municipales",
+          "matchedKeywords": [
+            "residuo",
+            "distromel"
           ]
         },
         {
@@ -334,7 +356,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -366,6 +388,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
+          "date": "2026-12-09",
+          "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
+          "kind": "press",
+          "publisher": "València Extra",
+          "matchedKeywords": [
+            "euro",
+            "entre"
+          ]
+        },
+        {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio",
           "date": "2026-12-04",
           "quote": "Riba-roja activa el comercio local con 2.000 bonos que duplican el poder de compra: por 50 euros se obtienen 100 para gastar en los establecimientos del municipio",
@@ -386,21 +419,10 @@
             "2025",
             "localidad"
           ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-aprueba-la-cuenta-general-del-a%C3%B1o-2025-que-certifica-un-super%C3%A1vit-de-4%E2%80%995-millones-de-euros-y-un-remanente-de-3%273-millones-en-el-presupuesto-econ%C3%B3mico",
-          "date": "2026-10-13",
-          "quote": "Riba-roja de Túria aprueba la cuenta general del año 2025 que certifica un superávit de 4’5 millones de euros y un remanente de 3'3 millones en el presupuesto económico",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "euro",
-            "2025"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -422,13 +444,27 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
-      "proposedStatus": "documentada",
-      "confidence": 0.4,
+      "proposedStatus": "en-progreso",
+      "confidence": 0.7,
       "reasoning": [
+        {
+          "url": "https://www.ribarroja.es/es/noticia/adjudicaci%C3%B3n-provisional-subvenciones-a-clubes-y-entidades-deportivas-a%C3%B1o-2026",
+          "date": "2026-12-09",
+          "quote": "Adjudicación provisional subvenciones a clubes y entidades deportivas año 2026",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "subvencion",
+            "club",
+            "entidad",
+            "deportiva",
+            "2026"
+          ]
+        },
         {
           "url": "https://www.ribarroja.es/es/noticia/el-ayuntamiento-de-riba-roja-de-t%C3%BAria-asigna-140.000-euros-en-subvenciones-econ%C3%B3micas-a-los-clubes-y-entidades-deportivas-para-financiar-sus-actividades-y-programas-de-la-temporada-25/26",
           "date": "2026-11-02",
@@ -444,6 +480,17 @@
             "temporada",
             "financiar",
             "actividad",
+            "programa"
+          ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/acta-de-correcci%C3%B3n-de-errores-del-acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+          "date": "2026-12-09",
+          "quote": "Acta de corrección de errores del acta provisional de baremación del alumnado-trabajador del programa Talent Jove Ribactiva (FOTAV/2026/17/46)",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "2026",
             "programa"
           ]
         },
@@ -468,32 +515,10 @@
             "2026",
             "programa"
           ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/bases-para-la-concesi%C3%B3n-de-subvenciones-por-concurrencia-competitiva-para-el-fomento-del-asociacionismo-vecinal-2026",
-          "date": "2026-12-01",
-          "quote": "Bases para la concesión de subvenciones por concurrencia competitiva para el fomento del asociacionismo vecinal 2026",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "subvencion",
-            "2026"
-          ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/listado-de-alumnado-trabajador-preseleccionado-para-participar-en-el-proceso-de-selecci%C3%B3n-del-programa-talent-jove-ribactiva%2C-correspondiente-al-expediente-fotav/2026/17/46",
-          "date": "2026-11-27",
-          "quote": "Listado de alumnado-trabajador preseleccionado para participar en el proceso de selección del programa TALENT JOVE RIBACTIVA, correspondiente al expediente FOTAV/2026/17/46",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "2026",
-            "programa"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -523,21 +548,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQcHZEQUFUMnBJcE5LaEdqUFhZeDJfdG1ETFVVVXNCd2czMTZla1NFV0hZNG15bkxSc3RITFI3NmxZNGk5SS1OZzZVekhqcWQ1bGcxaWpzLUI4cTRFaXQ1Z1lIV3BZYkkxRlRyVjktb3NfMjlURmFzN2E3NEhtTEJkTDhaMHY3YW9vVjJTeU1wS2poYmlxTXR0azBxYmZsMkREelhNSlJOa3BMQ0xWN3BMeDUya2licXN0YkxoenhhYmtPRXBySWxDUVlrdzJTbnRHTXhrNi16TUN3OE5raWdiRFQweUFGUzlHVWpNTDRB0gHzAUFVX3lxTFBvakJjWENicjNHZW9VLXBOMXFWM1FOVUJBWXRab0RyTndKc2NRM3hhRXBMNlN0RVg5aFJ6VGE5cVBaUjJuVjA1WjNfdEJpenUwUjdCQjI0STVkSjJHcWNSalphNVpGZDBGS3pLckZMZzlVOHo1NnR2LU9Cc01mN3ZDMV9uT3EyUHExdklmb1U5N21lZDVCUmFwcmYwRWFfUHVZS0J0QjlLUUxWSjJhdUVrVGdVdDZoWVpEemtjTDROYkRheVJGdDdXdUNyX0xERlJzM1pWOTJtbXRVenBxWmF1NlVyNVJ6cENxNWZzTGU5MGRxMA?oc=5",
-          "date": "2026-11-09",
-          "quote": "Riba-roja cede un solar para construir 40 viviendas protegidas con prioridad para los afectados por la dana que perdieron su casa",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "vivienda",
-            "prioridad",
-            "afectado",
-            "dana",
-            "perdieron",
-            "casa"
-          ]
-        },
-        {
           "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX1kzTngwTlZ4Q2FZVmV0NE9uWVNwR0kzVFNWYU1aaERVNEZVbnRyemFvX0ZSTk45N2k2LVRmWm5yV2lTTTNnaGZXWmFpdml3NjN4NUl4amZtWTA3RFA1OEJpNXlOQVRUR3pMVFdfOUxQRkk2V2lGbkxwY2NGSnpWZnJZRHFIU2JfQV80ak9MWVJzQmlmdUNrTjFxOXBBelZyTVp2SGhCTEVsVURHVFpGQUd1MEM1dHBaLUVoT19aQVdzd1RRMDdRYmVNQVlZZU1IdVlLUU1WQzJ4bUlmcnJfOXIyTGRiR2s?oc=5",
           "date": "2026-11-09",
           "quote": "Riba-roja construirá 40 VPP y dará prioridad a los vecinos que perdieron sus casas por la Dana",
@@ -554,18 +564,15 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNRkJzOEJZYVpFNXZhaUFHaVQ1MmZ1engyeWJwcmx4aFYyVjc3MS1tckQ4Sng1azJiWk8tbjB6VVh6QzlPdkJFR09qZ016V00zaVFmeWZSS2JEaGFsRy1zd0lRUGpoRWQxLVIyaG1jN0ZMN0p2c2JNZlBsNWlqZGkyQVpiTnUxUU9ma28tbktR?oc=5",
-          "date": "2026-11-09",
-          "quote": "Riba-roja levantará 40 viviendas públicas y priorizará a los vecinos que perdieron su casa en la dana",
+          "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
+          "date": "2026-12-09",
+          "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
           "kind": "press",
-          "publisher": "Actualidad Valencia",
+          "publisher": "València Extra",
           "matchedKeywords": [
             "vivienda",
-            "publica",
-            "dana",
-            "vecino",
-            "perdieron",
-            "casa"
+            "afectado",
+            "dana"
           ]
         },
         {
@@ -581,7 +588,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -605,7 +612,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -636,7 +643,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -658,7 +665,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -681,7 +688,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -703,7 +710,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-08T15:56:35.605Z"
+      "generatedAt": "2026-12-09T18:31:50.476Z"
     }
   ],
   "llmEvidence": [],
