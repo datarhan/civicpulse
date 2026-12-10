@@ -24,6 +24,7 @@ function Select({ value, onChange, ariaLabel, children }) {
  */
 export default function EmpleoFilters({
   filters,
+  base,
   onPatch,
   sortBy,
   onSort,
@@ -33,7 +34,7 @@ export default function EmpleoFilters({
   onClear,
   t,
 }) {
-  const anyActive = filtrosTocados(filters)
+  const anyActive = filtrosTocados(filters, base)
 
   return (
     <div

@@ -11,6 +11,7 @@ import {
   EMPTY_FILTERS,
   DEFAULT_FILTERS,
   filtrosTocados,
+  filtrosDeLlegada,
   cambiarFiltros,
   enBreveEmpleo,
   DIAS_CIERRE_PRONTO,
@@ -335,6 +336,19 @@ describe('empleo/computeEmpleoStats — cobertura del gráfico de municipios', (
 describe('empleo/filtros de llegada', () => {
   it('«Solo Riba-roja» viene puesto, y nada más', () => {
     expect(DEFAULT_FILTERS).toEqual({ ...EMPTY_FILTERS, ribaOnly: true })
+  })
+  it('se llega filtrado sólo si hay ofertas de Riba-roja, y nunca con ?todas=1', () => {
+    expect(filtrosDeLlegada(OFFERS, false)).toEqual(DEFAULT_FILTERS)
+    expect(filtrosDeLlegada(OFFERS, true)).toEqual(EMPTY_FILTERS)
+    // Sin ninguna local, llegar filtrado sería llegar a una lista vacía.
+    const fuera = OFFERS.filter((o) => !o.inRibaRoja)
+    expect(fuera.length).toBeGreaterThan(0)
+    expect(filtrosDeLlegada(fuera, false)).toEqual(EMPTY_FILTERS)
+    expect(filtrosDeLlegada([], false)).toEqual(EMPTY_FILTERS)
+  })
+  it('se mide contra el estado por defecto que se le pase', () => {
+    expect(filtrosTocados(EMPTY_FILTERS, EMPTY_FILTERS)).toBe(false)
+    expect(filtrosTocados(EMPTY_FILTERS, DEFAULT_FILTERS)).toBe(true)
   })
   it('el estado de llegada no cuenta como filtro tocado', () => {
     expect(filtrosTocados(DEFAULT_FILTERS)).toBe(false)

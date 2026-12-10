@@ -681,7 +681,7 @@ export const CATALOGUE = {
     // enseñaba «Cierra en 3 días» sobre «24 may 2026».
     'empleo.card.publicada': 'publicada {fecha}',
     'empleo.kpi.closing': 'Cierran ≤14 días',
-    'empleo.kpi.of': 'de',
+    'empleo.kpi.sinFiltro': '{n} sin filtro',
     'empleo.kpi.ofShown': 'de {n} mostradas',
     'empleo.kpi.vehicle': 'Piden vehículo propio',
     'empleo.card.vehiculo': 'Pide vehículo propio',
@@ -4532,7 +4532,7 @@ export const CATALOGUE = {
     'empleo.kpi.inRiba': 'A Riba-roja',
     'empleo.card.publicada': 'publicada {fecha}',
     'empleo.kpi.closing': 'Tanquen ≤14 dies',
-    'empleo.kpi.of': 'de',
+    'empleo.kpi.sinFiltro': '{n} sense filtre',
     'empleo.kpi.ofShown': 'de {n} mostrades',
     'empleo.kpi.vehicle': 'Demanen vehicle propi',
     'empleo.card.vehiculo': 'Demana vehicle propi',

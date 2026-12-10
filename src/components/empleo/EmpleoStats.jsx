@@ -116,7 +116,7 @@ function Panel({ title, children }) {
  * passes `stats` computed from the *filtered* offers so the numbers and charts
  * track what the user is looking at. `t` is the i18n function.
  */
-export default function EmpleoStats({ stats, t, totalAll, offers }) {
+export default function EmpleoStats({ stats, t, abiertasSinFiltro, offers }) {
   const [showMap, setShowMap] = useState(false)
   if (!stats || stats.total === 0) return null
   const mapPoints = showMap ? offersByMunicipioGeo(offers || [], COMARCA_COORDS) : []
@@ -148,8 +148,12 @@ export default function EmpleoStats({ stats, t, totalAll, offers }) {
           sub={
             stats.open !== stats.total
               ? t('empleo.kpi.ofShown').replace('{n}', stats.total)
-              : totalAll && totalAll !== stats.total
-                ? `${t('empleo.kpi.of')} ${totalAll}`
+              : // Abiertas contra abiertas. Decía «de 44» —las publicadas—, y
+                // con «Solo Riba-roja» puesto al llegar se leía «33 de 44»
+                // bajo una frase que dice «Hay 44 ofertas abiertas»: como si
+                // once estuvieran cerradas.
+                abiertasSinFiltro != null && abiertasSinFiltro !== stats.open
+                ? t('empleo.kpi.sinFiltro').replace('{n}', abiertasSinFiltro)
                 : null
           }
         />

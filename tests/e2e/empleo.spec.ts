@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { collectErrors, appErrors } from './_console'
+import { CATALOGUE } from '../../src/i18n'
+
+// Lo que el snapshot permite comprobar: con ninguna oferta de Riba-roja se
+// llega sin filtro, y con todas de Riba-roja quitar el filtro no cambia nada.
+const OFERTAS = JSON.parse(readFileSync('public/data/empleo.json', 'utf8')).items as {
+  inRibaRoja: boolean
+}[]
+const LOCALES = OFERTAS.filter((o) => o.inRibaRoja).length
+const MEZCLA = LOCALES > 0 && LOCALES < OFERTAS.length
 
 test.describe('Empleo (/empleo)', () => {
   test('renders stats + charts and paginates the list', async ({ page }) => {
@@ -40,30 +50,32 @@ test.describe('Empleo (/empleo)', () => {
   })
 
   test('filters narrow the list and drill into a detail ficha', async ({ page }) => {
+    test.skip(!MEZCLA, 'el snapshot no mezcla ofertas de Riba-roja y de fuera')
     await page.goto('/empleo', { waitUntil: 'domcontentloaded' })
     await expect(page.getByText('Ofertas de empleo').first()).toBeVisible({ timeout: 8000 })
 
     const offerRows = page.locator('a[href^="/empleo/"]')
     await expect(offerRows.first()).toBeVisible()
+    const recuento = page.getByText(/^\d+ ofertas?$/).first()
 
     // "Solo Riba-roja" arrives on, and arriving is not "a filter applied".
     const soloRiba = page.getByRole('checkbox', { name: 'Solo Riba-roja' })
     await expect(soloRiba).toBeChecked()
     await expect(page.getByRole('button', { name: /Limpiar filtros/ })).toHaveCount(0)
-    const soloRibaCount = await page
-      .getByText(/^\d+ ofertas?$/)
-      .first()
-      .textContent()
+    await expect(recuento).toHaveText(new RegExp(`^${LOCALES} ofertas?$`))
 
-    // Turning it off widens the list and offers to restore the default.
+    // Turning it off widens the list, lands in the URL, and offers to restore
+    // the default.
     await soloRiba.uncheck()
+    await expect(recuento).toHaveText(new RegExp(`^${OFERTAS.length} ofertas?$`))
+    await expect(page).toHaveURL(/\/empleo\?todas=1$/)
     await expect(page.getByRole('button', { name: /Limpiar filtros/ })).toBeVisible()
-    await expect(page.getByText(/^\d+ ofertas?$/).first()).not.toHaveText(soloRibaCount!)
 
     // Picking a municipio switches the toggle off rather than emptying the
     // list; clearing restores the arrival state, toggle on.
     await page.getByRole('button', { name: /Limpiar filtros/ }).click()
     await expect(soloRiba).toBeChecked()
+    await expect(page).toHaveURL(/\/empleo$/)
     await page.getByLabel('Municipio').selectOption({ index: 1 })
     await expect(soloRiba).not.toBeChecked()
     await expect(offerRows.first()).toBeVisible()
@@ -76,14 +88,43 @@ test.describe('Empleo (/empleo)', () => {
     await expect(page.getByText(/No hay ofertas que coincidan/i)).toBeVisible()
     await page.getByRole('searchbox').fill('')
 
-    // Drill into the first offer → detail page renders código + apply CTA.
+    // With the toggle off, a ficha and «Volver a ofertas» come back to the
+    // whole list, not to a re-filtered one.
+    await soloRiba.uncheck()
     await offerRows.first().click()
-    await expect(page).toHaveURL(/\/empleo\/[^/]+$/)
+    await expect(page).toHaveURL(/\/empleo\/[^/?]+$/)
     await expect(page.getByText('Datos generales').first()).toBeVisible({ timeout: 8000 })
     await expect(page.getByRole('link', { name: /Inscribirse en el portal/i })).toBeVisible()
-
-    // Back link returns to the list.
     await page.getByRole('link', { name: /Volver a ofertas/i }).click()
+    await expect(page).toHaveURL(/\/empleo\?todas=1$/)
+    await expect(soloRiba).not.toBeChecked()
+    await expect(recuento).toHaveText(new RegExp(`^${OFERTAS.length} ofertas?$`))
+  })
+
+  test('?todas=1 arrives unfiltered, and «Limpiar filtros» goes back to Riba-roja', async ({
+    page,
+  }) => {
+    test.skip(!MEZCLA, 'el snapshot no mezcla ofertas de Riba-roja y de fuera')
+    await page.goto('/empleo?todas=1', { waitUntil: 'domcontentloaded' })
+    const soloRiba = page.getByRole('checkbox', { name: 'Solo Riba-roja' })
+    await expect(soloRiba).not.toBeChecked({ timeout: 8000 })
+    await page.getByRole('button', { name: /Limpiar filtros/ }).click()
+    await expect(soloRiba).toBeChecked()
     await expect(page).toHaveURL(/\/empleo$/)
+  })
+
+  test('the counter under the divider compares open with open', async ({ page }) => {
+    test.skip(!MEZCLA, 'el snapshot no mezcla ofertas de Riba-roja y de fuera')
+    await page.goto('/empleo', { waitUntil: 'domcontentloaded' })
+    // Never «de N», the published total, under a sentence that counts open ones.
+    await expect(page.getByText(/^(\d+ sin filtro|de \d+ mostradas)$/).first()).toBeVisible({
+      timeout: 8000,
+    })
+    await expect(page.getByText(/^de \d+$/)).toHaveCount(0)
+  })
+  test("the landing's «all offers» link opens all of them", async ({ page }) => {
+    await page.goto('/', { waitUntil: 'domcontentloaded' })
+    const enlace = page.getByRole('link', { name: CATALOGUE.es['landing.empleo.all'] })
+    await expect(enlace).toHaveAttribute('href', '/empleo?todas=1', { timeout: 10_000 })
   })
 })

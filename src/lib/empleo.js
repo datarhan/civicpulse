@@ -25,19 +25,39 @@ export const EMPTY_FILTERS = {
  * Lo que ve quien llega a /empleo: sólo las ofertas para trabajar en
  * Riba-roja. Quien busca trabajo aquí viene a por lo de aquí; el resto de la
  * comarca está a un clic, con el interruptor a la vista (auditoría de las dos
- * lecturas, §20). «Limpiar filtros» vuelve a esto, no a `EMPTY_FILTERS`.
+ * lecturas, §20). «Limpiar filtros» vuelve al estado de llegada.
  * @type {EmpleoFilters}
  */
 export const DEFAULT_FILTERS = { ...EMPTY_FILTERS, ribaOnly: true }
 
 /**
+ * El estado de llegada, que depende de dos cosas:
+ *
+ *   · `todas` — la URL lo pide (`/empleo?todas=1`): el enlace «Ver todas las
+ *     ofertas» de la portada, cuyo avance no filtra por municipio, y la vuelta
+ *     desde una ficha cuando el lector había quitado el interruptor;
+ *   · que haya alguna oferta de Riba-roja. Si no hay ninguna, llegar filtrado
+ *     sería llegar a «No hay ofertas que coincidan con el filtro» sin haber
+ *     tocado nada, y sin «Limpiar filtros» que lo deshiciera.
+ *
+ * @param {any[]} items
+ * @param {boolean} todas
+ * @returns {EmpleoFilters}
+ */
+export function filtrosDeLlegada(items, todas) {
+  if (todas) return EMPTY_FILTERS
+  return (items || []).some((o) => o.inRibaRoja) ? DEFAULT_FILTERS : EMPTY_FILTERS
+}
+
+/**
  * ¿Ha tocado el lector algún filtro? Compara con el estado de llegada, no con
  * el vacío: si no, «Limpiar filtros» saldría siempre, nada más entrar.
  * @param {EmpleoFilters} f
+ * @param {EmpleoFilters} [llegada]
  */
-export function filtrosTocados(f) {
-  return /** @type {(keyof EmpleoFilters)[]} */ (Object.keys(DEFAULT_FILTERS)).some(
-    (k) => f[k] !== DEFAULT_FILTERS[k],
+export function filtrosTocados(f, llegada = DEFAULT_FILTERS) {
+  return /** @type {(keyof EmpleoFilters)[]} */ (Object.keys(llegada)).some(
+    (k) => f[k] !== llegada[k],
   )
 }
 
