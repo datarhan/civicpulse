@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T08:28:41.627Z",
+  "generatedAt": "2026-12-10T11:38:17.948Z",
   "source": "https://www.ribarroja.es/es/noticia/publicaciones-procesos-selectivos",
   "titulos": {
     "enteros": 8,
@@ -17,6 +17,7 @@
       "ambiguo": 2,
       "varios-plazos": 1
     },
+    "sinLeer": 0,
     "reutilizados": 0,
     "paginasFallidas": [],
     "pdfs": {
@@ -43,7 +44,8 @@
       "tipo": "estabilizacion",
       "url": "https://www.ribarroja.es/es/publicaciones_procesos_selectivos/procesos_estabilizacion_ley_20_21",
       "tituloDe": "listado",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "varios-plazos"
     },
     {
       "id": "proceso-selectivo-para-provisi%C3%B3n-en-propiedad-de-1-plaza-de-administrativo-de-administraci%C3%B3n-general%2C-pertenecientes-al-grupo-c1-mediante-promoci%C3%B3n-interna-restringida",
@@ -82,7 +84,7 @@
         },
         "sinCalendario": 2025,
         "hastaNoAntesDe": "2025-08-08",
-        "hastaNoDespuesDe": "2025-08-28"
+        "hastaNoDespuesDe": "2025-08-29"
       }
     },
     {
@@ -91,7 +93,8 @@
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/proceso_selectivo_bolsa_de_oficiales_de_policia_para_nombramientos_provisionales__por_mejora_de_empleo__mediante_concurso_oposicion/contenidos/4121231/8777914",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "7275584",
@@ -99,7 +102,8 @@
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/bolsa_de_trabajo_de_agente_local_de_innovacion_y_o_tecnicos_de_proyectos_europeos/contenidos/7275584/8777914",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "2610705",
@@ -107,7 +111,8 @@
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/convocatoria_publica_cobertura_plazas_agentes_policia_local_en_comision_de_servicios_%28siga_6644_2024%29/contenidos/2610705/8777914",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "4768713",
@@ -115,7 +120,8 @@
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios_publicaciones_procesos_selectivos_proceso_selectivo_bolsa_profesor_a_epa_contenidos_4768713_8777914/contenidos/4768713/8777914",
       "tituloDe": "listado",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "5561600",
@@ -123,7 +129,8 @@
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/bases_proceso_de_seleccion_concurso_oposicion_constituir_bolsas_de_trabajo_de_profesor_a_de_musica_de_diferentes_especialidades/contenidos/5561600/8777914",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "3680917",
@@ -143,7 +150,7 @@
         },
         "sinCalendario": 2023,
         "hastaNoAntesDe": "2023-06-29",
-        "hastaNoDespuesDe": "2023-07-19"
+        "hastaNoDespuesDe": "2023-07-20"
       }
     },
     {
@@ -152,7 +159,8 @@
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/ayuntamiento/tablon_de_anuncios/proceso_selectivo_4_plazas_de_conserje/contenidos/9086970/7516002",
       "tituloDe": "listado",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "proceso-selectivo-promoci%C3%B3n-interna-restringida-11-plazas-de-auxiliar-administrativo-a-administrativo",
@@ -160,7 +168,8 @@
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/noticia/proceso-selectivo-promoci%C3%B3n-interna-restringida-11-plazas-de-auxiliar-administrativo-a-administrativo",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "ambiguo"
     },
     {
       "id": "a-superior-educaci%C3%B3n-infantil",
@@ -168,7 +177,8 @@
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/noticia/proceso-selectivo-promoci%C3%B3n-interna-restringida-18-plazas-t%C3%A9cnico/a-superior-educaci%C3%B3n-infantil",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "ambiguo"
     },
     {
       "id": "proceso-selectivo-bolsa-de-ingeniero-t%C3%A9cnico",
@@ -189,7 +199,7 @@
         },
         "sinCalendario": 2025,
         "hastaNoAntesDe": "2025-11-27",
-        "hastaNoDespuesDe": "2025-12-17"
+        "hastaNoDespuesDe": "2025-12-18"
       }
     },
     {
@@ -211,7 +221,7 @@
         },
         "sinCalendario": 2025,
         "hastaNoAntesDe": "2025-11-27",
-        "hastaNoDespuesDe": "2025-12-17"
+        "hastaNoDespuesDe": "2025-12-18"
       }
     },
     {
@@ -239,7 +249,8 @@
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/pagina/proceso-selectivo-mejora-de-empleo-t%C3%A9cnico/a-de-gesti%C3%B3n-a2-de-recursos-humanos",
       "tituloDe": "listado",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "proceso-selectivo-para-la-provisi%C3%B3n-en-propiedad-de-4-plazas-de-t%C3%A9cnico-a1-mediante-promoci%C3%B3n-interna-restringida",
@@ -247,7 +258,8 @@
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/pagina/proceso-selectivo-para-la-provisi%C3%B3n-en-propiedad-de-4-plazas-de-t%C3%A9cnico-a1-mediante-promoci%C3%B3n-interna-restringida",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     },
     {
       "id": "bolsa-de-trabajo-plaza-de-t%C3%A9cnico-de-administraci%C3%B3n-general-de-las-%C3%A1reas-de-urbanismo-y-actividades-mediante-oposici%C3%B3n",
@@ -255,7 +267,8 @@
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/noticia/bolsa-de-trabajo-plaza-de-t%C3%A9cnico-de-administraci%C3%B3n-general-de-las-%C3%A1reas-de-urbanismo-y-actividades-mediante-oposici%C3%B3n",
       "tituloDe": "pagina",
-      "plazoSolicitudes": null
+      "plazoSolicitudes": null,
+      "motivoSinPlazo": "sin-anuncio"
     }
   ],
   "boe": {
