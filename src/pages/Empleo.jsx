@@ -23,6 +23,7 @@ import {
 } from '../lib/empleo'
 import { fmtDateShort, rellena } from '../lib/formatters'
 import { useT } from '../i18n'
+import { ocupacionLegible } from '../lib/ocupacion'
 
 /** Deadline chip: "cierra en N días" / "cerrada" / the date, tone by urgency. */
 function DeadlinePill({ deadline, t }) {
@@ -181,7 +182,8 @@ function OfferRow({ o, t }) {
               textOverflow: 'ellipsis',
             }}
           >
-            <span style={{ color: 'var(--ink50)' }}>{t('empleo.card.occ')}</span> {occ.nombre}
+            <span style={{ color: 'var(--ink50)' }}>{t('empleo.card.occ')}</span>{' '}
+            {ocupacionLegible(occ.nombre)}
             {occ.experiencia ? ` · ${t('empleo.card.exp')} ${occ.experiencia}` : ''}
             {extraOcc > 0 ? ` · +${extraOcc}` : ''}
           </div>

@@ -1,5 +1,15 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 import { collectErrors, appErrors } from './_console'
+import { ocupacionLegible } from '../../src/lib/ocupacion'
+
+// Una oferta real con ocupaciones, del snapshot servido.
+const CON_OCUPACION = (
+  JSON.parse(readFileSync('public/data/empleo.json', 'utf8')).items as {
+    id: string
+    detail?: { ocupaciones?: { nombre: string }[] }
+  }[]
+).find((o) => o.detail?.ocupaciones?.length)
 
 test.describe('Empleo (/empleo)', () => {
   test('renders stats + charts and paginates the list', async ({ page }) => {
@@ -66,5 +76,14 @@ test.describe('Empleo (/empleo)', () => {
     // Back link returns to the list.
     await page.getByRole('link', { name: /Volver a ofertas/i }).click()
     await expect(page).toHaveURL(/\/empleo$/)
+  })
+
+  test("occupations read in sentence case, not in the source's capitals", async ({ page }) => {
+    test.skip(!CON_OCUPACION, 'ninguna oferta del snapshot trae ocupaciones')
+    const nombre = CON_OCUPACION!.detail!.ocupaciones![0].nombre
+    await page.goto(`/empleo/${CON_OCUPACION!.id}`, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByText('Ocupaciones solicitadas').first()).toBeVisible({ timeout: 8000 })
+    await expect(page.getByText(ocupacionLegible(nombre), { exact: true }).first()).toBeVisible()
+    await expect(page.getByText(nombre, { exact: true })).toHaveCount(0)
   })
 })
