@@ -199,7 +199,20 @@ export const CATALOGUE = {
       'Algunos no están abiertos a cualquiera: la promoción interna y la mejora de empleo son para quien ya tiene plaza en el Ayuntamiento, y la comisión de servicios, para funcionarios, de aquí o de otra administración, que pasan a ocupar un puesto por un tiempo.',
     'empleoPublico.procesos.titulo': 'Los procesos que publica el Ayuntamiento',
     'empleoPublico.procesos.sinEstado':
-      'Esta lista no dice cuáles siguen abiertos: la página del Ayuntamiento sólo da el título de cada uno. Para saberlo hay que abrirlo.',
+      'La página del Ayuntamiento sólo da el título de cada proceso: no dice cuáles siguen abiertos.',
+    'empleoPublico.procesos.comoContamos':
+      'Lo que sí se publica, en el BOE o en el BOP de València, es la regla del plazo de solicitudes: cuántos días dura y desde qué publicación se cuentan. Con esa regla y el calendario de días inhábiles del Ayuntamiento calculamos el plazo de cada proceso cuyo anuncio hemos localizado. Un plazo de solicitudes cerrado no quiere decir que el proceso haya terminado: después vienen las listas de admitidos, las pruebas y los nombramientos.',
+    'empleoPublico.plazo.rango': 'Solicitudes del {desde} al {hasta}',
+    'empleoPublico.plazo.desde': 'Solicitudes desde el {desde}',
+    'empleoPublico.plazo.sinCalendario':
+      'No damos su último día: nos falta el calendario de días inhábiles de {anio}.',
+    'empleoPublico.plazo.fuenteBoe': 'BOE de {fecha}',
+    'empleoPublico.plazo.fuenteBop': 'BOP de València núm. {numero}, de {fecha}',
+    'empleoPublico.plazo.abierto': 'Plazo abierto',
+    'empleoPublico.plazo.cerrado': 'Plazo cerrado',
+    'empleoPublico.plazo.porAbrir': 'Plazo aún no abierto',
+    'empleoPublico.plazo.noLocalizado': 'No hemos localizado su plazo de solicitudes.',
+    'empleoPublico.plazo.regla': 'La regla del boletín, literal',
     'empleoPublico.tipo.oposicion': 'Plazas y puestos',
     'empleoPublico.tipo.bolsa': 'Bolsas de trabajo',
     'empleoPublico.tipo.estabilizacion': 'Estabilización',
@@ -4097,7 +4110,20 @@ export const CATALOGUE = {
       'Alguns no estan oberts a qualsevol: la promoció interna i la millora d’ocupació són per a qui ja té plaça a l’Ajuntament, i la comissió de serveis, per a funcionaris, d’ací o d’una altra administració, que passen a ocupar un lloc per un temps.',
     'empleoPublico.procesos.titulo': 'Els processos que publica l’Ajuntament',
     'empleoPublico.procesos.sinEstado':
-      'Esta llista no diu quins continuen oberts: la pàgina de l’Ajuntament només en dona el títol. Per a saber-ho cal obrir-lo.',
+      'La pàgina de l’Ajuntament només dona el títol de cada procés: no diu quins continuen oberts.',
+    'empleoPublico.procesos.comoContamos':
+      'El que sí que es publica, al BOE o al BOP de València, és la regla del termini de sol·licituds: quants dies dura i des de quina publicació es compten. Amb eixa regla i el calendari de dies inhàbils de l’Ajuntament calculem el termini de cada procés l’anunci del qual hem localitzat. Un termini de sol·licituds tancat no vol dir que el procés haja acabat: després vénen les llistes d’admesos, les proves i els nomenaments.',
+    'empleoPublico.plazo.rango': 'Sol·licituds del {desde} al {hasta}',
+    'empleoPublico.plazo.desde': 'Sol·licituds des del {desde}',
+    'empleoPublico.plazo.sinCalendario':
+      'No en donem l’últim dia: ens falta el calendari de dies inhàbils de {anio}.',
+    'empleoPublico.plazo.fuenteBoe': 'BOE de {fecha}',
+    'empleoPublico.plazo.fuenteBop': 'BOP de València núm. {numero}, de {fecha}',
+    'empleoPublico.plazo.abierto': 'Termini obert',
+    'empleoPublico.plazo.cerrado': 'Termini tancat',
+    'empleoPublico.plazo.porAbrir': 'Termini encara no obert',
+    'empleoPublico.plazo.noLocalizado': 'No hem localitzat el seu termini de sol·licituds.',
+    'empleoPublico.plazo.regla': 'La regla del butlletí, literal',
     'empleoPublico.tipo.oposicion': 'Places i llocs',
     'empleoPublico.tipo.bolsa': 'Borses de treball',
     'empleoPublico.tipo.estabilizacion': 'Estabilització',

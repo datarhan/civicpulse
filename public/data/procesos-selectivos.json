@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:30:29.397Z",
+  "generatedAt": "2026-12-10T08:28:41.627Z",
   "source": "https://www.ribarroja.es/es/noticia/publicaciones-procesos-selectivos",
   "titulos": {
     "enteros": 8,
@@ -8,132 +8,511 @@
     "reutilizados": 0,
     "sinCompletar": []
   },
+  "plazos": {
+    "conPlazo": 6,
+    "sinCalendario": 4,
+    "sinPlazo": {
+      "sin-anuncio": 9,
+      "sin-regla": 0,
+      "ambiguo": 2,
+      "varios-plazos": 1
+    },
+    "reutilizados": 0,
+    "paginasFallidas": [],
+    "pdfs": {
+      "enlazados": 92,
+      "leidos": 92,
+      "deCache": 92,
+      "fallidos": []
+    },
+    "boe": {
+      "pedidos": 4,
+      "leidos": 4,
+      "deCache": 2,
+      "sinSumario": 0,
+      "fallidos": 0,
+      "nuevos": 0,
+      "releidos": 16,
+      "sinReleer": 0
+    }
+  },
   "procesos": [
     {
       "id": "procesos_estabilizacion_ley_20_21",
       "titulo": "Procesos estabilización Ley 20/21",
       "tipo": "estabilizacion",
       "url": "https://www.ribarroja.es/es/publicaciones_procesos_selectivos/procesos_estabilizacion_ley_20_21",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": null
     },
     {
       "id": "proceso-selectivo-para-provisi%C3%B3n-en-propiedad-de-1-plaza-de-administrativo-de-administraci%C3%B3n-general%2C-pertenecientes-al-grupo-c1-mediante-promoci%C3%B3n-interna-restringida",
       "titulo": "Proceso selectivo para provisión en propiedad de 1 plaza de administrativo de administración general, pertenecientes al grupo C1 mediante promoción interna restringida",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/pagina/proceso-selectivo-para-provisi%C3%B3n-en-propiedad-de-1-plaza-de-administrativo-de-administraci%C3%B3n-general%2C-pertenecientes-al-grupo-c1-mediante-promoci%C3%B3n-interna-restringida",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": {
+        "desde": "2026-07-24",
+        "hasta": "2026-08-12",
+        "regla": "El plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado».",
+        "fuente": {
+          "boletin": "boe",
+          "id": "BOE-A-2026-16060",
+          "fecha": "2026-07-23",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16060"
+        }
+      }
     },
     {
       "id": "9202263",
       "titulo": "Bolsa de trabajo cobertura temporal ayudante de auditorio, concurso-oposición",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/bolsa_de_trabajo_para_cobertura_temporal_de_plazas_de_ayudante_de_auditorio__mediante_concurso_oposicion/contenidos/9202263/8777914",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": {
+        "desde": "2025-07-26",
+        "hasta": null,
+        "regla": "las solicitudes para tomar parte en el proceso selectivo se dirigirán al Alcalde-presidente de la Corporación, según el modelo de solicitud de la presente convocatoria (Anexo lI), y se presentarán en el Registro General de entrada del Ayuntamiento o en cualquiera de las formas establecidas en el artículo 16.4 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, durante el plazo de 10 días hábiles, contados a partir del siguiente al de la publicación del anuncio de la convocatoria en el Boletín Oficial de la Provincia de Valencia.",
+        "fuente": {
+          "boletin": "bop-valencia",
+          "id": "2025/08757",
+          "numero": 141,
+          "fecha": "2025-07-25",
+          "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2025%2F08757"
+        },
+        "sinCalendario": 2025,
+        "hastaNoAntesDe": "2025-08-08",
+        "hastaNoDespuesDe": "2025-08-28"
+      }
     },
     {
       "id": "4121231",
       "titulo": "Proceso selectivo bolsa de oficiales de policía para nombramientos provisionales, por mejora de empleo, mediante concurso-oposición",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/proceso_selectivo_bolsa_de_oficiales_de_policia_para_nombramientos_provisionales__por_mejora_de_empleo__mediante_concurso_oposicion/contenidos/4121231/8777914",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     },
     {
       "id": "7275584",
       "titulo": "Bolsa de trabajo de agente local de innovación y/o técnicos de proyectos europeos",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/bolsa_de_trabajo_de_agente_local_de_innovacion_y_o_tecnicos_de_proyectos_europeos/contenidos/7275584/8777914",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     },
     {
       "id": "2610705",
       "titulo": "Convocatoria pública cobertura plazas Agentes Policía Local en comisión de servicios (SIGA 6644/2024)",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/convocatoria_publica_cobertura_plazas_agentes_policia_local_en_comision_de_servicios_%28siga_6644_2024%29/contenidos/2610705/8777914",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     },
     {
       "id": "4768713",
       "titulo": "Proceso selectivo bolsa profesor/a EPA",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios_publicaciones_procesos_selectivos_proceso_selectivo_bolsa_profesor_a_epa_contenidos_4768713_8777914/contenidos/4768713/8777914",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": null
     },
     {
       "id": "5561600",
       "titulo": "Bases proceso de selección concurso-oposición constituir bolsas de trabajo de profesor/a de música de diferentes especialidades",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/bases_proceso_de_seleccion_concurso_oposicion_constituir_bolsas_de_trabajo_de_profesor_a_de_musica_de_diferentes_especialidades/contenidos/5561600/8777914",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     },
     {
       "id": "3680917",
       "titulo": "Provisión en propiedad 2 plazas Inspector/a de la Policía Local OEP 2020",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_proceos_selectivos/provision_en_propiedad_2_plazas_inspector_a_de_la_policia_local_oep_2020/contenidos/3680917",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": {
+        "desde": "2023-06-02",
+        "hasta": null,
+        "regla": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado».",
+        "fuente": {
+          "boletin": "boe",
+          "id": "BOE-A-2023-12982",
+          "fecha": "2023-06-01",
+          "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-12982"
+        },
+        "sinCalendario": 2023,
+        "hastaNoAntesDe": "2023-06-29",
+        "hastaNoDespuesDe": "2023-07-19"
+      }
     },
     {
       "id": "9086970",
       "titulo": "Proceso selectivo 4 plazas de Conserje",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/ayuntamiento/tablon_de_anuncios/proceso_selectivo_4_plazas_de_conserje/contenidos/9086970/7516002",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": null
     },
     {
       "id": "proceso-selectivo-promoci%C3%B3n-interna-restringida-11-plazas-de-auxiliar-administrativo-a-administrativo",
       "titulo": "Proceso selectivo promoción interna restringida 11 plazas de auxiliar administrativo a administrativo",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/noticia/proceso-selectivo-promoci%C3%B3n-interna-restringida-11-plazas-de-auxiliar-administrativo-a-administrativo",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     },
     {
       "id": "a-superior-educaci%C3%B3n-infantil",
       "titulo": "Proceso selectivo promoción interna restringida 18 plazas técnico/a superior educación infantil",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/noticia/proceso-selectivo-promoci%C3%B3n-interna-restringida-18-plazas-t%C3%A9cnico/a-superior-educaci%C3%B3n-infantil",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     },
     {
       "id": "proceso-selectivo-bolsa-de-ingeniero-t%C3%A9cnico",
       "titulo": "Proceso selectivo bolsa de Ingeniero Técnico",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/noticia/proceso-selectivo-bolsa-de-ingeniero-t%C3%A9cnico",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": {
+        "desde": "2025-11-14",
+        "hasta": null,
+        "regla": "Les sol·licituds per a prendre part en el procés selectiu es dirigiran a l'Alcalde-president de la Corporació, segons el model de sol·licitud de la present convocatòria (Annex lI), i es presentaran en el Registre General d'entrada de l'Ajuntament o en qualsevol de les formes establides en l'article 16.4 de la Llei 39/2015, d'1 d'octubre, del Procediment Administratiu Comú de les Administracions Públiques, durant el termini de 10 dies hàbils, comptats a partir del següent al de la publicació de l'anunci de la convocatòria en el Butlletí Oficial de la Província de València.",
+        "fuente": {
+          "boletin": "bop-valencia",
+          "id": "2025/13290",
+          "numero": 218,
+          "fecha": "2025-11-13",
+          "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2025%2F13290"
+        },
+        "sinCalendario": 2025,
+        "hastaNoAntesDe": "2025-11-27",
+        "hastaNoDespuesDe": "2025-12-17"
+      }
     },
     {
       "id": "a-auditorio",
       "titulo": "Proceso selectivo bolsa Director/a Coordinador/a Auditorio",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/noticia/proceso-selectivo-bolsa-director/a-coordinador/a-auditorio",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": {
+        "desde": "2025-11-14",
+        "hasta": null,
+        "regla": "Les sol·licituds per a prendre part en el procés selectiu es dirigiran a l'Alcalde-president de la Corporació, segons el model de sol·licitud de la present convocatòria (Annex I), i es presentaran en el Registre General d'Entrada de l'Ajuntament o en qualsevol de les formes establides en l'article 16.4 de la Llei 39/2015, d'1 d'octubre, del Procediment Administratiu Comú de les Administracions Públiques, durant el termini de 10 dies hàbils, comptats a partir del següent al de la publicació de l'anunci de la convocatòria en el Butlletí Oficial de la Província de València.",
+        "fuente": {
+          "boletin": "bop-valencia",
+          "id": "2025/13291",
+          "numero": 218,
+          "fecha": "2025-11-13",
+          "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2025%2F13291"
+        },
+        "sinCalendario": 2025,
+        "hastaNoAntesDe": "2025-11-27",
+        "hastaNoDespuesDe": "2025-12-17"
+      }
     },
     {
       "id": "bolsa-comisi%C3%B3n-de-servicios-agentes-de-la-polic%C3%ADa-local",
       "titulo": "Bolsa comisión de servicios Agentes de la Policía Local",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/noticia/bolsa-comisi%C3%B3n-de-servicios-agentes-de-la-polic%C3%ADa-local",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": {
+        "desde": "2026-02-24",
+        "hasta": "2026-03-02",
+        "regla": "El plazo de presentación de instancias será de 5 días hábiles, contados a partir del día siguiente de la publicación del correspondiente anuncio de la convocatoria en el Boletín Oficial de la Provincia de Valencia.",
+        "fuente": {
+          "boletin": "bop-valencia",
+          "id": "2026/01658",
+          "numero": 36,
+          "fecha": "2026-02-23",
+          "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F01658"
+        }
+      }
     },
     {
       "id": "a-de-gesti%C3%B3n-a2-de-recursos-humanos",
       "titulo": "Proceso selectivo mejora de empleo Técnico/a de Gestión A2 de Recursos Humanos",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/pagina/proceso-selectivo-mejora-de-empleo-t%C3%A9cnico/a-de-gesti%C3%B3n-a2-de-recursos-humanos",
-      "tituloDe": "listado"
+      "tituloDe": "listado",
+      "plazoSolicitudes": null
     },
     {
       "id": "proceso-selectivo-para-la-provisi%C3%B3n-en-propiedad-de-4-plazas-de-t%C3%A9cnico-a1-mediante-promoci%C3%B3n-interna-restringida",
       "titulo": "Proceso selectivo para la provisión en propiedad de 4 plazas de Técnico A1 mediante promoción interna restringida",
       "tipo": "oposicion",
       "url": "https://www.ribarroja.es/es/pagina/proceso-selectivo-para-la-provisi%C3%B3n-en-propiedad-de-4-plazas-de-t%C3%A9cnico-a1-mediante-promoci%C3%B3n-interna-restringida",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     },
     {
       "id": "bolsa-de-trabajo-plaza-de-t%C3%A9cnico-de-administraci%C3%B3n-general-de-las-%C3%A1reas-de-urbanismo-y-actividades-mediante-oposici%C3%B3n",
       "titulo": "Bolsa de trabajo plaza de Técnico de Administración General de las áreas de Urbanismo y Actividades mediante oposición",
       "tipo": "bolsa",
       "url": "https://www.ribarroja.es/es/noticia/bolsa-de-trabajo-plaza-de-t%C3%A9cnico-de-administraci%C3%B3n-general-de-las-%C3%A1reas-de-urbanismo-y-actividades-mediante-oposici%C3%B3n",
-      "tituloDe": "pagina"
+      "tituloDe": "pagina",
+      "plazoSolicitudes": null
     }
-  ]
+  ],
+  "boe": {
+    "recorridoDesde": "2022-10-01",
+    "recorridoHasta": "2026-12-10",
+    "diasFallidos": [],
+    "anuncios": [
+      {
+        "id": "BOE-A-2026-16060",
+        "fechaPublicacion": "2026-07-23",
+        "seccion": "II.B",
+        "titulo": "Resolución de 17 de julio de 2026, del Ayuntamiento de Riba-roja de Túria (Valencia/València), referente a la convocatoria para proveer una plaza.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16060",
+        "regla": {
+          "dias": 20,
+          "unidad": "naturales",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 135,
+          "fecha": "2026-07-17"
+        }
+      },
+      {
+        "id": "BOE-A-2026-15077",
+        "fechaPublicacion": "2026-07-10",
+        "seccion": "II.B",
+        "titulo": "Resolución de 2 de julio de 2026, del Ayuntamiento de Riba-roja de Túria (Valencia/València), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-15077",
+        "regla": {
+          "dias": 20,
+          "unidad": "naturales",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 123,
+          "fecha": "2026-07-01"
+        }
+      },
+      {
+        "id": "BOE-A-2026-5654",
+        "fechaPublicacion": "2026-03-11",
+        "seccion": "II.B",
+        "titulo": "Resolución de 27 de febrero de 2026, del Ayuntamiento de Riba-roja de Túria (Valencia/València), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-5654",
+        "regla": {
+          "dias": 20,
+          "unidad": "naturales",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 40,
+          "fecha": "2026-02-27"
+        }
+      },
+      {
+        "id": "BOE-A-2024-13235",
+        "fechaPublicacion": "2024-07-01",
+        "seccion": "II.B",
+        "titulo": "Resolución de 17 de junio de 2024, del Ayuntamiento de Riba-roja de Túria (Valencia/València), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-13235",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 250,
+          "fecha": "2022-12-30"
+        }
+      },
+      {
+        "id": "BOE-A-2024-3168",
+        "fechaPublicacion": "2024-02-19",
+        "seccion": "II.B",
+        "titulo": "Resolución de 12 de febrero de 2024, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2024-3168",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 244,
+          "fecha": "2023-12-22"
+        }
+      },
+      {
+        "id": "BOE-A-2023-23453",
+        "fechaPublicacion": "2023-11-20",
+        "seccion": "II.B",
+        "titulo": "Resolución de 6 de noviembre de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-23453",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de este anuncio en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": null
+      },
+      {
+        "id": "BOE-A-2023-22791",
+        "fechaPublicacion": "2023-11-09",
+        "seccion": "II.B",
+        "titulo": "Resolución de 2 de noviembre de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), de corrección de errores de la de 19 de octubre de 2023, referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-22791",
+        "regla": null,
+        "basesBop": null
+      },
+      {
+        "id": "BOE-A-2023-22187",
+        "fechaPublicacion": "2023-10-30",
+        "seccion": "II.B",
+        "titulo": "Resolución de 19 de octubre de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-22187",
+        "regla": null,
+        "basesBop": null
+      },
+      {
+        "id": "BOE-A-2023-16683",
+        "fechaPublicacion": "2023-07-19",
+        "seccion": "II.B",
+        "titulo": "Resolución de 7 de julio de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-16683",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 244,
+          "fecha": "2022-12-22"
+        }
+      },
+      {
+        "id": "BOE-A-2023-13364",
+        "fechaPublicacion": "2023-06-05",
+        "seccion": "II.B",
+        "titulo": "Resolución de 23 de mayo de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-13364",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": null
+      },
+      {
+        "id": "BOE-A-2023-12982",
+        "fechaPublicacion": "2023-06-01",
+        "seccion": "II.B",
+        "titulo": "Resolución de 12 de mayo de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-12982",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 31,
+          "fecha": "2023-02-14"
+        }
+      },
+      {
+        "id": "BOE-A-2023-12983",
+        "fechaPublicacion": "2023-06-01",
+        "seccion": "II.B",
+        "titulo": "Resolución de 12 de mayo de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-12983",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 30,
+          "fecha": "2023-02-13"
+        }
+      },
+      {
+        "id": "BOE-A-2023-9133",
+        "fechaPublicacion": "2023-04-13",
+        "seccion": "II.B",
+        "titulo": "Resolución de 27 de marzo de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer una plaza.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-9133",
+        "regla": {
+          "dias": 10,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de diez días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 58,
+          "fecha": "2023-03-23"
+        }
+      },
+      {
+        "id": "BOE-A-2023-8533",
+        "fechaPublicacion": "2023-04-04",
+        "seccion": "II.B",
+        "titulo": "Resolución de 20 de marzo de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer una plaza.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-8533",
+        "regla": {
+          "dias": 20,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 55,
+          "fecha": "2023-03-20"
+        }
+      },
+      {
+        "id": "BOE-A-2023-3546",
+        "fechaPublicacion": "2023-02-10",
+        "seccion": "II.B",
+        "titulo": "Resolución de 23 de enero de 2023, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer varias plazas.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2023-3546",
+        "regla": {
+          "dias": 10,
+          "unidad": "habiles",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de diez días hábiles a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 226,
+          "fecha": "2022-11-24"
+        }
+      },
+      {
+        "id": "BOE-A-2022-17132",
+        "fechaPublicacion": "2022-10-20",
+        "seccion": "II.B",
+        "titulo": "Resolución de 11 de octubre de 2022, del Ayuntamiento de Riba-roja de Turia (Valencia), referente a la convocatoria para proveer una plaza.",
+        "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-17132",
+        "regla": {
+          "dias": 20,
+          "unidad": "naturales",
+          "boletin": "boe",
+          "literal": "El plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado»."
+        },
+        "basesBop": {
+          "numero": 167,
+          "fecha": "2022-08-31"
+        }
+      }
+    ]
+  }
 }

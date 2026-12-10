@@ -41,7 +41,7 @@ test.describe('Empleo público (/empleo-publico)', () => {
     // Ningún proceso se pierde al agruparlos: tantos enlaces como procesos, y
     // un título por cada tipo que trae la instantánea.
     const lista = page.locator('#procesos')
-    await expect(lista.locator('a[href^="http"]')).toHaveCount(procesos.length)
+    await expect(lista.locator('a[data-titulo-proceso]')).toHaveCount(procesos.length)
     const tipos = new Set(procesos.map((p: { tipo: string }) => p.tipo))
     await expect(lista.getByRole('heading', { level: 3 })).toHaveCount(tipos.size)
   })
@@ -57,10 +57,47 @@ test.describe('Empleo público (/empleo-publico)', () => {
       titulos.completados + titulos.reutilizados + titulos.sinCompletar.length,
     )
     await page.goto('/empleo-publico', { waitUntil: 'domcontentloaded' })
-    const enlaces = page.locator('#procesos a[href^="http"]')
+    const enlaces = page.locator('#procesos a[data-titulo-proceso]')
     await expect(enlaces).toHaveCount(procesos.length, { timeout: 8000 })
     const textos = await enlaces.allInnerTexts()
     expect(textos.filter((t) => /…\s*$/.test(t))).toHaveLength(titulos.sinCompletar.length)
+  })
+
+  // 4a.6: debajo de cada título, su plazo de solicitudes — calculado de la
+  // regla del BOE o del BOP — o que no lo hemos localizado. Nunca un último día
+  // sin calendario, y el estado lo pone el día de la lectura.
+  test('cada proceso dice su plazo de solicitudes, o que no lo hemos localizado', async ({
+    page,
+  }) => {
+    const { procesos } = JSON.parse(readFileSync('public/data/procesos-selectivos.json', 'utf8'))
+    await page.goto('/empleo-publico', { waitUntil: 'domcontentloaded' })
+    const lista = page.locator('#procesos')
+    await expect(lista.locator('a[data-titulo-proceso]')).toHaveCount(procesos.length, {
+      timeout: 8000,
+    })
+    await expect(lista).toContainText(
+      'Un plazo de solicitudes cerrado no quiere decir que el proceso haya terminado',
+    )
+    const conPlazo = procesos.filter((p: { plazoSolicitudes: unknown }) => p.plazoSolicitudes)
+    expect(conPlazo.length).toBeGreaterThan(0)
+    await expect(lista.locator('[data-plazo="no-localizado"]')).toHaveCount(
+      procesos.length - conPlazo.length,
+    )
+    await expect(lista.locator('[data-plazo]:not([data-plazo="no-localizado"])')).toHaveCount(
+      conPlazo.length,
+    )
+    // Un plazo con último día: «del X al Y», y la fuente enlazada al boletín.
+    const conHasta = conPlazo.find(
+      (p: { plazoSolicitudes: { hasta: string | null } }) => p.plazoSolicitudes.hasta,
+    )
+    if (conHasta) {
+      const plazo = lista.locator(`[data-plazo-de="${conHasta.url}"]`)
+      await expect(plazo).toContainText(/Solicitudes del \d+ de \w+/)
+      await expect(plazo.locator('a[href^="https://"]').first()).toHaveAttribute(
+        'href',
+        conHasta.plazoSolicitudes.fuente.url,
+      )
+    }
   })
 
   test('el destino del glosario existe y aterriza en la sección', async ({ page }) => {

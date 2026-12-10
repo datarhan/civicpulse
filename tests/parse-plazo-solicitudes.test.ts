@@ -70,6 +70,14 @@ describe('BOE — anuncio de convocatoria (sección II.B)', () => {
     expect(a.basesBop).toEqual({ numero: 123, fecha: '2026-07-01' })
   })
 
+  it('un BOP de bases posterior al propio anuncio es una errata: no se casa con él', () => {
+    const xml = readFileSync(join(FIX, 'boe_BOE-A-2026-16060_2026-07-23.xml'), 'utf8').replace(
+      'número 135, de 17 de julio de 2026',
+      'número 135, de 17 de julio de 2027',
+    )
+    expect(parseAnuncioBoe(xml).basesBop).toBeNull()
+  })
+
   it('las unidades salen del enum exportado, no de una copia', () => {
     for (const a of [boe16060(), boe15077()]) {
       expect(UNIDADES_PLAZO).toContain(a.regla!.unidad)
@@ -87,6 +95,8 @@ describe('BOP de València — el anuncio enlazado desde la página del proceso'
     expect(a!.registro).toBe('2025/08757')
     expect(a!.url).toBe('https://bop.dival.es/bop/downloads?anuncioNumReg=2025%2F08757')
     expect(a!.regla).toMatchObject({ dias: 10, unidad: 'habiles', boletin: 'bop-valencia' })
+    // El trozo que dice el plazo, no el epígrafe «4.1.- Urgencia: …» que lo precede.
+    expect(a!.regla!.literal).toMatch(/^las solicitudes para tomar parte en el proceso selectivo/)
     expect(a!.regla!.literal).toMatch(
       /durante el plazo de 10 días hábiles, contados a partir del siguiente al de la publicación del anuncio de la convocatoria en el Boletín Oficial de la Provincia de Valencia\.$/,
     )
@@ -240,6 +250,8 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
       desde: '2026-12-21',
       anio: 2027,
       hastaNoAntesDe: '2027-01-04',
+      // Catorce hábiles más, como mucho (art. 37.2 ET).
+      hastaNoDespuesDe: '2027-01-22',
     })
     // Naturales que acaban en un día laborable de 2027: tampoco se sabe.
     expect(
@@ -249,6 +261,7 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
       desde: '2026-12-21',
       anio: 2027,
       hastaNoAntesDe: '2027-01-11',
+      hastaNoDespuesDe: '2027-01-29',
     })
   })
 
@@ -259,7 +272,29 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
       desde: '2025-07-26',
       anio: 2025,
       hastaNoAntesDe: '2025-08-08',
+      hastaNoDespuesDe: '2025-08-28',
     })
+  })
+
+  it('la cota alta nunca queda antes de la cuenta real', () => {
+    // Con el calendario de 2026 quitado, la cuenta de 2026 tiene que caer entre
+    // las dos cotas, para cualquier día de publicación del año.
+    const regla = (dias: number, unidad: 'naturales' | 'habiles') => ({
+      dias,
+      unidad,
+      boletin: 'boe' as const,
+      literal: '',
+    })
+    for (let t = Date.parse('2026-01-01'); t < Date.parse('2026-11-01'); t += 3 * 86_400_000) {
+      const dia = new Date(t).toISOString().slice(0, 10)
+      for (const r of [regla(20, 'naturales'), regla(10, 'habiles'), regla(20, 'habiles')]) {
+        const real = cuentaDelPlazo(dia, r)
+        const sin = cuentaDelPlazo(dia, r, {})
+        if (real.cuenta !== 'calculada' || sin.cuenta !== 'sin-calendario') throw new Error(dia)
+        expect(sin.hastaNoAntesDe <= real.hasta).toBe(true)
+        expect(real.hasta <= sin.hastaNoDespuesDe).toBe(true)
+      }
+    }
   })
 })
 
@@ -325,6 +360,7 @@ describe('casar plazos con procesos (por número y fecha del BOP de las bases)',
       hasta: null,
       sinCalendario: 2025,
       hastaNoAntesDe: '2025-08-08',
+      hastaNoDespuesDe: '2025-08-28',
       fuente: { boletin: 'bop-valencia', id: '2025/08757', numero: 141, fecha: '2025-07-25' },
     })
   })

@@ -232,6 +232,31 @@ function reglaDeFrase(frase: string): Omit<ReglaDelPlazo, 'literal'> | null {
   return { dias, unidad, boletin: boe ? 'boe' : 'bop-valencia' }
 }
 
+// Donde empieza, dentro de la frase, lo que dice el plazo: el preámbulo de un
+// anuncio («ANUNCIO Por resolución de alcaldía… VER ANEXO») o el epígrafe de
+// una base («4.1.- Urgencia: dada la necesidad…») no son la regla.
+const INICIO_DEL_PLAZO_RE =
+  /\b(?:El plazo de presentaci|El termini de presentaci|L[’']?\s?termini de presentaci|(?:las|les) (?:solicitudes|instancias|sol·licituds|instàncies))/giu
+
+/**
+ * El trozo literal de la frase que dice el plazo: desde la última mención de
+ * «el plazo de presentación» o de «las solicitudes» antes de la cifra de días,
+ * hasta el final de la frase. Un trozo, nunca una paráfrasis: es texto del
+ * boletín, copiado.
+ */
+function clausulaDelPlazo(frase: string): string {
+  DIAS_RE.lastIndex = 0
+  const dias = DIAS_RE.exec(frase)
+  if (!dias) return frase
+  let inicio = 0
+  INICIO_DEL_PLAZO_RE.lastIndex = 0
+  for (let m = INICIO_DEL_PLAZO_RE.exec(frase); m; m = INICIO_DEL_PLAZO_RE.exec(frase)) {
+    if (m.index >= dias.index) break
+    inicio = m.index
+  }
+  return frase.slice(inicio)
+}
+
 /**
  * La regla del plazo de presentación de solicitudes que trae un texto, o `null`
  * si no trae ninguna o trae más de una distinta. La frase tiene que hablar de
@@ -243,7 +268,7 @@ export function leeReglaDelPlazo(texto: string): ReglaDelPlazo | null {
   const halladas: ReglaDelPlazo[] = []
   for (const f of frases(texto)) {
     const r = reglaDeFrase(f)
-    if (r) halladas.push({ ...r, literal: f })
+    if (r) halladas.push({ ...r, literal: clausulaDelPlazo(f) })
   }
   if (halladas.length === 0) return null
   const [primera] = halladas
@@ -314,13 +339,18 @@ export function parseAnuncioBoe(xml: string): AnuncioBoe {
   const romano: Record<string, string> = { '1': 'I', '2': 'II', '3': 'III', '4': 'IV', '5': 'V' }
   const texto = sinMarcas(etiqueta(xml, 'texto') ?? '')
   let basesBop: CitaBop | null = null
+  // Unas bases no se publican después del anuncio que las cita: una fecha así es
+  // una errata del propio boletín (BOE-A-2023-13364 cita el BOP núm. 244 «de 22
+  // de diciembre de 2023» en junio de 2023), y casar con ella casaría con otro
+  // proceso. No se corrige: se descarta.
+  const posibles = (c: CitaBop) => c.fecha <= fechaPublicacion
   const todas = citasDelBop(texto)
-  if (todas.length === 1) basesBop = todas[0]
+  if (todas.length === 1) basesBop = todas.filter(posibles)[0] ?? null
   else if (todas.length > 1) {
     const deBases = frases(texto)
       .filter((fr) => /\bbases\b/i.test(fr))
       .flatMap(citasDelBop)
-    if (deBases.length === 1) basesBop = deBases[0]
+    if (deBases.length === 1) basesBop = deBases.filter(posibles)[0] ?? null
   }
   return {
     id,
@@ -373,7 +403,17 @@ export type CuentaDelPlazo =
       anio: number
       /** El último día no es anterior a éste. */
       hastaNoAntesDe: string
+      /**
+       * Ni posterior a éste: un año no tiene más de catorce fiestas laborales
+       * (art. 37.2 del Estatuto de los Trabajadores), así que cada año sin
+       * calendario puede retrasar el final, como mucho, catorce días hábiles.
+       * Es lo que deja decir «cerrado» de un plazo viejo sin inventar su último día.
+       */
+      hastaNoDespuesDe: string
     }
+
+/** Las fiestas laborales que puede tener un año, como mucho (art. 37.2 ET). */
+export const FIESTAS_POR_ANIO_MAX = 14
 
 /** ¿Es hábil `dia`? `null` si es un día entre semana de un año sin calendario. */
 function esHabil(dia: string, festivos: FestivosPorAnio): boolean | null {
@@ -427,9 +467,30 @@ export function cuentaDelPlazo(
       if (habilOCota(hasta)) contados++
     }
   }
-  return sinCalendario === null
-    ? { cuenta: 'calculada', desde, hasta }
-    : { cuenta: 'sin-calendario', desde, anio: sinCalendario, hastaNoAntesDe: hasta }
+  if (sinCalendario === null) return { cuenta: 'calculada', desde, hasta }
+  // La cota alta: el día que falta contar de más por cada año sin calendario
+  // que el plazo toca. Si la prolongación entra en otro año sin calendario,
+  // ese año también suma sus catorce.
+  const sinTabla = new Set<number>()
+  const anotaSinTabla = (dia: string) => {
+    if (esHabil(dia, festivos) === null) sinTabla.add(Number(dia.slice(0, 4)))
+  }
+  for (let d = desde; d <= hasta; d = sumaDias(d, 1)) anotaSinTabla(d)
+  let cotaAlta = hasta
+  let extra = 0
+  for (let i = 0; extra < FIESTAS_POR_ANIO_MAX * sinTabla.size; i++) {
+    if (i > 400) throw new Error('cuentaDelPlazo: la cota alta no avanza')
+    cotaAlta = sumaDias(cotaAlta, 1)
+    anotaSinTabla(cotaAlta)
+    if (habilOCota(cotaAlta)) extra++
+  }
+  return {
+    cuenta: 'sin-calendario',
+    desde,
+    anio: sinCalendario,
+    hastaNoAntesDe: hasta,
+    hastaNoDespuesDe: cotaAlta,
+  }
 }
 
 // ─── Techo ───────────────────────────────────────────────────────────────────
@@ -467,6 +528,7 @@ export interface PlazoSolicitudes {
   }
   sinCalendario?: number
   hastaNoAntesDe?: string
+  hastaNoDespuesDe?: string
 }
 
 /** Por qué un proceso se queda sin plazo. */
@@ -502,6 +564,7 @@ function plazoDe(
         fuente,
         sinCalendario: c.anio,
         hastaNoAntesDe: c.hastaNoAntesDe,
+        hastaNoDespuesDe: c.hastaNoDespuesDe,
       }
 }
 
@@ -577,4 +640,54 @@ export function casaPlazos(
     else out.set(p.id, { plazo: null, motivo: 'sin-anuncio' })
   }
   return out
+}
+
+// ─── Lo que lee el raspador de cada página ──────────────────────────────────
+
+/**
+ * Los PDF que enlaza el contenido de la página de un proceso, en URL absoluta y
+ * sin repetir. Sólo dentro de `<main>`, como la lista: la cabecera y el pie del
+ * portal enlazan documentos de todo el Ayuntamiento.
+ */
+export function enlacesPdf(html: string, base = 'https://www.ribarroja.es'): string[] {
+  const main = /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html)?.[1] ?? html
+  const out: string[] = []
+  const vistos = new Set<string>()
+  const re = /<a[^>]+href="([^"]+\.pdf)"/gi
+  for (let m = re.exec(main); m; m = re.exec(main)) {
+    let url: string
+    try {
+      url = new URL(m[1].replace(/&amp;/g, '&'), base).toString()
+    } catch {
+      continue
+    }
+    if (!vistos.has(url)) {
+      vistos.add(url)
+      out.push(url)
+    }
+  }
+  return out
+}
+
+/** El texto visible del contenido de una página, para buscar citas del BOP. */
+export function textoDePagina(html: string): string {
+  const main = /<main[^>]*>([\s\S]*?)<\/main>/i.exec(html)?.[1] ?? html
+  return normaliza(
+    sinMarcas(main.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' '))
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&[a-z]+;/gi, ' '),
+  )
+}
+
+/**
+ * Una fila del sumario del BOE que puede ser una convocatoria del Ayuntamiento:
+ * sección II.B y un título que habla de la convocatoria. La sección la confirma
+ * después el XML del anuncio (`AnuncioBoe.seccion`).
+ */
+export function esConvocatoriaEnElSumario(fila: { seccion: string; titulo: string }): boolean {
+  return (
+    /oposiciones y concursos/i.test(fila.seccion) &&
+    /Riba-?roja/i.test(fila.titulo) &&
+    /convocatoria/i.test(fila.titulo)
+  )
 }

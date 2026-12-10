@@ -2,7 +2,8 @@ import { Card } from '../components/Primitives'
 import Plantilla from '../components/EmpleoPublico/Plantilla'
 import ComoSeEntra from '../components/EmpleoPublico/ComoSeEntra'
 import { useProcesosSelectivos } from '../hooks/useProcesosSelectivos'
-import { agruparProcesos } from '../lib/empleo-publico'
+import PlazoSolicitudes from '../components/EmpleoPublico/PlazoSolicitudes'
+import { agruparProcesos, hoyEnLaSede } from '../lib/empleo-publico'
 import { useT } from '../i18n'
 
 /** El título de cada grupo. Llamadas literales: el guard del catálogo las lee. */
@@ -18,7 +19,8 @@ function tituloDeTipo(tipo, t) {
  * entra a trabajar en el Ayuntamiento, con las palabras de los títulos
  * definidas; luego los procesos, bajo un título por tipo en vez de una píldora
  * en cada tarjeta, y diciendo que la lista no sabe cuáles siguen abiertos; al
- * final, cuánta gente trabaja ya en él.
+ * final, cuánta gente trabaja ya en él. Debajo de cada título, su plazo de
+ * solicitudes, calculado de la regla del BOE o del BOP (4a.6).
  */
 
 export default function EmpleoPublico() {
@@ -26,6 +28,8 @@ export default function EmpleoPublico() {
   const { loading, error, data } = useProcesosSelectivos()
   const procesos = data?.procesos ?? []
   const grupos = agruparProcesos(procesos)
+  // El día de la lectura, en la sede: lo que decide si un plazo sigue abierto.
+  const hoy = hoyEnLaSede()
   return (
     <div className="cp-page" style={{ padding: 24, maxWidth: 900, margin: '0 auto' }}>
       <div
@@ -84,6 +88,11 @@ export default function EmpleoPublico() {
           >
             {t('empleoPublico.procesos.sinEstado')}
           </p>
+          <p
+            style={{ margin: '8px 0 0', color: 'var(--ink70)', lineHeight: 1.55, maxWidth: '64ch' }}
+          >
+            {t('empleoPublico.procesos.comoContamos')}
+          </p>
           {grupos.map((g) => (
             <section
               key={g.tipo}
@@ -104,6 +113,7 @@ export default function EmpleoPublico() {
                 {g.procesos.map((p) => (
                   <Card key={p.url} hover>
                     <a
+                      data-titulo-proceso
                       href={p.url}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -116,6 +126,7 @@ export default function EmpleoPublico() {
                     >
                       {p.titulo}
                     </a>
+                    <PlazoSolicitudes plazo={p.plazoSolicitudes ?? null} hoy={hoy} de={p.url} />
                   </Card>
                 ))}
               </div>

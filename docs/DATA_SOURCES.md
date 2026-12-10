@@ -557,6 +557,23 @@ overwrites it. Change the bot's SQLite instead.
   reached by a redirect is not used: the link's URL is the process's identity. A cut link keeps its text when its page has no whole
   title or one about something else, and the snapshot's `titulos` block counts
   whole, completed, reused-from-the-prior-run and still-cut titles separately
+- **Application window** (`plazoSolicitudes`, `plazo-solicitudes.ts`) — the
+  council publishes no «open/closed»; the BOE (II.B) and the BOP de València
+  publish a date and a literal rule («veinte días naturales a contar desde el
+  siguiente…»). The scraper reads every process page and the PDFs it links
+  (text cached in `.cache/procesos-pdf/`), walks the BOE daily summaries from
+  the last day walked (`.cache/boe-sumarios/`; the ledger of read announcements
+  rides in the snapshot's `boe` block, failed days retried), and counts the
+  window with `FESTIVOS_DE_LA_SEDE`: naturales with the art. 30.5 extension,
+  hábiles without weekends or holidays. A year without its full calendar gives
+  no last day (`hasta: null`, `sinCalendario`, a `hastaNoAntesDe` floor). A
+  BOE announcement goes to a process only when that process's documents cite
+  the same bases BOP (number and date) and no other process does; a BOP
+  announcement only when the page links it and its rule runs from the BOP
+  itself. Anything ambiguous is `null` — the page says «no hemos localizado su
+  plazo». Open/closed is computed at reading time. `TECHO_SIN_REGLA` fails the
+  run if too many announcements read without a rule. First run or a gap:
+  `npm run scrape:procesos-selectivos -- --boe-desde AAAA-MM-DD`
 
 ### Association register
 
