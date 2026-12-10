@@ -385,6 +385,9 @@ export default function Empleo() {
   )
 
   const stats = useMemo(() => computeEmpleoStats(filtered), [filtered])
+  // Las cifras de la frase «En breve», de toda la bolsa: las casillas de abajo
+  // las citan cuando el filtro las aparta de ellas.
+  const bolsa = useMemo(() => enBreveEmpleo(items), [items])
   const pageData = paginate(filtered, page, PER_PAGE)
 
   // El interruptor viaja en la URL (`?todas=1`), y sólo él: quien lo quita,
@@ -524,7 +527,8 @@ export default function Empleo() {
           <SeccionExperta id="empleo-cifras" titulo={t('empleo.seccion.cifras')}>
             <EmpleoStats
               stats={stats}
-              abiertasSinFiltro={enBreveEmpleo(items).abiertas}
+              abiertasSinFiltro={bolsa.abiertas}
+              cierranSinFiltro={bolsa.cierranPronto}
               offers={filtered}
               t={t}
             />

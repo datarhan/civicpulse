@@ -116,7 +116,7 @@ function Panel({ title, children }) {
  * passes `stats` computed from the *filtered* offers so the numbers and charts
  * track what the user is looking at. `t` is the i18n function.
  */
-export default function EmpleoStats({ stats, t, abiertasSinFiltro, offers }) {
+export default function EmpleoStats({ stats, t, abiertasSinFiltro, cierranSinFiltro, offers }) {
   const [showMap, setShowMap] = useState(false)
   if (!stats || stats.total === 0) return null
   const mapPoints = showMap ? offersByMunicipioGeo(offers || [], COMARCA_COORDS) : []
@@ -167,10 +167,19 @@ export default function EmpleoStats({ stats, t, abiertasSinFiltro, offers }) {
           value={stats.inRibaRoja}
           sub={`${stats.inRibaRojaPct}%`}
         />
+        {/* La frase de arriba cuenta las que cierran pronto en TODA la bolsa
+            («9 cierran en los próximos 14 días»); esta casilla, las que pasan
+            el filtro, que llega puesto: 4. Dos cifras ciertas sobre lo mismo,
+            así que la casilla dice de dónde sale la otra. */}
         <Kpi
           label={t('empleo.kpi.closing')}
           value={stats.closingSoon}
           tone={stats.closingSoon ? 'crit' : undefined}
+          sub={
+            cierranSinFiltro != null && cierranSinFiltro !== stats.closingSoon
+              ? t('empleo.kpi.sinFiltro').replace('{n}', cierranSinFiltro)
+              : null
+          }
         />
         {/* Su propia casilla, rotulada. Iba suelta debajo de la fila, y su
             porcentaje caía bajo «Cierran ≤14 días» como si fuera de ellas

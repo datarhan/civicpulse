@@ -2,12 +2,11 @@ import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { collectErrors, appErrors } from './_console'
 import { CATALOGUE } from '../../src/i18n'
+import { enBreveEmpleo, computeEmpleoStats } from '../../src/lib/empleo'
 
 // Lo que el snapshot permite comprobar: con ninguna oferta de Riba-roja se
 // llega sin filtro, y con todas de Riba-roja quitar el filtro no cambia nada.
-const OFERTAS = JSON.parse(readFileSync('public/data/empleo.json', 'utf8')).items as {
-  inRibaRoja: boolean
-}[]
+const OFERTAS = JSON.parse(readFileSync('public/data/empleo.json', 'utf8')).items as any[]
 const LOCALES = OFERTAS.filter((o) => o.inRibaRoja).length
 const MEZCLA = LOCALES > 0 && LOCALES < OFERTAS.length
 
@@ -121,6 +120,16 @@ test.describe('Empleo (/empleo)', () => {
       timeout: 8000,
     })
     await expect(page.getByText(/^de \d+$/)).toHaveCount(0)
+    // Y las que cierran pronto: la frase cuenta toda la bolsa, la casilla las
+    // filtradas. Cuando difieren, la casilla cita la de la frase.
+    const bolsa = enBreveEmpleo(OFERTAS)
+    const locales = computeEmpleoStats(OFERTAS.filter((o) => o.inRibaRoja))
+    test.skip(bolsa.cierranPronto === locales.closingSoon, 'hoy coinciden: no hay puente que ver')
+    const casilla = page
+      .locator('div')
+      .filter({ hasText: /^Cierran ≤14 días/i })
+      .first()
+    await expect(casilla).toContainText(`${bolsa.cierranPronto} sin filtro`)
   })
   test("the landing's «all offers» link opens all of them", async ({ page }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
