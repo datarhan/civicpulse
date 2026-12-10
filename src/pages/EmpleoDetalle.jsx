@@ -5,6 +5,7 @@ import DataAsOf from '../components/DataAsOf'
 import { useEmpleo, deadlineInfo, effectiveStatus } from '../hooks/useEmpleo'
 import { fmtDateLong } from '../lib/formatters'
 import { useT } from '../i18n'
+import { ocupacionLegible } from '../lib/ocupacion'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 /** At-a-glance fact tile. */
@@ -240,7 +241,9 @@ export default function EmpleoDetalle() {
                   fontSize: 'var(--fs-aux)',
                 }}
               >
-                <span style={{ fontWeight: 600, color: 'var(--ink70)' }}>{oc.nombre}</span>
+                <span style={{ fontWeight: 600, color: 'var(--ink70)' }}>
+                  {ocupacionLegible(oc.nombre)}
+                </span>
                 {oc.experiencia && (
                   <Pill tone="neutral" size="xs">
                     {t('empleoDetail.experience')}: {oc.experiencia}
