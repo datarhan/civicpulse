@@ -209,7 +209,10 @@ function Fechas({ publicadoEl, fechaDatos }) {
  * (`palabrasDe`, src/lib/tiempo-lectura.js): nunca una cifra escrita a mano,
  * que se quedaría atrás la próxima vez que la pieza crezca. Se cuenta al
  * montar, cuando la pieza ya está entera —la página no pinta la cabecera
- * hasta tener su instantánea—; hasta entonces no dice nada. `data-palabras`
+ * hasta tener su instantánea—; hasta entonces no dice nada. Lo que llega
+ * después no se cuenta: la ficha societaria de coste efectivo (unas palabras
+ * del rótulo de su pliegue; el resto va plegado y no cuenta) y los controles de
+ * los mapas perezosos. No mueve un minuto. `data-palabras`
  * deja la cuenta a la vista de la prueba, que la rehace por su lado.
  *
  * @param {{ separador: boolean }} props
@@ -225,11 +228,14 @@ function TiempoLectura({ separador }) {
   return (
     <span ref={ref} data-tiempo-lectura="" data-palabras={palabras ?? undefined}>
       {palabras != null && (
+        // La cifra, su palabra y el « · » de delante en una línea: a 375 px
+        // «lectura» se quedaba sola en la siguiente, y luego el « ·» al final
+        // de la anterior. El espacio de antes queda fuera, para que la línea
+        // pueda partirse ahí.
         <>
-          {separador ? ' · ' : ''}
-          {/* La cifra y su palabra en una línea: a 375 px «lectura» se quedaba
-              sola en la siguiente. */}
+          {separador ? ' ' : ''}
           <span style={{ whiteSpace: 'nowrap' }}>
+            {separador ? '· ' : ''}
             {rellena(t('reportajes.lectura'), { n: minutosDeLectura(palabras) })}
           </span>
         </>

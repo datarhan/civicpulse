@@ -603,8 +603,11 @@ export default function Basuras() {
         />
         <p>
           La respuesta honesta empieza por reconocer lo que no se puede hacer. El Ministerio de
-          Hacienda publica el «<TerminoEnLinea clave="costeEfectivo">coste efectivo</TerminoEnLinea>
-          » de cada servicio municipal, y sería el sitio natural para comparar Riba-roja con
+          Hacienda publica el «
+          <TerminoEnLinea clave="costeEfectivo" pegada="»">
+            coste efectivo
+          </TerminoEnLinea>{' '}
+          de cada servicio municipal, y sería el sitio natural para comparar Riba-roja con
           municipios parecidos. Sus denominadores no lo permiten: en la{' '}
           <TerminoEnLinea clave="entrega">entrega</TerminoEnLinea> de 2024,{' '}
           {ce.tonelajeMax.municipio} declara{' '}

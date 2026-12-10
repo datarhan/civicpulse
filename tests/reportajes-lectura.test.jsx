@@ -147,6 +147,47 @@ describe('TerminoEnLinea: envuelve la palabra, no la reescribe', () => {
     expect(panel.querySelector('div, p')).toBeNull()
   })
 
+  it('la puntuación pegada va con la palabra sin partir, y la definición se abre detrás', () => {
+    render(
+      <p>
+        el «
+        <TerminoEnLinea clave="costeEfectivo" pegada="»">
+          coste efectivo
+        </TerminoEnLinea>{' '}
+        de cada
+      </p>,
+    )
+    const boton = screen.getByRole('button', { name: 'coste efectivo' })
+    expect(boton.closest('p').textContent).toBe('el «coste efectivo» de cada')
+    const caja = boton.parentElement
+    expect(caja.style.whiteSpace).toBe('nowrap')
+    expect(caja.textContent).toBe('coste efectivo»')
+    fireEvent.click(boton)
+    const panel = document.getElementById(boton.getAttribute('aria-controls'))
+    // Fuera de la caja sin partir: si no, la definición tampoco partiría.
+    expect(caja.contains(panel)).toBe(false)
+    expect(getComputedStyle(panel).whiteSpace).not.toBe('nowrap')
+  })
+
+  it('Escape cierra, y al cerrar el foco vuelve a la palabra', () => {
+    render(
+      <p>
+        un <TerminoEnLinea clave="lote">lote</TerminoEnLinea> grande
+      </p>,
+    )
+    const boton = screen.getByRole('button', { name: 'lote' })
+    fireEvent.click(boton)
+    const cerrar = screen.getByRole('button', { name: CATALOGUE.es['glosario.cerrar'] })
+    cerrar.focus()
+    fireEvent.keyDown(cerrar, { key: 'Escape' })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(document.activeElement).toBe(boton)
+    fireEvent.click(boton)
+    fireEvent.click(screen.getByRole('button', { name: CATALOGUE.es['glosario.cerrar'] }))
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    expect(document.activeElement).toBe(boton)
+  })
+
   it('una clave fuera del glosario se queda en texto llano', () => {
     const html = renderToStaticMarkup(
       <p>
@@ -185,14 +226,20 @@ describe('los términos del glosario en el cuerpo de las piezas', () => {
         )
         // Nunca dentro de una cita: un literal de la fuente no se toca.
         expect(b.closest('blockquote, figure, [data-literal]')).toBeNull()
-        // Con su espacio a cada lado: «en laentrega» se publicó una vez.
-        const parrafo = b.parentElement.textContent
-        const i = parrafo.indexOf(b.textContent)
-        expect(i).toBeGreaterThanOrEqual(0)
-        const antes = parrafo[i - 1] ?? ' '
-        const despues = parrafo[i + b.textContent.length] ?? ' '
-        expect(antes, `pegado por delante: «${parrafo.slice(i - 8, i + 12)}»`).toMatch(/[\s«(]/)
-        expect(despues, `pegado por detrás: «${parrafo.slice(i, i + 20)}»`).toMatch(/[\s»),.;:]/)
+        // Con su espacio a cada lado: «en laentrega» se publicó una vez. Se
+        // mide alrededor del botón mismo (un rango desde el principio del
+        // párrafo), no buscando la palabra, que podría salir antes en él.
+        const p = b.closest('p, li, div')
+        const antesR = document.createRange()
+        antesR.setStart(p, 0)
+        antesR.setEndBefore(b)
+        const despuesR = document.createRange()
+        despuesR.setStartAfter(b)
+        despuesR.setEnd(p, p.childNodes.length)
+        const antes = antesR.toString().slice(-1) || ' '
+        const despues = despuesR.toString().slice(0, 1) || ' '
+        expect(antes, `pegado por delante de «${b.textContent}»`).toMatch(/[\s«(]/)
+        expect(despues, `pegado por detrás de «${b.textContent}»`).toMatch(/[\s»),.;:]/)
       }
     })
   }

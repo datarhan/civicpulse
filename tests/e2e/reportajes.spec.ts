@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { collectErrors, appErrors } from './_console'
 import { REPORTAJE_SLUGS } from '../../src/reportajes'
+import { NO_CUENTA, PALABRAS_POR_MINUTO } from '../../src/lib/tiempo-lectura'
 
 // Las piezas publicadas, leídas de sus snapshots: una en borrador no pinta su
 // columna, y saltársela sin decirlo sería medir menos de lo que dice el título.
@@ -198,16 +199,12 @@ test.describe('Lectura de las piezas', () => {
       await page.goto(`/reportajes/${slug}`, { waitUntil: 'domcontentloaded' })
       const lectura = page.locator('[data-tiempo-lectura]')
       await expect(lectura).toHaveText(/\d+ min de lectura$/, { timeout: 8000 })
-      const r = await page.evaluate(() => {
+      const r = await page.evaluate((noCuenta) => {
         const el = document.querySelector('[data-tiempo-lectura]') as HTMLElement
         // Una cuenta hecha aquí por otro camino: espacios, no la expresión de
-        // `contarPalabras`. Tienen que andar cerca, no coincidir.
+        // `contarPalabras`. Lo que se aparta es la lista exportada, no una copia.
         const copia = document.querySelector('.cp-pieza')!.cloneNode(true) as HTMLElement
-        copia
-          .querySelectorAll(
-            'svg, script, style, nav, #correcciones, details > :not(summary), [data-tiempo-lectura]',
-          )
-          .forEach((n) => n.remove())
+        copia.querySelectorAll(noCuenta.join(',')).forEach((n) => n.remove())
         const textos: string[] = []
         const paseo = document.createTreeWalker(copia, NodeFilter.SHOW_TEXT)
         for (let n = paseo.nextNode(); n; n = paseo.nextNode()) textos.push(n.nodeValue ?? '')
@@ -220,9 +217,9 @@ test.describe('Lectura de las piezas', () => {
           minutos: Number(el.textContent!.match(/(\d+) min/)![1]),
           aqui,
         }
-      })
+      }, NO_CUENTA)
       expect(r.palabras).toBeGreaterThan(1000)
-      expect(r.minutos).toBe(Math.max(1, Math.round(r.palabras / 200)))
+      expect(r.minutos).toBe(Math.max(1, Math.round(r.palabras / PALABRAS_POR_MINUTO)))
       expect(Math.abs(r.palabras - r.aqui) / r.aqui).toBeLessThan(0.1)
     })
   }

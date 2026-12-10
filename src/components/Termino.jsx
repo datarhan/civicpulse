@@ -1,4 +1,4 @@
-import { Fragment, useId, useState } from 'react'
+import { Fragment, useId, useRef, useState } from 'react'
 import { useT } from '../i18n'
 import { GLOSARIO, partesConTerminos } from '../glosario'
 import { rellena } from '../lib/formatters'
@@ -133,39 +133,76 @@ export function DefinicionGlosario({ clave, id, onCerrar, className, enLinea = f
  * Las frases del catálogo marcan sus términos con `[[clave|texto]]`; el cuerpo
  * de un reportaje es JSX escrito a mano, así que lo marca este componente.
  * Envuelve y no reescribe: el texto que lee el lector es `children`, letra por
- * letra (tests/reportajes-terminos.test.jsx lo comprueba, y que cada pieza ata
- * cada término una sola vez, en su primer uso). Sólo prosa nuestra: nunca
+ * letra, y luego `pegada` (tests/reportajes-lectura.test.jsx lo comprueba, y
+ * que cada pieza ata cada término una sola vez). Se ata en la primera prosa
+ * escrita en la página que lo usa; antes puede salir en texto de la
+ * instantánea o en un título, que no llevan marca. Sólo prosa nuestra: nunca
  * dentro de una cita.
+ *
+ * `pegada` es la puntuación que sigue al término («», «,»): va en la misma caja
+ * sin partir que el botón, como en `FraseConTerminos`, y la definición se abre
+ * después de ella. Si no, la línea podía partirse entre «coste efectivo» y su
+ * «»», y con la definición abierta el «»» caía debajo de la caja.
+ *
+ * Al cerrar, el foco vuelve a la palabra: el botón de cerrar desaparece con la
+ * definición, y el foco caía al <body>, lejos del sitio donde se leía. Escape
+ * cierra también, desde la palabra o desde la definición.
  *
  * Una clave que no está en `GLOSARIO` deja el texto llano, como
  * `partesConTerminos`: un término sin definición no se pinta como si la tuviera.
  *
- * @param {{ clave: string, children: string }} props
+ * @param {{ clave: string, children: string, pegada?: string }} props
  */
-export function TerminoEnLinea({ clave, children }) {
+export function TerminoEnLinea({ clave, children, pegada = '' }) {
   const [abierto, setAbierto] = useState(false)
   const idPanel = `${useId()}-def`
-  if (!GLOSARIO.includes(clave)) return children
+  const boton = useRef(/** @type {HTMLButtonElement | null} */ (null))
+  if (!GLOSARIO.includes(clave)) return `${children}${pegada}`
+  const cierra = () => {
+    setAbierto(false)
+    boton.current?.focus()
+  }
+  const alTeclear = (/** @type {import('react').KeyboardEvent} */ e) => {
+    if (e.key === 'Escape' && abierto) {
+      e.stopPropagation()
+      cierra()
+    }
+  }
+  const palabra = (
+    <button
+      ref={boton}
+      type="button"
+      className="cp-termino"
+      data-termino={clave}
+      aria-expanded={abierto}
+      aria-controls={abierto ? idPanel : undefined}
+      onClick={() => setAbierto(!abierto)}
+      onKeyDown={alTeclear}
+    >
+      {children}
+    </button>
+  )
   return (
     <>
-      <button
-        type="button"
-        className="cp-termino"
-        data-termino={clave}
-        aria-expanded={abierto}
-        aria-controls={abierto ? idPanel : undefined}
-        onClick={() => setAbierto(!abierto)}
-      >
-        {children}
-      </button>
+      {pegada ? (
+        <span style={{ whiteSpace: 'nowrap' }}>
+          {palabra}
+          {pegada}
+        </span>
+      ) : (
+        palabra
+      )}
       {abierto && (
-        <DefinicionGlosario
-          clave={clave}
-          id={idPanel}
-          onCerrar={() => setAbierto(false)}
-          className="cp-definicion-en-linea"
-          enLinea
-        />
+        // El Escape de dentro (con el foco en «cerrar») sube hasta aquí.
+        <span onKeyDown={alTeclear}>
+          <DefinicionGlosario
+            clave={clave}
+            id={idPanel}
+            onCerrar={cierra}
+            className="cp-definicion-en-linea"
+            enLinea
+          />
+        </span>
       )}
     </>
   )
