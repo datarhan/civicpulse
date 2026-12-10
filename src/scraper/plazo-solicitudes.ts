@@ -187,9 +187,11 @@ const NUMEROS: Record<string, number> = {
   trenta: 30,
 }
 
-// N días: «veinte días», «20 días», «diez (10) días», «10 dies».
+// N días: «veinte días», «20 días», «diez (10) días», «10 dies». La cola de un
+// número compuesto («treinta y un», «veinte y cinco», «trenta-un», «vint-i-cinc») no se lee
+// sola: daría un plazo más corto que el real. Sin lectura, la regla es `null`.
 const DIAS_RE = new RegExp(
-  `(?<![\\p{L}\\d])(\\d{1,2}|${Object.keys(NUMEROS).join('|')})(?:\\s*\\(\\s*\\d{1,2}\\s*\\))?\\s+(?:d[ií]as|dies)\\s+(h[aá]biles|habiles|h[àa]bils|naturales|naturals)(?![\\p{L}])`,
+  `(?<![\\p{L}\\d])(?<!(?:${Object.keys(NUMEROS).join('|')})(?:\\s+[yi]\\s+|\\s*-\\s*|-[yi]-))(\\d{1,2}|${Object.keys(NUMEROS).join('|')})(?:\\s*\\(\\s*\\d{1,2}\\s*\\))?\\s+(?:d[ií]as|dies)\\s+(h[aá]biles|habiles|h[àa]bils|naturales|naturals)(?![\\p{L}])`,
   'giu',
 )
 
@@ -404,16 +406,22 @@ export type CuentaDelPlazo =
       /** El último día no es anterior a éste. */
       hastaNoAntesDe: string
       /**
-       * Ni posterior a éste: un año no tiene más de catorce fiestas laborales
-       * (art. 37.2 del Estatuto de los Trabajadores), así que cada año sin
-       * calendario puede retrasar el final, como mucho, catorce días hábiles.
+       * Ni posterior a éste: un año no tiene más de catorce fiestas laborales,
+       * quince si la comunidad añade la recuperable que permite el último
+       * párrafo del art. 37.2 del Estatuto de los Trabajadores; así que cada
+       * año sin calendario puede retrasar el final, como mucho, quince días
+       * hábiles. No cubre una suspensión extraordinaria de plazos (la del
+       * RD 463/2020): ésa se vería en el anuncio, no en el calendario.
        * Es lo que deja decir «cerrado» de un plazo viejo sin inventar su último día.
        */
       hastaNoDespuesDe: string
     }
 
-/** Las fiestas laborales que puede tener un año, como mucho (art. 37.2 ET). */
-export const FIESTAS_POR_ANIO_MAX = 14
+/**
+ * Las fiestas laborales que puede tener un año, como mucho: catorce, más la
+ * recuperable que el art. 37.2 ET deja añadir a una comunidad autónoma.
+ */
+export const FIESTAS_POR_ANIO_MAX = 15
 
 /** ¿Es hábil `dia`? `null` si es un día entre semana de un año sin calendario. */
 function esHabil(dia: string, festivos: FestivosPorAnio): boolean | null {
@@ -433,7 +441,11 @@ export function cuentaDelPlazo(
   regla: ReglaDelPlazo,
   festivos: FestivosPorAnio = FESTIVOS_DE_LA_SEDE,
 ): CuentaDelPlazo {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(publicacion) || !Number.isFinite(Date.parse(publicacion)))
+  if (
+    !/^\d{4}-\d{2}-\d{2}$/.test(publicacion) ||
+    !Number.isFinite(Date.parse(publicacion)) ||
+    new Date(Date.parse(publicacion)).toISOString().slice(0, 10) !== publicacion
+  )
     throw new TypeError(`cuentaDelPlazo: fecha ilegible («${publicacion}»)`)
   if (!Number.isInteger(regla.dias) || regla.dias < 1 || regla.dias > 90)
     throw new RangeError(`cuentaDelPlazo: ${regla.dias} días no es un plazo de solicitudes`)
@@ -470,7 +482,7 @@ export function cuentaDelPlazo(
   if (sinCalendario === null) return { cuenta: 'calculada', desde, hasta }
   // La cota alta: el día que falta contar de más por cada año sin calendario
   // que el plazo toca. Si la prolongación entra en otro año sin calendario,
-  // ese año también suma sus catorce.
+  // ese año también suma sus quince.
   const sinTabla = new Set<number>()
   const anotaSinTabla = (dia: string) => {
     if (esHabil(dia, festivos) === null) sinTabla.add(Number(dia.slice(0, 4)))

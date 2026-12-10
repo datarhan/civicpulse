@@ -145,6 +145,16 @@ describe('la regla literal', () => {
     ).toBeNull()
   })
 
+  it('un número compuesto no se lee por su cola: «treinta y un» no es «un»', () => {
+    for (const n of ['treinta y un', 'veinte y cinco', 'trenta-un', 'vint-i-cinc']) {
+      expect(
+        leeReglaDelPlazo(
+          `El plazo de presentación de solicitudes será de ${n} días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado».`,
+        ),
+      ).toBeNull()
+    }
+  })
+
   it('dos frases que dicen plazos distintos: no se elige una', () => {
     expect(
       leeReglaDelPlazo(
@@ -250,8 +260,8 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
       desde: '2026-12-21',
       anio: 2027,
       hastaNoAntesDe: '2027-01-04',
-      // Catorce hábiles más, como mucho (art. 37.2 ET).
-      hastaNoDespuesDe: '2027-01-22',
+      // Quince hábiles más, como mucho (art. 37.2 ET: catorce y la recuperable).
+      hastaNoDespuesDe: '2027-01-25',
     })
     // Naturales que acaban en un día laborable de 2027: tampoco se sabe.
     expect(
@@ -261,7 +271,7 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
       desde: '2026-12-21',
       anio: 2027,
       hastaNoAntesDe: '2027-01-11',
-      hastaNoDespuesDe: '2027-01-29',
+      hastaNoDespuesDe: '2027-02-01',
     })
   })
 
@@ -272,8 +282,13 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
       desde: '2025-07-26',
       anio: 2025,
       hastaNoAntesDe: '2025-08-08',
-      hastaNoDespuesDe: '2025-08-28',
+      hastaNoDespuesDe: '2025-08-29',
     })
+  })
+
+  it('una fecha de publicación que no existe no se cuenta', () => {
+    const r = { dias: 10, unidad: 'naturales' as const, boletin: 'boe' as const, literal: '' }
+    expect(() => cuentaDelPlazo('2026-02-31', r)).toThrow(TypeError)
   })
 
   it('la cota alta nunca queda antes de la cuenta real', () => {
@@ -360,7 +375,7 @@ describe('casar plazos con procesos (por número y fecha del BOP de las bases)',
       hasta: null,
       sinCalendario: 2025,
       hastaNoAntesDe: '2025-08-08',
-      hastaNoDespuesDe: '2025-08-28',
+      hastaNoDespuesDe: '2025-08-29',
       fuente: { boletin: 'bop-valencia', id: '2025/08757', numero: 141, fecha: '2025-07-25' },
     })
   })
