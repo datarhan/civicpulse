@@ -1,6 +1,96 @@
 import { Card, SectionHead } from '../components/Primitives'
 import { fmtDateLong } from '../lib/formatters'
 import { CONSERVACION_COPIAS_DIAS, CONSERVACION_QUEJAS_ANIOS } from '../scraper/plazos-retencion'
+import { useT } from '../i18n'
+
+const enlace = { color: 'var(--civic)' }
+
+/*
+ * El recuadro de arriba (plan de las dos lecturas, 4a.9): las tres preguntas
+ * con las que llega casi todo el que abre esta página, cada una con su
+ * respuesta corta y el enlace a la sección que la explica entera. No dice nada
+ * que el cuerpo no diga ya, y no sustituye a nada: el cuerpo es el contrato.
+ * La línea de los datos no dice «borrar todo»: el registro interno guarda el
+ * texto de la queja, sin identidad, durante el plazo legal (#olvido). Y no
+ * dice «cualquier otro dato»: el cuerpo sólo ofrece retirar la foto o la
+ * huella de voz de un cargo y un dato tuyo en una queja ajena o en su foto.
+ *
+ * Es la capa vecinal de la página (`data-lectura-vecinal`, que mide
+ * `tests/e2e/medida-lecturas.spec.ts`), y `data-en-breve-bloque` hace que
+ * `tests/e2e/en-breve-anclas.spec.ts` compruebe que sus tres anclas existen.
+ * Las anclas de abajo las enlazan otras páginas y el bot: se añaden, nunca se
+ * renombran (`tests/e2e/aviso-legal.spec.ts`).
+ */
+function EnBreveAviso() {
+  const t = useT()
+  const linea = { margin: 0 }
+  return (
+    <section
+      data-lectura-vecinal=""
+      data-en-breve-bloque=""
+      data-aviso-en-breve=""
+      aria-labelledby="aviso-en-breve"
+      style={{
+        marginTop: 18,
+        padding: '14px 18px',
+        border: '1px solid var(--border)',
+        borderLeft: '3px solid var(--civic)',
+        borderRadius: 'var(--r-card)',
+        background: 'var(--civic-soft)',
+        display: 'grid',
+        gap: 8,
+      }}
+    >
+      <div
+        id="aviso-en-breve"
+        className="mono"
+        style={{
+          fontSize: 'var(--fs-micro)',
+          color: 'var(--ink50)',
+          textTransform: 'uppercase',
+          letterSpacing: '.08em',
+        }}
+      >
+        {t('avisoLegal.enBreve.titulo')}
+      </div>
+      <p style={linea}>
+        <strong>{t('avisoLegal.enBreve.corregir.pregunta')}</strong>{' '}
+        {t('avisoLegal.enBreve.corregir.antes')}{' '}
+        <a href="mailto:civicpulse_es@proton.me" style={enlace}>
+          civicpulse_es@proton.me
+        </a>
+        {t('avisoLegal.enBreve.corregir.despues')}{' '}
+        <a href="#rectificacion" style={enlace}>
+          {t('avisoLegal.enBreve.corregir.enlace')}
+        </a>
+      </p>
+      <p style={linea}>
+        <strong>{t('avisoLegal.enBreve.datos.pregunta')}</strong>{' '}
+        {t('avisoLegal.enBreve.datos.olvidar')} <code>/olvidar</code>{' '}
+        {t('avisoLegal.enBreve.datos.codigo')} <code>/borrar_mis_datos</code>{' '}
+        {t('avisoLegal.enBreve.datos.borrar')} {t('avisoLegal.enBreve.datos.otros')}{' '}
+        <a href="mailto:civicpulse_es@proton.me" style={enlace}>
+          civicpulse_es@proton.me
+        </a>
+        .{' '}
+        <a href="#olvido" style={enlace}>
+          {t('avisoLegal.enBreve.datos.enlace')}
+        </a>
+      </p>
+      <p style={linea}>
+        <strong>{t('avisoLegal.enBreve.quien.pregunta')}</strong>{' '}
+        {t('avisoLegal.enBreve.quien.antes')}{' '}
+        <a href="/nosotros" style={enlace}>
+          /nosotros
+        </a>{' '}
+        {t('avisoLegal.enBreve.quien.despues')}{' '}
+        <a href="#identidad" style={enlace}>
+          {t('avisoLegal.enBreve.quien.enlace')}
+        </a>
+      </p>
+    </section>
+  )
+}
 
 export default function AvisoLegal() {
   return (
@@ -36,7 +126,9 @@ export default function AvisoLegal() {
         Aviso legal y política editorial
       </h1>
 
-      <Card style={{ marginTop: 22 }}>
+      <EnBreveAviso />
+
+      <Card id="identidad" style={{ marginTop: 22, scrollMarginTop: 24 }}>
         <SectionHead eyebrow="Quién es CivicPulse" title="Identidad y responsabilidad" />
         <p>
           CivicPulse es un proyecto independiente de civic-tech. No es un medio de comunicación al
@@ -108,9 +200,9 @@ export default function AvisoLegal() {
         <SectionHead eyebrow="Derecho de rectificación" title="Cómo pedir una corrección" />
         <p>
           Si apareces nombrado en la página de promesas, en la ficha de Cargos o en cualquier otra
-          sección con información incorrecta, tienes derecho a solicitar rectificación, y si eres un
-          grupo, un cargo o una institución aludidos, a publicar tu réplica. Para abrir el
-          procedimiento:
+          sección con información incorrecta, tienes derecho a solicitar rectificación. Si eres un
+          grupo, un cargo o una institución aludidos, tienes derecho también a publicar tu réplica.
+          Para abrir el procedimiento:
         </p>
         <ul>
           <li>
@@ -135,9 +227,9 @@ export default function AvisoLegal() {
           </li>
         </ul>
         <p>
-          Una réplica no se publica al enviarla: antes comprobamos que viene de quien la firma
-          —escribiendo, si hace falta, al correo institucional del grupo, del cargo o de la
-          institución— y la publicamos íntegra y literal junto a lo que responde.
+          Una réplica no se publica al enviarla: antes comprobamos que viene de quien la firma,
+          escribiendo, si hace falta, al correo institucional del grupo, del cargo o de la
+          institución. Después la publicamos íntegra y literal junto a lo que responde.
         </p>
         <ul>
           <li>Revisión en 24 h hábiles (L-V).</li>
@@ -152,8 +244,8 @@ export default function AvisoLegal() {
           </li>
           <li>
             En la bitácora pública de cada hallazgo de pleno no se reproduce la versión que nombraba
-            a un grupo de un solo escaño, porque un grupo con un solo concejal señala a esa persona:
-            la fila dice qué falta y por qué, y el repositorio público del proyecto la conserva
+            a un grupo de un solo escaño, porque un grupo con un solo concejal señala a esa persona.
+            La fila dice qué falta y por qué, y el repositorio público del proyecto la conserva
             entera.{' '}
             <a href="/metodologia#bitacora-escano-unico" style={{ color: 'var(--civic)' }}>
               Cómo y por qué
@@ -165,8 +257,8 @@ export default function AvisoLegal() {
           <strong>Opinión e información.</strong> Los datos de este sitio no llevan juicio. La única
           pieza que juzga es la opinión del editor en <code>/eficiencia</code>: va firmada por una
           persona, rotulada como opinión y separada de los datos. Quien aparezca nombrado en una
-          opinión recibe el texto antes de que se publique, con al menos siete días para responder,
-          y su respuesta se publica íntegra a su lado; si no responde, se dice. Cualquier réplica
+          opinión recibe el texto antes de que se publique, con al menos siete días para responder.
+          Su respuesta se publica íntegra a su lado; si no responde, se dice. Cualquier réplica
           posterior se tramita por esta misma vía y se añade, también íntegra.
         </p>
       </Card>
@@ -228,17 +320,17 @@ export default function AvisoLegal() {
           una cosa distinta de lo anterior. El Ayuntamiento publica en su portal de transparencia
           qué áreas tiene delegada cada concejal; nosotros republicamos esa atribución al lado del
           servicio que le corresponde, para que quien quiera preguntar sepa a quién dirigirse. No
-          afirma que la cifra sea responsabilidad personal de nadie —un coste por efectivo de
-          policía es un precio, no un rendimiento—, y la advertencia sobre cómo se lee cada número
-          va siempre con el nombre, en la misma tarjeta. Por eso el nombre vive en la ficha de cada
+          afirma que la cifra sea responsabilidad personal de nadie: un coste por efectivo de
+          policía es un precio, no un rendimiento. La advertencia sobre cómo se lee cada número va
+          siempre con el nombre, en la misma tarjeta. Por eso el nombre vive en la ficha de cada
           servicio y no en la tabla que los compara: en una fila de tabla esa advertencia no cabe, y
           un nombre pegado a una cifra sin la frase que la matiza afirma más de lo que la fuente
           sostiene. Cuando el enlace entre el área delegada y el servicio lo hacemos nosotros, y no
           el Ayuntamiento con sus propias palabras, se marca donde aparece el nombre y la marca
           lleva a la explicación. Si ningún área delegada nombra un servicio, no se atribuye a
-          nadie: se dice que no consta. La lista está firmada y congelada —no la reescribe ningún
-          proceso automático— y una comprobación avisa antes de cada despliegue si el reparto de
-          áreas ha cambiado.
+          nadie: se dice que no consta. La lista está firmada y congelada: no la reescribe ningún
+          proceso automático. Una comprobación avisa antes de cada despliegue si el reparto de áreas
+          ha cambiado.
         </p>
         <p>
           <strong>Cuando un servicio está concedido, la ficha nombra a la empresa</strong> que lo
@@ -259,10 +351,10 @@ export default function AvisoLegal() {
         <p>
           <strong>Ninguna se publica de forma automática.</strong> Un proceso señala candidatos y
           los deja sin publicar; el texto lo escribe y lo firma una persona con su nombre visible,
-          tras comprobar el expediente. Cada ficha congela la cifra y el periodo de los que habla, y
-          una comprobación automática la contrasta contra la fuente antes de cada despliegue: si el
+          tras comprobar el expediente. Cada ficha congela la cifra y el periodo de los que habla.
+          Una comprobación automática la contrasta contra la fuente antes de cada despliegue: si el
           ministerio revisa esa entrega y el número deja de coincidir, el despliegue se detiene.
-          Corregir una ficha deja fila pública con el texto anterior; retirarla la quita de la
+          Corregir una ficha deja fila pública con el texto anterior. Retirarla la quita de la
           página y deja constancia comprobable de cuál se fue.
         </p>
         <p>
@@ -273,9 +365,9 @@ export default function AvisoLegal() {
           institución, y su respuesta se publica íntegra junto a la pregunta que contesta. Quien
           aparezca nombrado como titular de una competencia delegada tiene además{' '}
           <strong>su propia vía de réplica, a título personal</strong>, por si la atribución es
-          incorrecta, el reparto de áreas ha cambiado o quiere explicar la cifra; su respuesta se
+          incorrecta, el reparto de áreas ha cambiado o quiere explicar la cifra. Su respuesta se
           publica íntegra igual. Las vías y los plazos son los mismos descritos más arriba. Todo el
-          proceso se detiene durante el periodo electoral (LOREG art. 50), y durante esa ventana los
+          proceso se detiene durante el periodo electoral (LOREG art. 50). Durante esa ventana, los
           nombres desaparecen de todas las superficies que los publican: las fichas de servicio y el
           panel de gestión.
         </p>
@@ -299,8 +391,8 @@ export default function AvisoLegal() {
           datos», que no afirma nada. Las revisiones automáticas posteriores sólo pueden bajar un
           veredicto —retirar lo que no se sostiene—, nunca subirlo.{' '}
           <strong>Subir un veredicto lo hace sólo una persona</strong>, con su nombre y apellidos,
-          que la tarjeta de la declaración da («subido por una persona · firmado por…»), y responde
-          de ello.
+          que la tarjeta de la declaración da («subido por una persona · firmado por…»). Esa persona
+          responde de ello.
         </p>
         <p>
           <strong>Con qué evidencia.</strong> Quien sube cita el registro público que lo sostiene
@@ -308,7 +400,7 @@ export default function AvisoLegal() {
           convocatoria de la Base de Datos Nacional de Subvenciones, un punto del orden del día de
           un pleno, tal como lo publica el Ayuntamiento, o la licitación de un sistema dinámico de
           adquisición—, enlazado en la tarjeta. La descripción de ese registro la escribe la
-          herramienta desde el propio registro, no la persona; la explicación bajo la cita la
+          herramienta desde el propio registro, no la persona. La explicación bajo la cita la
           escribe la persona, y nunca se publica tal cual la de una máquina.
         </p>
         <p>
@@ -348,7 +440,7 @@ export default function AvisoLegal() {
         <ul>
           <li>
             El proceso semanal de auto-curación se detiene por completo: no propone ni auto-publica
-            ninguna promesa, y el publicador automático con umbral de confianza queda igualmente
+            ninguna promesa. El publicador automático con umbral de confianza queda igualmente
             suspendido.
           </li>
           <li>Los estados publicados quedan congelados a la fecha de inicio del periodo.</li>
@@ -371,8 +463,8 @@ export default function AvisoLegal() {
             datos objetivos de fuente pública.
           </li>
           <li>
-            No se publica ninguna opinión del editor que nombre a una persona, y las ya publicadas
-            que nombran a alguien dejan de mostrarse hasta que termina el periodo.
+            No se publica ninguna opinión del editor que nombre a una persona. Las ya publicadas que
+            nombran a alguien dejan de mostrarse hasta que termina el periodo.
           </li>
           <li>
             Las solicitudes de rectificación siguen atendiéndose en el mismo plazo de 24/72 h.
@@ -391,14 +483,14 @@ export default function AvisoLegal() {
           automáticamente · revisión pendiente» y es retractable. De los cambios de estado de una
           promesa ya publicada, sólo uno se publica solo: el avance a «en progreso», con el mismo
           umbral y anclado a una fila real de contratos, subvenciones o presupuesto. «Parcial» y
-          «cumplida» los confirma siempre una persona, y los veredictos de incumplimiento y el
-          estado «inviable» siguen requiriendo intervención humana. Todo el proceso se detiene
-          durante el periodo electoral (LOREG art. 50). Una cita corregida conserva en su ficha la
-          versión anterior, y una promesa retirada queda listada en /promesas con su fecha y su
-          motivo, sin su cita. Ningún proceso automático pone fecha límite a una promesa: el plazo
-          lo fija una persona que firma con su nombre, da su motivo y copia las palabras literales
-          de la cita que lo sostienen, y el cambio queda registrado con su firma en el fichero
-          publicado de promesas, <code>/data/promises.json</code> (ver{' '}
+          «cumplida» los confirma siempre una persona. Los veredictos de incumplimiento y el estado
+          «inviable» siguen requiriendo intervención humana. Todo el proceso se detiene durante el
+          periodo electoral (LOREG art. 50). Una cita corregida conserva en su ficha la versión
+          anterior. Una promesa retirada queda listada en /promesas con su fecha y su motivo, sin su
+          cita. Ningún proceso automático pone fecha límite a una promesa: el plazo lo fija una
+          persona que firma con su nombre, da su motivo y copia las palabras literales de la cita
+          que lo sostienen. El cambio queda registrado con su firma en el fichero publicado de
+          promesas, <code>/data/promises.json</code> (ver{' '}
           <a href="/metodologia" style={{ color: 'var(--civic)' }}>
             /metodologia
           </a>
@@ -419,20 +511,21 @@ export default function AvisoLegal() {
           2026, un proceso automático publicó hallazgos de gravedad informativa cuyo título y
           resumen escribía un modelo de lenguaje, sobre citas que el registro público de
           declaraciones muestra al seleccionarlas. Desde el 22 de noviembre de 2026 ese proceso ya
-          no corre, y un hallazgo nuevo lo escribe y lo firma una persona; lo que sigue vale para
-          las fichas que publicó. Una ficha no saca ninguna cita de la puerta editorial: si la
-          puerta la retiene, aunque sea después de publicarla o la ficha sea anterior a esta regla,
-          la ficha enseña en su lugar el hueco «Literal retenido». Estos hallazgos se publican
-          rotulados como «Redacción automática», y el pie de la ficha dice qué proceso la firmó.
-          Desde el 2 de agosto, esa vía sólo se abría si la precisión medida de esa clase de
-          hallazgo superaba el listón publicado en{' '}
+          no corre. Un hallazgo nuevo lo escribe y lo firma una persona. Lo que sigue vale para las
+          fichas que publicó. Una ficha no saca ninguna cita de la puerta editorial: si la puerta la
+          retiene, aunque sea después de publicarla o la ficha sea anterior a esta regla, la ficha
+          enseña en su lugar el hueco «Literal retenido». Estos hallazgos se publican rotulados como
+          «Redacción automática». El pie de la ficha dice qué proceso la firmó. Desde el 2 de
+          agosto, esa vía sólo se abría si la precisión medida de esa clase de hallazgo superaba el
+          listón publicado en{' '}
           <a href="/metodologia#politica-automatizacion" style={{ color: 'var(--civic)' }}>
             /metodologia
           </a>
-          , y no lo superaba. El proceso no redactaba hallazgos notables ni críticos, no atribuía
-          nada a una persona con nombre, no publicaba solo uno cuya cita se atribuyera a un grupo
-          municipal de un solo concejal —que es nombrar a ese concejal—, ni uno cuyo texto o cuyas
-          citas lo nombraran o nombraran a otro cargo, y se detenía durante el periodo electoral.
+          , y no lo superaba. El proceso no redactaba hallazgos notables ni críticos, y no atribuía
+          nada a una persona con nombre. Tampoco publicaba solo uno cuya cita se atribuyera a un
+          grupo municipal de un solo concejal —que es nombrar a ese concejal—, ni uno cuyo texto o
+          cuyas citas lo nombraran o nombraran a otro cargo. El proceso se detenía durante el
+          periodo electoral.
         </p>
         {/* /metodologia#politica-automatizacion lista estos procesos; hasta el 01-11-2026
             decía «Dos» y este documento no decía ninguno. Las dos últimas frases son de ese
@@ -473,7 +566,7 @@ export default function AvisoLegal() {
           ello—, y enlaza al apartado de huecos de su propia biografía. Cada fila la propone una
           máquina citando exclusivamente elementos de esa misma lista, y{' '}
           <strong>la revisa y la firma una persona</strong> antes de publicarse, con su nombre
-          visible junto a la fecha. Ninguna fila se publica de forma automática, y el bloque
+          visible junto a la fecha. Ninguna fila se publica de forma automática. El bloque
           desaparece por completo durante el periodo electoral (LOREG art. 50).
         </p>
         <p>
@@ -482,7 +575,7 @@ export default function AvisoLegal() {
           <strong>
             no afirmamos que lo declarado sea cierto, sino que consta declarado y dónde consta
           </strong>
-          , y la ficha lo dice donde hay algo citado. Cualquier cargo puede ejercer su derecho de
+          . La ficha lo dice donde hay algo citado. Cualquier cargo puede ejercer su derecho de
           rectificación por las vías descritas más arriba, con los mismos plazos.
         </p>
       </Card>
@@ -505,7 +598,7 @@ export default function AvisoLegal() {
         <p>
           Algunos reportajes ofrecen el texto de una solicitud de acceso a la información para que
           la presentes tú. El botón lo copia a tu portapapeles y no envía nada a ninguna parte: no
-          hay formulario ni se guarda lo que escribas, y la solicitud la presentas tú, con tu
+          hay formulario ni se guarda lo que escribas. La solicitud la presentas tú, con tu
           identificación, ante el Ayuntamiento. Si nos envías por correo la resolución que recibas
           —mejor con tus datos de identificación tachados—, usamos ese correo sólo para revisar la
           resolución. La resolución puede publicarse después de que la revise quien mantiene el
@@ -537,7 +630,7 @@ export default function AvisoLegal() {
           cargo (un contrato, una subvención, un nombramiento, una decisión municipal, una
           incompatibilidad); sin una de las dos condiciones no se publica. Base jurídica: interés
           público y libertad de información (art. 6.1.e y f del RGPD, art. 20 de la Constitución y
-          art. 8.2 de la LO 1/1982); todo cargo aludido dispone de derecho de réplica y de
+          art. 8.2 de la LO 1/1982). Todo cargo aludido dispone de derecho de réplica y de
           rectificación por los canales descritos en esta página.
         </p>
         <p>
@@ -652,11 +745,12 @@ export default function AvisoLegal() {
           del título y del detalle los teléfonos, correos, DNI, NIE, IBAN y matrículas que reconoce,
           y en su lugar deja «[dato personal retirado]». Lo retirado no se guarda en el bot —ni en
           su registro, ni en los mensajes a quien modera las quejas, ni en lo que se publica—: sólo
-          cuántos de cada tipo, y el bot te dice qué te ha quitado. Sigue, como todo lo que le
-          escribes, en tu conversación de Telegram. La detección es automática y sólo reconoce lo
-          que tiene una forma fija: un nombre, una dirección o un dato de salud no los reconoce, y
-          por eso cada queja pasa además la revisión que se explica a continuación. Si aun así ves
-          un dato tuyo publicado, pide su retirada por la vía de rectificación de esta página.
+          cuántos de cada tipo. El bot te dice qué te ha quitado. Lo retirado sigue, como todo lo
+          que le escribes, en tu conversación de Telegram. La detección es automática y sólo
+          reconoce lo que tiene una forma fija: un nombre, una dirección o un dato de salud no los
+          reconoce, y por eso cada queja pasa además la revisión que se explica a continuación. Si
+          aun así ves un dato tuyo publicado, pide su retirada por la vía de rectificación de esta
+          página.
         </p>
         <p>
           <strong>Revisión antes de publicar</strong>: el texto de cada queja nueva, su categoría y
@@ -669,11 +763,11 @@ export default function AvisoLegal() {
           personas, que se quitan del texto de la queja y quedan como «[dato personal retirado]» —el
           bot te dice cuántos quitó—, y decir si la queja tiene que verla una persona. Una queja que
           no retiene sólo se publica sin una persona cuando la precisión de esa revisión está
-          medida, como explica la metodología, y nunca en periodo electoral; sin esa medición, las
+          medida, como explica la metodología, y nunca en periodo electoral. Sin esa medición, las
           decide todas quien modera. La decisión tiene vuelta atrás: una descartada puede publicarse
           después, y una publicada, retirarse de la publicación. Hasta que se publica no es pública
-          en ninguna parte, y su foto sólo se anonimiza y se publica cuando la queja ya lo es. El
-          bot te avisa del resultado de la revisión, y puedes impugnarlo escribiendo a{' '}
+          en ninguna parte. Su foto sólo se anonimiza y se publica cuando la queja ya lo es. El bot
+          te avisa del resultado de la revisión. Puedes impugnarlo escribiendo a{' '}
           <a href="mailto:civicpulse_es@proton.me" style={{ color: 'var(--civic)' }}>
             civicpulse_es@proton.me
           </a>
@@ -710,30 +804,30 @@ export default function AvisoLegal() {
           (incluida la geolocalización EXIF). El análisis que localiza caras y matrículas lo hace un
           servicio externo, la API Gemini de Google, con sus condiciones de pago —que no usan lo
           enviado para mejorar sus productos—, que recibe la imagen sólo para eso. Sólo la versión
-          anonimizada llega al repositorio público; la original nunca se publica ni se sube a git.
+          anonimizada llega al repositorio público. La original nunca se publica ni se sube a git.
           El proceso es automático y nadie revisa la imagen antes de publicarla: si el análisis no
           puede ejecutarse, o si una sola de las regiones que devuelve no se puede interpretar, la
-          foto se retiene y no se publica; lo que no es una imagen legible se rechaza sin enviarse
+          foto se retiene y no se publica. Lo que no es una imagen legible se rechaza sin enviarse
           al servicio de análisis. La pasada se ejecuta cada hora en el servidor del bot, que guarda
           allí la copia anonimizada; esta web la publica en su siguiente actualización. La detección
           automática puede fallar; por eso se aplica además un difuminado global. Si la enviaste tú,
-          puedes retirarla con el derecho al olvido; si apareces en ella sin haberla enviado, pide
+          puedes retirarla con el derecho al olvido. Si apareces en ella sin haberla enviado, pide
           su retirada por la vía de rectificación de esta página.
         </p>
-        <p>
+        <p id="olvido" style={{ scrollMarginTop: 24 }}>
           <strong>Derecho al olvido (RGPD art. 17)</strong>: en cualquier momento puedes enviar{' '}
           <code>/olvidar Q-XXXXXXXX</code> al bot para retirar tu queja. El bot deja de incluirla en
-          el acto en el listado que exporta, borra de su registro interno tu identidad de Telegram,
-          la ubicación y la referencia a la foto, borra la copia anonimizada de la foto que guarda
-          su servidor, quita su texto de las tarjetas de revisión que recibió quien modera las
-          quejas —de todas las que Telegram le deja editar— y pide a GitHub que esta web se vuelva a
-          publicar. Esta web la retira de las páginas de quejas, de su mapa, del listado público y
-          del fichero de datos abiertos en cuanto termina esa actualización, que suele tardar unos
-          minutos; si la petición falla, en la siguiente actualización diaria. En esa misma
-          actualización borra el fichero de la foto anonimizada si se había publicado. En el
+          el acto en el listado que exporta, y borra de su registro interno tu identidad de
+          Telegram, la ubicación y la referencia a la foto. También borra la copia anonimizada de la
+          foto que guarda su servidor y quita su texto de las tarjetas de revisión que recibió quien
+          modera las quejas (de todas las que Telegram le deja editar). Y pide a GitHub que esta web
+          se vuelva a publicar. Esta web la retira de las páginas de quejas, de su mapa, del listado
+          público y del fichero de datos abiertos en cuanto termina esa actualización, que suele
+          tardar unos minutos; si la petición falla, en la siguiente actualización diaria. En esa
+          misma actualización borra el fichero de la foto anonimizada si se había publicado. En el
           registro interno quedan el texto, las fechas y los estados de la queja, sin tu identidad
           de Telegram, durante el plazo legal de conservación; después se destruyen. Sólo el autor
-          puede ejercer este derecho sobre su propia queja, y una vez ejercido el bot ya no puede
+          puede ejercer este derecho sobre su propia queja. Una vez ejercido, el bot ya no puede
           saber quién la escribió.
         </p>
         <p>
@@ -741,8 +835,8 @@ export default function AvisoLegal() {
           que <code>/olvidar</code> hace queja a queja, y algo más. Retira todas tus quejas igual
           que <code>/olvidar</code>, borra tus apoyos —las quejas que apoyaste dejan de contar el
           tuyo— y tus suscripciones a los resúmenes semanales, y al final borra tu identidad de
-          Telegram del registro del bot. Antes pregunta, con un botón, porque no se puede deshacer,
-          y al terminar dice cuánto ha borrado de cada cosa.
+          Telegram del registro del bot. Antes pregunta, con un botón, porque no se puede deshacer.
+          Al terminar, dice cuánto ha borrado de cada cosa.
         </p>
         <p>
           <strong>Historial git e inmutabilidad de la cadena de custodia</strong>: el snapshot
@@ -768,7 +862,7 @@ export default function AvisoLegal() {
             actualización del repositorio público y a borrar los despliegues antiguos de Vercel que
             la contengan. Reescribir no alcanza las copias que no controlamos: las referencias que
             GitHub guarda de cada solicitud de cambio y sus vistas en caché sólo las purga GitHub,
-            así que en la misma gestión le pedimos esa purga; tampoco alcanza a quien ya hubiera
+            así que en la misma gestión le pedimos esa purga. Tampoco alcanza a quien ya hubiera
             clonado o bifurcado el repositorio. Dejamos traza interna de la solicitud y de la fecha
             de ejecución (sin republicar el contenido eliminado).
           </li>
@@ -783,7 +877,7 @@ export default function AvisoLegal() {
             <strong>Plazo</strong>: la retirada del snapshot vigente llega con la actualización que
             el bot pide al confirmar <code>/olvidar</code>, que suele tardar unos minutos, y como
             tarde con la siguiente actualización diaria. La reescritura del historial git se ejecuta
-            en un plazo máximo de 30 días desde la recepción de la solicitud; la purga de las copias
+            en un plazo máximo de 30 días desde la recepción de la solicitud. La purga de las copias
             de GitHub sigue los plazos de GitHub.
           </li>
         </ul>
@@ -843,8 +937,8 @@ export default function AvisoLegal() {
           </a>{' '}
           con el identificador de la queja (<code>Q-…</code>) o su dirección en la web; no hace
           falta ninguna cuenta. Si eres la persona aludida, puedes además responder por el
-          formulario público de GitHub, pero lo que se envía ahí es público desde el primer momento:
-          no lo uses para denunciar contenido ilegal ni para enviar datos personales.{' '}
+          formulario público de GitHub. Lo que se envía ahí es público desde el primer momento: no
+          lo uses para denunciar contenido ilegal ni para enviar datos personales.{' '}
           <strong>
             Si ves material de abuso sexual infantil, no lo reenvíes, no lo descargues y no hagas
             capturas
@@ -860,7 +954,7 @@ export default function AvisoLegal() {
         </p>
         <p>
           <strong>Denuncia a las autoridades</strong>: el material de abuso sexual infantil se
-          retira de inmediato y se denuncia a la Policía Nacional, en{' '}
+          retira de inmediato. Se denuncia a la Policía Nacional, en{' '}
           <a
             href="mailto:denuncias.pornografia.infantil@policia.es"
             style={{ color: 'var(--civic)' }}
@@ -888,13 +982,13 @@ export default function AvisoLegal() {
         </p>
         <p style={{ marginBottom: 0 }}>
           <strong>Menores</strong>: el bot funciona dentro de Telegram, cuyas condiciones exigen 18
-          años para registrarse en la Unión Europea; el bot no pide la edad y no puede comprobarla.
+          años para registrarse en la Unión Europea. El bot no pide la edad y no puede comprobarla.
           No nos dirigimos a menores ni les pedimos datos. Si sabemos que una queja la envió un
           menor, la borramos junto con los datos de su cuenta, igual que{' '}
-          <code>/borrar_mis_datos</code>; un padre, una madre o un tutor puede pedirlo por correo.
+          <code>/borrar_mis_datos</code>. Un padre, una madre o un tutor puede pedirlo por correo.
           En el texto de una queja no se publica nada que identifique a un menor. En las fotos, el
-          mosaico automático tapa las caras que detecta, también las de menores, y ninguna persona
-          ve la foto antes de publicarse.
+          mosaico automático tapa las caras que detecta, también las de menores. Ninguna persona ve
+          la foto antes de publicarse.
         </p>
       </Card>
 
@@ -912,7 +1006,7 @@ export default function AvisoLegal() {
             github.com/datarhan/civicpulse
           </a>
           . © 2026 Sergei Lutchenko. Las licencias de las fuentes externas (CC-BY, ODbL, CC0,
-          Transparencia 19/2013) se respetan en cada vista; donde procede, la cita a la fuente
+          Transparencia 19/2013) se respetan en cada vista. Donde procede, la cita a la fuente
           aparece al lado del dato.
         </p>
       </Card>

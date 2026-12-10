@@ -802,8 +802,8 @@ const SIN_REJILLAS = new Set([
   '/about',
   // `/metodologia` salió de aquí el 22-10-2026: su «En breve» trae dos
   // rejillas (las preguntas y la tira del dato), y desde entonces el control
-  // de abajo mide que cada bloque quepa en su caja.
-  '/aviso-legal',
+  // de abajo mide que cada bloque quepa en su caja. `/aviso-legal` salió el
+  // 10-12-2026 por lo mismo: su recuadro de arriba es una rejilla.
   // La ficha de quien dejó el cargo: la baja con su fuente, la identidad y el
   // mandato, en bloques apilados. Ninguna rejilla.
   ...(CORREO_DE_QUIEN_LO_DEJO ? [`/cargos/${CORREO_DE_QUIEN_LO_DEJO.slug}`] : []),
