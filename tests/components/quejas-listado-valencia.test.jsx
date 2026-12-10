@@ -25,19 +25,41 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
+import { MINIMO_QUEJAS_PARA_CIFRAS } from '../../src/lib/quejas-minimo'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 import Quejas from '../../src/pages/Quejas'
 import QuejasDashboard from '../../src/pages/QuejasDashboard'
 import { installFetchMock } from '../setup/mockFetch'
 
+// Las dos quejas que miden los rótulos, y relleno capturado hasta el mínimo
+// de /quejas para enseñar sus listas por tema (src/lib/quejas-minimo.js):
+// por debajo, la página da una frase de totales y no pinta los repartos.
+const RELLENO = Array.from({ length: MINIMO_QUEJAS_PARA_CIFRAS - 2 }, (_, i) => ({
+  service_request_id: `Q-RRR${String(i).padStart(5, '0')}`,
+  status: 'capturada',
+  service_code: 'via_publica',
+  service_name: 'via_publica',
+  description: `Relleno ${i}`,
+  requested_datetime: '2026-03-03T08:30:00Z',
+  updated_datetime: '2026-03-03T08:30:00Z',
+  lat: null,
+  long: null,
+  address_string: 'santa-rosa',
+  apoyos: 0,
+  concejalia_area: 'Obra Pública',
+  concejal_slug: 'teresa-pozuelo-martin',
+  registro_entry_number: null,
+  registered_at: null,
+}))
+
 const QUEJAS = {
   generatedAt: '2026-04-20T12:00:00Z',
   source: { platform: 'CivicPulse bot · Telegram capture', spec: 'Open311 GeoReport v2' },
   stats: {
-    total: 2,
-    byState: { registrada: 1, capturada: 1 },
-    byNeighborhood: { 'santa-rosa': 2 },
-    byCategory: { via_publica: 1, limpieza: 1 },
+    total: 2 + RELLENO.length,
+    byState: { registrada: 1, capturada: 1 + RELLENO.length },
+    byNeighborhood: { 'santa-rosa': 2 + RELLENO.length },
+    byCategory: { via_publica: 1 + RELLENO.length, limpieza: 1 },
     byConcejal: {},
   },
   items: [
@@ -75,6 +97,7 @@ const QUEJAS = {
       registro_entry_number: null,
       registered_at: null,
     },
+    ...RELLENO,
   ],
 }
 

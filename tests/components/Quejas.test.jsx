@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
+import { MINIMO_QUEJAS_PARA_CIFRAS } from '../../src/lib/quejas-minimo'
 import Quejas from '../../src/pages/Quejas'
 import { installFetchMock } from '../setup/mockFetch'
 import { CATALOGUE } from '../../src/i18n'
@@ -64,9 +65,11 @@ describe('/quejas — populated state', () => {
       '/data/quejas.json': {
         generatedAt: '2026-04-20T12:00:00Z',
         source: { platform: 'CivicPulse bot · Telegram capture', spec: 'Open311 GeoReport v2' },
+        // El mínimo de /quejas para las tarjetas (src/lib/quejas-minimo.js):
+        // por debajo, la página da una frase de totales en su lugar.
         stats: {
-          total: 3,
-          byState: { capturada: 2, resuelta: 1 },
+          total: MINIMO_QUEJAS_PARA_CIFRAS,
+          byState: { capturada: MINIMO_QUEJAS_PARA_CIFRAS - 1, resuelta: 1 },
           byNeighborhood: { 'santa-rosa': 2 },
           byCategory: { via_publica: 2, limpieza: 1 },
           byConcejal: {},
@@ -454,6 +457,15 @@ describe('/quejas — resueltas y silencios sólo desde el registro', () => {
     registro_entry_number: registered_at ? 'RE-1' : null,
     registered_at,
   })
+  // Relleno capturado, sin registro, hasta el mínimo de /quejas para las
+  // tarjetas (src/lib/quejas-minimo.js): no cambia cuántas hay registradas,
+  // que es lo que estas pruebas miden.
+  const hastaElMinimo = (items) => [
+    ...items,
+    ...Array.from({ length: Math.max(0, MINIMO_QUEJAS_PARA_CIFRAS - items.length) }, (_, i) =>
+      queja(`Q-RRR${String(i).padStart(5, '0')}`, 'capturada'),
+    ),
+  ]
   const snapshot = (items, total = items.length) => ({
     generatedAt: '2026-04-20T12:00:00Z',
     source: { platform: 'CivicPulse bot · Telegram capture', spec: 'Open311 GeoReport v2' },
@@ -472,7 +484,10 @@ describe('/quejas — resueltas y silencios sólo desde el registro', () => {
   const cifra = (t) => [...t.children].map((d) => d.textContent)
 
   it('sin ninguna registrada, «Resueltas» es «—» con su motivo, no «0% del total»', async () => {
-    mountWith({ ...OTRAS, '/data/quejas.json': snapshot([queja('Q-ABC12301', 'capturada')]) })
+    mountWith({
+      ...OTRAS,
+      '/data/quejas.json': snapshot(hastaElMinimo([queja('Q-ABC12301', 'capturada')])),
+    })
     const t = await tarjeta('Resueltas')
     expect(cifra(t)).toContain('—')
     expect(t.textContent).toContain('sin registro')
@@ -480,17 +495,17 @@ describe('/quejas — resueltas y silencios sólo desde el registro', () => {
   })
 
   it('con el listado truncado no hay cifra: no se sabe cuáles se registraron', async () => {
-    const una = [queja('Q-ABC12301', 'resuelta', '2026-05-02T10:00:00Z')]
-    mountWith({ ...OTRAS, '/data/quejas.json': snapshot(una, 2) })
+    const una = hastaElMinimo([queja('Q-ABC12301', 'resuelta', '2026-05-02T10:00:00Z')])
+    mountWith({ ...OTRAS, '/data/quejas.json': snapshot(una, una.length + 1) })
     expect((await tarjeta('Resueltas')).textContent).toContain('listado parcial')
     expect((await tarjeta('Silencios + escaladas')).textContent).toContain('listado parcial')
   })
 
   it('con una registrada: la cifra y su proporción sobre las registradas', async () => {
-    const dos = [
+    const dos = hastaElMinimo([
       queja('Q-ABC12301', 'resuelta', '2026-05-02T10:00:00Z'),
       queja('Q-ABC12302', 'capturada'),
-    ]
+    ])
     mountWith({ ...OTRAS, '/data/quejas.json': snapshot(dos) })
     const t = await tarjeta('Resueltas')
     expect(cifra(t)).toContain('1')
