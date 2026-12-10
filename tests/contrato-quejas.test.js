@@ -576,7 +576,7 @@ describe('la revisión antes de publicar', () => {
 
   it('/olvidar quita el texto de las tarjetas, y la pasada horaria remata las que fallaron', () => {
     expect(AVISO).toContain(
-      'quita su texto de las tarjetas de revisión que recibió quien modera las quejas —de todas las que Telegram le deja editar—',
+      'quita su texto de las tarjetas de revisión que recibió quien modera las quejas (de todas las que Telegram le deja editar)',
     )
     expect(sinComentariosTs(lee('bot/src/commands/olvidar.ts'))).toMatch(/actualizarTarjetas\(/)
     const pasada = sinComentariosTs(lee('bot/src/services/avisos-admin.ts')).match(

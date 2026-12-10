@@ -97,6 +97,23 @@ export const CATALOGUE = {
     'opinion.antes': 'Antes decía:',
     'opinion.replicaVia': 'Derecho de réplica:',
     'opinion.avisoLegal': 'aviso legal',
+    // El recuadro de arriba de /aviso-legal (plan de las dos lecturas, 4a.9):
+    // tres líneas que repiten lo que el cuerpo ya dice y enlazan a su sección.
+    'avisoLegal.enBreve.titulo': 'En breve',
+    'avisoLegal.enBreve.corregir.pregunta': '¿Quieres corregir algo o responder?',
+    'avisoLegal.enBreve.corregir.antes': 'Escribe a',
+    'avisoLegal.enBreve.corregir.despues': '; no hace falta ninguna cuenta.',
+    'avisoLegal.enBreve.corregir.enlace': 'Cómo se tramita ↓',
+    'avisoLegal.enBreve.datos.pregunta': '¿Quieres que retiremos tus datos?',
+    'avisoLegal.enBreve.datos.olvidar': 'Si enviaste una queja, manda al bot',
+    'avisoLegal.enBreve.datos.codigo': 'con su código (Q-…), o',
+    'avisoLegal.enBreve.datos.borrar':
+      'para retirarlas todas y borrar tu identidad del bot. Para cualquier otro dato, escribe al mismo correo.',
+    'avisoLegal.enBreve.datos.enlace': 'Qué se borra y qué queda ↓',
+    'avisoLegal.enBreve.quien.pregunta': '¿Quién responde de esta web?',
+    'avisoLegal.enBreve.quien.antes': 'Su mantenedor, que firma el proyecto con su nombre en',
+    'avisoLegal.enBreve.quien.despues': 'y asume la responsabilidad editorial de lo publicado.',
+    'avisoLegal.enBreve.quien.enlace': 'Identidad ↓',
     'opinion.comoSeHace': 'cómo se escribe una opinión aquí',
     // «Cuesta · Consigue · Responde» (components/eficiencia/CuestaConsigueResponde.jsx):
     // palabras de DIRECCIÓN, nunca de valor. «Sube» no es «peor».
@@ -3999,6 +4016,22 @@ export const CATALOGUE = {
     'opinion.antes': 'Abans deia:',
     'opinion.replicaVia': 'Dret de rèplica:',
     'opinion.avisoLegal': 'avís legal',
+    'avisoLegal.enBreve.titulo': 'En breu',
+    'avisoLegal.enBreve.corregir.pregunta': 'Vols corregir alguna cosa o respondre?',
+    'avisoLegal.enBreve.corregir.antes': 'Escriu a',
+    'avisoLegal.enBreve.corregir.despues': '; no cal cap compte.',
+    'avisoLegal.enBreve.corregir.enlace': 'Com es tramita ↓',
+    'avisoLegal.enBreve.datos.pregunta': 'Vols que retirem les teues dades?',
+    'avisoLegal.enBreve.datos.olvidar': 'Si vas enviar una queixa, envia al bot',
+    'avisoLegal.enBreve.datos.codigo': 'amb el seu codi (Q-…), o',
+    'avisoLegal.enBreve.datos.borrar':
+      'per a retirar-les totes i esborrar la teua identitat del bot. Per a qualsevol altra dada, escriu al mateix correu.',
+    'avisoLegal.enBreve.datos.enlace': "Què s'esborra i què hi queda ↓",
+    'avisoLegal.enBreve.quien.pregunta': "Qui respon d'aquest web?",
+    'avisoLegal.enBreve.quien.antes': 'El seu mantenidor, que signa el projecte amb el seu nom a',
+    'avisoLegal.enBreve.quien.despues':
+      "i assumeix la responsabilitat editorial del que s'hi publica.",
+    'avisoLegal.enBreve.quien.enlace': 'Identitat ↓',
     'opinion.comoSeHace': 'com s’escriu una opinió ací',
     'eficiencia.ccr.eyebrow': 'Costa · aconseguix · respon',
     'eficiencia.ccr.titulo': "El que costa, el que s'aconseguix i qui respon",
