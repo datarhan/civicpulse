@@ -101,17 +101,27 @@ describe('el periodo de cada fichero', () => {
     expect(anioDe(undefined)).toBeNull()
   })
 
-  it('da el menor y el mayor año, de una lista, de un valor o de varias rutas', () => {
+  it('da el menor y el mayor año, de una lista, de un valor o de los extremos declarados', () => {
     const d = {
       items: [{ f: '2021-01-01' }, { f: '2019-05-05' }],
       y: 2025,
       s: { a: 2002, b: 2025 },
     }
-    expect(periodoDe(d, { lista: 'items', campo: 'f' })).toEqual({ desde: 2019, hasta: 2021 })
-    expect(periodoDe(d, { lista: 'y' })).toEqual({ desde: 2025, hasta: 2025 })
-    expect(periodoDe(d, { lista: ['s.a', 's.b'] })).toEqual({ desde: 2002, hasta: 2025 })
-    expect(textoPeriodo({ desde: 2019, hasta: 2021 })).toBe('2019–2021')
-    expect(textoPeriodo({ desde: 2025, hasta: 2025 })).toBe('2025')
+    expect(periodoDe(d, { lista: 'items', campo: 'f' })).toEqual({
+      desde: 2019,
+      hasta: 2021,
+      faltan: [2020],
+    })
+    expect(periodoDe(d, { lista: 'y' })).toEqual({ desde: 2025, hasta: 2025, faltan: [] })
+    expect(periodoDe(d, { extremos: ['s.a', 's.b'] })).toEqual({
+      desde: 2002,
+      hasta: 2025,
+      faltan: [],
+    })
+    expect(periodoDe(d, { extremos: ['s.b', 's.a'] })).toBeNull()
+    expect(periodoDe(d, { extremos: ['s.a', 's.nada'] })).toBeNull()
+    expect(textoPeriodo({ desde: 2019, hasta: 2021, faltan: [] })).toBe('2019–2021')
+    expect(textoPeriodo({ desde: 2025, hasta: 2025, faltan: [] })).toBe('2025')
   })
 
   it('no recorta el periodo a las filas que traen año: una sin él lo deja sin decir', () => {
@@ -137,6 +147,21 @@ describe('el periodo de cada fichero', () => {
     }
     expect(medidas).toBeGreaterThan(20)
     expect(sinPeriodo).toEqual(['/data/obras.json'])
+  })
+
+  // La página no carga el coste efectivo (~3,9 MB): pinta el periodo de las
+  // entregas que el derivado copia. Si dejaran de coincidir con las del propio
+  // fichero, la celda describiría otro fichero.
+  it('el periodo del coste efectivo que pinta la página es el del propio fichero', () => {
+    const leer = (r) => JSON.parse(readFileSync(resolve('public' + r), 'utf8'))
+    const delFichero = periodoDe(
+      leer('/data/coste-efectivo.json'),
+      FICHAS['/data/coste-efectivo.json'].periodo,
+    )
+    expect(delFichero).not.toBeNull()
+    expect(
+      periodoDe(leer('/data/indicadores.json'), { lista: 'cobertura.entregasObtenidas' }),
+    ).toEqual(delFichero)
   })
 
   // La página sólo tiene el fichero que carga para su recuento. Una ficha con

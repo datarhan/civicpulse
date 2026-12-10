@@ -13,7 +13,13 @@ import { MemoryRouter } from 'react-router-dom'
 
 import Datos from '../../src/pages/Datos'
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
-import { FICHAS, LICENCIAS, periodoDe, textoPeriodo } from '../../src/lib/catalogo-datos'
+import {
+  FICHAS,
+  HUECOS_NOMBRADOS,
+  LICENCIAS,
+  periodoDe,
+  textoPeriodo,
+} from '../../src/lib/catalogo-datos'
 import { committedAwardYearSpan } from '../../src/lib/contract-status'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 
@@ -128,16 +134,24 @@ describe('el catálogo de /datos, como tabla', () => {
   it('cada celda de periodo dice lo que su fichero cubre, o «—» si no se puede decir', async () => {
     const { container } = pinta('es')
     const leer = (ruta) => JSON.parse(readFileSync(resolve('public' + ruta), 'utf8'))
+    const comoTexto = (p) => {
+      if (!p || p.faltan.length === 0) return textoPeriodo(p)
+      const plantilla =
+        p.faltan.length > HUECOS_NOMBRADOS ? 'datos.periodo.huecos' : 'datos.periodo.sin'
+      return CATALOGUE.es[plantilla]
+        .replace('{tramo}', textoPeriodo(p))
+        .replace('{anios}', p.faltan.join(', '))
+    }
     const esperado = (ruta) => {
       if (ruta === '/data/tenders.json') {
         const s = committedAwardYearSpan(leer(ruta).contracts)
-        return textoPeriodo(s ? { desde: s.from, hasta: s.to } : null)
+        return textoPeriodo(s ? { desde: s.from, hasta: s.to, faltan: [] } : null)
       }
       if (ruta === '/data/coste-efectivo.json')
-        return textoPeriodo(
+        return comoTexto(
           periodoDe(leer('/data/indicadores.json'), { lista: 'cobertura.entregasObtenidas' }),
         )
-      return textoPeriodo(periodoDe(leer(ruta), FICHAS[ruta].periodo))
+      return comoTexto(periodoDe(leer(ruta), FICHAS[ruta].periodo))
     }
     const celda = (ruta) =>
       container.querySelector(`tr[data-ficha-catalogo="${ruta}"] [data-periodo]`)?.textContent
@@ -157,6 +171,16 @@ describe('el catálogo de /datos, como tabla', () => {
       if (/^\d{4}/.test(celda(ruta))) conAnio++
     }
     expect(conAnio).toBeGreaterThan(20)
+    // Los huecos se dicen: algún fichero de hoy tiene años sin filas dentro de
+    // su tramo, y su celda los nombra uno a uno.
+    const conHuecos = Object.keys(FICHAS).filter((r) => {
+      const p = FICHAS[r].periodo && periodoDe(leer(r), FICHAS[r].periodo)
+      return p && p.faltan.length > 0 && p.faltan.length <= HUECOS_NOMBRADOS
+    })
+    expect(conHuecos.length).toBeGreaterThan(0)
+    for (const r of conHuecos)
+      for (const a of periodoDe(leer(r), FICHAS[r].periodo).faltan)
+        expect(celda(r), r).toContain(String(a))
   })
 
   it('la fila de las quejas dice que el texto de cada una es de quien la escribe', () => {

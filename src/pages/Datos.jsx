@@ -36,8 +36,16 @@ import { useIpc } from '../hooks/useIpc'
 import { useCriminalidad } from '../hooks/useCriminalidad'
 import { useAgua, useAguaInforme, useAguaPares } from '../hooks/useAgua'
 import { useBibliotecas } from '../hooks/useBibliotecas'
-import { fmtDateShort, fmtDateLong } from '../lib/formatters'
-import { FICHAS, LICENCIAS, REPOSITORIO, periodoDe, textoPeriodo } from '../lib/catalogo-datos'
+import { fmtDateShort, fmtDateLong, rellena } from '../lib/formatters'
+import {
+  FICHAS,
+  HUECOS_NOMBRADOS,
+  LICENCIAS,
+  REPOSITORIO,
+  periodoDe,
+  textoPeriodo,
+  tramo,
+} from '../lib/catalogo-datos'
 import { breakdownNeedsCaveat } from '../scraper/pleno-votes'
 
 function formatDate(iso) {
@@ -93,6 +101,20 @@ export function unverifiedBreakdownNote(items) {
   return ` · ${unverified} de ${withBreakdown.length} desglose${
     withBreakdown.length === 1 ? '' : 's'
   } sin cotejar`
+}
+
+/**
+ * El tramo de años de un fichero y, si los hay, los años que faltan dentro:
+ * «2014–2024, sin 2020». Un tramo a secas diría que están todos.
+ * @param {{ periodo: import('../lib/catalogo-datos').Periodo | null }} props
+ */
+function CeldaPeriodo({ periodo }) {
+  const t = useT()
+  if (!periodo || periodo.faltan.length === 0) return textoPeriodo(periodo)
+  const tramoTexto = textoPeriodo(periodo)
+  if (periodo.faltan.length > HUECOS_NOMBRADOS)
+    return rellena(t('datos.periodo.huecos'), { tramo: tramoTexto })
+  return rellena(t('datos.periodo.sin'), { tramo: tramoTexto, anios: periodo.faltan.join(', ') })
 }
 
 function DatasetsCatalog() {
@@ -179,9 +201,8 @@ function DatasetsCatalog() {
             }`
           : '—',
       // El tramo va en la columna «Periodo», sacado de las mismas filas.
-      periodo: contratacionSpan
-        ? textoPeriodo({ desde: contratacionSpan.from, hasta: contratacionSpan.to })
-        : undefined,
+      // Un tramo de años adjudicados, no una lista: sin huecos que decir.
+      periodo: contratacionSpan ? tramo(contratacionSpan.from, contratacionSpan.to) : null,
       updated: formatDate(tenders?.generatedAt),
       source: 'Gobierto · PLACSP',
       path: '/data/tenders.json',
@@ -341,7 +362,7 @@ function DatasetsCatalog() {
         : '—',
       // El fichero pesa ~3,9 MB y la página no lo carga: su periodo sale de las
       // mismas entregas que cuenta la celda de al lado, que el derivado copia.
-      periodo: textoPeriodo(periodoDe(indicadores, { lista: 'cobertura.entregasObtenidas' })),
+      periodo: periodoDe(indicadores, { lista: 'cobertura.entregasObtenidas' }),
       updated: formatDate(indicadores?.cobertura?.fuenteGeneratedAt),
       source: 'MinHac CESEL · refresco manual',
       path: '/data/coste-efectivo.json',
@@ -546,7 +567,6 @@ function DatasetsCatalog() {
     '/data/pleno-findings.json': findings,
     '/data/pleno-votes.json': votes,
     '/data/quejas.json': quejas,
-    '/data/indicadores.json': indicadores,
     '/data/pmp.json': pmp,
     '/data/deuda-viva.json': deudaViva,
     '/data/ipc.json': ipc,
@@ -611,7 +631,11 @@ function DatasetsCatalog() {
                   data-rotulo={rotulos['datos.tabla.periodo']}
                   data-periodo=""
                 >
-                  {d.periodo ?? textoPeriodo(periodoDe(cargados[d.path], f?.periodo))}
+                  <CeldaPeriodo
+                    periodo={
+                      d.periodo !== undefined ? d.periodo : periodoDe(cargados[d.path], f?.periodo)
+                    }
+                  />
                 </td>
                 <td className="mono" data-rotulo={rotulos['datos.tabla.fuente']}>
                   {d.source}

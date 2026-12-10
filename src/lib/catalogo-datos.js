@@ -42,18 +42,25 @@
  * comprueba tests/catalogo-datos.test.js.
  *
  * `periodo` dice de dónde sale el periodo que cubren los datos: una lista del
- * fichero (`lista`, ruta con puntos, o varias rutas) y, si es de filas, el
- * campo de cada fila con su fecha o su año (`campo`). La página enseña el año
+ * fichero (`lista`, ruta con puntos) y, si es de filas, el campo de cada
+ * fila con su fecha o su año (`campo`); o, si el fichero sólo declara su
+ * tramo, las rutas del primer y el último año (`extremos`), que no dicen
+ * nada de huecos. La página enseña el año
  * menor y el mayor (`periodoDe`), calculados del fichero servido, nunca
- * escritos. Sin `periodo` no hay periodo que decir: un fichero que es el
- * estado de hoy (la corporación, los barrios, las asociaciones) o cuyas filas
- * no llevan fecha. Lo que la fila cuenta lo dice `fila`; el periodo es de
- * cuándo, no de qué.
+ * escritos, y los años que faltan dentro del tramo (`faltan`): «2014–2024»
+ * a secas diría que hay 2020, y el coste efectivo no lo tiene. Sin `periodo`
+ * la celda dice «—»: un fichero que es el estado de hoy (la corporación, los
+ * barrios, las asociaciones), uno cuyas filas no llevan fecha, uno que la
+ * página no carga, o uno que junta dos poblaciones con periodos distintos
+ * —los indicadores: los 15 de servicio llegan a 2024 y los 8 municipales a
+ * 2026; un solo tramo describiría a una de las dos—. Lo que la fila cuenta
+ * lo dice `fila`; el periodo es de cuándo, no de qué.
  */
 
 /**
  * @typedef {{ clave?: string, nombre?: string, url: string | null }} Licencia
- * @typedef {{ lista: string | string[], campo?: string }} FuentePeriodo
+ * @typedef {{ lista: string, campo?: string } | { extremos: [string, string] }} FuentePeriodo
+ * @typedef {{ desde: number, hasta: number, faltan: number[] }} Periodo
  * @typedef {{ fila: string, licencia: keyof typeof LICENCIAS, codigo: string, esquema: string, nota?: string, tabla?: string, periodo?: FuentePeriodo }} Ficha
  */
 
@@ -218,7 +225,6 @@ export const FICHAS = {
     licencia: 'propia',
     codigo: 'scripts/compute-indicadores.ts',
     esquema: 'src/scraper/indicadores.ts',
-    periodo: { lista: 'universe.aniosDisponibles' },
     tabla: 'indicadores',
   },
   '/data/coste-efectivo.json': {
@@ -249,7 +255,7 @@ export const FICHAS = {
     licencia: 'cc-by-4.0',
     codigo: 'scripts/scrape-ipc.ts',
     esquema: 'src/scraper/ipc.ts',
-    periodo: { lista: ['stats.desde', 'stats.hasta'] },
+    periodo: { extremos: ['stats.desde', 'stats.hasta'] },
   },
   '/data/eficiencia-findings.json': {
     fila: 'datos.fila.eficiencia-findings',
@@ -466,18 +472,17 @@ export function anioDe(v) {
  * Null cuando no hay ningún año que leer: la celda dice «—», no inventa.
  * @param {unknown} snapshot
  * @param {FuentePeriodo | undefined} fuente
- * @returns {{ desde: number, hasta: number } | null}
+ * @returns {Periodo | null}
  */
 export function periodoDe(snapshot, fuente) {
   if (!snapshot || !fuente) return null
-  const rutas = Array.isArray(fuente.lista) ? fuente.lista : [fuente.lista]
-  /** @type {unknown[]} */
-  const valores = []
-  for (const r of rutas) {
-    const v = leer(snapshot, r)
-    if (Array.isArray(v)) valores.push(...v)
-    else if (v != null) valores.push(v)
+  if ('extremos' in fuente) {
+    const [desde, hasta] = fuente.extremos.map((r) => anioDe(leer(snapshot, r)))
+    return desde != null && hasta != null && desde <= hasta ? tramo(desde, hasta) : null
   }
+  const v = leer(snapshot, fuente.lista)
+  /** @type {unknown[]} */
+  const valores = Array.isArray(v) ? v : v != null ? [v] : []
   const campo = fuente.campo
   const anios = valores.map((v) => anioDe(campo ? leer(v, campo) : v))
   // Una fila sin año deja el periodo sin decir, no lo recorta: el tramo de
@@ -485,11 +490,29 @@ export function periodoDe(snapshot, fuente) {
   // (las obras FEDER no llevan fecha de ejecución y son las de 2021).
   if (anios.length === 0 || anios.some((a) => a == null)) return null
   const conAnio = /** @type {number[]} */ (anios)
-  return { desde: Math.min(...conAnio), hasta: Math.max(...conAnio) }
+  return tramo(Math.min(...conAnio), Math.max(...conAnio), new Set(conAnio))
 }
 
-/** @param {{ desde: number, hasta: number } | null} p */
+/**
+ * @param {number} desde @param {number} hasta @param {Set<number>} [hay]
+ * @returns {Periodo}
+ */
+export function tramo(desde, hasta, hay) {
+  /** @type {number[]} */
+  const faltan = []
+  if (hay) for (let a = desde; a <= hasta; a++) if (!hay.has(a)) faltan.push(a)
+  return { desde, hasta, faltan }
+}
+
+/**
+ * El tramo sin los huecos: «2014–2024» o «2025». Los huecos los dice la
+ * página (`CeldaPeriodo`, src/pages/Datos.jsx), que tiene el idioma.
+ * @param {Periodo | null} p
+ */
 export function textoPeriodo(p) {
   if (!p) return '—'
   return p.desde === p.hasta ? String(p.desde) : `${p.desde}–${p.hasta}`
 }
+
+/** Hasta tres años que faltan se nombran; más, se dice que hay huecos. */
+export const HUECOS_NOMBRADOS = 3
