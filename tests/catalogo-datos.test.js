@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-import { FICHAS, LICENCIAS } from '../src/lib/catalogo-datos'
+import { FICHAS, LICENCIAS, anioDe, periodoDe, textoPeriodo } from '../src/lib/catalogo-datos'
 import { CATALOGUE } from '../src/i18n'
 
 const PAGINA = readFileSync(resolve('src/pages/Datos.jsx'), 'utf8')
@@ -67,6 +67,118 @@ describe('cada fichero del catálogo, con su ficha', () => {
   it('el código que se enlaza existe en el repositorio', () => {
     for (const [ruta, f] of Object.entries(FICHAS))
       expect(existsSync(resolve(f.codigo)), `${ruta}: ${f.codigo}`).toBe(true)
+  })
+
+  // El esquema enlazado es el módulo que da forma a la fila: o el mismo que
+  // escribe el fichero, o uno que ése importa. Un esquema que el código no
+  // usa sería un enlace a la forma de otra cosa.
+  it('el esquema existe y es el código o lo importa el código', () => {
+    for (const [ruta, f] of Object.entries(FICHAS)) {
+      expect(existsSync(resolve(f.esquema)), `${ruta}: ${f.esquema}`).toBe(true)
+      if (f.esquema === f.codigo) continue
+      const modulo = f.esquema.replace(/^src\//, '').replace(/\.ts$/, '')
+      const fuente = readFileSync(resolve(f.codigo), 'utf8')
+      expect(fuente, `${ruta}: ${f.codigo} no importa ${f.esquema}`).toMatch(
+        new RegExp(
+          `from ['"][./]*(?:src/)?${modulo.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:\\.ts)?['"]`,
+        ),
+      )
+    }
+  })
+})
+
+describe('el periodo de cada fichero', () => {
+  it('lee el año de un número o de una fecha, y nada más', () => {
+    expect(anioDe(2024)).toBe(2024)
+    expect(anioDe('2026-11-02')).toBe(2026)
+    expect(anioDe('2018-T2')).toBe(2018)
+    expect(anioDe('2026-12-03T00:00:00.000Z')).toBe(2026)
+    expect(anioDe('46214')).toBeNull()
+    expect(anioDe('03/12/2026')).toBeNull()
+    expect(anioDe(0)).toBeNull()
+    expect(anioDe(2024.5)).toBeNull()
+    expect(anioDe(null)).toBeNull()
+    expect(anioDe(undefined)).toBeNull()
+  })
+
+  it('da el menor y el mayor año, de una lista, de un valor o de los extremos declarados', () => {
+    const d = {
+      items: [{ f: '2021-01-01' }, { f: '2019-05-05' }],
+      y: 2025,
+      s: { a: 2002, b: 2025 },
+    }
+    expect(periodoDe(d, { lista: 'items', campo: 'f' })).toEqual({
+      desde: 2019,
+      hasta: 2021,
+      faltan: [2020],
+    })
+    expect(periodoDe(d, { lista: 'y' })).toEqual({ desde: 2025, hasta: 2025, faltan: [] })
+    expect(periodoDe(d, { extremos: ['s.a', 's.b'] })).toEqual({
+      desde: 2002,
+      hasta: 2025,
+      faltan: [],
+    })
+    expect(periodoDe(d, { extremos: ['s.b', 's.a'] })).toBeNull()
+    expect(periodoDe(d, { extremos: ['s.a', 's.nada'] })).toBeNull()
+    expect(textoPeriodo({ desde: 2019, hasta: 2021, faltan: [] })).toBe('2019–2021')
+    expect(textoPeriodo({ desde: 2025, hasta: 2025, faltan: [] })).toBe('2025')
+  })
+
+  it('no recorta el periodo a las filas que traen año: una sin él lo deja sin decir', () => {
+    const d = { items: [{ f: '2021-01-01' }, { f: null }] }
+    expect(periodoDe(d, { lista: 'items', campo: 'f' })).toBeNull()
+    expect(periodoDe({ items: [] }, { lista: 'items', campo: 'f' })).toBeNull()
+    expect(periodoDe(undefined, { lista: 'items' })).toBeNull()
+    expect(periodoDe(d, undefined)).toBeNull()
+    expect(textoPeriodo(null)).toBe('—')
+  })
+
+  // Lee los ficheros servidos de hoy: una ruta o un campo renombrados en el
+  // adaptador dejarían la columna en «—» sin que nada avisara. Las obras son la
+  // excepción conocida: las FEDER no traen fecha de ejecución.
+  it('cada ficha con periodo lo encuentra en el fichero de hoy', () => {
+    const sinPeriodo = []
+    let medidas = 0
+    for (const [ruta, f] of Object.entries(FICHAS)) {
+      if (!f.periodo) continue
+      medidas++
+      const d = JSON.parse(readFileSync(resolve('public' + ruta), 'utf8'))
+      if (!periodoDe(d, f.periodo)) sinPeriodo.push(ruta)
+    }
+    expect(medidas).toBeGreaterThan(20)
+    expect(sinPeriodo).toEqual(['/data/obras.json'])
+  })
+
+  // La página no carga el coste efectivo (~3,9 MB): pinta el periodo de las
+  // entregas que el derivado copia. Si dejaran de coincidir con las del propio
+  // fichero, la celda describiría otro fichero.
+  it('el periodo del coste efectivo que pinta la página es el del propio fichero', () => {
+    const leer = (r) => JSON.parse(readFileSync(resolve('public' + r), 'utf8'))
+    const delFichero = periodoDe(
+      leer('/data/coste-efectivo.json'),
+      FICHAS['/data/coste-efectivo.json'].periodo,
+    )
+    expect(delFichero).not.toBeNull()
+    expect(
+      periodoDe(leer('/data/indicadores.json'), { lista: 'cobertura.entregasObtenidas' }),
+    ).toEqual(delFichero)
+  })
+
+  // La página sólo tiene el fichero que carga para su recuento. Una ficha con
+  // periodo cuyo fichero no le llega pintaría «—» para siempre.
+  it('la página le pasa a cada ficha con periodo su fichero, o lo calcula aparte', () => {
+    const cargados = PAGINA.slice(PAGINA.indexOf('const cargados = {'))
+    const bloque = cargados.slice(0, cargados.indexOf('\n  }\n'))
+    for (const [ruta, f] of Object.entries(FICHAS)) {
+      if (!f.periodo) continue
+      if (ruta === '/data/coste-efectivo.json') {
+        expect(PAGINA).toMatch(
+          /periodoDe\(indicadores, \{ lista: 'cobertura\.entregasObtenidas' \}\)/,
+        )
+        continue
+      }
+      expect(bloque, ruta).toContain(`'${ruta}':`)
+    }
   })
 })
 
