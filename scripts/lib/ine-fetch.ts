@@ -45,12 +45,28 @@ export interface IneFetchOpts {
   maxRedirects?: number
 }
 
+/**
+ * Las opciones de cada petición, aparte para que la prueba vea el `ca` que de
+ * verdad viaja: sin él, la nocturna vuelve a caer y nada más lo notaría.
+ */
+export function opcionesPeticion(opts: IneFetchOpts) {
+  return {
+    method: 'GET' as const,
+    ca: caConIntermedio(),
+    headers: { 'User-Agent': opts.userAgent, Accept: opts.accept ?? '*/*' },
+    // `timeout` de https es de socket inactivo; el plazo total va aparte.
+    timeout: opts.timeoutMs ?? 120_000,
+  }
+}
+
 export async function fetchIneText(url: string, opts: IneFetchOpts): Promise<string> {
-  const ca = caConIntermedio()
   const max = opts.maxRedirects ?? 3
+  // Plazo TOTAL, como el AbortSignal.timeout del fetch anterior: un servidor
+  // que suelta un byte cada poco nunca dispara el de socket inactivo.
+  const limite = Date.now() + (opts.timeoutMs ?? 120_000)
   let actual = url
   for (let salto = 0; salto <= max; salto++) {
-    const r = await getUna(actual, ca, opts)
+    const r = await getUna(actual, opts, limite)
     if (r.location) {
       actual = new URL(r.location, actual).toString()
       continue
@@ -62,37 +78,33 @@ export async function fetchIneText(url: string, opts: IneFetchOpts): Promise<str
 
 function getUna(
   url: string,
-  ca: string[],
   opts: IneFetchOpts,
+  limite: number,
 ): Promise<{ body: string; location?: string }> {
   return new Promise((resolve, reject) => {
-    const req = request(
-      url,
-      {
-        method: 'GET',
-        ca,
-        headers: { 'User-Agent': opts.userAgent, Accept: opts.accept ?? '*/*' },
-        timeout: opts.timeoutMs ?? 120_000,
-      },
-      (res) => {
-        const status = res.statusCode ?? 0
-        if (status >= 300 && status < 400 && res.headers.location) {
-          res.resume()
-          resolve({ body: '', location: res.headers.location })
-          return
-        }
-        if (status < 200 || status >= 300) {
-          res.resume()
-          reject(new Error(`INE returned ${status} ${res.statusMessage ?? ''}`.trim()))
-          return
-        }
-        const trozos: Buffer[] = []
-        res.on('data', (c: Buffer) => trozos.push(c))
-        res.on('end', () => resolve({ body: Buffer.concat(trozos).toString('utf8') }))
-        res.on('error', reject)
-      },
+    const req = request(url, opcionesPeticion(opts), (res) => {
+      const status = res.statusCode ?? 0
+      if (status >= 300 && status < 400 && res.headers.location) {
+        res.resume()
+        resolve({ body: '', location: res.headers.location })
+        return
+      }
+      if (status < 200 || status >= 300) {
+        res.resume()
+        reject(new Error(`INE returned ${status} ${res.statusMessage ?? ''}`.trim()))
+        return
+      }
+      const trozos: Buffer[] = []
+      res.on('data', (c: Buffer) => trozos.push(c))
+      res.on('end', () => resolve({ body: Buffer.concat(trozos).toString('utf8') }))
+      res.on('error', reject)
+    })
+    const total = setTimeout(
+      () => req.destroy(new Error(`[ine-fetch] plazo total agotado ${url}`)),
+      Math.max(0, limite - Date.now()),
     )
-    req.on('timeout', () => req.destroy(new Error(`[ine-fetch] timeout ${url}`)))
+    req.on('close', () => clearTimeout(total))
+    req.on('timeout', () => req.destroy(new Error(`[ine-fetch] socket inactivo ${url}`)))
     req.on('error', reject)
     req.end()
   })

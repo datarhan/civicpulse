@@ -27,7 +27,7 @@ async function main() {
   const csv = await fetchIneText(SOURCE, {
     userAgent: 'CivicPulse/0.1 (+https://github.com/datarhan/civicpulse) civic-tech ingestion',
     accept: 'text/csv,text/plain',
-    // Full province CSV is a few MB — generous but bounded.
+    // CSV de la provincia (~18 MB): plazo total, no sólo de socket inactivo.
     timeoutMs: 120_000,
   })
 

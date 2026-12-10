@@ -5,12 +5,13 @@
  * pide (huella fijada; su SKI 19:F8:58:… = el AKI de la hoja, medido con
  * openssl el 2026-12-10), que lo firma una raíz
  * que Node ya trae —es decir, que no añadimos confianza propia— y que no ha
- * caducado. El día que caduque esto se pone rojo antes que la nocturna.
+ * caduca en menos de 30 días —se pone rojo antes que la nocturna— y que la
+ * petición lleva de verdad ese `ca`.
  */
 import { X509Certificate } from 'node:crypto'
 import { rootCertificates } from 'node:tls'
 import { describe, expect, it } from 'vitest'
-import { caConIntermedio, intermedioFnmt } from '../scripts/lib/ine-fetch'
+import { caConIntermedio, intermedioFnmt, opcionesPeticion } from '../scripts/lib/ine-fetch'
 
 describe('ine-fetch: intermedio FNMT fijado', () => {
   const cert = new X509Certificate(intermedioFnmt())
@@ -32,8 +33,15 @@ describe('ine-fetch: intermedio FNMT fijado', () => {
     expect(firmante.map((r) => r.subject)).toEqual([expect.stringContaining('OU=AC RAIZ FNMT-RCM')])
   })
 
-  it('no ha caducado', () => {
-    expect(new Date(cert.validTo).getTime()).toBeGreaterThan(Date.now())
+  it('le quedan más de 30 días (rojo antes que la nocturna)', () => {
+    const margen = 30 * 24 * 3600 * 1000
+    expect(new Date(cert.validTo).getTime()).toBeGreaterThan(Date.now() + margen)
+  })
+
+  it('la petición lleva ese ca, no el de serie', () => {
+    const o = opcionesPeticion({ userAgent: 'x' })
+    expect(o.ca).toContain(intermedioFnmt())
+    expect(o.ca.length).toBe(rootCertificates.length + 1)
   })
 
   it('va junto a TODAS las raíces de Node, no en su lugar', () => {
