@@ -15,7 +15,14 @@
  *
  *   · con puntos entre letras: «P.V.C», «S.L.»;
  *   · sin ninguna vocal: «CNC», «PVC», «TPC»;
- *   · un número romano de dos letras o más: «II», «IV», «XXI».
+ *   · un número romano de dos letras o más: «II», «IV», «XXI»;
+ *   · letras pegadas a una cifra: «C1», «B2»; una letra junto a «+»: «C+E»,
+ *     «I+D»;
+ *   · una consonante sola: la clase del carné («CARNÉ C»), «H/M». No la «Y»,
+ *     que es la conjunción, ni la de una elisión («L'», «D'»).
+ *
+ * Una abreviatura con punto («DR.», «SR.») no es sigla: se escribe en
+ * minúscula. Tras un punto que cierra frase, la mayúscula vuelve.
  *
  * Una sigla con vocal y sin puntos («ESO», «ADL») no se puede distinguir de
  * una palabra («ALA», «ORO») mirando sólo las letras: se escribe en minúscula.
@@ -28,11 +35,25 @@ const VOCALES = /[AEIOUÁÉÍÓÚÜ]/
 const ROMANO = /^(?=[IVXLC]{2,}$)C{0,3}(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/
 const SIGLA_CON_PUNTOS = /^(\p{Lu}\.)+\p{Lu}?\.?$/u
 
-/** @param {string} palabra  una palabra en mayúsculas, sin signos alrededor */
-function esSigla(palabra) {
-  if (SIGLA_CON_PUNTOS.test(palabra)) return true
+/**
+ * @param {string} palabra  una palabra en mayúsculas, con sus puntos pegados
+ * @param {string} anterior  el carácter que la precede en el texto
+ * @param {string} siguiente  el carácter que la sigue en el texto
+ */
+function esSigla(palabra, anterior, siguiente) {
+  if (SIGLA_CON_PUNTOS.test(palabra) && palabra.replace(/\./g, '').length >= 2) return true
+  // Una abreviatura con punto final («DR.») no es sigla; «S.L.» ya lo era arriba.
+  if (palabra.endsWith('.')) return false
+  if (/\p{N}/u.test(palabra) && /\p{L}/u.test(palabra)) return true
+  if (!/^\p{Lu}+$/u.test(palabra)) return false
+  if (palabra.length === 1) {
+    if (anterior === '+' || siguiente === '+') return true
+    // La elisión valenciana («L'ELIANA», «D'ATENCIÓ») es una palabra, no una sigla.
+    if (/['’]/.test(siguiente)) return false
+    return !VOCALES.test(palabra) && palabra !== 'Y'
+  }
   if (ROMANO.test(palabra)) return true
-  return palabra.length >= 2 && /^\p{Lu}+$/u.test(palabra) && !VOCALES.test(palabra)
+  return !VOCALES.test(palabra)
 }
 
 /**
@@ -45,17 +66,19 @@ export function ocupacionLegible(texto) {
   // Ya trae minúsculas: se respeta.
   if (/\p{Ll}/u.test(s)) return s
   let primera = true
-  return s.replace(/[\p{L}.]+/gu, (palabra) => {
-    // Los puntos de una abreviatura van pegados; los de fin de frase, no.
+  return s.replace(/[\p{L}\p{N}.]+/gu, (palabra, desde) => {
+    // Los puntos sueltos delante no son de la palabra.
     const limpia = palabra.replace(/^\.+/, '')
-    if (!limpia) return palabra
-    const sigla = esSigla(limpia.replace(/\.$/, '')) || SIGLA_CON_PUNTOS.test(limpia)
+    if (!/\p{L}/u.test(limpia)) return palabra
+    const sigla = esSigla(limpia, s.charAt(desde - 1), s.charAt(desde + palabra.length))
     let out = sigla ? palabra : palabra.toLocaleLowerCase('es')
     if (primera && !sigla) {
       const i = out.search(/\p{L}/u)
       out = out.slice(0, i) + out.charAt(i).toLocaleUpperCase('es') + out.slice(i + 1)
     }
-    primera = false
+    // Un punto que cierra la palabra cierra la frase, salvo en una sigla o en
+    // una abreviatura sin vocal («DR.», «SR.»), cuyo punto es suyo.
+    primera = !sigla && limpia.endsWith('.') && VOCALES.test(limpia.toLocaleUpperCase('es'))
     return out
   })
 }
