@@ -78,7 +78,18 @@ function fmtPct(n) {
   return `${Math.round(n * 100)}%`
 }
 
+/** La cifra formateada, o `null` si no hay cifra: la casilla entonces no se pinta. */
+const siHay = (n, fmt) => (n == null || !Number.isFinite(n) ? null : fmt(n))
+
+/**
+ * Una casilla de cifra. Sin valor no se pinta: un «—» en una casilla de tasa
+ * se leía como una medida cuando no había nada que medir —cuatro casillas
+ * decían «aquí no hay nada» de cuatro maneras (auditoría de las dos lecturas,
+ * §23)—. Cuando falta la de discrepancia, el aviso de debajo dice por qué. Un
+ * cero MEDIDO sí se pinta: llega como «0», no como `null`.
+ */
 function KPI({ label, value, hint }) {
+  if (value == null) return null
   return (
     <div
       style={{
@@ -987,7 +998,7 @@ export default function LaboratorioPrensa() {
     )
   }
 
-  // `null`, no 0, si el fichero no llega: `fmtNumber` lo pinta «—». Un cero aquí
+  // `null`, no 0, si el fichero no llega: la casilla no se pinta. Un cero aquí
   // diría que se miró y no hay ninguna.
   const triangulated3Plus = lab.triangulation?.stats?.triangulated3Plus ?? null
 
@@ -1104,9 +1115,12 @@ export default function LaboratorioPrensa() {
           value={fmtNumber(summary.auditedCount)}
           hint={t('laboratorio.prensa.kpi.auditados.pie')}
         />
+        {/* Las tres que pueden no tener valor: sin afirmaciones, sin nada
+            resuelto o sin el fichero de triangulación. `siHay` da `null` y la
+            casilla no se pinta. */}
         <KPI
           label={t('laboratorio.prensa.kpi.verificacion')}
-          value={fmtPct(summary.verificadoRatio)}
+          value={siHay(summary.verificadoRatio, fmtPct)}
           hint={rellena(t('laboratorio.prensa.kpi.verificacion.pie'), {
             v: summary.verificadoClaims,
             n: summary.totalClaims,
@@ -1117,7 +1131,7 @@ export default function LaboratorioPrensa() {
             «0 %» se leía «hemos mirado 36 y ninguna falla». */}
         <KPI
           label={t('laboratorio.prensa.kpi.discrepancia')}
-          value={fmtPct(summary.contradichoRatio)}
+          value={siHay(summary.contradichoRatio, fmtPct)}
           hint={rellena(t('laboratorio.prensa.kpi.discrepancia.pie'), {
             c: summary.contradichoClaims,
             n: summary.resueltasClaims,
@@ -1130,12 +1144,12 @@ export default function LaboratorioPrensa() {
             reconoce. Cada fila ya lo decía en «Cobertura cruzada»; la cifra, no. */}
         <KPI
           label={t('laboratorio.prensa.kpi.triangulacion')}
-          value={fmtNumber(triangulated3Plus)}
+          value={siHay(triangulated3Plus, fmtNumber)}
           hint={t('laboratorio.prensa.kpi.triangulacion.pie')}
         />
         {/* Decía «Hallazgos editoriales 17 · curados»: las 17 filas eran del curador
-            automático, de 5 lotes repetidos (`resumenHallazgos`). Cuenta lotes, y
-            dice quién los firmó. */}
+            automático, de 5 lotes repetidos (`resumenHallazgos`). Cuenta los hallazgos
+            distintos —un lote por historia—, y dice quién los firmó. */}
         {hallazgos.humanos > 0 ? (
           <KPI
             label={t('laboratorio.prensa.kpi.editoriales')}
@@ -1159,7 +1173,9 @@ export default function LaboratorioPrensa() {
         )}
       </div>
 
-      {aviso && lab.press.length > 0 && (
+      {/* Con `monitoredCount`, no con `lab.press`: las casillas cuentan también las
+          tarjetas fuera del feed, y si una tasa no sale, el aviso tiene que decir por qué. */}
+      {aviso && summary.monitoredCount > 0 && (
         <div
           role="status"
           style={{

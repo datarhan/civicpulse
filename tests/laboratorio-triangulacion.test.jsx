@@ -13,7 +13,8 @@ import { installFetchMock } from './setup/mockFetch'
  * Periòdic (en valencià), Valenciabonita y Levante-EMV, tres medios
  * independientes, y el agrupado por título no la reconoció como una sola
  * historia: el 0 era lo que ese agrupado ve, no lo que publicaron los medios.
- * Ahora la tarjeta lo dice, y sin el fichero pinta «—» en vez de un 0.
+ * Ahora la tarjeta lo dice, y sin el fichero no se pinta: ni un 0, ni un «—»
+ * que se leería como medida (tests/laboratorio-casillas-vacias.test.jsx).
  */
 const ROOT = join(__dirname, '..')
 const leer = (f) => JSON.parse(readFileSync(join(ROOT, 'tests/fixtures', f), 'utf8'))
@@ -37,7 +38,9 @@ async function tarjeta(triangulacion) {
       <Laboratorio />
     </MemoryRouter>,
   )
-  const rotulo = await screen.findByText('Triangulación')
+  await screen.findByText('Titulares monitorizados')
+  const rotulo = screen.queryByText('Triangulación', { selector: 'div' })
+  if (!rotulo) return null
   return { valor: rotulo.nextElementSibling.textContent, caja: rotulo.parentElement.textContent }
 }
 
@@ -53,8 +56,7 @@ describe('la triangulación de /laboratorio dice qué cuenta', () => {
     expect(caja).toContain('otra lengua')
   })
 
-  it('sin el fichero de triangulación, «—» y no un cero', async () => {
-    const { valor } = await tarjeta(null)
-    expect(valor).toBe('—')
+  it('sin el fichero de triangulación, ni casilla ni un cero', async () => {
+    expect(await tarjeta(null)).toBeNull()
   })
 })

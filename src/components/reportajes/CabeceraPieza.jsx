@@ -2,7 +2,10 @@ import Emblema, { cifrasDelEmblema } from './Emblema'
 import ClavesPieza from './ClavesPieza'
 import { CorrectionNotice } from './CorrectionNote'
 import { IndicePieza } from './Pieza'
-import { fmtDateHuman } from '../../lib/formatters'
+import { useEffect, useRef, useState } from 'react'
+import { fmtDateHuman, rellena } from '../../lib/formatters'
+import { minutosDeLectura, palabrasDe } from '../../lib/tiempo-lectura'
+import { useT } from '../../i18n'
 
 const SERIF = "'Fraunces', Georgia, serif"
 
@@ -181,9 +184,10 @@ export default function CabeceraPieza({ slug, data, borrador, kpis, nota, entrad
 }
 
 /**
- * «Publicado el … · cifras congeladas a …», con lo que la pieza tenga. Una
- * pieza sin fecha de publicación en su instantánea dice sólo la de sus cifras;
- * sin ninguna, no se pinta. `fmtDateHuman` deja pasar una fecha ya escrita.
+ * «Publicado el … · cifras congeladas a … · N min de lectura», con lo que la
+ * pieza tenga. Una pieza sin fecha de publicación en su instantánea dice sólo
+ * la de sus cifras; sin ninguna, la línea lleva sólo la lectura.
+ * `fmtDateHuman` deja pasar una fecha ya escrita.
  *
  * @param {{ publicadoEl?: string, fechaDatos?: string }} props
  */
@@ -192,10 +196,50 @@ function Fechas({ publicadoEl, fechaDatos }) {
     publicadoEl && `Publicado el ${fmtDateHuman(publicadoEl)}`,
     fechaDatos && `${publicadoEl ? 'cifras' : 'Cifras'} congeladas a ${fmtDateHuman(fechaDatos)}`,
   ].filter(Boolean)
-  if (!partes.length) return null
   return (
     <div className="mono" style={{ fontSize: 'var(--fs-meta)', color: 'var(--ink50)' }}>
       {partes.join(' · ')}
+      <TiempoLectura separador={partes.length > 0} />
     </div>
+  )
+}
+
+/**
+ * Los minutos de lectura, contados del texto que la pieza pinta
+ * (`palabrasDe`, src/lib/tiempo-lectura.js): nunca una cifra escrita a mano,
+ * que se quedaría atrás la próxima vez que la pieza crezca. Se cuenta al
+ * montar, cuando la pieza ya está entera —la página no pinta la cabecera
+ * hasta tener su instantánea—; hasta entonces no dice nada. Lo que llega
+ * después no se cuenta: la ficha societaria de coste efectivo (unas palabras
+ * del rótulo de su pliegue; el resto va plegado y no cuenta) y los controles de
+ * los mapas perezosos. No mueve un minuto. `data-palabras`
+ * deja la cuenta a la vista de la prueba, que la rehace por su lado.
+ *
+ * @param {{ separador: boolean }} props
+ */
+function TiempoLectura({ separador }) {
+  const t = useT()
+  const ref = useRef(/** @type {HTMLSpanElement | null} */ (null))
+  const [palabras, setPalabras] = useState(/** @type {number | null} */ (null))
+  useEffect(() => {
+    const pieza = ref.current?.closest('.cp-pieza')
+    if (pieza) setPalabras(palabrasDe(pieza))
+  }, [])
+  return (
+    <span ref={ref} data-tiempo-lectura="" data-palabras={palabras ?? undefined}>
+      {palabras != null && (
+        // La cifra, su palabra y el « · » de delante en una línea: a 375 px
+        // «lectura» se quedaba sola en la siguiente, y luego el « ·» al final
+        // de la anterior. El espacio de antes queda fuera, para que la línea
+        // pueda partirse ahí.
+        <>
+          {separador ? ' ' : ''}
+          <span style={{ whiteSpace: 'nowrap' }}>
+            {separador ? '· ' : ''}
+            {rellena(t('reportajes.lectura'), { n: minutosDeLectura(palabras) })}
+          </span>
+        </>
+      )}
+    </span>
   )
 }

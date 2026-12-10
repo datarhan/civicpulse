@@ -8,12 +8,19 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { render, screen, within } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
 import Datos from '../../src/pages/Datos'
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
-import { FICHAS, LICENCIAS } from '../../src/lib/catalogo-datos'
+import {
+  FICHAS,
+  HUECOS_NOMBRADOS,
+  LICENCIAS,
+  periodoDe,
+  textoPeriodo,
+} from '../../src/lib/catalogo-datos'
+import { committedAwardYearSpan } from '../../src/lib/contract-status'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 
 vi.mock('react-leaflet', () => {
@@ -58,11 +65,13 @@ const COLUMNAS = [
   'datos.tabla.conjunto',
   'datos.tabla.fila',
   'datos.tabla.contenido',
+  'datos.tabla.periodo',
   'datos.tabla.fuente',
   'datos.tabla.licencia',
   'datos.tabla.actualizado',
   'datos.tabla.descarga',
   'datos.tabla.codigo',
+  'datos.tabla.esquema',
 ]
 
 describe('el catálogo de /datos, como tabla', () => {
@@ -98,6 +107,12 @@ describe('el catálogo de /datos, como tabla', () => {
           ),
           `${ruta}: enlace al código`,
         ).not.toBeNull()
+        expect(
+          tr.querySelector(
+            `[data-esquema] a[href="https://github.com/datarhan/civicpulse/blob/main/${f.esquema}"]`,
+          ),
+          `${ruta}: enlace al esquema`,
+        ).not.toBeNull()
         expect(tr.querySelector(`a[href="${ruta}"]`), `${ruta}: descarga`).not.toBeNull()
         // El CSV sólo donde el fichero tiene una lista que lo sostenga.
         const csv = tr.querySelector(`a[href="${ruta.replace(/\.json$/, '.csv')}"]`)
@@ -113,6 +128,60 @@ describe('el catálogo de /datos, como tabla', () => {
       expect(nota.length).toBeGreaterThan(40)
     })
   }
+
+  // El periodo se calcula del fichero servido: la prueba lo calcula del mismo
+  // disco y compara celda a celda, sin escribir ningún año.
+  it('cada celda de periodo dice lo que su fichero cubre, o «—» si no se puede decir', async () => {
+    const { container } = pinta('es')
+    const leer = (ruta) => JSON.parse(readFileSync(resolve('public' + ruta), 'utf8'))
+    const comoTexto = (p) => {
+      if (!p || p.faltan.length === 0) return textoPeriodo(p)
+      const plantilla =
+        p.faltan.length > HUECOS_NOMBRADOS ? 'datos.periodo.huecos' : 'datos.periodo.sin'
+      return CATALOGUE.es[plantilla]
+        .replace('{tramo}', textoPeriodo(p))
+        .replace('{anios}', p.faltan.join(', '))
+    }
+    const esperado = (ruta) => {
+      if (ruta === '/data/tenders.json') {
+        const s = committedAwardYearSpan(leer(ruta).contracts)
+        return textoPeriodo(s ? { desde: s.from, hasta: s.to, faltan: [] } : null)
+      }
+      if (ruta === '/data/coste-efectivo.json')
+        return comoTexto(
+          periodoDe(leer('/data/indicadores.json'), { lista: 'cobertura.entregasObtenidas' }),
+        )
+      return comoTexto(periodoDe(leer(ruta), FICHAS[ruta].periodo))
+    }
+    const celda = (ruta) =>
+      container.querySelector(`tr[data-ficha-catalogo="${ruta}"] [data-periodo]`)?.textContent
+    await waitFor(() => expect(celda('/data/padron.json')).toBe(esperado('/data/padron.json')))
+    await waitFor(() => expect(celda('/data/tenders.json')).toBe(esperado('/data/tenders.json')))
+    await waitFor(() =>
+      expect(celda('/data/coste-efectivo.json')).toBe(esperado('/data/coste-efectivo.json')),
+    )
+    let conAnio = 0
+    for (const ruta of Object.keys(FICHAS)) {
+      const conPeriodo = FICHAS[ruta].periodo || ruta === '/data/tenders.json'
+      if (!conPeriodo) {
+        expect(celda(ruta), ruta).toBe('—')
+        continue
+      }
+      await waitFor(() => expect(celda(ruta), ruta).toBe(esperado(ruta)))
+      if (/^\d{4}/.test(celda(ruta))) conAnio++
+    }
+    expect(conAnio).toBeGreaterThan(20)
+    // Los huecos se dicen: algún fichero de hoy tiene años sin filas dentro de
+    // su tramo, y su celda los nombra uno a uno.
+    const conHuecos = Object.keys(FICHAS).filter((r) => {
+      const p = FICHAS[r].periodo && periodoDe(leer(r), FICHAS[r].periodo)
+      return p && p.faltan.length > 0 && p.faltan.length <= HUECOS_NOMBRADOS
+    })
+    expect(conHuecos.length).toBeGreaterThan(0)
+    for (const r of conHuecos)
+      for (const a of periodoDe(leer(r), FICHAS[r].periodo).faltan)
+        expect(celda(r), r).toContain(String(a))
+  })
 
   it('la fila de las quejas dice que el texto de cada una es de quien la escribe', () => {
     const { container } = pinta('es')

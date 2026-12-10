@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:32:09.118Z",
+  "generatedAt": "2026-12-10T10:16:32.239Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1191,30 +1191,13 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "15f7ek4",
-      "articleFingerprint": "i3gw6o",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/galeria-imatges-vii-ofrena-riu-t%C3%BAria",
-      "date": "2026-11-10T10:00:57.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 30,
+      "articleCount": 29,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 2,
@@ -1223,7 +1206,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 12,
-      "meanTrustScore": 1.57,
+      "meanTrustScore": 1.59,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1549,7 +1532,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "f8bf541ecdf8",
+    "plenos-agendas.json": "fac7d875213a",
     "press-claims-verified.json": "442acf726ab5",
     "press.json": "2402d1af9455",
     "promises.json": "67c2a973c6b9"

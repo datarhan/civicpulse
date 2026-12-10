@@ -9,6 +9,7 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseInePadron } from '../src/scraper/padron'
+import { fetchIneText } from './lib/ine-fetch'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -21,16 +22,14 @@ const SOURCE = `https://www.ine.es/jaxiT3/files/t/es/csv_bd/${TABLE_ID}.csv?noca
 
 async function main() {
   console.log(`[padron] fetching ${SOURCE}`)
-  const res = await fetch(SOURCE, {
-    headers: {
-      'User-Agent': 'CivicPulse/0.1 (+https://github.com/datarhan/civicpulse) civic-tech ingestion',
-      Accept: 'text/csv,text/plain',
-    },
-    // Full province CSV is a few MB — generous but bounded.
-    signal: AbortSignal.timeout(120_000),
+  // www.ine.es no envía su intermedio FNMT: `fetch` nativo no verifica la
+  // cadena. fetchIneText añade ese eslabón y sigue verificando (ine-fetch.ts).
+  const csv = await fetchIneText(SOURCE, {
+    userAgent: 'CivicPulse/0.1 (+https://github.com/datarhan/civicpulse) civic-tech ingestion',
+    accept: 'text/csv,text/plain',
+    // CSV de la provincia (~18 MB): plazo total, no sólo de socket inactivo.
+    timeoutMs: 120_000,
   })
-  if (!res.ok) throw new Error(`INE returned ${res.status} ${res.statusText}`)
-  const csv = await res.text()
 
   const series = parseInePadron(csv, { ineCode: INE_CODE })
   if (!series) throw new Error(`INE code ${INE_CODE} not found in table ${TABLE_ID}`)

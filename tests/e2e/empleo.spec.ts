@@ -3,12 +3,21 @@ import { readFileSync } from 'node:fs'
 import { collectErrors, appErrors } from './_console'
 import { CATALOGUE } from '../../src/i18n'
 import { enBreveEmpleo, computeEmpleoStats } from '../../src/lib/empleo'
+import { ocupacionLegible } from '../../src/lib/ocupacion'
 
 // Lo que el snapshot permite comprobar: con ninguna oferta de Riba-roja se
 // llega sin filtro, y con todas de Riba-roja quitar el filtro no cambia nada.
 const OFERTAS = JSON.parse(readFileSync('public/data/empleo.json', 'utf8')).items as any[]
 const LOCALES = OFERTAS.filter((o) => o.inRibaRoja).length
 const MEZCLA = LOCALES > 0 && LOCALES < OFERTAS.length
+
+// Una oferta real con ocupaciones, del snapshot servido.
+const CON_OCUPACION = (
+  JSON.parse(readFileSync('public/data/empleo.json', 'utf8')).items as {
+    id: string
+    detail?: { ocupaciones?: { nombre: string }[] }
+  }[]
+).find((o) => o.detail?.ocupaciones?.length)
 
 test.describe('Empleo (/empleo)', () => {
   test('renders stats + charts and paginates the list', async ({ page }) => {
@@ -135,5 +144,14 @@ test.describe('Empleo (/empleo)', () => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     const enlace = page.getByRole('link', { name: CATALOGUE.es['landing.empleo.all'] })
     await expect(enlace).toHaveAttribute('href', '/empleo?todas=1', { timeout: 10_000 })
+  })
+
+  test("occupations read in sentence case, not in the source's capitals", async ({ page }) => {
+    test.skip(!CON_OCUPACION, 'ninguna oferta del snapshot trae ocupaciones')
+    const nombre = CON_OCUPACION!.detail!.ocupaciones![0].nombre
+    await page.goto(`/empleo/${CON_OCUPACION!.id}`, { waitUntil: 'domcontentloaded' })
+    await expect(page.getByText('Ocupaciones solicitadas').first()).toBeVisible({ timeout: 8000 })
+    await expect(page.getByText(ocupacionLegible(nombre), { exact: true }).first()).toBeVisible()
+    await expect(page.getByText(nombre, { exact: true })).toHaveCount(0)
   })
 })

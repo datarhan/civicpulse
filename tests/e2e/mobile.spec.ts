@@ -170,7 +170,9 @@ const ROUTES: Route[] = [
   { path: '/empleo', ready: /OFERTAS ABIERTAS \d+/ },
   // La ficha de una oferta: filas etiqueta/valor con la etiqueta en 190 px.
   { path: `/empleo/${OFERTA.id}`, ready: literal(OFERTA.titulo) },
-  { path: '/quejas', ready: /TOTAL QUEJAS \d+/ },
+  // Los contadores sólo salen a partir de MINIMO_QUEJAS_PARA_CIFRAS; por debajo,
+  // la frase de totales. Las dos son cifras del snapshot.
+  { path: '/quejas', ready: /TOTAL QUEJAS \d+|Hay (una queja publicada|\d+ quejas publicadas)/ },
   { path: '/quejas/dashboard', ready: /TOTAL QUEJAS \d+/ },
   // Not a data row but a data ANSWER: this sentence only renders once the
   // quejas snapshot has loaded and the id was absent from it.
@@ -802,8 +804,8 @@ const SIN_REJILLAS = new Set([
   '/about',
   // `/metodologia` salió de aquí el 22-10-2026: su «En breve» trae dos
   // rejillas (las preguntas y la tira del dato), y desde entonces el control
-  // de abajo mide que cada bloque quepa en su caja.
-  '/aviso-legal',
+  // de abajo mide que cada bloque quepa en su caja. `/aviso-legal` salió el
+  // 10-12-2026 por lo mismo: su recuadro de arriba es una rejilla.
   // La ficha de quien dejó el cargo: la baja con su fuente, la identidad y el
   // mandato, en bloques apilados. Ninguna rejilla.
   ...(CORREO_DE_QUIEN_LO_DEJO ? [`/cargos/${CORREO_DE_QUIEN_LO_DEJO.slug}`] : []),
