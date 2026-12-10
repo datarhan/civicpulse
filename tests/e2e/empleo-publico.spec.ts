@@ -86,6 +86,27 @@ test.describe('Empleo público (/empleo-publico)', () => {
     await expect(lista.locator('[data-plazo]:not([data-plazo="no-localizado"])')).toHaveCount(
       conPlazo.length,
     )
+    // La entradilla cuenta de los datos, no de una cifra escrita a mano.
+    await expect(lista).toContainText(
+      `lo hemos calculado en ${conPlazo.length} de los ${procesos.length} procesos`,
+    )
+    // Sin plazo, cada ficha dice el motivo que trae la instantánea.
+    for (const p of procesos.filter((x: { plazoSolicitudes: unknown }) => !x.plazoSolicitudes) as {
+      url: string
+      motivoSinPlazo?: string
+    }[])
+      await expect(lista.locator(`[data-plazo-de="${p.url}"]`)).toHaveAttribute(
+        'data-motivo',
+        p.motivoSinPlazo ?? 'sin-anuncio',
+      )
+    // Sin calendario del año: las dos cotas del último día, nunca uno solo.
+    const sinCal = conPlazo.find(
+      (p: { plazoSolicitudes: { hasta: string | null } }) => p.plazoSolicitudes.hasta === null,
+    )
+    if (sinCal)
+      await expect(lista.locator(`[data-plazo-de="${sinCal.url}"]`)).toContainText(
+        /entre el \d+ de \w+ de \d{4} y el \d+ de \w+ de \d{4}/,
+      )
     // Un plazo con último día: «del X al Y», y la fuente enlazada al boletín.
     const conHasta = conPlazo.find(
       (p: { plazoSolicitudes: { hasta: string | null } }) => p.plazoSolicitudes.hasta,

@@ -54,11 +54,6 @@ export default function PlazoSolicitudes({ plazo, motivo = null, hoy, de }) {
           fecha: fecha(plazo.fuente.fecha),
         }),
   )
-  const cotas = {
-    noAntes: fecha(plazo.hastaNoAntesDe),
-    noDespues: fecha(plazo.hastaNoDespuesDe),
-    anio: plazo.sinCalendario,
-  }
   const url = safeHref(plazo.fuente.url)
   const rotulo =
     estado === 'abierto'
@@ -102,8 +97,16 @@ export default function PlazoSolicitudes({ plazo, motivo = null, hoy, de }) {
             {' '}
             {art(
               estado === 'cerrado'
-                ? rellena(t('empleoPublico.plazo.sinCalendarioCerrado'), cotas)
-                : rellena(t('empleoPublico.plazo.sinCalendario'), cotas),
+                ? rellena(t('empleoPublico.plazo.sinCalendarioCerrado'), {
+                    noAntes: fecha(plazo.hastaNoAntesDe),
+                    noDespues: fecha(plazo.hastaNoDespuesDe),
+                    anio: plazo.sinCalendario,
+                  })
+                : rellena(t('empleoPublico.plazo.sinCalendario'), {
+                    noAntes: fecha(plazo.hastaNoAntesDe),
+                    noDespues: fecha(plazo.hastaNoDespuesDe),
+                    anio: plazo.sinCalendario,
+                  }),
             )}
           </>
         )}
