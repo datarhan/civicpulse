@@ -147,3 +147,23 @@ describe('la instantánea publicada cumple el contrato', () => {
     expect(snap.procesos.some((p) => p.plazoSolicitudes)).toBe(true)
   })
 })
+
+describe('esConvocatoriaEnElSumario: sólo Riba-roja de Túria', () => {
+  const seccion = 'II. Autoridades y personal. - B. Oposiciones y concursos'
+  it("Ribarroja del Turia sí; Riba-roja d'Ebre no", () => {
+    expect(
+      esConvocatoriaEnElSumario({
+        seccion,
+        titulo:
+          'Resolución del Ayuntamiento de Ribarroja del Turia (Valencia), referente a la convocatoria para proveer una plaza.',
+      }),
+    ).toBe(true)
+    expect(
+      esConvocatoriaEnElSumario({
+        seccion,
+        titulo:
+          "Resolución del Ayuntamiento de Riba-roja d'Ebre (Tarragona), referente a la convocatoria para proveer una plaza.",
+      }),
+    ).toBe(false)
+  })
+})

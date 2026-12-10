@@ -699,7 +699,9 @@ export function textoDePagina(html: string): string {
 export function esConvocatoriaEnElSumario(fila: { seccion: string; titulo: string }): boolean {
   return (
     /oposiciones y concursos/i.test(fila.seccion) &&
-    /Riba-?roja/i.test(fila.titulo) &&
+    /Riba-?r?roja|Ribarroja/i.test(fila.titulo) &&
+    // Riba-roja d'Ebre (Tarragona) es otro municipio, con su propio BOP.
+    !/Ebre|Tarragona/i.test(fila.titulo) &&
     /convocatoria/i.test(fila.titulo)
   )
 }
