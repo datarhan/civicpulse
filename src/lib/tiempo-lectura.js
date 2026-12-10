@@ -21,7 +21,9 @@ export const PALABRAS_POR_MINUTO = 200
 
 /** @param {string} texto */
 export function contarPalabras(texto) {
-  return (String(texto).match(/[\p{L}\p{N}]+(?:[.,'’\-/][\p{L}\p{N}]+)*/gu) ?? []).length
+  let n = 0
+  for (const _ of String(texto).matchAll(/[\p{L}\p{N}]+(?:[.,'’\-/][\p{L}\p{N}]+)*/gu)) n++
+  return n
 }
 
 /**
@@ -69,6 +71,6 @@ export function palabrasDe(raiz) {
   const doc = raiz.ownerDocument
   const paseo = doc.createTreeWalker(copia, 4 /* NodeFilter.SHOW_TEXT */)
   const trozos = []
-  for (let n = paseo.nextNode(); n; n = paseo.nextNode()) trozos.push(n.nodeValue ?? '')
+  for (let n = paseo.nextNode(); n; n = paseo.nextNode()) trozos.push(/** @type {Text} */ (n).data)
   return contarPalabras(trozos.join(' '))
 }
