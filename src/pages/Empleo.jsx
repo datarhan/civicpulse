@@ -8,7 +8,8 @@ import DivisorLecturas from '../components/DivisorLecturas'
 import { SeccionExperta } from '../components/Lecturas'
 import { useEmpleo, deadlineInfo, effectiveStatus } from '../hooks/useEmpleo'
 import {
-  EMPTY_FILTERS,
+  DEFAULT_FILTERS,
+  cambiarFiltros,
   PER_PAGE,
   matchesFilters,
   computeEmpleoStats,
@@ -354,7 +355,7 @@ function Pager({ page, totalPages, onPage, t }) {
 export default function Empleo() {
   const t = useT()
   const { loading, error, data } = useEmpleo()
-  const [filters, setFilters] = useState(EMPTY_FILTERS)
+  const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [sortBy, setSortBy] = useState('deadline')
   const [page, setPage] = useState(1)
 
@@ -375,7 +376,7 @@ export default function Empleo() {
   const pageData = paginate(filtered, page, PER_PAGE)
 
   const patch = (p) => {
-    setFilters((f) => ({ ...f, ...p }))
+    setFilters((f) => cambiarFiltros(f, p))
     setPage(1)
   }
   const changeSort = (v) => {
@@ -383,7 +384,7 @@ export default function Empleo() {
     setPage(1)
   }
   const clear = () => {
-    setFilters(EMPTY_FILTERS)
+    setFilters(DEFAULT_FILTERS)
     setSortBy('deadline')
     setPage(1)
   }

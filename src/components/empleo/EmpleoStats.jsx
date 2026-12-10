@@ -154,6 +154,10 @@ export default function EmpleoStats({ stats, t, totalAll, offers }) {
           }
         />
         <Kpi label={t('empleo.kpi.positions')} value={stats.positions} tone="civic" />
+        {/* Con «Solo Riba-roja» puesto —y viene puesto— dice «100 %». Se
+            queda: es el «recuento de arriba» al que remite el puente del
+            gráfico «Dónde», y sin ella esa frase señalaría una casilla que no
+            está. */}
         <Kpi
           label={t('empleo.kpi.inRiba')}
           value={stats.inRibaRoja}

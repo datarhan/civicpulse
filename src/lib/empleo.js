@@ -21,6 +21,42 @@ export const EMPTY_FILTERS = {
   closing: 'all',
 }
 
+/**
+ * Lo que ve quien llega a /empleo: sólo las ofertas para trabajar en
+ * Riba-roja. Quien busca trabajo aquí viene a por lo de aquí; el resto de la
+ * comarca está a un clic, con el interruptor a la vista (auditoría de las dos
+ * lecturas, §20). «Limpiar filtros» vuelve a esto, no a `EMPTY_FILTERS`.
+ * @type {EmpleoFilters}
+ */
+export const DEFAULT_FILTERS = { ...EMPTY_FILTERS, ribaOnly: true }
+
+/**
+ * ¿Ha tocado el lector algún filtro? Compara con el estado de llegada, no con
+ * el vacío: si no, «Limpiar filtros» saldría siempre, nada más entrar.
+ * @param {EmpleoFilters} f
+ */
+export function filtrosTocados(f) {
+  return /** @type {(keyof EmpleoFilters)[]} */ (Object.keys(DEFAULT_FILTERS)).some(
+    (k) => f[k] !== DEFAULT_FILTERS[k],
+  )
+}
+
+/**
+ * Aplica un cambio de filtro. «Solo Riba-roja» y un municipio concreto se
+ * excluyen: con el interruptor puesto por defecto, elegir «Paterna» en el
+ * desplegable daría una lista vacía sin decir por qué. Elegir un municipio
+ * quita el interruptor, y poner el interruptor vacía el municipio.
+ * @param {EmpleoFilters} f
+ * @param {Partial<EmpleoFilters>} cambio
+ * @returns {EmpleoFilters}
+ */
+export function cambiarFiltros(f, cambio) {
+  const next = { ...f, ...cambio }
+  if (cambio.municipio) next.ribaOnly = false
+  if (cambio.ribaOnly) next.municipio = ''
+  return next
+}
+
 // Short, legible labels for the long portalemp contract-type strings.
 const CONTRACT_SHORT = {
   'CONTRATO INDEFINIDO': 'Indefinido',

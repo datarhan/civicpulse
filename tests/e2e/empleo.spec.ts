@@ -14,9 +14,12 @@ test.describe('Empleo (/empleo)', () => {
     await expect(page.getByText('Puestos ofertados').first()).toBeVisible()
     await expect(page.getByText('Tipo de contrato').first()).toBeVisible()
 
-    // Paginated list: at most a page of offers, and a working pager.
+    // Paginated list: at most a page of offers, and a working pager. Over the
+    // whole bag, not just Riba-roja's, so the pager does not hang on how many
+    // local offers the snapshot happens to hold.
     const offerRows = page.locator('a[href^="/empleo/"]')
     await expect(offerRows.first()).toBeVisible()
+    await page.getByRole('checkbox', { name: 'Solo Riba-roja' }).uncheck()
     expect(await offerRows.count()).toBeLessThanOrEqual(12)
     await expect(page.getByText(/Página 1 \/ \d+/)).toBeVisible()
     await page.getByRole('button', { name: /Siguiente/ }).click()
@@ -43,14 +46,30 @@ test.describe('Empleo (/empleo)', () => {
     const offerRows = page.locator('a[href^="/empleo/"]')
     await expect(offerRows.first()).toBeVisible()
 
-    // "Solo Riba-roja" toggle activates the clear-filters affordance.
-    await page.getByRole('checkbox').check()
-    await expect(page.getByRole('button', { name: /Limpiar filtros/ })).toBeVisible()
+    // "Solo Riba-roja" arrives on, and arriving is not "a filter applied".
+    const soloRiba = page.getByRole('checkbox', { name: 'Solo Riba-roja' })
+    await expect(soloRiba).toBeChecked()
+    await expect(page.getByRole('button', { name: /Limpiar filtros/ })).toHaveCount(0)
+    const soloRibaCount = await page
+      .getByText(/^\d+ ofertas?$/)
+      .first()
+      .textContent()
 
-    // A dimension dropdown (Municipio) is applied, then cleared.
+    // Turning it off widens the list and offers to restore the default.
+    await soloRiba.uncheck()
+    await expect(page.getByRole('button', { name: /Limpiar filtros/ })).toBeVisible()
+    await expect(page.getByText(/^\d+ ofertas?$/).first()).not.toHaveText(soloRibaCount!)
+
+    // Picking a municipio switches the toggle off rather than emptying the
+    // list; clearing restores the arrival state, toggle on.
+    await page.getByRole('button', { name: /Limpiar filtros/ }).click()
+    await expect(soloRiba).toBeChecked()
     await page.getByLabel('Municipio').selectOption({ index: 1 })
+    await expect(soloRiba).not.toBeChecked()
+    await expect(offerRows.first()).toBeVisible()
     await page.getByRole('button', { name: /Limpiar filtros/ }).click()
     await expect(page.getByRole('button', { name: /Limpiar filtros/ })).toHaveCount(0)
+    await expect(soloRiba).toBeChecked()
 
     // Text search shows the honest empty state, then is cleared.
     await page.getByRole('searchbox').fill('zzz-no-match-xyz')
