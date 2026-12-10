@@ -1,0 +1,358 @@
+/**
+ * Contrato del plazo de solicitudes de los procesos selectivos (4a.6).
+ *
+ * Las fixtures son descargas reales: el XML de dos convocatorias del BOE
+ * (sección II.B) y el PDF del BOP núm. 141 de 25-7-2025 que enlaza la página
+ * de la bolsa de ayudante de auditorio. El plazo no lo publica nadie como
+ * «abierto» o «cerrado»: se publica una fecha y una regla literal («veinte días
+ * naturales a contar desde el siguiente al de la publicación…»), y la cuenta la
+ * hace este módulo con el calendario de días inhábiles de la sede.
+ */
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { createRequire } from 'node:module'
+import { describe, it, expect, beforeAll } from 'vitest'
+import {
+  UNIDADES_PLAZO,
+  BOLETINES,
+  TECHO_SIN_REGLA,
+  parseAnuncioBoe,
+  parseAnuncioBop,
+  leeReglaDelPlazo,
+  citasDelBop,
+  cuentaDelPlazo,
+  exigeTechoSinRegla,
+  casaPlazos,
+  type AnuncioBoe,
+  type AnuncioBop,
+} from '../src/scraper/plazo-solicitudes'
+import { FESTIVOS_DE_LA_SEDE } from '../src/scraper/queja-router'
+
+const FIX = join(__dirname, 'fixtures')
+const boe16060 = () =>
+  parseAnuncioBoe(readFileSync(join(FIX, 'boe_BOE-A-2026-16060_2026-07-23.xml'), 'utf8'))
+const boe15077 = () =>
+  parseAnuncioBoe(readFileSync(join(FIX, 'boe_BOE-A-2026-15077_2026-07-10.xml'), 'utf8'))
+
+// El texto del PDF se saca como en producción: con pdf-parse.
+let textoBop141 = ''
+beforeAll(async () => {
+  const pdf = createRequire(import.meta.url)('pdf-parse') as (
+    b: Buffer,
+  ) => Promise<{ text: string }>
+  textoBop141 = (await pdf(readFileSync(join(FIX, 'bop_141_2025-07-25.pdf')))).text
+})
+
+describe('BOE — anuncio de convocatoria (sección II.B)', () => {
+  it('BOE-A-2026-16060: fecha, regla literal y BOP de las bases', () => {
+    const a = boe16060()
+    expect(a.id).toBe('BOE-A-2026-16060')
+    expect(a.fechaPublicacion).toBe('2026-07-23')
+    expect(a.seccion).toBe('II.B')
+    expect(a.url).toBe('https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16060')
+    expect(a.titulo).toMatch(/^Resolución de 17 de julio de 2026, del Ayuntamiento de Riba-roja/)
+    expect(a.regla).toEqual({
+      dias: 20,
+      unidad: 'naturales',
+      boletin: 'boe',
+      literal:
+        'El plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación de esta resolución en el «Boletín Oficial del Estado».',
+    })
+    expect(a.basesBop).toEqual({ numero: 135, fecha: '2026-07-17' })
+  })
+
+  it('BOE-A-2026-15077: cuatro plazas, una regla, el BOP núm. 123', () => {
+    const a = boe15077()
+    expect(a.fechaPublicacion).toBe('2026-07-10')
+    expect(a.regla?.dias).toBe(20)
+    expect(a.regla?.unidad).toBe('naturales')
+    expect(a.regla?.boletin).toBe('boe')
+    expect(a.basesBop).toEqual({ numero: 123, fecha: '2026-07-01' })
+  })
+
+  it('las unidades salen del enum exportado, no de una copia', () => {
+    for (const a of [boe16060(), boe15077()]) {
+      expect(UNIDADES_PLAZO).toContain(a.regla!.unidad)
+      expect(BOLETINES).toContain(a.regla!.boletin)
+    }
+  })
+})
+
+describe('BOP de València — el anuncio enlazado desde la página del proceso', () => {
+  it('BOP núm. 141, 25-7-2025: número, fecha, registro y regla en días hábiles', () => {
+    const a = parseAnuncioBop(textoBop141)
+    expect(a).not.toBeNull()
+    expect(a!.numero).toBe(141)
+    expect(a!.fecha).toBe('2025-07-25')
+    expect(a!.registro).toBe('2025/08757')
+    expect(a!.url).toBe('https://bop.dival.es/bop/downloads?anuncioNumReg=2025%2F08757')
+    expect(a!.regla).toMatchObject({ dias: 10, unidad: 'habiles', boletin: 'bop-valencia' })
+    expect(a!.regla!.literal).toMatch(
+      /durante el plazo de 10 días hábiles, contados a partir del siguiente al de la publicación del anuncio de la convocatoria en el Boletín Oficial de la Provincia de Valencia\.$/,
+    )
+  })
+
+  it('un texto que no es un anuncio del BOP de Riba-roja no es un anuncio', () => {
+    expect(parseAnuncioBop('ANUNCIO\nEl plazo de presentación de instancias será de 20 días')).toBe(
+      null,
+    )
+  })
+})
+
+describe('la regla literal', () => {
+  it('en valenciano (BOP núm. 218 de 13-11-2025, literal)', () => {
+    const r = leeReglaDelPlazo(
+      "Les sol·licituds per a prendre part en el procés selectiu es dirigiran a l'Alcalde-president de la Corporació, segons el model de sol·licitud de la present convocatòria (Annex lI), i es presentaran en el Registre General d'entrada de l'Ajuntament o en qualsevol de les formes establides en l'article 16.4 de la Llei 39/2015, d'1 d'octubre, del Procediment Administratiu Comú de les Administracions Públiques, durant el termini de 10 dies hàbils, comptats a partir del següent al de la publicació de l'anunci de la convocatòria en el Butlletí Oficial de la Província de València.",
+    )
+    expect(r).toMatchObject({ dias: 10, unidad: 'habiles', boletin: 'bop-valencia' })
+  })
+
+  it('remite al BOE aunque la frase esté en la página municipal (4 plazas de Conserje)', () => {
+    const r = leeReglaDelPlazo(
+      'Las Instancias para participar en este proceso se presentaran durante el plazo de 10 días hábiles, contados a partir del siguiente al de la publicación del anuncio de la convocatoria en el Boletín Oficial del Estado .',
+    )
+    expect(r).toMatchObject({ dias: 10, unidad: 'habiles', boletin: 'boe' })
+  })
+
+  it('un plazo de subsanación o de méritos no es el de solicitudes', () => {
+    expect(
+      leeReglaDelPlazo(
+        'Se concede un plazo de diez días hábiles, contados a partir del siguiente al de la publicación en el Boletín Oficial de la Provincia, para la subsanación de las solicitudes.',
+      ),
+    ).toBeNull()
+    expect(
+      leeReglaDelPlazo(
+        'Las personas aspirantes presentarán la documentación acreditativa de los méritos en el plazo de 5 días hábiles contados a partir del día siguiente al de la publicación de este anuncio en la pagina web de este Ayuntamiento.',
+      ),
+    ).toBeNull()
+  })
+
+  it('sin boletín de referencia no hay regla: «desde la publicación» en la web no se cuenta', () => {
+    expect(
+      leeReglaDelPlazo(
+        'El plazo de presentación de instancias será de 20 días naturales, contados a partir del día siguiente de la publicación del presente anuncio.',
+      ),
+    ).toBeNull()
+  })
+
+  it('dos frases que dicen plazos distintos: no se elige una', () => {
+    expect(
+      leeReglaDelPlazo(
+        'El plazo de presentación de solicitudes será de veinte días naturales a contar desde el siguiente al de la publicación en el «Boletín Oficial del Estado». El plazo de presentación de solicitudes será de diez días hábiles a contar desde el siguiente al de la publicación en el «Boletín Oficial del Estado».',
+      ),
+    ).toBeNull()
+  })
+})
+
+describe('las citas del BOP en los documentos del proceso', () => {
+  // Frases copiadas de los PDF que enlazan las páginas de los procesos.
+  it('lee las formas que usa el Ayuntamiento', () => {
+    expect(
+      citasDelBop(
+        'publicadas en el Boletín Oficial de la Provincia de Valencia n.º 135, de fecha 17 de julio de 2026. Tras la publicación',
+      ),
+    ).toEqual([{ numero: 135, fecha: '2026-07-17' }])
+    expect(
+      citasDelBop(
+        'Boletín Oficial de la Provincia de Valencia n.º40 , de fecha 27 de febrero de 2026.',
+      ),
+    ).toEqual([{ numero: 40, fecha: '2026-02-27' }])
+    expect(
+      citasDelBop('BOP de Valencia, nº 36, de fecha 23 de febrero de 2026, y del cual'),
+    ).toEqual([{ numero: 36, fecha: '2026-02-23' }])
+    expect(citasDelBop('BOP nº 250 de 30 de diciembre de 2022. BASE 5ª')).toEqual([
+      { numero: 250, fecha: '2022-12-30' },
+    ])
+  })
+
+  it('una cita rota no se completa, y el BOE no es el BOP', () => {
+    expect(citasDelBop('BOP de Valencia número , de fecha 31 de 14 de febrero de 2023.')).toEqual(
+      [],
+    )
+    expect(
+      citasDelBop('Boletín Oficial de la Provincia nº 31, de fecha 14 de febrero de,'),
+    ).toEqual([])
+    expect(citasDelBop('BOE nº 153 de 28 de junio de 2021.')).toEqual([])
+  })
+
+  it('una fecha imposible no es una cita', () => {
+    expect(citasDelBop('BOP nº 12 de 31 de febrero de 2026.')).toEqual([])
+  })
+})
+
+describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)', () => {
+  it('BOE-A-2026-16060: veinte naturales, del 24-07 al 12-08-2026', () => {
+    const a = boe16060()
+    expect(cuentaDelPlazo(a.fechaPublicacion, a.regla!)).toEqual({
+      cuenta: 'calculada',
+      desde: '2026-07-24',
+      hasta: '2026-08-12',
+    })
+  })
+
+  it('BOE-A-2026-15077: del 11-07 al 30-07-2026', () => {
+    const a = boe15077()
+    expect(cuentaDelPlazo(a.fechaPublicacion, a.regla!)).toMatchObject({
+      desde: '2026-07-11',
+      hasta: '2026-07-30',
+    })
+  })
+
+  it('naturales que acaban en festivo se prorrogan al primer hábil (9-10 → 13-10-2026)', () => {
+    // 19-09 + 20 = viernes 9-10 (Día de la Comunitat Valenciana); sábado,
+    // domingo y el lunes 12-10 (Fiesta Nacional) son inhábiles.
+    expect(
+      cuentaDelPlazo('2026-09-19', { dias: 20, unidad: 'naturales', boletin: 'boe', literal: '' }),
+    ).toEqual({ cuenta: 'calculada', desde: '2026-09-20', hasta: '2026-10-13' })
+  })
+
+  it('naturales que acaban en sábado pasan al lunes', () => {
+    // 1-07-2026 + 10 = sábado 11-07 → lunes 13-07.
+    expect(
+      cuentaDelPlazo('2026-07-01', { dias: 10, unidad: 'naturales', boletin: 'boe', literal: '' }),
+    ).toMatchObject({ hasta: '2026-07-13' })
+  })
+
+  it('hábiles: se saltan sábados, domingos y festivos (el 8-12-2026)', () => {
+    expect(
+      cuentaDelPlazo('2026-12-03', {
+        dias: 10,
+        unidad: 'habiles',
+        boletin: 'bop-valencia',
+        literal: '',
+      }),
+    ).toEqual({ cuenta: 'calculada', desde: '2026-12-04', hasta: '2026-12-18' })
+  })
+
+  it('sin el calendario del año no hay último día, sólo una cota que no adelanta', () => {
+    // 2027 no está en FESTIVOS_DE_LA_SEDE: el DOGV no ha publicado las fiestas
+    // locales. Diez hábiles desde el 21-12-2026 entran en 2027.
+    expect(FESTIVOS_DE_LA_SEDE[2027]).toBeUndefined()
+    expect(
+      cuentaDelPlazo('2026-12-20', {
+        dias: 10,
+        unidad: 'habiles',
+        boletin: 'bop-valencia',
+        literal: '',
+      }),
+    ).toEqual({
+      cuenta: 'sin-calendario',
+      desde: '2026-12-21',
+      anio: 2027,
+      hastaNoAntesDe: '2027-01-04',
+    })
+    // Naturales que acaban en un día laborable de 2027: tampoco se sabe.
+    expect(
+      cuentaDelPlazo('2026-12-20', { dias: 20, unidad: 'naturales', boletin: 'boe', literal: '' }),
+    ).toEqual({
+      cuenta: 'sin-calendario',
+      desde: '2026-12-21',
+      anio: 2027,
+      hastaNoAntesDe: '2027-01-11',
+    })
+  })
+
+  it('el BOP núm. 141 de 2025 cae en un año sin calendario: no se supone', () => {
+    const a = parseAnuncioBop(textoBop141)!
+    expect(cuentaDelPlazo(a.fecha, a.regla!)).toEqual({
+      cuenta: 'sin-calendario',
+      desde: '2025-07-26',
+      anio: 2025,
+      hastaNoAntesDe: '2025-08-08',
+    })
+  })
+})
+
+describe('techo de «sin regla»', () => {
+  it('las fixtures reales tienen regla todas', () => {
+    expect(() => exigeTechoSinRegla([boe16060(), boe15077()])).not.toThrow()
+  })
+
+  it('si demasiados anuncios salen sin regla, el parser se ha quedado ciego: falla', () => {
+    const sinRegla = { ...boe16060(), regla: null }
+    const n = Math.ceil(1 / TECHO_SIN_REGLA) + 1
+    expect(() => exigeTechoSinRegla(Array(n).fill(sinRegla))).toThrow(/sin regla/)
+    expect(TECHO_SIN_REGLA).toBeGreaterThan(0)
+    expect(TECHO_SIN_REGLA).toBeLessThan(0.5)
+  })
+})
+
+describe('casar plazos con procesos (por número y fecha del BOP de las bases)', () => {
+  const adm = {
+    id: 'administrativo',
+    citasBop: [{ numero: 135, fecha: '2026-07-17' }],
+    anunciosBop: [],
+  }
+  const tec = { id: 'tecnicos', citasBop: [{ numero: 123, fecha: '2026-07-01' }], anunciosBop: [] }
+
+  it('cada BOE va al proceso que cita su BOP de bases', () => {
+    const r = casaPlazos([adm, tec], [boe16060(), boe15077()])
+    expect(r.get('administrativo')?.plazo).toMatchObject({
+      desde: '2026-07-24',
+      hasta: '2026-08-12',
+      regla: boe16060().regla!.literal,
+      fuente: {
+        boletin: 'boe',
+        id: 'BOE-A-2026-16060',
+        fecha: '2026-07-23',
+        url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-16060',
+      },
+    })
+    expect(r.get('tecnicos')?.plazo?.hasta).toBe('2026-07-30')
+  })
+
+  it('el mismo número con otra fecha no casa', () => {
+    const otro = { ...adm, citasBop: [{ numero: 135, fecha: '2025-07-17' }] }
+    expect(casaPlazos([otro], [boe16060()]).get('administrativo')).toEqual({
+      plazo: null,
+      motivo: 'sin-anuncio',
+    })
+  })
+
+  it('dos procesos que citan el mismo BOP: ninguno se lo queda', () => {
+    const r = casaPlazos(
+      [adm, { ...tec, citasBop: [...tec.citasBop, ...adm.citasBop] }],
+      [boe16060()],
+    )
+    expect(r.get('administrativo')).toEqual({ plazo: null, motivo: 'ambiguo' })
+  })
+
+  it('el BOP enlazado por la página da su plazo si su regla remite al propio BOP', async () => {
+    const bop = parseAnuncioBop(textoBop141) as AnuncioBop
+    const r = casaPlazos([{ id: 'auditorio', citasBop: [], anunciosBop: [bop] }], [])
+    expect(r.get('auditorio')?.plazo).toMatchObject({
+      desde: '2025-07-26',
+      hasta: null,
+      sinCalendario: 2025,
+      hastaNoAntesDe: '2025-08-08',
+      fuente: { boletin: 'bop-valencia', id: '2025/08757', numero: 141, fecha: '2025-07-25' },
+    })
+  })
+
+  it('un BOP cuya regla remite al BOE no da plazo por sí mismo', () => {
+    const bop: AnuncioBop = {
+      ...(parseAnuncioBop(textoBop141) as AnuncioBop),
+      regla: { dias: 20, unidad: 'naturales', boletin: 'boe', literal: 'x' },
+    }
+    expect(casaPlazos([{ id: 'p', citasBop: [], anunciosBop: [bop] }], []).get('p')).toEqual({
+      plazo: null,
+      motivo: 'sin-anuncio',
+    })
+  })
+
+  it('dos plazos distintos para el mismo proceso: no se elige uno', () => {
+    const doble = { ...adm, citasBop: [...adm.citasBop, ...tec.citasBop] }
+    expect(casaPlazos([doble], [boe16060(), boe15077()]).get('administrativo')).toEqual({
+      plazo: null,
+      motivo: 'varios-plazos',
+    })
+  })
+
+  it('un BOE sin regla no da plazo', () => {
+    const sin: AnuncioBoe = { ...boe16060(), regla: null }
+    expect(casaPlazos([adm], [sin]).get('administrativo')).toEqual({
+      plazo: null,
+      motivo: 'sin-regla',
+    })
+  })
+})
