@@ -30,6 +30,7 @@ import { MemoryRouter } from 'react-router-dom'
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 import { rellena } from '../../src/lib/formatters'
+import { MINIMO_QUEJAS_PARA_CIFRAS } from '../../src/lib/quejas-minimo'
 import Quejas from '../../src/pages/Quejas'
 import QuejasDashboard from '../../src/pages/QuejasDashboard'
 import LaboratorioPrensa from '../../src/pages/LaboratorioPrensa'
@@ -146,6 +147,11 @@ const QUEJAS = listado([
     registered_at: '2026-08-20T10:00:00.000Z',
   }),
 ])
+const QUEJAS_PARA_CIFRAS = listado(
+  Array.from({ length: MINIMO_QUEJAS_PARA_CIFRAS }, (_, i) =>
+    QUEJA(`Q-MIN${String(i).padStart(5, '0')}`, {}),
+  ),
+)
 const VACIO = { generatedAt: '2026-11-08T07:00:00.000Z' }
 const INSTITUCIONES = {
   '/data/sindic.json': { ...VACIO, items: [] },
@@ -258,13 +264,23 @@ afterEach(() => {
  */
 const PAGINAS = [
   {
-    nombre: '/quejas, con quejas',
+    // Con el mínimo justo, para que pinte los contadores y los repartos.
+    nombre: '/quejas, con quejas para las cifras',
     Pagina: Quejas,
-    datos: { ...QUEJAS_DATOS(QUEJAS), ...INSTITUCIONES, ...MAPA },
+    datos: { ...QUEJAS_DATOS(QUEJAS_PARA_CIFRAS), ...INSTITUCIONES, ...MAPA },
     pares: [
       'quejas.cifras.total',
       'quejas.cifras.pendientes.sub',
       'quejas.categorias.titulo',
+      'quejas.barrios.titulo',
+    ],
+  },
+  {
+    // Dos, por debajo del mínimo: la frase de totales en lugar de las cifras.
+    nombre: '/quejas, con quejas',
+    Pagina: Quejas,
+    datos: { ...QUEJAS_DATOS(QUEJAS), ...INSTITUCIONES, ...MAPA },
+    pares: [
       'quejas.recientes.titulo',
       'quejas.sindic.eyebrow',
       'quejas.sindic.titulo',
@@ -532,4 +548,85 @@ describe('/quejas · una de cada: el singular; con dos, el plural', () => {
           expect(texto, `${fila[0]}: sale la otra variante`).not.toMatch(entero(otra(fila)[0]))
       })
     }
+})
+
+// ─── Por debajo del mínimo: una frase, no seis cifras ─────────────────────────
+
+/**
+ * Con menos de `MINIMO_QUEJAS_PARA_CIFRAS` quejas, el panel no pinta sus cuatro
+ * contadores ni sus dos repartos, sino una frase con los totales. Se monta con
+ * una, con dos (una registrada) y con el mínimo justo, en las dos lenguas, y se
+ * busca la frase entera, rellena como la rellena la página.
+ */
+describe('/quejas · el mínimo de quejas para las cifras', () => {
+  const REGISTRADA = {
+    status: 'registrada',
+    registro_entry_number: '2026-RE-0847',
+    registered_at: '2026-08-20T10:00:00.000Z',
+  }
+  const frase = (tabla, publicadas, registradas, clavePub, claveReg) =>
+    rellena(tabla['quejas.pocas.frase'], {
+      publicadas: rellena(tabla[clavePub], { n: publicadas }),
+      registradas: rellena(tabla[claveReg], { n: registradas }),
+      min: MINIMO_QUEJAS_PARA_CIFRAS,
+    })
+  const CASOS = [
+    {
+      nombre: 'una, sin registrar',
+      quejas: listado([QUEJA('Q-AAA11111', {})]),
+      claves: ['quejas.pocas.publicadas.una', 'quejas.pocas.registradas.ninguna'],
+      n: [1, 0],
+    },
+    {
+      nombre: 'dos, una registrada',
+      quejas: QUEJAS,
+      claves: ['quejas.pocas.publicadas', 'quejas.pocas.registradas.una'],
+      n: [2, 1],
+    },
+    {
+      nombre: 'tres, dos registradas',
+      quejas: listado([
+        QUEJA('Q-AAA11111', {}),
+        QUEJA('Q-BBB22222', REGISTRADA),
+        QUEJA('Q-CCC33333', REGISTRADA),
+      ]),
+      claves: ['quejas.pocas.publicadas', 'quejas.pocas.registradas'],
+      n: [3, 2],
+    },
+  ]
+
+  for (const { nombre, quejas, claves, n } of CASOS)
+    for (const idioma of ['es', 'ca']) {
+      it(`${nombre}, en ${idioma}: la frase, y ni contadores ni repartos`, async () => {
+        const { container } = pagina(Quejas, idioma, {
+          ...QUEJAS_DATOS(quejas),
+          ...INSTITUCIONES,
+          ...MAPA,
+        })
+        const tabla = CATALOGUE[idioma]
+        const esperada = frase(tabla, n[0], n[1], ...claves)
+        await waitFor(() =>
+          expect(container.querySelector('[data-quejas-pocas]')?.textContent).toBe(esperada),
+        )
+        const texto = leida(container)
+        for (const clave of [
+          'quejas.cifras.total',
+          'quejas.cifras.resueltas',
+          'quejas.categorias.titulo',
+          'quejas.barrios.titulo',
+        ])
+          expect(texto, `${clave} se pinta por debajo del mínimo`).not.toContain(tabla[clave])
+      })
+    }
+
+  it('con el mínimo justo, las cifras y no la frase', async () => {
+    const { container } = pagina(Quejas, 'es', {
+      ...QUEJAS_DATOS(QUEJAS_PARA_CIFRAS),
+      ...INSTITUCIONES,
+      ...MAPA,
+    })
+    await waitFor(() => expect(leida(container)).toContain(ES['quejas.cifras.total']))
+    expect(leida(container)).toContain(ES['quejas.barrios.titulo'])
+    expect(container.querySelector('[data-quejas-pocas]')).toBeNull()
+  })
 })

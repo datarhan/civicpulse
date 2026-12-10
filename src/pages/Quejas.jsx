@@ -31,6 +31,7 @@ import { DatosTecnicos } from '../components/Quejas/DatosTecnicos'
 import DivisorLecturas from '../components/DivisorLecturas'
 import { IndiceExperta } from '../components/IndiceSecciones'
 import { SeccionExperta } from '../components/Lecturas'
+import { MINIMO_QUEJAS_PARA_CIFRAS, hayQuejasParaCifras } from '../lib/quejas-minimo'
 
 const TELEGRAM_BOT_URL = 'https://t.me/munigraph_bot'
 
@@ -1072,6 +1073,45 @@ function StatCard({ label, value, tone = 'neutral', sub }) {
   )
 }
 
+/**
+ * Los totales en una frase, cuando hay menos quejas que el mínimo para los
+ * contadores (`MINIMO_QUEJAS_PARA_CIFRAS`). Registradas con el mismo criterio
+ * que los contadores (`registroUtilizable`).
+ */
+function FrasePocasQuejas({ publicadas, registradas }) {
+  const t = useT()
+  // Cada forma con su clave escrita aquí, donde se rellena: el guard del
+  // catálogo (tests/i18n-catalogue.test.ts) busca la clave junto a su relleno.
+  const textoPublicadas =
+    publicadas === 1
+      ? t('quejas.pocas.publicadas.una')
+      : rellena(t('quejas.pocas.publicadas'), { n: publicadas })
+  const textoRegistradas =
+    registradas === 0
+      ? t('quejas.pocas.registradas.ninguna')
+      : registradas === 1
+        ? t('quejas.pocas.registradas.una')
+        : rellena(t('quejas.pocas.registradas'), { n: registradas })
+  return (
+    <p
+      data-quejas-pocas={publicadas}
+      style={{
+        fontSize: 'var(--fs-body)',
+        color: 'var(--ink)',
+        lineHeight: 1.55,
+        margin: '0 0 12px',
+        maxWidth: 680,
+      }}
+    >
+      {rellena(t('quejas.pocas.frase'), {
+        publicadas: textoPublicadas,
+        registradas: textoRegistradas,
+        min: MINIMO_QUEJAS_PARA_CIFRAS,
+      })}
+    </p>
+  )
+}
+
 function DashboardView({ data }) {
   const t = useT()
   const etiqueta = useEtiquetasDeQueja()
@@ -1103,6 +1143,7 @@ function DashboardView({ data }) {
     { n: registradas },
   )
   const motivo = reloj.medible ? null : t(`quejas.reloj.${reloj.motivo}.corto`)
+  const conCifras = hayQuejasParaCifras(stats.total)
 
   const sortedCats = Object.entries(stats.byCategory || {})
     .sort((a, b) => b[1] - a[1])
@@ -1115,46 +1156,53 @@ function DashboardView({ data }) {
     <>
       <QuejasHeatmap />
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
-          gap: 12,
-          marginBottom: 18,
-        }}
-      >
-        <StatCard
-          label={t('quejas.cifras.total')}
-          value={stats.total}
-          sub={t('quejas.cifras.total.sub')}
-        />
-        <StatCard
-          label={t('quejas.cifras.resueltas')}
-          value={reloj.medible ? resueltas : '—'}
-          tone={reloj.medible ? 'ok' : 'ghost'}
-          sub={
-            reloj.medible
-              ? `${porcentajeLegible(resueltas, registradas)}% · ${sobreRegistradas}`
-              : motivo
-          }
-        />
-        <StatCard
-          label={t('quejas.cifras.pendientes')}
-          value={pendientes}
-          tone="civic"
-          sub={t('quejas.cifras.pendientes.sub')}
-        />
-        <StatCard
-          label={t('quejas.cifras.silencios')}
-          value={reloj.medible ? silencios : '—'}
-          tone={reloj.medible ? 'warn' : 'ghost'}
-          sub={
-            reloj.medible
-              ? rellena(t('quejas.cifras.silencios.sub'), { sobre: sobreRegistradas })
-              : motivo
-          }
-        />
-      </div>
+      {/* Por debajo del mínimo, una frase con los totales en lugar de los
+          cuatro contadores y los dos repartos: con una queja eran seis veces
+          la misma (lib/quejas-minimo.js dice por qué 10). */}
+      {conCifras ? (
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))',
+            gap: 12,
+            marginBottom: 18,
+          }}
+        >
+          <StatCard
+            label={t('quejas.cifras.total')}
+            value={stats.total}
+            sub={t('quejas.cifras.total.sub')}
+          />
+          <StatCard
+            label={t('quejas.cifras.resueltas')}
+            value={reloj.medible ? resueltas : '—'}
+            tone={reloj.medible ? 'ok' : 'ghost'}
+            sub={
+              reloj.medible
+                ? `${porcentajeLegible(resueltas, registradas)}% · ${sobreRegistradas}`
+                : motivo
+            }
+          />
+          <StatCard
+            label={t('quejas.cifras.pendientes')}
+            value={pendientes}
+            tone="civic"
+            sub={t('quejas.cifras.pendientes.sub')}
+          />
+          <StatCard
+            label={t('quejas.cifras.silencios')}
+            value={reloj.medible ? silencios : '—'}
+            tone={reloj.medible ? 'warn' : 'ghost'}
+            sub={
+              reloj.medible
+                ? rellena(t('quejas.cifras.silencios.sub'), { sobre: sobreRegistradas })
+                : motivo
+            }
+          />
+        </div>
+      ) : (
+        <FrasePocasQuejas publicadas={stats.total} registradas={registradas} />
+      )}
       {/* Lo que explica el «—» de ahí arriba, dicho donde se lee: el plazo no
           corre desde que la queja se publica, sino desde que entra en el
           registro del ayuntamiento. La primera versión de esta línea vivía
@@ -1172,106 +1220,113 @@ function DashboardView({ data }) {
 
       <QuejasSpendOverlap />
 
-      {/* El `min(…, 100%)` es para la columna que queda sola: sin él conservaba
-          sus 280 px en una caja de 272 (320 px de pantalla). */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
-          gap: 14,
-          marginBottom: 18,
-        }}
-      >
-        <Card>
-          <SectionHead
-            eyebrow={t('quejas.categorias.eyebrow')}
-            title={t('quejas.categorias.titulo')}
-          />
-          <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {sortedCats.length === 0 && (
-              <div style={{ fontSize: 'var(--fs-meta)', color: 'var(--ink50)' }}>—</div>
-            )}
-            {sortedCats.map(([cat, n]) => (
-              <div key={cat} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ flex: 1, fontSize: 'var(--fs-aux)' }}>
-                  {etiqueta.categoria(cat)}
-                </span>
-                <span
-                  className="mono"
-                  style={{
-                    fontSize: 'var(--fs-meta)',
-                    color: 'var(--ink50)',
-                    minWidth: 24,
-                    textAlign: 'right',
-                  }}
-                >
-                  {n}
-                </span>
-                <div
-                  style={{
-                    width: 80,
-                    height: 6,
-                    background: 'var(--border2)',
-                    borderRadius: 'var(--r-pill)',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${Math.min(100, (n / Math.max(...sortedCats.map((c) => c[1]))) * 100)}%`,
-                      height: '100%',
-                      background: 'var(--civic)',
-                    }}
-                  />
-                </div>
+      {conCifras && (
+        <>
+          {/* El `min(…, 100%)` es para la columna que queda sola: sin él conservaba
+              sus 280 px en una caja de 272 (320 px de pantalla). */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
+              gap: 14,
+              marginBottom: 18,
+            }}
+          >
+            <Card>
+              <SectionHead
+                eyebrow={t('quejas.categorias.eyebrow')}
+                title={t('quejas.categorias.titulo')}
+              />
+              <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {sortedCats.length === 0 && (
+                  <div style={{ fontSize: 'var(--fs-meta)', color: 'var(--ink50)' }}>—</div>
+                )}
+                {sortedCats.map(([cat, n]) => (
+                  <div key={cat} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ flex: 1, fontSize: 'var(--fs-aux)' }}>
+                      {etiqueta.categoria(cat)}
+                    </span>
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: 'var(--fs-meta)',
+                        color: 'var(--ink50)',
+                        minWidth: 24,
+                        textAlign: 'right',
+                      }}
+                    >
+                      {n}
+                    </span>
+                    <div
+                      style={{
+                        width: 80,
+                        height: 6,
+                        background: 'var(--border2)',
+                        borderRadius: 'var(--r-pill)',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: `${Math.min(100, (n / Math.max(...sortedCats.map((c) => c[1]))) * 100)}%`,
+                          height: '100%',
+                          background: 'var(--civic)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </Card>
-        <Card>
-          <SectionHead eyebrow={t('quejas.barrios.eyebrow')} title={t('quejas.barrios.titulo')} />
-          <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
-            {sortedNeigh.length === 0 && (
-              <div style={{ fontSize: 'var(--fs-meta)', color: 'var(--ink50)' }}>—</div>
-            )}
-            {sortedNeigh.map(([slug, n]) => (
-              <div key={slug} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <span style={{ flex: 1, fontSize: 'var(--fs-aux)' }}>
-                  {nombreDeBarrio(slug, barrios)}
-                </span>
-                <span
-                  className="mono"
-                  style={{
-                    fontSize: 'var(--fs-meta)',
-                    color: 'var(--ink50)',
-                    minWidth: 24,
-                    textAlign: 'right',
-                  }}
-                >
-                  {n}
-                </span>
-                <div
-                  style={{
-                    width: 80,
-                    height: 6,
-                    background: 'var(--border2)',
-                    borderRadius: 'var(--r-pill)',
-                    overflow: 'hidden',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${Math.min(100, (n / Math.max(...sortedNeigh.map((c) => c[1]))) * 100)}%`,
-                      height: '100%',
-                      background: 'var(--ok)',
-                    }}
-                  />
-                </div>
+            </Card>
+            <Card>
+              <SectionHead
+                eyebrow={t('quejas.barrios.eyebrow')}
+                title={t('quejas.barrios.titulo')}
+              />
+              <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {sortedNeigh.length === 0 && (
+                  <div style={{ fontSize: 'var(--fs-meta)', color: 'var(--ink50)' }}>—</div>
+                )}
+                {sortedNeigh.map(([slug, n]) => (
+                  <div key={slug} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <span style={{ flex: 1, fontSize: 'var(--fs-aux)' }}>
+                      {nombreDeBarrio(slug, barrios)}
+                    </span>
+                    <span
+                      className="mono"
+                      style={{
+                        fontSize: 'var(--fs-meta)',
+                        color: 'var(--ink50)',
+                        minWidth: 24,
+                        textAlign: 'right',
+                      }}
+                    >
+                      {n}
+                    </span>
+                    <div
+                      style={{
+                        width: 80,
+                        height: 6,
+                        background: 'var(--border2)',
+                        borderRadius: 'var(--r-pill)',
+                        overflow: 'hidden',
+                      }}
+                    >
+                      <div
+                        style={{
+                          width: `${Math.min(100, (n / Math.max(...sortedNeigh.map((c) => c[1]))) * 100)}%`,
+                          height: '100%',
+                          background: 'var(--ok)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
+            </Card>
           </div>
-        </Card>
-      </div>
+        </>
+      )}
 
       <Card>
         <SectionHead eyebrow={t('quejas.recientes.eyebrow')} title={t('quejas.recientes.titulo')} />
