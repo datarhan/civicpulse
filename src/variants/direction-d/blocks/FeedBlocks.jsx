@@ -73,8 +73,11 @@ export function EmpleoBlockD() {
           </div>
         )
       })}
+      {/* «Todas»: el avance de arriba no filtra por municipio, y /empleo llega
+          con «Solo Riba-roja» puesto. Sin `?todas=1` el enlace prometía todas
+          y abría 33 de 44, quizá sin la oferta de Paterna de arriba. */}
       <Link
-        to="/empleo"
+        to="/empleo?todas=1"
         style={{
           display: 'inline-block',
           marginTop: 6,

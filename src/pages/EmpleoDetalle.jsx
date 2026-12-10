@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { Card, Pill, SectionHead, ExtLink } from '../components/Primitives'
 import DataAsOf from '../components/DataAsOf'
 import { useEmpleo, deadlineInfo, effectiveStatus } from '../hooks/useEmpleo'
@@ -79,6 +79,7 @@ function FieldRow({ label, value }) {
 export default function EmpleoDetalle() {
   const t = useT()
   const { id } = useParams()
+  const location = useLocation()
   const { loading, error, data } = useEmpleo()
   const offer = useMemo(() => (data?.items ?? []).find((o) => o.id === id) || null, [data, id])
   useDocumentTitle(offer?.titulo)
@@ -126,6 +127,11 @@ export default function EmpleoDetalle() {
 
   const d = offer.detail
   const info = deadlineInfo(offer.deadline)
+  // La lista la deja en el estado de navegación: con «Solo Riba-roja» quitado
+  // es `/empleo?todas=1`, y volver a `/empleo` a secas la filtraría otra vez.
+  // Sólo se acepta una ruta de /empleo.
+  const desde = location.state?.volver
+  const volver = typeof desde === 'string' && /^\/empleo(\?|$)/.test(desde) ? desde : '/empleo'
   const estado = effectiveStatus(offer)
   const lugar = [d?.municipio, d?.provincia].filter(Boolean).join(', ')
 
@@ -135,7 +141,7 @@ export default function EmpleoDetalle() {
         style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}
       >
         <Link
-          to="/empleo"
+          to={volver}
           style={{ fontSize: 'var(--fs-aux)', color: 'var(--civic)', textDecoration: 'none' }}
         >
           ← {t('empleo.back')}
