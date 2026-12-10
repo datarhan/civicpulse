@@ -1712,6 +1712,13 @@ body.cp-kiosk .cp-live-container {
 .cp-definicion-suelta {
   margin: 6px 0 10px;
 }
+/* Un término del glosario en la prosa de un reportaje (`TerminoEnLinea`): la
+   definición se abre dentro del párrafo, en su propia línea y a todo su ancho,
+   y el texto sigue debajo. Es un `<span>` porque un `<div>` no cabe en un `<p>`. */
+.cp-definicion-en-linea {
+  margin: 8px 0;
+  line-height: 1.5;
+}
 /* Dentro de una píldora, el fondo del término abierto puede ser el de la
    píldora («Resolutiva» es `civic`): el estado abierto se marca con un borde. */
 .cp-parte-del-punto .cp-termino[aria-expanded='true'] {
@@ -2739,6 +2746,26 @@ main:focus:not(:focus-visible) {
 }
 .cp-rj-card:hover .cp-rj-enlace,
 .cp-rj-card:focus-within .cp-rj-enlace {
+  color: var(--civic-ink);
+}
+/* La primera clave de la pieza en su ficha (`Reportajes.jsx`): una frase del
+   hallazgo bajo el subtítulo, con su rótulo encima. El filete petróleo la
+   separa del subtítulo, que es de qué va la pieza y no lo que encontró. */
+.cp-rj-clave {
+  margin: 0 0 14px;
+  padding-left: 12px;
+  border-left: 2px solid var(--civic);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.cp-rj-clave-rotulo {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--fs-micro);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--civic-ink);
 }
 .cp-rj-pie {

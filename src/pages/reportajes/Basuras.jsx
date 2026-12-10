@@ -15,6 +15,7 @@ import {
 // valor. La cita propia no decía qué documento hablaba.
 import { Cita, Tabla } from './ConteoVisitantes'
 import { CATALOGUE } from '../../i18n'
+import { TerminoEnLinea } from '../../components/Termino'
 
 /**
  * El estado del contrato como lo diría la prosa. La instantánea lo guarda en la
@@ -173,8 +174,9 @@ export default function Basuras() {
         {/* 02 */}
         <SecHead num="02" kicker="El concurso" title="Lo que compró el concurso" />
         <p>
-          El anuncio de licitación publicado en el Diario Oficial de la Unión Europea dice cómo se
-          repartían los cien puntos del lote principal. El precio valía{' '}
+          El anuncio de <TerminoEnLinea clave="licitacion">licitación</TerminoEnLinea> publicado en
+          el Diario Oficial de la Unión Europea dice cómo se repartían los cien puntos del{' '}
+          <TerminoEnLinea clave="lote">lote</TerminoEnLinea> principal. El precio valía{' '}
           <strong style={{ color: 'var(--ink)' }}>32</strong>. Los otros{' '}
           <strong style={{ color: 'var(--ink)' }}>68</strong> se daban por cosas que la empresa
           prometía hacer: un proyecto técnico, contenedores, vehículos, contrataciones, emisiones.
@@ -363,7 +365,8 @@ export default function Basuras() {
               que estuviera disponible. */}
           Todo lo anterior ya era público cuando se valoraron las ofertas —lo de Ugao-Miraballes se
           cerró mientras se valoraban—. La pregunta que deja no es sobre la empresa, que compitió y
-          ganó con las reglas del pliego, sino sobre el procedimiento:{' '}
+          ganó con las reglas del <TerminoEnLinea clave="pliego">pliego</TerminoEnLinea>, sino sobre
+          el procedimiento:{' '}
           <strong>
             ¿miró la mesa de contratación cómo le había ido a este licitador en otros municipios?
           </strong>{' '}
@@ -600,9 +603,14 @@ export default function Basuras() {
         />
         <p>
           La respuesta honesta empieza por reconocer lo que no se puede hacer. El Ministerio de
-          Hacienda publica el «coste efectivo» de cada servicio municipal, y sería el sitio natural
-          para comparar Riba-roja con municipios parecidos. Sus denominadores no lo permiten: en la
-          entrega de 2024, {ce.tonelajeMax.municipio} declara{' '}
+          Hacienda publica el «
+          <TerminoEnLinea clave="costeEfectivo" pegada="»">
+            coste efectivo
+          </TerminoEnLinea>{' '}
+          de cada servicio municipal, y sería el sitio natural para comparar Riba-roja con
+          municipios parecidos. Sus denominadores no lo permiten: en la{' '}
+          <TerminoEnLinea clave="entrega">entrega</TerminoEnLinea> de 2024,{' '}
+          {ce.tonelajeMax.municipio} declara{' '}
           <span className="mono">{num(ce.tonelajeMax.toneladas, 0)}</span> toneladas de residuos y{' '}
           {ce.tonelajeMin.municipio},{' '}
           <span className="mono">{num(ce.tonelajeMin.toneladas, 2)}</span>. Con cifras así no se

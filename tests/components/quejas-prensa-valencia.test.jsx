@@ -211,6 +211,23 @@ const PRENSA = {
       },
     ],
   },
+  // Una afirmación sin cotejar: sin ninguna, la casilla de la tasa de verificación no
+  // se pinta (no hay nada que verificar) y su rótulo no se podría leer aquí.
+  '/data/press-claims-verified.json': {
+    ...VACIO,
+    items: [
+      {
+        claim: {
+          id: 'p-1-0',
+          articleId: 'p-1',
+          articleDate: '2026-11-05T08:00:00.000Z',
+          articleSource: 'La Veu del Túria',
+          text: 'El contrato de limpieza viaria se adjudica por cuatro años.',
+        },
+        verification: { verdict: 'sin-datos', checkedAgainst: [] },
+      },
+    ],
+  },
   '/data/press-trust.json': {
     ...VACIO,
     windowDays: 30,

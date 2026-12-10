@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { resolve } from 'node:path'
 import { RUTAS_LOCALES, construirGrafoRutas } from '../../scripts/lib/route-graph'
 import { fichaDe, leerDeDisco } from '../../scripts/lib/fichas-representativas'
+import { frases, palabras } from './_frases'
 
 /**
  * Una frase de «En breve» cabe en una lectura: ninguna pasa de 35 palabras.
@@ -36,18 +37,6 @@ function url(ruta: string): string | null {
   const { id } = fichaDe(ruta, leer)
   return id ? ruta.replace(/:[A-Za-z]+/, encodeURIComponent(id)) : null
 }
-
-/** Las frases de un texto, partidas como en el guion de la auditoría. */
-export function frases(texto: string): string[] {
-  return texto
-    .replace(/\n+/g, '. ')
-    .split(/[.!?]\s+/)
-    .map((s) => s.trim())
-    .filter((s) => s.split(/\s+/).length >= 6)
-}
-
-/** Palabras con letra o cifra: un «·» o una raya no son palabra. */
-const palabras = (s: string) => s.split(/\s+/).filter((w) => /[\p{L}\d]/u.test(w)).length
 
 test('mide algo: el grafo encuentra las páginas con «En breve» y la regla parte bien', () => {
   expect(CON_EN_BREVE.length).toBeGreaterThanOrEqual(6)

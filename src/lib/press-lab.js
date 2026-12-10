@@ -9,7 +9,8 @@
  * claim that has been verified against municipal data. Conflating the two
  * overstates the work done — a page reading "70 auditados / 0% verificado" is
  * self-contradictory. These fields keep the two counts distinct, and leave the
- * ratios null (→ rendered "—") when there is nothing to divide.
+ * ratios null when there is nothing to divide; the page then leaves that tile
+ * out rather than print «—».
  */
 import { desenlaceVigente } from '../scraper/press-extraccion'
 import { esAnuncioClasificado } from '../scraper/press-clasificado'

@@ -97,6 +97,25 @@ export const CATALOGUE = {
     'opinion.antes': 'Antes decía:',
     'opinion.replicaVia': 'Derecho de réplica:',
     'opinion.avisoLegal': 'aviso legal',
+    // El recuadro de arriba de /aviso-legal (plan de las dos lecturas, 4a.9):
+    // tres líneas que repiten lo que el cuerpo ya dice y enlazan a su sección.
+    'avisoLegal.enBreve.titulo': 'En breve',
+    'avisoLegal.enBreve.corregir.pregunta': '¿Quieres corregir algo o responder?',
+    'avisoLegal.enBreve.corregir.antes': 'Escribe a',
+    'avisoLegal.enBreve.corregir.despues': '; no hace falta ninguna cuenta.',
+    'avisoLegal.enBreve.corregir.enlace': 'Cómo se tramita ↓',
+    'avisoLegal.enBreve.datos.pregunta': '¿Quieres que retiremos tus datos?',
+    'avisoLegal.enBreve.datos.olvidar': 'Si enviaste una queja, manda al bot',
+    'avisoLegal.enBreve.datos.codigo': 'con su código (Q-…), o',
+    'avisoLegal.enBreve.datos.borrar': 'para retirarlas todas y borrar tu identidad del bot.',
+    // No «cualquier otro dato»: el cuerpo sólo ofrece retirar estos.
+    'avisoLegal.enBreve.datos.otros':
+      'Si eres cargo y quieres retirar tu foto o tu huella de voz, o si un dato tuyo aparece en una queja ajena o en su foto, escribe a',
+    'avisoLegal.enBreve.datos.enlace': 'Qué se borra y qué queda ↓',
+    'avisoLegal.enBreve.quien.pregunta': '¿Quién responde de esta web?',
+    'avisoLegal.enBreve.quien.antes': 'Su mantenedor, que firma el proyecto con su nombre en',
+    'avisoLegal.enBreve.quien.despues': 'y asume la responsabilidad editorial de lo publicado.',
+    'avisoLegal.enBreve.quien.enlace': 'Identidad ↓',
     'opinion.comoSeHace': 'cómo se escribe una opinión aquí',
     // «Cuesta · Consigue · Responde» (components/eficiencia/CuestaConsigueResponde.jsx):
     // palabras de DIRECCIÓN, nunca de valor. «Sube» no es «peor».
@@ -407,7 +426,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.eyebrow': 'Observatorio de medios · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratorio de verificación de prensa',
     'laboratorio.prensa.intro':
-      'De cada titular sobre Riba-roja se extraen sus afirmaciones y se intenta contrastarlas contra los datos públicos (contratos PLACSP y TED, subvenciones BDNS, padrón INE, paro SEPE, BOE) y el catálogo de promesas. {veredictos} Indicadores de fiabilidad inspirados en el {trust} y triangulación al estilo {bellingcat}.',
+      'De cada titular sobre Riba-roja se extraen sus afirmaciones y se intenta contrastarlas contra los datos públicos (contratos PLACSP y TED, subvenciones BDNS, padrón INE, paro SEPE, BOE) y el catálogo de promesas. {veredictos} Los indicadores de fiabilidad de cada titular se inspiran en el {trust}, una red internacional de medios que define qué debe mostrar una noticia para que el lector pueda juzgar si es fiable. La triangulación, que agrupa por título los titulares de distintos medios sobre una misma historia, sigue el estilo de {bellingcat}, un colectivo que investiga con fuentes abiertas.',
     'laboratorio.prensa.datos': 'Laboratorio',
     'laboratorio.prensa.experimento': 'Es uno de los experimentos del {laboratorio}.',
     'laboratorio.prensa.experimento.enlace': 'laboratorio',
@@ -530,12 +549,12 @@ export const CATALOGUE = {
     'laboratorio.prensa.hallazgos.firmados': '{n} firmados',
     'laboratorio.prensa.hallazgos.automaticos.uno': '{n} automático',
     'laboratorio.prensa.hallazgos.automaticos': '{n} automáticos',
-    'laboratorio.prensa.hallazgos.lotes.uno': '{n} lote sin revisión humana',
-    'laboratorio.prensa.hallazgos.lotes': '{n} lotes sin revisión humana',
+    'laboratorio.prensa.hallazgos.lotes.uno': '{n} hallazgo sin revisión humana',
+    'laboratorio.prensa.hallazgos.lotes': '{n} hallazgos sin revisión humana',
     'laboratorio.prensa.hallazgos.automatico': 'Automático, sin revisión humana',
     'laboratorio.prensa.hallazgos.firmado': 'Firmado por una persona curadora',
     'laboratorio.prensa.hallazgos.veces': ' · publicado {n} veces desde el {fecha}',
-    'laboratorio.prensa.hallazgos.mas': '+{n} lotes más',
+    'laboratorio.prensa.hallazgos.mas': '+{n} hallazgos más',
     'laboratorio.prensa.politica':
       '**Política editorial.** Los veredictos verificado/discrepa contrastan datos municipales públicos contra las afirmaciones del medio citado. Nunca atribuimos opinión a periodistas individuales; sólo a la línea institucional del medio. {enlace}',
     'laboratorio.prensa.politica.enlace': 'Leer metodología →',
@@ -566,7 +585,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.aviso.pendiente.texto':
       'Se están monitorizando {titulares}, pero todavía no se ha extraído ninguna afirmación de ellos, así que las tasas no tienen nada que medir.',
     'laboratorio.prensa.aviso.tasas':
-      'Por eso la tasa de discrepancia aparece como «—» —no hay nada resuelto entre lo que dividir— y la de verificación marca el 0 % que le corresponde.',
+      'Por eso no hay tasa de discrepancia —no hay nada resuelto entre lo que dividir— y la de verificación marca el 0 % que le corresponde.',
     'laboratorio.prensa.aviso.extraidas': '{afirmaciones} de {articulos}',
     'laboratorio.prensa.aviso.cotejo': 'Se han extraído {extraidas}, {cotejo}.',
     'laboratorio.prensa.aviso.parcial.titulo': 'Nada resuelto todavía.',
@@ -587,16 +606,16 @@ export const CATALOGUE = {
     'laboratorio.prensa.cotejo.resto': '; las otras {n} no se han buscado en ningún dato',
     // La entradilla: cuántas afirmaciones llegan a un veredicto (`fraseVeredictos`).
     'laboratorio.prensa.veredictos.sinAfirmaciones':
-      'Todavía no hay afirmaciones analizadas; cuando las haya, las tasas de aquí abajo dirán cuántas llegan a un veredicto.',
+      'Todavía no hay afirmaciones analizadas; cuando las haya, aquí abajo saldrán las tasas que dicen cuántas llegan a un veredicto.',
     'laboratorio.prensa.veredictos.cola': 'no cuentan una coincidencia parcial como resuelta.',
     'laboratorio.prensa.veredictos.parcialSinResueltas':
-      'Por ahora ninguna ha quedado confirmada ni desmentida: {parciales}, y las tasas de aquí abajo {cola}',
+      'Por ahora ninguna ha quedado confirmada ni desmentida: {parciales}, y la tasa de aquí abajo no cuenta una coincidencia parcial como resuelta.',
     'laboratorio.prensa.veredictos.parcialConResueltas':
-      'De {afirmaciones}, {resueltas} y {parciales}; las tasas de aquí abajo dicen en qué sentido, y {cola}',
+      'De {afirmaciones}, {resueltas} y {parciales}. Las tasas de aquí abajo dicen en qué sentido, y {cola}',
     'laboratorio.prensa.veredictos.resueltas.una': '{n} ha quedado confirmada o desmentida',
     'laboratorio.prensa.veredictos.resueltas': '{n} han quedado confirmadas o desmentidas',
     'laboratorio.prensa.veredictos.ninguna':
-      'Por ahora ninguna ha llegado a un veredicto que la confirme o la desmienta, y así lo dicen las tasas de aquí abajo.',
+      'Por ahora ninguna ha llegado a un veredicto que la confirme o la desmienta, y así lo dice la tasa de aquí abajo.',
     'laboratorio.prensa.veredictos.todas':
       'Todas han llegado a un veredicto; las tasas de aquí abajo dicen en qué sentido.',
     'laboratorio.prensa.veredictos.mitad':
@@ -655,6 +674,8 @@ export const CATALOGUE = {
     // «Lo que hemos encontrado» (ClavesPieza.jsx): las claves de cada pieza.
     'reportajes.claves.titulo': 'Lo que hemos encontrado',
     'reportajes.claves.irA': 'Ir al apartado {num}, que lo cuenta',
+    'reportajes.claves.enFicha': 'Entre lo que hemos encontrado',
+    'reportajes.lectura': '{n} min de lectura',
     'reportajes.todos': 'Todos los reportajes →',
     // «Pídelo tú» (components/reportajes/SolicitudLector.jsx): el escrito de
     // acceso con las preguntas de una pieza que el proyecto aún no ha
@@ -4023,6 +4044,24 @@ export const CATALOGUE = {
     'opinion.antes': 'Abans deia:',
     'opinion.replicaVia': 'Dret de rèplica:',
     'opinion.avisoLegal': 'avís legal',
+    'avisoLegal.enBreve.titulo': 'En breu',
+    'avisoLegal.enBreve.corregir.pregunta': 'Vols corregir alguna cosa o respondre?',
+    'avisoLegal.enBreve.corregir.antes': 'Escriu a',
+    'avisoLegal.enBreve.corregir.despues': '; no cal cap compte.',
+    'avisoLegal.enBreve.corregir.enlace': 'Com es tramita ↓',
+    'avisoLegal.enBreve.datos.pregunta': 'Vols que retirem les teues dades?',
+    'avisoLegal.enBreve.datos.olvidar': 'Si vas enviar una queixa, envia al bot',
+    'avisoLegal.enBreve.datos.codigo': 'amb el seu codi (Q-…), o',
+    'avisoLegal.enBreve.datos.borrar':
+      'per a retirar-les totes i esborrar la teua identitat del bot.',
+    'avisoLegal.enBreve.datos.otros':
+      "Si ets càrrec i vols retirar la teua foto o la teua empremta de veu, o si una dada teua apareix en una queixa d'altri o en la seua foto, escriu a",
+    'avisoLegal.enBreve.datos.enlace': "Què s'esborra i què hi queda ↓",
+    'avisoLegal.enBreve.quien.pregunta': "Qui respon d'aquest web?",
+    'avisoLegal.enBreve.quien.antes': 'El seu mantenidor, que signa el projecte amb el seu nom a',
+    'avisoLegal.enBreve.quien.despues':
+      "i assumeix la responsabilitat editorial del que s'hi publica.",
+    'avisoLegal.enBreve.quien.enlace': 'Identitat ↓',
     'opinion.comoSeHace': 'com s’escriu una opinió ací',
     'eficiencia.ccr.eyebrow': 'Costa · aconseguix · respon',
     'eficiencia.ccr.titulo': "El que costa, el que s'aconseguix i qui respon",
@@ -4294,7 +4333,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.eyebrow': 'Observatori de mitjans · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratori de verificació de premsa',
     'laboratorio.prensa.intro':
-      'De cada titular sobre Riba-roja se n’extrauen les afirmacions i s’intenta contrastar-les amb les dades públiques (contractes PLACSP i TED, subvencions BDNS, padró INE, atur SEPE, BOE) i el catàleg de promeses. {veredictos} Indicadors de fiabilitat inspirats en el {trust} i triangulació a l’estil {bellingcat}.',
+      'De cada titular sobre Riba-roja se n’extrauen les afirmacions i s’intenta contrastar-les amb les dades públiques (contractes PLACSP i TED, subvencions BDNS, padró INE, atur SEPE, BOE) i el catàleg de promeses. {veredictos} Els indicadors de fiabilitat de cada titular s’inspiren en el {trust}, una xarxa internacional de mitjans que defineix què ha de mostrar una notícia perquè el lector puga jutjar si és fiable. La triangulació, que agrupa per títol els titulars de diferents mitjans sobre una mateixa història, seguix l’estil de {bellingcat}, un col·lectiu que investiga amb fonts obertes.',
     'laboratorio.prensa.datos': 'Laboratori',
     'laboratorio.prensa.experimento': 'És un dels experiments del {laboratorio}.',
     'laboratorio.prensa.experimento.enlace': 'laboratori',
@@ -4417,12 +4456,12 @@ export const CATALOGUE = {
     'laboratorio.prensa.hallazgos.firmados': '{n} signades',
     'laboratorio.prensa.hallazgos.automaticos.uno': '{n} automàtica',
     'laboratorio.prensa.hallazgos.automaticos': '{n} automàtiques',
-    'laboratorio.prensa.hallazgos.lotes.uno': '{n} lot sense revisió humana',
-    'laboratorio.prensa.hallazgos.lotes': '{n} lots sense revisió humana',
+    'laboratorio.prensa.hallazgos.lotes.uno': '{n} troballa sense revisió humana',
+    'laboratorio.prensa.hallazgos.lotes': '{n} troballes sense revisió humana',
     'laboratorio.prensa.hallazgos.automatico': 'Automàtica, sense revisió humana',
     'laboratorio.prensa.hallazgos.firmado': 'Signada per una persona curadora',
     'laboratorio.prensa.hallazgos.veces': ' · publicada {n} vegades des del {fecha}',
-    'laboratorio.prensa.hallazgos.mas': '+{n} lots més',
+    'laboratorio.prensa.hallazgos.mas': '+{n} troballes més',
     'laboratorio.prensa.politica':
       '**Política editorial.** Els veredictes verificat/discrepa contrasten dades municipals públiques amb les afirmacions del mitjà citat. Mai no atribuïm opinió a periodistes individuals; només a la línia institucional del mitjà. {enlace}',
     'laboratorio.prensa.politica.enlace': 'Llegir la metodologia →',
@@ -4453,7 +4492,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.aviso.pendiente.texto':
       'S’estan monitoritzant {titulares}, però encara no se n’ha extret cap afirmació, així que les taxes no tenen res a mesurar.',
     'laboratorio.prensa.aviso.tasas':
-      'Per això la taxa de discrepància apareix com a «—» —no hi ha res resolt entre què dividir— i la de verificació marca el 0 % que li correspon.',
+      'Per això no hi ha taxa de discrepància —no hi ha res resolt entre què dividir— i la de verificació marca el 0 % que li correspon.',
     'laboratorio.prensa.aviso.extraidas': '{afirmaciones} de {articulos}',
     'laboratorio.prensa.aviso.cotejo': 'S’han extret {extraidas}, {cotejo}.',
     'laboratorio.prensa.aviso.parcial.titulo': 'Encara no hi ha res resolt.',
@@ -4474,16 +4513,16 @@ export const CATALOGUE = {
     'laboratorio.prensa.cotejo.resto': '; les altres {n} no s’han buscat en cap dada',
     // La entradilla: cuántas afirmaciones llegan a un veredicto (`fraseVeredictos`).
     'laboratorio.prensa.veredictos.sinAfirmaciones':
-      'Encara no hi ha afirmacions analitzades; quan n’hi haja, les taxes d’ací baix diran quantes arriben a un veredicte.',
+      'Encara no hi ha afirmacions analitzades; quan n’hi haja, ací baix eixiran les taxes que diuen quantes arriben a un veredicte.',
     'laboratorio.prensa.veredictos.cola': 'no compten una coincidència parcial com a resolta.',
     'laboratorio.prensa.veredictos.parcialSinResueltas':
-      'De moment cap no ha quedat confirmada ni desmentida: {parciales}, i les taxes d’ací baix {cola}',
+      'De moment cap no ha quedat confirmada ni desmentida: {parciales}, i la taxa d’ací baix no compta una coincidència parcial com a resolta.',
     'laboratorio.prensa.veredictos.parcialConResueltas':
-      'De {afirmaciones}, {resueltas} i {parciales}; les taxes d’ací baix diuen en quin sentit, i {cola}',
+      'De {afirmaciones}, {resueltas} i {parciales}. Les taxes d’ací baix diuen en quin sentit, i {cola}',
     'laboratorio.prensa.veredictos.resueltas.una': '{n} ha quedat confirmada o desmentida',
     'laboratorio.prensa.veredictos.resueltas': '{n} han quedat confirmades o desmentides',
     'laboratorio.prensa.veredictos.ninguna':
-      'De moment cap no ha arribat a un veredicte que la confirme o la desmentisca, i així ho diuen les taxes d’ací baix.',
+      'De moment cap no ha arribat a un veredicte que la confirme o la desmentisca, i així ho diu la taxa d’ací baix.',
     'laboratorio.prensa.veredictos.todas':
       'Totes han arribat a un veredicte; les taxes d’ací baix diuen en quin sentit.',
     'laboratorio.prensa.veredictos.mitad':
@@ -4539,6 +4578,8 @@ export const CATALOGUE = {
     'reportajes.mas': 'Més reportatges',
     'reportajes.claves.titulo': 'El que hem trobat',
     'reportajes.claves.irA': 'Anar a l’apartat {num}, que ho explica',
+    'reportajes.claves.enFicha': 'Entre el que hem trobat',
+    'reportajes.lectura': '{n} min de lectura',
     'reportajes.todos': 'Tots els reportatges →',
     'reportajes.solicitud.titulo': 'Aquestes preguntes les pots fer tu',
     'reportajes.solicitud.explica':

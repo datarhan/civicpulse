@@ -19,6 +19,7 @@ function ReportajeCard({ slug, readLabel }) {
   const { loading, error, data } = useReportaje(slug)
   // Antes de cualquier return: los hooks no se saltan.
   const { locale } = useLocale()
+  const t = useT()
   if (loading || error || !data) return null
   const m = data.meta || {}
   if (m.estado !== 'publicado') return null
@@ -28,6 +29,11 @@ function ReportajeCard({ slug, readLabel }) {
   // hacía (ReportajeBlockD); el índice no. Las dos usan ya la misma etiqueta,
   // `ChipCorrecciones`.
   const correcciones = m.correcciones?.length ?? 0
+  // La primera de «Lo que hemos encontrado» (`claves`, de la instantánea, la
+  // misma frase que abre la pieza): la ficha dice qué encontró la pieza, no
+  // sólo de qué va. El rótulo dice «entre»: es una de varias, y sola no tiene
+  // por qué ser la que más pesa. Una pieza sin claves no pinta el bloque.
+  const primeraClave = data.claves?.[0]?.texto
   return (
     <article className="cp-rj-card">
       <div className="cp-rj-fig">
@@ -77,6 +83,12 @@ function ReportajeCard({ slug, readLabel }) {
         >
           {m.subtitulo}
         </p>
+        {primeraClave && (
+          <p className="cp-rj-clave" data-clave-ficha="">
+            <span className="mono cp-rj-clave-rotulo">{t('reportajes.claves.enFicha')}</span>
+            {primeraClave}
+          </p>
+        )}
         <div className="cp-rj-pie">
           <span className="mono cp-rj-leer" aria-hidden="true">
             {readLabel}

@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-01T23:03:56.795Z",
+  "generatedAt": "2026-12-10T12:42:47.359Z",
   "source": "https://www.ine.es/jaxiT3/files/t/es/csv_bd/2903.csv?nocab=1",
   "ineCode": "46214",
   "name": "Riba-roja de Túria",
-  "latestYear": 2025,
-  "latestTotal": 24616,
+  "latestYear": 2026,
+  "latestTotal": 24899,
   "coverage": {
     "fromYear": 1996,
-    "toYear": 2025,
-    "years": 29
+    "toYear": 2026,
+    "years": 30
   },
   "growth": {
-    "decadePct": 15.08,
-    "absSinceFirst": 13380
+    "decadePct": 15.7,
+    "absSinceFirst": 13663
   },
   "series": {
     "ineCode": "46214",
@@ -133,6 +133,10 @@
       {
         "year": 2025,
         "value": 24616
+      },
+      {
+        "year": 2026,
+        "value": 24899
       }
     ],
     "men": [
@@ -251,6 +255,10 @@
       {
         "year": 2025,
         "value": 12440
+      },
+      {
+        "year": 2026,
+        "value": 12584
       }
     ],
     "women": [
@@ -369,9 +377,13 @@
       {
         "year": 2025,
         "value": 12176
+      },
+      {
+        "year": 2026,
+        "value": 12315
       }
     ],
-    "latestYear": 2025,
-    "latestTotal": 24616
+    "latestYear": 2026,
+    "latestTotal": 24899
   }
 }

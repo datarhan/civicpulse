@@ -74,6 +74,10 @@ test.describe('Laboratorio de prensa (/laboratorio/prensa)', () => {
   // El aviso cuelga ahora de lo que de verdad significa: si ni una sola
   // afirmación ha llegado a un veredicto, la discrepancia no vale 0, no existe,
   // y el aviso lo dice. Sigue sin depender del dato cargado.
+  //
+  // Desde el 10-12-2026 una tasa que no existe no pinta casilla: ni «—» ni 0
+  // (tests/laboratorio-casillas-vacias.test.jsx). «No disponible» es ahora «la
+  // casilla no está».
   test('shows the extraction-pending banner iff the discrepancy rate is unavailable', async ({
     page,
   }) => {
@@ -82,16 +86,12 @@ test.describe('Laboratorio de prensa (/laboratorio/prensa)', () => {
       page.getByRole('heading', { name: 'Laboratorio de verificación de prensa' }),
     ).toBeVisible({ timeout: 8000 })
 
-    const valorKpi = async (etiqueta: string) =>
-      (
-        await page
-          .getByText(etiqueta, { exact: true })
-          .first()
-          .locator('xpath=following-sibling::div[1]')
-          .innerText()
-      ).trim()
+    // La primera casilla siempre tiene cifra: cuando está, la fila ya pintó y la
+    // ausencia de la de discrepancia es un dato, no un render a medias.
+    await expect(page.getByText('Titulares monitorizados', { exact: true })).toBeVisible()
+    const casilla = (etiqueta: string) => page.getByText(etiqueta, { exact: true })
 
-    const discrepancia = await valorKpi('Tasa de discrepancia')
+    const discrepanciaPintada = (await casilla('Tasa de discrepancia').count()) > 0
     // Tres títulos para tres estados: sin afirmaciones, «Extracción pendiente»;
     // con afirmaciones contrastadas y ninguna resuelta, «Sin veredictos
     // todavía»; y si alguna volvió `parcial`, «Nada resuelto todavía», porque la
@@ -101,20 +101,26 @@ test.describe('Laboratorio de prensa (/laboratorio/prensa)', () => {
       .first()
       .isVisible()
 
-    if (discrepancia === '—') {
+    if (!discrepanciaPintada) {
       expect(bannerVisible, 'sin veredictos resueltos el aviso tiene que salir').toBe(true)
     } else {
       expect(bannerVisible, 'con la discrepancia medida el aviso sobra').toBe(false)
     }
 
     // Y la asimetría, afirmada: la cobertura no se apaga con el hallazgo. Si
-    // alguien vuelve a poner las dos tasas en «—» a la vez, esto lo dice.
+    // alguien vuelve a quitar las dos tasas a la vez, esto lo dice.
     if (bannerVisible) {
-      const verificacion = await valorKpi('Tasa de verificación')
-      expect(
-        verificacion,
-        '«0 de 63 verificadas» es un hecho y se publica; sólo la discrepancia se calla',
-      ).not.toBe('—')
+      // Sin afirmaciones no hay nada que verificar y tampoco esa casilla sale.
+      const sinAfirmaciones = await page
+        .getByText(/Extracción pendiente/i)
+        .first()
+        .isVisible()
+      if (!sinAfirmaciones) {
+        await expect(
+          casilla('Tasa de verificación'),
+          '«0 de 63 verificadas» es un hecho y se publica; sólo la discrepancia se calla',
+        ).toBeVisible()
+      }
     }
   })
 
