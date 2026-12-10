@@ -1576,6 +1576,18 @@ export const CATALOGUE = {
     'quejas.plazo.desdeRegistro':
       'El plazo legal corre desde el registro, no desde que la queja se publica aquí. El camino completo, con sus límites, está en {enlace}.',
     'quejas.plazo.metodologia': 'la metodología',
+    // Por debajo de MINIMO_QUEJAS_PARA_CIFRAS (lib/quejas-minimo.js), en lugar
+    // de los cuatro contadores y los dos repartos.
+    'quejas.pocas.frase':
+      '{publicadas} y {registradas}; los contadores y las listas por tema y por barrio de esta página aparecen a partir de {min} quejas.',
+    // Cuando no se puede afirmar cuántas están registradas (lib/quejas-minimo.js).
+    'quejas.pocas.frase.sinRegistro':
+      '{publicadas}; los contadores y las listas por tema y por barrio de esta página aparecen a partir de {min} quejas.',
+    'quejas.pocas.publicadas.una': 'Hay una queja publicada',
+    'quejas.pocas.publicadas': 'Hay {n} quejas publicadas',
+    'quejas.pocas.registradas.ninguna': 'ninguna registrada todavía en el Ayuntamiento',
+    'quejas.pocas.registradas.una': 'una registrada en el Ayuntamiento',
+    'quejas.pocas.registradas': '{n} registradas en el Ayuntamiento',
     // El estado vacío: sólo se pinta con cero quejas publicadas.
     'quejas.empty.pill': 'Canal abierto · sin datos aún',
     'quejas.empty.eyebrow': 'Estado',
@@ -5358,6 +5370,15 @@ export const CATALOGUE = {
     'quejas.plazo.desdeRegistro':
       'El termini legal corre des del registre, no des que la queixa es publica ací. El camí complet, amb els seus límits, està en {enlace}.',
     'quejas.plazo.metodologia': 'la metodologia',
+    'quejas.pocas.frase':
+      '{publicadas} i {registradas}; els comptadors i les llistes per tema i per barri d’aquesta pàgina apareixen a partir de {min} queixes.',
+    'quejas.pocas.frase.sinRegistro':
+      '{publicadas}; els comptadors i les llistes per tema i per barri d’aquesta pàgina apareixen a partir de {min} queixes.',
+    'quejas.pocas.publicadas.una': 'Hi ha una queixa publicada',
+    'quejas.pocas.publicadas': 'Hi ha {n} queixes publicades',
+    'quejas.pocas.registradas.ninguna': 'cap registrada encara a l’Ajuntament',
+    'quejas.pocas.registradas.una': 'una registrada a l’Ajuntament',
+    'quejas.pocas.registradas': '{n} registrades a l’Ajuntament',
     // El estado vacío: sólo se pinta con cero quejas publicadas.
     'quejas.empty.pill': 'Canal obert · encara sense dades',
     'quejas.empty.eyebrow': 'Estat',
