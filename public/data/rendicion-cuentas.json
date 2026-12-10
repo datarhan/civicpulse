@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:31:09.220Z",
+  "generatedAt": "2026-12-10T07:39:14.776Z",
   "note": "Cuenta General del Ayuntamiento de Riba-roja de Túria en la Plataforma de Rendición de Cuentas: estado de cada ejercicio y fecha de cada trámite, tal como los publica la plataforma. Los plazos legales y su contraste se calculan en src/scraper/rendicion-cuentas.ts (PLAZOS, evaluarPlazo).",
   "source": {
     "platform": "Plataforma de Rendición de Cuentas (Tribunal de Cuentas y órganos autonómicos de control externo)",
@@ -24,7 +24,7 @@
         "cuentaAprobada": "2026-10-05",
         "enviada": "2026-10-14"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2024,
@@ -41,7 +41,7 @@
         "cuentaAprobada": "2025-09-08",
         "enviada": "2025-10-02"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2023,
@@ -58,7 +58,7 @@
         "cuentaAprobada": "2024-09-09",
         "enviada": "2024-09-24"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2022,
@@ -75,7 +75,7 @@
         "cuentaAprobada": "2023-09-11",
         "enviada": "2023-10-03"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2021,
@@ -92,7 +92,7 @@
         "cuentaAprobada": "2022-09-05",
         "enviada": "2022-10-04"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2020,
@@ -109,7 +109,7 @@
         "cuentaAprobada": "2021-07-26",
         "enviada": "2021-08-20"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2019,
@@ -126,7 +126,7 @@
         "cuentaAprobada": "2020-10-05",
         "enviada": "2020-10-16"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2018,
@@ -143,7 +143,7 @@
         "cuentaAprobada": "2019-11-04",
         "enviada": "2019-11-05"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2017,
@@ -160,7 +160,7 @@
         "cuentaAprobada": "2018-10-01",
         "enviada": "2018-10-08"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2016,
@@ -177,7 +177,7 @@
         "cuentaAprobada": "2017-07-31",
         "enviada": "2017-09-29"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2015,
@@ -194,7 +194,7 @@
         "cuentaAprobada": "2016-09-26",
         "enviada": "2016-10-30"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2014,
@@ -211,7 +211,7 @@
         "cuentaAprobada": null,
         "enviada": "2015-10-30"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2013,
@@ -228,7 +228,7 @@
         "cuentaAprobada": null,
         "enviada": "2014-10-28"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     },
     {
       "ejercicio": 2012,
@@ -245,7 +245,7 @@
         "cuentaAprobada": null,
         "enviada": "2013-10-28"
       },
-      "comprobadoEl": "2026-11-09"
+      "comprobadoEl": "2026-12-10"
     }
   ],
   "stats": {
