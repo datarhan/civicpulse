@@ -35,7 +35,7 @@ function EnBreveAviso() {
         padding: '14px 18px',
         border: '1px solid var(--border)',
         borderLeft: '3px solid var(--civic)',
-        borderRadius: 6,
+        borderRadius: 'var(--r-card)',
         background: 'var(--civic-soft)',
         display: 'grid',
         gap: 8,
