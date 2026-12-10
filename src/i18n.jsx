@@ -383,7 +383,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.eyebrow': 'Observatorio de medios · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratorio de verificación de prensa',
     'laboratorio.prensa.intro':
-      'De cada titular sobre Riba-roja se extraen sus afirmaciones y se intenta contrastarlas contra los datos públicos (contratos PLACSP y TED, subvenciones BDNS, padrón INE, paro SEPE, BOE) y el catálogo de promesas. {veredictos} Los indicadores de fiabilidad de cada titular se inspiran en el {trust}, una red internacional de medios que define qué debe mostrar una noticia para que el lector pueda juzgar si es fiable. La triangulación, que mira si tres medios o más cuentan la misma historia, sigue el estilo de {bellingcat}, un colectivo que investiga con fuentes abiertas.',
+      'De cada titular sobre Riba-roja se extraen sus afirmaciones y se intenta contrastarlas contra los datos públicos (contratos PLACSP y TED, subvenciones BDNS, padrón INE, paro SEPE, BOE) y el catálogo de promesas. {veredictos} Los indicadores de fiabilidad de cada titular se inspiran en el {trust}, una red internacional de medios que define qué debe mostrar una noticia para que el lector pueda juzgar si es fiable. La triangulación, que agrupa por título los titulares de distintos medios sobre una misma historia, sigue el estilo de {bellingcat}, un colectivo que investiga con fuentes abiertas.',
     'laboratorio.prensa.datos': 'Laboratorio',
     'laboratorio.prensa.experimento': 'Es uno de los experimentos del {laboratorio}.',
     'laboratorio.prensa.experimento.enlace': 'laboratorio',
@@ -563,16 +563,16 @@ export const CATALOGUE = {
     'laboratorio.prensa.cotejo.resto': '; las otras {n} no se han buscado en ningún dato',
     // La entradilla: cuántas afirmaciones llegan a un veredicto (`fraseVeredictos`).
     'laboratorio.prensa.veredictos.sinAfirmaciones':
-      'Todavía no hay afirmaciones analizadas; cuando las haya, las tasas de aquí abajo dirán cuántas llegan a un veredicto.',
+      'Todavía no hay afirmaciones analizadas; cuando las haya, aquí abajo saldrán las tasas que dicen cuántas llegan a un veredicto.',
     'laboratorio.prensa.veredictos.cola': 'no cuentan una coincidencia parcial como resuelta.',
     'laboratorio.prensa.veredictos.parcialSinResueltas':
-      'Por ahora ninguna ha quedado confirmada ni desmentida: {parciales}, y las tasas de aquí abajo {cola}',
+      'Por ahora ninguna ha quedado confirmada ni desmentida: {parciales}, y la tasa de aquí abajo no cuenta una coincidencia parcial como resuelta.',
     'laboratorio.prensa.veredictos.parcialConResueltas':
-      'De {afirmaciones}, {resueltas} y {parciales}; las tasas de aquí abajo dicen en qué sentido, y {cola}',
+      'De {afirmaciones}, {resueltas} y {parciales}. Las tasas de aquí abajo dicen en qué sentido, y {cola}',
     'laboratorio.prensa.veredictos.resueltas.una': '{n} ha quedado confirmada o desmentida',
     'laboratorio.prensa.veredictos.resueltas': '{n} han quedado confirmadas o desmentidas',
     'laboratorio.prensa.veredictos.ninguna':
-      'Por ahora ninguna ha llegado a un veredicto que la confirme o la desmienta, y así lo dicen las tasas de aquí abajo.',
+      'Por ahora ninguna ha llegado a un veredicto que la confirme o la desmienta, y así lo dice la tasa de aquí abajo.',
     'laboratorio.prensa.veredictos.todas':
       'Todas han llegado a un veredicto; las tasas de aquí abajo dicen en qué sentido.',
     'laboratorio.prensa.veredictos.mitad':
@@ -4246,7 +4246,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.eyebrow': 'Observatori de mitjans · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratori de verificació de premsa',
     'laboratorio.prensa.intro':
-      'De cada titular sobre Riba-roja se n’extrauen les afirmacions i s’intenta contrastar-les amb les dades públiques (contractes PLACSP i TED, subvencions BDNS, padró INE, atur SEPE, BOE) i el catàleg de promeses. {veredictos} Els indicadors de fiabilitat de cada titular s’inspiren en el {trust}, una xarxa internacional de mitjans que defineix què ha de mostrar una notícia perquè el lector puga jutjar si és fiable. La triangulació, que mira si tres mitjans o més conten la mateixa història, segueix l’estil de {bellingcat}, un col·lectiu que investiga amb fonts obertes.',
+      'De cada titular sobre Riba-roja se n’extrauen les afirmacions i s’intenta contrastar-les amb les dades públiques (contractes PLACSP i TED, subvencions BDNS, padró INE, atur SEPE, BOE) i el catàleg de promeses. {veredictos} Els indicadors de fiabilitat de cada titular s’inspiren en el {trust}, una xarxa internacional de mitjans que defineix què ha de mostrar una notícia perquè el lector puga jutjar si és fiable. La triangulació, que agrupa per títol els titulars de diferents mitjans sobre una mateixa història, seguix l’estil de {bellingcat}, un col·lectiu que investiga amb fonts obertes.',
     'laboratorio.prensa.datos': 'Laboratori',
     'laboratorio.prensa.experimento': 'És un dels experiments del {laboratorio}.',
     'laboratorio.prensa.experimento.enlace': 'laboratori',
@@ -4426,16 +4426,16 @@ export const CATALOGUE = {
     'laboratorio.prensa.cotejo.resto': '; les altres {n} no s’han buscat en cap dada',
     // La entradilla: cuántas afirmaciones llegan a un veredicto (`fraseVeredictos`).
     'laboratorio.prensa.veredictos.sinAfirmaciones':
-      'Encara no hi ha afirmacions analitzades; quan n’hi haja, les taxes d’ací baix diran quantes arriben a un veredicte.',
+      'Encara no hi ha afirmacions analitzades; quan n’hi haja, ací baix eixiran les taxes que diuen quantes arriben a un veredicte.',
     'laboratorio.prensa.veredictos.cola': 'no compten una coincidència parcial com a resolta.',
     'laboratorio.prensa.veredictos.parcialSinResueltas':
-      'De moment cap no ha quedat confirmada ni desmentida: {parciales}, i les taxes d’ací baix {cola}',
+      'De moment cap no ha quedat confirmada ni desmentida: {parciales}, i la taxa d’ací baix no compta una coincidència parcial com a resolta.',
     'laboratorio.prensa.veredictos.parcialConResueltas':
-      'De {afirmaciones}, {resueltas} i {parciales}; les taxes d’ací baix diuen en quin sentit, i {cola}',
+      'De {afirmaciones}, {resueltas} i {parciales}. Les taxes d’ací baix diuen en quin sentit, i {cola}',
     'laboratorio.prensa.veredictos.resueltas.una': '{n} ha quedat confirmada o desmentida',
     'laboratorio.prensa.veredictos.resueltas': '{n} han quedat confirmades o desmentides',
     'laboratorio.prensa.veredictos.ninguna':
-      'De moment cap no ha arribat a un veredicte que la confirme o la desmentisca, i així ho diuen les taxes d’ací baix.',
+      'De moment cap no ha arribat a un veredicte que la confirme o la desmentisca, i així ho diu la taxa d’ací baix.',
     'laboratorio.prensa.veredictos.todas':
       'Totes han arribat a un veredicte; les taxes d’ací baix diuen en quin sentit.',
     'laboratorio.prensa.veredictos.mitad':

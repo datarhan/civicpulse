@@ -90,10 +90,6 @@ test.describe('Laboratorio de prensa (/laboratorio/prensa)', () => {
     // ausencia de la de discrepancia es un dato, no un render a medias.
     await expect(page.getByText('Titulares monitorizados', { exact: true })).toBeVisible()
     const casilla = (etiqueta: string) => page.getByText(etiqueta, { exact: true })
-    const valorKpi = async (etiqueta: string) =>
-      (
-        await casilla(etiqueta).first().locator('xpath=following-sibling::div[1]').innerText()
-      ).trim()
 
     const discrepanciaPintada = (await casilla('Tasa de discrepancia').count()) > 0
     // Tres títulos para tres estados: sin afirmaciones, «Extracción pendiente»;
@@ -114,11 +110,17 @@ test.describe('Laboratorio de prensa (/laboratorio/prensa)', () => {
     // Y la asimetría, afirmada: la cobertura no se apaga con el hallazgo. Si
     // alguien vuelve a quitar las dos tasas a la vez, esto lo dice.
     if (bannerVisible) {
-      const verificacion = await valorKpi('Tasa de verificación')
-      expect(
-        verificacion,
-        '«0 de 63 verificadas» es un hecho y se publica; sólo la discrepancia se calla',
-      ).not.toBe('—')
+      // Sin afirmaciones no hay nada que verificar y tampoco esa casilla sale.
+      const sinAfirmaciones = await page
+        .getByText(/Extracción pendiente/i)
+        .first()
+        .isVisible()
+      if (!sinAfirmaciones) {
+        await expect(
+          casilla('Tasa de verificación'),
+          '«0 de 63 verificadas» es un hecho y se publica; sólo la discrepancia se calla',
+        ).toBeVisible()
+      }
     }
   })
 

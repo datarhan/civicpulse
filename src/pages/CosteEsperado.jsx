@@ -343,9 +343,9 @@ export default function CosteEsperado() {
               ningún municipio ajeno aparece en el fichero servido. La población va exacta a
               propósito, aunque con un censo delante permita deducir qué municipio es cada punto. La
               negativa de esta casa es a <em>firmar</em> nombres, no a que el análisis sea
-              reproducible. Y redondearla rompería la reproducción exacta de la recta que la guarda
-              comprueba. El método está entero precisamente para que esa negativa no sea opacidad:
-              cualquiera puede rehacer la tabla desde los libros del ministerio.
+              reproducible. Y redondear la población rompería la reproducción exacta de la recta que
+              la guarda comprueba. El método está entero precisamente para que esa negativa no sea
+              opacidad: cualquiera puede rehacer la tabla desde los libros del ministerio.
             </li>
           </ul>
           {data?.generatedAt && (

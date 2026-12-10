@@ -49,6 +49,8 @@ for (const idioma of ['es', 'ca'] as const) {
   }) => {
     await page.addInitScript((l) => localStorage.setItem('cp:lang', l), idioma)
     await page.goto('/laboratorio/prensa', { waitUntil: 'domcontentloaded' })
+    // Sin esto, una clave de idioma cambiada mediría el castellano dos veces y en verde.
+    await expect(page.locator('html')).toHaveAttribute('lang', idioma)
     const r = await largas(page, 'main h1 + p')
     // La entradilla es la que nombra las dos fuentes del método.
     expect(r.todas.join(' ')).toContain('Trust Project')

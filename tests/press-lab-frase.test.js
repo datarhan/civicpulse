@@ -37,9 +37,10 @@ describe('fraseVeredictos · la entradilla de /laboratorio sale del recuento', (
     expect(frase).not.toMatch(/llegado a un veredicto/i)
     expect(frase).toMatch(/ninguna ha quedado confirmada ni desmentida/i)
     expect(frase).toContain('ha marcado 1 como')
-    // Y por qué las tasas no la cuentan: si no, la pastilla y el «0 de 0 resueltas» del
-    // pie no cuadran.
-    expect(frase).toMatch(/no cuentan una coincidencia parcial como resuelta/i)
+    // Y por qué la tasa no la cuenta: si no, la pastilla y el 0 % de verificación no
+    // cuadran. Sin nada resuelto no hay casilla de discrepancia, así que la frase habla
+    // de una sola tasa (tests/laboratorio-casillas-vacias.test.jsx).
+    expect(frase).toMatch(/no cuenta una coincidencia parcial como resuelta/i)
   })
 
   it('cuántas parciales sale del recuento, no de la prosa', () => {

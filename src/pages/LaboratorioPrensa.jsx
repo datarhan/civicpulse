@@ -1148,8 +1148,8 @@ export default function LaboratorioPrensa() {
           hint={t('laboratorio.prensa.kpi.triangulacion.pie')}
         />
         {/* Decía «Hallazgos editoriales 17 · curados»: las 17 filas eran del curador
-            automático, de 5 lotes repetidos (`resumenHallazgos`). Cuenta lotes, y
-            dice quién los firmó. */}
+            automático, de 5 lotes repetidos (`resumenHallazgos`). Cuenta los hallazgos
+            distintos —un lote por historia—, y dice quién los firmó. */}
         {hallazgos.humanos > 0 ? (
           <KPI
             label={t('laboratorio.prensa.kpi.editoriales')}
@@ -1173,7 +1173,9 @@ export default function LaboratorioPrensa() {
         )}
       </div>
 
-      {aviso && lab.press.length > 0 && (
+      {/* Con `monitoredCount`, no con `lab.press`: las casillas cuentan también las
+          tarjetas fuera del feed, y si una tasa no sale, el aviso tiene que decir por qué. */}
+      {aviso && summary.monitoredCount > 0 && (
         <div
           role="status"
           style={{
