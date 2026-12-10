@@ -11,7 +11,9 @@ const enlace = { color: 'var(--civic)' }
  * respuesta corta y el enlace a la sección que la explica entera. No dice nada
  * que el cuerpo no diga ya, y no sustituye a nada: el cuerpo es el contrato.
  * La línea de los datos no dice «borrar todo»: el registro interno guarda el
- * texto de la queja, sin identidad, durante el plazo legal (#olvido).
+ * texto de la queja, sin identidad, durante el plazo legal (#olvido). Y no
+ * dice «cualquier otro dato»: el cuerpo sólo ofrece retirar la foto o la
+ * huella de voz de un cargo y un dato tuyo en una queja ajena o en su foto.
  *
  * Es la capa vecinal de la página (`data-lectura-vecinal`, que mide
  * `tests/e2e/medida-lecturas.spec.ts`), y `data-en-breve-bloque` hace que
@@ -66,7 +68,11 @@ function EnBreveAviso() {
         <strong>{t('avisoLegal.enBreve.datos.pregunta')}</strong>{' '}
         {t('avisoLegal.enBreve.datos.olvidar')} <code>/olvidar</code>{' '}
         {t('avisoLegal.enBreve.datos.codigo')} <code>/borrar_mis_datos</code>{' '}
-        {t('avisoLegal.enBreve.datos.borrar')}{' '}
+        {t('avisoLegal.enBreve.datos.borrar')} {t('avisoLegal.enBreve.datos.otros')}{' '}
+        <a href="mailto:civicpulse_es@proton.me" style={enlace}>
+          civicpulse_es@proton.me
+        </a>
+        .{' '}
         <a href="#olvido" style={enlace}>
           {t('avisoLegal.enBreve.datos.enlace')}
         </a>
@@ -518,8 +524,8 @@ export default function AvisoLegal() {
           , y no lo superaba. El proceso no redactaba hallazgos notables ni críticos, y no atribuía
           nada a una persona con nombre. Tampoco publicaba solo uno cuya cita se atribuyera a un
           grupo municipal de un solo concejal —que es nombrar a ese concejal—, ni uno cuyo texto o
-          cuyas citas lo nombraran o nombraran a otro cargo. Se detenía durante el periodo
-          electoral.
+          cuyas citas lo nombraran o nombraran a otro cargo. El proceso se detenía durante el
+          periodo electoral.
         </p>
         {/* /metodologia#politica-automatizacion lista estos procesos; hasta el 01-11-2026
             decía «Dos» y este documento no decía ninguno. Las dos últimas frases son de ese
@@ -739,11 +745,12 @@ export default function AvisoLegal() {
           del título y del detalle los teléfonos, correos, DNI, NIE, IBAN y matrículas que reconoce,
           y en su lugar deja «[dato personal retirado]». Lo retirado no se guarda en el bot —ni en
           su registro, ni en los mensajes a quien modera las quejas, ni en lo que se publica—: sólo
-          cuántos de cada tipo. El bot te dice qué te ha quitado. Sigue, como todo lo que le
-          escribes, en tu conversación de Telegram. La detección es automática y sólo reconoce lo
-          que tiene una forma fija: un nombre, una dirección o un dato de salud no los reconoce, y
-          por eso cada queja pasa además la revisión que se explica a continuación. Si aun así ves
-          un dato tuyo publicado, pide su retirada por la vía de rectificación de esta página.
+          cuántos de cada tipo. El bot te dice qué te ha quitado. Lo retirado sigue, como todo lo
+          que le escribes, en tu conversación de Telegram. La detección es automática y sólo
+          reconoce lo que tiene una forma fija: un nombre, una dirección o un dato de salud no los
+          reconoce, y por eso cada queja pasa además la revisión que se explica a continuación. Si
+          aun así ves un dato tuyo publicado, pide su retirada por la vía de rectificación de esta
+          página.
         </p>
         <p>
           <strong>Revisión antes de publicar</strong>: el texto de cada queja nueva, su categoría y

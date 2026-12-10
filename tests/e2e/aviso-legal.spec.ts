@@ -2,20 +2,22 @@ import { test, expect } from '@playwright/test'
 
 /**
  * /aviso-legal: el recuadro de arriba y las anclas de las que dependen otras
- * páginas y el bot (plan de las dos lecturas, 4a.9).
+ * páginas y los enlaces compartidos (plan de las dos lecturas, 4a.9).
  *
- * Un ancla rota no da error: quien pulsa «réplica» en una ficha, o el enlace
- * que le manda el bot, aterriza en lo alto de un aviso de veinte pantallas sin
+ * Un ancla rota no da error: quien pulsa «réplica» en una ficha, o un enlace
+ * compartido con ancla, aterriza en lo alto de un aviso de veinte pantallas sin
  * saber dónde mirar. Por eso la lista de anclas está escrita aquí y no sale de
  * la página: si alguien renombra una, la prueba tiene que fallar, no adaptarse.
  */
 const ANCLAS_ENLAZADAS = [
-  'rectificacion', // la enlazan las fichas, el bot y /metodologia
-  'opinion',
-  'politica-quejas',
+  'rectificacion', // Hallazgos, Promesas, el laboratorio de prensa
+  'opinion', // OpinionEditor y /metodologia
+  'politica-quejas', // README y CODE_OF_CONDUCT
+  // Las dos siguientes no las enlaza hoy nadie de fuera; se guardan por si un
+  // enlace compartido las lleva (las URL con ancla circulan fuera del sitio).
   'fuentes',
   'subida-firmada',
-  'identidad', // las dos últimas, del recuadro
+  'identidad', // las dos últimas, del recuadro de arriba
   'olvido',
 ]
 
@@ -69,6 +71,7 @@ test.describe('/aviso-legal', () => {
     await page.goto('/aviso-legal', { waitUntil: 'domcontentloaded' })
     const caja = page.locator('[data-aviso-en-breve]')
     await expect(caja).toContainText('Vols corregir alguna cosa o respondre?', { timeout: 8000 })
+    await expect(caja).toContainText('Vols que retirem les teues dades?')
     await expect(caja).toContainText("Qui respon d'aquest web?")
     // El cuerpo es el contrato y va en castellano: las citas no se traducen.
     await expect(page.getByText('Cómo pedir una corrección').first()).toBeVisible()

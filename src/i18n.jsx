@@ -107,8 +107,10 @@ export const CATALOGUE = {
     'avisoLegal.enBreve.datos.pregunta': '¿Quieres que retiremos tus datos?',
     'avisoLegal.enBreve.datos.olvidar': 'Si enviaste una queja, manda al bot',
     'avisoLegal.enBreve.datos.codigo': 'con su código (Q-…), o',
-    'avisoLegal.enBreve.datos.borrar':
-      'para retirarlas todas y borrar tu identidad del bot. Para cualquier otro dato, escribe al mismo correo.',
+    'avisoLegal.enBreve.datos.borrar': 'para retirarlas todas y borrar tu identidad del bot.',
+    // No «cualquier otro dato»: el cuerpo sólo ofrece retirar estos.
+    'avisoLegal.enBreve.datos.otros':
+      'Si eres cargo y quieres retirar tu foto o tu huella de voz, o si un dato tuyo aparece en una queja ajena o en su foto, escribe a',
     'avisoLegal.enBreve.datos.enlace': 'Qué se borra y qué queda ↓',
     'avisoLegal.enBreve.quien.pregunta': '¿Quién responde de esta web?',
     'avisoLegal.enBreve.quien.antes': 'Su mantenedor, que firma el proyecto con su nombre en',
@@ -4025,7 +4027,9 @@ export const CATALOGUE = {
     'avisoLegal.enBreve.datos.olvidar': 'Si vas enviar una queixa, envia al bot',
     'avisoLegal.enBreve.datos.codigo': 'amb el seu codi (Q-…), o',
     'avisoLegal.enBreve.datos.borrar':
-      'per a retirar-les totes i esborrar la teua identitat del bot. Per a qualsevol altra dada, escriu al mateix correu.',
+      'per a retirar-les totes i esborrar la teua identitat del bot.',
+    'avisoLegal.enBreve.datos.otros':
+      "Si ets càrrec i vols retirar la teua foto o la teua empremta de veu, o si una dada teua apareix en una queixa d'altri o en la seua foto, escriu a",
     'avisoLegal.enBreve.datos.enlace': "Què s'esborra i què hi queda ↓",
     'avisoLegal.enBreve.quien.pregunta': "Qui respon d'aquest web?",
     'avisoLegal.enBreve.quien.antes': 'El seu mantenidor, que signa el projecte amb el seu nom a',

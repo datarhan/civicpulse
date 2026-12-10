@@ -513,8 +513,12 @@ describe('el plazo de conservación se lee de donde se cumple', () => {
   )
 
   it('el aviso legal cuenta qué borra /borrar_mis_datos, y el bot lo tiene', () => {
+    // El párrafo del cuerpo, no el recuadro de arriba, que también nombra la
+    // orden: sin el párrafo, «/borrar_mis_datos» seguiría en la página.
     const aviso = plano('src/pages/AvisoLegal.jsx')
-    expect(aviso).toContain('/borrar_mis_datos')
+    const parrafo = aviso.slice(aviso.indexOf('Borrar todos tus datos'))
+    expect(aviso).toContain('Borrar todos tus datos')
+    expect(parrafo.slice(0, 200)).toContain('/borrar_mis_datos')
     const borrar = lee('bot/src/services/ciudadano.ts')
     for (const tabla of ['apoyos', 'subscriptions', 'ciudadanos']) {
       expect(borrar, `olvidarTodo no borra ${tabla}`).toMatch(new RegExp(`DELETE FROM ${tabla}\\b`))
@@ -758,5 +762,52 @@ describe('las normas del canal (/aviso-legal#politica-quejas) dicen lo que hace 
   it('la norma no promete que una foto ilegal no llegue a publicarse: nadie la ve antes', () => {
     expect(NORMAS).toContain('Una foto, en cambio, no la ve nadie antes de publicarse')
     expect(NORMAS).not.toMatch(/Nunca se publica[^.]*abuso sexual/)
+  })
+})
+
+/**
+ * El recuadro de arriba de /aviso-legal (plan de las dos lecturas, 4a.9) vive
+ * en el catálogo, no en la página, así que las pruebas de arriba —que leen
+ * `plano('src/pages/AvisoLegal.jsx')`— no lo ven. Un resumen no dice más que su
+ * detalle: cada cosa que promete el recuadro tiene que estar en el cuerpo, con
+ * las palabras del cuerpo, y las dos lenguas tienen las mismas líneas.
+ */
+describe('el recuadro de /aviso-legal no promete nada que el cuerpo no diga', () => {
+  const AVISO = plano('src/pages/AvisoLegal.jsx')
+  const clavesDe = (loc) =>
+    Object.keys(CATALOGUE[loc])
+      .filter((k) => k.startsWith('avisoLegal.enBreve.'))
+      .sort()
+  const CAJA = clavesDe('es')
+    .map((k) => CATALOGUE.es[k])
+    .join(' ')
+
+  it('mide algo: el recuadro está en el catálogo y la página lo pinta', () => {
+    expect(CAJA.length).toBeGreaterThan(300)
+    expect(lee('src/pages/AvisoLegal.jsx')).toMatch(/<EnBreveAviso \/>/)
+  })
+
+  it('no ofrece retirar «cualquier otro dato», que el cuerpo no ofrece', () => {
+    expect(CAJA).not.toMatch(/cualquier otro dato/i)
+  })
+
+  it('las dos lenguas tienen las mismas líneas', () => {
+    expect(clavesDe('ca')).toEqual(clavesDe('es'))
+  })
+
+  it.each([
+    // [lo que dice el recuadro, lo que dice el cuerpo]
+    ['no hace falta ninguna cuenta', 'No hace falta ninguna cuenta'],
+    ['manda al bot', '/olvidar Q-XXXXXXXX'],
+    ['borrar tu identidad del bot', 'borra tu identidad de Telegram del registro del bot'],
+    ['firma el proyecto con su nombre en', 'que lo firma con su nombre en'],
+    ['asume la responsabilidad editorial', 'asume responsabilidad editorial individual'],
+    ['Si eres cargo y quieres retirar tu foto', 'pueden solicitar la eliminación de su fotografía'],
+    ['o tu huella de voz', 'Se borra a petición'],
+    ['un dato tuyo aparece en una queja ajena', 'Si aun así ves un dato tuyo publicado'],
+    ['o en su foto', 'apareces en ella sin haberla enviado'],
+  ])('«%s» está respaldado en el cuerpo por «%s»', (caja, cuerpo) => {
+    expect(CAJA).toContain(caja)
+    expect(AVISO).toContain(cuerpo)
   })
 })
