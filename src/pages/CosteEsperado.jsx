@@ -193,7 +193,7 @@ export default function CosteEsperado() {
           ) : (
             ' una parte del gasto'
           )}
-          ; todo lo demás —turismo, polígonos, dispersión, decisiones— queda fuera del modelo, y por
+          . Todo lo demás —turismo, polígonos, dispersión, decisiones— queda fuera del modelo. Por
           eso las bandas son anchas y casi nada cae fuera. El número legible es cuántas veces lo
           esperado, con su banda al lado. Las reglas de{' '}
           <a
@@ -341,9 +341,9 @@ export default function CosteEsperado() {
             <li>
               La muestra publicada es anónima —dos números por punto, ordenada por población— y
               ningún municipio ajeno aparece en el fichero servido. La población va exacta a
-              propósito, aunque con un censo delante permita deducir qué municipio es cada punto: la
+              propósito, aunque con un censo delante permita deducir qué municipio es cada punto. La
               negativa de esta casa es a <em>firmar</em> nombres, no a que el análisis sea
-              reproducible, y redondearla rompería la reproducción exacta de la recta que la guarda
+              reproducible. Y redondearla rompería la reproducción exacta de la recta que la guarda
               comprueba. El método está entero precisamente para que esa negativa no sea opacidad:
               cualquiera puede rehacer la tabla desde los libros del ministerio.
             </li>

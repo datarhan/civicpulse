@@ -383,7 +383,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.eyebrow': 'Observatorio de medios · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratorio de verificación de prensa',
     'laboratorio.prensa.intro':
-      'De cada titular sobre Riba-roja se extraen sus afirmaciones y se intenta contrastarlas contra los datos públicos (contratos PLACSP y TED, subvenciones BDNS, padrón INE, paro SEPE, BOE) y el catálogo de promesas. {veredictos} Indicadores de fiabilidad inspirados en el {trust} y triangulación al estilo {bellingcat}.',
+      'De cada titular sobre Riba-roja se extraen sus afirmaciones y se intenta contrastarlas contra los datos públicos (contratos PLACSP y TED, subvenciones BDNS, padrón INE, paro SEPE, BOE) y el catálogo de promesas. {veredictos} Los indicadores de fiabilidad de cada titular se inspiran en el {trust}, una red internacional de medios que define qué debe mostrar una noticia para que el lector pueda juzgar si es fiable. La triangulación, que mira si tres medios o más cuentan la misma historia, sigue el estilo de {bellingcat}, un colectivo que investiga con fuentes abiertas.',
     'laboratorio.prensa.datos': 'Laboratorio',
     'laboratorio.prensa.experimento': 'Es uno de los experimentos del {laboratorio}.',
     'laboratorio.prensa.experimento.enlace': 'laboratorio',
@@ -506,12 +506,12 @@ export const CATALOGUE = {
     'laboratorio.prensa.hallazgos.firmados': '{n} firmados',
     'laboratorio.prensa.hallazgos.automaticos.uno': '{n} automático',
     'laboratorio.prensa.hallazgos.automaticos': '{n} automáticos',
-    'laboratorio.prensa.hallazgos.lotes.uno': '{n} lote sin revisión humana',
-    'laboratorio.prensa.hallazgos.lotes': '{n} lotes sin revisión humana',
+    'laboratorio.prensa.hallazgos.lotes.uno': '{n} hallazgo sin revisión humana',
+    'laboratorio.prensa.hallazgos.lotes': '{n} hallazgos sin revisión humana',
     'laboratorio.prensa.hallazgos.automatico': 'Automático, sin revisión humana',
     'laboratorio.prensa.hallazgos.firmado': 'Firmado por una persona curadora',
     'laboratorio.prensa.hallazgos.veces': ' · publicado {n} veces desde el {fecha}',
-    'laboratorio.prensa.hallazgos.mas': '+{n} lotes más',
+    'laboratorio.prensa.hallazgos.mas': '+{n} hallazgos más',
     'laboratorio.prensa.politica':
       '**Política editorial.** Los veredictos verificado/discrepa contrastan datos municipales públicos contra las afirmaciones del medio citado. Nunca atribuimos opinión a periodistas individuales; sólo a la línea institucional del medio. {enlace}',
     'laboratorio.prensa.politica.enlace': 'Leer metodología →',
@@ -542,7 +542,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.aviso.pendiente.texto':
       'Se están monitorizando {titulares}, pero todavía no se ha extraído ninguna afirmación de ellos, así que las tasas no tienen nada que medir.',
     'laboratorio.prensa.aviso.tasas':
-      'Por eso la tasa de discrepancia aparece como «—» —no hay nada resuelto entre lo que dividir— y la de verificación marca el 0 % que le corresponde.',
+      'Por eso no hay tasa de discrepancia —no hay nada resuelto entre lo que dividir— y la de verificación marca el 0 % que le corresponde.',
     'laboratorio.prensa.aviso.extraidas': '{afirmaciones} de {articulos}',
     'laboratorio.prensa.aviso.cotejo': 'Se han extraído {extraidas}, {cotejo}.',
     'laboratorio.prensa.aviso.parcial.titulo': 'Nada resuelto todavía.',
@@ -4246,7 +4246,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.eyebrow': 'Observatori de mitjans · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratori de verificació de premsa',
     'laboratorio.prensa.intro':
-      'De cada titular sobre Riba-roja se n’extrauen les afirmacions i s’intenta contrastar-les amb les dades públiques (contractes PLACSP i TED, subvencions BDNS, padró INE, atur SEPE, BOE) i el catàleg de promeses. {veredictos} Indicadors de fiabilitat inspirats en el {trust} i triangulació a l’estil {bellingcat}.',
+      'De cada titular sobre Riba-roja se n’extrauen les afirmacions i s’intenta contrastar-les amb les dades públiques (contractes PLACSP i TED, subvencions BDNS, padró INE, atur SEPE, BOE) i el catàleg de promeses. {veredictos} Els indicadors de fiabilitat de cada titular s’inspiren en el {trust}, una xarxa internacional de mitjans que defineix què ha de mostrar una notícia perquè el lector puga jutjar si és fiable. La triangulació, que mira si tres mitjans o més conten la mateixa història, segueix l’estil de {bellingcat}, un col·lectiu que investiga amb fonts obertes.',
     'laboratorio.prensa.datos': 'Laboratori',
     'laboratorio.prensa.experimento': 'És un dels experiments del {laboratorio}.',
     'laboratorio.prensa.experimento.enlace': 'laboratori',
@@ -4369,12 +4369,12 @@ export const CATALOGUE = {
     'laboratorio.prensa.hallazgos.firmados': '{n} signades',
     'laboratorio.prensa.hallazgos.automaticos.uno': '{n} automàtica',
     'laboratorio.prensa.hallazgos.automaticos': '{n} automàtiques',
-    'laboratorio.prensa.hallazgos.lotes.uno': '{n} lot sense revisió humana',
-    'laboratorio.prensa.hallazgos.lotes': '{n} lots sense revisió humana',
+    'laboratorio.prensa.hallazgos.lotes.uno': '{n} troballa sense revisió humana',
+    'laboratorio.prensa.hallazgos.lotes': '{n} troballes sense revisió humana',
     'laboratorio.prensa.hallazgos.automatico': 'Automàtica, sense revisió humana',
     'laboratorio.prensa.hallazgos.firmado': 'Signada per una persona curadora',
     'laboratorio.prensa.hallazgos.veces': ' · publicada {n} vegades des del {fecha}',
-    'laboratorio.prensa.hallazgos.mas': '+{n} lots més',
+    'laboratorio.prensa.hallazgos.mas': '+{n} troballes més',
     'laboratorio.prensa.politica':
       '**Política editorial.** Els veredictes verificat/discrepa contrasten dades municipals públiques amb les afirmacions del mitjà citat. Mai no atribuïm opinió a periodistes individuals; només a la línia institucional del mitjà. {enlace}',
     'laboratorio.prensa.politica.enlace': 'Llegir la metodologia →',
@@ -4405,7 +4405,7 @@ export const CATALOGUE = {
     'laboratorio.prensa.aviso.pendiente.texto':
       'S’estan monitoritzant {titulares}, però encara no se n’ha extret cap afirmació, així que les taxes no tenen res a mesurar.',
     'laboratorio.prensa.aviso.tasas':
-      'Per això la taxa de discrepància apareix com a «—» —no hi ha res resolt entre què dividir— i la de verificació marca el 0 % que li correspon.',
+      'Per això no hi ha taxa de discrepància —no hi ha res resolt entre què dividir— i la de verificació marca el 0 % que li correspon.',
     'laboratorio.prensa.aviso.extraidas': '{afirmaciones} de {articulos}',
     'laboratorio.prensa.aviso.cotejo': 'S’han extret {extraidas}, {cotejo}.',
     'laboratorio.prensa.aviso.parcial.titulo': 'Encara no hi ha res resolt.',
