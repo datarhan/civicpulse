@@ -1,6 +1,6 @@
 {
   "plenoId": "rmtyr",
-  "generatedAt": "2026-12-08T00:06:33.836Z",
+  "generatedAt": "2026-12-10T10:14:19.986Z",
   "model": "gemini-3.5-flash",
   "promptVersion": "speaker-map-v2",
   "chunkSeconds": 600,
@@ -5422,6 +5422,4338 @@
       "end": 6550,
       "speaker": "c10/SPEAKER_02",
       "text": "la nota de prensa que han preparado porque se aprobó por todas las fuerzas políticas"
+    },
+    {
+      "start": 600,
+      "end": 606,
+      "speaker": "c01/SPEAKER_00",
+      "text": "[música]"
+    },
+    {
+      "start": 629,
+      "end": 635,
+      "speaker": "c01/SPEAKER_00",
+      "text": "[música]"
+    },
+    {
+      "start": 1040,
+      "end": 1042.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Bon dia a totes i a tots."
+    },
+    {
+      "start": 1042.2,
+      "end": 1048.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Anem a començar el ple extraordinari i urgent en l'ordre del dia que tenim que teniu tots vostès."
+    },
+    {
+      "start": 1048.2,
+      "end": 1050.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Eva."
+    },
+    {
+      "start": 1050.2,
+      "end": 1054.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Primer punt és ratificar el caràcter urgent de la sessió. La justificació, José."
+    },
+    {
+      "start": 1054.2,
+      "end": 1059.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Justifica la urgència i ofereix les comissions informatives."
+    },
+    {
+      "start": 1059.2,
+      "end": 1063.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Sí. Hola, bon dia. Buenos días."
+    },
+    {
+      "start": 1063.2,
+      "end": 1074.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Bueno, la urgencia, como ya hemos comentado y hablamos incluso en la junta de portavoces y ayer en las comisiones informativas,"
+    },
+    {
+      "start": 1074.2,
+      "end": 1083.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "sabéis que este presupuesto lo estuvimos ya hablando, negociando en el mes de octubre del año pasado,"
+    },
+    {
+      "start": 1083.2,
+      "end": 1092.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "casi a punto ya de ultimar detalles y de ya iniciar el tema de los informes."
+    },
+    {
+      "start": 1092.2,
+      "end": 1094.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Disculpe, un minuto. Un problema técnico."
+    },
+    {
+      "start": 1094.2,
+      "end": 1096.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Es que no van las cámaras."
+    },
+    {
+      "start": 1096.2,
+      "end": 1097.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "¿Han avisat?"
+    },
+    {
+      "start": 1097.2,
+      "end": 1101.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Avisat, avisat ato sí. Ha avisat ato sí."
+    },
+    {
+      "start": 1101.2,
+      "end": 1104.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Sí, se inicia."
+    },
+    {
+      "start": 1104.2,
+      "end": 1113.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Bien. Y que desgraciadamente pues ocurrió una catástrofe que nunca vista por nadie de nosotros,"
+    },
+    {
+      "start": 1113.2,
+      "end": 1122.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "que es la DANA de finales de octubre. A partir de ahí, todo cambió y nos dedicamos,"
+    },
+    {
+      "start": 1122.2,
+      "end": 1130.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "como es normal, al tema de emergencias. Se crearon se hicieron más de setenta contratos de emergencia. De aquí agradezco al trabajo ingente que hizo también el área de contratación,"
+    },
+    {
+      "start": 1130.2,
+      "end": 1140.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "así como todos los servicios del Ayuntamiento, todo el personal del Ayuntamiento que se puso manos a la obra sin esperar nada en absoluto a cambio,"
+    },
+    {
+      "start": 1140.2,
+      "end": 1148.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "tanto policía como Brigas i Serveis, como Fomento Económico, Servicios Sociales. Bueno, todas las áreas se pusieron y de aquí agradecer su su trabajo manos a la obra."
+    },
+    {
+      "start": 1148.2,
+      "end": 1157.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Y a partir de ahí, pues con con unos contratos de emergencia que inicialmente suponían más de dos millones y medio de euros,"
+    },
+    {
+      "start": 1157.2,
+      "end": 1165.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "pues era evidente que no era posible pues aprobar un presupuesto porque este ya tenía desequilibrio presupuestario y era inviable llevarlo a cabo."
+    },
+    {
+      "start": 1165.2,
+      "end": 1175.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Esto ha hecho que durante estos meses del dos mil veinticinco hayamos trabajado para volver a la senda del equilibrio presupuestario. En estos momentos,"
+    },
+    {
+      "start": 1175.2,
+      "end": 1185.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "así es, ya tenemos equilibrio presupuestario y con lo que es realmente necesario llevarlo a pleno lo más urgente, una vez ya tener esas cuentas correctas,"
+    },
+    {
+      "start": 1185.2,
+      "end": 1194.2,
+      "speaker": "c01/SPEAKER_01",
+      "text": "es esencial para el buen funcionamiento del del Ayuntamiento y de las áreas que están en el mismo. Y por eso es la urgencia de llevarlo ya hoy a cabo este presupuesto. Gracias."
+    },
+    {
+      "start": 1194.2,
+      "end": 1197.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Vale, pues una volta explicada, anem a votar la urgència, si us pareix."
+    },
+    {
+      "start": 1197.2,
+      "end": 1201.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Anem votant la urgència. A favor, en contra o abstenció?"
+    },
+    {
+      "start": 1201.2,
+      "end": 1209.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": ""
+    },
+    {
+      "start": 1209.2,
+      "end": 1212.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Onze a favor, set en contra i tres abstencions. Grup Socialista?"
+    },
+    {
+      "start": 1212.2,
+      "end": 1213.2,
+      "speaker": "c01/SPEAKER_02",
+      "text": "A favor."
+    },
+    {
+      "start": 1213.2,
+      "end": 1215.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Partido Popular?"
+    },
+    {
+      "start": 1215.2,
+      "end": 1216.2,
+      "speaker": "c01/SPEAKER_03",
+      "text": "En contra."
+    },
+    {
+      "start": 1216.2,
+      "end": 1217.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "VOX?"
+    },
+    {
+      "start": 1217.2,
+      "end": 1218.2,
+      "speaker": "c01/SPEAKER_04",
+      "text": "Abstenció."
+    },
+    {
+      "start": 1218.2,
+      "end": 1219.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Esquerra Unida Podem?"
+    },
+    {
+      "start": 1219.2,
+      "end": 1220.2,
+      "speaker": "c01/SPEAKER_05",
+      "text": "Abstenció."
+    },
+    {
+      "start": 1220.2,
+      "end": 1221.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Compromís?"
+    },
+    {
+      "start": 1221.2,
+      "end": 1222.2,
+      "speaker": "c01/SPEAKER_06",
+      "text": "Abstenció."
+    },
+    {
+      "start": 1222.2,
+      "end": 1230.2,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Vale, pues queda aprovada la urgència i passaríem al primer punt de l'ordre del dia, que és el de Recursos Humans, aprovació sobre mesures d'actualització."
+    },
+    {
+      "start": 6600,
+      "end": 6606.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "excepto por el PSOE. Riba-roja descarta celebrar, rechaza una moción presentada por Vox,"
+    },
+    {
+      "start": 6606.2,
+      "end": 6611.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "sería una muestra de imprudencia, eso es lo que sale en prensa."
+    },
+    {
+      "start": 6611.2,
+      "end": 6617.5,
+      "speaker": "c11/SPEAKER_00",
+      "text": "El Ayuntamiento convocará la próxima semana para hacerlo él. Claro, yo sé que se ahora se ha convocado la Junta de Portavoces,"
+    },
+    {
+      "start": 6617.5,
+      "end": 6622.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "se ha creado una comisión para eh que preparemos el reconocimiento que se merecen,"
+    },
+    {
+      "start": 6622.8,
+      "end": 6630.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "pero hombre, que por favor les pido eh que sean un poquito más prudentes y no tan sesgados ideológicamente"
+    },
+    {
+      "start": 6630.2,
+      "end": 6637.6,
+      "speaker": "c11/SPEAKER_00",
+      "text": "al partido que está en el Gobierno. Es que me parece algo escandaloso. Claro, algunos me preguntan \"Oye, Riba-roja va fenomenal, ¿no?\""
+    },
+    {
+      "start": 6637.6,
+      "end": 6643.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Y digo, hombre, si estás leyendo la prensa, vamos, eh estaba Marbella, está Cannes y a lo mejor la gente se quiere venir aquí a Riba-roja."
+    },
+    {
+      "start": 6643.8,
+      "end": 6651.5,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Yo creo que pido, como diría aquel, un poquito de por favor en las comunicaciones que se hacen a la prensa porque es está pagado por el por todo el pueblo."
+    },
+    {
+      "start": 6651.5,
+      "end": 6700.9,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Eh y es cierto que hay una radio que lleva veinte años que se ha comentado y fíjese no pongo ni siquiera en duda el importe que haya que destinar."
+    },
+    {
+      "start": 6700.9,
+      "end": 6709.9,
+      "speaker": "c11/SPEAKER_00",
+      "text": "No es un tema económico, es un tema ideológico de pluralidad y de respeto. El PP presentó una moción sobre este tema sobre la televisión para que fuera plural"
+    },
+    {
+      "start": 6709.9,
+      "end": 6717.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "y dijeron que no, que era muy plural. Bueno, yo sinceramente no lo veo. Y es un tema de presupuestos porque al final esto sale del dinero de todos los contribuyentes."
+    },
+    {
+      "start": 6717.2,
+      "end": 6727.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Eh ya he comentado el tema del ECA con lo que hay, pero bueno y en inversiones por eh por hacerlo más breve efectivamente se han explicado que hay partidas que"
+    },
+    {
+      "start": 6727.1,
+      "end": 6735.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "de los de los dieciocho millones de euros eh para inversiones que se van a a desarrollar."
+    },
+    {
+      "start": 6735.2,
+      "end": 6743.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Pero sí que es cierto que nosotros cuestionamos la planificación a largo plazo, hay casos en el presupuesto que parecen dispersos"
+    },
+    {
+      "start": 6743.2,
+      "end": 6753.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "y en algunos gastos como relacionados con publicidad, eventos, etcétera, nosotros entendemos que generan dudas sobre la eficiencia y el uso eh de esos recursos públicos."
+    },
+    {
+      "start": 6753.2,
+      "end": 6763.4,
+      "speaker": "c11/SPEAKER_00",
+      "text": "En resumen consideramos que en el estado de gastos eh hay un desequilibrio en la priorización de recursos y una falta de justificación eh política en algunas partidas elevadas, elevadas,"
+    },
+    {
+      "start": 6763.4,
+      "end": 6771.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "y esto puede afectar a la credibilidad y gestión eficiente del Ayuntamiento. En la parte de ingresos pues es que es más de lo mismo, eh"
+    },
+    {
+      "start": 6771.1,
+      "end": 6780.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "los impuestos directos que son diecisiete millones novecientos diecisiete mil euros como el IBI urbano pues se ha visto incrementado. Eh el IAE eh"
+    },
+    {
+      "start": 6780.2,
+      "end": 6789.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "es cierto que las contestaciones que da la ley que rige los ayuntamientos eh es la que es y es de ámbito estatal. Eh"
+    },
+    {
+      "start": 6789.2,
+      "end": 6797.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "pero sí que es cierto que gestionando bien la parte de gastos se podrían reducir sin eliminar los servicios básicos se podría reducir la carga fiscal que se tiene en este Ayuntamiento."
+    },
+    {
+      "start": 6797.8,
+      "end": 6807.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Y para eso yo estoy de acuerdo, hay que presentar propuestas o medidas de mejora porque solamente opinar de una manera diferente, bueno, ¿y qué haría?"
+    },
+    {
+      "start": 6807.2,
+      "end": 6815.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Pues eh aquí todas las no solamente el equipo que está en gobierno, sino creo que con el ánimo y sé que en muchas ocasiones se tiene de diálogo,"
+    },
+    {
+      "start": 6815.1,
+      "end": 6824.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "habría que definir un plan estratégico de inversión, pero un plan estratégico por lo menos eh a cinco años, porque habrá elecciones dentro en mayo del dos mil veintisiete,"
+    },
+    {
+      "start": 6824.2,
+      "end": 6829.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "pero tendría que definir un plan estratégico de inversión en el en el municipio."
+    },
+    {
+      "start": 6829.8,
+      "end": 6838.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "También habría que priorizar proyectos y actividades alineadas con las necesidades reales de los vecinos y vinculadas a servicios públicos esenciales."
+    },
+    {
+      "start": 6838.1,
+      "end": 6844.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Que se están haciendo, se podrían mejorar. Eh los criterios de concesión de subvenciones y ayudas"
+    },
+    {
+      "start": 6844.2,
+      "end": 6852.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "se debería especificar más en los criterios de a quién se conceden esas ayudas y hay algo fundamental que es el eh"
+    },
+    {
+      "start": 6852.1,
+      "end": 6863.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "reconocer qué resultados se han obtenido en base a unas expectativas o en base a unos presupuestos de qué resultados que que se quieren. Es cierto que me reconoce"
+    },
+    {
+      "start": 6863.2,
+      "end": 6872.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "que hay algunos criterios que es eh que es un beneficio general y que tienen un mínimo, pero yo creo que en en el en el tema de subvenciones y ayudas"
+    },
+    {
+      "start": 6872.2,
+      "end": 6878.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "marcar unas pautas, marcar unos objetivos y ver si de verdad se han llegado debería ser bueno."
+    },
+    {
+      "start": 6878.8,
+      "end": 6888,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Y los informes, es cierto que Secretaría prepara unos informes y ahí reconozco que está somos hablando con otros ayuntamientos reconozco que somos punteros en muchas ocasiones"
+    },
+    {
+      "start": 6888,
+      "end": 6896.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "por la labor que hace la Secretaría y ahí le doy la enhorabuena. Pero sí que es cierto que se podrían publicar algunos informes de impactos en inversiones de actividades culturales, sociales y ambientales."
+    },
+    {
+      "start": 6896.8,
+      "end": 6907.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Sé que es un trabajo adicional y me brindo a a echar una mano en esa publicación. Hay una inversión en actividades culturales, sociales y ambientales y a ver qué resultados tiene."
+    },
+    {
+      "start": 6907.2,
+      "end": 6918.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "El tema de las partidas de gastos elevados en publicidad y propaganda esto ya lo hemos comentado y el Ayuntamiento sí que fomenta inversión en proyectos innovadores y sostenible,"
+    },
+    {
+      "start": 6918.8,
+      "end": 6927.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "por ejemplo los cursos que se han acabado de dar ahora sobre inteligencia artificial eh es otro punto muy positivo y podríamos establecer"
+    },
+    {
+      "start": 6927.2,
+      "end": 6933.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "unos diagnósticos y programas un poco más a largo plazo."
+    },
+    {
+      "start": 6933.8,
+      "end": 6942.9,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Me comenta el que hay un éxito que es el proyecto Net Generation de turismo de dos coma dos millones, es cierto, eso es una realidad y es positivo."
+    },
+    {
+      "start": 6942.9,
+      "end": 6953.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Y las propuestas que nosotros planteamos nuestro grupo para tratar independientemente de esta aprobación de presupuestos para el dos mil veinticinco trabajar"
+    },
+    {
+      "start": 6953.2,
+      "end": 6962.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "para que la ciudadanía, yo creo como hemos comentado antes con el las personas que se dedican a la política, estamos aquí por vocación y porque queremos cada uno con sus ideas"
+    },
+    {
+      "start": 6962.2,
+      "end": 6971.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "hacerle la vida más fácil y mejor a los demás, sería de verdad plantear unas reducciones en el IBI, esto sé que es complicado pero la idea debería ser eh reducirlo"
+    },
+    {
+      "start": 6971.1,
+      "end": 6978.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "y no nos a mí no me sirve diciendo que es que estamos en la media o por debajo de la media, no, es que tendríamos que estar la mayoría de administraciones tratando de recaudar lo menos posible"
+    },
+    {
+      "start": 6978.8,
+      "end": 6985.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "dando esos servicios esenciales básicos. Y luego las bonificaciones y simplificaciones de tasas municipales"
+    },
+    {
+      "start": 6985.1,
+      "end": 6996.1,
+      "speaker": "c11/SPEAKER_00",
+      "text": "eh se podrían hacer algunas reducciones en licencia de apertura urbanística y por tasas de actividad económica y sobre todo algo que nos preocupa o me preocupa especialmente y es eh ayuda a la familia."
+    },
+    {
+      "start": 6996.1,
+      "end": 7004.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Eh esto he dicho son propuestas para tratar independientemente de esta aprobación de presupuestos y a futuro. Yo voy a tratar de hacerles algunas propuestas eh para ver de qué manera"
+    },
+    {
+      "start": 7004.8,
+      "end": 7012,
+      "speaker": "c11/SPEAKER_00",
+      "text": "a las familias se le se les pudiera ayudar. Me reconoce y efectivamente es así y lo compartimos que tiene que haber un fomento de colaboración público-privada,"
+    },
+    {
+      "start": 7012,
+      "end": 7020.9,
+      "speaker": "c11/SPEAKER_00",
+      "text": "que esto al final es bueno y si se gestiona bien eh cuando estaba en activo eh una institución que era una caja de ahorros que todavía era pública"
+    },
+    {
+      "start": 7020.9,
+      "end": 7030.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "con entidades promotoras privadas conseguimos sacar más de quinientas viviendas de en el departamento que gestionaba, más de quinientas viviendas eh alquiler protegido que fue realmente un éxito"
+    },
+    {
+      "start": 7030.8,
+      "end": 7037.2,
+      "speaker": "c11/SPEAKER_00",
+      "text": "y es una idea que que mantengo."
+    },
+    {
+      "start": 7037.2,
+      "end": 7043.9,
+      "speaker": "c11/SPEAKER_00",
+      "text": "Nuestro voto, porque no tendré probablemente no tendré ya segunda intervención,"
+    },
+    {
+      "start": 7043.9,
+      "end": 7051.9,
+      "speaker": "c11/SPEAKER_00",
+      "text": "eh nuestro voto eh con las contestaciones que nos ha dado va a ser el de abstención, abstención porque"
+    },
+    {
+      "start": 7051.9,
+      "end": 7060.8,
+      "speaker": "c11/SPEAKER_00",
+      "text": "eh creo que sí que va a haber un compromiso de estas dos partes fundamentales que es eh una gestión"
+    },
+    {
+      "start": 7060.8,
+      "end": 7068,
+      "speaker": "c11/SPEAKER_00",
+      "text": "eh coherente entre que no enfocada sesgada políticamente en todas las actividades"
+    },
+    {
+      "start": 7068,
+      "end": 7074.9,
+      "speaker": "c11/SPEAKER_00",
+      "text": "y que luego, por favor, lo que son los medios de comunicación eh no sean tan escandalosamente sesgados hacia el Partido Socialista. Gracias."
+    },
+    {
+      "start": 7074.9,
+      "end": 7078,
+      "speaker": "c11/SPEAKER_01",
+      "text": "Més paraules?"
+    },
+    {
+      "start": 7078,
+      "end": 7082,
+      "speaker": "c11/SPEAKER_01",
+      "text": "José María, ha demanat la paraula... José María Escarrihuela de Compromís."
+    },
+    {
+      "start": 7082,
+      "end": 7089.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Gràcies. Nosaltres en primer lloc tornar a agrair a José Ángel Recio, el responsable dels pressupostos de Riba-roja,"
+    },
+    {
+      "start": 7089.8,
+      "end": 7098.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "eh les reunions que hem tingut útils i diverses converses, també al vice-secretari i tornar a agrair també a tot l'equip que ha format part d'este desenvolupament"
+    },
+    {
+      "start": 7098.2,
+      "end": 7104.8,
+      "speaker": "c11/SPEAKER_02",
+      "text": "del pressupost. Eh, és veritat que creiem que és essencial parlar de de que en este Ajuntament tenim una majoria absoluta del Partit Socialista"
+    },
+    {
+      "start": 7104.8,
+      "end": 7112.9,
+      "speaker": "c11/SPEAKER_02",
+      "text": "i això també és veritat que genera un hermetisme a l'hora de negociar o de parlar dels pressupostos, perquè és cert que hi ha una bona iniciativa per part de José Ángel"
+    },
+    {
+      "start": 7112.9,
+      "end": 7118.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "i una iniciativa de poder parlar i de poder plantejar-les nostres propostes,"
+    },
+    {
+      "start": 7118.2,
+      "end": 7127.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "però també és veritat que, com he dit, hi ha un hermetisme d'una majoria absoluta que això dificulta eh a l'hora de negociar les nostres prioritats"
+    },
+    {
+      "start": 7127.2,
+      "end": 7138.2,
+      "speaker": "c11/SPEAKER_02",
+      "text": "o les nostres propostes perquè no eh són necessàries per a que s'aprove el pressupost. Hores d'ara hi ha una realitat que dificulta eixa negociació que"
+    },
+    {
+      "start": 7138.2,
+      "end": 7142,
+      "speaker": "c11/SPEAKER_02",
+      "text": "vull recalcar-ho perquè de les propostes que nosaltres vàrem fer ja en octubre o abans de l'any dos mil vint-i-quatre, moltes d'elles no estan reconegudes en este pressupost. Dit això, també..."
+    },
+    {
+      "start": 7200,
+      "end": 7213,
+      "speaker": "c12/SPEAKER_01",
+      "text": "tornar a recalcar, no? eixa tardança en en el pressupost. Aïn en les comissions informatives se parlava de de la melet de la DANA, que és veritat que ha afectat de manera considerable, i això és essencial,"
+    },
+    {
+      "start": 7213,
+      "end": 7228,
+      "speaker": "c12/SPEAKER_01",
+      "text": "però eh també és important, no? que no solament està la DANA i algun i hi ha altres factors que també lo que fan és que se retrase este pressupost a nivell d'organització i crec que també és essencial parlar de la planificació econòmica d'este Ajuntament que moltes voltes està afectada"
+    },
+    {
+      "start": 7228,
+      "end": 7234,
+      "speaker": "c12/SPEAKER_01",
+      "text": "i i a diversos retrasos."
+    },
+    {
+      "start": 7234,
+      "end": 7249,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Per altra banda, eh crec que és important també recalcar, no? eixa eh negativitat que té el aprovar uns pressupostos d'una manera tan tardana, perquè al final lo que fa és comprometre l'execució de noves partides o serveis"
+    },
+    {
+      "start": 7249,
+      "end": 7263,
+      "speaker": "c12/SPEAKER_01",
+      "text": "o la limitació en lo que és la part de contractes en personal i eh que se puga haver un retras en l'execució de programes nous o la impossibilitat de poder adaptar programes a la inflació o a les noves necessitats."
+    },
+    {
+      "start": 7263,
+      "end": 7275,
+      "speaker": "c12/SPEAKER_01",
+      "text": "I crec que això és important assenyalar-ho perquè al final s'aprovarà, se posarà en marxa en setembre, però dificulta diferents qüestions."
+    },
+    {
+      "start": 7275,
+      "end": 7288,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Per altra banda, també crec que és important assenyalar lo que fa referència a partides pressupostàries de l'any dos mil vint-i-quatre, les quals moltes d'elles no han arribat a eh superar el cinquanta per cent d'execució,"
+    },
+    {
+      "start": 7288,
+      "end": 7302,
+      "speaker": "c12/SPEAKER_01",
+      "text": "per tant, això també és essencial cara a plantejar el pressupost de l'any dos mil vint-i-cinq, perquè hi ha partides que també estan en el vint-i-cinq i estaven en el vint-i-quatre, però que en el vint-i-quatre no s'han executat, per tant entenem que en el vint-i-cinq tampoc."
+    },
+    {
+      "start": 7302,
+      "end": 7318,
+      "speaker": "c12/SPEAKER_01",
+      "text": "També considerem que és important eh per a este punt parlar del període mitjà de pagament, que ja sabem que està fora de la legalitat durant tot l'any dos mil vint-i-quatre i lo que portem de l'any dos mil vint-i-cinq."
+    },
+    {
+      "start": 7318,
+      "end": 7332,
+      "speaker": "c12/SPEAKER_01",
+      "text": "I parle del PMP perquè, com sabem, eh estar fora del període mitjà de pagament, estar fora de la legalitat, lo que fa és que puga afectar conseqüències a l'accés a les subvencions o de programes, i això també especialment en programes d'ocupació."
+    },
+    {
+      "start": 7332,
+      "end": 7341,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Eh per tant, crec que és important també parlar d'açò perquè ens afecta a partides pressupostàries que estan en este dos mil vint-i-cinq."
+    },
+    {
+      "start": 7341,
+      "end": 7354,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Dita això, també m'agradaria parlar de les de la externalització dels serveis públics. És una gran diferència que tenim en el Partit Socialista, que hem parlat en diverses eh voltes,"
+    },
+    {
+      "start": 7354,
+      "end": 7366,
+      "speaker": "c12/SPEAKER_01",
+      "text": "i també és un punt que sí que valorem en part positivament per els serveis que se donen i valorem que se milloren, perquè és una realitat, també és veritat que la forma política nosaltres la haguerem fet diferent,"
+    },
+    {
+      "start": 7366,
+      "end": 7373,
+      "speaker": "c12/SPEAKER_01",
+      "text": "però no deixem de valorar positivament que hi ha serveis que sí que se milloren o és l'objectiu de millorar-les."
+    },
+    {
+      "start": 7373,
+      "end": 7387,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Igualment en este punt, també hi ha una realitat que si se fa una mala praxi a nivell de externalització de serveis amb empreses externes, moltes voltes hi ha conseqüències negatives per a les treballadores i treballadors de serveis públics,"
+    },
+    {
+      "start": 7387,
+      "end": 7399,
+      "speaker": "c12/SPEAKER_01",
+      "text": "que és també lo que veiem en en este Ajuntament per culpa de moltes empreses que no complixen les obligacions en les treballadores i treballadors, però que fan serveis públics i per tant l'Ajuntament ha d'estar eh ahir."
+    },
+    {
+      "start": 7399,
+      "end": 7413,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Per altra part, parlant dels informes de tresoreria o d'intervenció, assenyalen respecte a este pressupost que hi ha una falta d'ajust de la despesa malgrat a a al remanent,"
+    },
+    {
+      "start": 7413,
+      "end": 7425,
+      "speaker": "c12/SPEAKER_01",
+      "text": "també una absència d'un pla de sanejament o justificacions febles per a la impossibilitat de fer-les qüestions de les retallades que també plantetgen per altra banda estos informes, no?"
+    },
+    {
+      "start": 7425,
+      "end": 7437,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Nosaltres eh parlant de de les propostes que valorant este este pressupost des de ja l'any dos mil vint-i-quatre, vàrem presentar diferents eh propostes que pensàvem que eren interessants,"
+    },
+    {
+      "start": 7437,
+      "end": 7451,
+      "speaker": "c12/SPEAKER_01",
+      "text": "de propostes a nivell d'urbanisme, a nivell de cultura, a nivell de tema de serveis socials, vull dir propostes de diferents àmbits, de les quals sí que algunes sí que se s'han inclòs, no? en eixe pressupost, però la seva majoria no."
+    },
+    {
+      "start": 7451,
+      "end": 7465,
+      "speaker": "c12/SPEAKER_01",
+      "text": "És veritat que nosaltres partíem d'una realitat que que no era positiva a nivell econòmic, per tant negociar o ampliar serveis per a l'any dos mil vint-i-cinq anava a ser complex compost,"
+    },
+    {
+      "start": 7465,
+      "end": 7477,
+      "speaker": "c12/SPEAKER_01",
+      "text": "però és veritat que nosaltres eh la nostra força de de negociar era reduïda per lo que comente de que no som necessaris a l'hora d'aprovar este pressupost,"
+    },
+    {
+      "start": 7477,
+      "end": 7485,
+      "speaker": "c12/SPEAKER_01",
+      "text": "per tant les nostres propostes també han tingut eixa poca importància dins d'este pressupost."
+    },
+    {
+      "start": 7485,
+      "end": 7499,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Nosaltres lo que volem o lo que vull proposar és eh totes estes propostes que no estan reconegudes en este dos mil vint-i-cinq, emplaçar-les a les negociacions ja en este any per al dos mil vint-i-sis."
+    },
+    {
+      "start": 7499,
+      "end": 7511,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Nosaltres no anem a a votar en contra d'este pressupost perquè pensem que hi ha coses que se han millorat, hi ha serveis que que se milloren, hi ha coses que sí que coincidim."
+    },
+    {
+      "start": 7511,
+      "end": 7524,
+      "speaker": "c12/SPEAKER_01",
+      "text": "És veritat que no anem a donar un vot a favor perquè considerem que hi ha moltíssimes propostes nostres que no estan dins i per tant lo que volem és emplaçar al Govern a tornar a negociar encara que sabem que continuarem en eixe mateix de la majoria absoluta,"
+    },
+    {
+      "start": 7524,
+      "end": 7536,
+      "speaker": "c12/SPEAKER_01",
+      "text": "però intentar tindre més temps per poder tindre les nostres propostes dins de eixe pressupost de l'any dos mil vint-i-sis, però sí eh dir que en este sentit nosaltres hui votarem una abstenció a este pressupost. Gràcies."
+    },
+    {
+      "start": 7536,
+      "end": 7539,
+      "speaker": "c12/SPEAKER_02",
+      "text": "Eh gràcies, eh Rafa, Compromís."
+    },
+    {
+      "start": 7539,
+      "end": 7553,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Bueno, eh trenta-u de juliol del dos mil vint-i-cinq i hui per fi eh aprovarem o s'aprovarà un pressupost per a aquest any. Eh bueno, doncs com la majoria han dit, eh evidentment prou tard."
+    },
+    {
+      "start": 7553,
+      "end": 7567,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Prou tard i per lo que tots sabem, pues eh molt ràpid. Però he de dir que no és la primera vegada que s'aprova un pressupost municipal en el mes de juliol. I no sol des de que entrà a gestionar en aquest Ajuntament"
+    },
+    {
+      "start": 7567,
+      "end": 7581,
+      "speaker": "c12/SPEAKER_03",
+      "text": "la meua progressista, primer en un pacte tripartit amb el Partit Socialista, Esquerra Unida i Compromís, sinó abans també s'havien aprovat els pressupostos en el any que eh estaven en vigor."
+    },
+    {
+      "start": 7581,
+      "end": 7591,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Què problemes crea este esta aprovació tardana? Pues com bé s'ha dit, eh la execució de les partides."
+    },
+    {
+      "start": 7591,
+      "end": 7604,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Eh entenem, i així li ho hem fet saber al al regidor, al que agraïm eh la seua predisposició i les seues explicacions, entenem que la DANA ha sigut algo que ha afectat en greu mesura a a molts ajuntaments"
+    },
+    {
+      "start": 7604,
+      "end": 7617,
+      "speaker": "c12/SPEAKER_03",
+      "text": "i i en este cas al nostre també, però eh creguem, i així li ho hem fet saber, que mm en el octubre del dos mil vint-i-quatre en el que teníem ja un esborrany de pressupost podria se podia haver treballat en ell"
+    },
+    {
+      "start": 7617,
+      "end": 7623,
+      "speaker": "c12/SPEAKER_03",
+      "text": "i haver-lo aprovat haver aprovat este pressupost del dos mil vint-i-cinq molt abans."
+    },
+    {
+      "start": 7623,
+      "end": 7637,
+      "speaker": "c12/SPEAKER_03",
+      "text": "També és cert que per el que ens ha dit el el regidor que eh pues estava pendent de les aportacions d'altres administracions per a quadrar ingressos i eh estructurar els gastos,"
+    },
+    {
+      "start": 7637,
+      "end": 7649,
+      "speaker": "c12/SPEAKER_03",
+      "text": "mm també ho entenem. Les administracions, les altres administracions com puguen ser Diputació, Generalitat o l'Estat espanyol, el Govern espanyol, eh també han tingut eh han patit eh les conseqüències de la DANA."
+    },
+    {
+      "start": 7649,
+      "end": 7653,
+      "speaker": "c12/SPEAKER_03",
+      "text": "O siga que crec que ha sigut un mal endèmic per a tots i totes."
+    },
+    {
+      "start": 7653,
+      "end": 7667,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Nosaltres en eixe sentit, eh sempre hem sigut partidaris de treballar un pressupost en temps i sobretot en anterioritat. Tenim eh almenys la la proposta del regidor de que el pressupost del dos mil vint-i-sis"
+    },
+    {
+      "start": 7667,
+      "end": 7674,
+      "speaker": "c12/SPEAKER_03",
+      "text": "començarem a negociar-lo, si pot ser, en setembre o octubre. Nosaltres pensem que hauria de ser així."
+    },
+    {
+      "start": 7674,
+      "end": 7686,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Però estem eh no ens anem a marcar els partits de la oposició en este cas, perquè també eh al Partit Socialista, que és el partit del Govern municipal,"
+    },
+    {
+      "start": 7686,
+      "end": 7698,
+      "speaker": "c12/SPEAKER_03",
+      "text": "eh en definitiva no li fan falta eh ni els vots del Partit Popular, ni els vots de Vox, ni els vots d'Esquerra Unida Podem, Unides Podem, ni els vots de Compromís."
+    },
+    {
+      "start": 7698,
+      "end": 7708,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Sí que agraïm eixa predisposició i sempre ho hem fet. Semper hem hem estat a disposició de l'equip de Govern per al que han cregut necessari."
+    },
+    {
+      "start": 7708,
+      "end": 7718,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Semper crec que des del grup municipal de Compromís hem aportat en positiu, sempre. I pues ens dol un poc que eh moltes vegades les nostres propostes s'hagen quedat eh en el caixó."
+    },
+    {
+      "start": 7718,
+      "end": 7724,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Així ha passat en el pressupost del dos mil vint-i-quatre..."
+    },
+    {
+      "start": 7800,
+      "end": 7805.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "i creguem que també va a passar en el 2025,"
+    },
+    {
+      "start": 7805.3,
+      "end": 7809.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "més que res per el temps que van a tindre d'execució."
+    },
+    {
+      "start": 7809.8,
+      "end": 7810.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Dites són..."
+    },
+    {
+      "start": 7810.9,
+      "end": 7817.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "vull recalcar que des del grup municipal de Compromís i des de Compromís, nosaltres"
+    },
+    {
+      "start": 7817.5,
+      "end": 7821,
+      "speaker": "c13/SPEAKER_00",
+      "text": "no som partidaris de reduir impostos."
+    },
+    {
+      "start": 7821,
+      "end": 7826.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Sempre i quan vagen acompanyats d'una millora"
+    },
+    {
+      "start": 7826.5,
+      "end": 7830.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "per a la gent del poble."
+    },
+    {
+      "start": 7830.6,
+      "end": 7835.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Nosaltres no som partidaris de rebaixar impostos com fan altres partits,"
+    },
+    {
+      "start": 7835.8,
+      "end": 7839.7,
+      "speaker": "c13/SPEAKER_00",
+      "text": "i l'exemple el tenim en la Generalitat, que han baixat els impostos a les"
+    },
+    {
+      "start": 7839.7,
+      "end": 7845.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "fortunes o a les persones més riques, han deixat d'ingressar cinc-cents milions de d'euros"
+    },
+    {
+      "start": 7845.4,
+      "end": 7850.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "i després volen que se mantinguen els serveis. Això"
+    },
+    {
+      "start": 7850.1,
+      "end": 7853.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "no casa, és totalment incongruent."
+    },
+    {
+      "start": 7853.6,
+      "end": 7861.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Des del 2015 quan entrà eixe govern progressista del tripartit, este Ajuntament,"
+    },
+    {
+      "start": 7861.2,
+      "end": 7864.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "vull dir que el pressupost del 202..."
+    },
+    {
+      "start": 7864.6,
+      "end": 7868.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "del 2015 quan entràrem en en juny pràcticament,"
+    },
+    {
+      "start": 7868.8,
+      "end": 7874,
+      "speaker": "c13/SPEAKER_00",
+      "text": "el pressupost era de vint-i-un milions i mig d'euros"
+    },
+    {
+      "start": 7874,
+      "end": 7879.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "i quan entràrem n'hi havien partides que estaven totalment executades,"
+    },
+    {
+      "start": 7879.4,
+      "end": 7882.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "totalment executades."
+    },
+    {
+      "start": 7882.8,
+      "end": 7888,
+      "speaker": "c13/SPEAKER_00",
+      "text": "O siga, lo que vol dir per a que la gent ho entenga, que en eixos departaments"
+    },
+    {
+      "start": 7888,
+      "end": 7892.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "no podíem fer res perquè no teníem ni un euro."
+    },
+    {
+      "start": 7892.5,
+      "end": 7896.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Durant estos deu anys, el Partit Socialista en esta legislatura passada"
+    },
+    {
+      "start": 7896.6,
+      "end": 7901.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "i en lo que portem d'esta, ha seguit la mateixa línia que portàvem"
+    },
+    {
+      "start": 7901.9,
+      "end": 7907,
+      "speaker": "c13/SPEAKER_00",
+      "text": "en la legislatura 2015-2019, que ha sigut un pressupost expansiu,"
+    },
+    {
+      "start": 7907,
+      "end": 7912.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "un pressupost i incrementar el pressupost per a incrementar els serveis."
+    },
+    {
+      "start": 7912.5,
+      "end": 7915.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "I jo,"
+    },
+    {
+      "start": 7915.3,
+      "end": 7921.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "en quant a algunes intervencions que se han fet hui en este ple,"
+    },
+    {
+      "start": 7921.2,
+      "end": 7925.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "jo he de dir que Riba-roja des del 2015 fins ara"
+    },
+    {
+      "start": 7925.8,
+      "end": 7931,
+      "speaker": "c13/SPEAKER_00",
+      "text": "ha millorat moltíssim, ha millorat moltíssim,"
+    },
+    {
+      "start": 7931,
+      "end": 7935.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "però no estem conformes. Nosaltres no estem conformes,"
+    },
+    {
+      "start": 7935.5,
+      "end": 7940.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "nosaltres volem que millore més, que la gent tinga més serveis,"
+    },
+    {
+      "start": 7940.2,
+      "end": 7945.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "que la gent gaudisca del nostre poble, que la gent vulga vindre a viure a Riba-roja."
+    },
+    {
+      "start": 7945.4,
+      "end": 7950.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Lo que no podem obviar és"
+    },
+    {
+      "start": 7950.3,
+      "end": 7954.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "que este poble ha canviat molt des del 2015."
+    },
+    {
+      "start": 7954.5,
+      "end": 7959.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "I no més que tenen que pegar-se una volteta per ell, veure"
+    },
+    {
+      "start": 7959.2,
+      "end": 7964,
+      "speaker": "c13/SPEAKER_00",
+      "text": "els carrils bici que s'han fet, tot lo que s'ha, tot lo que s'ha fet en en mobilitat,"
+    },
+    {
+      "start": 7964,
+      "end": 7967.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "eh, si parlem d'eixe programa contracte de serveis socials,"
+    },
+    {
+      "start": 7967.9,
+      "end": 7971.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "al qual hem de dir que va ser per obra i gràcia,"
+    },
+    {
+      "start": 7971.6,
+      "end": 7975.7,
+      "speaker": "c13/SPEAKER_00",
+      "text": "segons els cristians, de de la vicepresidenta"
+    },
+    {
+      "start": 7975.7,
+      "end": 7980.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "de la Generalitat Valenciana i i consellera de polítiques inclusives"
+    },
+    {
+      "start": 7980.8,
+      "end": 7984.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "i veïna nostra, vale, que se pogueren incrementar"
+    },
+    {
+      "start": 7984.8,
+      "end": 7989.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "els serveis en serveis socials i se mantenen i ho hem d'agrair-ho,"
+    },
+    {
+      "start": 7989.6,
+      "end": 7994.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "ens agradaria que també pues s'incrementaren per a donar més serveis."
+    },
+    {
+      "start": 7994.2,
+      "end": 7999.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Nosaltres vulguerem que s'incrementaren les partides d'igualtat,"
+    },
+    {
+      "start": 7999.1,
+      "end": 8003.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "que s'incrementaren les partides de mobilitat, que s'incrementaren les partides"
+    },
+    {
+      "start": 8003.2,
+      "end": 8007.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "de destinades a la memòria històrica, encara que altres no pensen"
+    },
+    {
+      "start": 8007.2,
+      "end": 8011.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "així, i sobretot ens agradaria que s'incrementaren les partides en cultura"
+    },
+    {
+      "start": 8011.5,
+      "end": 8015.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "i sobretot en cultura valenciana, que ahí he de dir que este"
+    },
+    {
+      "start": 8015.8,
+      "end": 8020.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "govern coixeja algo i ahí crec que tenen"
+    },
+    {
+      "start": 8020.5,
+      "end": 8025,
+      "speaker": "c13/SPEAKER_00",
+      "text": "pendent alguna conversa amb el regidor de de Cultura."
+    },
+    {
+      "start": 8025,
+      "end": 8029.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Nosaltres és cert que estem d'acord"
+    },
+    {
+      "start": 8029.4,
+      "end": 8035,
+      "speaker": "c13/SPEAKER_00",
+      "text": "en moltes de les partides que se han presentat en este pressupost, en altres no tant,"
+    },
+    {
+      "start": 8035,
+      "end": 8039.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "vale, i crec que els partits de la oposició ahí"
+    },
+    {
+      "start": 8039.5,
+      "end": 8044.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "estem tots d'acord i és la partida de publicitat i propaganda."
+    },
+    {
+      "start": 8044.5,
+      "end": 8049.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Però bueno, ens pareix un pressupost"
+    },
+    {
+      "start": 8049.2,
+      "end": 8054,
+      "speaker": "c13/SPEAKER_00",
+      "text": "que està bé, ajustat com com he dit,"
+    },
+    {
+      "start": 8054,
+      "end": 8058.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "que nosaltres haverem incrementat algunes partides i no tant altres,"
+    },
+    {
+      "start": 8058.8,
+      "end": 8063.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "però en definitiva lo que nosaltres pensem és"
+    },
+    {
+      "start": 8063.2,
+      "end": 8067.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "que hem de seguir en eixa línia de creixement, de millorar"
+    },
+    {
+      "start": 8067.5,
+      "end": 8072.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "el poble en tot lo que he dit abans i"
+    },
+    {
+      "start": 8072.2,
+      "end": 8076,
+      "speaker": "c13/SPEAKER_00",
+      "text": "no estar d'acord en algunes partides, el nostre vot evidentment"
+    },
+    {
+      "start": 8076,
+      "end": 8080.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "no va ser en contra, però tampoc va ser"
+    },
+    {
+      "start": 8080.4,
+      "end": 8084.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "a favor. Ja li ho vàrem avançar al regidor,"
+    },
+    {
+      "start": 8084.9,
+      "end": 8089.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "se n'anem a abstenir perquè evidentment, si nosaltres"
+    },
+    {
+      "start": 8089.4,
+      "end": 8094,
+      "speaker": "c13/SPEAKER_00",
+      "text": "com veu al dir el portaveu d'Esquerra Unida Unides Podem, si nosaltres tinguerem"
+    },
+    {
+      "start": 8094,
+      "end": 8099.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "més pes com en alguna legislatura hem tingut, possiblement haurem canviat este pressupost. Gràcies."
+    },
+    {
+      "start": 8099.1,
+      "end": 8103.4,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Gràcies. Bueno, com haureu comprovat,"
+    },
+    {
+      "start": 8103.4,
+      "end": 8108.2,
+      "speaker": "c13/SPEAKER_01",
+      "text": "el conjunt de les intervencions de tot la oposició diré que José Ángel, pobret meu,"
+    },
+    {
+      "start": 8108.2,
+      "end": 8112.4,
+      "speaker": "c13/SPEAKER_01",
+      "text": "que és el que elabora el pressupost i el dur,"
+    },
+    {
+      "start": 8112.4,
+      "end": 8117,
+      "speaker": "c13/SPEAKER_01",
+      "text": "ha hagut vint-i-tres minuts la intervenció del PP, deu de, no passa res, deu de Vox,"
+    },
+    {
+      "start": 8117,
+      "end": 8121.4,
+      "speaker": "c13/SPEAKER_01",
+      "text": "cinc o sis de José i huit o nou o deu de..."
+    },
+    {
+      "start": 8121.4,
+      "end": 8127,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Són més de tres de deu. Són més de tres de deu."
+    },
+    {
+      "start": 8127,
+      "end": 8132.2,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Total que lo que vull dir és que hagut quasi quaranta-cinc minuts d'intervencions de la oposició,"
+    },
+    {
+      "start": 8132.2,
+      "end": 8136.8,
+      "speaker": "c13/SPEAKER_01",
+      "text": "este home té que contestar lo que puga i no bastarà quaranta minuts contestant,"
+    },
+    {
+      "start": 8136.8,
+      "end": 8143.8,
+      "speaker": "c13/SPEAKER_01",
+      "text": "intentar anar al llegit i n'hi ha una sola intervenció que també demane que s'ajuste un poquet més. Sí."
+    },
+    {
+      "start": 8143.8,
+      "end": 8147,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Vale, voy a intentar, como dice el alcalde, contestar. Bueno,"
+    },
+    {
+      "start": 8147,
+      "end": 8151.4,
+      "speaker": "c13/SPEAKER_02",
+      "text": "usted ha empezado, el Partido Popular ha empezado diciendo con un veinticinco por ciento más de carga impositiva más,"
+    },
+    {
+      "start": 8151.4,
+      "end": 8155.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "que no es así, pero bueno, voy a cogerlo como lo que ha dicho usted, un un veinticuatro por ciento más de carga impositiva ¿da un veinticuatro por ciento más de servicios?"
+    },
+    {
+      "start": 8155.8,
+      "end": 8156.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "No,"
+    },
+    {
+      "start": 8156.5,
+      "end": 8160.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "da más de un cien por ciento de servicios"
+    },
+    {
+      "start": 8160.2,
+      "end": 8164.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "sobre el 2014 y el 2015. Usted lo puede comprobar, si ya se ha ido al histórico, coge los presupuestos que habían en el 15,"
+    },
+    {
+      "start": 8164.5,
+      "end": 8169,
+      "speaker": "c13/SPEAKER_02",
+      "text": "veintiún millones cuatrocientos y estamos en cuarenta y un millones de euros, cuarenta y un millones y medio de euros. Habían, por una parte habían cosas que ni existían, servicios que ni existían."
+    },
+    {
+      "start": 8169,
+      "end": 8172.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Eh, de ahí ya. Um,"
+    },
+    {
+      "start": 8172.5,
+      "end": 8176.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "se les llena la boca el tejido industrial, ¿saben qué partida había"
+    },
+    {
+      "start": 8176.5,
+      "end": 8180,
+      "speaker": "c13/SPEAKER_02",
+      "text": "en el 2015?"
+    },
+    {
+      "start": 8180,
+      "end": 8182.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Doce mil euros."
+    },
+    {
+      "start": 8182.5,
+      "end": 8186.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Doce mil euros. El Partido Popular. Se le llena la boca de que si la economía y tal."
+    },
+    {
+      "start": 8186.8,
+      "end": 8191.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Desde que estamos nosotros, no baja del millón de euros."
+    },
+    {
+      "start": 8191.2,
+      "end": 8196,
+      "speaker": "c13/SPEAKER_02",
+      "text": "No baja del millón de euros, ¿eh? Solo ahí. En eso. Y hay años,"
+    },
+    {
+      "start": 8196,
+      "end": 8200.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "si metemos el IVACE, que en un en un gobierno comunista como el de el de Ximo Puig,"
+    },
+    {
+      "start": 8200.5,
+      "end": 8204.9,
+      "speaker": "c13/SPEAKER_02",
+      "text": "que puso en marcha lo de la modernización de los polígonos industriales, ¿eh? Y del crecimiento industrial del tejido industrial de la Comunidad Valenciana, pues"
+    },
+    {
+      "start": 8204.9,
+      "end": 8209.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "hay años que hasta de dos y dos millones y medio de euros."
+    },
+    {
+      "start": 8209.8,
+      "end": 8213.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Eso por decir una cosa. Pero también,"
+    },
+    {
+      "start": 8213.5,
+      "end": 8218,
+      "speaker": "c13/SPEAKER_02",
+      "text": "no sé, yo lo que he comprobado es que cuando uno hace una evolución histórica tiene que tener en cuenta también el IPC,"
+    },
+    {
+      "start": 8218,
+      "end": 8222.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "¿no? Es que es lógico, ¿no? Cuando uno saca el tir y algunas series, ¿no? De de parámetros pues hombre, el IPC se tiene que tener en cuenta."
+    },
+    {
+      "start": 8222.2,
+      "end": 8226.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Usted lo ha dicho, pues hemos tenido inflaciones del doce por ciento"
+    },
+    {
+      "start": 8226.5,
+      "end": 8230.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "en este país, al igual que en el resto de Europa, pero eso no eso no es importante."
+    },
+    {
+      "start": 8230.8,
+      "end": 8233,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Pero además,"
+    },
+    {
+      "start": 8233,
+      "end": 8237.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "dices \"yo cojo del 2010 hasta el 2025\", ¿por qué no coge del 2008?"
+    },
+    {
+      "start": 8237.5,
+      "end": 8241.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Porque si hubiera cogido del 2008"
+    },
+    {
+      "start": 8241.5,
+      "end": 8245.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y hubiera hecho una comparativa del 2008 hasta el 2014,"
+    },
+    {
+      "start": 8245.8,
+      "end": 8250.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "con un veinticinco por ciento de desempleo en este municipio,"
+    },
+    {
+      "start": 8250.2,
+      "end": 8254.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "su gobierno del Partido Popular subió los impuestos más de un sesenta por ciento. Y eso son datos, o sea, eso no me lo invento ni intento mezclar con históricos y tal, porque ustedes lo que han encima mezclado,"
+    },
+    {
+      "start": 8254.8,
+      "end": 8259.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "en los incrementos de ingresos han mezclado una posible presión fiscal sobre un incremento de censo."
+    },
+    {
+      "start": 8259.2,
+      "end": 8263.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Porque lo que hay también aquí recogido es un incremento de censo y del padrón. Pero eso también lo obvia."
+    },
+    {
+      "start": 8263.8,
+      "end": 8268.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "¿No vamos a obviar que nosotros en el 2016 bajamos el el IBI,"
+    },
+    {
+      "start": 8268.2,
+      "end": 8272,
+      "speaker": "c13/SPEAKER_02",
+      "text": "bajamos los vehículos,"
+    },
+    {
+      "start": 8400,
+      "end": 8402.9,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Bajamos el ICIO y bajamos el IAE."
+    },
+    {
+      "start": 8402.9,
+      "end": 8408.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y es cierto que en el dos mil veintitrés, después del COVID, después de la guerra de Ucrania"
+    },
+    {
+      "start": 8408.2,
+      "end": 8414.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y cuando se calmó la cosa de las de la inflación y de la presión fiscal eh de por otra parte,"
+    },
+    {
+      "start": 8414.5,
+      "end": 8419.3,
+      "speaker": "c14/SPEAKER_00",
+      "text": "perdón de la presión fiscal, de los incrementos de precios, este gobierno tuvo que subir,"
+    },
+    {
+      "start": 8419.3,
+      "end": 8423.9,
+      "speaker": "c14/SPEAKER_00",
+      "text": "aguantó aguantó la marea durante tres años eh para que la ciudadanía"
+    },
+    {
+      "start": 8423.9,
+      "end": 8428.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "no se viera abocada a tener que pagar más impuestos en este ayuntamiento."
+    },
+    {
+      "start": 8428.5,
+      "end": 8433.7,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y en el dos mil veintitrés de cara al veinticuatro, que no en el veintitrés, de cara al veinticuatro,"
+    },
+    {
+      "start": 8433.7,
+      "end": 8438.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "es cuando hubo un incremento. Un incremento que lo único que supuso es volver a un tipo impositivo"
+    },
+    {
+      "start": 8438.6,
+      "end": 8442.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "el mismo que tenía el Partido Popular en el dos mil catorce."
+    },
+    {
+      "start": 8442.8,
+      "end": 8448.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y con valores catastrales del año mil novecientos noventa y cinco."
+    },
+    {
+      "start": 8448.6,
+      "end": 8453.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y estoy entrando en una dinámica que no estábamos hablando del presupuesto, pero bueno,"
+    },
+    {
+      "start": 8453.6,
+      "end": 8458.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "pero ya que quede claro en en materia eh de ingresos."
+    },
+    {
+      "start": 8458.1,
+      "end": 8463.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "También parece que la izquierda es la que solo sube los impuestos y presiona fiscal"
+    },
+    {
+      "start": 8463.6,
+      "end": 8465.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "pues bueno,"
+    },
+    {
+      "start": 8465.4,
+      "end": 8471,
+      "speaker": "c14/SPEAKER_00",
+      "text": "se le olvida a usted que en el año dos mil quince hubo una cosa que se llamó el catastrazo"
+    },
+    {
+      "start": 8471,
+      "end": 8475.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "de un tal ministro de Hacienda que ahora está en boca de todos, un tal Montoro,"
+    },
+    {
+      "start": 8475.2,
+      "end": 8477.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que hizo el catastrazo,"
+    },
+    {
+      "start": 8477.2,
+      "end": 8482.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "con los drones revisando todos los los chalés, casitas y demás"
+    },
+    {
+      "start": 8482.1,
+      "end": 8485,
+      "speaker": "c14/SPEAKER_00",
+      "text": "si habían piscinas o no."
+    },
+    {
+      "start": 8485,
+      "end": 8489.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿Eh? Eso fue la presión fiscal del Partido Popular."
+    },
+    {
+      "start": 8489.2,
+      "end": 8494.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Se le olvida a usted que Montoro con un veinticinco por cien de desempleo en España"
+    },
+    {
+      "start": 8494.2,
+      "end": 8497.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "subió el tipo del IVA del dieciocho al veintiuno,"
+    },
+    {
+      "start": 8497.4,
+      "end": 8502.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "subió el IRPF y cuántos que juegan un poco a la lotería"
+    },
+    {
+      "start": 8502.2,
+      "end": 8506.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "a ver si les toca el Gordo y se van a su casa a disfrutar, les puso el veinte por cien"
+    },
+    {
+      "start": 8506.6,
+      "end": 8508,
+      "speaker": "c14/SPEAKER_00",
+      "text": "de impuestos también."
+    },
+    {
+      "start": 8508,
+      "end": 8512.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y somos nosotros los de la izquierda los que venimos aquí a subir impuestos, medir impuestos."
+    },
+    {
+      "start": 8512.8,
+      "end": 8517.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Fue la época de la subida de impuestos, cuando usted hace el histórico de de su época"
+    },
+    {
+      "start": 8517.8,
+      "end": 8522.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "del gobierno del Partido Popular, y cuando menos servicios se prestaban, cuando la sanidad"
+    },
+    {
+      "start": 8522.2,
+      "end": 8526.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "cayó por los suelos, que aún lo estamos pagando, cuando la educación cayó por los suelos,"
+    },
+    {
+      "start": 8526.2,
+      "end": 8530.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que aún lo estamos pagando, cuando las universidades cayeron por los suelos,"
+    },
+    {
+      "start": 8530.2,
+      "end": 8533.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "cuando el mantenimiento de carreteras cayó por los suelos."
+    },
+    {
+      "start": 8533.5,
+      "end": 8535.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Por cierto, las carreteras,"
+    },
+    {
+      "start": 8535.5,
+      "end": 8538.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "las autovías, cuando gobierna el Partido Popular las renueva"
+    },
+    {
+      "start": 8538.8,
+      "end": 8541.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y la y la gente pasa por caja."
+    },
+    {
+      "start": 8541.2,
+      "end": 8545.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Cuando gobierna el Partido Socialista se acaba la licitación, el contrato,"
+    },
+    {
+      "start": 8545.4,
+      "end": 8549.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y lo que hace es que todo el mundo pase por ellas y que eso haga que haya más actividad económica."
+    },
+    {
+      "start": 8549.8,
+      "end": 8553.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "No sé, que así al final creo que el mundo al revés."
+    },
+    {
+      "start": 8553.2,
+      "end": 8558,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Cuando este gobierno entró en el dos mil quince, repito, bajó el IBI, bajó el ICIO,"
+    },
+    {
+      "start": 8558,
+      "end": 8559.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "bajó los impuestos."
+    },
+    {
+      "start": 8559.5,
+      "end": 8562.9,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿Y qué dijimos ese día cuando los bajamos?"
+    },
+    {
+      "start": 8562.9,
+      "end": 8565,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Se bajan porque se puede."
+    },
+    {
+      "start": 8565,
+      "end": 8569.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pero el día que se deba subir, pues los subiremos."
+    },
+    {
+      "start": 8569.5,
+      "end": 8573.3,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿Cuándo ha sido eso? En el año dos mil veinticuatro,"
+    },
+    {
+      "start": 8573.3,
+      "end": 8577.3,
+      "speaker": "c14/SPEAKER_00",
+      "text": "cuando se ha pasado la presión de la inflación, el COVID"
+    },
+    {
+      "start": 8577.3,
+      "end": 8578.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y demás."
+    },
+    {
+      "start": 8578.6,
+      "end": 8582.7,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pero se les olvida también es que claro, dicen: \"¡No,"
+    },
+    {
+      "start": 8582.7,
+      "end": 8586.7,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que el dinero esté en el bolsillo de los ciudadanos!\" Pero si ustedes no quieren que tenga dinero"
+    },
+    {
+      "start": 8586.7,
+      "end": 8591,
+      "speaker": "c14/SPEAKER_00",
+      "text": "en el bolsillo los ciudadanos, si cuando se lleva al Congreso de los Diputados subida de los salarios"
+    },
+    {
+      "start": 8591,
+      "end": 8594.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y dicen ustedes que no. Eh, hombre,"
+    },
+    {
+      "start": 8594.2,
+      "end": 8597.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "sean un poco coherentes en lo que dicen. Sean un poco coherentes."
+    },
+    {
+      "start": 8597.8,
+      "end": 8602.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pero bueno, eh ya no ya no claro, es que yo digo: \"Bueno,"
+    },
+    {
+      "start": 8602.8,
+      "end": 8604.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "vamos a hablar del del presupuesto.\""
+    },
+    {
+      "start": 8604.6,
+      "end": 8607.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y del presupuesto"
+    },
+    {
+      "start": 8607.2,
+      "end": 8611.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "se han tirado, yo qué sé, pues más de la mitad de sus"
+    },
+    {
+      "start": 8611.8,
+      "end": 8616.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "de de su diálogo, de sus conversaciones, de su eh"
+    },
+    {
+      "start": 8616.5,
+      "end": 8621,
+      "speaker": "c14/SPEAKER_00",
+      "text": "sobre un cero coma dieciocho por cien del presupuesto."
+    },
+    {
+      "start": 8621,
+      "end": 8625.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Han estado usted hablando del cero coma dieciocho por cien del presupuesto,"
+    },
+    {
+      "start": 8625.2,
+      "end": 8629.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que es el tema este de la publicidad, la propaganda. Si comunicas eres malo,"
+    },
+    {
+      "start": 8629.4,
+      "end": 8633.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "si no comunicas eres malo, si eres transparente eres malo, si no eres transparente"
+    },
+    {
+      "start": 8633.5,
+      "end": 8635,
+      "speaker": "c14/SPEAKER_00",
+      "text": "eres malo."
+    },
+    {
+      "start": 8635,
+      "end": 8640.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pues bueno, pues a lo mejor la culpa de no aprobar el presupuesto es el cero coma dieciocho por cien"
+    },
+    {
+      "start": 8640.2,
+      "end": 8642.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "del propio presupuesto. No lo sé."
+    },
+    {
+      "start": 8642.4,
+      "end": 8646,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pero si hablamos de herencias, eh le recuerdo"
+    },
+    {
+      "start": 8646,
+      "end": 8650.7,
+      "speaker": "c14/SPEAKER_00",
+      "text": "pues en ese en en en eso, yo no he hablado de herencias, ha hablado usted, y por eso le tengo que contestar,"
+    },
+    {
+      "start": 8650.7,
+      "end": 8655.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "cuando dice que la situación del ayuntamiento, que no sé qué y no sé cuántos, pues en esa herencia,"
+    },
+    {
+      "start": 8655.4,
+      "end": 8660.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "nueve millones de euros, sí, y es que lo recordamos, quizás teníamos que haberlo sacado"
+    },
+    {
+      "start": 8660.6,
+      "end": 8663.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "en préstamos a inversión a largo plazo."
+    },
+    {
+      "start": 8663.2,
+      "end": 8665.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Les paretotes,"
+    },
+    {
+      "start": 8665.8,
+      "end": 8668,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y y te miro a ti, José Luis,"
+    },
+    {
+      "start": 8668,
+      "end": 8672.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "porque eso a lo mejor no lo has vivido, pero estamos hablando de cuatro de tres millones"
+    },
+    {
+      "start": 8672.2,
+      "end": 8677.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y medio y cerca de novecientos mil euros en intereses,"
+    },
+    {
+      "start": 8677.2,
+      "end": 8681.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que los que gestionan bien nos dejaron como marrón"
+    },
+    {
+      "start": 8681.8,
+      "end": 8684.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "eh y lo pagamos. Lo pagamos, podíamos haber sacado"
+    },
+    {
+      "start": 8684.8,
+      "end": 8687.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "un préstamo, ahora tendríamos esos"
+    },
+    {
+      "start": 8687.1,
+      "end": 8691.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "nueve millones de euros aquí en la cuenta corriente, no, no, lo pagamos y sin"
+    },
+    {
+      "start": 8691.5,
+      "end": 8695.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "subir la presión fiscal a los ciudadanos de Riba-roja."
+    },
+    {
+      "start": 8695.6,
+      "end": 8698.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pagamos eso, pagamos parte del campo de fútbol que"
+    },
+    {
+      "start": 8698.5,
+      "end": 8701.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "estaba construido y no estaba, pero si es que llegamos"
+    },
+    {
+      "start": 8701.1,
+      "end": 8705.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "a pagar una parte del terreno donde está el Ayuntamiento, es que"
+    },
+    {
+      "start": 8705.2,
+      "end": 8709.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y y permitirme que lo diga como lo dijo en su día alguien más:"
+    },
+    {
+      "start": 8709.8,
+      "end": 8713.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "\"Manda huevos\", que vengan aquí a hablarnos de herencia."
+    },
+    {
+      "start": 8713.2,
+      "end": 8716,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Hombre, por favor,"
+    },
+    {
+      "start": 8716,
+      "end": 8718,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿eh?"
+    },
+    {
+      "start": 8718,
+      "end": 8721.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y nada, yo solo es propuestas vacías"
+    },
+    {
+      "start": 8721.2,
+      "end": 8723,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que no han dicho nada."
+    },
+    {
+      "start": 8723,
+      "end": 8725.3,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿Bajar impuestos?"
+    },
+    {
+      "start": 8725.3,
+      "end": 8727.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿Dar más servicios?"
+    },
+    {
+      "start": 8727.2,
+      "end": 8729.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pues eso no cuadra,"
+    },
+    {
+      "start": 8729.8,
+      "end": 8733.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y si tanto se les llena la boca de ser tan economistas,"
+    },
+    {
+      "start": 8733.6,
+      "end": 8737,
+      "speaker": "c14/SPEAKER_00",
+      "text": "saben ustedes que hay una cosa que se llama la economía de escala,"
+    },
+    {
+      "start": 8737,
+      "end": 8740.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que entre muchos conseguimos que se hagan más cosas,"
+    },
+    {
+      "start": 8740.4,
+      "end": 8741.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿no?"
+    },
+    {
+      "start": 8741.6,
+      "end": 8745.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y si no, pues la presión fiscal al final lo que supone es que es más para el bolsillo de uno"
+    },
+    {
+      "start": 8745.8,
+      "end": 8747.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "cuando se tiene que buscar la vida,"
+    },
+    {
+      "start": 8747.8,
+      "end": 8751,
+      "speaker": "c14/SPEAKER_00",
+      "text": "cuando se hace público, que es más barato para todos."
+    },
+    {
+      "start": 8751,
+      "end": 8753.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Traemos un presupuesto"
+    },
+    {
+      "start": 8753.4,
+      "end": 8756.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "en el que no se ha hablado nada, yo lo le he dicho reiteradamente"
+    },
+    {
+      "start": 8756.5,
+      "end": 8760.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "y lo dije ayer porque digo no quiero que nadie me diga después"
+    },
+    {
+      "start": 8760.2,
+      "end": 8763.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que no lo había comentado y nada, porque entiendo que si uno"
+    },
+    {
+      "start": 8763.6,
+      "end": 8767,
+      "speaker": "c14/SPEAKER_00",
+      "text": "revisa las partidas presupuestarias ve que muchas de ellas no"
+    },
+    {
+      "start": 8767,
+      "end": 8768.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "lo refleja, que pone DANA."
+    },
+    {
+      "start": 8768.5,
+      "end": 8772.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Lo he dicho, insisto, que hay ochocientos mil euros"
+    },
+    {
+      "start": 8772.5,
+      "end": 8775.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "para la DANA. A mí, Rafa, em va"
+    },
+    {
+      "start": 8775.1,
+      "end": 8778.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "dir ahir: \"Nosaltres en en"
+    },
+    {
+      "start": 8778.1,
+      "end": 8781.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "març, en febrer, que tinguérem el pressupost\"."
+    },
+    {
+      "start": 8781.1,
+      "end": 8783.6,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Pero ni había un desequilibri presupostari,"
+    },
+    {
+      "start": 8783.6,
+      "end": 8784.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "he dit!"
+    },
+    {
+      "start": 8784.8,
+      "end": 8788.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Tenien que rebre ajudes de altres administracions,"
+    },
+    {
+      "start": 8788.1,
+      "end": 8790.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿eh? Y es que hasta que no em tinc"
+    },
+    {
+      "start": 8788.1,
+      "end": 8791.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "tot correcte no em puc."
+    },
+    {
+      "start": 8791.8,
+      "end": 8795.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "El Partido Popular ha hecho comparaciones con otros municipios DANA."
+    },
+    {
+      "start": 8795.2,
+      "end": 8798.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Cada uno tiene su cuestión. Hay municipios"
+    },
+    {
+      "start": 8798.8,
+      "end": 8803.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que ese presupuesto no sirve, lo tienen paralizado, han tenido que anular"
+    },
+    {
+      "start": 8803.4,
+      "end": 8805.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "partidas presupuestarias,"
+    },
+    {
+      "start": 8805.8,
+      "end": 8809.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "porque no se puede utilizar ese presupuesto, pero no es porque no quieran,"
+    },
+    {
+      "start": 8809.8,
+      "end": 8812.3,
+      "speaker": "c14/SPEAKER_00",
+      "text": "es que no existe pueblo, casi,"
+    },
+    {
+      "start": 8812.3,
+      "end": 8815.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "es que no existe. Entonces no lo tienen,"
+    },
+    {
+      "start": 8815.5,
+      "end": 8818,
+      "speaker": "c14/SPEAKER_00",
+      "text": "no tienen disponibilidad. ¿A qué adónde van? Porque si usted"
+    },
+    {
+      "start": 8818,
+      "end": 8821.9,
+      "speaker": "c14/SPEAKER_00",
+      "text": "coge el impuesto, los el impuesto de actividades económicas o el"
+    },
+    {
+      "start": 8821.9,
+      "end": 8825.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "el IBI, ¿cuántos ingresos habrán tenido esos municipios?"
+    },
+    {
+      "start": 8825.2,
+      "end": 8827,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿Cuántos?"
+    },
+    {
+      "start": 8827,
+      "end": 8831.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Nosotros aún sí que hemos hecho un esfuerzo, e hicimos un esfuerzo de"
+    },
+    {
+      "start": 8831.1,
+      "end": 8833.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "dos coma cinco millones de euros, porque afortunadamente"
+    },
+    {
+      "start": 8833.8,
+      "end": 8836.4,
+      "speaker": "c14/SPEAKER_00",
+      "text": "la afección fue muy concreta en zonas"
+    },
+    {
+      "start": 8836.4,
+      "end": 8839.1,
+      "speaker": "c14/SPEAKER_00",
+      "text": "industriales, que las pagamos, porque ahora"
+    },
+    {
+      "start": 8839.1,
+      "end": 8842.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "mismo, pues eso lo que ocasiona"
+    },
+    {
+      "start": 8842.2,
+      "end": 8845,
+      "speaker": "c14/SPEAKER_00",
+      "text": "el desequilibrio presupuestario, fueron en la"
+    },
+    {
+      "start": 8845,
+      "end": 8848,
+      "speaker": "c14/SPEAKER_00",
+      "text": "zona industrial, en urbanización La Reva, en Masía"
+    },
+    {
+      "start": 8848,
+      "end": 8851.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "de Traver, en Els Pous y una parte del casco urbano de aquí abajo."
+    },
+    {
+      "start": 8851.2,
+      "end": 8855.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Que solo tienes que venir y verlo cómo está el río,"
+    },
+    {
+      "start": 8855.5,
+      "end": 8857,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿eh?"
+    },
+    {
+      "start": 8857,
+      "end": 8860.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Entonces, el esfuerzo que hacemos, entre ese esfuerzo que hacemos, que está en este presupuesto,"
+    },
+    {
+      "start": 8860.8,
+      "end": 8863.3,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que lo pueden ustedes aprobar o no,"
+    },
+    {
+      "start": 8863.3,
+      "end": 8865.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "¿eh? Dotamos trescientos veinte mil euros,"
+    },
+    {
+      "start": 8865.8,
+      "end": 8870,
+      "speaker": "c14/SPEAKER_00",
+      "text": "más el millón de euros que aporta el Ministerio"
+    },
+    {
+      "start": 8870,
+      "end": 8873,
+      "speaker": "c14/SPEAKER_00",
+      "text": "de Trabajo para que ochenta y tres personas"
+    },
+    {
+      "start": 8873,
+      "end": 8876,
+      "speaker": "c14/SPEAKER_00",
+      "text": "de Riba-roja estén ahora trabajando y haciendo"
+    },
+    {
+      "start": 8876,
+      "end": 8879.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "acciones de limpieza y de mantenimiento en zonas de DANA."
+    },
+    {
+      "start": 8879.5,
+      "end": 8883.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Y eso se recoge, eso es un presupuesto. Podemos hablar de históricos,"
+    },
+    {
+      "start": 8883.2,
+      "end": 8886.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "bla, bla, bla y llenarlo la boca de bajar"
+    },
+    {
+      "start": 8886.2,
+      "end": 8889.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "impuestos y no sé qué y no sé y somos los más buenos y"
+    },
+    {
+      "start": 8889.2,
+      "end": 8892.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "abanderamos no sé qué, que a la hora de la verdad llegamos al Gobierno,"
+    },
+    {
+      "start": 8892.2,
+      "end": 8895.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "llegan al Gobierno y lo único que hacen es subir la presión fiscal a la"
+    },
+    {
+      "start": 8895.2,
+      "end": 8898.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "gente y recortarle servicios. Esa es su"
+    },
+    {
+      "start": 8898.2,
+      "end": 8899.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "política."
+    },
+    {
+      "start": 8899.5,
+      "end": 8902.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Ahí, efectivamente,"
+    },
+    {
+      "start": 8902.2,
+      "end": 8905.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "al Partido Popular le digo que nos van a encontrar de frente."
+    },
+    {
+      "start": 8905.2,
+      "end": 8907,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Ahora bien,"
+    },
+    {
+      "start": 8907,
+      "end": 8910.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "como a José Manuel, a Rafa, a José Luis,"
+    },
+    {
+      "start": 8910.5,
+      "end": 8912.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "o mejor dicho,"
+    },
+    {
+      "start": 8912.2,
+      "end": 8915.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Esquerra Unida, Compromís, VOX,"
+    },
+    {
+      "start": 8915.2,
+      "end": 8919.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "incluso al Partido Popular, por supuesto, como siempre, abiertos al diálogo,"
+    },
+    {
+      "start": 8919.2,
+      "end": 8922.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "tendiendo la mano, abrir negociaciones y, oye,"
+    },
+    {
+      "start": 8922.2,
+      "end": 8925.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "el año que viene hay otro presupuesto y en septiembre tenemos que trabajarlo"
+    },
+    {
+      "start": 8925.2,
+      "end": 8928.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "para que esté en tiempo y forma. Esperemos"
+    },
+    {
+      "start": 8928.2,
+      "end": 8930.2,
+      "speaker": "c14/SPEAKER_00",
+      "text": "que no nos pase nada."
+    },
+    {
+      "start": 8930.2,
+      "end": 8932.5,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Esperemos que no nos pase nada."
+    },
+    {
+      "start": 8932.5,
+      "end": 8933.8,
+      "speaker": "c14/SPEAKER_00",
+      "text": "Gracias."
+    },
+    {
+      "start": 8933.8,
+      "end": 8937,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Vale, eh Alberto."
+    },
+    {
+      "start": 8937,
+      "end": 8940.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Eh bueno, yo me voy a ceñir a los presupuestos."
+    },
+    {
+      "start": 8940.2,
+      "end": 8944.5,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Que de que es un ejemplo de Mislata, el Ayuntamiento de Mislata no es un buen ejemplo, el grado de ejecución"
+    },
+    {
+      "start": 8944.5,
+      "end": 8949,
+      "speaker": "c14/SPEAKER_02",
+      "text": "basado en los informes de los técnicos del Ayuntamiento de Mislata es entre el cincuenta y el sesenta por ciento, no es un buen ejemplo"
+    },
+    {
+      "start": 8949,
+      "end": 8951.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "de presupuesto, la verdad."
+    },
+    {
+      "start": 8951.2,
+      "end": 8955.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Yo eh"
+    },
+    {
+      "start": 8955.2,
+      "end": 8959.8,
+      "speaker": "c14/SPEAKER_02",
+      "text": "que se aprueben ahora los presupuestos y usted diga que ayuntamientos DANA,"
+    },
+    {
+      "start": 8959.8,
+      "end": 8964.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Benetússer, Aldaia, Catarroja, que realmente han sido afectados"
+    },
+    {
+      "start": 8964.2,
+      "end": 8968.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "no en zonas concretas como Riba-roja, sino casi el noventa por ciento de la población, ¿vale?"
+    },
+    {
+      "start": 8968.2,
+      "end": 8972.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Y que tienen paralizados, yo he comparado las modificaciones presupuestarias que hace el Ayuntamiento de Riba-roja en ayuntamientos del mismo tamaño, no en ayuntamientos DANA, en ayuntamientos del mismo tamaño y las modificaciones presupuestarias que se han hecho"
+    },
+    {
+      "start": 8972.2,
+      "end": 8976.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "del presupuesto del veinticuatro son muchísimas más"
+    },
+    {
+      "start": 8976.2,
+      "end": 8980.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "que en otros ayuntamientos de presupuestos"
+    },
+    {
+      "start": 8980.2,
+      "end": 8984.2,
+      "speaker": "c14/SPEAKER_02",
+      "text": "eh similares al Ayuntamiento de Riba-roja. ¿Qué significa eso? Que los presupuestos que se hacen"
+    },
+    {
+      "start": 9000,
+      "end": 9005.3,
+      "speaker": "c15/SPEAKER_00",
+      "text": "No están acoplados a la realidad cuando sufren muchas modificaciones."
+    },
+    {
+      "start": 9005.3,
+      "end": 9013.9,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Es una forma de ver de... Si tú haces muchas modificaciones sobre el tu plan es que el tu plan no estaba bien trazado."
+    },
+    {
+      "start": 9013.9,
+      "end": 9018,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Nosotros el año pasado le dimos un voto de confianza como bien dijo el compañero."
+    },
+    {
+      "start": 9018,
+      "end": 9028.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "El año pasado teníamos la guerra de Ucrania, este año tenemos la DANA, Palestina, las tensiones en el mar Mediterráneo, los aranceles de Estados Unidos, bien."
+    },
+    {
+      "start": 9028.5,
+      "end": 9032.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Pero nosotros nos tenemos que ceñir a Riba-roja."
+    },
+    {
+      "start": 9032.8,
+      "end": 9037,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Ustedes cogen un grado de ejecución muy alto, casi del cien por cien, claro."
+    },
+    {
+      "start": 9037,
+      "end": 9040.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Base, la cantidad del presupuesto inicial."
+    },
+    {
+      "start": 9040.8,
+      "end": 9044.4,
+      "speaker": "c15/SPEAKER_00",
+      "text": "El porcentaje acoplado a la base del presupuesto inicial,"
+    },
+    {
+      "start": 9044.4,
+      "end": 9049.3,
+      "speaker": "c15/SPEAKER_00",
+      "text": "pero las cantidades aproximadas al presupuesto consolidado."
+    },
+    {
+      "start": 9049.3,
+      "end": 9055.4,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Entonces claro, el grado de ejecución puede ser muy alto según se mire, y eso lo sabemos todos, o puede ser no tan alto,"
+    },
+    {
+      "start": 9055.4,
+      "end": 9059.9,
+      "speaker": "c15/SPEAKER_00",
+      "text": "según la base que cojas y los porcentajes como se traten."
+    },
+    {
+      "start": 9059.9,
+      "end": 9105.1,
+      "speaker": "c15/SPEAKER_00",
+      "text": "No tenemos propuestas, ya lo ha dicho mi compañero, sí que tenemos propuestas. En la en el área de contratación habríamos dado propuestas para que entendiendo y sabiendo que los contratos aminoren mucho la cantidad que se gasta el Ayuntamiento, porque es la realidad, es la realidad, es así. Eh sabiendo que la cantidad de contratos que se hacen en el Ayuntamiento de se predispone la cantidad de contratos que hay en el Ayuntamiento de Riba-roja es demasiado es más exagerado, es inviable y tan es portavoces de Esquerra Unida, Compromís, Vox y nosotros, Partido Popular,"
+    },
+    {
+      "start": 9105.1,
+      "end": 9107.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "les intentamos ayudar en lo más."
+    },
+    {
+      "start": 9107.8,
+      "end": 9113.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Les dijimos en reiteradas ocasiones que, por favor, nos pasaran qué consellerias, qué cantidades de la Generalitat Valenciana"
+    },
+    {
+      "start": 9113.8,
+      "end": 9120.7,
+      "speaker": "c15/SPEAKER_00",
+      "text": "tenían deuda en el Ayuntamiento de Riba-roja para ir a hablar directamente en la conselleria o en intervención de la conselleria o en intervención general de la Generalitat."
+    },
+    {
+      "start": 9120.7,
+      "end": 9127.3,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Estamos a la espera. Hemos ofrecido, hemos ofrecido nuestra mano para ayudarlos al Gobierno de Riba-roja y al Ayuntamiento de Riba-roja."
+    },
+    {
+      "start": 9127.3,
+      "end": 9131,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Eh yo creo que"
+    },
+    {
+      "start": 9131,
+      "end": 9135,
+      "speaker": "c15/SPEAKER_00",
+      "text": "estamos para ayudar. Para gobernar están ustedes."
+    },
+    {
+      "start": 9135,
+      "end": 9141,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Las ideas tienen que ser vuestras. Nosotros podemos plantear ideas, pero como como dicen todos los compañeros portavoces,"
+    },
+    {
+      "start": 9141,
+      "end": 9145.4,
+      "speaker": "c15/SPEAKER_00",
+      "text": "al final ustedes tienen una mayoría absoluta y harán lo que quieran."
+    },
+    {
+      "start": 9145.4,
+      "end": 9151,
+      "speaker": "c15/SPEAKER_00",
+      "text": "El viernes en la junta de portavoces se dieron varias opciones. Al final, la opción que se hace sigue la que ustedes plantearon,"
+    },
+    {
+      "start": 9151,
+      "end": 9155,
+      "speaker": "c15/SPEAKER_00",
+      "text": "que lo entendemos, es democracia, es mayoría absoluta, ustedes tienen el poder y ustedes lo hacen."
+    },
+    {
+      "start": 9155,
+      "end": 9158.1,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Pero no digan nunca que"
+    },
+    {
+      "start": 9158.1,
+      "end": 9163.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "nosotros no ayudamos y no aportamos. La realidad es que aportamos, lo que pasa es que quieren datos y esos datos no se nos"
+    },
+    {
+      "start": 9163.5,
+      "end": 9169.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "muestran, no se nos dan. En el plenario del lunes se ofrecieron y habríamos mandado hablar para lo del badén inundable, para muchas cosas que afectan al presupuesto municipal,"
+    },
+    {
+      "start": 9169.5,
+      "end": 9173.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "para las carreteras, para la rotonda de la Residencial Reva,"
+    },
+    {
+      "start": 9173.8,
+      "end": 9178.6,
+      "speaker": "c15/SPEAKER_00",
+      "text": "si podemos, iremos y ayudaremos."
+    },
+    {
+      "start": 9178.6,
+      "end": 9181.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Siempre lo hemos dicho, estaremos al lado."
+    },
+    {
+      "start": 9181.8,
+      "end": 9185,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Rafa, bajar los impuestos no es... bueno,"
+    },
+    {
+      "start": 9185,
+      "end": 9189.7,
+      "speaker": "c15/SPEAKER_00",
+      "text": "solo afecta a los ricos. Supongo que eso se considera una parte de ricos porque algo le afecta la bajada de impuestos al señor Rafa."
+    },
+    {
+      "start": 9189.7,
+      "end": 9191,
+      "speaker": "c15/SPEAKER_00",
+      "text": "¿Sabes?"
+    },
+    {
+      "start": 9191,
+      "end": 9195.4,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Supongo que será una parte de la sociedad alta de la sociedad valenciana, no lo entiendo."
+    },
+    {
+      "start": 9195.4,
+      "end": 9199.6,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Nosotros pensamos que una buena gestión de los impuestos hace"
+    },
+    {
+      "start": 9199.6,
+      "end": 9204.6,
+      "speaker": "c15/SPEAKER_00",
+      "text": "que puedas tener unos servicios sociales, unos servicios deportivos, unos servicios"
+    },
+    {
+      "start": 9204.6,
+      "end": 9208.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "mejores para toda la sociedad. La realidad es que los ingresos,"
+    },
+    {
+      "start": 9208.5,
+      "end": 9213.1,
+      "speaker": "c15/SPEAKER_00",
+      "text": "según los informes de los técnicos, los capítulos suben, tanto el capítulo de los permisos de obras"
+    },
+    {
+      "start": 9213.1,
+      "end": 9217.2,
+      "speaker": "c15/SPEAKER_00",
+      "text": "como los capítulos de tasas y de impuestos,"
+    },
+    {
+      "start": 9217.2,
+      "end": 9222.1,
+      "speaker": "c15/SPEAKER_00",
+      "text": "porque se recauda más. Pero una subida, yo lo he dicho y lo vuelvo a decir,"
+    },
+    {
+      "start": 9222.1,
+      "end": 9226.7,
+      "speaker": "c15/SPEAKER_00",
+      "text": "no queremos basarnos en el pasado. En el pasado se tienen que basar para saber lo que no tienen que hacer,"
+    },
+    {
+      "start": 9226.7,
+      "end": 9230.9,
+      "speaker": "c15/SPEAKER_00",
+      "text": "lo que no tienen que volver a hacer. Vivamos el presente y trabajemos por el futuro."
+    },
+    {
+      "start": 9230.9,
+      "end": 9235,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Siempre hablando del pasado no es bueno."
+    },
+    {
+      "start": 9235,
+      "end": 9240,
+      "speaker": "c15/SPEAKER_00",
+      "text": "La base del pasado es para saber aquello que no puedes volver a hacer, que no debes caer en ese error."
+    },
+    {
+      "start": 9240,
+      "end": 9244.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Pero diez años después, decir"
+    },
+    {
+      "start": 9244.5,
+      "end": 9249.2,
+      "speaker": "c15/SPEAKER_00",
+      "text": "que en el dos mil catorce, en el dos mil ocho, en el dos mil X estábamos..."
+    },
+    {
+      "start": 9249.2,
+      "end": 9253.2,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Si no estuviéramos mejor en el dos mil veinticinco que en el dos mil quince,"
+    },
+    {
+      "start": 9253.2,
+      "end": 9257.6,
+      "speaker": "c15/SPEAKER_00",
+      "text": "¿qué ha habido? ¿Un un un vacío espacio-temporal entre eh en toda la democracia? No no no podemos avanzar."
+    },
+    {
+      "start": 9257.6,
+      "end": 9263.2,
+      "speaker": "c15/SPEAKER_00",
+      "text": "La sociedad avanza, las poblaciones avanzan. La realidad eh queremos que la gente venga a Riba-roja."
+    },
+    {
+      "start": 9263.2,
+      "end": 9267.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "La realidad es la que es: la población de Riba-roja, el número de habitantes en Riba-roja ha disminuido."
+    },
+    {
+      "start": 9267.8,
+      "end": 9272.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "La vivienda, tan importante para los jóvenes, no existe."
+    },
+    {
+      "start": 9272.5,
+      "end": 9276.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "La promoción de vivienda social en Riba-roja es ínfima,"
+    },
+    {
+      "start": 9276.5,
+      "end": 9277.9,
+      "speaker": "c15/SPEAKER_00",
+      "text": "no hay."
+    },
+    {
+      "start": 9277.9,
+      "end": 9282.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "¿Cómo van a venir a a vivir a Riba-roja si no hay dónde vivir?"
+    },
+    {
+      "start": 9282.8,
+      "end": 9284.6,
+      "speaker": "c15/SPEAKER_00",
+      "text": "No hay vivienda."
+    },
+    {
+      "start": 9284.6,
+      "end": 9286.9,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Las políticas sociales,"
+    },
+    {
+      "start": 9286.9,
+      "end": 9292,
+      "speaker": "c15/SPEAKER_00",
+      "text": "el mantenimiento de edificios públicos, las grandes inversiones, el centro de salud,"
+    },
+    {
+      "start": 9292,
+      "end": 9296,
+      "speaker": "c15/SPEAKER_00",
+      "text": "las dos residencias que estaban proyectadas en Pacadar,"
+    },
+    {
+      "start": 9296,
+      "end": 9300,
+      "speaker": "c15/SPEAKER_00",
+      "text": "la llegada del metro al centro del pueblo. Diez años"
+    },
+    {
+      "start": 9300,
+      "end": 9305.4,
+      "speaker": "c15/SPEAKER_00",
+      "text": "basándose en lo que el PP antiguo, el PP del Gobierno del dos mil quince para atrás, antiguo en el sentido de hace años,"
+    },
+    {
+      "start": 9305.4,
+      "end": 9309.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "no hizo o dejó de hacer o hizo mal. Por favor,"
+    },
+    {
+      "start": 9309.8,
+      "end": 9314.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "diez años después no te puedes basar en lo que se hizo hace diez años."
+    },
+    {
+      "start": 9314.5,
+      "end": 9318,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Yo los presupuestos,"
+    },
+    {
+      "start": 9318,
+      "end": 9324.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "un inciso: como sabía que íbamos a hablar de publicidad y propaganda, lo tenía claro que era un cero como ocho, lo he tenido que contabilizar,"
+    },
+    {
+      "start": 9324.5,
+      "end": 9329.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "o sea, mira si lo tenía claro que íbamos a hablarle de esa partida, porque ahí el grado de ejecución sí que es del cien por cien,"
+    },
+    {
+      "start": 9329.8,
+      "end": 9333.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "o sea, ahí sí que es del cien por cien el grado de ejecución o superior."
+    },
+    {
+      "start": 9333.5,
+      "end": 9337.8,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Pero lo que quiero decir ya es que la forma de trabajar los presupuestos,"
+    },
+    {
+      "start": 9337.8,
+      "end": 9343.4,
+      "speaker": "c15/SPEAKER_00",
+      "text": "los presupuestos son unos presupuestos vivos y y lo que usted quiera, pero estos presupuestos realmente tendrán una vigencia de cuatro meses,"
+    },
+    {
+      "start": 9343.4,
+      "end": 9345.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "de cuatro meses."
+    },
+    {
+      "start": 9345.5,
+      "end": 9350.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Un año tiene doce y estos presupuestos tendrán una vigencia de cuatro meses. Es imposible que muchos compromisos, muchos contratos,"
+    },
+    {
+      "start": 9350.5,
+      "end": 9354.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "muchos proyectos que se quieren hacer en el Ayuntamiento tengan cabida"
+    },
+    {
+      "start": 9354.5,
+      "end": 9360.5,
+      "speaker": "c15/SPEAKER_00",
+      "text": "administrativamente hablando y burocráticamente hablando porque no pueden llevarse a cabo en cuatro meses."
+    },
+    {
+      "start": 9360.5,
+      "end": 9362.4,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Todos lo sabemos."
+    },
+    {
+      "start": 9362.4,
+      "end": 9367.6,
+      "speaker": "c15/SPEAKER_00",
+      "text": "La premura de trabajar en septiembre que la hablamos ayer y lo agradecí y siempre te lo agradeceré, te lo digo,"
+    },
+    {
+      "start": 9367.6,
+      "end": 9373,
+      "speaker": "c15/SPEAKER_00",
+      "text": "por supuesto, pero tenemos que tener claro que los presupuestos tienen que tener, ya no"
+    },
+    {
+      "start": 9373,
+      "end": 9378,
+      "speaker": "c15/SPEAKER_00",
+      "text": "tienen que estar ya no por por una mejor un mejor trabajo y una forma de trabajar y y y gobernar y"
+    },
+    {
+      "start": 9378,
+      "end": 9383,
+      "speaker": "c15/SPEAKER_00",
+      "text": "gestionar mejor, sino porque legalmente tienen que estar antes de que finalice el año."
+    },
+    {
+      "start": 9383,
+      "end": 9388,
+      "speaker": "c15/SPEAKER_00",
+      "text": "Son muchas cosas. Nosotros esta vez"
+    },
+    {
+      "start": 9388,
+      "end": 9394,
+      "speaker": "c15/SPEAKER_00",
+      "text": "le voy a decir, el año pasado nos abstuvimos porque pensábamos porque porque éramos un renovado Partido Popular"
+    },
+    {
+      "start": 9394,
+      "end": 9399,
+      "speaker": "c15/SPEAKER_00",
+      "text": "porque queríamos dar un voto de confianza al Gobierno, pero la verdad es que los presupuestos del año pasado se aprobaron una semana antes que estos."
+    },
+    {
+      "start": 9399,
+      "end": 9404,
+      "speaker": "c15/SPEAKER_00",
+      "text": "El año pasado hace una semana estábamos apr- antes del veinticuatro y este año estamos una semana después. Entonces,"
+    },
+    {
+      "start": 9404,
+      "end": 9410,
+      "speaker": "c15/SPEAKER_00",
+      "text": "no sabemos si es una errata, es por la DANA o es un modus operandi. Eh por eso nosotros votaremos en contra. Gracias."
+    },
+    {
+      "start": 9410,
+      "end": 9415,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Gracias, eh Vox, José Luis."
+    },
+    {
+      "start": 9415,
+      "end": 9416,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Gracias, muy breve."
+    },
+    {
+      "start": 9416,
+      "end": 9423.6,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Bueno, al final esto es lo que el bipartidismo nos tiene acostumbrados a todos los españoles. En Bruselas votan prácticamente igual"
+    },
+    {
+      "start": 9423.6,
+      "end": 9428,
+      "speaker": "c15/SPEAKER_02",
+      "text": "y aquí, si no es Montoro, si no es Montoro, como muy bien apunta,"
+    },
+    {
+      "start": 9428,
+      "end": 9434.3,
+      "speaker": "c15/SPEAKER_02",
+      "text": "pues será Solchaga o vayamos a ver quién es."
+    },
+    {
+      "start": 9434.3,
+      "end": 9442.2,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Entonces, afortunadamente, esta la ciudadanía está optando por otras fuerzas políticas"
+    },
+    {
+      "start": 9442.2,
+      "end": 9448.9,
+      "speaker": "c15/SPEAKER_02",
+      "text": "que esperemos y trabajaremos para que aporten de verdad un bienestar a a todos los ciudadanos."
+    },
+    {
+      "start": 9448.9,
+      "end": 9459.1,
+      "speaker": "c15/SPEAKER_02",
+      "text": "El voto nuestro en sentido de abstención va a seguir dándoles ese ese voto de confianza y, sobre todo, porque tener presupuestos es fundamental para continuar."
+    },
+    {
+      "start": 9459.1,
+      "end": 9466.8,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Esto es un sentido, creo, de responsabilidad para que, como muy bien ha comentado José Manuel, la gente pueda cobrar,"
+    },
+    {
+      "start": 9466.8,
+      "end": 9471.2,
+      "speaker": "c15/SPEAKER_02",
+      "text": "efectivamente, o sea, gente que no ha cobrado pueda cobrar."
+    },
+    {
+      "start": 9471.2,
+      "end": 9479.2,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Mucho ánimo, mucha fuerza y abiertos igualmente a trabajar para mejorar ese presupuesto"
+    },
+    {
+      "start": 9479.2,
+      "end": 9484.7,
+      "speaker": "c15/SPEAKER_02",
+      "text": "que esperemos que no tengan tanta carga ideológica. Gracias."
+    },
+    {
+      "start": 9484.7,
+      "end": 9490.5,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Gracias por por la brevedad también por todo, José Manuel. Eh Rafa."
+    },
+    {
+      "start": 9490.5,
+      "end": 9493,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Vale, pues última intervención"
+    },
+    {
+      "start": 9493,
+      "end": 9495,
+      "speaker": "c15/SPEAKER_03",
+      "text": "de José Ángel."
+    },
+    {
+      "start": 9495,
+      "end": 9496,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Sí, sí, sí."
+    },
+    {
+      "start": 9496,
+      "end": 9501,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Bien, yo no sé, al Partit al Partit Popular"
+    },
+    {
+      "start": 9501,
+      "end": 9506,
+      "speaker": "c15/SPEAKER_03",
+      "text": "vaig a ser intentar breu en això i ja faré la meua explicació final"
+    },
+    {
+      "start": 9506,
+      "end": 9511,
+      "speaker": "c15/SPEAKER_03",
+      "text": "també. Les modificacions pressupostàries, més que res, perquè sempre és important dir les coses. Quan un pressupost està viu,"
+    },
+    {
+      "start": 9511,
+      "end": 9516,
+      "speaker": "c15/SPEAKER_03",
+      "text": "un pressupost té licitacions, que des de contractació se fa el treball i eixes licitacions té un pressupost X"
+    },
+    {
+      "start": 9516,
+      "end": 9521,
+      "speaker": "c15/SPEAKER_03",
+      "text": "i eixe pressupost baixa quan se liciten i el que el guanya un la oferta més avantatjosa per una banda per la part econòmica, però una altra pels serveis que presta"
+    },
+    {
+      "start": 9521,
+      "end": 9526,
+      "speaker": "c15/SPEAKER_03",
+      "text": "i en este cas, vaig a parlar de memòria, però crec que l'any passat estàvem parlant de més de un milió i mig d'euros,"
+    },
+    {
+      "start": 9526,
+      "end": 9531,
+      "speaker": "c15/SPEAKER_03",
+      "text": "eh? Que este Ajuntament va estalviar-se en els contractes."
+    },
+    {
+      "start": 9531,
+      "end": 9536,
+      "speaker": "c15/SPEAKER_03",
+      "text": "I eixe milió i mig d'euros, pues una part la pots destinar-la a unes altres serveis,"
+    },
+    {
+      "start": 9536,
+      "end": 9539,
+      "speaker": "c15/SPEAKER_03",
+      "text": "modificacions de crèdit,"
+    },
+    {
+      "start": 9539,
+      "end": 9540,
+      "speaker": "c15/SPEAKER_03",
+      "text": "o se queden ahí"
+    },
+    {
+      "start": 9600,
+      "end": 9604,
+      "speaker": "c16/SPEAKER_00",
+      "text": "que no son ejecución pero realmente afectan"
+    },
+    {
+      "start": 9604,
+      "end": 9609.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "la labor que tenía esa partida presupuestaria."
+    },
+    {
+      "start": 9609.1,
+      "end": 9618,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Sobre sobre lo que son las la colaboración con el tema de la Generalitat y tal y Diputación estamos muy agradecidos. Pero"
+    },
+    {
+      "start": 9618,
+      "end": 9628.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "cuando han estado mirando los los ingresos nosotros hemos trabajado también con la Generalitat, parte de lo que de la deuda que tenía la Generalitat con el Ayuntamiento ya la hemos cobrado,"
+    },
+    {
+      "start": 9628.5,
+      "end": 9635,
+      "speaker": "c16/SPEAKER_00",
+      "text": "pero ahí hay podían haber visto un un punto muy importante dentro de los ingresos que pone Labora y pone quinientos sesenta mil euros."
+    },
+    {
+      "start": 9635,
+      "end": 9641.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Eso se viene del año dos mil veintidós y dos mil veintitrés."
+    },
+    {
+      "start": 9641.5,
+      "end": 9647.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Que era más de un millón de euros. Lo que ocurre que esos quinientos sesenta mil euros no están en derechos reconocidos."
+    },
+    {
+      "start": 9647.9,
+      "end": 9657,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Que por otra parte desvirtúa la liquidación del remanente. O sea, hubiera sido"
+    },
+    {
+      "start": 9657,
+      "end": 9666.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "mejor para nosotros que hubieran estado. Pero lo digo porque es un dato que, ya que se ponen a revisar el capítulo de ingresos, es muy importante esos quinientos sesenta sesenta mil euros."
+    },
+    {
+      "start": 9666.8,
+      "end": 9672.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y cuando dices \"es que ¿por qué te vas para atrás?\", si yo no me quería ir para atrás, yo quiero hablar para adelante."
+    },
+    {
+      "start": 9672.8,
+      "end": 9682.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Pero son ustedes los que han hablado de un histórico, han hecho unas comparativas y, hombre, pues si nos ponemos así pues algo habrá que decir al respecto,"
+    },
+    {
+      "start": 9682.3,
+      "end": 9687.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿eh? Pero aquí lo que tenemos que mirar es hacia el futuro, es hacia la recuperación."
+    },
+    {
+      "start": 9687.8,
+      "end": 9698.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿Eh? Pero bueno. Por otra parte, yo a Vox, pues bueno, queremos agradecerles su predisposición,"
+    },
+    {
+      "start": 9698.4,
+      "end": 9707,
+      "speaker": "c16/SPEAKER_00",
+      "text": "esa abstención y también a Esquerra Unida y a Compromís también volia agrair-vos, bueno, pues eixa col·laboració y eixe treball que hem tingut y a tots vosaltres"
+    },
+    {
+      "start": 9707,
+      "end": 9713.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "vos diguem des de parte del govern que estem oberts al diàleg, que ara en setembre se tornem a sentar."
+    },
+    {
+      "start": 9713.8,
+      "end": 9723.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "També que no votar un pressupost, no està agotat, el pressupost no està agotat, falten quatre mesos, però en quatre mesos se preparen moltes coses que van per de cara a l'any que ve, però el crèdit és que té lloc ara."
+    },
+    {
+      "start": 9723.7,
+      "end": 9731.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "I eixos quatre mesos ja sol en el capítol u té molta significació, perquè eixes persones que anem"
+    },
+    {
+      "start": 9731.6,
+      "end": 9739.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "a ajudar-les a que pugen a que siguen auxiliars administratius, si no el dos mil vint-i-quatre enguany no seran,"
+    },
+    {
+      "start": 9739.7,
+      "end": 9743.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "però a lo millor és que l'any que ve tampoc. Té que estar ara"
+    },
+    {
+      "start": 9743.6,
+      "end": 9752,
+      "speaker": "c16/SPEAKER_00",
+      "text": "per a que se s'inicie ja els informes i es comence a treballar-se. I vaig a acabar i, senyor alcalde, me va a deixar un momentet, perquè jo crec que son datos que la ciutadania té que té que té que conèixer."
+    },
+    {
+      "start": 9752,
+      "end": 9762.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "No sé si dintre del cero coma divuit per cent ho he calculat ací, eh, el cero coma divuit per cent jo no tenia previst, pensava que anem a parlar de tot el pressupost, ho he calculat en un momentet ací."
+    },
+    {
+      "start": 9762.7,
+      "end": 9771.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Pero bueno, ya que nos ponemos así, pues a mí me gustaría pues eso, informar y dar unos datos."
+    },
+    {
+      "start": 9771.1,
+      "end": 9779.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y datos que son estos datos son se pueden ver en cualquier momento en transparencia, en comunicación, en el Boletín Oficial del Estado, en la en el de la Generalitat"
+    },
+    {
+      "start": 9779.9,
+      "end": 9783,
+      "speaker": "c16/SPEAKER_00",
+      "text": "o en la de la Diputación."
+    },
+    {
+      "start": 9783,
+      "end": 9785,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Primero, plan de empleo DANA."
+    },
+    {
+      "start": 9785,
+      "end": 9793.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Tenemos ochenta y tres vecinos de Riba-roja empleadas durante seis meses. Este plan cuenta con una subvención del Ministerio de Trabajo de un millón de euros y el Ayuntamiento en este presupuesto"
+    },
+    {
+      "start": 9793.3,
+      "end": 9799.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "que votem hui, desafortunadament alguns voten en contra,"
+    },
+    {
+      "start": 9799.1,
+      "end": 9806.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "inclou incluye trescientos veinte mil euros de fondos propios del Ayuntamiento para que esas ochenta y tres personas estén empleadas."
+    },
+    {
+      "start": 9806.4,
+      "end": 9812.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y voy a dar más detalles y aportaciones, ayudas y subvenciones por la DANA: Ministerio de Inclusión Social,"
+    },
+    {
+      "start": 9812.1,
+      "end": 9816.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "un millón cuatrocientos setenta y un mil euros."
+    },
+    {
+      "start": 9816.5,
+      "end": 9820.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Ministerio de Juventud e Infancia, setecientos cuarenta y un mil euros."
+    },
+    {
+      "start": 9820.8,
+      "end": 9824.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Ministerio de Transición Ecológica, ciento veintiséis mil euros."
+    },
+    {
+      "start": 9824.2,
+      "end": 9827.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Ministerio de Trabajo, un millón de euros."
+    },
+    {
+      "start": 9827.1,
+      "end": 9830.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Ministerio de Políticas Territoriales, cuatrocientos mil euros."
+    },
+    {
+      "start": 9830.2,
+      "end": 9835,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Ministerio de Hacienda para la Reconstrucción, catorce millones quinientos quince mil euros."
+    },
+    {
+      "start": 9835,
+      "end": 9841.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "El Estado ha destinado directamente a este Ayuntamiento dieciocho millones doscientos cincuenta y tres mil euros,"
+    },
+    {
+      "start": 9841.6,
+      "end": 9848.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "aparte de lo que ha destinado a la Confederación Hidrográfica del Júcar de las inversiones que están haciendo en el río Túria y aparte de los tres millones de euros"
+    },
+    {
+      "start": 9848.8,
+      "end": 9855.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "a la concesionaria del agua, en este caso Hidraqua, para el tema del alcantarillado y y demás."
+    },
+    {
+      "start": 9855.4,
+      "end": 9862.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y ahora me voy al resto de de ingresos e inver- ayudas y subvenciones de otras administraciones."
+    },
+    {
+      "start": 9862.7,
+      "end": 9868,
+      "speaker": "c16/SPEAKER_00",
+      "text": "En cuanto a Diputación, aproximadamente destina unos trescientos mil euros."
+    },
+    {
+      "start": 9868,
+      "end": 9872.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y además la recuperación por supuesto del puente de conexión con Polígono Sur."
+    },
+    {
+      "start": 9872.7,
+      "end": 9878.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "La Generalitat Valenciana, la Generalitat de todos nosotros, hasta la fecha su aportación en Riba-roja, tomen nota,"
+    },
+    {
+      "start": 9878.4,
+      "end": 9880.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "doscientos mil euros."
+    },
+    {
+      "start": 9880.2,
+      "end": 9888.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "A mí se me caería la la cara de vergüenza ser el presidente de la meua Generalitat,"
+    },
+    {
+      "start": 9888.7,
+      "end": 9892,
+      "speaker": "c16/SPEAKER_00",
+      "text": "doscientos mil euros a un municipio DANA."
+    },
+    {
+      "start": 9892,
+      "end": 9897.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Es que de verdad, frente a los dieciocho millones de ese de esos malvados del del Estado español."
+    },
+    {
+      "start": 9897.8,
+      "end": 9903.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Dieciocho millones doscientos cincuenta y tres mil euros frente a doscientos mil euros."
+    },
+    {
+      "start": 9903.8,
+      "end": 9908.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Ahí están los datos y es lo que hay."
+    },
+    {
+      "start": 9908.2,
+      "end": 9913.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "A mí me gustaría que la Generalitat cambiara de política y dijera \"aquí tenéis"
+    },
+    {
+      "start": 9913.1,
+      "end": 9916.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "a los ayuntamientos DANA\", no sólo a Riba-roja, a todos."
+    },
+    {
+      "start": 9916.5,
+      "end": 9927.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Pero bueno, ya para finalizar, este es el presupuesto de la recuperación y de la reconstrucción y es el presupuesto de volver a la senda del equilibrio presupuestario y de la estabilidad."
+    },
+    {
+      "start": 9927.9,
+      "end": 9933.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y es el presupuesto de seguir avanzando por los vecinos de Riba-roja. Gracias."
+    },
+    {
+      "start": 9933.1,
+      "end": 9939.4,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Estem en temps, no?"
+    },
+    {
+      "start": 9939.4,
+      "end": 9947.1,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Once, once que hem païdat per dinar, no? I això ho cobrem, no? Diuen."
+    },
+    {
+      "start": 9947.1,
+      "end": 9956.5,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Bueno, agrair el debat, el el tom i efectivament per a acabar el el ple i anar-se'n cadascú ja a lo que tinga que fer,"
+    },
+    {
+      "start": 9956.5,
+      "end": 9963.5,
+      "speaker": "c16/SPEAKER_01",
+      "text": "eh dir que efectivament jo sí que n'hi ha una cosa que crec que té que estar d'acord és que quan se utilitza un històric i se parla des de l'any dos mil deu, pues té que"
+    },
+    {
+      "start": 9963.5,
+      "end": 9969.3,
+      "speaker": "c16/SPEAKER_01",
+      "text": "parlar de, bueno, pues de l'anàlisi que s'ha fet i d'eixe històric. Yo no m'aclarí perquè era una sopa de de números i de i d'això que no se no m'acabava d'aclarir."
+    },
+    {
+      "start": 9969.3,
+      "end": 9975.4,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Lo que dien ni tan sols se si és de veres o no. Lo que sí he consultat és la nota de premsa esta que que ha tret"
+    },
+    {
+      "start": 9975.4,
+      "end": 9983,
+      "speaker": "c16/SPEAKER_01",
+      "text": "eh algun regidor del PP que, efectivament, és d'un pressupost que probablement siga el vint-i-dos de desembre,"
+    },
+    {
+      "start": 9983,
+      "end": 9991.2,
+      "speaker": "c16/SPEAKER_01",
+      "text": "però que se va aprovar en el vot del que ha criticat el pressupost, que és el vot de Ciudadanos, que era en eixe moment un partit del que està ahí."
+    },
+    {
+      "start": 9991.2,
+      "end": 9998.9,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Van votar a favor del pressupost de l'any vint-i-tres. Ho dic per a que també se sàpia, perquè això s'ho ha ocultat, no ho ha dit, pero ahí votaren a favor, no?"
+    },
+    {
+      "start": 9998.9,
+      "end": 10004.9,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Pero bueno, més allà ja sabem que els pressupostos son línies d'actuació i després les liquidacions,"
+    },
+    {
+      "start": 10004.9,
+      "end": 10009.2,
+      "speaker": "c16/SPEAKER_01",
+      "text": "les liquidacions son importants."
+    },
+    {
+      "start": 10009.2,
+      "end": 10018,
+      "speaker": "c16/SPEAKER_01",
+      "text": "I per tant tot el món pot marxar molt tímid, però jo sí que vull dir"
+    },
+    {
+      "start": 10018,
+      "end": 10028.1,
+      "speaker": "c16/SPEAKER_01",
+      "text": "que nosaltres des de l'any dos mil quinze, i això li vull agrair la intervenció del del regidor del Partit Popular, posar de manifest que no és normal que en deu anys"
+    },
+    {
+      "start": 10028.1,
+      "end": 10034.7,
+      "speaker": "c16/SPEAKER_01",
+      "text": "tingam una pandèmia, no vint vint-i-un, vint vint-i-dos."
+    },
+    {
+      "start": 10034.7,
+      "end": 10040,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Vint vint-i-dos. En el vint-i-dos encara n'hi havien restriccions."
+    },
+    {
+      "start": 10040,
+      "end": 10048.2,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Que si allà, yo sé jo sé que ho ha dit, però jo ho dic, vint vint-i-dos. I en el vint-i-dos hi havien eleccions en el vint-i-tres."
+    },
+    {
+      "start": 10048.2,
+      "end": 10055.5,
+      "speaker": "c16/SPEAKER_01",
+      "text": "I entre el vint-i-dos i el vint-i-tres n'hi ha una guerra que pujar i disparar tots els despesos energètics que ha tingut un cost, no per a nosaltres,"
+    },
+    {
+      "start": 10055.5,
+      "end": 10060.6,
+      "speaker": "c16/SPEAKER_01",
+      "text": "per al propi ajuntament, sino per a tots els veïns i veïnes."
+    },
+    {
+      "start": 10060.6,
+      "end": 10064.7,
+      "speaker": "c16/SPEAKER_01",
+      "text": "I els impostos no s'havien pujat."
+    },
+    {
+      "start": 10064.7,
+      "end": 10074.9,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Es que això que he dit és molt important. Es que nosaltres baixàrem els impostos l'any dos mil setze un vint-i-tres per cent de mitja, això no és una sopa de lletres ni històric,"
+    },
+    {
+      "start": 10074.9,
+      "end": 10082,
+      "speaker": "c16/SPEAKER_01",
+      "text": "un, perdó, un divuit per cent de pressió fiscal menos en l'any dos mil setze."
+    },
+    {
+      "start": 10082,
+      "end": 10088.9,
+      "speaker": "c16/SPEAKER_01",
+      "text": "I tots els impostos, inclòs el de vehicles de tracció mecànica que no han pujat, que l'hem deixat com estava,"
+    },
+    {
+      "start": 10088.9,
+      "end": 10096,
+      "speaker": "c16/SPEAKER_01",
+      "text": "o siga en el dos mil setze, més barato que quan governava el Partit Popular. Ho dic per l'històric. Per tant, hui se paga menos de un vehicle que quan governava el Partit Popular."
+    },
+    {
+      "start": 10096,
+      "end": 10103.2,
+      "speaker": "c16/SPEAKER_01",
+      "text": "I estem deu anys després. I és veritat que eixos costos energètics tenien que calfar l'aigua de la piscina, tenien que calentar el pavelló i per això dotàrem"
+    },
+    {
+      "start": 10103.2,
+      "end": 10111,
+      "speaker": "c16/SPEAKER_01",
+      "text": "eixos diners que al final nos va eixir millor perquè segurament una subvenció de la DANA ho farem sense tindre que gastar sis milions que teníem en el pressupost de fondos propis."
+    },
+    {
+      "start": 10111,
+      "end": 10116.4,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Però n'hi ha una tema molt important quan se diuen les dades: si el dos mil quinze al dos mil, i això no és meu,"
+    },
+    {
+      "start": 10116.4,
+      "end": 10123.5,
+      "speaker": "c16/SPEAKER_01",
+      "text": "és una aportació tècnica des de la de Secretaria en un inventari que se du ací i s'aprova,"
+    },
+    {
+      "start": 10123.5,
+      "end": 10130.8,
+      "speaker": "c16/SPEAKER_01",
+      "text": "si en el poble de Riba-roja des del quinze fins ara hem incrementat el nostre patrimoni, imagineu-se que teniu una família"
+    },
+    {
+      "start": 10130.8,
+      "end": 10138.7,
+      "speaker": "c16/SPEAKER_01",
+      "text": "i teniu una vivenda, teniu horta, teniu apartaments, incrementeu"
+    },
+    {
+      "start": 10138.7,
+      "end": 10146.5,
+      "speaker": "c16/SPEAKER_01",
+      "text": "vuitanta-set milions d'euros"
+    },
+    {
+      "start": 10146.5,
+      "end": 10152,
+      "speaker": "c16/SPEAKER_01",
+      "text": "en deu anys, vuitanta-set milions d'euros. Que si vulguérem vendre soles una de les parcel·les,"
+    },
+    {
+      "start": 10152,
+      "end": 10158.1,
+      "speaker": "c16/SPEAKER_01",
+      "text": "una d'eixos vuitanta-set milions d'euros, no sol liquidaríem la deuta,"
+    },
+    {
+      "start": 10158.1,
+      "end": 10162.9,
+      "speaker": "c16/SPEAKER_01",
+      "text": "sino que a més arreplegaríem més diners."
+    },
+    {
+      "start": 10162.9,
+      "end": 10165.6,
+      "speaker": "c16/SPEAKER_01",
+      "text": "En una de les parcel·les."
+    },
+    {
+      "start": 10165.6,
+      "end": 10170.6,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Per a que quede gravat. Sols en una de les operacions que hem fet de compra,"
+    },
+    {
+      "start": 10170.6,
+      "end": 10177.6,
+      "speaker": "c16/SPEAKER_01",
+      "text": "si hui ho vulguérem vendre al mercat, que és lo que està fent la Generalitat Valenciana,"
+    },
+    {
+      "start": 10177.6,
+      "end": 10182.4,
+      "speaker": "c16/SPEAKER_01",
+      "text": "consulteu-ho, venent patrimoni per a poder pagar i finançar,"
+    },
+    {
+      "start": 10182.4,
+      "end": 10187.8,
+      "speaker": "c16/SPEAKER_01",
+      "text": "soles en una operació liquidàrem tota la deuta i a més tindríem superàvit"
+    },
+    {
+      "start": 10187.8,
+      "end": 10190.9,
+      "speaker": "c16/SPEAKER_01",
+      "text": "en els comptes. Soles en una operació."
+    },
+    {
+      "start": 10190.9,
+      "end": 10194.8,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Tenim vuitanta-set milions d'euros més de patrimoni."
+    },
+    {
+      "start": 10194.8,
+      "end": 10201.7,
+      "speaker": "c16/SPEAKER_01",
+      "text": "I els impostos s'han aguantat tot lo que han pogut, com he dit que és molt important, perquè baixaren deu anys, des del setze, deu aproximadament,"
+    },
+    {
+      "start": 10201.7,
+      "end": 10208,
+      "speaker": "c16/SPEAKER_01",
+      "text": "nou, nou, i passant tota la crisi, tot lo més dur, els mateixos impostos. I quan ha començat a recuperar l'economia s'han pujat."
+    },
+    {
+      "start": 10208,
+      "end": 10211.3,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Del vint-i-tres per cent quasi que arreplegàrem de"
+    },
+    {
+      "start": 10200,
+      "end": 10206,
+      "speaker": "c17/SPEAKER_00",
+      "text": "atur. Ah, no, el tres y medio por cien no, és un cero coma cinco. Això són dades. Doscientes cincuenta empresas més."
+    },
+    {
+      "start": 10206,
+      "end": 10213.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Hem augmentat els contractes indefinits de precaris a indefinits en un cuarenta por cien. O siga, la precarietat laboral comença a estar ajuntament, però en conjunt de la ciutadania."
+    },
+    {
+      "start": 10213.9,
+      "end": 10218,
+      "speaker": "c17/SPEAKER_00",
+      "text": "En tres mesos deu milions d'euros de subvencions."
+    },
+    {
+      "start": 10218,
+      "end": 10226.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Europees, ministerials, de conselleries, de diputacions, més de deu milions d'euros, sense tocar-se els impostos a ningú fins a última hora."
+    },
+    {
+      "start": 10226.6,
+      "end": 10232.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "El poble sempre se pot millorar? Pos clar que sí. I això és el que estem proposant hui."
+    },
+    {
+      "start": 10232.5,
+      "end": 10239.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Perquè ara ja dic que anem a treballar en vivenda per a joves. I en breu n'hi haurà una operació per a comptar per a comprar que ja està en marxa per al SEPE vint-i-dos vivendes."
+    },
+    {
+      "start": 10239.8,
+      "end": 10249.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I en breu n'hi haurà una altra operació que anem a fer la conselleria que no va puguer fer segurament en una cort empresarial per a fer vint-i-vuit vivendes més per als joves."
+    },
+    {
+      "start": 10249.6,
+      "end": 10253.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I això va en part en estos pressupostos per als joves."
+    },
+    {
+      "start": 10253.6,
+      "end": 10263.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I a més, en un mes i mig o dos, lo que li preocupa a la gent, que és la neteja, tindre un poble net, millorarem la replegada de residus d'un contracte precari que mos va deixar el Partit Popular."
+    },
+    {
+      "start": 10263.8,
+      "end": 10268.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I replegarem millor i netejarem millor."
+    },
+    {
+      "start": 10268.3,
+      "end": 10277.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I a més, eixe transport públic de que pujen cinc-cents mil usuaris a l'any, va a ser cien por cien públic i gratuït, en una flota nova i en millors condicions d'accessibilitat."
+    },
+    {
+      "start": 10277.2,
+      "end": 10283.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I a més anem a treballar per a tindre la ciutat esportiva en El Quint."
+    },
+    {
+      "start": 10283.9,
+      "end": 10289.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I a més anem a fer les carreteres i la rotonda de Reva que està per allà i parlarem d'ell."
+    },
+    {
+      "start": 10289.9,
+      "end": 10297.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I per tant, en eixe sentit, pues clar que se pot millorar, sempre se pot millorar. I quan jo dic la execució he dit la veritat."
+    },
+    {
+      "start": 10297.4,
+      "end": 10308.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Perquè n'hi han partides les importants que se n'han executat al cien por cien i no al seisanta o eixos números com se'n van atorgar algú manipulat-los."
+    },
+    {
+      "start": 10308.6,
+      "end": 10319.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Perquè clar que ha sobrat diners, per exemple a la partida personal. La partida personal a les liquidacions no s'han gastat tots els diners, mos han sobrat un milió d'euros i per això la mitja baixa la execució."
+    },
+    {
+      "start": 10319.5,
+      "end": 10325.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Però en inversions, on se té que estar la faena i en accions al poble, el cien por cien."
+    },
+    {
+      "start": 10325.7,
+      "end": 10334.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I vull dir també, perquè és reiteratiu el tema de les festes i que som uns dilapidadors i que ho gastem tot, però clar, anem a veure."
+    },
+    {
+      "start": 10334.4,
+      "end": 10342.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Si nosaltres tenim un poble que té Sant Antoni, per cert una festa xicoteta i que cal ajudar-li, tenim que ajudar-li o no? Nosaltres creiem que sí."
+    },
+    {
+      "start": 10342.2,
+      "end": 10351.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Sant Vicent, que algú deia ací, en fi, Clavari Major, tenim que ajudar-li i pagar-li la carpa o lo que haja que pagar-li, sí o no? Jo crec que sí."
+    },
+    {
+      "start": 10351.7,
+      "end": 10358.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Les falles, tenim que ajudar-li en els premis i i eixes coses en les falles? Jo crec que sí. I a la Junta Local? Jo crec que sí."
+    },
+    {
+      "start": 10358.4,
+      "end": 10365.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "La Penya el Coet, una penya nova que vol recuperar la historia nostra, podem ajudar-li en deu mil euros? Jo crec que sí."
+    },
+    {
+      "start": 10365.7,
+      "end": 10374.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "La Verge dels Desemparats, que per primer any té clavaries i vol fer clavaries a la Verge dels Desemparats que no n'hi havia, tenim que ajudar-li? Jo crec que sí."
+    },
+    {
+      "start": 10374.5,
+      "end": 10382.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "La Mare de Déu d'Agost, que és l'única festa que fa l'Ajuntament pròpia com a Ajuntament, que se gastem vint mil euros, senyors."
+    },
+    {
+      "start": 10382.2,
+      "end": 10390.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Front a la Betera, quatre-cents cinquanta mil, La Pobla, L'Eliana, que no dic lo que se gasten, de l'Ajuntament."
+    },
+    {
+      "start": 10390.2,
+      "end": 10397.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar a Les Doloreses que precisen recuperar? Jo crec que sí. Paula se riu, però jo crec que sí, no, Paula?"
+    },
+    {
+      "start": 10397.6,
+      "end": 10402,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar a Santa Rita? Jo crec que sí, perquè n'hi ha Santa Rita."
+    },
+    {
+      "start": 10402,
+      "end": 10412.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar als nostres joves fadrins o sols se volen pa pa votar? Tenim que ajudar-los, no? Els fadrins, tant a la festa com en el CIG, no?"
+    },
+    {
+      "start": 10412.1,
+      "end": 10416.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar als Moros i Cristians? Pues tenim que ajudar-los."
+    },
+    {
+      "start": 10416.7,
+      "end": 10428.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar al Crist de Sant Francesc que no n'hi havia festa quan vinguerem, perquè l'havien socarrat i l'Ajuntament fent festes d'agost que venia Juli Iglesias, etcètera? I per això n'hi ha festa del Crist i l'han recuperada, la patronal. Tenim que, la patronal és festa del poble, pues jo crec que sí."
+    },
+    {
+      "start": 10428.3,
+      "end": 10434.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar a la festa del Pilar que a més és la Guàrdia Civil? Jo crec que sí."
+    },
+    {
+      "start": 10434.7,
+      "end": 10446.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "En definitiva, jo crec que ajudar a les festes estes són tradicionals, és una inversió en què la gent disfrute i que per a eixe treball i pa està tot hora eh eh fent per a poder viure."
+    },
+    {
+      "start": 10446.3,
+      "end": 10452.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I que disfrute cada u a la seua manera. I després anem a les urbanitzacions. Tenim que ajudar a les festes de Masia de Traver? Jo crec que sí."
+    },
+    {
+      "start": 10452.8,
+      "end": 10457.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar als Pous? Ajudar, que no li fem nosaltres, i jo crec que sí."
+    },
+    {
+      "start": 10457.6,
+      "end": 10460.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar a La Reva? Jo crec que sí."
+    },
+    {
+      "start": 10460.6,
+      "end": 10464.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Tenim que ajudar a Parque Montealcedo que ho han fet? Jo crec que sí."
+    },
+    {
+      "start": 10464.4,
+      "end": 10473.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Però si algú no vol ajudar que ho diga així clarament. Que no mos diguen dilapidadors per lo que s'està fent, que diga \"no, jo no vull que s'ajude a la festa tal, tal, tal i tal\"."
+    },
+    {
+      "start": 10473.4,
+      "end": 10475.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I que ho diga clar."
+    },
+    {
+      "start": 10475.9,
+      "end": 10478.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I que s'apanye en la festa."
+    },
+    {
+      "start": 10478.4,
+      "end": 10488.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Perquè nosaltres mentre que estiguem anem a seguir ajudant. I als trenta-sis o trenta-huit clubs esportius també, i a Ceràmics també, i al Cheque Bebé també, i al Cheque Entrada al Col·legi també."
+    },
+    {
+      "start": 10488.6,
+      "end": 10496.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I les meues bicicletes quan pugam també, perquè és un no contamina, quan pugam. I a les plaques també, i a les façanes també."
+    },
+    {
+      "start": 10496.8,
+      "end": 10504.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Les plaques solars que ara hem acabat perquè hem estat l'únic Ajuntament que hem més ajudat a la eh fotovoltaica, ara hem acabat."
+    },
+    {
+      "start": 10504.7,
+      "end": 10510.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I a les façanes també, a les dotze vivendes que gràcies a l'Ajuntament han mitjat este any sis mil euros"
+    },
+    {
+      "start": 10510.2,
+      "end": 10519.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "en empreses del poble, sis mil entre lo que paga l'Ajuntament i la vivenda, autònoms nostres que ho acaben de seguida, també."
+    },
+    {
+      "start": 10519.4,
+      "end": 10525.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Per tant, anem a millorar i acabe. Eh..."
+    },
+    {
+      "start": 10525.2,
+      "end": 10532.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Les propostes que vos he dit, en el sentit de que volem plena ocupació, tenim el nou coma cinc i anem per la plena ocupació,"
+    },
+    {
+      "start": 10532.3,
+      "end": 10540.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "i volia dir que la comunicació no sol és la que estem fent i anem a convocar una reunió la regidora de comunicació en tots els portaveus perquè això se va a aclarir."
+    },
+    {
+      "start": 10540.5,
+      "end": 10543.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Això se té que aclarir, perquè més asèptics"
+    },
+    {
+      "start": 10543.8,
+      "end": 10556.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "que este Ajuntament en comunicació, no no, vostès se me me riga, però quan jo duiga ací la comprovatòria de tots els ajuntaments en la junta de portaveus, algú se va a posar roig."
+    },
+    {
+      "start": 10556.1,
+      "end": 10560.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Més asèptics que n'hi ha ací en que l'alcalde ni parle, ni parle"
+    },
+    {
+      "start": 10560.2,
+      "end": 10567.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "per a que parlen altres portaveus. Que no teníem ni televisió ni ràdio ni mos deixaven en la època de vostès, que quan jo era cap de l'oposició i parlava la càmera passava per dalt,"
+    },
+    {
+      "start": 10567.6,
+      "end": 10575.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "botava botava, o que no feien ni les ni ni les ni les televisions i ara vostès s'acaben i fan les declaracions ahí, no se riguen."
+    },
+    {
+      "start": 10575.2,
+      "end": 10588.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Ara acaben i fan les declaracions ahí. Fan les declaracions ahí, tenen vint minuts que estan retransmetent-se que gràcies a les empreses que també del sector de audiovisuals, que gràcies a eixes empreses que també cobren,"
+    },
+    {
+      "start": 10588.2,
+      "end": 10594,
+      "speaker": "c17/SPEAKER_00",
+      "text": "tenim també una millora per al poble. Gràcies també a tots,"
+    },
+    {
+      "start": 10594,
+      "end": 10598.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "perquè també generen economia. Aixina Sí, sí, vostè ara jo jo me jo m'he callat quan vostè ha parlat."
+    },
+    {
+      "start": 10598.2,
+      "end": 10601.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Jo jo sempre m'he callat quan vostè ha parlat. Però vostès"
+    },
+    {
+      "start": 10601.7,
+      "end": 10609.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "no poden callar-se mentre que intervenen i diguen les veritats del barquer. I com estic dient les veritats del barquer, alguns no s'aguanten."
+    },
+    {
+      "start": 10609.8,
+      "end": 10613.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Pues ara tenen que aguantar. Anem a seguir"
+    },
+    {
+      "start": 10613.4,
+      "end": 10625.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "treballant en este pressupost. Tenim un compromís que per al que és important per al vint-i-cinc eh per al vint-i-sis l'aprovem en octubre, tenim eixe compromís, i dir-los, i això va jo crec que que la consciència de tots,"
+    },
+    {
+      "start": 10625.4,
+      "end": 10634,
+      "speaker": "c17/SPEAKER_00",
+      "text": "que el nostre govern, i vostès alguns han sigut partícipes, altres no perquè són nous, pues malgratment ha tingut una pandèmia de dos anys,"
+    },
+    {
+      "start": 10634,
+      "end": 10641.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "malgratment ha tingut una guerra de costos molt importants, malgratment ha tingut"
+    },
+    {
+      "start": 10641.7,
+      "end": 10650,
+      "speaker": "c17/SPEAKER_00",
+      "text": "una DANA que ha sigut lo més dur, la catàstrofe més important d'Europa, que encara no l'han superat i estem ahí. I saben què li vaig a dir? Que aquells que van a aprovar que jo me vaig reunir en tots els alcaldes de la DANA, uns i altres,"
+    },
+    {
+      "start": 10650,
+      "end": 10654.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "ací he citat ací quatre o cinc, algun regidor."
+    },
+    {
+      "start": 10654.4,
+      "end": 10660.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Aquells que van aprovar el pressupost en febrer se n'han arrepentit."
+    },
+    {
+      "start": 10660.6,
+      "end": 10668.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I els que hem sigut prudents i hem vist primer què feia la Generalitat Valenciana, pa on anava, pa on tirava, què feia la Diputació Provincial i què podia vindre dels ministeris,"
+    },
+    {
+      "start": 10668.3,
+      "end": 10674.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "encara que no tinguem pressupostos pero què tenia que vindre, a partir d'ahí els pressupostos són uns pressupostos més ajustats com toca per a recuperar quant abans."
+    },
+    {
+      "start": 10674.9,
+      "end": 10683.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I per a acabar dir-los que en el nostre polígon, lo que més me preocupava i vaig fer la meua intervenció eh que José me donava la raó, era el sector industrial."
+    },
+    {
+      "start": 10683.7,
+      "end": 10694.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Que el sector industrial no tinguera una mala fama i se'ns anaren les empreses a altres llocs per culpa de la DANA. Pues en la reunió que hem fet en la Confederació Tècnica,"
+    },
+    {
+      "start": 10694.6,
+      "end": 10702.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "en les reunions que hem tingut en els empresaris, en els diners que posem més tres milions d'emergència que alguns que no estan ni ací i se n'han anat,"
+    },
+    {
+      "start": 10702.9,
+      "end": 10711.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "estan contractant ja serveis en els companys de que estan al peu del canyó el dia vint-i-nou per a que el cent de demà estiguen entregant cotxes."
+    },
+    {
+      "start": 10711.4,
+      "end": 10717.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Gràcies a això, i s'alegraran tots, tenim quasi el noranta-nou per cien de les empreses en funcionament,"
+    },
+    {
+      "start": 10717.4,
+      "end": 10724.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "crear ocupació, empleabilitat i treure el coll de la economia d'una DANA desastrosa."
+    },
+    {
+      "start": 10724.8,
+      "end": 10735.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "I jo crec que això el poble ho té que saber. I Riba-roja hui és un exemple, és hui un exemple, no ho dic per mi, per els empresaris, de gestió en quant a la DANA"
+    },
+    {
+      "start": 10735.1,
+      "end": 10744.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "en tots els sentits. I això és home, autocrítica que també tenim perquè algun haurem fet mal perquè és normal. Això no no sabíem que anava a passar esta magnitud."
+    },
+    {
+      "start": 10744.7,
+      "end": 10748.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Però jo no ho dic, ho diuen els empresaris que és el sector més important."
+    },
+    {
+      "start": 10748.8,
+      "end": 10754.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Aixina que tingueu unes bones vacances, perquè no mos queda ja res, que ho passeu bé,"
+    },
+    {
+      "start": 10754.4,
+      "end": 10801,
+      "speaker": "c17/SPEAKER_00",
+      "text": "prepareu-se ja perquè en octubre anem a seguir, anem a votar, sí, anem a votar. Sí, anem a necessitar eixe pressupost. Jo vaig a fer la última intervenció abans de votar."
+    },
+    {
+      "start": 10800,
+      "end": 10802.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Que hi ha hagut unes vacances que se passat bé, però que"
+    },
+    {
+      "start": 10802.1,
+      "end": 10805.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "sapieu que en octubre estarem parlant del nou pressupost."
+    },
+    {
+      "start": 10805.7,
+      "end": 10811.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Invitem al Partit Popular, que ara ha votat en contra, a pesar de totes les millores que diuem,"
+    },
+    {
+      "start": 10811.2,
+      "end": 10815.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "a que se sente com els altres partits i s'abstindrà o votar a favor."
+    },
+    {
+      "start": 10815.6,
+      "end": 10818,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Així és que queda emplaçada eixa proposta"
+    },
+    {
+      "start": 10818,
+      "end": 10821,
+      "speaker": "c18/SPEAKER_00",
+      "text": "per al futur. Anem a votar els punts de l'ordre del dia"
+    },
+    {
+      "start": 10821,
+      "end": 10825.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "del del pressupost, perdó. Votem ja."
+    },
+    {
+      "start": 10825.1,
+      "end": 10829.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Doncs queda aprovat per deu punts a favor, ai, deu vots a favor,"
+    },
+    {
+      "start": 10829.5,
+      "end": 10835.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "set en contra i tres abstencions. Socialista?"
+    },
+    {
+      "start": 10835.1,
+      "end": 10836.3,
+      "speaker": "c18/SPEAKER_01",
+      "text": "A favor."
+    },
+    {
+      "start": 10836.3,
+      "end": 10837.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Partit Popular?"
+    },
+    {
+      "start": 10837.6,
+      "end": 10838.6,
+      "speaker": "c18/SPEAKER_02",
+      "text": "En contra."
+    },
+    {
+      "start": 10838.6,
+      "end": 10839.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Vox?"
+    },
+    {
+      "start": 10839.8,
+      "end": 10841.3,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Abstenció."
+    },
+    {
+      "start": 10841.3,
+      "end": 10842.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Esquerra Unida-Podem?"
+    },
+    {
+      "start": 10842.6,
+      "end": 10843.8,
+      "speaker": "c18/SPEAKER_04",
+      "text": "Abstenció."
+    },
+    {
+      "start": 10843.8,
+      "end": 10845.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "I Compromís?"
+    },
+    {
+      "start": 10845.1,
+      "end": 10846.5,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Abstenció."
+    },
+    {
+      "start": 10846.5,
+      "end": 10850.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Bones vacances. Ho passeu bé. Déu."
     }
   ],
   "rows": [
@@ -5483,6 +9815,54 @@
           "spokenBy": "c10/SPEAKER_01",
           "at": 6401,
           "quote": "VOX, José Luis",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c11/SPEAKER_02",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": "José María Escarrihuela",
+      "evidence": [
+        {
+          "spokenBy": "c11/SPEAKER_01",
+          "at": 7078,
+          "quote": "José María Escarrihuela de Compromís.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c12/SPEAKER_01",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": "Rafa",
+      "evidence": [
+        {
+          "spokenBy": "c12/SPEAKER_02",
+          "at": 7536,
+          "quote": "Eh gràcies, eh Rafa, Compromís.",
+          "relation": "reply"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c15/SPEAKER_02",
+      "bloc": "VOX",
+      "slug": "jose-luis-fernandez-santamaria",
+      "heardAs": "José Luis",
+      "evidence": [
+        {
+          "spokenBy": "c15/SPEAKER_01",
+          "at": 9414,
+          "quote": "Gracias, eh Vox, José Luis.",
           "relation": "turn-grant"
         }
       ],
@@ -5615,68 +9995,150 @@
       "label": "c09/SPEAKER_02",
       "reason": "unresolvable",
       "detail": "heard \"Rafa Salvador Tejedo\" matches nobody"
+    },
+    {
+      "label": "c01/SPEAKER_00",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 450.2s is followed by SPEAKER_01"
+    },
+    {
+      "label": "c01/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "454.2s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c01/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "612.2s is SPEAKER_02, cited as SPEAKER_00"
+    },
+    {
+      "label": "c01/SPEAKER_03",
+      "reason": "roll-call",
+      "detail": "turn-grant at 613.2s «Partido Popular» is answered only by «En contra.» — a vote read back"
+    },
+    {
+      "label": "c01/SPEAKER_04",
+      "reason": "roll-call",
+      "detail": "turn-grant at 616.2s «VOX» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c01/SPEAKER_05",
+      "reason": "roll-call",
+      "detail": "turn-grant at 618.2s «Esquerra Unida Podem» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c01/SPEAKER_06",
+      "reason": "roll-call",
+      "detail": "turn-grant at 620.2s «Compromís» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c13/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "heard \"alcalde\" matches nobody"
+    },
+    {
+      "label": "c14/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c14/SPEAKER_00",
+      "reason": "ambiguous",
+      "detail": "heard \"José Luis\" fits 2: José Luis Ramos March, José Luis Fernández Santamaría"
+    },
+    {
+      "label": "c14/SPEAKER_00",
+      "reason": "ambiguous",
+      "detail": "heard \"José Manuel\" fits 2: José Manuel Vila Oltra, José Manuel Gallardo Martínez"
+    },
+    {
+      "label": "c14/SPEAKER_00",
+      "reason": "ambiguous",
+      "detail": "heard \"Rafa\" fits 2: Rafael Gómez Sánchez, Rafael Folgado Navarro"
+    },
+    {
+      "label": "c14/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "537s is SPEAKER_02, cited as SPEAKER_01"
+    },
+    {
+      "label": "c14/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "537s is SPEAKER_02, cited as SPEAKER_01"
+    },
+    {
+      "label": "c15/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c15/SPEAKER_01",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 414s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c15/SPEAKER_03",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 494s is followed by SPEAKER_01"
+    },
+    {
+      "label": "c16/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c16/SPEAKER_01",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 149s is followed by SPEAKER_00"
+    },
+    {
+      "label": "c17/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c18/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "35.1s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c18/SPEAKER_02",
+      "reason": "roll-call",
+      "detail": "turn-grant at 36.3s «Partit Popular?» is answered only by «En contra.» — a vote read back"
+    },
+    {
+      "label": "c18/SPEAKER_03",
+      "reason": "roll-call",
+      "detail": "turn-grant at 38.6s «Vox?» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c18/SPEAKER_04",
+      "reason": "roll-call",
+      "detail": "turn-grant at 41.3s «Esquerra Unida-Podem?» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c18/SPEAKER_05",
+      "reason": "roll-call",
+      "detail": "turn-grant at 43.8s «I Compromís?» is answered only by «Abstenció.» — a vote read back"
     }
   ],
   "stats": {
     "chunksExpected": 19,
-    "chunksTranscribed": 10,
-    "failedChunks": [
-      {
-        "chunk": 1,
-        "why": "covered 0% (floor 85%)",
-        "attempts": 1,
-        "givenUpUnder": {
-          "prompt": "speaker-map-v2",
-          "floor": 0.85,
-          "thinking": "low"
-        }
-      },
-      {
-        "chunk": 11,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 12,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 13,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 14,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 15,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 16,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 17,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 18,
-        "why": "never attempted (call budget spent; resumes next run)"
-      }
-    ],
-    "labelsSeen": 40,
-    "rowsAccepted": 4,
-    "rowsRejected": 25,
+    "chunksTranscribed": 19,
+    "failedChunks": [],
+    "labelsSeen": 32,
+    "rowsAccepted": 7,
+    "rowsRejected": 50,
     "rejectedBy": {
-      "unresolvable": 7,
-      "evidence-speaker-mismatch": 8,
-      "relation-contradicted": 3,
+      "unresolvable": 12,
+      "evidence-speaker-mismatch": 13,
+      "relation-contradicted": 7,
       "evidence-outside-transcript": 1,
-      "ambiguous": 1,
-      "roll-call": 5
+      "ambiguous": 4,
+      "roll-call": 13
     },
-    "attemptedThisRun": 11,
-    "apiCalls": 15,
-    "coverage": 0.6521585279547102
+    "attemptedThisRun": 9,
+    "apiCalls": 16,
+    "coverage": 1
   }
 }
