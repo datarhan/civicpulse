@@ -1,23 +1,258 @@
 {
-  "generatedAt": "2026-12-09T18:30:08.577Z",
+  "generatedAt": "2026-12-10T20:13:17.334Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
     "listEndpoint": "https://ribaocupacio.portalemp.com/ofertas.html?acc=tableData"
   },
   "stats": {
-    "total": 44,
-    "openTotal": 44,
-    "inRibaRoja": 33,
+    "total": 45,
+    "openTotal": 45,
+    "inRibaRoja": 34,
     "closingSoon": 9,
-    "withDetail": 44,
+    "withDetail": 45,
     "byMonth": {
-      "2026-12": 3,
-      "2026-11": 18,
-      "2026-10": 23
+      "2026-12": 6,
+      "2026-11": 17,
+      "2026-10": 22
     }
   },
   "items": [
+    {
+      "id": "2544",
+      "fo": 2544,
+      "codigo": "2026/00243",
+      "titulo": "Mecánico de automoción",
+      "publishedAt": "2026-12-10",
+      "deadline": "2027-02-01",
+      "location": "Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2544",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00243"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Mecánico de automoción"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Se precisa mecánico de automóvil, con grado medio o grado superior de automoción, valorable experiencia. Imprescindible carnet de conducir."
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "De 1 a 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Horario",
+            "value": "De lunes a jueves de 8:30-14:00 y 15:30-18:30 Los viernes de 7:00-15:00"
+          },
+          {
+            "label": "Salario",
+            "value": "SEGUN CONVENIO"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "duracion": "De 1 a 6 meses",
+        "numPuestos": "1",
+        "observaciones": "Se precisa mecánico de automóvil, con grado medio o grado superior de automoción, valorable experiencia. Imprescindible carnet de conducir.",
+        "jornada": "Completa",
+        "horario": "De lunes a jueves de 8:30-14:00 y 15:30-18:30 Los viernes de 7:00-15:00",
+        "salario": "SEGUN CONVENIO",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2517",
+      "fo": 2517,
+      "codigo": "2026/00216",
+      "titulo": "Peón de albañilería menor de 30 años",
+      "publishedAt": "2026-12-10",
+      "deadline": "2027-02-01",
+      "location": "Valencia y pueblos de alrededores Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2517",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00216"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Peón de albañilería menor de 30 años"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Se necesita peón con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después. Requisitos exigidos por el estado: DEBE SER MENOR A 30 AÑOS ESTAR INSCRITO COMO DEMANDANTE DE EMPLEO EN EL MOMENTO DE LA CONTRATACIÓN CONTRATACIÓN EN LAS MISMAS CONDICIONES QUE LA PERSONA SUSTITUIDA (CATEGORIA, JORNADA, FUNCIONES, ETC)"
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "CONSTRUCCIÓN"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "INDIFERENTE"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "De 1 a 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "PEONES"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Valencia y pueblos de alrededores, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Horario",
+            "value": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso."
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio"
+          },
+          {
+            "label": "Funciones",
+            "value": "Peón de albañilería"
+          }
+        ],
+        "tipoContrato": "INDIFERENTE",
+        "duracion": "De 1 a 6 meses",
+        "numPuestos": "1",
+        "categoria": "PEONES",
+        "observaciones": "Se necesita peón con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después. Requisitos exigidos por el estado: DEBE SER MENOR A 30 AÑOS ESTAR INSCRITO COMO DEMANDANTE DE EMPLEO EN EL MOMENTO DE LA CONTRATACIÓN CONTRATACIÓN EN LAS MISMAS CONDICIONES QUE LA PERSONA SUSTITUIDA (CATEGORIA, JORNADA, FUNCIONES, ETC)",
+        "municipio": "Riba-roja de Túria",
+        "provincia": "Valencia",
+        "cp": "46190",
+        "jornada": "Completa",
+        "horario": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso.",
+        "salario": "Según convenio",
+        "funciones": "Peón de albañilería",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2407",
+      "fo": 2407,
+      "codigo": "2026/00109",
+      "titulo": "Personal de limpieza con diversidad funcional",
+      "publishedAt": "2026-12-10",
+      "deadline": "2027-02-10",
+      "location": "Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2407",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00109"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Personal de limpieza con diversidad funcional"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Se busca persona organizada, puntual y con experiencia para puesto titular. Requiere: Experiencia mínima en limpieza de 6 - 9 meses Conocimiento de productos de limpieza Vehículo propio"
+          },
+          {
+            "label": "Porcentaje de discapacidad",
+            "value": "Igual o superior a 33%"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Parcial"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "Jornada parcial de 15 horas semanales. Contrato temporal de un año prorrogable."
+          },
+          {
+            "label": "Horario",
+            "value": "De lunes a viernes de 9:00 a 10:00 h y de 7:00 a 9:00 h."
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio"
+          },
+          {
+            "label": "Funciones",
+            "value": "- Limpieza de mobiliario - Superficie y desinfección de baño - Retirada de basura - Limpieza de zonas comunes"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "1",
+        "observaciones": "Se busca persona organizada, puntual y con experiencia para puesto titular. Requiere: Experiencia mínima en limpieza de 6 - 9 meses Conocimiento de productos de limpieza Vehículo propio",
+        "jornada": "Parcial",
+        "horario": "De lunes a viernes de 9:00 a 10:00 h y de 7:00 a 9:00 h.",
+        "salario": "Según convenio",
+        "funciones": "- Limpieza de mobiliario - Superficie y desinfección de baño - Retirada de basura - Limpieza de zonas comunes",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
     {
       "id": "2587",
       "fo": 2587,
@@ -394,81 +629,6 @@
         "horario": "Viernes de 18.00 a Domingo 20.30. Descanso de 2,5h cada día.",
         "salario": "Según convenio",
         "funciones": "Cuidado y aseo de la persona y realización tareas domésticas (cocinar, limpiar).",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2570",
-      "fo": 2570,
-      "codigo": "2026/00271",
-      "titulo": "Auxiliar administrativo/a",
-      "publishedAt": "2026-11-19",
-      "deadline": "2027-01-19",
-      "location": "Área Industrial de Riba-roja Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2570",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00271"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Auxiliar administrativo/a"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Imprescindible vehículo propio para acceder al puesto de trabajo. Mínimo 6 meses de experiencia en el puesto"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Área Industrial de Riba-roja, Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Horario",
-            "value": "De lunes a jueves de 8-13.30 y de 15-17.15 Viernes de 7-14.15"
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "Albaranes, trato con agencias y clientes, correos, uso de programas informáticos."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "1",
-        "observaciones": "Imprescindible vehículo propio para acceder al puesto de trabajo. Mínimo 6 meses de experiencia en el puesto",
-        "jornada": "Completa",
-        "horario": "De lunes a jueves de 8-13.30 y de 15-17.15 Viernes de 7-14.15",
-        "salario": "Según convenio",
-        "funciones": "Albaranes, trato con agencias y clientes, correos, uso de programas informáticos.",
-        "vehiculo": "Sí",
         "ocupaciones": []
       }
     },
@@ -2451,88 +2611,6 @@
         "horario": "Jornada de lunes a viernes de 08:00h. a 18:00h.",
         "salario": "Según convenio + variable",
         "funciones": "La persona seleccionada tendrá como misión realizar el control de calidad en obra acudiendo con la furgoneta de empresa, siguiendo la ruta marcada por el responsable, realizando las siguientes funciones: - Realización de ensayos en obra según normativa. - Pruebas de estanqueidad en cubiertas y ventanas para comprobar filtraciones, pruebas de fontanería, saneamiento, baja tensión, PCI, ACS, climatización, Blower Door - Registro de datos de los ensayos realizados. - Mantenimiento básico de equipos y vehículos. - Apoyo en oficina técnica. - Realización de informes. - Apoyo en el laboratorio. Orden y limpieza.",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2375",
-      "fo": 2375,
-      "codigo": "2026/00077",
-      "titulo": "Operario/a peón muestreador",
-      "publishedAt": "2026-10-28",
-      "deadline": "2026-12-28",
-      "location": "Pol. Ind. Entrevies Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2375",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00077"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Operario/a peón muestreador"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Formación a cargo de la empresa No requiere titulación. Se valorarán conocimientos en las áreas citadas y formación en PRL. Imprescindible carnet de conducir"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "ACTIVIDADES PROFESIONALES, CIENTÍFICAS Y TÉCNICAS"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "2"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "PEONES"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Pol. Ind. Entrevies, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno partido"
-          },
-          {
-            "label": "Horario",
-            "value": "7:30-13:30 / 15:00-17:00"
-          },
-          {
-            "label": "Salario",
-            "value": "15000-18000"
-          },
-          {
-            "label": "Funciones",
-            "value": "- Toma de muestra en obra y fabricación de probetas de hormigón fresco, marcado, traslado, desmolde, limpieza y guardado de las mimas. - Toma de muestra en obra de acero, áridos, cementos, morteros, hormigón endurecido, prefabricados, etc. - Auxiliar para realización ensayos sobre materiales: preparación de muestras de acero, áridos, cementos, morteros, prefabricados, etc. - Pruebas de servicio en cubiertas, fachadas, saneamiento y fontanería. - Limpieza y mantenimiento de los equipos y las instalaciones."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "numPuestos": "2",
-        "categoria": "PEONES",
-        "observaciones": "Formación a cargo de la empresa No requiere titulación. Se valorarán conocimientos en las áreas citadas y formación en PRL. Imprescindible carnet de conducir",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa Turnos: Turno partido",
-        "horario": "7:30-13:30 / 15:00-17:00",
-        "salario": "15000-18000",
-        "funciones": "- Toma de muestra en obra y fabricación de probetas de hormigón fresco, marcado, traslado, desmolde, limpieza y guardado de las mimas. - Toma de muestra en obra de acero, áridos, cementos, morteros, hormigón endurecido, prefabricados, etc. - Auxiliar para realización ensayos sobre materiales: preparación de muestras de acero, áridos, cementos, morteros, prefabricados, etc. - Pruebas de servicio en cubiertas, fachadas, saneamiento y fontanería. - Limpieza y mantenimiento de los equipos y las instalaciones.",
         "vehiculo": "Sí",
         "ocupaciones": []
       }

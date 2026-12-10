@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-09T18:32:07.725Z",
+  "generatedAt": "2026-12-10T20:15:16.880Z",
   "source": {
-    "tenders": "2026-12-09T18:19:12.781Z",
-    "geo": "2026-12-06T13:55:46.426Z"
+    "tenders": "2026-12-10T20:04:14.006Z",
+    "geo": "2026-12-10T20:08:14.428Z"
   },
   "universe": {
     "totalContracts": 710,
@@ -157,8 +157,8 @@
       "slug": "el-pou-d-escoto",
       "name": "el Pou d'Escoto",
       "centroid": [
-        39.5483742,
-        -0.5912189
+        39.5484628,
+        -0.5909944
       ],
       "contractCount": 1,
       "amount": 10471.95,
@@ -843,8 +843,8 @@
       "name": "el Pou d'Escoto",
       "kind": "urbanizacion",
       "point": [
-        39.5483742,
-        -0.5912189
+        39.5484628,
+        -0.5909944
       ],
       "contractCount": 1,
       "amount": 10471.95,
@@ -1775,8 +1775,8 @@
       "contractType": "supplies",
       "categoryTitle": "electrical",
       "point": [
-        39.5483742,
-        -0.5912189
+        39.5484628,
+        -0.5909944
       ],
       "place": {
         "kind": "urbanizacion",
@@ -3595,9 +3595,9 @@
   "builtFrom": {
     "civic-poi.json": "6877fd9d0f21",
     "gazetteer-supplement.json": "b3013a1e0efe",
-    "geo.json": "cf1dc22bed4a",
+    "geo.json": "b0a23939bb02",
     "place-overrides.json": "5878849f1684",
-    "streets.json": "5a1822946327",
-    "tenders.json": "2366854d3101"
+    "streets.json": "447bbcecc4ca",
+    "tenders.json": "a19a7f565ea8"
   }
 }
