@@ -5,6 +5,7 @@ import { useProcesosSelectivos } from '../hooks/useProcesosSelectivos'
 import PlazoSolicitudes from '../components/EmpleoPublico/PlazoSolicitudes'
 import { agruparProcesos, hoyEnLaSede } from '../lib/empleo-publico'
 import { useT } from '../i18n'
+import { rellena } from '../lib/formatters'
 
 /** El título de cada grupo. Llamadas literales: el guard del catálogo las lee. */
 function tituloDeTipo(tipo, t) {
@@ -91,7 +92,10 @@ export default function EmpleoPublico() {
           <p
             style={{ margin: '8px 0 0', color: 'var(--ink70)', lineHeight: 1.55, maxWidth: '64ch' }}
           >
-            {t('empleoPublico.procesos.comoContamos')}
+            {rellena(t('empleoPublico.procesos.comoContamos'), {
+              n: procesos.filter((p) => p.plazoSolicitudes).length,
+              total: procesos.length,
+            })}
           </p>
           {grupos.map((g) => (
             <section
@@ -126,7 +130,12 @@ export default function EmpleoPublico() {
                     >
                       {p.titulo}
                     </a>
-                    <PlazoSolicitudes plazo={p.plazoSolicitudes ?? null} hoy={hoy} de={p.url} />
+                    <PlazoSolicitudes
+                      plazo={p.plazoSolicitudes ?? null}
+                      motivo={p.motivoSinPlazo ?? null}
+                      hoy={hoy}
+                      de={p.url}
+                    />
                   </Card>
                 ))}
               </div>

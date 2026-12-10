@@ -18,8 +18,9 @@ import {
   UNIDADES_PLAZO,
   BOLETINES,
   TECHO_SIN_REGLA,
+  MOTIVOS_SIN_PLAZO,
 } from '../src/scraper/plazo-solicitudes'
-import { estadoDelPlazo, hoyEnLaSede } from '../src/lib/empleo-publico'
+import { apostrofa, estadoDelPlazo, hoyEnLaSede } from '../src/lib/empleo-publico'
 
 // Un trozo literal de la página del proceso «1 plaza de administrativo»
 // (ribarroja.es, 10-12-2026).
@@ -129,7 +130,14 @@ describe('la instantánea publicada cumple el contrato', () => {
     const sin = Object.values(plazos.sinPlazo).reduce((a, b) => a + b, 0)
     const conPlazo = snap.procesos.filter((p) => p.plazoSolicitudes).length
     expect(plazos.conPlazo + plazos.reutilizados).toBeGreaterThanOrEqual(conPlazo)
-    expect(plazos.conPlazo + sin + plazos.paginasFallidas.length).toBe(snap.procesos.length)
+    // Cada proceso cae en uno de tres montones: con plazo, sin plazo (por un
+    // motivo leído) o sin leer (su página o un PDF fallaron).
+    expect(plazos.conPlazo + sin + plazos.sinLeer).toBe(snap.procesos.length)
+    expect(plazos.sinLeer).toBeGreaterThanOrEqual(plazos.paginasFallidas.length)
+  })
+
+  it('los motivos de «sin plazo» son los del enum exportado, todos y sólo ésos', () => {
+    expect(Object.keys(snap.plazos.sinPlazo).sort()).toEqual([...MOTIVOS_SIN_PLAZO].sort())
   })
 
   it('el registro del BOE: anuncios de II.B, con sus reglas bajo el techo', () => {
@@ -165,5 +173,18 @@ describe('esConvocatoriaEnElSumario: sólo Riba-roja de Túria', () => {
           "Resolución del Ayuntamiento de Riba-roja d'Ebre (Tarragona), referente a la convocatoria para proveer una plaza.",
       }),
     ).toBe(false)
+  })
+})
+
+describe('apostrofa: el artículo valenciano ante el 1 y el 11', () => {
+  it('apostrofa el 1 y el 11, y deja los demás días', () => {
+    expect(apostrofa('BOE de 1 de juny del 2023')).toBe('BOE de l’1 de juny del 2023')
+    expect(apostrofa('Sol·licituds del 11 de juliol al 1 d’agost')).toBe(
+      'Sol·licituds de l’11 de juliol a l’1 d’agost',
+    )
+    expect(apostrofa('des del 1 de març')).toBe('des de l’1 de març')
+    expect(apostrofa('entre el 1 de juny i el 11 de juny')).toBe('entre l’1 de juny i l’11 de juny')
+    expect(apostrofa('del 12 de juny al 21 de juny')).toBe('del 12 de juny al 21 de juny')
+    expect(apostrofa('núm. 141, de 25 de juliol')).toBe('núm. 141, de 25 de juliol')
   })
 })

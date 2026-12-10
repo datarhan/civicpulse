@@ -23,6 +23,8 @@ import {
   cuentaDelPlazo,
   exigeTechoSinRegla,
   casaPlazos,
+  MOTIVOS_SIN_PLAZO,
+  SIN_LEER,
   type AnuncioBoe,
   type AnuncioBop,
 } from '../src/scraper/plazo-solicitudes'
@@ -397,6 +399,29 @@ describe('casar plazos con procesos (por número y fecha del BOP de las bases)',
       plazo: null,
       motivo: 'varios-plazos',
     })
+  })
+
+  it('si un proceso no se leyó entero, nadie se queda un BOE por exclusión', () => {
+    // El otro proceso cita el mismo BOP, pero su PDF falló y la cita se perdió:
+    // sin la regla, «administrativo» se quedaría un plazo que es ambiguo.
+    const caido = { ...tec, citasBop: [], incompleto: true }
+    const r = casaPlazos([adm, caido], [boe16060()])
+    expect(r.get('administrativo')).toEqual({ plazo: null, motivo: SIN_LEER })
+    expect(r.get('tecnicos')).toEqual({ plazo: null, motivo: SIN_LEER })
+  })
+
+  it('un proceso incompleto no impide el plazo de un BOP propio a los demás', () => {
+    const bop = parseAnuncioBop(textoBop141) as AnuncioBop
+    const caido = { ...tec, citasBop: [], incompleto: true }
+    const r = casaPlazos(
+      [{ id: 'auditorio', citasBop: [], anunciosBop: [bop] }, caido],
+      [boe16060()],
+    )
+    expect(r.get('auditorio')?.plazo?.fuente.id).toBe('2025/08757')
+  })
+
+  it('«sin leer» no es un motivo de «sin plazo»', () => {
+    expect(MOTIVOS_SIN_PLAZO).not.toContain(SIN_LEER)
   })
 
   it('un BOE sin regla no da plazo', () => {

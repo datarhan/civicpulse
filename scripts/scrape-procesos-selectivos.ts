@@ -48,6 +48,7 @@ import {
   parseAnuncioBop,
   textoDePagina,
   MOTIVOS_SIN_PLAZO,
+  SIN_LEER,
   type AnuncioBoe,
   type AnuncioBop,
   type CitaBop,
@@ -67,7 +68,11 @@ const TOPE_DIAS_BOE = 2000
 const PAUSA_MS = 1500
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
-type ProcesoPublicado = ProcesoSelectivo & { plazoSolicitudes: PlazoSolicitudes | null }
+/** Sin plazo, la ficha dice por qué: la página no da el mismo texto a cada motivo. */
+type ProcesoPublicado = ProcesoSelectivo & {
+  plazoSolicitudes: PlazoSolicitudes | null
+  motivoSinPlazo?: MotivoSinPlazo | typeof SIN_LEER
+}
 
 /** El registro de lo que ya se ha mirado en el BOE, que viaja en la instantánea. */
 interface RegistroBoe {
@@ -81,27 +86,36 @@ interface RegistroBoe {
 interface Anterior {
   titulos: Map<string, ProcesoSelectivo>
   plazos: Map<string, PlazoSolicitudes | null>
+  motivos: Map<string, ProcesoPublicado['motivoSinPlazo']>
   boe: RegistroBoe | null
+  /** Había instantánea anterior con procesos. */
+  existia: boolean
 }
 
 /** Lo que la instantánea anterior puede prestar: títulos, plazos y el registro del BOE. */
 async function anterior(): Promise<Anterior> {
-  const out: Anterior = { titulos: new Map(), plazos: new Map(), boe: null }
-  if (!existsSync(OUT)) return out
-  try {
-    const snap = JSON.parse(await readFile(OUT, 'utf8')) as {
-      procesos?: Partial<ProcesoPublicado>[]
-      boe?: RegistroBoe
-    }
-    for (const p of snap.procesos || []) {
-      if (!p.url) continue
-      if (p.tituloDe === 'pagina') out.titulos.set(p.url, p as ProcesoSelectivo)
-      if ('plazoSolicitudes' in p) out.plazos.set(p.url, p.plazoSolicitudes ?? null)
-    }
-    if (snap.boe && Array.isArray(snap.boe.anuncios)) out.boe = snap.boe
-  } catch {
-    // Una instantánea ilegible no tiene nada que prestar.
+  const out: Anterior = {
+    titulos: new Map(),
+    plazos: new Map(),
+    motivos: new Map(),
+    boe: null,
+    existia: false,
   }
+  if (!existsSync(OUT)) return out
+  // Una instantánea ilegible no se trata como «no había nada»: el registro del
+  // BOE vive en ella, y empezarlo de cero en silencio borraría años de anuncios.
+  const snap = JSON.parse(await readFile(OUT, 'utf8')) as {
+    procesos?: Partial<ProcesoPublicado>[]
+    boe?: RegistroBoe
+  }
+  out.existia = Array.isArray(snap.procesos) && snap.procesos.length > 0
+  for (const p of snap.procesos || []) {
+    if (!p.url) continue
+    if (p.tituloDe === 'pagina') out.titulos.set(p.url, p as ProcesoSelectivo)
+    if ('plazoSolicitudes' in p) out.plazos.set(p.url, p.plazoSolicitudes ?? null)
+    if (p.motivoSinPlazo) out.motivos.set(p.url, p.motivoSinPlazo)
+  }
+  if (snap.boe && Array.isArray(snap.boe.anuncios)) out.boe = snap.boe
   return out
 }
 
@@ -123,10 +137,21 @@ function argumento(nombre: string): string | undefined {
  * convocatoria nuevos. Devuelve el registro y la cuenta de lo hecho: días
  * pedidos, leídos, sin sumario y fallidos por separado.
  */
-async function recorreBoe(previo: RegistroBoe | null, hoy: string) {
+async function recorreBoe(previo: RegistroBoe | null, hoy: string, habiaInstantanea: boolean) {
   const desdeArg = argumento('--boe-desde')
   if (desdeArg && !/^\d{4}-\d{2}-\d{2}$/.test(desdeArg))
     throw new Error(`--boe-desde: «${desdeArg}» no es AAAA-MM-DD`)
+  // Sin registro previo, los 45 días por defecto publicarían como «sin anuncio»
+  // los plazos que salían de anuncios más viejos: se pide el inicio a mano.
+  if (!previo && habiaInstantanea && !desdeArg)
+    throw new Error(
+      'BOE: la instantánea anterior no trae registro del BOE; pásale --boe-desde AAAA-MM-DD para reconstruirlo',
+    )
+  // Un inicio posterior a lo ya recorrido dejaría un hueco que se daría por leído.
+  if (desdeArg && previo?.recorridoHasta && desdeArg > sumaDias(previo.recorridoHasta, 1))
+    throw new Error(
+      `--boe-desde ${desdeArg}: deja sin leer los días desde ${sumaDias(previo.recorridoHasta, 1)}`,
+    )
   // Se repasan los tres últimos días ya recorridos: el de hoy no se guarda en
   // caché y puede haber cambiado.
   const desde =
@@ -153,8 +178,14 @@ async function recorreBoe(previo: RegistroBoe | null, hoy: string) {
       anuncios.set(a.id, a)
       continue
     }
-    anuncios.set(a.id, parseAnuncioBoe(x.xml))
-    releidos++
+    try {
+      anuncios.set(a.id, parseAnuncioBoe(x.xml))
+      releidos++
+    } catch (e) {
+      console.warn(`[procesos] BOE ${a.id}: ${(e as Error).message}`)
+      sinReleer++
+      anuncios.set(a.id, a)
+    }
   }
   const cuenta = {
     pedidos: dias.size,
@@ -179,8 +210,6 @@ async function recorreBoe(previo: RegistroBoe | null, hoy: string) {
       cuenta.sinSumario++
       continue
     }
-    cuenta.leidos++
-    if (r.deCache) cuenta.deCache++
     let diaCompleto = true
     for (const fila of r.filas.filter(esConvocatoriaEnElSumario)) {
       if (anuncios.has(fila.identificador)) continue
@@ -190,14 +219,25 @@ async function recorreBoe(previo: RegistroBoe | null, hoy: string) {
         diaCompleto = false
         continue
       }
-      const a = parseAnuncioBoe(x.xml)
+      let a: AnuncioBoe
+      try {
+        a = parseAnuncioBoe(x.xml)
+      } catch (e) {
+        console.warn(`[procesos] BOE ${fila.identificador}: ${(e as Error).message}`)
+        diaCompleto = false
+        continue
+      }
       if (a.seccion !== 'II.B') continue
       anuncios.set(a.id, a)
       cuenta.nuevos++
     }
+    // Un día cuenta como leído o como fallido, nunca como los dos.
     if (!diaCompleto) {
       cuenta.fallidos++
       fallidos.push(dia)
+    } else {
+      cuenta.leidos++
+      if (r.deCache) cuenta.deCache++
     }
   }
   const recorridoDesde = [previo?.recorridoDesde, desde].filter(Boolean).sort()[0] ?? desde
@@ -209,6 +249,11 @@ async function recorreBoe(previo: RegistroBoe | null, hoy: string) {
       b.fechaPublicacion.localeCompare(a.fechaPublicacion),
     ),
   }
+  // El registro sólo crece: un anuncio que estaba no se pierde por un mal día.
+  if (previo && registro.anuncios.length < previo.anuncios.length)
+    throw new Error(
+      `BOE: el registro baja de ${previo.anuncios.length} a ${registro.anuncios.length} anuncios`,
+    )
   return { registro, cuenta }
 }
 
@@ -281,8 +326,10 @@ async function main() {
     }
     if ('error' in pagina) {
       paginasFallidas.push({ url: p.url, motivo: pagina.error })
+      paraCasar.push({ id: p.url, citasBop: [], anunciosBop: [], incompleto: true })
       continue
     }
+    let incompleto = false
     const citas: CitaBop[] = citasDelBop(textoDePagina(pagina.html))
     const anunciosBop: AnuncioBop[] = []
     for (const url of enlacesPdf(pagina.html)) {
@@ -290,6 +337,7 @@ async function main() {
       const r = await textoDePdf(url, CACHE)
       if ('error' in r) {
         pdfs.fallidos.push({ url, motivo: r.error })
+        incompleto = true
         continue
       }
       pdfs.leidos++
@@ -302,10 +350,10 @@ async function main() {
         citas.push({ numero: bop.numero, fecha: bop.fecha })
       }
     }
-    paraCasar.push({ id: p.url, citasBop: citas, anunciosBop })
+    paraCasar.push({ id: p.url, citasBop: citas, anunciosBop, incompleto })
   }
 
-  const { registro: boe, cuenta: cuentaBoe } = await recorreBoe(previa.boe, hoy)
+  const { registro: boe, cuenta: cuentaBoe } = await recorreBoe(previa.boe, hoy, previa.existia)
   // Un lector que ya no ve la regla no publica «no hemos localizado su plazo»
   // en todos los procesos: falla, y queda la instantánea anterior.
   exigeTechoSinRegla(boe.anuncios)
@@ -318,19 +366,26 @@ async function main() {
   let conPlazo = 0
   let sinCalendario = 0
   let plazosReutilizados = 0
+  let sinLeer = 0
   const publicados: ProcesoPublicado[] = procesos.map((p) => {
     const c = casados.get(p.url)
-    if (!c) {
-      // Su página falló: el plazo de la instantánea anterior, si lo había.
+    if (!c || (c.plazo === null && c.motivo === SIN_LEER)) {
+      // No se pudo leer todo lo que decide su plazo: lo de la instantánea
+      // anterior, plazo o motivo, si lo había. Se cuenta aparte: no es «sin plazo».
+      sinLeer++
       const previo = previa.plazos.get(p.url) ?? null
       if (previo) plazosReutilizados++
-      return { ...p, plazoSolicitudes: previo }
+      return previo
+        ? { ...p, plazoSolicitudes: previo }
+        : { ...p, plazoSolicitudes: null, motivoSinPlazo: previa.motivos.get(p.url) ?? SIN_LEER }
     }
     if (c.plazo) {
       conPlazo++
       if (c.plazo.hasta === null) sinCalendario++
-    } else sinPlazo[c.motivo]++
-    return { ...p, plazoSolicitudes: c.plazo }
+      return { ...p, plazoSolicitudes: c.plazo }
+    }
+    sinPlazo[c.motivo as MotivoSinPlazo]++
+    return { ...p, plazoSolicitudes: null, motivoSinPlazo: c.motivo }
   })
 
   await mkdir(dirname(OUT), { recursive: true })
@@ -349,6 +404,7 @@ async function main() {
           conPlazo,
           sinCalendario,
           sinPlazo,
+          sinLeer,
           reutilizados: plazosReutilizados,
           paginasFallidas,
           pdfs,
@@ -365,7 +421,7 @@ async function main() {
     `wrote ${procesos.length} procesos selectivos — títulos: ${enteros} enteros en la lista, ${cortados} cortados (${completados} completados de su página, ${reutilizados} del raspado anterior, ${sinCompletar.length} siguen cortados)`,
   )
   console.log(
-    `plazos: ${conPlazo} con plazo (${sinCalendario} sin calendario del año), sin plazo ${JSON.stringify(sinPlazo)}, ${plazosReutilizados} del raspado anterior; páginas fallidas ${paginasFallidas.length}; PDF ${pdfs.leidos}/${pdfs.enlazados} leídos (${pdfs.deCache} de caché, ${pdfs.fallidos.length} fallidos); BOE ${JSON.stringify(cuentaBoe)}, ${boe.anuncios.length} anuncios en el registro`,
+    `plazos: ${conPlazo} con plazo (${sinCalendario} sin calendario del año), sin plazo ${JSON.stringify(sinPlazo)}, sin leer ${sinLeer} (${plazosReutilizados} del raspado anterior); páginas fallidas ${paginasFallidas.length}; PDF ${pdfs.leidos}/${pdfs.enlazados} leídos (${pdfs.deCache} de caché, ${pdfs.fallidos.length} fallidos); BOE ${JSON.stringify(cuentaBoe)}, ${boe.anuncios.length} anuncios en el registro`,
   )
 }
 

@@ -547,8 +547,16 @@ export interface PlazoSolicitudes {
 export const MOTIVOS_SIN_PLAZO = ['sin-anuncio', 'sin-regla', 'ambiguo', 'varios-plazos'] as const
 export type MotivoSinPlazo = (typeof MOTIVOS_SIN_PLAZO)[number]
 
+/**
+ * Lo que no se pudo leer entero: la página del proceso o uno de sus PDF
+ * fallaron, o falló el de otro proceso que podía citar el mismo BOP. No es un
+ * motivo de «sin plazo»: no se sabe, y quien llama conserva el plazo anterior.
+ */
+export const SIN_LEER = 'sin-leer' as const
+
 export type PlazoCasado =
-  { plazo: PlazoSolicitudes; motivo?: never } | { plazo: null; motivo: MotivoSinPlazo }
+  | { plazo: PlazoSolicitudes; motivo?: never }
+  | { plazo: null; motivo: MotivoSinPlazo | typeof SIN_LEER }
 
 export interface ProcesoParaCasar {
   id: string
@@ -556,6 +564,12 @@ export interface ProcesoParaCasar {
   citasBop: CitaBop[]
   /** Los anuncios del BOP que la página del proceso enlaza. */
   anunciosBop: AnuncioBop[]
+  /**
+   * La página o alguno de sus PDF fallaron: sus citas pueden estar incompletas.
+   * Basta uno así para que ningún anuncio del BOE se case por citas este día,
+   * porque la cita perdida podía ser la que lo hacía ambiguo.
+   */
+  incompleto?: boolean
 }
 
 const claveCita = (c: CitaBop) => `${c.numero}|${c.fecha}`
@@ -591,6 +605,10 @@ function plazoDe(
  *
  * Si salen dos plazos distintos, ninguno (`varios-plazos`); si el anuncio no
  * tiene regla, ninguno (`sin-regla`).
+ *
+ * «Ningún otro proceso» sólo se sabe si se leyeron todos: con un proceso
+ * `incompleto`, todo proceso que cita el BOP de un anuncio del BOE queda
+ * `sin-leer`, y el incompleto también.
  */
 export function casaPlazos(
   procesos: ProcesoParaCasar[],
@@ -606,8 +624,17 @@ export function casaPlazos(
       citantes.get(k)!.add(p.id)
     }
 
+  const hayIncompletos = procesos.some((p) => p.incompleto)
+  const basesDelBoe = new Set(
+    anunciosBoe.flatMap((a) => (a.basesBop ? [claveCita(a.basesBop)] : [])),
+  )
+
   const out = new Map<string, PlazoCasado>()
   for (const p of procesos) {
+    if (p.incompleto || (hayIncompletos && p.citasBop.some((c) => basesDelBoe.has(claveCita(c))))) {
+      out.set(p.id, { plazo: null, motivo: SIN_LEER })
+      continue
+    }
     const candidatos: PlazoSolicitudes[] = []
     let ambiguo = false
     let sinRegla = false

@@ -73,3 +73,16 @@ export function estadoDelPlazo(plazo, hoy) {
 export function hoyEnLaSede(ahora = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(ahora)
 }
+
+/**
+ * El artículo ante el 1 y el 11 en valenciano se apostrofa: «del 1 de juny» →
+ * «de l’1 de juny», «al 11 de» → «a l’11 de», «entre el 1» → «entre l’1». Las
+ * fechas salen de `Intl` y las plantillas no saben qué día les toca.
+ *
+ * @param {string} texto
+ */
+export function apostrofa(texto) {
+  return texto
+    .replace(/\b(del|de|al) (1|11)(?= d)/g, (_, a, n) => `${a === 'al' ? 'a' : 'de'} l’${n}`)
+    .replace(/\bel (1|11)(?= d)/g, 'l’$1')
+}

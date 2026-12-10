@@ -201,17 +201,28 @@ export const CATALOGUE = {
     'empleoPublico.procesos.sinEstado':
       'La página del Ayuntamiento sólo da el título de cada proceso: no dice cuáles siguen abiertos.',
     'empleoPublico.procesos.comoContamos':
-      'Lo que sí se publica, en el BOE o en el BOP de València, es la regla del plazo de solicitudes: cuántos días dura y desde qué publicación se cuentan. Con esa regla y el calendario de días inhábiles del Ayuntamiento calculamos el plazo de cada proceso cuyo anuncio hemos localizado. Un plazo de solicitudes cerrado no quiere decir que el proceso haya terminado: después vienen las listas de admitidos, las pruebas y los nombramientos.',
+      'Cuando el plazo de solicitudes se cuenta desde el BOE o el BOP de València, el boletín publica su regla: cuántos días dura y desde qué publicación se cuentan. Con esa regla y el calendario de días inhábiles del Ayuntamiento lo hemos calculado en {n} de los {total} procesos; el de los demás no lo damos, y cada uno dice por qué. Un plazo de solicitudes cerrado no quiere decir que el proceso haya terminado: después vienen las listas de admitidos, las pruebas y los nombramientos.',
     'empleoPublico.plazo.rango': 'Solicitudes del {desde} al {hasta}',
     'empleoPublico.plazo.desde': 'Solicitudes desde el {desde}',
     'empleoPublico.plazo.sinCalendario':
-      'No damos su último día: nos falta el calendario de días inhábiles de {anio}.',
+      'Su último día está entre el {noAntes} y el {noDespues}: no damos el exacto porque nos falta el calendario de días inhábiles de {anio}.',
+    'empleoPublico.plazo.sinCalendarioCerrado':
+      'Cerró entre el {noAntes} y el {noDespues}: no damos el día exacto porque nos falta el calendario de días inhábiles de {anio}.',
     'empleoPublico.plazo.fuenteBoe': 'BOE de {fecha}',
     'empleoPublico.plazo.fuenteBop': 'BOP de València núm. {numero}, de {fecha}',
     'empleoPublico.plazo.abierto': 'Plazo abierto',
     'empleoPublico.plazo.cerrado': 'Plazo cerrado',
     'empleoPublico.plazo.porAbrir': 'Plazo aún no abierto',
-    'empleoPublico.plazo.noLocalizado': 'No hemos localizado su plazo de solicitudes.',
+    'empleoPublico.plazo.noLocalizado':
+      'No hemos localizado su plazo de solicitudes: para saberlo hay que abrir su página.',
+    'empleoPublico.plazo.ambiguo':
+      'No damos su plazo: el boletín de sus bases es también el de otro proceso, y no sabemos cuál de los plazos publicados es el suyo.',
+    'empleoPublico.plazo.variosPlazos':
+      'No damos su plazo: sus documentos llevan a más de un plazo de solicitudes distinto.',
+    'empleoPublico.plazo.sinRegla':
+      'Hemos localizado su anuncio, pero no la regla de su plazo de solicitudes.',
+    'empleoPublico.plazo.sinLeer':
+      'Hoy no hemos podido leer sus documentos, así que no damos su plazo.',
     'empleoPublico.plazo.regla': 'La regla del boletín, literal',
     'empleoPublico.tipo.oposicion': 'Plazas y puestos',
     'empleoPublico.tipo.bolsa': 'Bolsas de trabajo',
@@ -4112,17 +4123,28 @@ export const CATALOGUE = {
     'empleoPublico.procesos.sinEstado':
       'La pàgina de l’Ajuntament només dona el títol de cada procés: no diu quins continuen oberts.',
     'empleoPublico.procesos.comoContamos':
-      'El que sí que es publica, al BOE o al BOP de València, és la regla del termini de sol·licituds: quants dies dura i des de quina publicació es compten. Amb eixa regla i el calendari de dies inhàbils de l’Ajuntament calculem el termini de cada procés l’anunci del qual hem localitzat. Un termini de sol·licituds tancat no vol dir que el procés haja acabat: després vénen les llistes d’admesos, les proves i els nomenaments.',
+      'Quan el termini de sol·licituds es compta des del BOE o del BOP de València, el butlletí en publica la regla: quants dies dura i des de quina publicació es compten. Amb eixa regla i el calendari de dies inhàbils de l’Ajuntament l’hem calculat en {n} dels {total} processos; el dels altres no el donem, i cadascun diu per què. Un termini de sol·licituds tancat no vol dir que el procés haja acabat: després vénen les llistes d’admesos, les proves i els nomenaments.',
     'empleoPublico.plazo.rango': 'Sol·licituds del {desde} al {hasta}',
     'empleoPublico.plazo.desde': 'Sol·licituds des del {desde}',
     'empleoPublico.plazo.sinCalendario':
-      'No en donem l’últim dia: ens falta el calendari de dies inhàbils de {anio}.',
+      'El seu últim dia és entre el {noAntes} i el {noDespues}: no en donem l’exacte perquè ens falta el calendari de dies inhàbils de {anio}.',
+    'empleoPublico.plazo.sinCalendarioCerrado':
+      'Va tancar entre el {noAntes} i el {noDespues}: no en donem el dia exacte perquè ens falta el calendari de dies inhàbils de {anio}.',
     'empleoPublico.plazo.fuenteBoe': 'BOE de {fecha}',
     'empleoPublico.plazo.fuenteBop': 'BOP de València núm. {numero}, de {fecha}',
     'empleoPublico.plazo.abierto': 'Termini obert',
     'empleoPublico.plazo.cerrado': 'Termini tancat',
     'empleoPublico.plazo.porAbrir': 'Termini encara no obert',
-    'empleoPublico.plazo.noLocalizado': 'No hem localitzat el seu termini de sol·licituds.',
+    'empleoPublico.plazo.noLocalizado':
+      'No hem localitzat el seu termini de sol·licituds: per a saber-lo cal obrir la seua pàgina.',
+    'empleoPublico.plazo.ambiguo':
+      'No en donem el termini: el butlletí de les seues bases és també el d’un altre procés, i no sabem quin dels terminis publicats és el seu.',
+    'empleoPublico.plazo.variosPlazos':
+      'No en donem el termini: els seus documents porten a més d’un termini de sol·licituds diferent.',
+    'empleoPublico.plazo.sinRegla':
+      'Hem localitzat el seu anunci, però no la regla del seu termini de sol·licituds.',
+    'empleoPublico.plazo.sinLeer':
+      'Hui no hem pogut llegir els seus documents, així que no en donem el termini.',
     'empleoPublico.plazo.regla': 'La regla del butlletí, literal',
     'empleoPublico.tipo.oposicion': 'Places i llocs',
     'empleoPublico.tipo.bolsa': 'Borses de treball',

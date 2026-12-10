@@ -1,40 +1,64 @@
 import { useLocale } from '../../i18n'
 import { fmtDateHuman, rellena, safeHref } from '../../lib/formatters'
-import { estadoDelPlazo } from '../../lib/empleo-publico'
+import { apostrofa, estadoDelPlazo } from '../../lib/empleo-publico'
 
 /**
  * El plazo de solicitudes de un proceso, debajo de su título.
  *
  * Tres casos, y ninguno inventa una fecha: con plazo, «del X al Y» y el boletín
- * del que sale; sin calendario del año, sólo el primer día y por qué no damos el
- * último; sin plazo localizado, que no lo hemos localizado, que no es lo mismo
- * que no publicado. El estado (abierto, cerrado…) lo pone `hoy`, el día de la
- * lectura, y nombra el plazo de SOLICITUDES: un plazo cerrado no es un proceso
- * terminado, y la sección lo dice antes de la lista.
+ * del que sale; sin calendario del año, el primer día y las dos cotas entre las
+ * que cae el último, sin elegir uno; sin plazo, por qué (`motivo`): no
+ * localizado no es lo mismo que no publicado, y un plazo que no damos porque
+ * dos procesos comparten boletín no es uno que no encontramos. El estado
+ * (abierto, cerrado…) lo pone `hoy`, el día de la lectura, y nombra el plazo de
+ * SOLICITUDES: un plazo cerrado no es un proceso terminado, y la sección lo dice
+ * antes de la lista.
  *
- * @param {{ plazo: any, hoy: string, de: string }} props  `de`: la URL del proceso
+ * @param {{ plazo: any, motivo?: string | null, hoy: string, de: string }} props
+ *   `de`: la URL del proceso; `motivo`: el de la instantánea cuando no hay plazo.
  */
-export default function PlazoSolicitudes({ plazo, hoy, de }) {
+export default function PlazoSolicitudes({ plazo, motivo = null, hoy, de }) {
   const { locale, t } = useLocale()
   const fecha = (iso) => fmtDateHuman(iso, locale)
+  // En valenciano, «del 1 de juny» es «de l’1 de juny» (y el 11, igual).
+  const art = (texto) => (locale === 'ca' ? apostrofa(texto) : texto)
   const pie = { margin: '6px 0 0', fontSize: 'var(--fs-meta)', color: 'var(--ink70)' }
 
   if (!plazo) {
     return (
-      <p data-plazo="no-localizado" data-plazo-de={de} style={pie}>
-        {t('empleoPublico.plazo.noLocalizado')}
+      <p
+        data-plazo="no-localizado"
+        data-motivo={motivo ?? 'sin-anuncio'}
+        data-plazo-de={de}
+        style={pie}
+      >
+        {motivo === 'ambiguo'
+          ? t('empleoPublico.plazo.ambiguo')
+          : motivo === 'varios-plazos'
+            ? t('empleoPublico.plazo.variosPlazos')
+            : motivo === 'sin-regla'
+              ? t('empleoPublico.plazo.sinRegla')
+              : motivo === 'sin-leer'
+                ? t('empleoPublico.plazo.sinLeer')
+                : t('empleoPublico.plazo.noLocalizado')}
       </p>
     )
   }
 
   const estado = estadoDelPlazo(plazo, hoy)
-  const fuente =
+  const fuente = art(
     plazo.fuente.boletin === 'boe'
       ? rellena(t('empleoPublico.plazo.fuenteBoe'), { fecha: fecha(plazo.fuente.fecha) })
       : rellena(t('empleoPublico.plazo.fuenteBop'), {
           numero: plazo.fuente.numero,
           fecha: fecha(plazo.fuente.fecha),
-        })
+        }),
+  )
+  const cotas = {
+    noAntes: fecha(plazo.hastaNoAntesDe),
+    noDespues: fecha(plazo.hastaNoDespuesDe),
+    anio: plazo.sinCalendario,
+  }
   const url = safeHref(plazo.fuente.url)
   const rotulo =
     estado === 'abierto'
@@ -56,12 +80,14 @@ export default function PlazoSolicitudes({ plazo, hoy, de }) {
             {' · '}
           </span>
         )}
-        {plazo.hasta
-          ? rellena(t('empleoPublico.plazo.rango'), {
-              desde: fecha(plazo.desde),
-              hasta: fecha(plazo.hasta),
-            })
-          : rellena(t('empleoPublico.plazo.desde'), { desde: fecha(plazo.desde) })}{' '}
+        {art(
+          plazo.hasta
+            ? rellena(t('empleoPublico.plazo.rango'), {
+                desde: fecha(plazo.desde),
+                hasta: fecha(plazo.hasta),
+              })
+            : rellena(t('empleoPublico.plazo.desde'), { desde: fecha(plazo.desde) }),
+        )}{' '}
         (
         {url ? (
           <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--civic)' }}>
@@ -71,8 +97,15 @@ export default function PlazoSolicitudes({ plazo, hoy, de }) {
           fuente
         )}
         ).
-        {!plazo.hasta && plazo.sinCalendario && (
-          <> {rellena(t('empleoPublico.plazo.sinCalendario'), { anio: plazo.sinCalendario })}</>
+        {!plazo.hasta && plazo.sinCalendario && plazo.hastaNoAntesDe && plazo.hastaNoDespuesDe && (
+          <>
+            {' '}
+            {art(
+              estado === 'cerrado'
+                ? rellena(t('empleoPublico.plazo.sinCalendarioCerrado'), cotas)
+                : rellena(t('empleoPublico.plazo.sinCalendario'), cotas),
+            )}
+          </>
         )}
       </p>
       <details style={{ marginTop: 4, fontSize: 'var(--fs-meta)', color: 'var(--ink70)' }}>
