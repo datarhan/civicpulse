@@ -11,6 +11,7 @@ import { enCastellano } from '../../scraper/solicitud-enviada'
 // rótulo, la nota a --fs-micro, y sin plegar.
 import { SolicitudesEnviadas } from './ConteoVisitantes'
 import { isoDeFecha, msDeIso, silencioDeLaFicha, duracion } from '../../lib/cronologia'
+import { TerminoEnLinea } from '../../components/Termino'
 
 const SERIF = "'Fraunces', Georgia, serif"
 
@@ -763,8 +764,9 @@ export default function CosteEfectivo() {
           que no tiene fecha. */}
       <P>
         El {enCastellano(c.adjudicadaEl)} el Ayuntamiento acordó adjudicar a{' '}
-        <strong>{c.adjudicataria}</strong> la concesión del {c.objeto.toLowerCase()}, por un valor
-        estimado de <strong className="mono">{eur(c.importe)}</strong> y{' '}
+        <strong>{c.adjudicataria}</strong> la{' '}
+        <TerminoEnLinea clave="concesion">concesión</TerminoEnLinea> del {c.objeto.toLowerCase()},
+        por un valor estimado de <strong className="mono">{eur(c.importe)}</strong> y{' '}
         <span className="mono">{c.anios}</span> años de plazo. Concurrieron{' '}
         <span className="mono">{c.ofertas}</span> ofertas en un procedimiento {c.procedimiento}. La
         adjudicación se publicó el {enCastellano(c.publicadaEl)}, diez días antes de la primera
@@ -831,8 +833,9 @@ export default function CosteEfectivo() {
         title="El coste oficial del agua es cero la mitad de los años"
       />
       <P>
-        El panel del coste efectivo publica lo que cuesta cada servicio municipal. Para estos dos
-        publica una serie que se enciende y se apaga:
+        El panel del <TerminoEnLinea clave="costeEfectivo">coste efectivo</TerminoEnLinea> publica
+        lo que cuesta cada servicio municipal. Para estos dos publica una serie que se enciende y se
+        apaga:
       </P>
       <Figura
         titulo="Las dos fichas que el panel sólo calcula la mitad de los años"
@@ -1001,8 +1004,8 @@ export default function CosteEfectivo() {
       <P>
         La explicación cómoda sería la pandemia. No se sostiene: en {entregaAusente} rindieron{' '}
         <strong className="mono">{nAusente.toLocaleString('es-ES')}</strong> ayuntamientos
-        valencianos, y sólo {superaron.length} de las {rc.length} entregas publicadas superan esa
-        cifra:{' '}
+        valencianos, y sólo {superaron.length} de las {rc.length}{' '}
+        <TerminoEnLinea clave="entrega">entregas</TerminoEnLinea> publicadas superan esa cifra:{' '}
         {superaron.map((r, i) => (
           <span key={r.anio}>
             {i > 0 && (i === superaron.length - 1 ? ' y ' : ', ')}

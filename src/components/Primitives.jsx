@@ -22,6 +22,18 @@ const TONES = {
  */
 export const TONE_NAMES = Object.keys(TONES)
 
+/**
+ * Los colores de un tono, para lo que no es una píldora pero habla en el mismo
+ * tono (el aviso de correcciones de un reportaje). Un nombre que no está en
+ * `TONE_NAMES` cae en `neutral`, como en `Pill`.
+ *
+ * @param {string} nombre
+ * @returns {{ bg: string, fg: string, border?: string }}
+ */
+export function coloresDeTono(nombre) {
+  return TONES[nombre] || TONES.neutral
+}
+
 export function Pill({ tone = 'neutral', children, size = 'sm', style = {}, title = undefined }) {
   const t = TONES[tone] || TONES.neutral
   return (

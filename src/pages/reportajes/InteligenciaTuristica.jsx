@@ -9,6 +9,7 @@ import { clasesApartadas, solicitables as soloSolicitables } from '../../lib/sol
 // 560 px de mínimo y a 375px se desplazaba de lado con el texto cortado; la
 // compartida apila cada fila. Y las citas dicen qué documento habla.
 import { Cita, CitaFragmentos, Tabla, enlazar } from './ConteoVisitantes'
+import { TerminoEnLinea } from '../../components/Termino'
 
 function eur(n) {
   return new Intl.NumberFormat('es-ES', {
@@ -143,8 +144,9 @@ export default function InteligenciaTuristica() {
         <p>
           Detrás de la nota hay un contrato concreto — el expediente 101/2025, adjudicado por 31.339
           euros (IVA incluido) — y detrás del contrato, un plan mucho mayor. Este reportaje
-          reconstruye ambos a partir del registro público de contratación, los pliegos firmados y
-          las actas de la mesa de contratación.
+          reconstruye ambos a partir del registro público de contratación, los{' '}
+          <TerminoEnLinea clave="pliego">pliegos</TerminoEnLinea> firmados y las actas de la mesa de
+          contratación.
         </p>
 
         <SecHead num="02" kicker="El plan" title="De un barranco a un cuadro de mando" />
@@ -194,11 +196,11 @@ export default function InteligenciaTuristica() {
         <p>
           Sólo un nombre se repite en la tabla, y ya estaba antes del plan.{' '}
           <b>Sien Planificación Inteligente S.L.</b> dirigió el Plan Director de Destino Turístico
-          Inteligente en 2021 (contrato menor, 14.650 €), ganó en 2024 — como única licitadora — la
-          «Smart Office» del PSTD (64.960 €) y en 2026 el Estudio de Repercusiones que evalúa el
-          plan (14.100 €): la misma consultora diseña la estrategia, opera su oficina técnica y
-          evalúa sus resultados. La gerencia del plan la ejerce otra consultora, <b>Auren</b>{' '}
-          (45.250 €). Y la concurrencia fue desigual:{' '}
+          Inteligente en 2021 (<TerminoEnLinea clave="contratoMenor">contrato menor</TerminoEnLinea>
+          , 14.650 €), ganó en 2024 — como única licitadora — la «Smart Office» del PSTD (64.960 €)
+          y en 2026 el Estudio de Repercusiones que evalúa el plan (14.100 €): la misma consultora
+          diseña la estrategia, opera su oficina técnica y evalúa sus resultados. La gerencia del
+          plan la ejerce otra consultora, <b>Auren</b> (45.250 €). Y la concurrencia fue desigual:{' '}
           <b>cuatro de los once procedimientos abiertos del plan recibieron una única oferta</b> —
           la Smart Office, las campañas de promoción, el suministro de accesibilidad y las pérgolas
           del Barranc, esta última adjudicada además por el 100 % del presupuesto base, sin baja.

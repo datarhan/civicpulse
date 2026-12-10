@@ -4,6 +4,7 @@ import CabeceraPieza, { ENTRADILLA } from '../../components/reportajes/CabeceraP
 import { Card, SectionHead } from '../../components/Primitives'
 import { CorrectionNote } from '../../components/reportajes/CorrectionNote'
 import { SecHead, Revela, useRevelado, Aparte } from '../../components/reportajes/Pieza'
+import { TerminoEnLinea } from '../../components/Termino'
 
 const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic']
 
@@ -468,8 +469,9 @@ export default function ReconstruccionDana() {
                   adjudicados del snapshot del 02-08-2026, y su adjudicación más antigua es del
                   03-07-2017. 2017 aporta 15 contratos y 3,35 M€ — el 4,9% de la cifra. */}
               {eurC(t.totalAwarded)} que el Ayuntamiento adjudicó entre julio de 2017 y julio de
-              2026 —sin contar la concesión del agua, que se adjudica por sus diecisiete años de una
-              vez y por sí sola pesa casi tanto como todo lo demás junto—,{' '}
+              2026 —sin contar la <TerminoEnLinea clave="concesion">concesión</TerminoEnLinea> del
+              agua, que se adjudica por sus diecisiete años de una vez y por sí sola pesa casi tanto
+              como todo lo demás junto—,{' '}
               <b>
                 {t.danaContracts} contratos por {eurC(t.danaAmount)} referencian expresamente la
                 DANA
@@ -636,14 +638,15 @@ export default function ReconstruccionDana() {
               línea entre una palabra y una etiqueta, y se publicaba «control
               externoespecífico» y «de esamirada» (revisión del 19-10-2026). */}
           Ese caudal de dinero público llega, en su tramo municipal, sin un control externo{' '}
-          <i>específico de la DANA</i>. La Sindicatura de Comptes anunció la fiscalización de los
-          contratos y subvenciones ligados a la riada, pero acotada al <b>sector autonómico</b> —la
-          ferroviaria FGV y la pública VAERSA, donde ya detectó sobrecostes y falta de
-          transparencia—, no a los ayuntamientos: sus dos informes especiales llevan «en el sector
-          autonómico» en el propio título. Los contratos de emergencia municipales, adjudicados a
-          menudo sin concurrencia por la urgencia de la catástrofe, quedan fuera de <i>esa</i>{' '}
-          mirada. Tampoco el visor infoDANA del Gobierno, que detalla las ayudas{' '}
-          <i>pueblo a pueblo</i>, desciende al contrato concreto ni a la calle.
+          <i>específico de la DANA</i>. La{' '}
+          <TerminoEnLinea clave="sindicaturaDeComptes">Sindicatura de Comptes</TerminoEnLinea>{' '}
+          anunció la fiscalización de los contratos y subvenciones ligados a la riada, pero acotada
+          al <b>sector autonómico</b> —la ferroviaria FGV y la pública VAERSA, donde ya detectó
+          sobrecostes y falta de transparencia—, no a los ayuntamientos: sus dos informes especiales
+          llevan «en el sector autonómico» en el propio título. Los contratos de emergencia
+          municipales, adjudicados a menudo sin concurrencia por la urgencia de la catástrofe,
+          quedan fuera de <i>esa</i> mirada. Tampoco el visor infoDANA del Gobierno, que detalla las
+          ayudas <i>pueblo a pueblo</i>, desciende al contrato concreto ni a la calle.
         </p>
         <p>
           Eso no significa que nadie mire. La Sindicatura es el órgano de control externo de las

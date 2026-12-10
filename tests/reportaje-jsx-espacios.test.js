@@ -17,7 +17,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 // El arreglo es un {' '} al final de la primera línea.
 
 const DIRS = ['src/pages/reportajes', 'src/components/reportajes']
-const EN_LINEA = 'i|b|em|strong|a|code|abbr|span|mark|Link'
+const EN_LINEA = 'i|b|em|strong|a|code|abbr|span|mark|Link|TerminoEnLinea'
 const ficheros = DIRS.flatMap((d) =>
   readdirSync(d)
     .filter((f) => f.endsWith('.jsx'))

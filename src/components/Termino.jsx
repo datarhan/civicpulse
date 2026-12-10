@@ -1,6 +1,6 @@
-import { Fragment } from 'react'
+import { Fragment, useId, useState } from 'react'
 import { useT } from '../i18n'
-import { partesConTerminos } from '../glosario'
+import { GLOSARIO, partesConTerminos } from '../glosario'
 import { rellena } from '../lib/formatters'
 import { useGlosario } from '../hooks/useGlosario'
 
@@ -68,29 +68,47 @@ export function FraseConTerminos({ frase, abierto, onAbrir, idPanel }) {
  * una palabra nuestra —«corrección»—, no una magnitud oficial con otro nombre, y
  * no lleva la línea «Nombre oficial: …», que repetiría la palabra. Tampoco la
  * lleva una `mismoNombre`, que se pinta ya con el nombre de la sede («moción»).
+ *
+ * `enLinea` la pinta con `<span>`s: dentro de un párrafo (`TerminoEnLinea`) un
+ * `<div>` o un `<p>` es HTML inválido. Se ve igual: `.cp-en-breve-def` ya es
+ * flex, y cada línea lleva `display: block`.
  */
-export function DefinicionGlosario({ clave, id, onCerrar, className }) {
+export function DefinicionGlosario({ clave, id, onCerrar, className, enLinea = false }) {
   const t = useT()
   const entrada = useGlosario().find((g) => g.clave === clave)
+  const Caja = enLinea ? 'span' : 'div'
+  const Linea = enLinea ? 'span' : 'p'
+  const bloque = enLinea ? { display: 'block' } : {}
   return (
-    <div
+    <Caja
       id={id}
       className={className ? `cp-en-breve-def ${className}` : 'cp-en-breve-def'}
       aria-live="polite"
     >
       {entrada && (
         <>
-          <div style={{ flex: 1, minWidth: 0 }}>
-            <div className="cp-en-breve-def-rotulo">{t('glosario.rotulo')}</div>
-            <p style={{ margin: '4px 0 0', fontSize: 'var(--fs-aux)', lineHeight: 1.5 }}>
+          <Caja style={{ ...bloque, flex: 1, minWidth: 0 }}>
+            <Caja className="cp-en-breve-def-rotulo" style={bloque}>
+              {t('glosario.rotulo')}
+            </Caja>
+            <Linea
+              style={{ ...bloque, margin: '4px 0 0', fontSize: 'var(--fs-aux)', lineHeight: 1.5 }}
+            >
               {entrada.def}
-            </p>
+            </Linea>
             {!entrada.propio && !entrada.mismoNombre && (
-              <p style={{ margin: '4px 0 0', fontSize: 'var(--fs-micro)', color: 'var(--ink50)' }}>
+              <Linea
+                style={{
+                  ...bloque,
+                  margin: '4px 0 0',
+                  fontSize: 'var(--fs-micro)',
+                  color: 'var(--ink50)',
+                }}
+              >
                 {rellena(t('glosario.oficial'), { nombre: entrada.termino })}
-              </p>
+              </Linea>
             )}
-          </div>
+          </Caja>
           <button
             type="button"
             className="cp-en-breve-cerrar"
@@ -103,6 +121,52 @@ export function DefinicionGlosario({ clave, id, onCerrar, className }) {
           </button>
         </>
       )}
-    </div>
+    </Caja>
+  )
+}
+
+/**
+ * Un término del glosario dentro de la prosa de una pieza: la palabra, tal cual
+ * está escrita, se vuelve el botón que abre su definición, y la definición se
+ * abre debajo de ella, dentro del mismo párrafo.
+ *
+ * Las frases del catálogo marcan sus términos con `[[clave|texto]]`; el cuerpo
+ * de un reportaje es JSX escrito a mano, así que lo marca este componente.
+ * Envuelve y no reescribe: el texto que lee el lector es `children`, letra por
+ * letra (tests/reportajes-terminos.test.jsx lo comprueba, y que cada pieza ata
+ * cada término una sola vez, en su primer uso). Sólo prosa nuestra: nunca
+ * dentro de una cita.
+ *
+ * Una clave que no está en `GLOSARIO` deja el texto llano, como
+ * `partesConTerminos`: un término sin definición no se pinta como si la tuviera.
+ *
+ * @param {{ clave: string, children: string }} props
+ */
+export function TerminoEnLinea({ clave, children }) {
+  const [abierto, setAbierto] = useState(false)
+  const idPanel = `${useId()}-def`
+  if (!GLOSARIO.includes(clave)) return children
+  return (
+    <>
+      <button
+        type="button"
+        className="cp-termino"
+        data-termino={clave}
+        aria-expanded={abierto}
+        aria-controls={abierto ? idPanel : undefined}
+        onClick={() => setAbierto(!abierto)}
+      >
+        {children}
+      </button>
+      {abierto && (
+        <DefinicionGlosario
+          clave={clave}
+          id={idPanel}
+          onCerrar={() => setAbierto(false)}
+          className="cp-definicion-en-linea"
+          enLinea
+        />
+      )}
+    </>
   )
 }
