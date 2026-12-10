@@ -31,7 +31,11 @@ import { DatosTecnicos } from '../components/Quejas/DatosTecnicos'
 import DivisorLecturas from '../components/DivisorLecturas'
 import { IndiceExperta } from '../components/IndiceSecciones'
 import { SeccionExperta } from '../components/Lecturas'
-import { MINIMO_QUEJAS_PARA_CIFRAS, hayQuejasParaCifras } from '../lib/quejas-minimo'
+import {
+  MINIMO_QUEJAS_PARA_CIFRAS,
+  hayQuejasParaCifras,
+  registradasCiertas,
+} from '../lib/quejas-minimo'
 
 const TELEGRAM_BOT_URL = 'https://t.me/munigraph_bot'
 
@@ -1087,11 +1091,13 @@ function FrasePocasQuejas({ publicadas, registradas }) {
       ? t('quejas.pocas.publicadas.una')
       : rellena(t('quejas.pocas.publicadas'), { n: publicadas })
   const textoRegistradas =
-    registradas === 0
-      ? t('quejas.pocas.registradas.ninguna')
-      : registradas === 1
-        ? t('quejas.pocas.registradas.una')
-        : rellena(t('quejas.pocas.registradas'), { n: registradas })
+    registradas === null
+      ? null
+      : registradas === 0
+        ? t('quejas.pocas.registradas.ninguna')
+        : registradas === 1
+          ? t('quejas.pocas.registradas.una')
+          : rellena(t('quejas.pocas.registradas'), { n: registradas })
   return (
     <p
       data-quejas-pocas={publicadas}
@@ -1103,11 +1109,16 @@ function FrasePocasQuejas({ publicadas, registradas }) {
         maxWidth: 680,
       }}
     >
-      {rellena(t('quejas.pocas.frase'), {
-        publicadas: textoPublicadas,
-        registradas: textoRegistradas,
-        min: MINIMO_QUEJAS_PARA_CIFRAS,
-      })}
+      {textoRegistradas === null
+        ? rellena(t('quejas.pocas.frase.sinRegistro'), {
+            publicadas: textoPublicadas,
+            min: MINIMO_QUEJAS_PARA_CIFRAS,
+          })
+        : rellena(t('quejas.pocas.frase'), {
+            publicadas: textoPublicadas,
+            registradas: textoRegistradas,
+            min: MINIMO_QUEJAS_PARA_CIFRAS,
+          })}
     </p>
   )
 }
@@ -1201,9 +1212,10 @@ function DashboardView({ data }) {
           />
         </div>
       ) : (
-        <FrasePocasQuejas publicadas={stats.total} registradas={registradas} />
+        <FrasePocasQuejas publicadas={stats.total} registradas={registradasCiertas(data)} />
       )}
-      {/* Lo que explica el «—» de ahí arriba, dicho donde se lee: el plazo no
+      {/* Lo que explica el «—» de los contadores —o, por debajo del mínimo, la
+          parte de la frase sobre el registro—, dicho donde se lee: el plazo no
           corre desde que la queja se publica, sino desde que entra en el
           registro del ayuntamiento. La primera versión de esta línea vivía
           sólo en el estado vacío, que con una queja publicada no se pinta: el

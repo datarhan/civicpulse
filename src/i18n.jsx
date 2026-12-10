@@ -1558,7 +1558,10 @@ export const CATALOGUE = {
     // Por debajo de MINIMO_QUEJAS_PARA_CIFRAS (lib/quejas-minimo.js), en lugar
     // de los cuatro contadores y los dos repartos.
     'quejas.pocas.frase':
-      '{publicadas} y {registradas}; los recuentos por estado, tema y barrio se muestran a partir de {min} quejas.',
+      '{publicadas} y {registradas}; los contadores y las listas por tema y por barrio de esta página aparecen a partir de {min} quejas.',
+    // Cuando no se puede afirmar cuántas están registradas (lib/quejas-minimo.js).
+    'quejas.pocas.frase.sinRegistro':
+      '{publicadas}; los contadores y las listas por tema y por barrio de esta página aparecen a partir de {min} quejas.',
     'quejas.pocas.publicadas.una': 'Hay una queja publicada',
     'quejas.pocas.publicadas': 'Hay {n} quejas publicadas',
     'quejas.pocas.registradas.ninguna': 'ninguna registrada todavía en el Ayuntamiento',
@@ -5327,7 +5330,9 @@ export const CATALOGUE = {
       'El termini legal corre des del registre, no des que la queixa es publica ací. El camí complet, amb els seus límits, està en {enlace}.',
     'quejas.plazo.metodologia': 'la metodologia',
     'quejas.pocas.frase':
-      '{publicadas} i {registradas}; els recomptes per estat, tema i barri es mostren a partir de {min} queixes.',
+      '{publicadas} i {registradas}; els comptadors i les llistes per tema i per barri d’aquesta pàgina apareixen a partir de {min} queixes.',
+    'quejas.pocas.frase.sinRegistro':
+      '{publicadas}; els comptadors i les llistes per tema i per barri d’aquesta pàgina apareixen a partir de {min} queixes.',
     'quejas.pocas.publicadas.una': 'Hi ha una queixa publicada',
     'quejas.pocas.publicadas': 'Hi ha {n} queixes publicades',
     'quejas.pocas.registradas.ninguna': 'cap registrada encara a l’Ajuntament',

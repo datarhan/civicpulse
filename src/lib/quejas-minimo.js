@@ -1,4 +1,5 @@
 // @ts-check
+import { registroUtilizable } from './reloj-lpacap'
 /**
  * Cuántas quejas hacen falta para que el panel de /quejas dibuje sus cuatro
  * contadores (total, resueltas, pendientes, silencios) y sus dos repartos
@@ -29,4 +30,30 @@ export const MINIMO_QUEJAS_PARA_CIFRAS = 10
  */
 export function hayQuejasParaCifras(total) {
   return Number.isInteger(total) && /** @type {number} */ (total) >= MINIMO_QUEJAS_PARA_CIFRAS
+}
+
+/** Los estados de una queja que todavía no ha entrado en el registro. */
+const ANTES_DEL_REGISTRO = new Set(['capturada', 'apoyada_verificada', 'cerrada_no_registrada'])
+
+/**
+ * Cuántas quejas están registradas en el Ayuntamiento, para la frase de
+ * totales, o `null` si no se puede afirmar. Cuenta como los contadores
+ * (`registroUtilizable`), pero la frase dice «ninguna registrada», y eso es
+ * una afirmación: no se hace si el listado no está entero, ni si alguna queja
+ * tiene número de registro, o un estado posterior al registro, sin una fecha
+ * que se pueda leer. Entonces la frase calla esa parte en vez de decir cero.
+ *
+ * @param {{ stats?: { total?: number }, items?: any[] } | null | undefined} instantanea
+ * @returns {number | null}
+ */
+export function registradasCiertas(instantanea) {
+  const total = instantanea?.stats?.total
+  const items = Array.isArray(instantanea?.items) ? instantanea.items : null
+  if (!items || items.length !== total) return null
+  let n = 0
+  for (const q of items) {
+    if (registroUtilizable(q.registered_at)) n++
+    else if (q.registro_entry_number || !ANTES_DEL_REGISTRO.has(q.status)) return null
+  }
+  return n
 }

@@ -612,10 +612,53 @@ describe('/quejas · el mínimo de quejas para las cifras', () => {
         for (const clave of [
           'quejas.cifras.total',
           'quejas.cifras.resueltas',
+          'quejas.cifras.pendientes',
+          'quejas.cifras.silencios',
           'quejas.categorias.titulo',
           'quejas.barrios.titulo',
         ])
           expect(texto, `${clave} se pinta por debajo del mínimo`).not.toContain(tabla[clave])
+      })
+    }
+
+  // Lo que la frase NO puede afirmar: «ninguna registrada» con una queja que
+  // tiene número de registro y una fecha ilegible, o con el listado a medias.
+  const SIN_REGISTRO_CIERTO = [
+    {
+      nombre: 'una con número de registro y fecha ilegible',
+      quejas: listado([
+        QUEJA('Q-AAA11111', {
+          status: 'registrada',
+          registro_entry_number: '2026-RE-0900',
+          registered_at: '09/28/2026',
+        }),
+      ]),
+    },
+    {
+      nombre: 'el listado más corto que el total',
+      quejas: { ...listado([QUEJA('Q-AAA11111', {})]), stats: { ...listado([]).stats, total: 2 } },
+      publicadas: 2,
+    },
+  ]
+  for (const { nombre, quejas, publicadas = 1 } of SIN_REGISTRO_CIERTO)
+    for (const idioma of ['es', 'ca']) {
+      it(`${nombre}, en ${idioma}: la frase calla el registro`, async () => {
+        const { container } = pagina(Quejas, idioma, {
+          ...QUEJAS_DATOS(quejas),
+          ...INSTITUCIONES,
+          ...MAPA,
+        })
+        const tabla = CATALOGUE[idioma]
+        const esperada = rellena(tabla['quejas.pocas.frase.sinRegistro'], {
+          publicadas: rellena(
+            tabla[publicadas === 1 ? 'quejas.pocas.publicadas.una' : 'quejas.pocas.publicadas'],
+            { n: publicadas },
+          ),
+          min: MINIMO_QUEJAS_PARA_CIFRAS,
+        })
+        await waitFor(() =>
+          expect(container.querySelector('[data-quejas-pocas]')?.textContent).toBe(esperada),
+        )
       })
     }
 
