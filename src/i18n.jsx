@@ -650,6 +650,8 @@ export const CATALOGUE = {
     // «Lo que hemos encontrado» (ClavesPieza.jsx): las claves de cada pieza.
     'reportajes.claves.titulo': 'Lo que hemos encontrado',
     'reportajes.claves.irA': 'Ir al apartado {num}, que lo cuenta',
+    'reportajes.claves.enFicha': 'Entre lo que hemos encontrado',
+    'reportajes.lectura': '{n} min de lectura',
     'reportajes.todos': 'Todos los reportajes →',
     // «Pídelo tú» (components/reportajes/SolicitudLector.jsx): el escrito de
     // acceso con las preguntas de una pieza que el proyecto aún no ha
@@ -4528,6 +4530,8 @@ export const CATALOGUE = {
     'reportajes.mas': 'Més reportatges',
     'reportajes.claves.titulo': 'El que hem trobat',
     'reportajes.claves.irA': 'Anar a l’apartat {num}, que ho explica',
+    'reportajes.claves.enFicha': 'Entre el que hem trobat',
+    'reportajes.lectura': '{n} min de lectura',
     'reportajes.todos': 'Tots els reportatges →',
     'reportajes.solicitud.titulo': 'Aquestes preguntes les pots fer tu',
     'reportajes.solicitud.explica':

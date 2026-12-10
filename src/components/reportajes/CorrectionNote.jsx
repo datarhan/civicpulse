@@ -29,18 +29,31 @@
 import { trozos, primeraFrase } from '../../lib/texto-negrita.js'
 import { useLocale } from '../../i18n'
 import { fmtDateLong, rellena } from '../../lib/formatters'
+import { coloresDeTono } from '../Primitives'
 export { trozos, primeraFrase }
 
 /** El ancla del registro al final de la pieza, compartida por el aviso y el registro. */
 export const ANCLA_CORRECCIONES = 'correcciones'
+
+/**
+ * El tono del aviso y del registro: `neutral`, de `TONE_NAMES`. Fueron rojos
+ * (`crit`), y el rojo en una pieza está reservado a lo que la pieza documenta
+ * como un fallo (.claude/rules/reportajes.md); una corrección es el registro
+ * que llevamos, no un fallo que denunciamos, y en rojo se leía como «esta pieza
+ * está mal». El aviso y el registro van en el mismo tono para que el lector los
+ * reconozca como la misma cosa. El filete es el gris de los bordes fuertes.
+ */
+export const TONO_CORRECCIONES = 'neutral'
+const TONO = coloresDeTono(TONO_CORRECCIONES)
+const FILETE = '3px solid var(--ink50)'
 
 /** La fecha más reciente: son ISO (AAAA-MM-DD), así que ordenan como texto. */
 const ultima = (correcciones) => correcciones.map((c) => c.fecha).reduce((a, b) => (b > a ? b : a))
 
 /**
  * Una línea sobre los KPIs: cuántas correcciones hay y la fecha de la última,
- * con un enlace al registro del final. Mismo tono crit que el registro, para
- * que el lector reconozca las dos piezas como la misma cosa.
+ * con un enlace al registro del final, en el tono del registro
+ * (`TONO_CORRECCIONES`).
  *
  * Decía «Esta pieza tiene 9 correcciones», en castellano también con la
  * interfaz en valencià, y con la fecha en ISO. Ahora habla como la etiqueta del
@@ -56,8 +69,8 @@ export function CorrectionNotice({ correcciones, style }) {
     <p
       className="mono cp-ancho"
       style={{
-        borderLeft: '3px solid var(--crit)',
-        background: 'var(--crit-soft)',
+        borderLeft: FILETE,
+        background: TONO.bg,
         borderRadius: 'var(--r-input)',
         padding: '8px 12px',
         margin: '0 0 26px',
@@ -67,7 +80,7 @@ export function CorrectionNotice({ correcciones, style }) {
         ...style,
       }}
     >
-      <strong style={{ color: 'var(--crit-ink)' }}>
+      <strong style={{ color: TONO.fg }}>
         {n === 1
           ? rellena(t('reportajes.correcciones.aviso.una'), { fecha })
           : rellena(t('reportajes.correcciones.aviso.varias'), { n, fecha })}
@@ -76,7 +89,7 @@ export function CorrectionNotice({ correcciones, style }) {
       <a
         href={`#${ANCLA_CORRECCIONES}`}
         // El enlace no se parte: a 375px la flecha se quedaba sola en su línea.
-        style={{ color: 'var(--crit-ink)', whiteSpace: 'nowrap' }}
+        style={{ color: 'var(--civic-ink)', whiteSpace: 'nowrap' }}
       >
         {t(
           n === 1
@@ -127,8 +140,8 @@ export function CorrectionNote({ correcciones }) {
           key={c.fecha}
           style={{
             border: '1px solid var(--border2)',
-            borderLeft: '3px solid var(--crit)',
-            background: 'var(--crit-soft)',
+            borderLeft: FILETE,
+            background: TONO.bg,
             borderRadius: 'var(--r-card)',
             padding: '12px 14px',
             margin: '0 0 14px',
@@ -138,7 +151,7 @@ export function CorrectionNote({ correcciones }) {
           }}
         >
           <summary style={{ cursor: 'pointer' }}>
-            <strong style={{ color: 'var(--crit-ink)' }}>
+            <strong style={{ color: TONO.fg }}>
               {rellena(t('reportajes.correcciones.entrada'), {
                 fecha: fmtDateLong(c.fecha, locale),
               })}

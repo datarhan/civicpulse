@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { collectErrors, appErrors } from './_console'
 import { REPORTAJE_SLUGS } from '../../src/reportajes'
+import { NO_CUENTA, PALABRAS_POR_MINUTO } from '../../src/lib/tiempo-lectura'
 
 // Las piezas publicadas, leídas de sus snapshots: una en borrador no pinta su
 // columna, y saltársela sin decirlo sería medir menos de lo que dice el título.
@@ -171,6 +172,114 @@ test.describe('Las claves de las piezas', () => {
       const ultima = claves[claves.length - 1]
       await caja.locator(`a[href="#seccion-${ultima.seccion}"]`).first().click()
       await expect(page.locator(`#seccion-${ultima.seccion}`)).toBeInViewport()
+    })
+  }
+})
+
+// 4a.8 de las dos lecturas: el tiempo de lectura, contado del texto pintado; el
+// aviso de correcciones fuera del rojo de los fallos; la primera clave en la
+// ficha del índice, y los términos del glosario en el cuerpo de las piezas.
+test.describe('Lectura de las piezas', () => {
+  test('cada ficha del índice dice la primera clave de su pieza', async ({ page }) => {
+    const conClaves = publicadas
+      .map((slug) => JSON.parse(readFileSync(`public/data/reportajes/${slug}.json`, 'utf8')))
+      .filter((p) => p.claves?.length)
+    expect(conClaves.length).toBeGreaterThan(0)
+    await page.goto('/reportajes', { waitUntil: 'domcontentloaded' })
+    const fichas = page.locator('[data-clave-ficha]')
+    await expect(fichas).toHaveCount(conClaves.length, { timeout: 8000 })
+    for (const p of conClaves) {
+      await expect(fichas.filter({ hasText: p.claves[0].texto })).toHaveCount(1)
+    }
+    await expect(fichas.first()).toContainText('Entre lo que hemos encontrado')
+  })
+
+  for (const slug of publicadas) {
+    test(`${slug}: el tiempo de lectura sale de las palabras de la pieza`, async ({ page }) => {
+      await page.goto(`/reportajes/${slug}`, { waitUntil: 'domcontentloaded' })
+      const lectura = page.locator('[data-tiempo-lectura]')
+      await expect(lectura).toHaveText(/\d+ min de lectura$/, { timeout: 8000 })
+      const r = await page.evaluate((noCuenta) => {
+        const el = document.querySelector('[data-tiempo-lectura]') as HTMLElement
+        // Una cuenta hecha aquí por otro camino: espacios, no la expresión de
+        // `contarPalabras`. Lo que se aparta es la lista exportada, no una copia.
+        const copia = document.querySelector('.cp-pieza')!.cloneNode(true) as HTMLElement
+        copia.querySelectorAll(noCuenta.join(',')).forEach((n) => n.remove())
+        const textos: string[] = []
+        const paseo = document.createTreeWalker(copia, NodeFilter.SHOW_TEXT)
+        for (let n = paseo.nextNode(); n; n = paseo.nextNode()) textos.push(n.nodeValue ?? '')
+        const aqui = textos
+          .join(' ')
+          .split(/\s+/)
+          .filter((w) => /[\p{L}\p{N}]/u.test(w)).length
+        return {
+          palabras: Number(el.dataset.palabras),
+          minutos: Number(el.textContent!.match(/(\d+) min/)![1]),
+          aqui,
+        }
+      }, NO_CUENTA)
+      expect(r.palabras).toBeGreaterThan(1000)
+      expect(r.minutos).toBe(Math.max(1, Math.round(r.palabras / PALABRAS_POR_MINUTO)))
+      expect(Math.abs(r.palabras - r.aqui) / r.aqui).toBeLessThan(0.1)
+    })
+  }
+
+  test('el aviso de correcciones de arriba no lleva el rojo de los fallos', async ({ page }) => {
+    const slug = publicadas.find(
+      (s) =>
+        JSON.parse(readFileSync(`public/data/reportajes/${s}.json`, 'utf8')).meta.correcciones
+          ?.length,
+    )
+    expect(slug, 'ninguna pieza publicada tiene correcciones que mirar').toBeTruthy()
+    await page.goto(`/reportajes/${slug}`, { waitUntil: 'domcontentloaded' })
+    const aviso = page.locator('p:has(> a[href="#correcciones"])').first()
+    await expect(aviso).toBeVisible({ timeout: 8000 })
+    const c = await aviso.evaluate((el) => {
+      const prueba = document.createElement('span')
+      document.body.appendChild(prueba)
+      const color = (v: string, prop: 'color' | 'backgroundColor') => {
+        prueba.style[prop] = v
+        return getComputedStyle(prueba)[prop]
+      }
+      const cs = getComputedStyle(el)
+      const r = {
+        fondo: cs.backgroundColor,
+        filete: cs.borderLeftColor,
+        rojoFondo: color('var(--crit-soft)', 'backgroundColor'),
+        rojo: color('var(--crit)', 'color'),
+        neutro: color('var(--soft)', 'backgroundColor'),
+      }
+      prueba.remove()
+      return r
+    })
+    expect(c.fondo).toBe(c.neutro)
+    expect(c.fondo).not.toBe(c.rojoFondo)
+    expect(c.filete).not.toBe(c.rojo)
+  })
+
+  for (const ancho of [1280, 375]) {
+    test(`un término del cuerpo abre su definición dentro de la columna (${ancho} px)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: ancho, height: 900 })
+      await page.goto('/reportajes/basuras', { waitUntil: 'domcontentloaded' })
+      const termino = page.locator('.cp-pieza article [data-termino="lote"]')
+      await expect(termino).toHaveText('lote', { timeout: 8000 })
+      await termino.click()
+      await expect(termino).toHaveAttribute('aria-expanded', 'true')
+      const panel = page.locator(`[id="${await termino.getAttribute('aria-controls')}"]`)
+      await expect(panel).toContainText('Cada parte de un contrato que se adjudica por separado')
+      const r = await panel.evaluate((el) => {
+        const p = el.closest('p')!.getBoundingClientRect()
+        const d = el.getBoundingClientRect()
+        return { pIzq: p.left, pDer: p.right, dIzq: d.left, dDer: d.right, ancho: d.width }
+      })
+      // Mira algo: el panel tiene ancho, y cae dentro de su párrafo.
+      expect(r.ancho).toBeGreaterThan(100)
+      expect(Math.abs(r.dIzq - r.pIzq)).toBeLessThanOrEqual(1)
+      expect(r.dDer).toBeLessThanOrEqual(r.pDer + 1)
+      await panel.getByRole('button').click()
+      await expect(termino).toHaveAttribute('aria-expanded', 'false')
     })
   }
 })
