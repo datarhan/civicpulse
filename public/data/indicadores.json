@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:15:30.229Z",
+  "generatedAt": "2026-12-11T21:27:49.090Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2024,
   "source": {
@@ -9028,7 +9028,7 @@
         "fuente": {
           "nombre": "SINAC · Sistema de Información Nacional de Aguas de Consumo (Ministerio de Sanidad)",
           "url": "https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do",
-          "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-10; cada boletín lleva su fecha de toma."
+          "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-11; cada boletín lleva su fecha de toma."
         }
       },
       {

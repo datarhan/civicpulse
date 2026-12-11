@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-10T20:15:16.880Z",
+  "generatedAt": "2026-12-11T21:27:39.715Z",
   "source": {
-    "tenders": "2026-12-10T20:04:14.006Z",
+    "tenders": "2026-12-11T21:17:55.640Z",
     "geo": "2026-12-10T20:08:14.428Z"
   },
   "universe": {
@@ -3593,11 +3593,11 @@
     }
   ],
   "builtFrom": {
-    "civic-poi.json": "6877fd9d0f21",
+    "civic-poi.json": "7de8221e3251",
     "gazetteer-supplement.json": "b3013a1e0efe",
     "geo.json": "b0a23939bb02",
     "place-overrides.json": "5878849f1684",
-    "streets.json": "447bbcecc4ca",
-    "tenders.json": "a19a7f565ea8"
+    "streets.json": "65c500dba1c6",
+    "tenders.json": "56e0497a144c"
   }
 }

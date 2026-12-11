@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T20:15:01.078Z",
+  "generatedAt": "2026-12-11T21:27:26.861Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -42,13 +42,24 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
       "proposedStatus": "documentada",
-      "confidence": 0,
+      "confidence": 0.175,
       "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNSVFSd18wX0FDQWNwX2Y5TXU0M1BGcW8zWEtHQmo2ektHT01iQTlqbnY3UktOTXZoNWlhQ1EzcXhVMTN6cVNMWlhnQkcxOHFkT0hqV2NZYlZUQXEwMlFWUEZHZVdRTXFRVUx3cW5BQlhCdElOSmdLYTFWNzhsLVRLWDhUdUNDS0w1RHRGN25uQUNxTEtYNFFWc0RtX0t4OG0zQ200alNBcno2MnFJMHNoclpsRFotblZCVWxLREJoMWpHWklRaFEtV1B4alIwbXdJNWZOcUV3RzhBMktlLVBYbnhBNHhWSlVtQktOTzFmVmZMd9IB9wFBVV95cUxNRzNlV2h3b0JLXy02Z2hjZ3hSaHpUMTNLTV9jVjZCX2dJcjFzaHdPV21ack4wdDhlTE42Rk5hM295NjN5TEdCR3laTW1ra3hvcGctVGI0Uk54cC1GcWJVVHp2Y0VCVVV6elg1V2V6bjhmcTVNMUJ6MjEya0RMLUp1VDJ6cnkwMVlTM1U5Tld0UUI4OUdUSlhIVEhEQlJ0dnVHdzUyM3p1VlRibVphSkhxTnlEM3REbWE5c0ViQkNudmxDMnRTOUI4WFZ4bWgwd0drcEt3cllLRU1hR2pNNXNIVjhXVEt4d2FFUi1oc1pnZmh0Z3NWejRJ?oc=5",
+          "date": "2026-12-11",
+          "quote": "Riba-roja transformará los terrenos de Pacadar en un gran parque de 50.000 metros cuadrados para frenar inundaciones",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "terreno",
+            "metro"
+          ]
+        },
         {
           "url": "https://regmeet.com/aytoribarroja/participaciones/2e3d2c4f33a7a1f58bc6c81cacd21e9c?idioma=castellano",
           "date": "2026-10-05",
@@ -61,7 +72,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -92,7 +103,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -100,7 +111,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -108,7 +119,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -127,7 +138,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -170,7 +181,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -234,7 +245,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -314,7 +325,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -368,7 +379,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -434,7 +445,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -442,7 +453,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -516,7 +527,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -597,7 +608,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -633,7 +644,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -664,7 +675,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -686,7 +697,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -709,7 +720,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -731,7 +742,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-10T20:15:00.918Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     }
   ],
   "llmEvidence": [],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T05:53:53.222Z",
+  "generatedAt": "2026-12-11T21:25:10.047Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "description": "Ayuntamiento de Riba-roja de Túria — sesiones plenarias en regmeet.com (aytoribarroja); cada página individual publica el orden del día en la tabla #tableOrdenDia. El departamento se infiere del título del punto."
@@ -6181,7 +6181,7 @@
     }
   ],
   "builtFrom": {
-    "officials.json": "ba1156bd809b",
+    "officials.json": "9a4ec56709ff",
     "pleno-votes.json": "c45bcc239e5a",
     "promises.json": "67c2a973c6b9",
     "quejas.json": "449c983ceaaa"
