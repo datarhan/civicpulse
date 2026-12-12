@@ -1026,8 +1026,10 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
     for (const e of d.solicitudes.items.filter((x) => x.ampliada)) {
       const a = e.ampliada!
       expect(a.fecha >= e.enviadaEl, `${e.organismo}: ampliada antes de enviarse`).toBe(true)
+      // Sin la respuesta, que llegó después: la de Hacienda (2026015108) se amplió
+      // el 13-11 y se resolvió el 10-12, y aquí se mira el reloj del día que amplió.
       expect(
-        estadoDeEnvio({ ...e, ampliada: undefined }, a.fecha),
+        estadoDeEnvio({ ...e, ampliada: undefined, respuesta: null }, a.fecha),
         `${e.organismo}: la ampliación del ${a.fecha} llegó con el primer mes vencido`,
       ).toBe('en-plazo')
       expect(
@@ -1046,6 +1048,17 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
       expect(e.respuesta!.resumen ?? '', `${e.organismo}: aplazada sin resumen`).toMatch(
         /22\.2 de la Ley 19\/2013/,
       )
+    }
+  })
+
+  // La página enlaza `respuesta.url` como la respuesta íntegra, y dice que es un
+  // PDF nuestro con datos tapados: tiene que ser un fichero servido y serlo.
+  it('cada respuesta íntegra enlazada es un PDF que se sirve', () => {
+    for (const e of d.solicitudes.items.filter((x) => x.respuesta?.url)) {
+      const url = e.respuesta!.url!
+      expect(url, `${e.organismo}: no es un PDF de esta web`).toMatch(/^\/reportajes\/.+\.pdf$/)
+      const cabecera = readFileSync(`public${url}`).subarray(0, 5).toString('latin1')
+      expect(cabecera, `${url} no es un PDF`).toBe('%PDF-')
     }
   })
 

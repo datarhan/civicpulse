@@ -250,6 +250,11 @@ export function TrustIndicators({ indicators }) {
 // La frase de antes (`laboratorio.prensa.sinRegistroExtraccion`), para un
 // press-claims-verified.json anterior a `extraccion`: sin el desenlace de cada artículo
 // no se puede distinguir lo mirado de lo no mirado, y la página no lo adivina.
+// El texto que llega de fuera —titular, síntesis, cita, registro— no puede fijar el
+// ancho mínimo de la columna: el 12-12-2026 una palabra larga de una cita la ensanchó
+// y la rejilla se salió de la página. Sólo se parte la palabra que no cabe en su línea.
+const PARTIBLE = { overflowWrap: 'anywhere' }
+
 function ClaimLedger({ claims, textoVacio }) {
   const t = useT()
   if (!claims || claims.length === 0) {
@@ -287,7 +292,9 @@ function ClaimLedger({ claims, textoVacio }) {
                 {rotuloEstado(t, estado)}
               </Pill>
               {/* La cita es la del medio: literal, en su idioma. */}
-              <span style={{ fontSize: 'var(--fs-aux)', lineHeight: 1.4 }}>«{c.verbatim}»</span>
+              <span style={{ fontSize: 'var(--fs-aux)', lineHeight: 1.4, ...PARTIBLE }}>
+                «{c.verbatim}»
+              </span>
             </div>
             {evidence && (
               <div
@@ -296,6 +303,7 @@ function ClaimLedger({ claims, textoVacio }) {
                   paddingLeft: 12,
                   fontSize: 'var(--fs-meta)',
                   color: 'var(--ink70)',
+                  ...PARTIBLE,
                 }}
               >
                 {/* El mismo snippet que las tarjetas de declaración: sin la cola
@@ -409,6 +417,7 @@ function LabPressCard({ article, summary, claims, textoVacio, trust, triangulati
           color: 'inherit',
           textDecoration: 'none',
           display: 'block',
+          ...PARTIBLE,
         }}
       >
         {article.title}
@@ -436,6 +445,7 @@ function LabPressCard({ article, summary, claims, textoVacio, trust, triangulati
               fontSize: 'var(--fs-aux)',
               color: 'var(--ink70)',
               lineHeight: 1.55,
+              ...PARTIBLE,
             }}
           >
             {summary.summary}

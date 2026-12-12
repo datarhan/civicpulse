@@ -893,10 +893,17 @@ body.cp-kiosk .cp-live-container {
    Ahora las dos pistas son `2fr 1fr` con su mínimo automático: ninguna baja de
    lo que su contenido pide, y si algo no cabe la rejilla crece y la guarda lo
    ve, en vez de salirse dentro de una celda `minmax(0, …)` sin que nada lo mida.
-   Dos columnas piden, con la densidad amplia, 216,8 + 18 + 297 = 531,8 px; con
-   la Linux de la CI, que pinta el texto más ancho que macOS, unos 558. De ahí
-   570. Lo recorre, de 721 a 1100 px de ventana, el bloque «Rejillas con la
-   barra lateral» de tests/e2e/mobile.spec.ts. */
+   El corte estaba en 570 px, medido con los datos de septiembre, y los datos lo
+   pasaron: el 12-12-2026, con la densidad amplia, la tabla de medios pedía 300,9
+   px y una palabra larga de una cita había subido la columna de artículos a
+   264,2. Con los 18 de hueco, 583 px; y la Linux de la CI pinta el texto más
+   ancho. Ahora el texto de prensa puede partirse (`PARTIBLE` en
+   LaboratorioPrensa.jsx) y ya no fija el ancho de su columna, que pide 201,1, y
+   el corte está en 640, con holgura para la tabla. Lo que sigue sin partirse por
+   encima de 720 px es el nombre de un medio.
+
+   Lo recorre, de 721 a 1100 px de ventana, el bloque «Rejillas con la barra
+   lateral» de tests/e2e/mobile.spec.ts. */
 .cp-lab-marco {
   container: lab / inline-size;
 }
@@ -906,7 +913,7 @@ body.cp-kiosk .cp-live-container {
   gap: 18px;
   align-items: start;
 }
-@container lab (max-width: 569px) {
+@container lab (max-width: 639px) {
   .cp-lab-grid {
     grid-template-columns: 1fr;
   }
