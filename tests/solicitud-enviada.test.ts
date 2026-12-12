@@ -1051,6 +1051,17 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
     }
   })
 
+  // La página enlaza `respuesta.url` como la respuesta íntegra, y dice que es un
+  // PDF nuestro con datos tapados: tiene que ser un fichero servido y serlo.
+  it('cada respuesta íntegra enlazada es un PDF que se sirve', () => {
+    for (const e of d.solicitudes.items.filter((x) => x.respuesta?.url)) {
+      const url = e.respuesta!.url!
+      expect(url, `${e.organismo}: no es un PDF de esta web`).toMatch(/^\/reportajes\/.+\.pdf$/)
+      const cabecera = readFileSync(`public${url}`).subarray(0, 5).toString('latin1')
+      expect(cabecera, `${url} no es un PDF`).toBe('%PDF-')
+    }
+  })
+
   it('toda respuesta publicada usa un sentido del enum', () => {
     const malos = d.solicitudes.items
       .filter((e) => e.respuesta)

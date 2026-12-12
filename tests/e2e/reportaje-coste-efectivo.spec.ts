@@ -169,6 +169,11 @@ test.describe('Reportaje · coste efectivo (/reportajes/coste-efectivo)', () => 
     await expect(
       page.getByText(/con registro 2026015108\. El 10 de diciembre de 2026 lo concedieron\./),
     ).toBeVisible()
+    // La resolución íntegra se enlaza y se sirve como PDF, no como la SPA reescrita.
+    const integra = page.getByRole('link', { name: 'La respuesta íntegra (PDF)' })
+    await expect(integra).toBeVisible()
+    const pdf = await page.request.get((await integra.getAttribute('href'))!)
+    expect((await pdf.body()).subarray(0, 5).toString('latin1')).toBe('%PDF-')
     expect(await page.getByText(/28 de octubre de 2026/).count()).toBe(0)
     await expect(page.getByText(/Comisión de Precios de la Generalitat · enviada el/)).toBeVisible()
     // La salvedad del art. 20.1, que es la que no puede caerse: de un correo

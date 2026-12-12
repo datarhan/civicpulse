@@ -417,6 +417,23 @@ export function SolicitudesEnviadas({ bloque }) {
             {e.respuesta?.resumen && (
               <div style={{ ...frase, marginTop: 4 }}>{e.respuesta.resumen}</div>
             )}
+            {/* La respuesta entera, que es lo que promete la nota del pie. El
+                rótulo dice que la copia lleva datos tapados: sin él, lo negro
+                parecería cosa de quien la firmó. */}
+            {e.respuesta?.url && (
+              <div style={{ ...frase, marginTop: 4 }}>
+                <a
+                  href={e.respuesta.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: 'var(--civic)' }}
+                >
+                  La respuesta íntegra (PDF)
+                </a>
+                , con los datos personales de quien la pidió y los códigos de verificación tapados
+                por este medio.
+              </div>
+            )}
             {/* Plegado: lo que se pidió y lo que comunicaron sin resolver. El
                 apartado medía 3.470 px en escritorio y 5.750 a 375, casi un
                 tercio de la pieza. El rótulo (`rotuloDelDetalle`) nombra la
