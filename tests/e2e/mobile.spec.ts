@@ -1117,6 +1117,68 @@ test.describe('Rejillas con la barra lateral, de 721 a 1100 px: ningún bloque f
     })
   }
 
+  // El recorrido de arriba mide los titulares de hoy. El 12-12-2026 un refresco
+  // de datos sacó la rejilla de /laboratorio/prensa de su caja sin que cambiara el
+  // código, y lo pagó una PR ajena. Aquí la palabra larga la pone la prueba, en el
+  // titular, la síntesis, la cita y el registro de cada ficha, con la densidad amplia, que es la que más pide.
+  test('/laboratorio/prensa: una palabra larga en el texto de una ficha no saca la rejilla de su caja', async ({
+    page,
+  }) => {
+    const LARGA = 'desproporcionadísimamenteinconstitucionalizable'
+    const route = ROUTES.find((r) => r.path === '/laboratorio/prensa')!
+    await page.addInitScript(() =>
+      localStorage.setItem('cp:tweaks', JSON.stringify({ density: 'spacious' })),
+    )
+    await page.route('**/data/press.json', async (r) => {
+      const response = await r.fetch()
+      const json = await response.json()
+      for (const a of json.items) a.title = `${LARGA} ${a.title}`
+      await r.fulfill({ response, json })
+    })
+    // Cada artículo recibe una síntesis y una afirmación con su registro, las
+    // tuviera o no en los datos de hoy: las dos se escriben aquí enteras.
+    const sustituye = (fichero: string, fila: (id: string) => unknown) =>
+      page.route(`**/data/${fichero}`, async (r) => {
+        const response = await r.fetch()
+        const prensa = await (await page.request.get('/data/press.json')).json()
+        const items = prensa.items.map((a: { id: string }) => fila(a.id))
+        await r.fulfill({ response, json: { ...(await response.json()), items } })
+      })
+    await sustituye('press-summaries.json', (id) => ({
+      articleId: id,
+      summary: `Síntesis ${LARGA}`,
+    }))
+    await sustituye('press-claims-verified.json', (id) => ({
+      claim: { id: `${id}-0-num`, articleId: id, verbatim: LARGA },
+      verification: {
+        verdict: 'parcial',
+        checkedAgainst: ['tender'],
+        evidence: [{ kind: 'tender', snippet: `Registro ${LARGA}` }],
+      },
+    }))
+
+    await page.setViewportSize({ width: TRAMO_BARRA.hasta, height: 900 })
+    const m = await measure(page, route)
+    assertPaginaPintada(m, route.path, route.ready)
+    // Que la palabra haya llegado a los cuatro sitios: si no, no se mide nada.
+    const rejilla = page.locator('.cp-lab-grid')
+    await expect(rejilla.getByText(`«${LARGA}»`, { exact: true }).first()).toBeVisible()
+    await expect(rejilla.getByRole('link', { name: LARGA }).first()).toBeVisible()
+    await expect(rejilla.getByText(`Síntesis ${LARGA}`).first()).toBeVisible()
+    await expect(rejilla.getByText(`Registro ${LARGA}`).first()).toBeVisible()
+
+    const { recorrido, sinBarra } = await recorrerConBarra(page)
+    expect(sinBarra).toEqual([])
+    // Y que el tramo pase por las dos maquetas, una columna y dos.
+    await page.setViewportSize({ width: TRAMO_BARRA.desde, height: 900 })
+    const columnas = () =>
+      rejilla.evaluate((g) => getComputedStyle(g).gridTemplateColumns.split(' ').length)
+    expect(await columnas()).toBe(1)
+    await page.setViewportSize({ width: TRAMO_BARRA.hasta, height: 900 })
+    expect(await columnas()).toBe(2)
+    expect(tramosFuera(recorrido)).toEqual([])
+  })
+
   // Inyección de fallo, como la de arriba: una rejilla de una sola pista fija
   // de 600 px, puesta en #contenido, no cabe hasta que la ventana le deja 600 px
   // (600 + 232 de barra = 832), así que el recorrido tiene que devolverla en UN
