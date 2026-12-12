@@ -15,6 +15,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { FICHAS, LICENCIAS, anioDe, periodoDe, textoPeriodo } from '../src/lib/catalogo-datos'
+import { BOLETINES } from '../src/scraper/plazo-solicitudes'
 import { CATALOGUE } from '../src/i18n'
 
 const PAGINA = readFileSync(resolve('src/pages/Datos.jsx'), 'utf8')
@@ -251,6 +252,19 @@ describe('lo que vio la lectura independiente', () => {
     const delIne = [...FUENTES].filter(([, f]) => /\bINE\b/.test(f)).map(([r]) => r)
     expect(delIne.length).toBeGreaterThan(1)
     for (const r of delIne) expect(FICHAS[r].licencia, r).toBe('cc-by-4.0')
+  })
+
+  it('los procesos selectivos: cada boletín del que puede salir un plazo, acreditado en /datos y en su página', () => {
+    // De la lista del adaptador y no del fichero: una noche sin plazos no es un
+    // crédito que falte. Un boletín nuevo no pasa en silencio: se nombra aquí.
+    const NOMBRES = { boe: /\bBOE\b/, 'bop-valencia': /\bBOP( de)? València/ }
+    expect(BOLETINES.length).toBeGreaterThan(0)
+    for (const b of BOLETINES) {
+      expect(NOMBRES[b], b).toBeTruthy()
+      expect(FUENTES.get('/data/procesos-selectivos.json')).toMatch(NOMBRES[b])
+      for (const l of ['es', 'ca'])
+        expect(CATALOGUE[l]['empleoPublico.intro2'], l).toMatch(NOMBRES[b])
+    }
   })
 
   it('la cita de cada promesa es de su fuente, y la fila lo dice', () => {

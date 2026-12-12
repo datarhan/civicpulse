@@ -209,7 +209,8 @@ export const CATALOGUE = {
     'empleoPublico.title': 'Empleo público',
     'empleoPublico.intro1':
       'Procesos selectivos del propio Ayuntamiento de Riba-roja de Túria — oposiciones, bolsas de trabajo y estabilización. Distinto de las ofertas de la Agència de Col·locació (ver ',
-    'empleoPublico.intro2': '). Fuente: portal municipal.',
+    'empleoPublico.intro2':
+      '). Fuentes: el portal municipal y, para los plazos de solicitudes, el BOE y el BOP de València.',
     'empleoPublico.empty': 'No hay procesos selectivos publicados ahora mismo.',
     'empleoPublico.comoSeEntra.titulo': '¿Cómo se entra a trabajar en el Ayuntamiento?',
     'empleoPublico.comoSeEntra.intro':
@@ -4167,7 +4168,8 @@ export const CATALOGUE = {
     'empleoPublico.title': 'Ocupació pública',
     'empleoPublico.intro1':
       'Processos selectius del mateix Ajuntament de Riba-roja de Túria — oposicions, borses de treball i estabilització. Diferent de les ofertes de l’Agència de Col·locació (veure ',
-    'empleoPublico.intro2': '). Font: portal municipal.',
+    'empleoPublico.intro2':
+      '). Fonts: el portal municipal i, per als terminis de sol·licituds, el BOE i el BOP de València.',
     'empleoPublico.empty': 'No hi ha processos selectius publicats ara mateix.',
     'empleoPublico.comoSeEntra.titulo': 'Com s’entra a treballar a l’Ajuntament?',
     'empleoPublico.comoSeEntra.intro':
