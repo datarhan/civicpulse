@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T08:37:17.181Z",
+  "generatedAt": "2026-12-12T09:23:47.204Z",
   "source": "https://www.ribarroja.es/es/noticia/publicaciones-procesos-selectivos",
   "titulos": {
     "enteros": 8,
@@ -27,8 +27,8 @@
       "fallidos": []
     },
     "boe": {
-      "pedidos": 6,
-      "leidos": 6,
+      "pedidos": 4,
+      "leidos": 4,
       "deCache": 2,
       "sinSumario": 0,
       "fallidos": 0,

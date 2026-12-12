@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-05T09:05:55.304Z",
-  "consultadoEl": "2026-12-05",
+  "generatedAt": "2026-12-12T08:48:16.423Z",
+  "consultadoEl": "2026-12-12",
   "conjunto": "cv-15k-40k",
   "fuente": {
     "nombre": "SINAC · Sistema de Información Nacional de Aguas de Consumo (Ministerio de Sanidad)",
     "url": "https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do",
-    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-05; cada boletín lleva su fecha de toma."
+    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-12; cada boletín lleva su fecha de toma."
   },
   "municipios": [
     {
@@ -554,6 +554,14 @@
       ],
       "boletines": [
         {
+          "id": 19138390,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 25537
+        },
+        {
           "id": 19111418,
           "tipo": "completo",
           "fecha": "2026-11-10",
@@ -949,6 +957,22 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19146348,
+          "tipo": "control",
+          "fecha": "2026-12-02",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 9589
+        },
+        {
+          "id": 19146340,
+          "tipo": "control",
+          "fecha": "2026-12-02",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 9588
+        },
         {
           "id": 19072577,
           "tipo": "completo",
@@ -2721,6 +2745,14 @@
       ],
       "boletines": [
         {
+          "id": 19158187,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 560
+        },
+        {
           "id": 19062427,
           "tipo": "control",
           "fecha": "2026-11-03",
@@ -3478,6 +3510,38 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19149326,
+          "tipo": "control",
+          "fecha": "2026-12-02",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 7317
+        },
+        {
+          "id": 19149356,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 7317
+        },
+        {
+          "id": 19149316,
+          "tipo": "control",
+          "fecha": "2026-11-30",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 7317
+        },
+        {
+          "id": 19149305,
+          "tipo": "control",
+          "fecha": "2026-11-30",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 7317
+        },
         {
           "id": 19105328,
           "tipo": "control",
@@ -5081,6 +5145,37 @@
       ],
       "boletines": [
         {
+          "id": 19159313,
+          "tipo": "control",
+          "fecha": "2026-12-03",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 4654
+        },
+        {
+          "id": 19159283,
+          "tipo": "completo",
+          "fecha": "2026-11-20",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 4654,
+          "parametros": [
+            {
+              "nombre": "Nitrato",
+              "valor": 6,
+              "unidad": "mg/L"
+            }
+          ]
+        },
+        {
+          "id": 19159318,
+          "tipo": "control",
+          "fecha": "2026-10-30",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 4654
+        },
+        {
           "id": 18803157,
           "tipo": "control",
           "fecha": "2026-09-18",
@@ -6546,6 +6641,14 @@
       ],
       "boletines": [
         {
+          "id": 19149127,
+          "tipo": "control",
+          "fecha": "2026-12-02",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 25668
+        },
+        {
           "id": 19105113,
           "tipo": "control",
           "fecha": "2026-11-25",
@@ -7094,6 +7197,14 @@
       ],
       "boletines": [
         {
+          "id": 19138398,
+          "tipo": "control",
+          "fecha": "2026-11-30",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 1268
+        },
+        {
           "id": 18747382,
           "tipo": "control",
           "fecha": "2026-09-24",
@@ -7377,6 +7488,14 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19149105,
+          "tipo": "control",
+          "fecha": "2026-12-02",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 684
+        },
         {
           "id": 19105053,
           "tipo": "control",
@@ -9884,6 +10003,14 @@
       ],
       "boletines": [
         {
+          "id": 19159567,
+          "tipo": "control",
+          "fecha": "2026-11-30",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 4739
+        },
+        {
           "id": 19076767,
           "tipo": "control",
           "fecha": "2026-11-17",
@@ -12185,6 +12312,22 @@
       ],
       "boletines": [
         {
+          "id": 19139438,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 4561
+        },
+        {
+          "id": 19139429,
+          "tipo": "control",
+          "fecha": "2026-11-30",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 24297
+        },
+        {
           "id": 19103140,
           "tipo": "control",
           "fecha": "2026-11-27",
@@ -13664,6 +13807,14 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19139440,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 4626
+        },
         {
           "id": 19005502,
           "tipo": "control",
@@ -15223,6 +15374,14 @@
       ],
       "boletines": [
         {
+          "id": 19171029,
+          "tipo": "control",
+          "fecha": "2026-12-07",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 22321
+        },
+        {
           "id": 19078649,
           "tipo": "control",
           "fecha": "2026-11-18",
@@ -15659,6 +15818,14 @@
       ],
       "boletines": [
         {
+          "id": 19140397,
+          "tipo": "control",
+          "fecha": "2026-11-30",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 2864
+        },
+        {
           "id": 18953037,
           "tipo": "control",
           "fecha": "2026-10-19",
@@ -15933,6 +16100,14 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19140396,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 2865
+        },
         {
           "id": 19091378,
           "tipo": "control",
@@ -16502,6 +16677,14 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19157334,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 21451
+        },
         {
           "id": 19103818,
           "tipo": "control",
@@ -17544,6 +17727,22 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19171187,
+          "tipo": "control",
+          "fecha": "2026-12-03",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 8543
+        },
+        {
+          "id": 19146339,
+          "tipo": "control",
+          "fecha": "2026-12-01",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 6364
+        },
         {
           "id": 19078685,
           "tipo": "control",
@@ -20111,6 +20310,14 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19171032,
+          "tipo": "control",
+          "fecha": "2026-12-07",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 13578
+        },
         {
           "id": 19078644,
           "tipo": "control",
@@ -25270,6 +25477,21 @@
           "idRed": 181
         },
         {
+          "id": 19161242,
+          "tipo": "completo",
+          "fecha": "2026-11-18",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 181,
+          "parametros": [
+            {
+              "nombre": "Nitrato",
+              "valor": 13,
+              "unidad": "mg/L"
+            }
+          ]
+        },
+        {
           "id": 19078628,
           "tipo": "control",
           "fecha": "2026-11-18",
@@ -27689,6 +27911,14 @@
         }
       ],
       "boletines": [
+        {
+          "id": 19154191,
+          "tipo": "control",
+          "fecha": "2026-12-02",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 23630
+        },
         {
           "id": 19035872,
           "tipo": "control",
@@ -32777,6 +33007,14 @@
       ],
       "boletines": [
         {
+          "id": 19171266,
+          "tipo": "control",
+          "fecha": "2026-12-07",
+          "calificacion": "apta",
+          "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+          "idRed": 5558
+        },
+        {
           "id": 19089394,
           "tipo": "completo",
           "fecha": "2026-11-02",
@@ -33820,6 +34058,16 @@
   ],
   "fallidos": [
     {
+      "ine": "12084",
+      "nombre": "Onda",
+      "motivo": "The operation was aborted due to timeout"
+    },
+    {
+      "ine": "12138",
+      "nombre": "Vinaròs",
+      "motivo": "The operation was aborted due to timeout"
+    },
+    {
       "ine": "46184",
       "nombre": "Ontinyent",
       "motivo": "The operation was aborted due to timeout"
@@ -33827,12 +34075,12 @@
   ],
   "stats": {
     "banda": 59,
-    "leidos": 58,
-    "fallidos": 1,
+    "leidos": 56,
+    "fallidos": 3,
     "redes": 188,
-    "boletines": 3496,
+    "boletines": 3524,
     "sinCalificacionLeida": 0,
-    "detallesDescargados": 4,
-    "peticiones": 253
+    "detallesDescargados": 2,
+    "peticiones": 245
   }
 }
