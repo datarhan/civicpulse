@@ -1152,7 +1152,7 @@ test.describe('Rejillas con la barra lateral, de 721 a 1100 px: ningún bloque f
       claim: { id: `${id}-0-num`, articleId: id, verbatim: LARGA },
       verification: {
         verdict: 'parcial',
-        checkedAgainst: ['tender'],
+        checkedAgainst: ['tenders'],
         evidence: [{ kind: 'tender', snippet: `Registro ${LARGA}` }],
       },
     }))
