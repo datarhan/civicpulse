@@ -159,6 +159,21 @@ test.describe('Reportaje · coste efectivo (/reportajes/coste-efectivo)', () => 
       ),
     ).toBeVisible()
     await expect(page.getByText(/expediente 4870\/2026\/GEN/)).toBeVisible()
+    // SE RECLAMÓ por silencio ante el Consell (12-12-2026).
+    await expect(
+      page.getByText(
+        /con registro 2026014914,.*El 12 de diciembre de 2026 se presentó una reclamación ante el .*, con registro GVRTE\/2026\/5723795, limitada a los documentos y las fechas/,
+      ),
+    ).toBeVisible()
+    // Y HACIENDA RESOLVIÓ la 2026015108 (10-12-2026), dentro de plazo.
+    await expect(
+      page.getByText(/con registro 2026015108\. El 10 de diciembre de 2026 lo concedieron\./),
+    ).toBeVisible()
+    // La resolución íntegra se enlaza y se sirve como PDF, no como la SPA reescrita.
+    const integra = page.getByRole('link', { name: 'La respuesta íntegra (PDF)' })
+    await expect(integra).toBeVisible()
+    const pdf = await page.request.get((await integra.getAttribute('href'))!)
+    expect((await pdf.body()).subarray(0, 5).toString('latin1')).toBe('%PDF-')
     expect(await page.getByText(/28 de octubre de 2026/).count()).toBe(0)
     await expect(page.getByText(/Comisión de Precios de la Generalitat · enviada el/)).toBeVisible()
     // La salvedad del art. 20.1, que es la que no puede caerse: de un correo
