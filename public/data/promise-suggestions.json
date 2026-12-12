@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:31:50.598Z",
+  "generatedAt": "2026-12-11T21:27:26.861Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -42,13 +42,24 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
       "proposedStatus": "documentada",
-      "confidence": 0,
+      "confidence": 0.175,
       "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNSVFSd18wX0FDQWNwX2Y5TXU0M1BGcW8zWEtHQmo2ektHT01iQTlqbnY3UktOTXZoNWlhQ1EzcXhVMTN6cVNMWlhnQkcxOHFkT0hqV2NZYlZUQXEwMlFWUEZHZVdRTXFRVUx3cW5BQlhCdElOSmdLYTFWNzhsLVRLWDhUdUNDS0w1RHRGN25uQUNxTEtYNFFWc0RtX0t4OG0zQ200alNBcno2MnFJMHNoclpsRFotblZCVWxLREJoMWpHWklRaFEtV1B4alIwbXdJNWZOcUV3RzhBMktlLVBYbnhBNHhWSlVtQktOTzFmVmZMd9IB9wFBVV95cUxNRzNlV2h3b0JLXy02Z2hjZ3hSaHpUMTNLTV9jVjZCX2dJcjFzaHdPV21ack4wdDhlTE42Rk5hM295NjN5TEdCR3laTW1ra3hvcGctVGI0Uk54cC1GcWJVVHp2Y0VCVVV6elg1V2V6bjhmcTVNMUJ6MjEya0RMLUp1VDJ6cnkwMVlTM1U5Tld0UUI4OUdUSlhIVEhEQlJ0dnVHdzUyM3p1VlRibVphSkhxTnlEM3REbWE5c0ViQkNudmxDMnRTOUI4WFZ4bWgwd0drcEt3cllLRU1hR2pNNXNIVjhXVEt4d2FFUi1oc1pnZmh0Z3NWejRJ?oc=5",
+          "date": "2026-12-11",
+          "quote": "Riba-roja transformará los terrenos de Pacadar en un gran parque de 50.000 metros cuadrados para frenar inundaciones",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "terreno",
+            "metro"
+          ]
+        },
         {
           "url": "https://regmeet.com/aytoribarroja/participaciones/2e3d2c4f33a7a1f58bc6c81cacd21e9c?idioma=castellano",
           "date": "2026-10-05",
@@ -61,7 +72,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -92,7 +103,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -100,7 +111,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -108,7 +119,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -127,7 +138,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -156,10 +167,21 @@
             "euro",
             "vivienda"
           ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
+          "date": "2026-12-09",
+          "quote": "Alquileres de 300 a 500 euros en Riba-roja: así será la nueva promoción de 40 viviendas",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "euro",
+            "vivienda"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -223,7 +245,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -243,6 +265,18 @@
             "euro",
             "destina",
             "familia"
+          ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-se-sube-al-tren-de-la-navidad-para-dinamizar-las-compras-en-el-comercio-local",
+          "date": "2026-12-10",
+          "quote": "Riba-roja se sube al tren de la Navidad para dinamizar las compras en el comercio local",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "dinamizar",
+            "comercio",
+            "local"
           ]
         },
         {
@@ -280,17 +314,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNU0pwZXgxWklpWWtWZlRZMU55SUZ6ZFdlZTBWWXJDcHpaazNMcE43OWdYSjhtX0hna3o4c3E1QlZuc1lfcWVpSWlsWEltVWdjWXNwQVdMZ21lZGYtb0ZMZzg0NmwwcGkxcENkd0JzaTRyU0NtQ2k2M0NNbUNsYjI5MEpMbFd3VkhHOXoxaEJGc0xVckpQRk9VclUtLXV6dHQ1Rk5xX21WMllSZ0k2Znc0Q2dwTThGWTNPSWVoOGpmWlRMMUxNM3ZtSlJUM1FCNnoyc1k40gHYAUFVX3lxTFBDZnNQc2Y3TlNzbjVjWWMwTnZDVkRkcUN1MGFzcndTOF9MRkpTRnBFcDZlTEd5MEl1WEhQN0JIcnVQNVpFcy1RbDhvbkRrNHB5bTlUVFlkTkV5aEhQMFBfRmxJYU14dG44WTYwaVFsUzJDeTk2YkpiZlYxdVg0ZC1nb1NMTS1NLXlhVVBPQmJiSms5X0hwNHhuQ2RvYzBQTkx5OFRsdzlJZEFxeGk5RUg3dmJ3VE84ZjQ2Z0cwNnFwVEZNN3dvRUU3ZkloZ2I1WDRXcmhuVTZnUg?oc=5",
-          "date": "2026-10-15",
-          "quote": "Riba-roja celebra la Fira de 10 con más de 50 comercios y bonos de 20 euros",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "euro",
-            "comercio"
-          ]
-        },
-        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/2e3d2c4f33a7a1f58bc6c81cacd21e9c?idioma=castellano",
           "date": "2026-10-05",
           "quote": "Contratación · Inicio del expediente de contratación para la licitación del suministro de sustitución del pavimento de césped artificial de la instalación del estadio de fútbol Roberto Gil en régimen de arrendamiento, con opción de compra, por procedimiento abierto, varios criterios de adjudicación, con condición de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 de “Producción y consumo responsables” y ODS 13 “Acción por el clima” de la Agenda 2030, contrato sujeto a regulación armonizada, siendo su tramitación anticipada. (Ctto. 122/2026)",
@@ -302,7 +325,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -356,7 +379,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -388,6 +411,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
+          "date": "2026-12-10",
+          "quote": "Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana con alquileres de entre 300 y 500 euros",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "euro",
+            "entre"
+          ]
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
           "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
@@ -408,43 +442,18 @@
             "euro",
             "local"
           ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/el-pleno-municipal-de-riba-roja-de-t%C3%BAria-felicita-al-alumnado-de-la-localidad-con-expedientes-acad%C3%A9micos-de-excelencia-durante-el-curso-2025-2026",
-          "date": "2026-11-19",
-          "quote": "El pleno municipal de Riba-roja de Túria felicita al alumnado de la localidad con expedientes académicos de excelencia durante el curso 2025-2026",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "2025",
-            "localidad"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
       "proposedStatus": "documentada",
-      "confidence": 0.4,
-      "reasoning": [
-        {
-          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-formaliza-con-veolia-el-nuevo-contrato-del-ciclo-integral-del-agua-para-reforzar-la-sostenibilidad-y-modernizar-sus-infraestructuras",
-          "date": "2026-10-08",
-          "quote": "Riba-roja de Túria formaliza con Veolia el nuevo contrato del ciclo integral del agua para reforzar la sostenibilidad y modernizar sus infraestructuras",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "agua",
-            "nuevo",
-            "contrato",
-            "veolia"
-          ]
-        }
-      ],
+      "confidence": 0,
+      "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -484,6 +493,28 @@
           ]
         },
         {
+          "url": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-del-personal-docente-de-administraci%C3%B3n-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+          "date": "2026-12-10",
+          "quote": "Acta de resolución de alegaciones del personal docente de administración del programa TALENT JOVE RIBACTIVA (FOTAV/2026/17/46)",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "2026",
+            "programa"
+          ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+          "date": "2026-12-10",
+          "quote": "Acta de resolución de alegaciones y definitiva del alumnado-trabajador del programa Talent Jove Ribactiva (FOTAV/2026/17/46)",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "2026",
+            "programa"
+          ]
+        },
+        {
           "url": "https://www.ribarroja.es/es/noticia/acta-de-correcci%C3%B3n-de-errores-del-acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
           "date": "2026-12-09",
           "quote": "Acta de corrección de errores del acta provisional de baremación del alumnado-trabajador del programa Talent Jove Ribactiva (FOTAV/2026/17/46)",
@@ -493,32 +524,10 @@
             "2026",
             "programa"
           ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
-          "date": "2026-12-04",
-          "quote": "Acta provisional de baremación del alumnado-trabajador del Programa Talent Jove Ribactiva (FOTAV/2026/17/46)",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "2026",
-            "programa"
-          ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/acta-provisional-de-baremaci%C3%B3n-del-personal-docente-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
-          "date": "2026-12-03",
-          "quote": "Acta provisional de baremación del personal docente del Programa Talent Jove Ribactiva (FOTAV/2026/17/46)",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "2026",
-            "programa"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -576,19 +585,30 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
-          "date": "2026-11-11",
-          "quote": "Riba-roja alcanza su máximo histórico de trabajadores autónomos, hasta 1.885 afiliaciones",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
+          "date": "2026-12-10",
+          "quote": "Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana con alquileres de entre 300 y 500 euros",
           "kind": "press",
-          "publisher": "Levante-EMV",
+          "publisher": "Valencia Plaza",
           "matchedKeywords": [
-            "hasta",
-            "maximo"
+            "afectado",
+            "dana"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdXAxX0ZSeVRMZDZBV0UyUUxHS0pTWE1lRWVyTzdLZzl4SGZjSW5UX3RhMDh2Z2NNR0E1cGJGMXNwTDNSSEFyUEMtX2l3NVVlZUJhZDlKRWNGd005Y0pydm1McmtvZDJSdjUwYXNCZENhLVl5blhVNUNHUkRRV1hpdWgyT1g5OW95NXR2Q2w0SHhPX21OSWJmb1hlNXN3V3hNdlJyYmxpTFJMVm1TQjZ1SmRRZkI0NWvSAbwBQVVfeXFMTWU1dG5aTHAxRWhiVU1wZmpCM1NSckJKQ1ZGT3ZmU1hNTVd0ZXJDaVphN1dxQ3ZOcWs1ajZCSkpXRFNPckptaWlfRjZfTGhNeUJNMjZCcUFYS2x1Z2FWRHhWX3F4Mi1CUWlfZE9hUVYyVTUyYWgtdlhuNUktblg4UTlGeUoyZ1JRZFdueTExRFZZZVk0V256dE93UDdnZUhwWTZiNGVadUpSTFJIUXM5cTVkWHN3NVZqbzllVGk?oc=5",
+          "date": "2026-12-09",
+          "quote": "Impulsan 40 viviendas públicas industrializadas en Riba-roja",
+          "kind": "press",
+          "publisher": "Las Provincias",
+          "matchedKeywords": [
+            "vivienda",
+            "publica"
           ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -609,10 +629,22 @@
             "establecimiento",
             "municipio"
           ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-se-sube-al-tren-de-la-navidad-para-dinamizar-las-compras-en-el-comercio-local",
+          "date": "2026-12-10",
+          "quote": "Riba-roja se sube al tren de la Navidad para dinamizar las compras en el comercio local",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "comercio",
+            "local",
+            "compra"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -643,7 +675,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -665,7 +697,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -688,7 +720,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -710,7 +742,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-09T18:31:50.476Z"
+      "generatedAt": "2026-12-11T21:27:26.762Z"
     }
   ],
   "llmEvidence": [],

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T13:55:46.426Z",
+  "generatedAt": "2026-12-10T20:08:14.428Z",
   "source": {
     "boundary": "https://overpass-api.de/api/interpreter",
     "neighborhoods": "https://overpass-api.de/api/interpreter",
@@ -1991,10 +1991,10 @@
       "id": "node-615163560",
       "slug": "el-pou-d-escoto",
       "name": "el Pou d'Escoto",
-      "kind": "hamlet",
+      "kind": "neighbourhood",
       "centroid": [
-        39.5483742,
-        -0.5912189
+        39.5484628,
+        -0.5909944
       ]
     },
     {

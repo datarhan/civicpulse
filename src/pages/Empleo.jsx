@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Card, Pill } from '../components/Primitives'
 import DataAsOf from '../components/DataAsOf'
 import EmpleoStats from '../components/empleo/EmpleoStats'
@@ -8,7 +8,8 @@ import DivisorLecturas from '../components/DivisorLecturas'
 import { SeccionExperta } from '../components/Lecturas'
 import { useEmpleo, deadlineInfo, effectiveStatus } from '../hooks/useEmpleo'
 import {
-  EMPTY_FILTERS,
+  filtrosDeLlegada,
+  cambiarFiltros,
   PER_PAGE,
   matchesFilters,
   computeEmpleoStats,
@@ -23,6 +24,7 @@ import {
 } from '../lib/empleo'
 import { fmtDateShort, rellena } from '../lib/formatters'
 import { useT } from '../i18n'
+import { ocupacionLegible } from '../lib/ocupacion'
 
 /** Deadline chip: "cierra en N días" / "cerrada" / the date, tone by urgency. */
 function DeadlinePill({ deadline, t }) {
@@ -40,7 +42,7 @@ function DeadlinePill({ deadline, t }) {
   )
 }
 
-function OfferRow({ o, t }) {
+function OfferRow({ o, t, volver }) {
   const [expanded, setExpanded] = useState(false)
   const d = o.detail
   const contrato = d && d.tipoContrato ? shortContract(d.tipoContrato) : null
@@ -66,6 +68,8 @@ function OfferRow({ o, t }) {
     <div style={{ padding: '13px 6px', borderBottom: '1px solid var(--border2)' }}>
       <Link
         to={`/empleo/${o.id}`}
+        // «Volver a ofertas» de la ficha vuelve a ESTA lista, con su `?todas=1`.
+        state={{ volver }}
         style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}
       >
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 8, flexWrap: 'wrap' }}>
@@ -181,7 +185,8 @@ function OfferRow({ o, t }) {
               textOverflow: 'ellipsis',
             }}
           >
-            <span style={{ color: 'var(--ink50)' }}>{t('empleo.card.occ')}</span> {occ.nombre}
+            <span style={{ color: 'var(--ink50)' }}>{t('empleo.card.occ')}</span>{' '}
+            {ocupacionLegible(occ.nombre)}
             {occ.experiencia ? ` · ${t('empleo.card.exp')} ${occ.experiencia}` : ''}
             {extraOcc > 0 ? ` · +${extraOcc}` : ''}
           </div>
@@ -354,11 +359,21 @@ function Pager({ page, totalPages, onPage, t }) {
 export default function Empleo() {
   const t = useT()
   const { loading, error, data } = useEmpleo()
-  const [filters, setFilters] = useState(EMPTY_FILTERS)
+  const [params, setParams] = useSearchParams()
+  const todas = params.get('todas') === '1'
+  // `null` mientras el lector no toca nada: el estado es el de llegada, que
+  // depende del dato y de la URL (`filtrosDeLlegada`) y por eso no se puede
+  // fijar antes de que llegue el fichero.
+  const [tocados, setTocados] = useState(/** @type {any} */ (null))
   const [sortBy, setSortBy] = useState('deadline')
   const [page, setPage] = useState(1)
 
   const items = useMemo(() => data?.items ?? [], [data])
+  // Lo que restaura «Limpiar filtros», y contra lo que se mide si hay algo que
+  // limpiar: el estado por defecto, venga de donde venga el lector.
+  const base = useMemo(() => filtrosDeLlegada(items, false), [items])
+  const llegada = useMemo(() => filtrosDeLlegada(items, todas), [items, todas])
+  const filters = tocados ?? llegada
   const municipios = useMemo(() => distinctMunicipios(items), [items])
   const contracts = useMemo(() => distinctContracts(items), [items])
 
@@ -372,10 +387,24 @@ export default function Empleo() {
   )
 
   const stats = useMemo(() => computeEmpleoStats(filtered), [filtered])
+  // Las cifras de la frase «En breve», de toda la bolsa: las casillas de abajo
+  // las citan cuando el filtro las aparta de ellas.
+  const bolsa = useMemo(() => enBreveEmpleo(items), [items])
   const pageData = paginate(filtered, page, PER_PAGE)
 
+  // El interruptor viaja en la URL (`?todas=1`), y sólo él: quien lo quita,
+  // abre una oferta de Paterna y vuelve con «Volver a ofertas» encuentra la
+  // lista como la dejó, no otra vez filtrada.
+  const recordarTodas = (next) => {
+    const p = new URLSearchParams(params)
+    if (next.ribaOnly || !base.ribaOnly) p.delete('todas')
+    else p.set('todas', '1')
+    if (p.toString() !== params.toString()) setParams(p, { replace: true })
+  }
   const patch = (p) => {
-    setFilters((f) => ({ ...f, ...p }))
+    const next = cambiarFiltros(filters, p)
+    setTocados(next)
+    recordarTodas(next)
     setPage(1)
   }
   const changeSort = (v) => {
@@ -383,7 +412,8 @@ export default function Empleo() {
     setPage(1)
   }
   const clear = () => {
-    setFilters(EMPTY_FILTERS)
+    setTocados(base)
+    recordarTodas(base)
     setSortBy('deadline')
     setPage(1)
   }
@@ -456,6 +486,7 @@ export default function Empleo() {
       {hasData && (
         <EmpleoFilters
           filters={filters}
+          base={base}
           onPatch={patch}
           sortBy={sortBy}
           onSort={changeSort}
@@ -482,7 +513,7 @@ export default function Empleo() {
           </div>
         )}
         {pageData.items.map((o) => (
-          <OfferRow key={o.id} o={o} t={t} />
+          <OfferRow key={o.id} o={o} t={t} volver={todas ? '/empleo?todas=1' : '/empleo'} />
         ))}
       </Card>
 
@@ -496,7 +527,13 @@ export default function Empleo() {
         <>
           <DivisorLecturas />
           <SeccionExperta id="empleo-cifras" titulo={t('empleo.seccion.cifras')}>
-            <EmpleoStats stats={stats} totalAll={items.length} offers={filtered} t={t} />
+            <EmpleoStats
+              stats={stats}
+              abiertasSinFiltro={bolsa.abiertas}
+              cierranSinFiltro={bolsa.cierranPronto}
+              offers={filtered}
+              t={t}
+            />
           </SeccionExperta>
         </>
       )}

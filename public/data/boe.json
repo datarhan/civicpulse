@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T18:19:47.761Z",
+  "generatedAt": "2026-12-11T21:18:24.292Z",
   "source": {
     "url": "https://www.boe.es/datosabiertos/api/boe/sumario/{YYYYMMDD}",
     "matchPattern": "riba-roja | ribarroja | ribaroja (case-insensitive)",

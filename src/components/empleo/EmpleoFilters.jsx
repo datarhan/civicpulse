@@ -1,3 +1,4 @@
+import { filtrosTocados } from '../../lib/empleo'
 const ctrl = {
   padding: '7px 10px',
   fontSize: 'var(--fs-meta)',
@@ -23,6 +24,7 @@ function Select({ value, onChange, ariaLabel, children }) {
  */
 export default function EmpleoFilters({
   filters,
+  base,
   onPatch,
   sortBy,
   onSort,
@@ -32,13 +34,7 @@ export default function EmpleoFilters({
   onClear,
   t,
 }) {
-  const anyActive =
-    !!filters.q ||
-    filters.ribaOnly ||
-    !!filters.municipio ||
-    !!filters.contract ||
-    !!filters.jornada ||
-    filters.closing !== 'all'
+  const anyActive = filtrosTocados(filters, base)
 
   return (
     <div

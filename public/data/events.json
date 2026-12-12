@@ -1,35 +1,15 @@
 {
-  "generatedAt": "2026-12-09T18:20:29.799Z",
+  "generatedAt": "2026-12-11T21:18:58.030Z",
   "source": {
     "url": "https://www.ribarroja.es/es/eventos/rss.xml",
     "platform": "Drupal RSS (oficial)"
   },
   "stats": {
     "total": 50,
-    "upcoming": 21,
-    "nextDate": "2026-12-09T19:00:00.000Z"
+    "upcoming": 22,
+    "nextDate": "2026-12-12T07:00:00.000Z"
   },
   "events": [
-    {
-      "id": "1mzjkag",
-      "title": "Competiciones deportivas 4 de octubre de 2026",
-      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-4-de-octubre-de-2026",
-      "eventDate": "2026-10-04T09:30:00.000Z",
-      "eventDateText": "04 de octubre de 2026 11:30",
-      "publishedDate": "2026-10-01T10:01:49.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_6.png?itok=uUcye1BO"
-    },
-    {
-      "id": "wvvkve",
-      "title": "Competiciones deportivas 17 de octubre de 2026",
-      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-17-de-octubre-de-2026",
-      "eventDate": "2026-10-17T07:00:00.000Z",
-      "eventDateText": "17 de octubre de 2026 09:00",
-      "publishedDate": "2026-10-15T10:06:47.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_8.png?itok=d-ZttZHD"
-    },
     {
       "id": "u5y8w0",
       "title": "Competiciones deportivas 18 de octubre de 2026",
@@ -309,6 +289,26 @@
       "publishedDate": "2026-12-03T11:39:11.000Z",
       "excerpt": "&nbsp;",
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_25.png?itok=6qryZ6Zw"
+    },
+    {
+      "id": "ocv1vk",
+      "title": "Competiciones deportivas sábado 12 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-s%C3%A1bado-12-de-diciembre-de-2026",
+      "eventDate": "2026-12-12T07:00:00.000Z",
+      "eventDateText": "12 de diciembre de 2026 08:00",
+      "publishedDate": "2026-12-10T10:31:09.000Z",
+      "excerpt": "&nbsp;",
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_27.png?itok=0nbQ_jqj"
+    },
+    {
+      "id": "ylp2ca",
+      "title": "Competiciones deportivas domingo 13 de diciembre de 2026",
+      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-domingo-13-de-diciembre-de-2026",
+      "eventDate": "2026-12-13T08:00:00.000Z",
+      "eventDateText": "13 de diciembre de 2026 09:00",
+      "publishedDate": "2026-12-10T10:34:31.000Z",
+      "excerpt": "&nbsp;",
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_28.png?itok=bopg5e_x"
     },
     {
       "id": "p83ow",

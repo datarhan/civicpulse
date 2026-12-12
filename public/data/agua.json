@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-10T07:40:33.293Z",
-  "consultadoEl": "2026-12-10",
+  "generatedAt": "2026-12-11T21:27:26.220Z",
+  "consultadoEl": "2026-12-11",
   "fuente": {
     "nombre": "SINAC · Sistema de Información Nacional de Aguas de Consumo (Ministerio de Sanidad)",
     "url": "https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do",
-    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-10; cada boletín lleva su fecha de toma.",
+    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-11; cada boletín lleva su fecha de toma.",
     "licencia": "Aviso legal del Ministerio de Sanidad: reutilización permitida citando la fuente y la fecha de la última actualización, sin desnaturalizar la información"
   },
   "municipio": {
@@ -88,14 +88,14 @@
           "nombre": "Escherichia coli",
           "valor": 0,
           "unidad": "UFC/100 ml",
-          "fecha": "2026-11-04"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "002",
           "nombre": "Enterococo",
           "valor": 0,
           "unidad": "UFC/100 ml",
-          "fecha": "2026-11-04"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "003",
@@ -571,14 +571,14 @@
           "nombre": "Bacterias coliformes",
           "valor": 0,
           "unidad": "UFC/100 ml",
-          "fecha": "2026-11-04"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "039",
           "nombre": "Recuento de colonias a 22ºC",
           "valor": 0,
           "unidad": "UFC/1 ml",
-          "fecha": "2026-11-04"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "040",
@@ -599,7 +599,7 @@
           "nombre": "Amonio",
           "valor": 0,
           "unidad": "mg/L",
-          "fecha": "2026-11-04"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "043",
@@ -618,9 +618,9 @@
         {
           "codigo": "045",
           "nombre": "Cloro libre residual",
-          "valor": 0.7,
+          "valor": 0.8,
           "unidad": "mg/L",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "046",
@@ -632,9 +632,9 @@
         {
           "codigo": "047",
           "nombre": "Conductividad",
-          "valor": 1242,
+          "valor": 1246,
           "unidad": "µS/cm a 20ºC",
-          "fecha": "2026-11-04"
+          "fecha": "2026-12-02"
         },
         {
           "codigo": "048",
@@ -660,9 +660,9 @@
         {
           "codigo": "051",
           "nombre": "PH",
-          "valor": 7.5,
+          "valor": 7.6,
           "unidad": "Unidades pH",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "052",
@@ -683,7 +683,7 @@
           "nombre": "Turbidez",
           "valor": 0,
           "unidad": "UNF",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "055",
@@ -697,21 +697,21 @@
           "nombre": "Color",
           "valor": 0,
           "unidad": "mg Pt-Co/L",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "057",
           "nombre": "Olor",
           "valor": 1,
           "unidad": "In. Dil.",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "058",
           "nombre": "Sabor",
-          "valor": 2,
+          "valor": 1,
           "unidad": "In. Dil.",
-          "fecha": "2026-11-25"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "064",
@@ -5816,9 +5816,9 @@
         {
           "codigo": "045",
           "nombre": "Cloro libre residual",
-          "valor": 0.9,
+          "valor": 0.7,
           "unidad": "mg/L",
-          "fecha": "2026-12-02"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "046",
@@ -5860,7 +5860,7 @@
           "nombre": "PH",
           "valor": 7.4,
           "unidad": "Unidades pH",
-          "fecha": "2026-12-02"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "052",
@@ -5879,9 +5879,9 @@
         {
           "codigo": "054",
           "nombre": "Turbidez",
-          "valor": 0,
+          "valor": 0.2,
           "unidad": "UNF",
-          "fecha": "2026-12-02"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "055",
@@ -5895,21 +5895,21 @@
           "nombre": "Color",
           "valor": 0,
           "unidad": "mg Pt-Co/L",
-          "fecha": "2026-12-02"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "057",
           "nombre": "Olor",
           "valor": 1,
           "unidad": "In. Dil.",
-          "fecha": "2026-12-02"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "058",
           "nombre": "Sabor",
           "valor": 2,
           "unidad": "In. Dil.",
-          "fecha": "2026-12-02"
+          "fecha": "2026-12-10"
         },
         {
           "codigo": "059",
@@ -6624,6 +6624,14 @@
     }
   ],
   "boletines": [
+    {
+      "id": 19157345,
+      "tipo": "control",
+      "fecha": "2026-12-02",
+      "calificacion": "apta",
+      "calificacionTexto": "AGUA APTA PARA EL CONSUMO",
+      "idRed": 216
+    },
     {
       "id": 19081604,
       "tipo": "control",
@@ -27609,10 +27617,10 @@
   ],
   "stats": {
     "redes": 6,
-    "boletines": 79,
+    "boletines": 80,
     "boletinesNuevos": 0,
     "porCalificacion": {
-      "apta": 75,
+      "apta": 76,
       "no-apta": 2,
       "gestionada-consejeria": 2
     },

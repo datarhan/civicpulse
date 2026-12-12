@@ -21,6 +21,62 @@ export const EMPTY_FILTERS = {
   closing: 'all',
 }
 
+/**
+ * Lo que ve quien llega a /empleo: sólo las ofertas para trabajar en
+ * Riba-roja. Quien busca trabajo aquí viene a por lo de aquí; el resto de la
+ * comarca está a un clic, con el interruptor a la vista (auditoría de las dos
+ * lecturas, §20). «Limpiar filtros» vuelve al estado de llegada.
+ * @type {EmpleoFilters}
+ */
+export const DEFAULT_FILTERS = { ...EMPTY_FILTERS, ribaOnly: true }
+
+/**
+ * El estado de llegada, que depende de dos cosas:
+ *
+ *   · `todas` — la URL lo pide (`/empleo?todas=1`): el enlace «Ver todas las
+ *     ofertas» de la portada, cuyo avance no filtra por municipio, y la vuelta
+ *     desde una ficha cuando el lector había quitado el interruptor;
+ *   · que haya alguna oferta de Riba-roja. Si no hay ninguna, llegar filtrado
+ *     sería llegar a «No hay ofertas que coincidan con el filtro» sin haber
+ *     tocado nada, y sin «Limpiar filtros» que lo deshiciera.
+ *
+ * @param {any[]} items
+ * @param {boolean} todas
+ * @returns {EmpleoFilters}
+ */
+export function filtrosDeLlegada(items, todas) {
+  if (todas) return EMPTY_FILTERS
+  return (items || []).some((o) => o.inRibaRoja) ? DEFAULT_FILTERS : EMPTY_FILTERS
+}
+
+/**
+ * ¿Ha tocado el lector algún filtro? Compara con el estado de llegada, no con
+ * el vacío: si no, «Limpiar filtros» saldría siempre, nada más entrar.
+ * @param {EmpleoFilters} f
+ * @param {EmpleoFilters} [llegada]
+ */
+export function filtrosTocados(f, llegada = DEFAULT_FILTERS) {
+  return /** @type {(keyof EmpleoFilters)[]} */ (Object.keys(llegada)).some(
+    (k) => f[k] !== llegada[k],
+  )
+}
+
+/**
+ * Aplica un cambio de filtro. «Solo Riba-roja» y un municipio concreto se
+ * excluyen: con el interruptor puesto por defecto, elegir «Paterna» en el
+ * desplegable daría una lista vacía sin decir por qué. Elegir un municipio
+ * quita el interruptor, y poner el interruptor vacía el municipio.
+ * @param {EmpleoFilters} f
+ * @param {Partial<EmpleoFilters>} cambio
+ * @returns {EmpleoFilters}
+ */
+export function cambiarFiltros(f, cambio) {
+  const next = { ...f, ...cambio }
+  if (cambio.municipio) next.ribaOnly = false
+  if (cambio.ribaOnly) next.municipio = ''
+  return next
+}
+
 // Short, legible labels for the long portalemp contract-type strings.
 const CONTRACT_SHORT = {
   'CONTRATO INDEFINIDO': 'Indefinido',

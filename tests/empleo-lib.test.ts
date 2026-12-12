@@ -9,6 +9,10 @@ import {
   distinctContracts,
   offersByMunicipioGeo,
   EMPTY_FILTERS,
+  DEFAULT_FILTERS,
+  filtrosTocados,
+  filtrosDeLlegada,
+  cambiarFiltros,
   enBreveEmpleo,
   DIAS_CIERRE_PRONTO,
   ordenarOfertas,
@@ -326,5 +330,44 @@ describe('empleo/computeEmpleoStats — cobertura del gráfico de municipios', (
       NOW,
     )
     expect(s.byMunicipioCoverage).toBe(s.total)
+  })
+})
+
+describe('empleo/filtros de llegada', () => {
+  it('«Solo Riba-roja» viene puesto, y nada más', () => {
+    expect(DEFAULT_FILTERS).toEqual({ ...EMPTY_FILTERS, ribaOnly: true })
+  })
+  it('se llega filtrado sólo si hay ofertas de Riba-roja, y nunca con ?todas=1', () => {
+    expect(filtrosDeLlegada(OFFERS, false)).toEqual(DEFAULT_FILTERS)
+    expect(filtrosDeLlegada(OFFERS, true)).toEqual(EMPTY_FILTERS)
+    // Sin ninguna local, llegar filtrado sería llegar a una lista vacía.
+    const fuera = OFFERS.filter((o) => !o.inRibaRoja)
+    expect(fuera.length).toBeGreaterThan(0)
+    expect(filtrosDeLlegada(fuera, false)).toEqual(EMPTY_FILTERS)
+    expect(filtrosDeLlegada([], false)).toEqual(EMPTY_FILTERS)
+  })
+  it('se mide contra el estado por defecto que se le pase', () => {
+    expect(filtrosTocados(EMPTY_FILTERS, EMPTY_FILTERS)).toBe(false)
+    expect(filtrosTocados(EMPTY_FILTERS, DEFAULT_FILTERS)).toBe(true)
+  })
+  it('el estado de llegada no cuenta como filtro tocado', () => {
+    expect(filtrosTocados(DEFAULT_FILTERS)).toBe(false)
+    expect(filtrosTocados({ ...DEFAULT_FILTERS, ribaOnly: false })).toBe(true)
+    expect(filtrosTocados({ ...DEFAULT_FILTERS, q: 'x' })).toBe(true)
+    expect(filtrosTocados({ ...DEFAULT_FILTERS, closing: 'week' })).toBe(true)
+  })
+  it('elegir un municipio quita «Solo Riba-roja», que lo dejaría vacío', () => {
+    const f = cambiarFiltros(DEFAULT_FILTERS, { municipio: 'Paterna' })
+    expect(f.ribaOnly).toBe(false)
+    expect(f.municipio).toBe('Paterna')
+    expect(OFFERS.some((o) => matchesFilters(o, f, NOW))).toBe(true)
+  })
+  it('poner «Solo Riba-roja» vacía el municipio', () => {
+    const f = cambiarFiltros({ ...EMPTY_FILTERS, municipio: 'Paterna' }, { ribaOnly: true })
+    expect(f).toEqual(DEFAULT_FILTERS)
+  })
+  it('los demás cambios no tocan el interruptor', () => {
+    expect(cambiarFiltros(DEFAULT_FILTERS, { q: 'x' }).ribaOnly).toBe(true)
+    expect(cambiarFiltros(DEFAULT_FILTERS, { municipio: '' }).ribaOnly).toBe(true)
   })
 })

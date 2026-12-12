@@ -726,7 +726,7 @@ export const CATALOGUE = {
     // enseñaba «Cierra en 3 días» sobre «24 may 2026».
     'empleo.card.publicada': 'publicada {fecha}',
     'empleo.kpi.closing': 'Cierran ≤14 días',
-    'empleo.kpi.of': 'de',
+    'empleo.kpi.sinFiltro': '{n} sin filtro',
     'empleo.kpi.ofShown': 'de {n} mostradas',
     'empleo.kpi.vehicle': 'Piden vehículo propio',
     'empleo.card.vehiculo': 'Pide vehículo propio',
@@ -1382,11 +1382,15 @@ export const CATALOGUE = {
     'datos.tabla.conjunto': 'Conjunto',
     'datos.tabla.fila': 'Qué es una fila',
     'datos.tabla.contenido': 'Contenido',
+    'datos.tabla.periodo': 'Periodo',
+    'datos.periodo.sin': '{tramo}, sin {anios}',
+    'datos.periodo.huecos': '{tramo}, con huecos',
     'datos.tabla.fuente': 'Fuente',
     'datos.tabla.licencia': 'Licencia',
     'datos.tabla.actualizado': 'Actualizado',
     'datos.tabla.descarga': 'Descarga',
     'datos.tabla.codigo': 'Código',
+    'datos.tabla.esquema': 'Esquema',
     'datos.csv.nota':
       'El CSV, donde lo hay, trae una fila por elemento de la lista que describe «Qué es una fila»; las listas que van aparte no entran. Una celda con una lista o un objeto va como JSON, y un =, +, - o @ al principio de un texto, o tras un punto y coma o un salto de línea, lleva un apóstrofo delante, para que una hoja de cálculo no lo tome por una fórmula. Codificación UTF-8.',
     'datos.leyenda.titulo': 'Las licencias de la tabla',
@@ -1600,6 +1604,18 @@ export const CATALOGUE = {
     'quejas.plazo.desdeRegistro':
       'El plazo legal corre desde el registro, no desde que la queja se publica aquí. El camino completo, con sus límites, está en {enlace}.',
     'quejas.plazo.metodologia': 'la metodología',
+    // Por debajo de MINIMO_QUEJAS_PARA_CIFRAS (lib/quejas-minimo.js), en lugar
+    // de los cuatro contadores y los dos repartos.
+    'quejas.pocas.frase':
+      '{publicadas} y {registradas}; los contadores y las listas por tema y por barrio de esta página aparecen a partir de {min} quejas.',
+    // Cuando no se puede afirmar cuántas están registradas (lib/quejas-minimo.js).
+    'quejas.pocas.frase.sinRegistro':
+      '{publicadas}; los contadores y las listas por tema y por barrio de esta página aparecen a partir de {min} quejas.',
+    'quejas.pocas.publicadas.una': 'Hay una queja publicada',
+    'quejas.pocas.publicadas': 'Hay {n} quejas publicadas',
+    'quejas.pocas.registradas.ninguna': 'ninguna registrada todavía en el Ayuntamiento',
+    'quejas.pocas.registradas.una': 'una registrada en el Ayuntamiento',
+    'quejas.pocas.registradas': '{n} registradas en el Ayuntamiento',
     // El estado vacío: sólo se pinta con cero quejas publicadas.
     'quejas.empty.pill': 'Canal abierto · sin datos aún',
     'quejas.empty.eyebrow': 'Estado',
@@ -4621,7 +4637,7 @@ export const CATALOGUE = {
     'empleo.kpi.inRiba': 'A Riba-roja',
     'empleo.card.publicada': 'publicada {fecha}',
     'empleo.kpi.closing': 'Tanquen ≤14 dies',
-    'empleo.kpi.of': 'de',
+    'empleo.kpi.sinFiltro': '{n} sense filtre',
     'empleo.kpi.ofShown': 'de {n} mostrades',
     'empleo.kpi.vehicle': 'Demanen vehicle propi',
     'empleo.card.vehiculo': 'Demana vehicle propi',
@@ -5195,11 +5211,15 @@ export const CATALOGUE = {
     'datos.tabla.conjunto': 'Conjunt',
     'datos.tabla.fila': 'Què és una fila',
     'datos.tabla.contenido': 'Contingut',
+    'datos.tabla.periodo': 'Període',
+    'datos.periodo.sin': '{tramo}, sense {anios}',
+    'datos.periodo.huecos': '{tramo}, amb buits',
     'datos.tabla.fuente': 'Font',
     'datos.tabla.licencia': 'Llicència',
     'datos.tabla.actualizado': 'Actualitzat',
     'datos.tabla.descarga': 'Descàrrega',
     'datos.tabla.codigo': 'Codi',
+    'datos.tabla.esquema': 'Esquema',
     'datos.csv.nota':
       'El CSV, on n’hi ha, porta una fila per element de la llista que descriu «Què és una fila»; les llistes que van a banda no hi entren. Una cel·la amb una llista o un objecte va com a JSON, i un =, +, - o @ al principi d’un text, o després d’un punt i coma o un salt de línia, porta un apòstrof davant, perquè un full de càlcul no el prenga per una fórmula. Codificació UTF-8.',
     'datos.leyenda.titulo': 'Les llicències de la taula',
@@ -5406,6 +5426,15 @@ export const CATALOGUE = {
     'quejas.plazo.desdeRegistro':
       'El termini legal corre des del registre, no des que la queixa es publica ací. El camí complet, amb els seus límits, està en {enlace}.',
     'quejas.plazo.metodologia': 'la metodologia',
+    'quejas.pocas.frase':
+      '{publicadas} i {registradas}; els comptadors i les llistes per tema i per barri d’aquesta pàgina apareixen a partir de {min} queixes.',
+    'quejas.pocas.frase.sinRegistro':
+      '{publicadas}; els comptadors i les llistes per tema i per barri d’aquesta pàgina apareixen a partir de {min} queixes.',
+    'quejas.pocas.publicadas.una': 'Hi ha una queixa publicada',
+    'quejas.pocas.publicadas': 'Hi ha {n} queixes publicades',
+    'quejas.pocas.registradas.ninguna': 'cap registrada encara a l’Ajuntament',
+    'quejas.pocas.registradas.una': 'una registrada a l’Ajuntament',
+    'quejas.pocas.registradas': '{n} registrades a l’Ajuntament',
     // El estado vacío: sólo se pinta con cero quejas publicadas.
     'quejas.empty.pill': 'Canal obert · encara sense dades',
     'quejas.empty.eyebrow': 'Estat',

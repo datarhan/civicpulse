@@ -1,18 +1,48 @@
 {
-  "generatedAt": "2026-12-09T18:20:13.838Z",
+  "generatedAt": "2026-12-11T21:18:45.101Z",
   "source": {
     "name": "Boletín Oficial de la Provincia de València",
     "home": "https://bop.dival.es/bop/",
     "note": "Last 30 days · anuncios del Ayuntamiento de Riba-roja de Túria"
   },
   "stats": {
-    "total": 6,
+    "total": 9,
     "daysCovered": 21,
     "daysRequested": 30,
     "fetchFailures": 0,
-    "latestDate": "2026-12-03"
+    "latestDate": "2026-12-11"
   },
   "anuncios": [
+    {
+      "id": "0c361a845d0e",
+      "regNumber": "2026/15023",
+      "title": "Anuncio del Ayuntamiento de Riba-roja de Túria sobre el nombramiento de personal eventual",
+      "entity": "Ayuntamiento de Riba-roja de Túria",
+      "date": "2026-12-11",
+      "bulletinDate": "11/12/2026",
+      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F15023",
+      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=11%2F12%2F2026"
+    },
+    {
+      "id": "eeb84a279a23",
+      "regNumber": "2026/15033",
+      "title": "sobre la aprobación de las bases específicas reguladoras y la convocatoria del proceso selectivo para constituir, mediante el sistema de concurso-oposición, bolsas de trabajo para el nombramiento de personal funcionario interino de profesor/a de música del Conservatorio Profesional Municipal de Música",
+      "entity": "Ayuntamiento de Riba-roja de Túria",
+      "date": "2026-12-11",
+      "bulletinDate": "11/12/2026",
+      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F15033",
+      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=11%2F12%2F2026"
+    },
+    {
+      "id": "618bde7c7f53",
+      "regNumber": "2026/15038",
+      "title": "sobre la aprobación de las bases reguladoras del procedimiento para la provisión en propiedad, por el turno de promoción interna vertical y mediante el sistema de concurso-oposición, de una plaza de coordinador/a del Área de Promoción Económica, subgrupo A1",
+      "entity": "Ayuntamiento de Riba-roja de Túria",
+      "date": "2026-12-11",
+      "bulletinDate": "11/12/2026",
+      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F15038",
+      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=11%2F12%2F2026"
+    },
     {
       "id": "d33ef7a5751f",
       "regNumber": "2026/15055",
