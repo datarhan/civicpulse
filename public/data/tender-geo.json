@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-11T21:27:39.715Z",
+  "generatedAt": "2026-12-12T20:13:28.352Z",
   "source": {
-    "tenders": "2026-12-11T21:17:55.640Z",
+    "tenders": "2026-12-12T20:00:52.305Z",
     "geo": "2026-12-10T20:08:14.428Z"
   },
   "universe": {
-    "totalContracts": 710,
-    "totalAmount": 126507685.77999994,
+    "totalContracts": 712,
+    "totalAmount": 126820684.77999994,
     "locatedContracts": 40,
     "locatedAmount": 3469216.14,
     "situatedContracts": 116,
@@ -18,7 +18,7 @@
     "dateMin": "2018-01-18",
     "dateMax": "2026-05-27",
     "totalDateMin": "2017-07-03",
-    "totalDateMax": "2026-12-02"
+    "totalDateMax": "2026-12-10"
   },
   "zones": [
     {
@@ -1048,90 +1048,6 @@
       }
     },
     {
-      "id": "4558191#6852922",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 628279.07,
-      "amountKind": "final",
-      "date": "2024-12-26",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.54713,
-        -0.56558
-      ],
-      "place": {
-        "kind": "poi",
-        "name": "Barranc dels Moros",
-        "matchedText": "Barranc dels Moros",
-        "sourceId": "barranc-dels-moros"
-      },
-      "parentTitle": "Obras Adecuación del Barranc dels Moros como itinerario turístico y peatonal (Fase I) de Riba-roja de Túria dividido en dos lotes, en el marco del Plan de Recuperación, Transformación y Resiliencia-  Financiado por la  Unión Europea, Next Generation”"
-    },
-    {
-      "id": "4558191#6852924",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 117218.47,
-      "amountKind": "final",
-      "date": "2024-12-26",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.54713,
-        -0.56558
-      ],
-      "place": {
-        "kind": "poi",
-        "name": "Barranc dels Moros",
-        "matchedText": "Barranc dels Moros",
-        "sourceId": "barranc-dels-moros"
-      },
-      "parentTitle": "Obras Adecuación del Barranc dels Moros como itinerario turístico y peatonal (Fase I) de Riba-roja de Túria dividido en dos lotes, en el marco del Plan de Recuperación, Transformación y Resiliencia-  Financiado por la  Unión Europea, Next Generation”"
-    },
-    {
-      "id": "4598648",
-      "zones": [
-        "urbanitzacio-els-pous",
-        "l-oliveral"
-      ],
-      "matchedAlias": {
-        "urbanitzacio-els-pous": "els pous",
-        "l-oliveral": "oliveral"
-      },
-      "dana": true,
-      "amount": 5705.94,
-      "amountKind": "final",
-      "date": "2025-01-15",
-      "contractType": "services",
-      "categoryTitle": "environment",
-      "point": null,
-      "place": null
-    },
-    {
-      "id": "101026",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 28913,
-      "amountKind": "final",
-      "date": "2018-10-04",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5450334,
-        -0.5654298
-      ],
-      "place": {
-        "kind": "street",
-        "name": "Carrer de Velázquez",
-        "matchedText": "Carrer de Velázquez",
-        "sourceId": "carrer-de-velazquez"
-      }
-    },
-    {
       "id": "4440554",
       "zones": [],
       "matchedAlias": {},
@@ -1171,31 +1087,6 @@
         "name": "Carrer de Garelli i Pastor",
         "matchedText": "Carrer de Garelli i Pastor",
         "sourceId": "carrer-de-garelli-i-pastor"
-      }
-    },
-    {
-      "id": "695744",
-      "zones": [
-        "el-molinet"
-      ],
-      "matchedAlias": {
-        "el-molinet": "molinet"
-      },
-      "dana": false,
-      "amount": 10807.16,
-      "amountKind": "final",
-      "date": "2019-08-05",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5544196,
-        -0.5510476
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "el Molinet",
-        "matchedText": "el Molinet",
-        "sourceId": "el-molinet"
       }
     },
     {
@@ -1283,6 +1174,27 @@
       }
     },
     {
+      "id": "101026",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 28913,
+      "amountKind": "final",
+      "date": "2018-10-04",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5450334,
+        -0.5654298
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carrer de Velázquez",
+        "matchedText": "Carrer de Velázquez",
+        "sourceId": "carrer-de-velazquez"
+      }
+    },
+    {
       "id": "2520342",
       "zones": [],
       "matchedAlias": {},
@@ -1301,6 +1213,31 @@
         "name": "Centre Social",
         "matchedText": "Centre Social",
         "sourceId": "way-662835745"
+      }
+    },
+    {
+      "id": "695744",
+      "zones": [
+        "el-molinet"
+      ],
+      "matchedAlias": {
+        "el-molinet": "molinet"
+      },
+      "dana": false,
+      "amount": 10807.16,
+      "amountKind": "final",
+      "date": "2019-08-05",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.5544196,
+        -0.5510476
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "el Molinet",
+        "matchedText": "el Molinet",
+        "sourceId": "el-molinet"
       }
     },
     {
@@ -1348,6 +1285,69 @@
         "matchedText": "Ajuntament de Riba-roja de Túria",
         "sourceId": "node-5809597354"
       }
+    },
+    {
+      "id": "4558191#6852924",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 117218.47,
+      "amountKind": "final",
+      "date": "2024-12-26",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.54713,
+        -0.56558
+      ],
+      "place": {
+        "kind": "poi",
+        "name": "Barranc dels Moros",
+        "matchedText": "Barranc dels Moros",
+        "sourceId": "barranc-dels-moros"
+      },
+      "parentTitle": "Obras Adecuación del Barranc dels Moros como itinerario turístico y peatonal (Fase I) de Riba-roja de Túria dividido en dos lotes, en el marco del Plan de Recuperación, Transformación y Resiliencia-  Financiado por la  Unión Europea, Next Generation”"
+    },
+    {
+      "id": "4598648",
+      "zones": [
+        "urbanitzacio-els-pous",
+        "l-oliveral"
+      ],
+      "matchedAlias": {
+        "urbanitzacio-els-pous": "els pous",
+        "l-oliveral": "oliveral"
+      },
+      "dana": true,
+      "amount": 5705.94,
+      "amountKind": "final",
+      "date": "2025-01-15",
+      "contractType": "services",
+      "categoryTitle": "environment",
+      "point": null,
+      "place": null
+    },
+    {
+      "id": "4558191#6852922",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 628279.07,
+      "amountKind": "final",
+      "date": "2024-12-26",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.54713,
+        -0.56558
+      ],
+      "place": {
+        "kind": "poi",
+        "name": "Barranc dels Moros",
+        "matchedText": "Barranc dels Moros",
+        "sourceId": "barranc-dels-moros"
+      },
+      "parentTitle": "Obras Adecuación del Barranc dels Moros como itinerario turístico y peatonal (Fase I) de Riba-roja de Túria dividido en dos lotes, en el marco del Plan de Recuperación, Transformación y Resiliencia-  Financiado por la  Unión Europea, Next Generation”"
     },
     {
       "id": "306141",
@@ -1962,27 +1962,6 @@
       }
     },
     {
-      "id": "1562430",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 24470.55,
-      "amountKind": "final",
-      "date": "2021-12-13",
-      "contractType": "supplies",
-      "categoryTitle": "security",
-      "point": [
-        39.47822,
-        -0.58302
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Polígono Industrial Masía Baló",
-        "matchedText": "Polígono Industrial Masía Baló",
-        "sourceId": "poligon-industrial-masia-balo"
-      }
-    },
-    {
       "id": "7482558",
       "zones": [
         "urbanitzacio-els-pous"
@@ -2005,6 +1984,27 @@
         "name": "Urbanització Els Pous",
         "matchedText": "Urbanització Els Pous",
         "sourceId": "urbanitzacio-els-pous"
+      }
+    },
+    {
+      "id": "1562430",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 24470.55,
+      "amountKind": "final",
+      "date": "2021-12-13",
+      "contractType": "supplies",
+      "categoryTitle": "security",
+      "point": [
+        39.47822,
+        -0.58302
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Polígono Industrial Masía Baló",
+        "matchedText": "Polígono Industrial Masía Baló",
+        "sourceId": "poligon-industrial-masia-balo"
       }
     },
     {
@@ -2907,6 +2907,27 @@
       }
     },
     {
+      "id": "1561776",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 37602.98,
+      "amountKind": "final",
+      "date": "2021-11-10",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5460249,
+        -0.5806981
+      ],
+      "place": {
+        "kind": "poi",
+        "name": "Polideportivo",
+        "matchedText": "Polideportivo",
+        "sourceId": "way-39586076"
+      }
+    },
+    {
       "id": "77637",
       "zones": [
         "urbanitzacio-entretarongers"
@@ -3046,27 +3067,6 @@
         "name": "Urbanització La Reva",
         "matchedText": "Urbanització La Reva",
         "sourceId": "urbanitzacio-la-reva"
-      }
-    },
-    {
-      "id": "1561776",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 37602.98,
-      "amountKind": "final",
-      "date": "2021-11-10",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5460249,
-        -0.5806981
-      ],
-      "place": {
-        "kind": "poi",
-        "name": "Polideportivo",
-        "matchedText": "Polideportivo",
-        "sourceId": "way-39586076"
       }
     },
     {
@@ -3593,11 +3593,11 @@
     }
   ],
   "builtFrom": {
-    "civic-poi.json": "7de8221e3251",
+    "civic-poi.json": "ee5f6d5b3257",
     "gazetteer-supplement.json": "b3013a1e0efe",
     "geo.json": "b0a23939bb02",
     "place-overrides.json": "5878849f1684",
-    "streets.json": "65c500dba1c6",
-    "tenders.json": "56e0497a144c"
+    "streets.json": "d5c584a553ed",
+    "tenders.json": "076df67c5eac"
   }
 }

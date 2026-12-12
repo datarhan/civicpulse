@@ -1,36 +1,15 @@
 {
-  "generatedAt": "2026-12-12T19:11:15.521Z",
+  "generatedAt": "2026-12-12T20:13:31.215Z",
   "source": "queja-contract-relations engine v1 (deterministic)",
   "stats": {
     "frozen": false,
     "quejasScanned": 1,
-    "contractsScanned": 715,
+    "contractsScanned": 717,
     "tierA": 3,
-    "tierB": 33,
+    "tierB": 34,
     "reason": null
   },
   "links": [
-    {
-      "quejaId": "Q-KJY6XSVG",
-      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iEEx8MGWc%2BKdkQsA7ROvsg%3D%3D",
-      "tenderId": "4889055#11125659",
-      "tenderTitle": "Servicio de auditoría externa de Carta de Servicios municipal, con el fin de verificar el cumplimiento de los requisitos establecidos en la Norma UNE 93200:2008, evaluar la eficacia de los compromisos asumidos y obtener o renovar la correspondiente certificación de calidad. Servicios de arquitectura e ingeniería, consultoría y asistencia técnica.(Ctto127/2026-SDA 1/2025).",
-      "tenderAwardDate": "2026-12-01",
-      "tenderAmount": 2400,
-      "via": "deterministic",
-      "signals": {
-        "department": {
-          "slug": "urbanismo"
-        },
-        "temporal": {
-          "monthsAfter": 5.0516604938271605
-        }
-      },
-      "tier": "B",
-      "score": 0.55,
-      "relationLabel": "misma materia y fechas próximas",
-      "requiresHumanApproval": true
-    },
     {
       "quejaId": "Q-KJY6XSVG",
       "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8p%2Fwsq%2B3XH9eKgd8LfVV9g%3D%3D",
@@ -244,48 +223,6 @@
       "score": 0.85,
       "relationLabel": "misma zona y materia",
       "requiresHumanApproval": false
-    },
-    {
-      "quejaId": "Q-KJY6XSVG",
-      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eJtaf6IFJQyP66GS%2BONYvQ%3D%3D",
-      "tenderId": "5190772#10469513",
-      "tenderTitle": "Lote 1 - Kits indiciarios para análisis indiciarios de drogas en saliva a conductores",
-      "tenderAwardDate": "2026-12-02",
-      "tenderAmount": 7000,
-      "via": "deterministic",
-      "signals": {
-        "department": {
-          "slug": "urbanismo"
-        },
-        "temporal": {
-          "monthsAfter": 5.084993827160494
-        }
-      },
-      "tier": "B",
-      "score": 0.55,
-      "relationLabel": "misma materia y fechas próximas",
-      "requiresHumanApproval": true
-    },
-    {
-      "quejaId": "Q-KJY6XSVG",
-      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eJtaf6IFJQyP66GS%2BONYvQ%3D%3D",
-      "tenderId": "5190772#10469514",
-      "tenderTitle": "Lote 2 - Servicio de laboratorio para el análisis de drogas en muestras de fluido oral",
-      "tenderAwardDate": "2026-12-02",
-      "tenderAmount": 6960,
-      "via": "deterministic",
-      "signals": {
-        "department": {
-          "slug": "urbanismo"
-        },
-        "temporal": {
-          "monthsAfter": 5.084993827160494
-        }
-      },
-      "tier": "B",
-      "score": 0.55,
-      "relationLabel": "misma materia y fechas próximas",
-      "requiresHumanApproval": true
     },
     {
       "quejaId": "Q-KJY6XSVG",
@@ -605,6 +542,90 @@
     },
     {
       "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eJtaf6IFJQyP66GS%2BONYvQ%3D%3D",
+      "tenderId": "5190772#10469513",
+      "tenderTitle": "Lote 1 - Kits indiciarios para análisis indiciarios de drogas en saliva a conductores",
+      "tenderAwardDate": "2026-12-02",
+      "tenderAmount": 7000,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.084993827160494
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=eJtaf6IFJQyP66GS%2BONYvQ%3D%3D",
+      "tenderId": "5190772#10469514",
+      "tenderTitle": "Lote 2 - Servicio de laboratorio para el análisis de drogas en muestras de fluido oral",
+      "tenderAwardDate": "2026-12-02",
+      "tenderAmount": 6960,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.084993827160494
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iEEx8MGWc%2BKdkQsA7ROvsg%3D%3D",
+      "tenderId": "4889055#11125659",
+      "tenderTitle": "Servicio de auditoría externa de Carta de Servicios municipal, con el fin de verificar el cumplimiento de los requisitos establecidos en la Norma UNE 93200:2008, evaluar la eficacia de los compromisos asumidos y obtener o renovar la correspondiente certificación de calidad. Servicios de arquitectura e ingeniería, consultoría y asistencia técnica.(Ctto127/2026-SDA 1/2025).",
+      "tenderAwardDate": "2026-12-01",
+      "tenderAmount": 2400,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.0516604938271605
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nungG1kyVg8mMOlAXxDEjw%3D%3D",
+      "tenderId": "4889055#11166321",
+      "tenderTitle": "Contratación del servicio de dirección de obra en el proyecto de Reforma y ampliación parcial del edificio La Mallà de Riba-roja de Turia, contrato derivado del SDA de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales.",
+      "tenderAwardDate": "2026-12-10",
+      "tenderAmount": 3999,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.35166049382716
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
       "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=aP7J6457f7Nt5r0ngvMetA%3D%3D",
       "tenderId": "4889055#10390635",
       "tenderTitle": "71000000-Servicios de arquitectura, construcción, ingeniería e inspección.",
@@ -776,7 +797,7 @@
   "builtFrom": {
     "promises.json": "67c2a973c6b9",
     "quejas.json": "fb3286235f09",
-    "tender-geo.json": "fb3dfb74e4f1",
-    "tenders.json": "56e0497a144c"
+    "tender-geo.json": "5dfa68b1717f",
+    "tenders.json": "076df67c5eac"
   }
 }
