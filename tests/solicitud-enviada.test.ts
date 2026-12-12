@@ -1026,8 +1026,10 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
     for (const e of d.solicitudes.items.filter((x) => x.ampliada)) {
       const a = e.ampliada!
       expect(a.fecha >= e.enviadaEl, `${e.organismo}: ampliada antes de enviarse`).toBe(true)
+      // Sin la respuesta, que llegó después: la de Hacienda (2026015108) se amplió
+      // el 13-11 y se resolvió el 10-12, y aquí se mira el reloj del día que amplió.
       expect(
-        estadoDeEnvio({ ...e, ampliada: undefined }, a.fecha),
+        estadoDeEnvio({ ...e, ampliada: undefined, respuesta: null }, a.fecha),
         `${e.organismo}: la ampliación del ${a.fecha} llegó con el primer mes vencido`,
       ).toBe('en-plazo')
       expect(
