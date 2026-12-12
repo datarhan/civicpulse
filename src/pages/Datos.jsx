@@ -499,7 +499,7 @@ function DatasetsCatalog() {
       name: 'Empleo público (procesos selectivos)',
       rows: procesos?.procesos ? cuenta(procesos.procesos.length, 'proceso', 'procesos') : '—',
       updated: formatDate(procesos?.generatedAt),
-      source: 'ribarroja.es · scraper',
+      source: 'ribarroja.es · BOE · BOP València · scraper',
       path: '/data/procesos-selectivos.json',
       fmt: ['json'],
     },

@@ -549,7 +549,9 @@ overwrites it. Change the bot's SQLite instead.
 
 - **Pipeline** — `procesos-selectivos.ts` → `procesos-selectivos.json`
 - **Source** — ribarroja.es procesos-selectivos list; for each link the list
-  cuts with «…», that process's own page (`og:title`)
+  cuts with «…», that process's own page (`og:title`). The application windows
+  come from the BOE and the BOP de València (below; the BOP is read from the copy
+  the portal links), and both credits say so
 - **Surfaces** — `/empleo-publico`
 - **Gate** — an empty list is never written (`exigeProcesos`), so a markup
   change keeps the prior snapshot instead of publishing «no hay procesos». Only
