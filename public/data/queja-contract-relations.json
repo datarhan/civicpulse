@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T18:44:07.044Z",
+  "generatedAt": "2026-12-13T19:39:16.094Z",
   "source": "queja-contract-relations engine v1 (deterministic)",
   "stats": {
     "frozen": false,
@@ -797,7 +797,7 @@
   "builtFrom": {
     "promises.json": "67c2a973c6b9",
     "quejas.json": "facfe00a79be",
-    "tender-geo.json": "5dfa68b1717f",
-    "tenders.json": "076df67c5eac"
+    "tender-geo.json": "63fc0a0b1636",
+    "tenders.json": "23c328d6747d"
   }
 }

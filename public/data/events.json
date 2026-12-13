@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-12T20:01:54.207Z",
+  "generatedAt": "2026-12-13T19:26:36.303Z",
   "source": {
     "url": "https://www.ribarroja.es/es/eventos/rss.xml",
     "platform": "Drupal RSS (oficial)"
   },
   "stats": {
     "total": 50,
-    "upcoming": 21,
-    "nextDate": "2026-12-13T08:00:00.000Z"
+    "upcoming": 20,
+    "nextDate": "2026-12-28T08:30:00.000Z"
   },
   "events": [
     {

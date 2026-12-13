@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T20:04:41.666Z",
+  "generatedAt": "2026-12-13T19:30:42.563Z",
   "source": {
     "platform": "OSM Overpass API",
     "endpoint": "https://overpass-api.de/api/interpreter",
@@ -442,8 +442,8 @@
       "slug": "cami-de-la-cova-del-moreno",
       "kind": "camino",
       "point": [
-        39.5217353,
-        -0.5610226
+        39.5216608,
+        -0.5610039
       ]
     },
     {
