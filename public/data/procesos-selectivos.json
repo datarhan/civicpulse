@@ -1,36 +1,41 @@
 {
-  "generatedAt": "2026-12-12T20:11:57.673Z",
+  "generatedAt": "2026-12-13T08:52:59.946Z",
   "source": "https://www.ribarroja.es/es/noticia/publicaciones-procesos-selectivos",
   "titulos": {
     "enteros": 8,
     "cortados": 10,
-    "completados": 10,
-    "reutilizados": 0,
+    "completados": 9,
+    "reutilizados": 1,
     "sinCompletar": []
   },
   "plazos": {
-    "conPlazo": 6,
-    "sinCalendario": 4,
+    "conPlazo": 4,
+    "sinCalendario": 3,
     "sinPlazo": {
-      "sin-anuncio": 9,
+      "sin-anuncio": 8,
       "sin-regla": 0,
-      "ambiguo": 2,
-      "varios-plazos": 1
+      "ambiguo": 0,
+      "varios-plazos": 0
     },
-    "sinLeer": 0,
-    "reutilizados": 0,
-    "paginasFallidas": [],
+    "sinLeer": 6,
+    "reutilizados": 2,
+    "paginasFallidas": [
+      {
+        "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/bases_proceso_de_seleccion_concurso_oposicion_constituir_bolsas_de_trabajo_de_profesor_a_de_musica_de_diferentes_especialidades/contenidos/5561600/8777914",
+        "motivo": "The operation was aborted due to timeout"
+      }
+    ],
     "pdfs": {
       "enlazados": 92,
       "leidos": 92,
-      "deCache": 0,
+      "deCache": 92,
       "fallidos": []
     },
     "boe": {
-      "pedidos": 4,
+      "pedidos": 5,
       "leidos": 4,
-      "deCache": 0,
-      "sinSumario": 0,
+      "deCache": 2,
+      "sinSumario": 1,
       "fallidos": 0,
       "nuevos": 0,
       "releidos": 16,
@@ -273,7 +278,7 @@
   ],
   "boe": {
     "recorridoDesde": "2022-10-01",
-    "recorridoHasta": "2026-12-12",
+    "recorridoHasta": "2026-12-13",
     "diasFallidos": [],
     "anuncios": [
       {
