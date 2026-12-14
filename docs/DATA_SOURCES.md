@@ -572,7 +572,10 @@ overwrites it. Change the bot's SQLite instead.
   BOE announcement goes to a process only when that process's documents cite
   the same bases BOP (number and date) and no other process does; a BOP
   announcement only when the page links it and its rule runs from the BOP
-  itself. Anything ambiguous is `null` — the page says «no hemos localizado su
+  itself. A page document that reopens the window (`leeReapertura`) gives
+  `null` with the reason `reabierto` and a link to that document, not the old
+  dates — unless that PDF could not be read that day, when the previous
+  snapshot's window stands until it can (`prestaAnterior`); a page with several windows stays `varios-plazos`. Anything ambiguous is `null` — the page says «no hemos localizado su
   plazo». Open/closed is computed at reading time. `TECHO_SIN_REGLA` fails the
   run if too many announcements read without a rule. First run or a gap:
   `npm run scrape:procesos-selectivos -- --boe-desde AAAA-MM-DD`

@@ -9,15 +9,16 @@ import { apostrofa, estadoDelPlazo } from '../../lib/empleo-publico'
  * del que sale; sin calendario del año, el primer día y las dos cotas entre las
  * que cae el último, sin elegir uno; sin plazo, por qué (`motivo`): no
  * localizado no es lo mismo que no publicado, y un plazo que no damos porque
- * dos procesos comparten boletín no es uno que no encontramos. El estado
+ * dos procesos comparten boletín no es uno que no encontramos. Si el plazo se
+ * reabrió, se enlaza el documento que lo hizo. El estado
  * (abierto, cerrado…) lo pone `hoy`, el día de la lectura, y nombra el plazo de
  * SOLICITUDES: un plazo cerrado no es un proceso terminado, y la sección lo dice
  * antes de la lista.
  *
- * @param {{ plazo: any, motivo?: string | null, hoy: string, de: string }} props
+ * @param {{ plazo: any, motivo?: string | null, reapertura?: { url: string } | null, hoy: string, de: string }} props
  *   `de`: la URL del proceso; `motivo`: el de la instantánea cuando no hay plazo.
  */
-export default function PlazoSolicitudes({ plazo, motivo = null, hoy, de }) {
+export default function PlazoSolicitudes({ plazo, motivo = null, reapertura = null, hoy, de }) {
   const { locale, t } = useLocale()
   const fecha = (iso) => fmtDateHuman(iso, locale)
   // En valenciano, «del 1 de juny» es «de l’1 de juny» (y el 11, igual).
@@ -25,6 +26,7 @@ export default function PlazoSolicitudes({ plazo, motivo = null, hoy, de }) {
   const pie = { margin: '6px 0 0', fontSize: 'var(--fs-meta)', color: 'var(--ink70)' }
 
   if (!plazo) {
+    const documento = motivo === 'reabierto' ? safeHref(reapertura?.url) : null
     return (
       <p
         data-plazo="no-localizado"
@@ -40,7 +42,23 @@ export default function PlazoSolicitudes({ plazo, motivo = null, hoy, de }) {
               ? t('empleoPublico.plazo.sinRegla')
               : motivo === 'sin-leer'
                 ? t('empleoPublico.plazo.sinLeer')
-                : t('empleoPublico.plazo.noLocalizado')}
+                : motivo === 'reabierto'
+                  ? t('empleoPublico.plazo.reabierto')
+                  : t('empleoPublico.plazo.noLocalizado')}
+        {documento && (
+          <>
+            {' '}
+            <a
+              href={documento}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: 'var(--civic)' }}
+            >
+              {t('empleoPublico.plazo.reabiertoDocumento')}
+            </a>
+            .
+          </>
+        )}
       </p>
     )
   }

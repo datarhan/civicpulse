@@ -121,6 +121,25 @@ test.describe('Empleo público (/empleo-publico)', () => {
     }
   })
 
+  // Las bolsas ya formadas, enlazadas y no raspadas: vigente no es abierta. Y un
+  // plazo reabierto enlaza el documento que lo reabre, sin fechas.
+  test('enlaza las bolsas vigentes, y un plazo reabierto enlaza su documento', async ({ page }) => {
+    const { procesos } = JSON.parse(readFileSync('public/data/procesos-selectivos.json', 'utf8'))
+    await page.goto('/empleo-publico', { waitUntil: 'domcontentloaded' })
+    const linea = page.locator('[data-tipo-proceso="bolsa"] [data-bolsas-vigentes]')
+    await expect(linea).toContainText('no quiere decir que admita solicitudes', { timeout: 8000 })
+    await expect(linea.locator('a')).toHaveAttribute('href', /bolsas_de_trabajo_vigentes$/)
+    const reabiertos = procesos.filter(
+      (p: { motivoSinPlazo?: string }) => p.motivoSinPlazo === 'reabierto',
+    )
+    await expect(page.locator('[data-motivo="reabierto"]')).toHaveCount(reabiertos.length)
+    for (const p of reabiertos) {
+      const ficha = page.locator(`[data-plazo-de="${p.url}"]`)
+      await expect(ficha.locator('a')).toHaveAttribute('href', p.reapertura.url)
+      await expect(ficha).not.toContainText(/\d{4}/)
+    }
+  })
+
   test('el destino del glosario existe y aterriza en la sección', async ({ page }) => {
     await page.goto('/empleo-publico#como-se-entra', { waitUntil: 'domcontentloaded' })
     await expect(page.locator('#como-se-entra')).toBeInViewport({ timeout: 8000 })
