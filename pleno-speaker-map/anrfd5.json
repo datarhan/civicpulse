@@ -1,0 +1,5289 @@
+{
+  "plenoId": "anrfd5",
+  "generatedAt": "2026-12-14T10:24:05.486Z",
+  "model": "gemini-3.5-flash",
+  "promptVersion": "speaker-map-v2",
+  "chunkSeconds": 600,
+  "segments": [
+    {
+      "start": 0,
+      "end": 1.1,
+      "speaker": "c00/SPEAKER_01",
+      "text": "[inaudible]"
+    },
+    {
+      "start": 1.1,
+      "end": 2.8,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Que pase a la votación."
+    },
+    {
+      "start": 2.8,
+      "end": 6.3,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Votos a favor del punto número catorce."
+    },
+    {
+      "start": 6.3,
+      "end": 12.3,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Votos a favor unanimidad. Pues aprobamos el punto catorce por unanimidad."
+    },
+    {
+      "start": 12.3,
+      "end": 19.3,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Pasamos al punto número quince, propuesta de la concejalía de Hacienda en relación con la modula... modificación de crédito diez barra dos mil veintitrés."
+    },
+    {
+      "start": 19.3,
+      "end": 20.3,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Señora secretaria."
+    },
+    {
+      "start": 20.3,
+      "end": 29.4,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Por parte de la Comisión Informativa General y Permanente en sesión celebrada el dieciocho de septiembre del dos mil veintitrés se dictaminó el siguiente acuerdo."
+    },
+    {
+      "start": 29.4,
+      "end": 33.7,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Primero, aprobar inicialmente el expediente de modificación de créditos número diez de dos mil veintitrés."
+    },
+    {
+      "start": 33.7,
+      "end": 45.4,
+      "speaker": "c00/SPEAKER_01",
+      "text": "Segundo, exponer este expediente al público mediante anuncio insertado en el Boletín Oficial de la Provincia por el término de quince días a efectos de que los interesados puedan examinar la reclamación y presentar reclamaciones ante el pleno."
+    },
+    {
+      "start": 45.4,
+      "end": 58.2,
+      "speaker": "c00/SPEAKER_01",
+      "text": "El expediente se considerará definitivamente aprobado si durante el citado plazo no se hubieren presentado reclamaciones. En caso contrario, el pleno dispondrá de un plazo de un mes para resolverlas. Y tercero, autorizar a la alcaldía para el firmado de cuantos documentos sean precisos."
+    },
+    {
+      "start": 58.2,
+      "end": 60.1,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Muy bien. Muchas gracias, señora secretaria."
+    },
+    {
+      "start": 60.1,
+      "end": 62.7,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Señor concejal de Hacienda, tiene usted la palabra."
+    },
+    {
+      "start": 62.7,
+      "end": 63.8,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Gracias, presidente."
+    },
+    {
+      "start": 63.8,
+      "end": 65.5,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Buenas tardes a todos y a todas."
+    },
+    {
+      "start": 65.5,
+      "end": 80.5,
+      "speaker": "c00/SPEAKER_02",
+      "text": "El objeto del de la presente propuesta de modificación presupuestaria tiene como finalidad la dotación de las diferentes aplicaciones presupuestarias existentes o la creación de nuevas aplicaciones para el desarrollo de proyectos y para las actividades del municipio de Riba-roja."
+    },
+    {
+      "start": 80.5,
+      "end": 90.7,
+      "speaker": "c00/SPEAKER_02",
+      "text": "El volumen total de la modificación presupuestaria de créditos número diez es de un millón cuatrocientos setenta y siete mil ochocientos noventa y siete con sesenta y dos euros."
+    },
+    {
+      "start": 90.7,
+      "end": 98.6,
+      "speaker": "c00/SPEAKER_02",
+      "text": "En lo relativo a la mayor cuantía del gasto cabe reseñar por su repercusión y por su necesidad e importe de menor a mayor importe:"
+    },
+    {
+      "start": 98.6,
+      "end": 106.9,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Gastos de señalización de tráfico para la colocación de un nuevo radar pedagógico en la Avenida del Turia con una inversión de nueve mil trescientos doce euros."
+    },
+    {
+      "start": 106.9,
+      "end": 119.8,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Trabajos de reparación de los daños sufridos en el colector de pluviales de la Calle Algezars y el tramo comprendido entre la Calle Bodeguetes y la Avenida Salvador Giner por un importe de once mil ochocientos cincuenta y ocho con noventa euros."
+    },
+    {
+      "start": 119.8,
+      "end": 131.2,
+      "speaker": "c00/SPEAKER_02",
+      "text": "También para realizar las actuaciones para el programa municipal de esterilización de gatos de la colonia y compra de alimento para las mismas por un importe de doce mil seiscientos cuarenta y seis con noventa y seis euros."
+    },
+    {
+      "start": 131.2,
+      "end": 145.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Modificación presupuestaria para hacer frente a la contratación de la obra de sustitución de césped sintético en el campo de fútbol de tres de tres mil quinientos sesenta y siete con sesenta y cuatro metros cuadrados por un importe de veinticinco mil quinientos veintisiete con cuarenta y cuatro euros."
+    },
+    {
+      "start": 145.4,
+      "end": 158.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Modificación presupuestaria para hacer frente a la indemnización por expropiación según acuerdo de la Junta de Gobierno Local de veintiuno de noviembre de dos mil veintidós de terrenos del sector industrial Oliveral por importe de treinta y nueve mil veintidós con noventa y tres euros."
+    },
+    {
+      "start": 158.4,
+      "end": 171.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Dotación presupuestaria para la reparación de imprevistos producidos en las vías públicas y caminos del término municipal por importe de cuarenta mil euros. Al cual también hay que sumar los imprevistos que han habido durante la DANA sufrida el pasado mes de septiembre."
+    },
+    {
+      "start": 171.4,
+      "end": 184.2,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Modificación presupuestaria para hacer frente a la contratación de la obra de sustitución del pavimento sintético de caucho en las zonas de parque de juegos infantiles en varias ubicaciones por importe de cuarenta y cuatro mil trescientos cincuenta y seis con cincuenta y tres euros."
+    },
+    {
+      "start": 184.2,
+      "end": 197.8,
+      "speaker": "c00/SPEAKER_02",
+      "text": "La obra consistía o consiste en la actuación de los parques infantiles de la Plaza de la Paz de trescientos setenta y cinco metros cuadrados, en el parque infantil del Sector Diecisiete de trescientos seis metros cuadrados y en el Parque de Maldonado de ciento veintidós metros cuadrados."
+    },
+    {
+      "start": 197.8,
+      "end": 209.6,
+      "speaker": "c00/SPEAKER_02",
+      "text": "En el caso del Parque Maldonado se han aprovechado las obras de remodelación de este parque del proyecto de la propuesta número noventa y ocho de los presupuestos participativos de dos mil veintidós con una dotación inicial de cincuenta mil euros."
+    },
+    {
+      "start": 209.6,
+      "end": 217.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Trabajo de conservación y mantenimiento del alumbrado público y semáforos, el alumbrado de los caminos del término municipal con un importe de cincuenta mil euros."
+    },
+    {
+      "start": 217.4,
+      "end": 228.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Dotación de la partida presupuestaria de conservación y señalización de vías públicas para la licitación del contrato de conservación de la señalización viaria de Riba-roja de Turia con un importe de noventa y dos mil euros."
+    },
+    {
+      "start": 228.4,
+      "end": 240.2,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Dotación de la partida de alumbrado público para el cambio de la luminaria que afecta al camino del cementerio con el fin de mejorar la visibilidad y accesibilidad con una inversión de noventa y tres mil setecientos diecinueve con cuatro euros."
+    },
+    {
+      "start": 240.2,
+      "end": 247.9,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Dotación presupuestaria de imprevistos en parques y jardines por causa del fuerte temporal de lluvia y viento con un importe de noventa y cinco mil euros."
+    },
+    {
+      "start": 247.9,
+      "end": 258.1,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Trabajos de reparación de imprevistos en las instalaciones de alumbrado por los daños sufridos también a consecuencia del temporal de lluvias y viento por un importe de noventa y ocho mil euros."
+    },
+    {
+      "start": 258.1,
+      "end": 274.6,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Dotación presupuestaria para la licitación del contrato de conservación y mantenimiento de la infraestructura de los diferentes sistemas de telecomunicaciones, control de acceso, videovigilancia y radar pedagógico por el incremento que ha habido de estas infraestructuras en el municipio por un importe de ciento trece mil cuatrocientos cuatro euros."
+    },
+    {
+      "start": 274.6,
+      "end": 288.7,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Contratación de los servicios de asesoramiento y apoyo al proyecto de agenda urbana para poder concurrir a las subvenciones europeas de fondos Next Generation que permitan financiar la transformación de Riba-roja con un valor de ciento dieciocho mil novecientos cuarenta y tres euros."
+    },
+    {
+      "start": 288.7,
+      "end": 303.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Creación de una nueva aplicación presupuestaria para hacer frente al convenio firmado con la Fundación de la Comunitat Valenciana para la Promoción Estratégica, el Desarrollo y la Innovación Urbana, que es la Fundación Las Naves de Valencia, para desarrollar acciones de aceleración urbana por importe de ciento veinticinco mil euros."
+    },
+    {
+      "start": 303.4,
+      "end": 321.3,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Convenio que el Ayuntamiento se compromete a realizar una aportación económica de doscientos cincuenta mil euros distribuida en dos años, el cincuenta por ciento en el ejercicio de dos mil veintitrés y el cincuenta por ciento en el ejercicio de dos mil veinticuatro. De este importe de cincuenta mil euros serán subvencionados en dos años mediante un convenio directo con la Consellería de Innovación."
+    },
+    {
+      "start": 321.3,
+      "end": 334.8,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Y dotación presupuestaria para la redacción de proyectos y asistencias técnicas de proyectos clave para el municipio como son la reforma de la Avenida del Turia, la pasarela peatonal de la zona de Masía de Traver, entre otros, con una dotación de cuatrocientos sesenta y siete mil euros."
+    },
+    {
+      "start": 334.8,
+      "end": 356.9,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Toda esta modificación de créditos se financia con el remanente de tesorería para gastos generales derivado de la liquidación del presupuesto del dos mil veintidós, el cual asciende a diez millones ochocientos noventa y siete mil seiscientos cincuenta y cuatro con cincuenta y ocho euros, cumpliéndose la regla de estabilidad presupuestaria y teniendo en cuenta la suspensión de las reglas fiscales para los ejercicios dos mil veinte a dos mil veintitrés."
+    },
+    {
+      "start": 356.9,
+      "end": 362.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Se emite informe favorable por parte de intervención sobre la modificación presupuestaria de crédito número diez."
+    },
+    {
+      "start": 362.4,
+      "end": 368.5,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Y para finalizar la presente propuesta de modificación de créditos tiene los siguientes objetivos:"
+    },
+    {
+      "start": 368.5,
+      "end": 375.4,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Primero, el mantenimiento de los compromisos adquiridos en la ejecución de inversiones y desarrollo de actividades municipales de las distintas áreas."
+    },
+    {
+      "start": 375.4,
+      "end": 387.8,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Segundo, la dotación presupuestaria para la aceleración de la redacción de los proyectos de grandes inversiones para Riba-roja y poder así de esta manera optar a la búsqueda de financiación de subvenciones europeas mediante la los fondos Next Generation."
+    },
+    {
+      "start": 387.8,
+      "end": 404.7,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Y por último, hacer frente a los gastos extraordinarios sobrevenidos por el temporal de la DANA y las fuertes lluvias del mes de septiembre, con la inmediata dotación de las diferentes partidas de obras y conservación de la vía pública y caminos, parques y jardines, instalaciones de alumbrado y recogida y tratamiento de aguas pluviales."
+    },
+    {
+      "start": 404.7,
+      "end": 410.7,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Por todo ello solicitamos el voto favorable de todos los miembros del Pleno a la presente modificación de crédito. Muchas gracias."
+    },
+    {
+      "start": 410.7,
+      "end": 416.7,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Muy bien. Muchas gracias, señor concejal. Abrimos turno de palabra. ¿Es querra Unida Podemos, algún portavoz?"
+    },
+    {
+      "start": 416.7,
+      "end": 421.4,
+      "speaker": "c00/SPEAKER_03",
+      "text": "Sí. Buenas vesprades. El nostre vot serà d'abstenció. Moltes gràcies."
+    },
+    {
+      "start": 421.4,
+      "end": 425.4,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Molt bé. Moltes gràcies. Eh, Vox. ¿Algún miembro de Vox va a intervenir?"
+    },
+    {
+      "start": 425.4,
+      "end": 434.6,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Molt bé. Pues nada, absten... se abstienen. Eh, Compromís. ¿Señor portavoz de Compromís? No hay intervenciones, se abstiene."
+    },
+    {
+      "start": 434.6,
+      "end": 439.4,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Eh, Partido Popular. Sí, señor concejal del Partido Popular, señor sánchez."
+    },
+    {
+      "start": 439.4,
+      "end": 442.2,
+      "speaker": "c00/SPEAKER_04",
+      "text": "Moltes gràcies, senyor alcalde. Bones tardes a tots."
+    },
+    {
+      "start": 442.2,
+      "end": 460.6,
+      "speaker": "c00/SPEAKER_04",
+      "text": "Bueno, este grupo municipal del Partido Popular va a apoyar la presente modificación de créditos en base a... a los argumentos que ya ha planteado el señor portavoz del equipo de gobierno y, sobre todo, porque entendemos que es la única solución que tienen ustedes para salvar el presupuesto de este ejercicio."
+    },
+    {
+      "start": 460.6,
+      "end": 483.9,
+      "speaker": "c00/SPEAKER_04",
+      "text": "Un presupuesto que, ya como dijimos en el pleno de presupuestos, nacía muy ajustado a la realidad del municipio y donde se vio que faltaban por consignar partidas muy importantes, unas partidas que eran muy necesarias y de la que hoy tenemos el reflejo aquí puesto en estas partidas que que se van a votar para incorporarlas."
+    },
+    {
+      "start": 483.9,
+      "end": 511,
+      "speaker": "c00/SPEAKER_04",
+      "text": "Además estamos a cuatro meses escasos de la liquidación del presupuesto del presente ejercicio, de este dos mil veintitrés, donde la mayor parte de las partidas que hoy vamos a aprobar van a ir destinadas a imprevistos, imprevistos a causa del tiempo meteorológico o por falta de consignación presupuestaria a nuestro modo de entender y donde muchas de estas no se van a poder ni llegar a ejecutar en el tiempo que nos queda hasta final de año."
+    },
+    {
+      "start": 511,
+      "end": 536,
+      "speaker": "c00/SPEAKER_04",
+      "text": "Como la partida destinada de más de cuatrocientos mil euros a la redacción de proyectos y asistencias técnicas, donde nos gustaría saber cómo se va a poder licitar el pliego de condiciones de los proyectos ahí recogidos, la adjudicación y la redacción del proyecto correspondiente de una envergadura tremenda, como es la Avenida del Turia, todo esto en los escasos cuatro meses que nos quedan para finalizar este ejercicio."
+    },
+    {
+      "start": 536,
+      "end": 552.1,
+      "speaker": "c00/SPEAKER_04",
+      "text": "O los más de doscientos cincuenta mil euros destinados a conservación de alumbrado, conservación de las telecomunicaciones o de conservación viaria, habiendo dispuesto ya de un presupuesto entero de un año para poder haber previsto este tipo de mantenimiento."
+    },
+    {
+      "start": 552.1,
+      "end": 572.7,
+      "speaker": "c00/SPEAKER_04",
+      "text": "Aún así, eh este grupo municipal del Partido Popular va a actuar de manera responsable hacia los vecinos y vecinas de Riba-roja ya que en este expediente se recogen partidas muy importantes y necesarias como son la ayuda a los gastos ocasionados por la reciente DANA de este pasado mes de septiembre o imprevistos de la misma o los parques infantiles."
+    },
+    {
+      "start": 572.7,
+      "end": 580.4,
+      "speaker": "c00/SPEAKER_04",
+      "text": "Es por ello por lo que el voto de este grupo municipal del Partido Popular va a ser a favor. Moltes gràcies."
+    },
+    {
+      "start": 580.4,
+      "end": 582.4,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Molt bé. Moltes gràcies, senyor Sánchez."
+    },
+    {
+      "start": 582.4,
+      "end": 586.6,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Eh, tanca el debat el regidor d'Hisenda, el senyor José Ángel Hernández."
+    },
+    {
+      "start": 586.6,
+      "end": 587.7,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Gracias, presidente."
+    },
+    {
+      "start": 587.7,
+      "end": 596.1,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Simplemente agradecer al Partido Popular su posicionamiento de voto a favor en esta modificación de crédito que creemos que es bastante importante."
+    },
+    {
+      "start": 596.1,
+      "end": 621,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Y en cuanto a las dudas que le han surgido del por qué se han dotado con un importe de cuatrocientos sesenta y siete mil euros esa partida para la redacción de asistencias técnicas y proyectos para el municipio, como usted bien ha dicho una de ellas que afecta es la Avenida del Turia, es porque para poder redactar el pliego y licitar la redacción de ese proyecto tenemos que tener crédito en este ejercicio."
+    },
+    {
+      "start": 621,
+      "end": 633.2,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Una vez tengamos el crédito se adjudicará esa redacción de proyecto de la Avenida del Turia y de la pasarela de Masía de Traver y posteriormente una vez tengamos redactado el proyecto es cuando ya se licitará la obra."
+    },
+    {
+      "start": 633.2,
+      "end": 646.6,
+      "speaker": "c00/SPEAKER_02",
+      "text": "Por tanto, el haberlo traído a esta modificación de crédito de lo que se trata es de ganar tiempo para poder licitar cuanto antes la redacción del pliego de condiciones para que los equipos redactores de proyectos puedan presentarse a esa licitación."
+    },
+    {
+      "start": 646.6,
+      "end": 650,
+      "speaker": "c00/SPEAKER_02",
+      "text": "En cualquier caso, muchas gracias por su voto a favor."
+    },
+    {
+      "start": 650,
+      "end": 652.8,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Molt bé. Moltes gràcies, senyor Hernández."
+    },
+    {
+      "start": 652.8,
+      "end": 656.7,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Anem a procedir a la votació d'este punt número quinze."
+    },
+    {
+      "start": 656.7,
+      "end": 659.8,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Vots a favor del punt número quinze."
+    },
+    {
+      "start": 659.8,
+      "end": 661.1,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Vots en contra."
+    },
+    {
+      "start": 661.1,
+      "end": 663.2,
+      "speaker": "c00/SPEAKER_00",
+      "text": "Abstencions."
+    },
+    {
+      "start": 663.2,
+      "end": 677.6,
+      "speaker": "c00/SPEAKER_00",
+      "text": "S'aprova el punt amb els vots a favor del Partit Socialista i del Partit Popular i les abstencions de Esquerra Unida Podem, de Vox i de Compromís. Passem al punt número 16..."
+    },
+    {
+      "start": 600,
+      "end": 601.8,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Anem a votar el punt."
+    },
+    {
+      "start": 601.8,
+      "end": 603.6,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Vots a favor?"
+    },
+    {
+      "start": 603.6,
+      "end": 606,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Vots en contra? Abstencions?"
+    },
+    {
+      "start": 606,
+      "end": 607.6,
+      "speaker": "c01/SPEAKER_00",
+      "text": "S'aprova el punt."
+    },
+    {
+      "start": 1307,
+      "end": 1311,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Bueno, buenas tardes a todas y a todos."
+    },
+    {
+      "start": 1311,
+      "end": 1313.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Bueno, es para darme para comenzar el pleno ordinario."
+    },
+    {
+      "start": 1313.8,
+      "end": 1318,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Bueno, en este pleno tenemos hasta 20 minutos algunos fallos,"
+    },
+    {
+      "start": 1318,
+      "end": 1321.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "como fallos en la retransmisión y en"
+    },
+    {
+      "start": 1321.2,
+      "end": 1325.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "eso, lo que es la parte de de la la visual, la imagen visual,"
+    },
+    {
+      "start": 1325.8,
+      "end": 1328,
+      "speaker": "c02/SPEAKER_00",
+      "text": "entonces eh está ahí la empresa"
+    },
+    {
+      "start": 1328,
+      "end": 1331.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de Miguel de Axem per per a veure."
+    },
+    {
+      "start": 1331.3,
+      "end": 1335,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Yo crec que este siga el borrador de todo el món conta, el pleno, ¿val?"
+    },
+    {
+      "start": 1335,
+      "end": 1339.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Eh como no ha venido Salva porque dice que está malalt, comenzamos el pleno."
+    },
+    {
+      "start": 1339.7,
+      "end": 1342.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Salva es regidor."
+    },
+    {
+      "start": 1342.3,
+      "end": 1345.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El primer punto del orden del día, la aprobación del acta anterior. ¿Alguna cuestión del acta?"
+    },
+    {
+      "start": 1345.8,
+      "end": 1348.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Vale, pues aprobamos por unanimidad."
+    },
+    {
+      "start": 1348.8,
+      "end": 1351.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El segundo punto eh que es de la parte resolutiva,"
+    },
+    {
+      "start": 1351.7,
+      "end": 1355,
+      "speaker": "c02/SPEAKER_00",
+      "text": "es de intervención, aprobación de expediente"
+    },
+    {
+      "start": 1355,
+      "end": 1362.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "26/25 de lista de facturas y relación de obligaciones número hum 26, 26, José Ángel."
+    },
+    {
+      "start": 1362.7,
+      "end": 1367.3,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Buena vesprada, buenas tardes. Bueno, traemos una aprobación"
+    },
+    {
+      "start": 1367.3,
+      "end": 1373,
+      "speaker": "c02/SPEAKER_01",
+      "text": "o aprobación del expediente de reconocimiento extrajudicial por importe de cincuenta y ocho mil doscien-"
+    },
+    {
+      "start": 1373,
+      "end": 1375,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Perdón, dame un segundo."
+    },
+    {
+      "start": 1375,
+      "end": 1377,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Ah, vale."
+    },
+    {
+      "start": 1377,
+      "end": 1380,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Ahora."
+    },
+    {
+      "start": 1380,
+      "end": 1383,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Buena vesprada, buenas tardes. Traemos al pleno"
+    },
+    {
+      "start": 1383,
+      "end": 1387,
+      "speaker": "c02/SPEAKER_01",
+      "text": "la aprobación del pago de facturas por importe de cincuenta y ocho mil doscientos ochenta y nueve con noventa y ocho euros"
+    },
+    {
+      "start": 1387,
+      "end": 1390,
+      "speaker": "c02/SPEAKER_01",
+      "text": "por reconocimiento extrajudicial."
+    },
+    {
+      "start": 1390,
+      "end": 1393,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Estas facturas son del ejercicio veinticuatro e incluso del dos mil veintitrés,"
+    },
+    {
+      "start": 1393,
+      "end": 1397,
+      "speaker": "c02/SPEAKER_01",
+      "text": "pero en su mayoría no habían sido registradas por los proveedores hasta este mismo año,"
+    },
+    {
+      "start": 1397,
+      "end": 1400,
+      "speaker": "c02/SPEAKER_01",
+      "text": "y hasta que no han sido eh hasta que no no se han"
+    },
+    {
+      "start": 1400,
+      "end": 1403,
+      "speaker": "c02/SPEAKER_01",
+      "text": "revisado y verificado por los técnicos no hemos podido llevarlas al reconocimiento"
+    },
+    {
+      "start": 1403,
+      "end": 1405,
+      "speaker": "c02/SPEAKER_01",
+      "text": "eh ah perdón,"
+    },
+    {
+      "start": 1405,
+      "end": 1408,
+      "speaker": "c02/SPEAKER_01",
+      "text": "al pleno para proceder a a su pago una vez aprobado"
+    },
+    {
+      "start": 1408,
+      "end": 1411,
+      "speaker": "c02/SPEAKER_01",
+      "text": "en pleno. Y simplemente esto, e incluso algunas de ellas"
+    },
+    {
+      "start": 1411,
+      "end": 1415,
+      "speaker": "c02/SPEAKER_01",
+      "text": "son de emergencia por DANA y que se fueron fueron registradas el veintiséis de mayo del dos mil veinticinco."
+    },
+    {
+      "start": 1415,
+      "end": 1418,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Todas estas facturas finalmente han sido conformadas"
+    },
+    {
+      "start": 1418,
+      "end": 1421,
+      "speaker": "c02/SPEAKER_01",
+      "text": "por los por los técnicos del Ayuntamiento y una vez"
+    },
+    {
+      "start": 1421,
+      "end": 1424,
+      "speaker": "c02/SPEAKER_01",
+      "text": "realizado ese proceso, pues eh se han contabilizado y se traen a"
+    },
+    {
+      "start": 1424,
+      "end": 1428,
+      "speaker": "c02/SPEAKER_01",
+      "text": "a pleno para su aprobación y pago. Gracias."
+    },
+    {
+      "start": 1428,
+      "end": 1431,
+      "speaker": "c02/SPEAKER_00",
+      "text": "¿Gracias. Paraules al respecte? ¿Paraules?"
+    },
+    {
+      "start": 1431,
+      "end": 1433,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Vale, pues ninguna cosa més,"
+    },
+    {
+      "start": 1433,
+      "end": 1435,
+      "speaker": "c02/SPEAKER_00",
+      "text": "passem a la votació"
+    },
+    {
+      "start": 1435,
+      "end": 1438,
+      "speaker": "c02/SPEAKER_00",
+      "text": "d'este punt. Anem a votar-lo, Begoña."
+    },
+    {
+      "start": 1438,
+      "end": 1442,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Anem votant."
+    },
+    {
+      "start": 1442,
+      "end": 1445,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Vots a favor i vuit abstencions. ¿Grup Socialista?"
+    },
+    {
+      "start": 1445,
+      "end": 1447,
+      "speaker": "c02/SPEAKER_02",
+      "text": "A favor."
+    },
+    {
+      "start": 1447,
+      "end": 1449,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Eh, ¿Partit Popular?"
+    },
+    {
+      "start": 1449,
+      "end": 1451,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Abstención."
+    },
+    {
+      "start": 1451,
+      "end": 1453,
+      "speaker": "c02/SPEAKER_00",
+      "text": "¿Vox?"
+    },
+    {
+      "start": 1453,
+      "end": 1455,
+      "speaker": "c02/SPEAKER_04",
+      "text": "A favor."
+    },
+    {
+      "start": 1455,
+      "end": 1457,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Eh, ¿Esquerra Unida Podemos?"
+    },
+    {
+      "start": 1457,
+      "end": 1459,
+      "speaker": "c02/SPEAKER_05",
+      "text": "Abstención."
+    },
+    {
+      "start": 1459,
+      "end": 1461,
+      "speaker": "c02/SPEAKER_00",
+      "text": "¿Y Compromís?"
+    },
+    {
+      "start": 1461,
+      "end": 1463,
+      "speaker": "c02/SPEAKER_06",
+      "text": "Abstenció."
+    },
+    {
+      "start": 1463,
+      "end": 1465,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Vale, passem al següent punt del ordre del dia,"
+    },
+    {
+      "start": 1465,
+      "end": 1467,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que és el punt tres,"
+    },
+    {
+      "start": 1467,
+      "end": 1470,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que és aprovació de l'expedient de reconeixement extrajudicial de crèdit"
+    },
+    {
+      "start": 1470,
+      "end": 1473,
+      "speaker": "c02/SPEAKER_00",
+      "text": "en relació a la factura número cent vint per un import total de"
+    },
+    {
+      "start": 1473,
+      "end": 1478,
+      "speaker": "c02/SPEAKER_00",
+      "text": "cinquanta-tres mil euros, factures comerços Xec Bebè. José Ángel."
+    },
+    {
+      "start": 1478,
+      "end": 1481,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Sí, correcto. Bueno, esta es la aprobación de un expediente de reconocimiento extrajudicial de correspondiente al cheque bebé."
+    },
+    {
+      "start": 1481,
+      "end": 1485,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Es una esta relación corresponde a la ampliación del cheque bebé que se que realizamos en octubre del dos mil veinticuatro"
+    },
+    {
+      "start": 1485,
+      "end": 1489,
+      "speaker": "c02/SPEAKER_01",
+      "text": "y aquí se recogen facturas desde finales del mes de diciembre hasta el nueve de junio del dos mil veinticinco"
+    },
+    {
+      "start": 1489,
+      "end": 1492,
+      "speaker": "c02/SPEAKER_01",
+      "text": "y corresponden a la ampliación, como he dicho, la ampliación de la campaña debido al incremento sustancial de solicitades"
+    },
+    {
+      "start": 1492,
+      "end": 1495,
+      "speaker": "c02/SPEAKER_01",
+      "text": "solicitudes, con lo que proponemos al pleno la apro- aprobar el pago a los comercios participantes en el cheque bebé."
+    },
+    {
+      "start": 1495,
+      "end": 1498,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Gracias."
+    },
+    {
+      "start": 1498,
+      "end": 1503,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Eh, vale. Vale, paraules al respecte del Xec Bebè."
+    },
+    {
+      "start": 1503,
+      "end": 1507,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Eh, Rafa, Compromís."
+    },
+    {
+      "start": 1507,
+      "end": 1511,
+      "speaker": "c02/SPEAKER_06",
+      "text": "Bona vesprada a tots i a totes. Eh, bueno, per fi"
+    },
+    {
+      "start": 1511,
+      "end": 1514,
+      "speaker": "c02/SPEAKER_06",
+      "text": "els comerços de de Riba-roja,"
+    },
+    {
+      "start": 1514,
+      "end": 1518,
+      "speaker": "c02/SPEAKER_06",
+      "text": "alguns després de vora de deu mesos o un mes més de deu mesos, van a"
+    },
+    {
+      "start": 1518,
+      "end": 1521,
+      "speaker": "c02/SPEAKER_06",
+      "text": "a cobrar les despeses que"
+    },
+    {
+      "start": 1521,
+      "end": 1525,
+      "speaker": "c02/SPEAKER_06",
+      "text": "feren en esta campanya del Xec Bebè."
+    },
+    {
+      "start": 1525,
+      "end": 1529,
+      "speaker": "c02/SPEAKER_06",
+      "text": "Ho hem dit per activa i per passiva, creiem que els comerços"
+    },
+    {
+      "start": 1529,
+      "end": 1533,
+      "speaker": "c02/SPEAKER_06",
+      "text": "de Riba-roja fan un esforç molt gran"
+    },
+    {
+      "start": 1533,
+      "end": 1537,
+      "speaker": "c02/SPEAKER_06",
+      "text": "i l'Ajuntament, en este cas l'equip de govern,"
+    },
+    {
+      "start": 1537,
+      "end": 1540,
+      "speaker": "c02/SPEAKER_06",
+      "text": "també se li demana el mateix."
+    },
+    {
+      "start": 1540,
+      "end": 1543,
+      "speaker": "c02/SPEAKER_06",
+      "text": "Jo sé que se han tingut molts problemes,"
+    },
+    {
+      "start": 1543,
+      "end": 1547,
+      "speaker": "c02/SPEAKER_06",
+      "text": "mo s'han comentat ací durant alguns plens,"
+    },
+    {
+      "start": 1547,
+      "end": 1550,
+      "speaker": "c02/SPEAKER_06",
+      "text": "en el tema del programa informàtic,"
+    },
+    {
+      "start": 1550,
+      "end": 1553,
+      "speaker": "c02/SPEAKER_06",
+      "text": "però clar, el programa informàtic"
+    },
+    {
+      "start": 1553,
+      "end": 1556,
+      "speaker": "c02/SPEAKER_06",
+      "text": "no pot ser que arraste quasi un any"
+    },
+    {
+      "start": 1556,
+      "end": 1559,
+      "speaker": "c02/SPEAKER_06",
+      "text": "de factures presentades i no pagades."
+    },
+    {
+      "start": 1559,
+      "end": 1562,
+      "speaker": "c02/SPEAKER_06",
+      "text": "Jo no sé vostès si coneixen"
+    },
+    {
+      "start": 1562,
+      "end": 1565,
+      "speaker": "c02/SPEAKER_06",
+      "text": "un poc el dia a dia dels comerços de Riba-roja."
+    },
+    {
+      "start": 1565,
+      "end": 1568,
+      "speaker": "c02/SPEAKER_06",
+      "text": "Alguns, es veuen justets per a pagar"
+    },
+    {
+      "start": 1568,
+      "end": 1571,
+      "speaker": "c02/SPEAKER_06",
+      "text": "l'autònom a final de mes,"
+    },
+    {
+      "start": 1571,
+      "end": 1575,
+      "speaker": "c02/SPEAKER_06",
+      "text": "i crec que en este cas, i no és que ho diga jo,"
+    },
+    {
+      "start": 1575,
+      "end": 1578,
+      "speaker": "c02/SPEAKER_06",
+      "text": "sinó que m'ho han dit alguns comerços,"
+    },
+    {
+      "start": 1578,
+      "end": 1581,
+      "speaker": "c02/SPEAKER_06",
+      "text": "en este sistema se plantegen no treballar per a l'Ajuntament,"
+    },
+    {
+      "start": 1581,
+      "end": 1585,
+      "speaker": "c02/SPEAKER_06",
+      "text": "almenys en este tipus de campanyes. Altres campanyes sí que"
+    },
+    {
+      "start": 1585,
+      "end": 1588,
+      "speaker": "c02/SPEAKER_06",
+      "text": "els comerços sí que estan agraïts, com la campanya de"
+    },
+    {
+      "start": 1588,
+      "end": 1591,
+      "speaker": "c02/SPEAKER_06",
+      "text": "de comerç, vale, del Bono Comerç,"
+    },
+    {
+      "start": 1591,
+      "end": 1595,
+      "speaker": "c02/SPEAKER_06",
+      "text": "i pensen que lo millor seria que les campanyes que fa l'Ajuntament"
+    },
+    {
+      "start": 1595,
+      "end": 1598,
+      "speaker": "c02/SPEAKER_06",
+      "text": "sigueren d'eixe tipus perquè els comerços"
+    },
+    {
+      "start": 1598,
+      "end": 1602,
+      "speaker": "c02/SPEAKER_06",
+      "text": "a l'hora de de vendre cobren amb més rapidesa."
+    },
+    {
+      "start": 1602,
+      "end": 1605,
+      "speaker": "c02/SPEAKER_06",
+      "text": "Jo demanaria en este cas al"
+    },
+    {
+      "start": 1605,
+      "end": 1608,
+      "speaker": "c02/SPEAKER_06",
+      "text": "al regidor d'Hisenda i a l'equip de govern en general"
+    },
+    {
+      "start": 1608,
+      "end": 1612,
+      "speaker": "c02/SPEAKER_06",
+      "text": "que evitaren que estos estes demores"
+    },
+    {
+      "start": 1612,
+      "end": 1616,
+      "speaker": "c02/SPEAKER_06",
+      "text": "de temps en els xicotets comerços sigueren"
+    },
+    {
+      "start": 1616,
+      "end": 1619,
+      "speaker": "c02/SPEAKER_06",
+      "text": "lo menys possible. Gràcies."
+    },
+    {
+      "start": 1619,
+      "end": 1621,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Eh, José Ángel."
+    },
+    {
+      "start": 1621,
+      "end": 1625,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Sí, pues yo también querría decir, y empatizando con el comercio porque entendemos"
+    },
+    {
+      "start": 1625,
+      "end": 1628,
+      "speaker": "c02/SPEAKER_01",
+      "text": "que el retraso no es bueno para ninguno, pero el esfuerzo del Ayuntamiento ha sido de noventa y cinco mil euros en el cheque bebé."
+    },
+    {
+      "start": 1628,
+      "end": 1632,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Decir también que ningún comercio está obligado a entrar en el cheque bebé."
+    },
+    {
+      "start": 1632,
+      "end": 1636,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Decir que el cheque bebé eh es bueno sobre todo para las familias, porque el"
+    },
+    {
+      "start": 1636,
+      "end": 1639,
+      "speaker": "c02/SPEAKER_01",
+      "text": "el el tema del cheque bebé no es para el comercio, es realmente para que las para las familias que pues eso, en un nacimiento"
+    },
+    {
+      "start": 1639,
+      "end": 1643,
+      "speaker": "c02/SPEAKER_01",
+      "text": "pues como aprobaremos en el su día nuestra campaña, pues el daremos un empujón hacia adelante."
+    },
+    {
+      "start": 1643,
+      "end": 1647,
+      "speaker": "c02/SPEAKER_01",
+      "text": "En este caso, volver a repetir que era una ampliación del que ya se había hecho,"
+    },
+    {
+      "start": 1647,
+      "end": 1651,
+      "speaker": "c02/SPEAKER_01",
+      "text": "en esa ampliación nos pilló la dichosa DANA para hacer una ampliación de crédito. No obstante a eso,"
+    },
+    {
+      "start": 1651,
+      "end": 1655,
+      "speaker": "c02/SPEAKER_01",
+      "text": "también es complicado porque algunos comercios pues eh eh en la su facturación pues no la hacen en tiempo y forma también."
+    },
+    {
+      "start": 1655,
+      "end": 1658,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Eso hay que decirlo, hay que decir también las partes buenas y las partes malas. Y la nuestra parte es que se retrasen,"
+    },
+    {
+      "start": 1658,
+      "end": 1662,
+      "speaker": "c02/SPEAKER_01",
+      "text": "pero también es verdad que hasta que no tenemos todos los las facturas y todo el expediente conformado"
+    },
+    {
+      "start": 1662,
+      "end": 1666,
+      "speaker": "c02/SPEAKER_01",
+      "text": "y que un técnico te diga «adelante», pues no puedes traerlo a pleno y liquidar las facturas."
+    },
+    {
+      "start": 1666,
+      "end": 1669,
+      "speaker": "c02/SPEAKER_01",
+      "text": "No es eh un gusto de nosotros no traerlo a pleno antes,"
+    },
+    {
+      "start": 1669,
+      "end": 1673,
+      "speaker": "c02/SPEAKER_01",
+      "text": "pero ya he dicho que hasta el día nueve de junio aún había facturas por ahí, y esas facturas tú sabes que el tratamiento"
+    },
+    {
+      "start": 1673,
+      "end": 1677,
+      "speaker": "c02/SPEAKER_01",
+      "text": "administrativo es complicado, que no son facturas normales. Son facturas que hay que revisarlas una a una, y como verás que el importe no"
+    },
+    {
+      "start": 1677,
+      "end": 1681,
+      "speaker": "c02/SPEAKER_01",
+      "text": "no es un importe eh un importe que que sume sin más per per cent noventa y siete personas que han sido las beneficiadas de un importe,"
+    },
+    {
+      "start": 1681,
+      "end": 1684,
+      "speaker": "c02/SPEAKER_01",
+      "text": "de un importe raro, es un importe porque se han tenido que hacer ajustes y cosas que no entraban dentro de las bases se han tenido que llevar,"
+    },
+    {
+      "start": 1684,
+      "end": 1688,
+      "speaker": "c02/SPEAKER_01",
+      "text": "y eso dura el su tiempo y la su fiscalización, como es normal porque son dineros públicos."
+    },
+    {
+      "start": 1688,
+      "end": 1692,
+      "speaker": "c02/SPEAKER_01",
+      "text": "A partir de ahí, nosotros agradecemos a todos los comercios que están trabajando en este sistema, al igual que en el Bono Comerç."
+    },
+    {
+      "start": 1692,
+      "end": 1696,
+      "speaker": "c02/SPEAKER_01",
+      "text": "La nuestra idea es que esto se haga como en el Bono Comerç. Esa es la idea, hacerlo a través de una tarjeta de débito,"
+    },
+    {
+      "start": 1696,
+      "end": 1700,
+      "speaker": "c02/SPEAKER_01",
+      "text": "pero bueno, las circunstancias en las que estamos no sabemos si este año podremos hacerlo. La idea es es que siga así."
+    },
+    {
+      "start": 1700,
+      "end": 1704,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Será más ágil, tanto para el comercio, para el vecino que tiene el bebé y para el Ayuntamiento,"
+    },
+    {
+      "start": 1704,
+      "end": 1707,
+      "speaker": "c02/SPEAKER_01",
+      "text": "una alegría poder liquidar en el momento que pasen la tarjetita por la por el datáfono, pero todo eso también lleva"
+    },
+    {
+      "start": 1707,
+      "end": 1711,
+      "speaker": "c02/SPEAKER_01",
+      "text": "eh un control por otra parte, porque cualquier cosa no se puede comprar en el cheque bebé."
+    },
+    {
+      "start": 1711,
+      "end": 1715,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Eso hay que tenerlo claro y ser conscientes, tanto el comercio como"
+    },
+    {
+      "start": 1800,
+      "end": 1805.1,
+      "speaker": "c03/SPEAKER_01",
+      "text": "del usuari que va a utilitzar una targeta que són diners públics. Gràcies."
+    },
+    {
+      "start": 1805.1,
+      "end": 1809.8,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Més paraules sobre aquesta qüestió respecte? No? Val."
+    },
+    {
+      "start": 1809.8,
+      "end": 1822.9,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Bueno, jo sí que voldria afegir que... que té raó... bueno, té raó... té raó Rafa en el sentit de que, efectivament, quan pagues sempre... i al... i al comerç sempre... bueno, pues como ha dicho el regidor, pero efectivament, estem eixint a buscar solucions per a que cobren, però això té un preu."
+    },
+    {
+      "start": 1822.9,
+      "end": 1835.8,
+      "speaker": "c03/SPEAKER_02",
+      "text": "O siga, buscar solucions per a que... cobren en la targeta directament té un preu de un cost que paguen també els veïns, no s'obliden. Estem parlant de que si se li dona a la Cambra de Comerç i pas... és la targeta i paguen directament té un cost que no és menor."
+    },
+    {
+      "start": 1835.8,
+      "end": 1845.4,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Pero jo sí que voldria dir que eixos novanta-cinc mil s'afegeixen al... al... al... a les ajudes del col·legi o... o d'entrada al col·legi de... de cada any,"
+    },
+    {
+      "start": 1845.4,
+      "end": 1859.5,
+      "speaker": "c03/SPEAKER_02",
+      "text": "se ajude... i eixes... i eixes ajudes a més van... se sumen a les ajudes a l'asfaltat i a l'accessibilitat, que enguany mateix generaran sis-cents mil euros entre lo que l'Ajuntament ajuda i lo... i el moviment que fan els... els propis... propietaris per a... per a contractar."
+    },
+    {
+      "start": 1859.5,
+      "end": 1917.3,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Tot en el poble, estem parlant tot de compres pràcticament el noranta-cinc per cent en el poble. Tenim el tema dels celíacs, tenim el bon comerç i que n'hi ha una sèrie de... de... d'ajudes que hem d'aconseguir que siguen més àgils, però que de vegades també costen un poquet més, no?"
+    },
+    {
+      "start": 1917.3,
+      "end": 1928,
+      "speaker": "c03/SPEAKER_02",
+      "text": "En eixe sentit, anar a veure si de cara als comerços, com bé ha dit Rafa, podem buscar una... una... més àgil... una millora en l'agilitat, però si anem a la targeta, ens va a costar diners, eh? No s'oblidem que això se té que pagar."
+    },
+    {
+      "start": 1928,
+      "end": 1944.2,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Val la pena fer-ho tot bé i ràpid, els comerços i tots, per a que... sense pagar siga lo... lo més... lo més adequat, val? Passem al següent punt de... bueno, votem este punt, perdó, si no hi ha més... paraules, anirem a passar a la votació."
+    },
+    {
+      "start": 1944.2,
+      "end": 1957.6,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Val."
+    },
+    {
+      "start": 1957.6,
+      "end": 2009.1,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Anem a... val. Falta un vot. Val, pues ja està."
+    },
+    {
+      "start": 2009.1,
+      "end": 2012.7,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Onze a favor, nou abstencions. Grup Socialista?"
+    },
+    {
+      "start": 2012.7,
+      "end": 2013.7,
+      "speaker": "c03/SPEAKER_03",
+      "text": "A favor."
+    },
+    {
+      "start": 2013.7,
+      "end": 2015,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Partit Popular?"
+    },
+    {
+      "start": 2015,
+      "end": 2015.8,
+      "speaker": "c03/SPEAKER_04",
+      "text": "Abstenció."
+    },
+    {
+      "start": 2015.8,
+      "end": 2016.4,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Vox?"
+    },
+    {
+      "start": 2016.4,
+      "end": 2017.2,
+      "speaker": "c03/SPEAKER_05",
+      "text": "Abstenció."
+    },
+    {
+      "start": 2017.2,
+      "end": 2018,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Esquerra Unida Podem?"
+    },
+    {
+      "start": 2018,
+      "end": 2018.8,
+      "speaker": "c03/SPEAKER_06",
+      "text": "Abstenció."
+    },
+    {
+      "start": 2018.8,
+      "end": 2019.6,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Compromís?"
+    },
+    {
+      "start": 2019.6,
+      "end": 2020.5,
+      "speaker": "c03/SPEAKER_07",
+      "text": "Abstenció."
+    },
+    {
+      "start": 2020.5,
+      "end": 2033.7,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Val. Passem al... al següent punt de l'ordre del dia, que és el quatre, que és... contractació, inici i aprovació de la implementació del sistema dinàmic d'adquisició per a la contractació dels serveis d'arquitectura i enginyeria. Qui té la paraula? José Ángel."
+    },
+    {
+      "start": 2033.7,
+      "end": 2047.3,
+      "speaker": "c03/SPEAKER_08",
+      "text": "En este caso, bueno, los sistemas dinámicos de adquisición son la herramienta más adecuada para facilitar de forma eficiente y transparente la contratación de servicios técnicos, como son los que llevamos hoy, de arquitectura, ingeniería, etcétera."
+    },
+    {
+      "start": 2047.3,
+      "end": 2058.7,
+      "speaker": "c03/SPEAKER_08",
+      "text": "Los SDA son procesos electrónicos, totalmente electrónicos, con una duración limitada y determinada en los pliegos y abierta a cualquier empresa interesada que cumpla con los requisitos de... de selección."
+    },
+    {
+      "start": 2058.7,
+      "end": 2115.4,
+      "speaker": "c03/SPEAKER_08",
+      "text": "Además, permite, y es otra ventaja de eficiencia y agilidad, que se puedan realizar SDA de forma conjunta con otras entidades públicas, como son los ayuntamientos de Llíria y La Eliana que habréis visto en el... en el propio expediente, y que esperamos se vayan sumando más... más ayuntamientos,"
+    },
+    {
+      "start": 2115.4,
+      "end": 2124,
+      "speaker": "c03/SPEAKER_08",
+      "text": "aprovechando de esta forma los medios de los ayuntamientos para colaborar, es decir, pues lo que se llama aprovechar la economía de escala."
+    },
+    {
+      "start": 2124,
+      "end": 2136,
+      "speaker": "c03/SPEAKER_08",
+      "text": "Y por tanto, proponemos al pleno iniciar y aprobar el expediente para la implementación de un sistema dinámico de adquisición, aprobar las cláusulas administrativas y técnicas y publicar en el perfil del contratante. Gracias."
+    },
+    {
+      "start": 2136,
+      "end": 2145.3,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Més paraules a respecte d'este punt? José Ángel, una intervenció més? No? Vale. Iilenia va a parlar perquè és molt important, no?"
+    },
+    {
+      "start": 2145.3,
+      "end": 2155.7,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Iilenia va a explicar este punt perquè... si vol explicar un poquet eixa línia, és que és important."
+    },
+    {
+      "start": 2155.7,
+      "end": 2204.2,
+      "speaker": "c03/SPEAKER_09",
+      "text": "Buenas tardes. Sí, pues el órgano de contratación eh generalmente es la Junta de Gobierno Local por delegación de la Alcaldía, no obstante cuando eh la duración cuando el volumen de la contratación, como ocurre por ejemplo en el contrato de de gestión de residuos sólidos que habéis visto aquí,"
+    },
+    {
+      "start": 2204.2,
+      "end": 2216,
+      "speaker": "c03/SPEAKER_09",
+      "text": "o por ejemplo la duración del contrato excede de los cuatro años, el órgano competente pasa a ser el pleno. En este caso hemos querido implementar un sistema dinámico de más duración como explicamos en la comisión de contratación para evitar cargas innecesarias a las empresas que tengan que estar renovando continuamente su adhesión al sistema dinámico"
+    },
+    {
+      "start": 2216,
+      "end": 2228.1,
+      "speaker": "c03/SPEAKER_09",
+      "text": "y por simplificar hemos alargado la vida útil del sistema dinámico de adquisición, que no de los contratos derivados que luego se hagan, que eso tendrá una duración más pequeña y se harán a través de la Junta de Gobierno Local. Pero lo que es la implementación del sistema al ser de ocho años el órgano competente es el pleno."
+    },
+    {
+      "start": 2228.1,
+      "end": 2241.2,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Vale, ho volia comentar perquè a vegades n'hi ha dubte i es pot dir \"ostres, això ací i d'altres no\", pues és per lo que ha explicat la... la secretària. Gràcies, Iilenia."
+    },
+    {
+      "start": 2241.2,
+      "end": 2248,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Passem a votació d'este punt, per favor. Anem a votar este punt."
+    },
+    {
+      "start": 2248,
+      "end": 2256.2,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Comença la votació."
+    },
+    {
+      "start": 2256.2,
+      "end": 2307.1,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Falta un vot."
+    },
+    {
+      "start": 2307.1,
+      "end": 2319.4,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Reviseu que falta un o no? Ja està. Vale, pues queda aprovat per unanimitat de tots els grups, de tots els regidors assistents."
+    },
+    {
+      "start": 2319.4,
+      "end": 2343,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Passem al cinqué punt de l'ordre del dia, que és d'urbanisme, que és el correlatiu a l'aprovació del conveni entre la Diputació de València... Provincial de València i l'Ajuntament de Riba-roja per al finançament i l'execució de les obres de... tan importants de l'acondicionament nova glorieta en la CV-374, carretera..."
+    },
+    {
+      "start": 2343,
+      "end": 2350,
+      "speaker": "c03/SPEAKER_10",
+      "text": "Bueno, buenas tardes a todos. Como ha comentado el alcalde, el objeto de de este punto precisamente es la la aprobación del convenio, que es la autorización"
+    },
+    {
+      "start": 2350,
+      "end": 2401.2,
+      "speaker": "c03/SPEAKER_10",
+      "text": "de las obras de implantación de una glorieta nueva en la CV-374. La CV-374, para quien no lo sepa, es la carretera que iría de Reva a la salida a la Nacional 3,"
+    },
+    {
+      "start": 2401.2,
+      "end": 2415.2,
+      "speaker": "c03/SPEAKER_10",
+      "text": "y la ubicación de la rotonda sería justo cuando pasas el puente de las vías del tren y antes de llegar a la siguiente rotonda que divide el sector 12 y 13. Esa sería la ubicación."
+    },
+    {
+      "start": 2415.2,
+      "end": 2429.6,
+      "speaker": "c03/SPEAKER_10",
+      "text": "La licitación de estas obras sería por parte de la Diputación de Carreteras. Diputación es la que asume la la mayor parte de la inversión a realizar, sin perjuicio de asumir el Ayuntamiento el coste asignado a los viales de conexión con el suelo urbano, a la vez del compromiso de que una vez ejecutada"
+    },
+    {
+      "start": 2429.6,
+      "end": 2443.8,
+      "speaker": "c03/SPEAKER_10",
+      "text": "la actuación se procederá a la cesión a la Diputación de parte del suelo urbano industrial afectado, tramitando el correspondiente expediente de mutación de demanial para la formalización del cambio de titularidad del suelo afectado por aquellas obras."
+    },
+    {
+      "start": 2443.8,
+      "end": 2458.3,
+      "speaker": "c03/SPEAKER_10",
+      "text": "Esto de la mutación de demanial, por por un poco poner también a la gente explicarles, nos pasa muy a menudo. A lo mejor un tramo de calle de carretera que era antes de la Dipu, cuando deja de serlo, pues por mutación de demanial pasa a ser nuestro. Un tramo por podría ser en concreto para la gente el que antes iba a la zona de Reva,"
+    },
+    {
+      "start": 2458.3,
+      "end": 2517.3,
+      "speaker": "c03/SPEAKER_10",
+      "text": "pues la carretera que iba hacia Reva, esa pasó a ser por mutación de demanial de la Dipu de la Diputación pasó a ser eh del Ayuntamiento. En este caso sería al revés, una vez esté la actuación hecha, toda esa infraestructura de comunicación pasaría a ser suelo de de la Diputación."
+    },
+    {
+      "start": 2517.3,
+      "end": 2530.3,
+      "speaker": "c03/SPEAKER_10",
+      "text": "En el convenio a suscribir se han acreditado suficientemente razones de interés en la obtención de un fin común de de interés general justificando la contribución de ambas entidades firmantes del mismo, la Diputación y nosotros."
+    },
+    {
+      "start": 2530.3,
+      "end": 2543.4,
+      "speaker": "c03/SPEAKER_10",
+      "text": "La ejecución de las obras supone una cantidad total de dos millones doscientos sesenta y cinco mil setecientos ocho con cincuenta y dos euros."
+    },
+    {
+      "start": 2543.4,
+      "end": 2555.7,
+      "speaker": "c03/SPEAKER_10",
+      "text": "Eh si bien se hará efectivo al contratista el importe íntegro de las certificaciones que se expidan por parte de la Diputación. El importe de las obras cuya financiación haga el Ayuntamiento será posteriormente una vez las obras sean recepcionadas."
+    },
+    {
+      "start": 2555.7,
+      "end": 2614.3,
+      "speaker": "c03/SPEAKER_10",
+      "text": "Si habéis visto el el convenio, así lo figura. Aunque nosotros vamos a consignar un dinero en el 25 y el 26 e igual la Diputación, las obras serán licitadas, supervisadas por Diputación, también con nuestra comprobación, porque vamos a estar ahí también, nos permiten estar en esos trabajos,"
+    },
+    {
+      "start": 2614.3,
+      "end": 2631,
+      "speaker": "c03/SPEAKER_10",
+      "text": "y nosotros posteriormente haríamos nuestra aportación. Como habéis visto en el presupuesto de 2025 que en el expediente aparece el RC y toda la documentación, sería de cincuenta y cincuenta y un mil novecientos cincuenta y seis con treinta y un euro."
+    },
+    {
+      "start": 2631,
+      "end": 2643.3,
+      "speaker": "c03/SPEAKER_10",
+      "text": "Y para el presupuesto del 26 sería de ciento setenta y seis mil novecientos ochenta y dos con cuarenta y nueve."
+    },
+    {
+      "start": 2643.3,
+      "end": 2656.2,
+      "speaker": "c03/SPEAKER_10",
+      "text": "Por todo ello, lo que traemos a pleno eh los siguientes puntos serían: aprobar el convenio entre el Ayuntamiento en el que pone los obligaciones de ambas partes, que como os he comentado es la ejecución por parte de Diputación, supervisada por ellos y por nosotros, pago de la Diputación de toda la obra, una vez finalizada y recepcionada la obra, la aportación"
+    },
+    {
+      "start": 2656.2,
+      "end": 2706.6,
+      "speaker": "c03/SPEAKER_10",
+      "text": "municipal. En segundo lugar, sería prestar la conformidad de la ejecución de las obras objeto del proyecto. Se autoriza a Diputación la contratación y la ejecución asumiendo el compromiso de que una vez ejecutadas y finalizadas, el Ayuntamiento cederá la parte le cederemos la parte del suelo como os he dicho antes."
+    },
+    {
+      "start": 2706.6,
+      "end": 2718.9,
+      "speaker": "c03/SPEAKER_10",
+      "text": "En el punto tercero facultamos a la Alcaldía para la suscripción del convenio. En el cuarto punto eh perdón, ese era el tercero, el cuarto comunicamos el presente acuerdo a la Presidencia de la Diputación adjuntando toda la documentación que hemos ido llevando en todo este trámite."
+    },
+    {
+      "start": 2718.9,
+      "end": 2731.5,
+      "speaker": "c03/SPEAKER_10",
+      "text": "El quinto, comunicar el convenio formalizado junto con el certificado de aprobación del convenio al departamento de secretaría Secretaría para la inclusión en el registro de convenios y demás portal de transparencia. Y en el sexto, notificar el presente acuerdo a los interesados con indicación expresa de los recursos que sean procedentes."
+    },
+    {
+      "start": 2731.5,
+      "end": 2738,
+      "speaker": "c03/SPEAKER_10",
+      "text": "Nada más."
+    },
+    {
+      "start": 2738,
+      "end": 2743,
+      "speaker": "c03/SPEAKER_02",
+      "text": "Més paraules? Una paraula, eh José Manuel, Esquerra Unida Podem."
+    },
+    {
+      "start": 2743,
+      "end": 2746,
+      "speaker": "c03/SPEAKER_11",
+      "text": "Gracias. Yo eh quería hacer una pregunta muy rápida,"
+    },
+    {
+      "start": 2746,
+      "end": 2759,
+      "speaker": "c03/SPEAKER_11",
+      "text": "que es: la parte de los posibles excesos de que son una cantidad de veintidós mil ochocientos ochenta y tres euros, ¿eso también estaría dentro del presupuesto de la 26 o del 25?"
+    },
+    {
+      "start": 2400,
+      "end": 2401.9,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Bé, Compromís."
+    },
+    {
+      "start": 2401.9,
+      "end": 2403.6,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Rafa, a veure si soluciona..."
+    },
+    {
+      "start": 2403.6,
+      "end": 2406,
+      "speaker": "c04/SPEAKER_00",
+      "text": "No, ell no, jo també."
+    },
+    {
+      "start": 2406,
+      "end": 2408.3,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Clar, o siga, ell i jo. Ell ha acabat de fer una pregunta."
+    },
+    {
+      "start": 2408.3,
+      "end": 2409.9,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Ara li contesta Ana, val."
+    },
+    {
+      "start": 2409.9,
+      "end": 2412.3,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Ara en un segon. Ah, sí, sí. Com ha sigut..."
+    },
+    {
+      "start": 2412.3,
+      "end": 2415,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Com ha sigut..."
+    },
+    {
+      "start": 2415,
+      "end": 2418.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Com ha sigut una pregunta tan sols, jo pensava que li anava a dir sí o no."
+    },
+    {
+      "start": 2418.2,
+      "end": 2422.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Val, gràcies. Bueno, Teresa, podem dir que per fi va arribar la collita, no?"
+    },
+    {
+      "start": 2422.8,
+      "end": 2430.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "La veritat és que l'aprovació que hui va tindre lloc en este Ajuntament"
+    },
+    {
+      "start": 2430.5,
+      "end": 2443.6,
+      "speaker": "c04/SPEAKER_01",
+      "text": "d'esta rotonda ens ha portat molts anys de sofriment a l'Ajuntament."
+    },
+    {
+      "start": 2443.6,
+      "end": 2449.3,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Jo crec que, bueno, pos al final valdrà la pena. Valdrà la pena perquè"
+    },
+    {
+      "start": 2449.3,
+      "end": 2457.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "les empreses del polígon, la veritat és que es van a veure beneficiar d'este d'esta infraestructura,"
+    },
+    {
+      "start": 2457.2,
+      "end": 2464.6,
+      "speaker": "c04/SPEAKER_01",
+      "text": "perquè com la majoria sabeu, tots i totes sabeu, la rotonda que n'hi ha"
+    },
+    {
+      "start": 2464.6,
+      "end": 2513.8,
+      "speaker": "c04/SPEAKER_01",
+      "text": "allí passant l'Oreguilla en el polígon, vamos, la pilles en hora punta i te pots quedar a berenar, no?"
+    },
+    {
+      "start": 2513.8,
+      "end": 2523.6,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Aleshores, crec que és un punt molt important, que s'ha treballat, jo crec que des de principi de la legislatura del"
+    },
+    {
+      "start": 2523.6,
+      "end": 2535.2,
+      "speaker": "c04/SPEAKER_01",
+      "text": "del tripartit, del Partit Socialista, d'Esquerra Unida i de Compromís, i crec que al final"
+    },
+    {
+      "start": 2535.2,
+      "end": 2545.4,
+      "speaker": "c04/SPEAKER_01",
+      "text": "tota tot l'esforç ha valgut la pena perquè quan estiga realitzada,"
+    },
+    {
+      "start": 2545.4,
+      "end": 2556.4,
+      "speaker": "c04/SPEAKER_01",
+      "text": "les empreses se van a beneficiar i sempre que les empreses de Riba-roja se beneficien, se beneficiarà tot el poble. Gràcies."
+    },
+    {
+      "start": 2556.4,
+      "end": 2558.5,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Més paraules?"
+    },
+    {
+      "start": 2558.5,
+      "end": 2560,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Eh, Teresa."
+    },
+    {
+      "start": 2560,
+      "end": 2562.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Bueno, pues en primer lugar por contestarte a José Manuel,"
+    },
+    {
+      "start": 2562.7,
+      "end": 2569.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "si ves en el punto uno cuando te hacen la punto uno de la propuesta de acuerdo,"
+    },
+    {
+      "start": 2569.5,
+      "end": 2573,
+      "speaker": "c04/SPEAKER_02",
+      "text": "cuando te hace el desglose de las aportaciones,"
+    },
+    {
+      "start": 2573,
+      "end": 2577.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "en el dos mil veinticinco nosotros tenemos una aportación de cincuenta y un mil y algo euros,"
+    },
+    {
+      "start": 2577.3,
+      "end": 2580.2,
+      "speaker": "c04/SPEAKER_02",
+      "text": "la Dipu de novecientos cincuenta y dos."
+    },
+    {
+      "start": 2580.2,
+      "end": 2584.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "En el dos mil veintiséis ellos ochocientos setenta y ocho mil y nosotros ciento setenta y seis,"
+    },
+    {
+      "start": 2584.9,
+      "end": 2589.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y en ese mismo año si ves en el cuadro que te pone con un asterisco,"
+    },
+    {
+      "start": 2589.6,
+      "end": 2593.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "son los veintidós mil nuestros y los ciento ochenta y tres."
+    },
+    {
+      "start": 2593.3,
+      "end": 2597.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Este diez por cien lo ponen un poco bueno por el artículo doscientos cuarenta y dos"
+    },
+    {
+      "start": 2597.6,
+      "end": 2602,
+      "speaker": "c04/SPEAKER_02",
+      "text": "porque no supone un modificado de contrato, sino que siempre hay por una diferencia de mediciones"
+    },
+    {
+      "start": 2602,
+      "end": 2605.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y demás que siempre se tiene previsión en estos casos."
+    },
+    {
+      "start": 2605.9,
+      "end": 2609.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Vale, entonces sería para el veintiséis en el caso, como también"
+    },
+    {
+      "start": 2609.6,
+      "end": 2613.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "esta es la aportación inicial, pero cuando se liciten las obras, que lo normal"
+    },
+    {
+      "start": 2613.6,
+      "end": 2618,
+      "speaker": "c04/SPEAKER_02",
+      "text": "es que vayan a la baja, pues en el mismo porcentaje que participamos,"
+    },
+    {
+      "start": 2618,
+      "end": 2621.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "esa baja nos nos repercuta, ¿vale? Nosotros tenemos una aportación"
+    },
+    {
+      "start": 2621.7,
+      "end": 2625.4,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de un diez por ciento, ¿vale? De la ejecución de la de la obra,"
+    },
+    {
+      "start": 2625.4,
+      "end": 2630.1,
+      "speaker": "c04/SPEAKER_02",
+      "text": "un once por ciento si contamos esa ese porcentaje que que tenemos que poner."
+    },
+    {
+      "start": 2630.1,
+      "end": 2634.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Y bueno, como decía Rafa, pues sí, las cosas cuestan, pero"
+    },
+    {
+      "start": 2634.3,
+      "end": 2638.1,
+      "speaker": "c04/SPEAKER_02",
+      "text": "cuando hay perseverancia, insistencia y además se entiende de la importancia,"
+    },
+    {
+      "start": 2638.1,
+      "end": 2641.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y se entiende la importancia también quiero poner en valor a la Diputación de Carreteras,"
+    },
+    {
+      "start": 2641.9,
+      "end": 2646.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "la que teníamos antes del dos mil veintitrés y la que seguimos teniendo después del dos mil veintitrés,"
+    },
+    {
+      "start": 2646.3,
+      "end": 2650.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "porque ha habido siempre una relación muy correcta con tanto con Dirección de Diputación,"
+    },
+    {
+      "start": 2650.7,
+      "end": 2655.1,
+      "speaker": "c04/SPEAKER_02",
+      "text": "con Director de Carreteras tanto con los como con los diputados de Carreteras que han habido"
+    },
+    {
+      "start": 2655.1,
+      "end": 2658.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y que en este momento está, que sería Reme Mazzolari."
+    },
+    {
+      "start": 2658.9,
+      "end": 2663.1,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Eh porque bueno, hablamos de de comunicaciones, hablamos de seguridad para nuestros vecinos,"
+    },
+    {
+      "start": 2663.1,
+      "end": 2667.4,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y en ese sentido hemos tenido siempre una sintonía muy buena."
+    },
+    {
+      "start": 2667.4,
+      "end": 2671.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Eh no solamente va a beneficiar a nuestras empresas, que también, porque como he comentado, la rotonda"
+    },
+    {
+      "start": 2671.7,
+      "end": 2676.4,
+      "speaker": "c04/SPEAKER_02",
+      "text": "lo que va a a permitir es que los sectores se comuniquen sin tener que ir a la rotonda de salida"
+    },
+    {
+      "start": 2676.4,
+      "end": 2680.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y entendemos que va a haber un menos embotellamiento, sino también una reivindicación también para la urbanización"
+    },
+    {
+      "start": 2680.6,
+      "end": 2685,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de La Reva, para nuestros vecinos de La Reva, que les va a dar otra alternativa de salida sin tener"
+    },
+    {
+      "start": 2685,
+      "end": 2687.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "que ir a esa rotonda."
+    },
+    {
+      "start": 2687.6,
+      "end": 2691.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "En esa misma línea estamos con el puente de Baló, desde el dos mil quince son diez años detrás"
+    },
+    {
+      "start": 2691.8,
+      "end": 2696.2,
+      "speaker": "c04/SPEAKER_02",
+      "text": "del puente, estábamos viéndolo ahí, la DANA nos ha hecho un pequeño paréntesis que esperamos"
+    },
+    {
+      "start": 2696.2,
+      "end": 2699.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "poder resolver y también será otra comunicación porque"
+    },
+    {
+      "start": 2699.7,
+      "end": 2703.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "si antes lo reivindicábamos, después de la DANA muchísimo más, porque entendemos que las comunicaciones"
+    },
+    {
+      "start": 2703.7,
+      "end": 2707.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "son salidas o entradas ante una emergencia y eso es algo que que estamos reivindicando en todas"
+    },
+    {
+      "start": 2707.7,
+      "end": 2711.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "en todas las administraciones. Y bueno, aprovecho para decir también que en esa misma"
+    },
+    {
+      "start": 2711.9,
+      "end": 2715.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "línea, porque no proyectas hoy hacer una rotonda y está hecha,"
+    },
+    {
+      "start": 2715.8,
+      "end": 2720,
+      "speaker": "c04/SPEAKER_02",
+      "text": "ya habéis visto el recorrido que supone, pero bueno, cuando hay entendimiento entre las partes"
+    },
+    {
+      "start": 2720,
+      "end": 2724.4,
+      "speaker": "c04/SPEAKER_02",
+      "text": "a participar, pues llegamos a a que en este año se licite la obra."
+    },
+    {
+      "start": 2724.4,
+      "end": 2728.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "También he de decir que no sé si otros ayuntamientos lo harán, pero nosotros cuando vamos a pedir,"
+    },
+    {
+      "start": 2728.7,
+      "end": 2732.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "también damos. O sea, nosotros con Diputación de Carreteras"
+    },
+    {
+      "start": 2732.6,
+      "end": 2736.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "cuando hemos ido a pedir, hemos dicho: «¿nosotros qué es necesario que aportemos?». El proyecto"
+    },
+    {
+      "start": 2736.8,
+      "end": 2740.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "lo ha realizado el Ayuntamiento, lo hemos licitado en el Ayuntamiento con las premisas"
+    },
+    {
+      "start": 2740.9,
+      "end": 2745,
+      "speaker": "c04/SPEAKER_02",
+      "text": "pedidas por Diputación, por supuesto con la supervisión de nuestros técnicos y luego la supervisión"
+    },
+    {
+      "start": 2745,
+      "end": 2749.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de los técnicos de Diputación en todo momento, pero Riba-roja ha dicho"
+    },
+    {
+      "start": 2749.3,
+      "end": 2753.4,
+      "speaker": "c04/SPEAKER_02",
+      "text": "«hace falta el proyecto», eh las administraciones conforme subimos de rango,"
+    },
+    {
+      "start": 2753.4,
+      "end": 2757.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "pues su gestión siempre se es más lenta y en ese sentido, el Ayuntamiento ha tirado adelante"
+    },
+    {
+      "start": 2757.7,
+      "end": 2762.4,
+      "speaker": "c04/SPEAKER_02",
+      "text": "para para pagar y poner el proyecto en marcha para que eso pudiese ser más rápido."
+    },
+    {
+      "start": 2762.4,
+      "end": 2766.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Ahí hemos tenido el entendimiento con la Diputación, lo cual agradecemos muchísimo y eso ha dado pie"
+    },
+    {
+      "start": 2766.6,
+      "end": 2770.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "pues a que si no pasa nada a final de este año, nosotros aprobemos hoy en pleno,"
+    },
+    {
+      "start": 2770.9,
+      "end": 2775,
+      "speaker": "c04/SPEAKER_02",
+      "text": "si no entiendo que que estaremos todos a favor, el convenio, se pasará"
+    },
+    {
+      "start": 2775,
+      "end": 2779.2,
+      "speaker": "c04/SPEAKER_02",
+      "text": "a la Dipu, la Dipu la idea es a final de año tener licitadas las obras"
+    },
+    {
+      "start": 2779.2,
+      "end": 2782.4,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y que en el veintiséis las veamos."
+    },
+    {
+      "start": 2782.4,
+      "end": 2786.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Y en esa misma línea hemos hecho también con la ronda de la CV-trescientos treinta y seis."
+    },
+    {
+      "start": 2786.6,
+      "end": 2790.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "La ronda CV-trescientos treinta y seis para quien no sepa cuál es, hablamos del tramo que iría"
+    },
+    {
+      "start": 2790.8,
+      "end": 2794.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de la rotonda de Entrevies a la rotonda de Escoltes."
+    },
+    {
+      "start": 2794.8,
+      "end": 2798.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "No es algo que se nos ha ocurrido hoy, ni hace un año, también es algo que hemos pedido"
+    },
+    {
+      "start": 2798.9,
+      "end": 2803,
+      "speaker": "c04/SPEAKER_02",
+      "text": "a Diputación pues prácticamente desde que entramos, pero esto es como todo. Primero la prioridad eran las rotondas"
+    },
+    {
+      "start": 2803,
+      "end": 2807.2,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de la salida del río, porque esa comunicación no era como tocaba, después la rotonda"
+    },
+    {
+      "start": 2807.2,
+      "end": 2811.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de La Reva, en este paréntesis hemos tenido que lidiar con una DANA y hemos intentado"
+    },
+    {
+      "start": 2811.3,
+      "end": 2815.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "que el puente de la carretera de la CV-trescientos treinta y seis pudiese ser otro"
+    },
+    {
+      "start": 2815.5,
+      "end": 2819.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "que nos diera otra otros no otros servicios que, pero no no ha podido ser porque,"
+    },
+    {
+      "start": 2819.6,
+      "end": 2823.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "bueno, había que reconstruir y lo entendemos. Hemos reivindicado también, lo hacíamos"
+    },
+    {
+      "start": 2823.8,
+      "end": 2828.1,
+      "speaker": "c04/SPEAKER_02",
+      "text": "antes y lo hemos hecho después, el hecho de que, sí, bueno, sigo usando el minuto"
+    },
+    {
+      "start": 2828.1,
+      "end": 2832.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "también, perdón. Pero es que creo que es importante también que se... Hemos reivindicado"
+    },
+    {
+      "start": 2832.3,
+      "end": 2836.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "aquí en el pleno que la DANA también nos ha dado eh la demostración"
+    },
+    {
+      "start": 2836.5,
+      "end": 2840.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de que no podemos tener solo una conexión que pasa al otro lado del río, necesitamos tener"
+    },
+    {
+      "start": 2840.7,
+      "end": 2844.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "otras. Y en esa en ese orden de prioridades, porque hay otros pueblos y no se puede hacer todo"
+    },
+    {
+      "start": 2844.8,
+      "end": 2848.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "a la vez, también reivindicamos su momento la ronda. Pues ahora estamos en conversaciones con la Dipu,"
+    },
+    {
+      "start": 2848.9,
+      "end": 2853.1,
+      "speaker": "c04/SPEAKER_02",
+      "text": "ya tenemos el trazado definido y en esa en ese interés"
+    },
+    {
+      "start": 2853.1,
+      "end": 2857.2,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de colaborar y facilitar lo máximo posible pues para estar en los primeros en la lista,"
+    },
+    {
+      "start": 2857.2,
+      "end": 2861.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "eh también vamos a hacer el proyecto de la ronda nosotros con la supervisión de ellos"
+    },
+    {
+      "start": 2861.3,
+      "end": 2863.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y ponerlo en marcha lo antes posible."
+    },
+    {
+      "start": 2863.8,
+      "end": 2864.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Nada más."
+    },
+    {
+      "start": 2864.9,
+      "end": 2867.4,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Alguna paraula més d'este segon?"
+    },
+    {
+      "start": 2867.4,
+      "end": 2868.6,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Alberto."
+    },
+    {
+      "start": 2868.6,
+      "end": 2873.3,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Sí, jo dir que com deia Rafa, estan huit anys peleant, però ha tingut que arreplegar la Diputació el Partit Popular"
+    },
+    {
+      "start": 2873.3,
+      "end": 2876.3,
+      "speaker": "c04/SPEAKER_03",
+      "text": "per a que açò vaja cap avant."
+    },
+    {
+      "start": 2876.3,
+      "end": 2883.9,
+      "speaker": "c04/SPEAKER_03",
+      "text": "I açò és una realitat. Vosaltres esteu peleant i treballant per a que durant huit anys"
+    },
+    {
+      "start": 2883.9,
+      "end": 2890.7,
+      "speaker": "c04/SPEAKER_03",
+      "text": "es facen cas i ha tingut que vindre la Diputació de València i el Partit Popular"
+    },
+    {
+      "start": 2890.7,
+      "end": 2897.1,
+      "speaker": "c04/SPEAKER_03",
+      "text": "al seu cap per a que la carretera de Manises siga un fet"
+    },
+    {
+      "start": 2897.1,
+      "end": 2904.6,
+      "speaker": "c04/SPEAKER_03",
+      "text": "i per a que la rotonda del residencial Reba siga un fet. Nosaltres com a grup anàrem a parlar en carreteres"
+    },
+    {
+      "start": 2904.6,
+      "end": 2911.4,
+      "speaker": "c04/SPEAKER_03",
+      "text": "perquè entenem que a banda dels empresaris que ho necessiten clarament perquè rebaixarà el flujo de tràfic,"
+    },
+    {
+      "start": 2911.4,
+      "end": 2917.3,
+      "speaker": "c04/SPEAKER_03",
+      "text": "els veïns del residencial Reba necessitaven una eixida i una entrada més digna,"
+    },
+    {
+      "start": 2917.3,
+      "end": 2923.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "que en el seu moment siga la que siga, però en este moment pues estava,"
+    },
+    {
+      "start": 2923.5,
+      "end": 2929.2,
+      "speaker": "c04/SPEAKER_03",
+      "text": "vamos, col·lapsada completament tant de bon de matí, com a migdia, com per les vesprades."
+    },
+    {
+      "start": 2929.2,
+      "end": 2932.9,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Ficar en valor que la Diputació de València,"
+    },
+    {
+      "start": 2932.9,
+      "end": 2938.9,
+      "speaker": "c04/SPEAKER_03",
+      "text": "el Partit Popular, ha sigut el que ha duit endavant els projectes del govern del Partit Socialista"
+    },
+    {
+      "start": 2938.9,
+      "end": 2944.1,
+      "speaker": "c04/SPEAKER_03",
+      "text": "de Riba-roja, no el govern de Compromís"
+    },
+    {
+      "start": 2944.1,
+      "end": 2950,
+      "speaker": "c04/SPEAKER_03",
+      "text": "dominat pel Botànic on vosaltres governàveu, sinó que ha tingut que arreplegar el Partit Popular a la Diputació de València per a que tots estos projectes vatgen endavant."
+    },
+    {
+      "start": 2950,
+      "end": 2955.2,
+      "speaker": "c04/SPEAKER_03",
+      "text": "I la ronda, la CV-tres-cents trenta-sis que mosaltres també anarem a parlar"
+    },
+    {
+      "start": 2955.2,
+      "end": 2960.8,
+      "speaker": "c04/SPEAKER_03",
+      "text": "i ja en el seu dia el Partit Popular ho duia com a projecte,"
+    },
+    {
+      "start": 2960.8,
+      "end": 2966,
+      "speaker": "c04/SPEAKER_03",
+      "text": "nosaltres ja estem parlant també per a que siga un fet"
+    },
+    {
+      "start": 2966,
+      "end": 2969.7,
+      "speaker": "c04/SPEAKER_03",
+      "text": "i més quan parlem de les de les comunicacions entre"
+    },
+    {
+      "start": 2969.7,
+      "end": 2973,
+      "speaker": "c04/SPEAKER_03",
+      "text": "la zona nord de Riba-roja i el casc urbà."
+    },
+    {
+      "start": 2973,
+      "end": 2978.4,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Però remarcar això, que ha tingut que arreplegar el Partit Popular a la Diputació de València per a que al"
+    },
+    {
+      "start": 2978.4,
+      "end": 2982.4,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Partit Socialista del govern de Riba-roja li se faça cas en València. Gràcies."
+    },
+    {
+      "start": 2982.4,
+      "end": 2984.1,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Més paraules?"
+    },
+    {
+      "start": 2984.1,
+      "end": 2986.3,
+      "speaker": "c04/SPEAKER_00",
+      "text": "Última intervenció, un minut."
+    },
+    {
+      "start": 2986.3,
+      "end": 2989.6,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Bueno, pues yo no quería politizar esto, quería que fuese algo compartido,"
+    },
+    {
+      "start": 2989.6,
+      "end": 2993.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "pero no es cierto lo que dice lo que dice Alberto, y lo tengo que decir,"
+    },
+    {
+      "start": 2993.7,
+      "end": 2997.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "no es cierto. Sí que le puedo agradecer a la actual diputada de Carreteras, Reme Mazzolari,"
+    },
+    {
+      "start": 2997.9,
+      "end": 3001.9,
+      "speaker": "c04/SPEAKER_02",
+      "text": "que no por ser Riba-roja un municipio gobernado por el Partido Socialista,"
+    },
+    {
+      "start": 3001.9,
+      "end": 3006,
+      "speaker": "c04/SPEAKER_02",
+      "text": "nos pusiera al final de la cola, eso sí que se lo podemos agradecer. Pero si conociera un poco"
+    },
+    {
+      "start": 3006,
+      "end": 3010.1,
+      "speaker": "c04/SPEAKER_02",
+      "text": "lo que son los trámites, pues de un año para otro uno no decide hacer una rotonda,"
+    },
+    {
+      "start": 3010.1,
+      "end": 3014.3,
+      "speaker": "c04/SPEAKER_02",
+      "text": "de un año para otro uno no pone las obras de la carretera de Manises en marcha, de un año para otro no se hace"
+    },
+    {
+      "start": 3014.3,
+      "end": 3018.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "una ronda, y y las cosas son así. O sea, si hay algo que agradecer"
+    },
+    {
+      "start": 3018.5,
+      "end": 3022.7,
+      "speaker": "c04/SPEAKER_02",
+      "text": "al gobierno de la Diputación actual es que ha sabido ver que esas necesidades"
+    },
+    {
+      "start": 3022.7,
+      "end": 3026.8,
+      "speaker": "c04/SPEAKER_02",
+      "text": "y esas reivindicaciones que hacían falta, había que continuarlas. La carretera de Manises fue una obra"
+    },
+    {
+      "start": 3026.8,
+      "end": 3029.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "adjudicada antes del dos"
+    },
+    {
+      "start": 3000,
+      "end": 3002.3,
+      "speaker": "c05/SPEAKER_00",
+      "text": "resumen de las elecciones del 2023."
+    },
+    {
+      "start": 3003.8,
+      "end": 3007.6,
+      "speaker": "c05/SPEAKER_00",
+      "text": "La rotonda de Reva es algo que hemos ido trabajando antes del 2023."
+    },
+    {
+      "start": 3008.4,
+      "end": 3013.9,
+      "speaker": "c05/SPEAKER_00",
+      "text": "Entonces no se puede uno, no se trata de repartirse las medallas, pero si vamos a ponernos dignos, pues digamos las cosas como son."
+    },
+    {
+      "start": 3014.6,
+      "end": 3018,
+      "speaker": "c05/SPEAKER_00",
+      "text": "Entonces, por nuestra parte sí que agradecer a la Diputación, a los técnicos"
+    },
+    {
+      "start": 3018,
+      "end": 3025,
+      "speaker": "c05/SPEAKER_00",
+      "text": "y a la diputada en este caso, Reme Mazzolari, que ha sabido respetar, entender y comprender la importancia"
+    },
+    {
+      "start": 3025,
+      "end": 3032.1,
+      "speaker": "c05/SPEAKER_00",
+      "text": "de las reivindicaciones de Riba-roja, que además han sido avaladas por el director de carreteras, el director general,"
+    },
+    {
+      "start": 3032.8,
+      "end": 3037.9,
+      "speaker": "c05/SPEAKER_00",
+      "text": "y ver que eso era necesario independientemente del color del Ayuntamiento que estuviese gobernando. Eso sí"
+    },
+    {
+      "start": 3037.9,
+      "end": 3041.5,
+      "speaker": "c05/SPEAKER_00",
+      "text": "que se le puede decir, pero ser tan valiente como para decir que ha llegado el PP y hemos plantado la bandera,"
+    },
+    {
+      "start": 3041.5,
+      "end": 3045.4,
+      "speaker": "c05/SPEAKER_00",
+      "text": "no, no es así y no se puede decir de esa manera. Nada más."
+    },
+    {
+      "start": 3051.2,
+      "end": 3054.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Pues efectivamente, el punto ya está en el alto de la B, pero bueno, eso no me mata a mí, cada uno hace"
+    },
+    {
+      "start": 3054.7,
+      "end": 3059.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "la suya política y sea treure pit de las cuestiones."
+    },
+    {
+      "start": 3059.3,
+      "end": 3064.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Yo, yo sí que, hay un tema que creo que es importante que ustedes tienen que saber,"
+    },
+    {
+      "start": 3064.6,
+      "end": 3067.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "que efectivamente, hay dos otras cuestiones. Primero,"
+    },
+    {
+      "start": 3067.9,
+      "end": 3071.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "eh la circunvalación está en el plan general de Riba-roja de Túria,"
+    },
+    {
+      "start": 3072.5,
+      "end": 3076.5,
+      "speaker": "c05/SPEAKER_01",
+      "text": "es decir, la de las Escoltes, ¿vale? Y por tanto, desde el primer hora ya lo dijimos aquí,"
+    },
+    {
+      "start": 3076.5,
+      "end": 3080.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "aunque ustedes no estaban ahí en este banquillo, estaban como cabeza de la oposición, estaban en la policía local,"
+    },
+    {
+      "start": 3081.2,
+      "end": 3085.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "ya dijimos que una de las intenciones nuestras era en nuestro plan general que no dependiera de la Diputación Provincial."
+    },
+    {
+      "start": 3086.5,
+      "end": 3090.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Nosotros podíamos haber hecho eso sin la Diputación Provincial, por tanto,"
+    },
+    {
+      "start": 3090.7,
+      "end": 3095.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "niego la mayor de lo que ha dicho, más allá de que confirme lo que dice la Teresa."
+    },
+    {
+      "start": 3096,
+      "end": 3097.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Después, decir más cosas."
+    },
+    {
+      "start": 3098,
+      "end": 3100.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Miren, hay ayuntamientos que si no hubieran actuado con nosotros,"
+    },
+    {
+      "start": 3100.9,
+      "end": 3104.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "no habrían hecho ni rotonda ni rotondas. ¿Y sabe por qué?"
+    },
+    {
+      "start": 3104.9,
+      "end": 3107.5,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Porque también lo ha dicho y lo ha dejado caer la nuestra concejala."
+    },
+    {
+      "start": 3107.5,
+      "end": 3110.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "La rotonda no la paga la Diputación Provincial,"
+    },
+    {
+      "start": 3110.8,
+      "end": 3113.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "la que beneficia a los vecinos de Reva."
+    },
+    {
+      "start": 3114.3,
+      "end": 3117.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Esa rotonda sale porque nosotros aportamos dinero, si no no habría salido."
+    },
+    {
+      "start": 3118.5,
+      "end": 3122.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Si el Ayuntamiento no hubiera puesto el diez por cien de esa rotonda,"
+    },
+    {
+      "start": 3122.2,
+      "end": 3125.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "de los accesos, la rotonda no sale. Otros ayuntamientos,"
+    },
+    {
+      "start": 3125.7,
+      "end": 3129.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "alcaldes dicen que no ponen ni un euro y hay que lo haga la Diputación, que es su responsabilidad."
+    },
+    {
+      "start": 3129.8,
+      "end": 3132.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Sale porque ponemos el diez por cien, para que lo sepa."
+    },
+    {
+      "start": 3133.4,
+      "end": 3136,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Tercera cuestión importante."
+    },
+    {
+      "start": 3136,
+      "end": 3140.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "En esa carretera hemos actuado varias veces porque ya se ha referido a la rotonda,"
+    },
+    {
+      "start": 3140.2,
+      "end": 3144.1,
+      "speaker": "c05/SPEAKER_01",
+      "text": "pero esos accidentes que teníamos en el cementerio y el paso de de peatones"
+    },
+    {
+      "start": 3144.1,
+      "end": 3148,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y escalas, de hecho, no gobernaba el Partido Popular, que estaría bien si lo hubiera hecho él, pero en este caso,"
+    },
+    {
+      "start": 3148.7,
+      "end": 3152.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "en la Diputación ya ha gobernado otro partido, ¿vale?"
+    },
+    {
+      "start": 3153.2,
+      "end": 3156.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Y además, en esa rotonda que ha dicho antes ahora,"
+    },
+    {
+      "start": 3156.4,
+      "end": 3160.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "había un problema porque había una acequia en medio y habían accidentes"
+    },
+    {
+      "start": 3160.7,
+      "end": 3164.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y fue el anterior gobierno de la Diputación Provincial que actuó"
+    },
+    {
+      "start": 3164.2,
+      "end": 3168.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "asfaltándolo, tirando a la basura y haciendo un lugar seguro que no existía"
+    },
+    {
+      "start": 3168.3,
+      "end": 3171.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y que habían accidentes importantísimos en la misma carretera. Y además fue otro gobierno"
+    },
+    {
+      "start": 3171.6,
+      "end": 3175.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "el que adjudicó el mantenimiento, que era muy importante y no existía y se lo queda Becsa,"
+    },
+    {
+      "start": 3175.7,
+      "end": 3179.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "de la 370 y la 374, que es la que va a Manises"
+    },
+    {
+      "start": 3179.9,
+      "end": 3183.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y la que va a L'Eliana, que lo hace Becsa, que es la empresa que se va a adjudicar el mantenimiento, que hasta"
+    },
+    {
+      "start": 3183.8,
+      "end": 3188,
+      "speaker": "c05/SPEAKER_01",
+      "text": "el 2021-22 no había mantenimiento."
+    },
+    {
+      "start": 3188,
+      "end": 3190.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Y por último y para acabar, pues yo pienso que hay dos temas importantes"
+    },
+    {
+      "start": 3190.9,
+      "end": 3194.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "que tienen que quedar claros aquí, más allá de que nosotros estamos contentísimos"
+    },
+    {
+      "start": 3194.2,
+      "end": 3197.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "de que venga el presidente de la Diputación y Reme Mazzolari y que inauguren y que estén con nosotros"
+    },
+    {
+      "start": 3197.9,
+      "end": 3201.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y tendrán, vamos, primera plana,"
+    },
+    {
+      "start": 3201.8,
+      "end": 3204.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "de presidente y diputada, encantados."
+    },
+    {
+      "start": 3205.2,
+      "end": 3208.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Ahora bien, ese atrevimiento de decir que gracias al Partido Popular se hace,"
+    },
+    {
+      "start": 3208.6,
+      "end": 3210.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "pues es equivocado."
+    },
+    {
+      "start": 3210.4,
+      "end": 3213.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "El Partido Popular ha seguido y, como bien ha dicho nuestra concejala,"
+    },
+    {
+      "start": 3214.2,
+      "end": 3217.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "la carretera no es que no iba,"
+    },
+    {
+      "start": 3217.4,
+      "end": 3220.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "es que estaba paralizada en el punto más importante, la 370,"
+    },
+    {
+      "start": 3220.9,
+      "end": 3224.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "la que va a Manises, y se paralizó porque el Partido Popular de la Generalitat Valenciana,"
+    },
+    {
+      "start": 3224.2,
+      "end": 3228,
+      "speaker": "c05/SPEAKER_01",
+      "text": "el Ayuntamiento de Valencia y la Diputación Provincial no ponían seis millones de euros que valía cambiar las tuberías"
+    },
+    {
+      "start": 3228,
+      "end": 3231.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "de la EMSHI, seis millones de euros,"
+    },
+    {
+      "start": 3231.9,
+      "end": 3235.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "que no pusieron y había discusión entre el mismo partido, y se quedó paralizado"
+    },
+    {
+      "start": 3235.8,
+      "end": 3239.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "e hicieron el tramo menos necesario, que el más importante, que era donde había muertos,"
+    },
+    {
+      "start": 3239.9,
+      "end": 3244.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "muertos y accidentes importantísimos, hasta que no llegamos nosotros y un gobierno de la Diputación Socialista,"
+    },
+    {
+      "start": 3244.3,
+      "end": 3248,
+      "speaker": "c05/SPEAKER_01",
+      "text": "no hicieron las rotondas. ¿Saben cuánto valen las rotondas? Un millón de euros."
+    },
+    {
+      "start": 3248,
+      "end": 3251.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "En un millón de euros, a partir de ahí no ha habido ningún muerto y ningún accidente grave,"
+    },
+    {
+      "start": 3251.8,
+      "end": 3255.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "un millón de euros. Y no querían hacerlo ni el Partido Popular que gobernaba la Diputación,"
+    },
+    {
+      "start": 3255.4,
+      "end": 3259.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "ni el Partido Popular que estaba gobernando el Ayuntamiento de Valencia y por entero la EMSHI, ni el Partido Popular de la Generalitat Valenciana."
+    },
+    {
+      "start": 3259.6,
+      "end": 3263.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Eso es lo que pasaba en el tramo de la carretera 370 y como está documentado, cuando venga el momento y toque, os lo demostraremos."
+    },
+    {
+      "start": 3263.8,
+      "end": 3267.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Y se licitó antes de las elecciones del 2023."
+    },
+    {
+      "start": 3267.4,
+      "end": 3270.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Si no, bueno, me imagino que también lo hubieran licitado el nuevo gobierno, como es lógico,"
+    },
+    {
+      "start": 3270.8,
+      "end": 3273.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "pero al César lo que es del César, ¿vale?"
+    },
+    {
+      "start": 3273.7,
+      "end": 3277.5,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Y no hay ningún problema, insisto, porque la relación es muy buena. Es más, la última vez que vino el presidente aquí,"
+    },
+    {
+      "start": 3277.5,
+      "end": 3280.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "que por cierto, no me no me dijo nada, pero yo me parece muy bien también que esas cosas pasen"
+    },
+    {
+      "start": 3280.9,
+      "end": 3284.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y el hombre va a hacer, bueno, un boceto del puente del río"
+    },
+    {
+      "start": 3284.8,
+      "end": 3288.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y estamos muy contentos de que de que lo hiciera, ¿vale?, que habiendo estado aquí va a decir: «El puente te lo paga la Diputación"
+    },
+    {
+      "start": 3288.7,
+      "end": 3291.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y y se abrirá en septiembre». No me va a decir nada, yo le fui le fui a mandar un WhatsApp personal agradeciéndoselo"
+    },
+    {
+      "start": 3291.8,
+      "end": 3295.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "y estamos contentísimos de que venga él, la diputada y que efectivamente nos ayuden."
+    },
+    {
+      "start": 3296.2,
+      "end": 3299.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Y ya acabando, le le emplazo dos cuestiones,"
+    },
+    {
+      "start": 3299.7,
+      "end": 3303.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "ya que como usted ha hablado de él y gracias a eso posiblemente nos lo va a hacer, eh sí, sí, pero hay muchas cosas, el conservatorio,"
+    },
+    {
+      "start": 3303.4,
+      "end": 3307.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "ahora hablaremos de las de los vales inundables para que hable de más cosas, que tiene una lista importante"
+    },
+    {
+      "start": 3307.2,
+      "end": 3311.2,
+      "speaker": "c05/SPEAKER_01",
+      "text": "de la Generalitat y Diputación que seguro que si habla usted se los va a hacer. Es más, le vamos a remitir esa lista por carta"
+    },
+    {
+      "start": 3311.2,
+      "end": 3314.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "dirigida al PP de nuestro pueblo, en todas las bandas,"
+    },
+    {
+      "start": 3314.9,
+      "end": 3318.5,
+      "speaker": "c05/SPEAKER_01",
+      "text": "para ver si antes de la legislatura están hechas."
+    },
+    {
+      "start": 3318.5,
+      "end": 3322,
+      "speaker": "c05/SPEAKER_01",
+      "text": "No, esto no, lo tendrán."
+    },
+    {
+      "start": 3322,
+      "end": 3324.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Porque me quede así, ¿vale?"
+    },
+    {
+      "start": 3324.9,
+      "end": 3327.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Pasemos a la votación."
+    },
+    {
+      "start": 3327.3,
+      "end": 3329.1,
+      "speaker": "c05/SPEAKER_01",
+      "text": "¿Anem a passar a esta votación?"
+    },
+    {
+      "start": 3339.6,
+      "end": 3344,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Se aprueba por unanimidad. Pasemos al siguiente punto del día"
+    },
+    {
+      "start": 3344,
+      "end": 3347.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "que es un punto de Fomento Económico, acuerdo plenario relativo a festividades locales."
+    },
+    {
+      "start": 3347.8,
+      "end": 3349.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "José Ángel."
+    },
+    {
+      "start": 3349.9,
+      "end": 3353.9,
+      "speaker": "c05/SPEAKER_03",
+      "text": "Hay que ratificar la inclusión del asunto en el orden del día."
+    },
+    {
+      "start": 3354.5,
+      "end": 3358.5,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Ah, qué bien, vale, este como estaba sin dictaminar,"
+    },
+    {
+      "start": 3358.5,
+      "end": 3362,
+      "speaker": "c05/SPEAKER_01",
+      "text": "aprobamos primer, no es urgencia, es dictaminar, ¿no?"
+    },
+    {
+      "start": 3362,
+      "end": 3363.6,
+      "speaker": "c05/SPEAKER_03",
+      "text": "Sí, la inclusión."
+    },
+    {
+      "start": 3363.6,
+      "end": 3367.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Anem a probar dictaminar este punto para que"
+    },
+    {
+      "start": 3367.6,
+      "end": 3369.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "para que entre. A ver."
+    },
+    {
+      "start": 3369.3,
+      "end": 3371.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "¿José, comentas algo o no es ninguna urgencia, no?"
+    },
+    {
+      "start": 3371.9,
+      "end": 3378.1,
+      "speaker": "c05/SPEAKER_04",
+      "text": "No, simplemente que no se ha llevado a la comisión, no se ha llevado a la comisión informativa y no ha podido ser dictaminado, pero sí que está en el orden del día."
+    },
+    {
+      "start": 3378.1,
+      "end": 3380,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Votemos ya, ¿no?"
+    },
+    {
+      "start": 3380,
+      "end": 3380.7,
+      "speaker": "c05/SPEAKER_04",
+      "text": "Sí."
+    },
+    {
+      "start": 3380.7,
+      "end": 3383,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Anem a votar primer dictaminar."
+    },
+    {
+      "start": 3386.4,
+      "end": 3388.2,
+      "speaker": "c05/SPEAKER_05",
+      "text": "Yo tengo una duda."
+    },
+    {
+      "start": 3388.2,
+      "end": 3389,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Sí."
+    },
+    {
+      "start": 3389,
+      "end": 3390.6,
+      "speaker": "c05/SPEAKER_05",
+      "text": "Hay un, no sé a quién pedir."
+    },
+    {
+      "start": 3392.4,
+      "end": 3396.4,
+      "speaker": "c05/SPEAKER_05",
+      "text": "Eh cuando no está dictaminado, ¿hace falta votar el que la inclusión en el punto del pleno?"
+    },
+    {
+      "start": 3396.4,
+      "end": 3402.1,
+      "speaker": "c05/SPEAKER_03",
+      "text": "La que se incluye, o sea, todos los asuntos que vienen al pleno tienen que estar... Sí, perdón. La falta de costumbre."
+    },
+    {
+      "start": 3402.1,
+      "end": 3403,
+      "speaker": "c05/SPEAKER_05",
+      "text": "Sí."
+    },
+    {
+      "start": 3406.8,
+      "end": 3411.3,
+      "speaker": "c05/SPEAKER_03",
+      "text": "Vale, pues todos los asuntos que se tratan en el pleno tienen, es obligatorio que estén previamente dictaminados en comisión informativa."
+    },
+    {
+      "start": 3411.3,
+      "end": 3416.7,
+      "speaker": "c05/SPEAKER_03",
+      "text": "Si no lo están, pueden venir igualmente al pleno pero hay que ratificar su inclusión en el orden del día. Esta esta inclusión, esta ratificación exige mayoría simple."
+    },
+    {
+      "start": 3416.7,
+      "end": 3421,
+      "speaker": "c05/SPEAKER_03",
+      "text": "Si el asunto no estuviera incluido en el orden del día, requeriría mayoría absoluta para poder tratarse en el pleno."
+    },
+    {
+      "start": 3421,
+      "end": 3424.8,
+      "speaker": "c05/SPEAKER_03",
+      "text": "Es diferente pero también hay que ratificarlo porque no está dictaminado."
+    },
+    {
+      "start": 3425.4,
+      "end": 3429.5,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Una cosa es la urgencia y otra cosa es dictaminar, por eso cambian las mayorías. Éste"
+    },
+    {
+      "start": 3429.5,
+      "end": 3434.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "hemos de dictaminar el punto. Anem a votar para dictaminar."
+    },
+    {
+      "start": 3445.6,
+      "end": 3448.9,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Anem a votar a mano alzada si os parece. ¿Grupo Socialista?"
+    },
+    {
+      "start": 3448.9,
+      "end": 3451.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Bueno, a favor... A favor."
+    },
+    {
+      "start": 3451.8,
+      "end": 3453.6,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Abstenciones."
+    },
+    {
+      "start": 3454.2,
+      "end": 3459.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Pues se queda aprobado o dictaminado por los votos a favor del Grupo Socialista y las abstenciones de los otros grupos políticos."
+    },
+    {
+      "start": 3460.3,
+      "end": 3462.8,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Ahora pasamos sí al punto, que es el"
+    },
+    {
+      "start": 3462.8,
+      "end": 3465.3,
+      "speaker": "c05/SPEAKER_01",
+      "text": "el tema de las festividades locales, ¿José?"
+    },
+    {
+      "start": 3465.9,
+      "end": 3470.9,
+      "speaker": "c05/SPEAKER_02",
+      "text": "Bueno, pues es aprobar las dos festividades laborales locales que son el 13 de abril, San Vicente,"
+    },
+    {
+      "start": 3470.9,
+      "end": 3474.9,
+      "speaker": "c05/SPEAKER_02",
+      "text": "y el 14 de septiembre, la festividad del Cristo."
+    },
+    {
+      "start": 3474.9,
+      "end": 3476.5,
+      "speaker": "c05/SPEAKER_02",
+      "text": "Ya está. Gracias."
+    },
+    {
+      "start": 3476.5,
+      "end": 3480,
+      "speaker": "c05/SPEAKER_01",
+      "text": "¿Alguna cuestión al respecto, alguna palabra? Eh, Rafa."
+    },
+    {
+      "start": 3483.9,
+      "end": 3487.6,
+      "speaker": "c05/SPEAKER_06",
+      "text": "Sí, eh a mí me gustaría preguntarle al concejal"
+    },
+    {
+      "start": 3487.6,
+      "end": 3490.7,
+      "speaker": "c05/SPEAKER_06",
+      "text": "cómo es que no ha pasado por comisiones informativas."
+    },
+    {
+      "start": 3503.2,
+      "end": 3504.6,
+      "speaker": "c05/SPEAKER_02",
+      "text": "¡Uf!"
+    },
+    {
+      "start": 3504.6,
+      "end": 3505.7,
+      "speaker": "c05/SPEAKER_01",
+      "text": "¡Hombre!"
+    },
+    {
+      "start": 3505.7,
+      "end": 3508.8,
+      "speaker": "c05/SPEAKER_02",
+      "text": "Pues simplemente porque se tenía que llevar a mesa"
+    },
+    {
+      "start": 3508.8,
+      "end": 3512.9,
+      "speaker": "c05/SPEAKER_02",
+      "text": "y no se no se ha podido enviar porque había un problema un problema electrónico y ya está"
+    },
+    {
+      "start": 3512.9,
+      "end": 3515.2,
+      "speaker": "c05/SPEAKER_02",
+      "text": "y se ha enviado pues a así."
+    },
+    {
+      "start": 3515.2,
+      "end": 3518.5,
+      "speaker": "c05/SPEAKER_02",
+      "text": "Si hay algún problema en en que sean esos dos días pues lo dices,"
+    },
+    {
+      "start": 3518.5,
+      "end": 3522.6,
+      "speaker": "c05/SPEAKER_02",
+      "text": "eh y lo hemos traído porque realmente nos lo han, como otras veces,"
+    },
+    {
+      "start": 3522.6,
+      "end": 3526.4,
+      "speaker": "c05/SPEAKER_02",
+      "text": "nos lo han pedido dos veces, que podíamos haberlo traído en septiembre, pero como han sido tan requeridos"
+    },
+    {
+      "start": 3526.4,
+      "end": 3530.2,
+      "speaker": "c05/SPEAKER_02",
+      "text": "así, pues he dicho: «Bueno, pues vamos a aplicarlo y ya está», que podíamos haberlo traído en el mes de septiembre"
+    },
+    {
+      "start": 3530.2,
+      "end": 3533.1,
+      "speaker": "c05/SPEAKER_02",
+      "text": "que ya no había problemas electrónicos,"
+    },
+    {
+      "start": 3533.1,
+      "end": 3536,
+      "speaker": "c05/SPEAKER_02",
+      "text": "desde, bueno, desde técnicamente y ya está, pero no hay ningún otro problema."
+    },
+    {
+      "start": 3536,
+      "end": 3537.3,
+      "speaker": "c05/SPEAKER_02",
+      "text": "Pero bueno."
+    },
+    {
+      "start": 3542.4,
+      "end": 3545.9,
+      "speaker": "c05/SPEAKER_02",
+      "text": "Mesa no es la mesa de cenar, es de de la mesa..."
+    },
+    {
+      "start": 3545.9,
+      "end": 3549.9,
+      "speaker": "c05/SPEAKER_02",
+      "text": "Mesa, la mesa de negociación, la mesa de negociación en el sindicato."
+    },
+    {
+      "start": 3550.5,
+      "end": 3554.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Que tenían que haber pasado por la mesa de de trabajadores y hasta que no se ha pasado, pues no se ha podido."
+    },
+    {
+      "start": 3554.4,
+      "end": 3557.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "De todas maneras, tampoco es materia de pleno, si hubiéramos querido no lo hubiéramos traído, pero bueno."
+    },
+    {
+      "start": 3557.4,
+      "end": 3561.4,
+      "speaker": "c05/SPEAKER_01",
+      "text": "Pasamos a a la votación si os parece, si no hay más palabras. Es el 13 de abril y San Vicente, festivas de siempre."
+    },
+    {
+      "start": 3600,
+      "end": 3605.3,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Vale, pues s'aprueba por unanimitat, passem al cinc punt del día,"
+    },
+    {
+      "start": 3605.3,
+      "end": 3615,
+      "speaker": "c06/SPEAKER_00",
+      "text": "que és d'urbanisme, i és el reajuste d'anualitats del conveni en Presidència de la Generalitat,"
+    },
+    {
+      "start": 3615,
+      "end": 3621.9,
+      "speaker": "c06/SPEAKER_00",
+      "text": "que està sense dictaminar. En vegada de dictaminar al principi, votem, no? Lo mateix."
+    },
+    {
+      "start": 3621.9,
+      "end": 3624,
+      "speaker": "c06/SPEAKER_01",
+      "text": "A la mà alçada altra vegada?"
+    },
+    {
+      "start": 3624,
+      "end": 3627.2,
+      "speaker": "c06/SPEAKER_00",
+      "text": "No, vamos a ver si puede cambiarlo."
+    },
+    {
+      "start": 3627.2,
+      "end": 3627.9,
+      "speaker": "c06/SPEAKER_01",
+      "text": "Ya está."
+    },
+    {
+      "start": 3627.9,
+      "end": 3630.6,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Vale. Anem a votar dictaminar el punt, eh."
+    },
+    {
+      "start": 3630.6,
+      "end": 3633.3,
+      "speaker": "c06/SPEAKER_02",
+      "text": "Pero votem ara, sí?"
+    },
+    {
+      "start": 3633.3,
+      "end": 3634.6,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Sí, sí, ahí, ahí."
+    },
+    {
+      "start": 3634.6,
+      "end": 3636.6,
+      "speaker": "c06/SPEAKER_01",
+      "text": "Sí, sí, ya pueden. Electrónicamente ya pueden."
+    },
+    {
+      "start": 3636.6,
+      "end": 3638.3,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Dictaminar."
+    },
+    {
+      "start": 3638.3,
+      "end": 3644.9,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Anem a votar."
+    },
+    {
+      "start": 3644.9,
+      "end": 3646.1,
+      "speaker": "c06/SPEAKER_01",
+      "text": "Ya está."
+    },
+    {
+      "start": 3646.1,
+      "end": 3648,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Ah, no, vale."
+    },
+    {
+      "start": 3648,
+      "end": 3654.9,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Pues queda dictaminat a favor per once vots a fav- once a favor i nou abstencions. Per el Grup Socialista,"
+    },
+    {
+      "start": 3654.9,
+      "end": 3655.9,
+      "speaker": "c06/SPEAKER_01",
+      "text": "A favor."
+    },
+    {
+      "start": 3655.9,
+      "end": 3657.6,
+      "speaker": "c06/SPEAKER_03",
+      "text": "Partit Popular,"
+    },
+    {
+      "start": 3657.6,
+      "end": 3658.7,
+      "speaker": "c06/SPEAKER_03",
+      "text": "abstención."
+    },
+    {
+      "start": 3658.7,
+      "end": 3660.1,
+      "speaker": "c06/SPEAKER_04",
+      "text": "Vox, abstención."
+    },
+    {
+      "start": 3660.1,
+      "end": 3662,
+      "speaker": "c06/SPEAKER_05",
+      "text": "Esquerra Unida-Podem, abstenció."
+    },
+    {
+      "start": 3662,
+      "end": 3663.4,
+      "speaker": "c06/SPEAKER_06",
+      "text": "I Compromís,"
+    },
+    {
+      "start": 3663.4,
+      "end": 3664.6,
+      "speaker": "c06/SPEAKER_06",
+      "text": "abstenció."
+    },
+    {
+      "start": 3664.6,
+      "end": 3666.5,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Vale, passem al punt sis, eh?"
+    },
+    {
+      "start": 3666.5,
+      "end": 3667.4,
+      "speaker": "c06/SPEAKER_01",
+      "text": "Sí."
+    },
+    {
+      "start": 3667.4,
+      "end": 3678.4,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Bueno, pues buenas tardes de nuevo. Traemos reajuste anualidades del convenio entre Presidencia de la Generalitat y el Ayuntamiento para las la finalización de las obras del centro polivalente."
+    },
+    {
+      "start": 3678.4,
+      "end": 3689.2,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Por resumir y poner también un poco en antecedentes, eh en el dos mil quince nos encontramos un edificio que se había hecho una actuación por un plan creo que era estatal o de la Conselleria, no recuerdo"
+    },
+    {
+      "start": 3689.2,
+      "end": 3690.7,
+      "speaker": "c06/SPEAKER_07",
+      "text": "no recuerdo bien,"
+    },
+    {
+      "start": 3690.7,
+      "end": 3692.2,
+      "speaker": "c06/SPEAKER_02",
+      "text": "Autonómico."
+    },
+    {
+      "start": 3692.2,
+      "end": 3703.8,
+      "speaker": "c06/SPEAKER_07",
+      "text": "perdón, autonómico, y nuestra idea era pues eh poder ejecutar esa obra eh finalizarla, ¿no? Hicimos con La Bototalla, la idea era también y sigue siendo continuar con esta."
+    },
+    {
+      "start": 3703.8,
+      "end": 3713.8,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Y en el dos mil diecinueve eh aju- adjudicamos en Junta de Gobierno acordamos la adjudicación de la redacción del proyecto."
+    },
+    {
+      "start": 3713.8,
+      "end": 3722.9,
+      "speaker": "c06/SPEAKER_07",
+      "text": "A partir de entonces han sido conversaciones con con Generalitat, con tanto con Conselleria de Educación como con Presidencia,"
+    },
+    {
+      "start": 3722.9,
+      "end": 3733,
+      "speaker": "c06/SPEAKER_07",
+      "text": "porque la idea era tener una colaboración para hacer ese edificio, que son seis millones de euros, y también eh como dos dos actuaciones, ¿no? Por una parte lo que era la ejecución del edificio"
+    },
+    {
+      "start": 3733,
+      "end": 3743.7,
+      "speaker": "c06/SPEAKER_07",
+      "text": "y por otra parte también el traspaso de todo ese personal pues que hace más de treinta años este municipio eh cogió pulmón y y y desde entonces está a costa de de los impuestos de de nuestros de nuestros vecinos y vecinas."
+    },
+    {
+      "start": 3743.7,
+      "end": 3755.4,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Por todos los gobiernos que han habido se han entendido que eso tenía que seguir adelante, pero también entendemos que la responsabilidad de la Generalitat y en algún momento u otro eso tenía que asumirse."
+    },
+    {
+      "start": 3755.4,
+      "end": 3765.6,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Sí que es verdad que antes antes del dos mil veintitrés teníamos esos dos acuerdos: con Presidencia se acordó un convenio en el que esa ejecución de la obra sería el cincuenta por cien"
+    },
+    {
+      "start": 3765.6,
+      "end": 3778.2,
+      "speaker": "c06/SPEAKER_07",
+      "text": "eh Generalitat y el cincuenta por cien el Ayuntamiento, y aparte también sería la absorción de de ese personal a a a pasar sería a pasar a ser ya personal propio de la GVA y no municipal, no a costa de de nuestro de nuestro presupuesto."
+    },
+    {
+      "start": 3778.2,
+      "end": 3789.6,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Hemos de decir que a partir del dos mil veintitrés cambiamos de legislatura, cambiamos de gobierno en autonómico, y hemos de agradecer a la Dirección General de Administraciones Locales"
+    },
+    {
+      "start": 3789.6,
+      "end": 3800.7,
+      "speaker": "c06/SPEAKER_07",
+      "text": "que en la línea de la ejecución de las obras se ha mantenido, o sea, el convenio seguimos en esa línea, se sigue manteniendo ese compromiso que ya había. No hemos tenido tanta suerte en el tema del personal,"
+    },
+    {
+      "start": 3800.7,
+      "end": 3812.9,
+      "speaker": "c06/SPEAKER_07",
+      "text": "porque sí que es verdad que esa actuación en la que el Ayuntamiento aporta dos millones novecientos aproximadamente, pues la idea era amortizarlo con ese coste de personal que se suponía que a partir del dos mil veintitrés iba a empezar a"
+    },
+    {
+      "start": 3812.9,
+      "end": 3824.2,
+      "speaker": "c06/SPEAKER_07",
+      "text": "a absorber la Generalitat y que nos suponía aproximadamente un millón cien, un millón doscientos mil euros, con lo cual esa aportación nuestra, ¿no?, íbamos en tres años aproximadamente"
+    },
+    {
+      "start": 3824.2,
+      "end": 3835.3,
+      "speaker": "c06/SPEAKER_07",
+      "text": "poder dejarla cubierta y ya quitarnos ese gasto. No ha sido así, pero seguimos entendiendo que si tiene que pasar por tener unas unas infraestructuras como toca,"
+    },
+    {
+      "start": 3835.3,
+      "end": 3847,
+      "speaker": "c06/SPEAKER_07",
+      "text": "hay que hacer el edificio y a partir de ahí esperamos y como mantenido de lo que ha dicho el alcalde a a al Partido Popular, a Alberto, pues que que esperamos esa colaboración de esa reivindicación"
+    },
+    {
+      "start": 3847,
+      "end": 3858,
+      "speaker": "c06/SPEAKER_07",
+      "text": "de que eso siga adelante. Esto ha sido un proceso largo porque primero ha sido el proyecto, luego ha sido ajustar pues la aprobación de ese proyecto, la licitación de unas obras de unas obras de seis millones de euros lleva su trámite,"
+    },
+    {
+      "start": 3858,
+      "end": 3867.3,
+      "speaker": "c06/SPEAKER_07",
+      "text": "y nos ha ido llevando a unos ajustes en las anualidades que finalmente teniendo ya el adjudicatario de la obra, todo el tema jurídico, todo el tema de fiscalización, entendemos"
+    },
+    {
+      "start": 3867.3,
+      "end": 3878.4,
+      "speaker": "c06/SPEAKER_07",
+      "text": "que también nuestra consignación económica inicial la tenemos desde el dos mil veinte creo que es, dos mil veinte, dos mil veintiuno ya cogido todo, se ha alineado todo afortunadamente, y después de la última reunión que tuvimos con Dirección General de Administraciones Locales a principio de"
+    },
+    {
+      "start": 3878.4,
+      "end": 3888.6,
+      "speaker": "c06/SPEAKER_07",
+      "text": "de este mes, pues la idea es llevar ese reajuste de anualidades a el que tenéis aquí puesto, que sería en el dos mil veintiséis"
+    },
+    {
+      "start": 3888.6,
+      "end": 3899.7,
+      "speaker": "c06/SPEAKER_07",
+      "text": "la Generalitat aportaría un millón ochocientos aproximadamente y el Ayuntamiento unos seiscientos mil euros, y en el dos mil veintisiete la GVA un millón ciento cincuenta mil aproximadamente por redondear"
+    },
+    {
+      "start": 3899.7,
+      "end": 3908.2,
+      "speaker": "c06/SPEAKER_07",
+      "text": "y el Ayuntamiento de Riba-roja un millón ochocientos mil. La idea es que nosotros llevemos este reajuste para concretarlo."
+    },
+    {
+      "start": 3908.2,
+      "end": 3918.5,
+      "speaker": "c06/SPEAKER_07",
+      "text": "El compromiso de la de la Dirección General de Administraciones Locales es en septiembre llevarlo al Consell y presentarnos el documento de adenda, que es el compromiso de la Generalitat de de su aportación,"
+    },
+    {
+      "start": 3918.5,
+      "end": 3932.6,
+      "speaker": "c06/SPEAKER_07",
+      "text": "y con eso formalizar ya definitivamente al adjudicatario, que lo tenemos ahí un poco esperando, y las obras iniciarlas en enero del dos mil veintiséis. Por todo ello, la explicación que os he comentado un poco por poner en antecedentes también a todo el mundo, es una obra importante,"
+    },
+    {
+      "start": 3932.6,
+      "end": 3943.3,
+      "speaker": "c06/SPEAKER_07",
+      "text": "pero también queremos que nuestros vecinos entiendan que nos llevamos un golpe considerable cuando esa aportación nuestra que esperábamos ir recuperándola de de de esa de ese traspaso de personal,"
+    },
+    {
+      "start": 3943.3,
+      "end": 3953.4,
+      "speaker": "c06/SPEAKER_07",
+      "text": "pues hemos tenido que reubicar muchas cosas. Entonces, la propuesta al pleno sería: en primer lugar, solicitar a la Dirección General de Administración Local"
+    },
+    {
+      "start": 3953.4,
+      "end": 3965.1,
+      "speaker": "c06/SPEAKER_07",
+      "text": "dependiente de la GVA, de Presidencia de la GVA, perdón, el reajuste de las anualidades que os he comentado; en segundo lugar, comunicar el presente acuerdo a la comisión de seguimiento del convenio y a la Dirección General."
+    },
+    {
+      "start": 3965.1,
+      "end": 3966.4,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Nada más."
+    },
+    {
+      "start": 3966.4,
+      "end": 3968.5,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Vosaltres teniu el torn?"
+    },
+    {
+      "start": 3968.5,
+      "end": 3970.4,
+      "speaker": "c06/SPEAKER_03",
+      "text": "No, no ens fa falta."
+    },
+    {
+      "start": 3970.4,
+      "end": 3972.4,
+      "speaker": "c06/SPEAKER_00",
+      "text": "Ah, vale. Paraules, al respecto, Alberto?"
+    },
+    {
+      "start": 3972.4,
+      "end": 3983,
+      "speaker": "c06/SPEAKER_03",
+      "text": "Yo supongo que estaréis en comunicación con la Generalitat Valenciana porque, claro, ahora se emite desde el pleno esta esta aprobación de de la remodelación del convenio,"
+    },
+    {
+      "start": 3983,
+      "end": 3993.7,
+      "speaker": "c06/SPEAKER_03",
+      "text": "agosto es inhábil completamente y de septiembre a diciembre tendría que resolver la Generalitat si acepta este reajuste de del convenio"
+    },
+    {
+      "start": 3993.7,
+      "end": 4001.9,
+      "speaker": "c06/SPEAKER_03",
+      "text": "para que se iniciaran en en enero las obras, entiendo. Pero, claro, solo hay tres meses de tiempo para"
+    },
+    {
+      "start": 4001.9,
+      "end": 4015.5,
+      "speaker": "c06/SPEAKER_03",
+      "text": "para que la Generalitat estudie y reajuste la aprobación de este convenio. Supongo que lo tendréis hablado. De todas formas, nosotros ya te digo, si quieres nos lo pasas y nosotros vamos a hablar,"
+    },
+    {
+      "start": 4015.5,
+      "end": 4025.2,
+      "speaker": "c06/SPEAKER_03",
+      "text": "igual que lo de la asunción del personal por parte de la Generalitat. Si existe un informe o un o un acuerdo"
+    },
+    {
+      "start": 4025.2,
+      "end": 4034.9,
+      "speaker": "c06/SPEAKER_03",
+      "text": "o un preacuerdo con la anterior Generalitat de que absorba el personal la Generalitat Valenciana, pues nosotros encantados de poder hablar y de poder ayudar al pueblo de Riba-roja y en este caso al gobierno socialista."
+    },
+    {
+      "start": 4034.9,
+      "end": 4042.2,
+      "speaker": "c06/SPEAKER_03",
+      "text": "Que por nosotros ningún inconveniente, pero supongo que esto si es un reajuste del convenio, tres meses"
+    },
+    {
+      "start": 4042.2,
+      "end": 4059.7,
+      "speaker": "c06/SPEAKER_03",
+      "text": "tendrán que acoplarse los presupuestos de la Generalitat a este reajuste y no sé si están dotados en el presupuesto del dos mil veinticinco en la Generalitat el el ajuste actual, a eso me refería. Gracias."
+    },
+    {
+      "start": 4059.7,
+      "end": 4062.1,
+      "speaker": "c06/SPEAKER_00",
+      "text": "¿Més paraules? Teresa."
+    },
+    {
+      "start": 4062.1,
+      "end": 4074.3,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Sí. Bueno, en primer lugar, eh con respecto al tema del personal vino en el pleno del veinticuatro de julio del dos mil veintitrés, ¿vale? En ese estaba el compromiso de ese convenio de ellos hacerse cargo del personal."
+    },
+    {
+      "start": 4074.3,
+      "end": 4085.4,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Por eso contábamos con lo que os he dicho: en el veintitrés nosotros ya iniciaba el curso en septiembre ya lo asumía y con eso eran con lo que el Ayuntamiento asumía el el tener ese dinero para las aportaciones."
+    },
+    {
+      "start": 4085.4,
+      "end": 4093.5,
+      "speaker": "c06/SPEAKER_07",
+      "text": "El veinticuatro de julio del veintitrés, en la sesión ordinaria del veinticuatro de julio del veintitrés. No obstante, cualquier documentación os la podemos hacer llegar sin ningún problema."
+    },
+    {
+      "start": 4093.5,
+      "end": 4104.6,
+      "speaker": "c06/SPEAKER_07",
+      "text": "Luego, por otra parte, decirte que con la Dirección General de Administración Local estamos en conversaciones pues yo creo que desde el dos mil veinte. Tenemos una comisión de seguimiento, ¿vale?, de de cómo ha ido evolucionando"
+    },
+    {
+      "start": 4104.6,
+      "end": 4113.9,
+      "speaker": "c06/SPEAKER_07",
+      "text": "lo que ha sido el tema de las anualidades y demás. Luego, en la última reunión que estuvimos estuvimos allí, de hecho, estuvo el alcalde, estuvo la secretaria, estuvo la interventora,"
+    },
+    {
+      "start": 4113.9,
+      "end": 4123.5,
+      "speaker": "c06/SPEAKER_07",
+      "text": "estuvo y estuve estuve yo y el arquitecto municipal, la arquitecta municipal también. Quiero decir que no es algo que les pille de nuevo. De hecho, su compromiso es que nosotros formalmente les enviemos el acuerdo de las anualidades"
+    },
+    {
+      "start": 4123.5,
+      "end": 4135.4,
+      "speaker": "c06/SPEAKER_07",
+      "text": "y ellos en el mes de septiembre, en el Consell que tienen en ese mes, eh presentarnos al Ayuntamiento el documento de adenda, que es el compromiso para cerrar. En esos meses, de septiembre si ellos nos presentan"
+    },
+    {
+      "start": 4135.4,
+      "end": 4146,
+      "speaker": "c06/SPEAKER_07",
+      "text": "el documento de adenda, que sí es como hemos quedado con ellos, hasta final de de año la intención es eh formalizar la contratación con la constructora,"
+    },
+    {
+      "start": 4146,
+      "end": 4157,
+      "speaker": "c06/SPEAKER_07",
+      "text": "y que iniciaran las obras en enero. O sea, no es que tienen que reestructurar las anualidades, esto es un seguimiento que hemos ido haciendo que agradecemos, por lo que te comento, de que ahí ha habido un un un seguimiento y una constancia de ver cómo iba esto adelante"
+    },
+    {
+      "start": 4157,
+      "end": 4168.1,
+      "speaker": "c06/SPEAKER_07",
+      "text": "de cara a la ejecución de la obra, y no es que ahora le vamos a ir a contrarreloj a ellos, en absoluto. En la última reunión lo que hicimos fue planificar precisamente eso, llevar por eso lo hemos llevado sin dictaminar, porque al tener la reunión, ver que era posible,"
+    },
+    {
+      "start": 4168.1,
+      "end": 4180.8,
+      "speaker": "c06/SPEAKER_07",
+      "text": "hacer todos los informes, ¿verdad, Lirio?, hacer todos los informes y tal para poder tenerlo y que ellos en septiembre pudieran hacer esa parte del compromiso del documento de adenda y tenerlo así formalizado. Nada más."
+    },
+    {
+      "start": 4180.8,
+      "end": 4193.4,
+      "speaker": "c06/SPEAKER_03",
+      "text": "Teresa, una puntualización. Cuando te refieres a que ya se trató lo del centro polivalente"
+    },
+    {
+      "start": 4200,
+      "end": 4206,
+      "speaker": "c07/SPEAKER_01",
+      "text": "valente. Yo me refería a la asunción de la entidad de todos los trabajadores del Ayuntamiento."
+    },
+    {
+      "start": 4206,
+      "end": 4221,
+      "speaker": "c07/SPEAKER_01",
+      "text": "En este punto, ¿se trata en en las obras de finalización, el contrato de obras de finalización del pleno del veintitrés? Que lo tengo delante, por eso te me refiero, que si es en este pleno por por leerlo."
+    },
+    {
+      "start": 4221,
+      "end": 4224.5,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Eh, ¿és que no hi ha més paraules, no? Vale."
+    },
+    {
+      "start": 4224.5,
+      "end": 4230.5,
+      "speaker": "c07/SPEAKER_03",
+      "text": "Perdón. Si veis en la propuesta de acuerdo, una, dos, tres, cuatro, en la quinta página,"
+    },
+    {
+      "start": 4230.5,
+      "end": 4246.5,
+      "speaker": "c07/SPEAKER_03",
+      "text": "¿vale?, en el último párrafo es donde os dice: \"En sesión ordinaria de pleno del Ayuntamiento celebrada el veinticuatro de julio de dos mil veintitrés, entre los puntos que acordamos, el primero era aprobar el convenio interadministrativo entre la Generalitat y el Ayuntamiento para el traspaso de medios personales,"
+    },
+    {
+      "start": 4246.5,
+      "end": 4254.5,
+      "speaker": "c07/SPEAKER_03",
+      "text": "económicos y materiales\", ¿vale? Ahí hablamos única y exclusivamente del personal, no de la ejecución de las obras."
+    },
+    {
+      "start": 4254.5,
+      "end": 4259.5,
+      "speaker": "c07/SPEAKER_03",
+      "text": "Pero no obstante, toda esa documentación que necesites, eh vamos, por supuesto..."
+    },
+    {
+      "start": 4259.5,
+      "end": 4309.5,
+      "speaker": "c07/SPEAKER_01",
+      "text": "No, yo no tengo esos expedientes. Yo pregunto primero de acuerdo con tramitar expediente de contrato de obras de finalización del centro polivalente cultural en Riba-roja de Túria."
+    },
+    {
+      "start": 4309.5,
+      "end": 4315.5,
+      "speaker": "c07/SPEAKER_04",
+      "text": "No, en la propuesta de acuerdo... Bueno, perdón, en el día de hoy, sí."
+    },
+    {
+      "start": 4315.5,
+      "end": 4325,
+      "speaker": "c07/SPEAKER_04",
+      "text": "En el mismo pleno hay dos puntos: uno relativo al inicio del contrato de obras y otro relativo al al convenio. Yo lo digo por si eso aclara."
+    },
+    {
+      "start": 4325,
+      "end": 4331,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Igual tens si no m'ha vist la propuesta de acuerdo."
+    },
+    {
+      "start": 4331,
+      "end": 4335,
+      "speaker": "c07/SPEAKER_02",
+      "text": "En l'actual... Sí, sí, en el que hui votem."
+    },
+    {
+      "start": 4335,
+      "end": 4341,
+      "speaker": "c07/SPEAKER_02",
+      "text": "I fent un relat un poc de tot, però bueno, bàsicament és per si hi ha alguna confusió, val?"
+    },
+    {
+      "start": 4341,
+      "end": 4346,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Lo que està dient Teresa és que durant molt de temps, des de l'any dos mil quinze, hem peleat per dues coses:"
+    },
+    {
+      "start": 4346,
+      "end": 4353,
+      "speaker": "c07/SPEAKER_02",
+      "text": "per a que els dos conservatoris, el de música i el de dansa, que no són competències pròpies nostres, són impròpies, són de la Generalitat,"
+    },
+    {
+      "start": 4353,
+      "end": 4359,
+      "speaker": "c07/SPEAKER_02",
+      "text": "i se van molts diners. El conjunt dels dos conservatoris en els quals estem molt a gust, com ha dit Teresa,"
+    },
+    {
+      "start": 4359,
+      "end": 4365,
+      "speaker": "c07/SPEAKER_02",
+      "text": "i s'ha de mantindre tots els governs i apostem per ells, però no obstant eixes competències impròpies que són de la Generalitat"
+    },
+    {
+      "start": 4365,
+      "end": 4373,
+      "speaker": "c07/SPEAKER_02",
+      "text": "mos costen entre ingressos i despeses més de dos milions d'euros en quant a paguen les taxes i la diferència. Aleshores"
+    },
+    {
+      "start": 4373,
+      "end": 4379,
+      "speaker": "c07/SPEAKER_02",
+      "text": "els veïns de Riba-roja pues posen molts diners per uns conservatoris que deuria de finançar íntegrament la Generalitat,"
+    },
+    {
+      "start": 4379,
+      "end": 4384,
+      "speaker": "c07/SPEAKER_02",
+      "text": "com és el cas de altres conservatoris que estan en la xarxa de la Generalitat Valenciana."
+    },
+    {
+      "start": 4384,
+      "end": 4390,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Hores en este en concret, que és el de dansa, ja tenim tancat un acord en presidència, igual que el conveni que tenim"
+    },
+    {
+      "start": 4390,
+      "end": 4397,
+      "speaker": "c07/SPEAKER_02",
+      "text": "per a fer l'infraestructura, on el personal i totes les despeses del conservatori de dansa"
+    },
+    {
+      "start": 4397,
+      "end": 4404,
+      "speaker": "c07/SPEAKER_02",
+      "text": "passaven a fer-se càrrec la Generalitat com ha passat en Benicarló o Noverda o en altres ajuntaments."
+    },
+    {
+      "start": 4404,
+      "end": 4411,
+      "speaker": "c07/SPEAKER_02",
+      "text": "I bueno, pues al final en eixe ple que estem citant, el de juliol, és on s'aprovà per tots"
+    },
+    {
+      "start": 4411,
+      "end": 4417,
+      "speaker": "c07/SPEAKER_02",
+      "text": "que se fera càrrec la Generalitat Valenciana efectivament a través d'un conveni."
+    },
+    {
+      "start": 4417,
+      "end": 4424,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Això significa que en una legislatura, eixe el conservatori de dansa ens va costar un milió i pico aproximadament, no?"
+    },
+    {
+      "start": 4424,
+      "end": 4431,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Milió i pico. I aleshores què ha passat? Que se nos ha desquadrat perquè eixos tres milions que hem de menys falta per a fer la inversió,"
+    },
+    {
+      "start": 4431,
+      "end": 4438,
+      "speaker": "c07/SPEAKER_02",
+      "text": "són sis, l'edifici val sis i pico, pues eixos tres nosaltres comptàvem de era de lo que anàvem a estalviar-se de les despeses de personal i de manteniments."
+    },
+    {
+      "start": 4438,
+      "end": 4445,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Com no ha pogut ser, hem tingut que reajustar i tinc que dir també que en eixe sentit pues hi ha hagut molt bona"
+    },
+    {
+      "start": 4445,
+      "end": 4451,
+      "speaker": "c07/SPEAKER_02",
+      "text": "relació en el director general d'Administracions Públiques en el sentit, i els tècnics i els funcionaris de la Generalitat actuals,"
+    },
+    {
+      "start": 4451,
+      "end": 4458,
+      "speaker": "c07/SPEAKER_02",
+      "text": "en el sentit d'entendre el problema i poder arribar a acords per a poder dur el projecte endavant i que no se mos caiguera,"
+    },
+    {
+      "start": 4458,
+      "end": 4465,
+      "speaker": "c07/SPEAKER_02",
+      "text": "perquè són tres milions d'euros el que posa la Generalitat Valenciana basat en el conveni que firmàrem en el dos mil vint-i-un, dos mil vint-i-dos en la presidència."
+    },
+    {
+      "start": 4465,
+      "end": 4470,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Val? Passem a la votació d'este punt, val, si vos pareix,"
+    },
+    {
+      "start": 4470,
+      "end": 4476,
+      "speaker": "c07/SPEAKER_02",
+      "text": "que és reajustar eixes anualitats. Anem a línia."
+    },
+    {
+      "start": 4476,
+      "end": 4480,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Anem votant."
+    },
+    {
+      "start": 4480,
+      "end": 4490,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Anem votant."
+    },
+    {
+      "start": 4490,
+      "end": 4495,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Pues ja s'ha s'ha votat per tot el món, s'aprova per unanimitat. Gràcies. Passem al següent punt de l'ordre del dia"
+    },
+    {
+      "start": 4495,
+      "end": 4500,
+      "speaker": "c07/SPEAKER_02",
+      "text": "que és de Medi Ambient, de l'àrea de Medi Ambient que diu: \"Aprovació al Ple per a la instal·lació d'un gual,"
+    },
+    {
+      "start": 4500,
+      "end": 4504,
+      "speaker": "c07/SPEAKER_02",
+      "text": "d'un badén en castellà, inundable en el tram que comunica la urbanització Masia de Traver,"
+    },
+    {
+      "start": 4504,
+      "end": 4508,
+      "speaker": "c07/SPEAKER_02",
+      "text": "València la Vella, Els Pous i les urbanitzacions de la zona nord per a que possibilite l'accés"
+    },
+    {
+      "start": 4508,
+      "end": 4516,
+      "speaker": "c07/SPEAKER_02",
+      "text": "de vehicles d'emergència, ambulàncies i policia local\". José Luis Ramos..."
+    },
+    {
+      "start": 4516,
+      "end": 4521,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Està com està sense dictaminar, anem a votar dictaminar-la, eh? Primer votem la dictaminar."
+    },
+    {
+      "start": 4521,
+      "end": 4532,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Anem votant."
+    },
+    {
+      "start": 4532,
+      "end": 4538,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Vale, pues ja està. Onze vots a favor de dictaminar i nou abstencions:"
+    },
+    {
+      "start": 4538,
+      "end": 4547,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Grupo Socialista, Partido Popular, Vox, Esquerra Unida Unides Podem, Compromís."
+    },
+    {
+      "start": 4547,
+      "end": 4550,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Passem al punt, José Luis Ramos."
+    },
+    {
+      "start": 4550,
+      "end": 4556,
+      "speaker": "c07/SPEAKER_05",
+      "text": "Bona vesprada a tots i totes. A veure, pense que un dels temes que més mos preocupa"
+    },
+    {
+      "start": 4556,
+      "end": 4563,
+      "speaker": "c07/SPEAKER_05",
+      "text": "és sense dubte el tema dels incendis ací a Riba-roja perquè som una població molt procliu a estes a estos desastres, no?"
+    },
+    {
+      "start": 4563,
+      "end": 4568,
+      "speaker": "c07/SPEAKER_05",
+      "text": "Com com se va demostrar en el dos mil vint en l'incendi que tinguérem que tinguérem que evacuar xiquets"
+    },
+    {
+      "start": 4568,
+      "end": 4575,
+      "speaker": "c07/SPEAKER_05",
+      "text": "i l'any passat abril i maig que l'imatge que de maig estigue a punt de ser un desastre natural sense paraules,"
+    },
+    {
+      "start": 4575,
+      "end": 4581,
+      "speaker": "c07/SPEAKER_05",
+      "text": "o siga si haguera arribat a la Vallesa haguera sigut un desastre igual que un desastre humà per lo propet que estigue de Masia"
+    },
+    {
+      "start": 4581,
+      "end": 4586,
+      "speaker": "c07/SPEAKER_05",
+      "text": "i de Santa Rosa. Sí que és de veres que tots estos desastres també mos ensenyan coses"
+    },
+    {
+      "start": 4586,
+      "end": 4592,
+      "speaker": "c07/SPEAKER_05",
+      "text": "i una de les coses que mos ha ensenyat és la falta de comunicació que tenim de la zona nord al sud."
+    },
+    {
+      "start": 4592,
+      "end": 4598,
+      "speaker": "c07/SPEAKER_05",
+      "text": "És dir, Teresa abans ha dit el tema de eixa connexió per a cotxes i tal,"
+    },
+    {
+      "start": 4598,
+      "end": 4604,
+      "speaker": "c07/SPEAKER_05",
+      "text": "però sí que és de veres que també mos fa falta una connexió per al tema d'emergències, siga de bombers o policia."
+    },
+    {
+      "start": 4604,
+      "end": 4610,
+      "speaker": "c07/SPEAKER_05",
+      "text": "Dir que els bombers estan situats en la Lliana i qualsevol problema que tinguem a esta part pues"
+    },
+    {
+      "start": 4610,
+      "end": 4616,
+      "speaker": "c07/SPEAKER_05",
+      "text": "tenim verdaders problemes de tenen que creuar, tenen que pegar moltes voltes i pense que la el temps en un en un incendi és crucial."
+    },
+    {
+      "start": 4616,
+      "end": 4623,
+      "speaker": "c07/SPEAKER_05",
+      "text": "Per tal raó, nosaltres vam començar a reivindicar el la problemàtica esta de estos passos,"
+    },
+    {
+      "start": 4623,
+      "end": 4629,
+      "speaker": "c07/SPEAKER_05",
+      "text": "perquè ja portem anyets en el tema, se va van fer diversos informes i parlàrem en el director del parc natural,"
+    },
+    {
+      "start": 4629,
+      "end": 4635,
+      "speaker": "c07/SPEAKER_05",
+      "text": "en este cas Toni Ballester, indicant-li la problemàtica que teníem per si podia traslladar-la a un al fòrum convenient, no?"
+    },
+    {
+      "start": 4635,
+      "end": 4641,
+      "speaker": "c07/SPEAKER_05",
+      "text": "El tema és que mos comentà, al cap del temps mos contestà que la idea estava ja aprovada,"
+    },
+    {
+      "start": 4641,
+      "end": 4646,
+      "speaker": "c07/SPEAKER_05",
+      "text": "que tenien la intenció de ficar quatre badens inundables, però mos comentà que anaven a ficar-los des de dalt cap a baix,"
+    },
+    {
+      "start": 4646,
+      "end": 4651,
+      "speaker": "c07/SPEAKER_05",
+      "text": "anaven a ficar-los tots en Vall de Marxant. Nosaltres, com sabeu, tenim un problema clar de l'interfície urbà-forestal,"
+    },
+    {
+      "start": 4651,
+      "end": 4657,
+      "speaker": "c07/SPEAKER_05",
+      "text": "tenim moltes vivendes que donen al riu i per lo tant pensàvem que eixa solució no era l'adequada,"
+    },
+    {
+      "start": 4657,
+      "end": 4662,
+      "speaker": "c07/SPEAKER_05",
+      "text": "no este dient que no fiquen algun badén en Vall de Marxant, però sí que tenia que replantejar-se i estudiar ficar-ho,"
+    },
+    {
+      "start": 4662,
+      "end": 4668,
+      "speaker": "c07/SPEAKER_05",
+      "text": "per lo menys, dos en Riba-roja. Un a l'altura dels Pous i l'altre Masia de Traver, perquè"
+    },
+    {
+      "start": 4668,
+      "end": 4674,
+      "speaker": "c07/SPEAKER_05",
+      "text": "torne a repetir, està la Vallesa molt prop i n'hi ha moltes cases que per lo tant eixa eixa rapidesa a l'hora d'actuar per els bombers"
+    },
+    {
+      "start": 4674,
+      "end": 4680,
+      "speaker": "c07/SPEAKER_05",
+      "text": "per la policia era necessària. Mirant que des de la direcció del parc no era suficient,"
+    },
+    {
+      "start": 4680,
+      "end": 4686,
+      "speaker": "c07/SPEAKER_05",
+      "text": "des d'alcaldia vàrem va convocar, bueno quedà amb el director general de Medi Natural, que es diu Raúl Mérida,"
+    },
+    {
+      "start": 4686,
+      "end": 4692,
+      "speaker": "c07/SPEAKER_05",
+      "text": "i el subdirector i mos va atendre i mos va atendre molt bé, es diguem bueno li vàrem plantejar la problemàtica,"
+    },
+    {
+      "start": 4692,
+      "end": 4698,
+      "speaker": "c07/SPEAKER_05",
+      "text": "ells agafaren les notes i inclús mos demanaren les coordenades d'on crèiem nosaltres que podien anar els punts,"
+    },
+    {
+      "start": 4698,
+      "end": 4704,
+      "speaker": "c07/SPEAKER_05",
+      "text": "però això ja fa més de dos mesos i no mos han dit res fins a hui. Aleshores hem pensat que tenim que portar-ho al ple"
+    },
+    {
+      "start": 4704,
+      "end": 4709,
+      "speaker": "c07/SPEAKER_05",
+      "text": "perquè jo pense que és un problema en el que una veu unànim del ple és el que té que, digam, exigir"
+    },
+    {
+      "start": 4709,
+      "end": 4715,
+      "speaker": "c07/SPEAKER_05",
+      "text": "almenys que els dos punts inundables siguen en el terme de Riba-roja per la peculiaritat que té Riba-roja al respecte."
+    },
+    {
+      "start": 4715,
+      "end": 4720,
+      "speaker": "c07/SPEAKER_05",
+      "text": "És per això que portem al ple, sols és un únic punt, que és el la instal·lació d'un badén inundable"
+    },
+    {
+      "start": 4720,
+      "end": 4725,
+      "speaker": "c07/SPEAKER_05",
+      "text": "en el tramo que comunica urbanitzacions Traver, València la Vella, els Pous i la zona nord,"
+    },
+    {
+      "start": 4725,
+      "end": 4730,
+      "speaker": "c07/SPEAKER_05",
+      "text": "que permeta, bueno ahir fiquen els quatre o cinc punts, que permeta el pas de vehicles d'emergència,"
+    },
+    {
+      "start": 4730,
+      "end": 4736,
+      "speaker": "c07/SPEAKER_05",
+      "text": "que permeta la coordinació dels serveis d'emergència, restaurar la la connectivitat vial entre ambdues marges del riu"
+    },
+    {
+      "start": 4736,
+      "end": 4741,
+      "speaker": "c07/SPEAKER_05",
+      "text": "i bueno, i això és tot."
+    },
+    {
+      "start": 4741,
+      "end": 4746,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Paraules al respecte. Sí, nosaltres ja vàrem parlar anteriorment"
+    },
+    {
+      "start": 4746,
+      "end": 4752,
+      "speaker": "c07/SPEAKER_02",
+      "text": "que li diguérem a José Luis que hem enviat la ubicació exacta en la que es volia comunicar el del badén."
+    },
+    {
+      "start": 4752,
+      "end": 4757,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Havem anat a la direcció territorial i a la Conselleria a parlar i a incidir en la importància que té este fet,"
+    },
+    {
+      "start": 4757,
+      "end": 4763,
+      "speaker": "c07/SPEAKER_02",
+      "text": "perquè en el primer viatge que tractàrem se parlava de passos del riu però vàrem preguntar-nos \"clar, però passos de riu per a què?"
+    },
+    {
+      "start": 4763,
+      "end": 4768,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Per a tot el món, per a un pont ja fix, un pont...\" Que, te'n recordes Teresa?"
+    },
+    {
+      "start": 4768,
+      "end": 4773,
+      "speaker": "c07/SPEAKER_02",
+      "text": "I un viatge explicada la ubicació i de què se tractava, anàrem i ho parlàrem. De totes formes, nosaltres votarem a favor"
+    },
+    {
+      "start": 4773,
+      "end": 4780,
+      "speaker": "c07/SPEAKER_02",
+      "text": "perquè és necessari o creiem necessari no un, diversos. Però, però no, i tornarem a insistir i a incidir en la Generalitat"
+    },
+    {
+      "start": 4780,
+      "end": 4787,
+      "speaker": "c07/SPEAKER_02",
+      "text": "a que a que es faça quant abans. Per descomptat, gràcies."
+    },
+    {
+      "start": 4787,
+      "end": 4795,
+      "speaker": "c07/SPEAKER_02",
+      "text": "Algú més? Eh, José Manuel, té la paraula."
+    },
+    {
+      "start": 4795,
+      "end": 4800,
+      "speaker": "c07/SPEAKER_06",
+      "text": "Eh, en este cas lo que és el manteniment d'estos..."
+    },
+    {
+      "start": 4800,
+      "end": 4808.2,
+      "speaker": "c08/SPEAKER_01",
+      "text": "ponts inundables i demés, però jo entenc que la estructura d'un pont normal i corrent no és la mateixa que aquesta. Aleshores, en el tema del manteniment o la duració de"
+    },
+    {
+      "start": 4808.2,
+      "end": 4816.5,
+      "speaker": "c08/SPEAKER_01",
+      "text": "d'un pont inundable és diferent a la d'un pont normal i corrent i més o menys la duració de d'esta estructura quan seria? O siga,"
+    },
+    {
+      "start": 4816.5,
+      "end": 4823,
+      "speaker": "c08/SPEAKER_01",
+      "text": "vull dir, a diferència d'un pont normal."
+    },
+    {
+      "start": 4826,
+      "end": 4827.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Sí, Rafa."
+    },
+    {
+      "start": 4827.5,
+      "end": 4829.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Rafa, Compromís."
+    },
+    {
+      "start": 4829.5,
+      "end": 4831,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Fes el Compromís."
+    },
+    {
+      "start": 4831,
+      "end": 4841.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "Gràcies. Bueno, nosaltres des del grup municipal de Compromís anem a recolzar esta proposta."
+    },
+    {
+      "start": 4841.5,
+      "end": 4856.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "Ja ho vàrem dir les primeres vegades que vàrem parlar d'este tema, crec recordar en les en les reunions després de la de la DANA, que era era necessari i després dels incendis que havíem tingut."
+    },
+    {
+      "start": 4856.5,
+      "end": 4863.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "Però nosaltres seguim insistint en què un és insuficient. Està clar que si si"
+    },
+    {
+      "start": 4863.5,
+      "end": 4872.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "si se fa este este ual inundable, pues va a permetre les actuacions més ràpides de dels dels bombers,"
+    },
+    {
+      "start": 4872.5,
+      "end": 4876.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "si si és que en queden, val?"
+    },
+    {
+      "start": 4876.5,
+      "end": 4883.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "I nosaltres pensem que que n'hi hauria que que haver algun pas més. De fet ja vàrem comentar en alguna de les reunions la"
+    },
+    {
+      "start": 4883.5,
+      "end": 4894.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "possibilitat de la zona entre Riba-roja i Vilamarxant, perquè també tenim el Porxinos i també"
+    },
+    {
+      "start": 4894.5,
+      "end": 4900.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "seria convenient tindre un accés ràpid per a eixa per a eixa banda."
+    },
+    {
+      "start": 4900.5,
+      "end": 4913.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "Jo, com he vist que esta vesprada en este ple el portaveu del Partit Popular està tan esplèndid i tan participatiu i tan col·laboratiu,"
+    },
+    {
+      "start": 4913.5,
+      "end": 4923.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "la veritat és que jo li pregaria des de des de la meua modesta cadira, li pregaria que que fera tota la força que poguera per a que no sols"
+    },
+    {
+      "start": 4923.5,
+      "end": 4931.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "mos feren este ual, sinó que feren algun més perquè el poble de Riba-roja li ho agrairia. Gràcies."
+    },
+    {
+      "start": 4931.5,
+      "end": 4933.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Més paraules? José Luis."
+    },
+    {
+      "start": 4933.5,
+      "end": 4943.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Bueno, contestant a José Manuel, els badens tenen un pressupost, per a que te fages una idea, de dos-cents cinquanta mil euros cada badén."
+    },
+    {
+      "start": 4943.5,
+      "end": 4952.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Això significa que va a ser un badén panx, o siga, no no va a ser de madera com abans que feia falta un manteniment,"
+    },
+    {
+      "start": 4952.5,
+      "end": 4962.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "sinó que va a ser un badén rústic, important. Exactament com va a ser no ho te sé dir, però el cost i se nota que s'ha estudiat bé"
+    },
+    {
+      "start": 4962.5,
+      "end": 4971.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "i quan mos ensenyen el projecte, que encara no l'hem vist, perquè estem reclamant que abans de tot mos ensenyen el com com va a ser, perquè no ho deixem allà,"
+    },
+    {
+      "start": 4971.5,
+      "end": 4978.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "jo pense que no farà falta tant de manteniment com els de madera d'abans, val?"
+    },
+    {
+      "start": 4978.5,
+      "end": 4988.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "En quant a Rafa, nosaltres és que estem parlant de dos temes diferents. Una cosa és connexions que val per a tots, quan se cotxes i tal, que sí que mos fa falta sí o sí,"
+    },
+    {
+      "start": 4988.5,
+      "end": 4997.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "que no poden dependre exclusivament del pont que tenim perquè ja sabem lo que ha passat i i com se quedem, i a la altura de lo que està de la Masia de Traver i tal, a lo millor sí que fa falta algun altre pas."
+    },
+    {
+      "start": 4997.5,
+      "end": 5007.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Però si estem parlant de badens inundables, nosaltres exigim dos ponts inundables: un a l'altura del Pou, perquè està molt propet de la Vallesana i el Pou està molt amunt de lo que és el parc fluvial,"
+    },
+    {
+      "start": 5007.5,
+      "end": 5016.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "i l'altre a la altura de de Traver, que també és un punt important."
+    },
+    {
+      "start": 5016.5,
+      "end": 5026.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "És lo que estem demanant i reivindicant ara. L'altre punt que també, que també ho veiem molt important i també ho va dit Teresa quan va fer la seua exposició abans, és un tema que també s'està treballant, val?"
+    },
+    {
+      "start": 5026.5,
+      "end": 5035.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Però hui anem a tractar este, que és el que mos mos han dit ja que ja està aprovat, són quatre, nosaltres en volem dos per lo menos."
+    },
+    {
+      "start": 5035.5,
+      "end": 5044.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Perquè en Vilamarxant eixa problemàtica de no tenen vivendes que donen al riu, tenen alguna, però no no se pot comparar en el sentit de d'ací i i dividir jo pense que que és lo convenient."
+    },
+    {
+      "start": 5044.5,
+      "end": 5046.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Més paraules? Alberto?"
+    },
+    {
+      "start": 5046.5,
+      "end": 5056.5,
+      "speaker": "c08/SPEAKER_06",
+      "text": "Des de esta modesta cadira que dius tu, Rafa, si hagueres fet la faena en els vuit anys que has sigut el Botànic, a lo millor ja tindríem badens inundables, un, dos, tres i quatre."
+    },
+    {
+      "start": 5056.5,
+      "end": 5063.5,
+      "speaker": "c08/SPEAKER_06",
+      "text": "Jo en tot lo que puga ajudar al poble, ho faré. En tot i més. Lo que tinga a la meua mà. Gràcies."
+    },
+    {
+      "start": 5064.5,
+      "end": 5070.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Hi ha alguna qüestió més al respecte? Rafa, una segona intervenció."
+    },
+    {
+      "start": 5070.5,
+      "end": 5077.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "A veure, José Luis, jo me referia a a uals inundables també en eixa zona."
+    },
+    {
+      "start": 5077.5,
+      "end": 5085.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "He parlat de Porxinos. Porxinos és un és un espai protegit, igual que és la Vallesana de Mandor."
+    },
+    {
+      "start": 5085.5,
+      "end": 5095.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "Lo dels accessos ja pa què te vaig a contar, això crec que és una reivindicació jo crec que des de des de tota la vida,"
+    },
+    {
+      "start": 5095.5,
+      "end": 5103.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "perquè a la vista està: ha vingut una DANA, s'ha emportat el el pont de la zona nord i mos han tingut que posar els militars un pontet"
+    },
+    {
+      "start": 5103.5,
+      "end": 5112.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "que se fan un un esquef, vamos, quilomètrica."
+    },
+    {
+      "start": 5112.5,
+      "end": 5121.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "Jo estava parlant de uals. Que si fan falta en la zona per a unir Masia de Traver, València la Vella, Pou, està bé,"
+    },
+    {
+      "start": 5121.5,
+      "end": 5132.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "però és que no ho deixem de reconèixer que tenim el Parc Natural de Porxinos, que per a nosaltres és un un pulmó més i molt important,"
+    },
+    {
+      "start": 5132.5,
+      "end": 5140.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "i jo crec que molts dels que estem ací hem batallat per conservar Porxinos com està."
+    },
+    {
+      "start": 5140.5,
+      "end": 5146.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "El l'accés ja vindrà. El dia que vulgueu ja pelearem,"
+    },
+    {
+      "start": 5146.5,
+      "end": 5157.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "però me referia a que també se deuria de demanar o fer força per a que un ual d'estos inundables, perquè les característiques, com heu dit vosaltres, en el punt tenen que passar vehicles d'emergència i tal,"
+    },
+    {
+      "start": 5157.5,
+      "end": 5167.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "tenen que ser i i arreglo al pressupost que tu has parlat tenen que ser consistents els els uals,"
+    },
+    {
+      "start": 5167.5,
+      "end": 5179.5,
+      "speaker": "c08/SPEAKER_03",
+      "text": "també proposaria o proposem des del grup municipal de Compromís que en la zona oest, val?, pensant en Porxinos també ferem ferem força. Gràcies."
+    },
+    {
+      "start": 5180.5,
+      "end": 5182.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Última intervenció, José Luis?"
+    },
+    {
+      "start": 5182.5,
+      "end": 5190.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "A veure, jo estem parlant, Rafa, de que tenen aprovats actualment tenen aprovats quatre badens,"
+    },
+    {
+      "start": 5190.5,
+      "end": 5198.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "però no no van quatre, aniran a lo millor dotze o tretze d'ací fins a la capçalera del que està va."
+    },
+    {
+      "start": 5198.5,
+      "end": 5206.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Aleshores, com estem lluitant per quatre que ja estan aprovats, lo que volem que d'eixos quatre fiquen dos ací."
+    },
+    {
+      "start": 5206.5,
+      "end": 5216.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Després, en la segona tanda, que estarà pressupostat perquè segurament el pressupost que tenen ha donat per a quatre, en la en la següent tanda n'anirà a la zona de Porxinos i més i més,"
+    },
+    {
+      "start": 5216.5,
+      "end": 5227.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "o siga, a la zona de la presa i més pa allà n'hi hauran per lo menos no quatre, al final poden haver deu, saps?"
+    },
+    {
+      "start": 5227.5,
+      "end": 5236.5,
+      "speaker": "c08/SPEAKER_05",
+      "text": "Però hui que estem lluitant per quatre que ja estan aprovats, d'eixos quatre volem que dos siguen per a ací. Després ja ja veurem on estan els altres."
+    },
+    {
+      "start": 5237.5,
+      "end": 5244.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Vale, pues no havent més discussió, és important no sols pel tema de lo que estem parlant, estem molt preocupats perquè l'altre dia,"
+    },
+    {
+      "start": 5244.5,
+      "end": 5253.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "bueno, els incendis ja sabeu un tema que estarem ahí tots, que la camisa no ens toca quan ve este temps fins que no passe l'octubre o novembre."
+    },
+    {
+      "start": 5253.5,
+      "end": 5262.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Aleshores jo ampliaria també a a José Luis, en la força que pot tindre en Vox, dir que eixa Conselleria en el seu moment la duia Vox, i per cert la duia molt bé"
+    },
+    {
+      "start": 5262.5,
+      "end": 5271.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "el director general que, bueno, secretari autonòmic que vaig contactar jo, que era de la Politècnica, no sé si te'n recordes, José."
+    },
+    {
+      "start": 5271.5,
+      "end": 5282.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Aleshores dir que és un tema sí que és d'enorme transcendència perquè estem parlant de aproximadament unes mil cent vivendes que estan dintre de la zona interfície,"
+    },
+    {
+      "start": 5282.5,
+      "end": 5291.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "és dir, que si se pega foc, com va passar fa un any, tenim que evacuar-les a molts, no? I que la Vallesana està enfront."
+    },
+    {
+      "start": 5291.5,
+      "end": 5301.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Eixos dos ponts que diu José són importantíssims no, lo següent. Els els uals inundables, que són badens en castellà, lo que fan és que el que fan és que un camió de bombers puga passar d'una part a l'altra."
+    },
+    {
+      "start": 5301.5,
+      "end": 5309.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "I quan es quan se pega foc la meitat, les meches van volant i passen d'una banda a l'altra del riu."
+    },
+    {
+      "start": 5309.5,
+      "end": 5318.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Aleshores tinguérem molts problemes en l'anterior incendi perquè quan teníem tots els camions en Masia, després se mos va pegar foc a aquella part i per a tornar a l'altra part de la zona nord teníem que fer la volta"
+    },
+    {
+      "start": 5318.5,
+      "end": 5327.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "o pel bypass o per la carretera esta que tenim ara en el el bendito pontet que diu Rafa i que ha sigut un èxit i tot, perquè si no haguera sigut un desastre,"
+    },
+    {
+      "start": 5327.5,
+      "end": 5333.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "o venir de Masia. Però jo sí que volia comentar que"
+    },
+    {
+      "start": 5333.5,
+      "end": 5344.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "ahí sí que és important que tots fem força i que a diferència de lo que diu Rafa, el el ual inundable a la altura de Porxinos, pues més allà que tinga en un futur un sentit de pas,"
+    },
+    {
+      "start": 5344.5,
+      "end": 5352.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "no tenim un problema d'incendis, és dir, de fet no n'hi han ni canyes, el problema tenim baix del pont nou que estem fent de la Diputació"
+    },
+    {
+      "start": 5352.5,
+      "end": 5361.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "fins a als Pous. Ací sí que tenim un problema important per les canyes, pels arbres, dic en quant a incendis, val? No dic en quant a pas."
+    },
+    {
+      "start": 5361.5,
+      "end": 5372.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "Aleshores vosaltres voleu centrar-se, perquè val estem parlant de cinquanta mil euros dos ponts, estem parlant de cinquanta mil euros, en esment d'Alberto que sí que van a faltar, que són eixos dos,"
+    },
+    {
+      "start": 5372.5,
+      "end": 5380.5,
+      "speaker": "c08/SPEAKER_02",
+      "text": "que és on estan els ponts de madera. Clarament, els que estan de madera"
+    },
+    {
+      "start": 6000,
+      "end": 6013.9,
+      "speaker": "c10/SPEAKER_00",
+      "text": "no apoyar una reclamación de un bombero en cuanto a tener más medios, pues es complicado, pero creo sinceramente que este tipo de reclamaciones están dirigidas. Gracias."
+    },
+    {
+      "start": 6016.1,
+      "end": 6018,
+      "speaker": "c10/SPEAKER_00",
+      "text": "¿Més paraules?"
+    },
+    {
+      "start": 6019,
+      "end": 6021.9,
+      "speaker": "c10/SPEAKER_00",
+      "text": "Ah, vale. ¿Més paraules?"
+    },
+    {
+      "start": 6022.9,
+      "end": 6024,
+      "speaker": "c10/SPEAKER_00",
+      "text": "És que ha vingut."
+    },
+    {
+      "start": 6024,
+      "end": 6032.8,
+      "speaker": "c10/SPEAKER_01",
+      "text": "Gràcies. Nosaltres des del nostre espai polític ens sumem a esta proposta perquè òbviament considerem que és essencial i és molt important, una per ser de Riba-roja i dos perquè al final es tracta d'una reivindicació"
+    },
+    {
+      "start": 6032.8,
+      "end": 6042.1,
+      "speaker": "c10/SPEAKER_01",
+      "text": "que ja no és que siga d'este ple com a tal, sinó que és reivindicació dels professionals que estan ahí, per tant creiem que és al final lo més important, no?"
+    },
+    {
+      "start": 6042.1,
+      "end": 6053.6,
+      "speaker": "c10/SPEAKER_01",
+      "text": "Escoltar eixes reivindicacions que a més són una realitat, de fet hui en València hi havia ja una reivindicació, per tant és que han hagut, per tant no és una cosa, no és una invenció"
+    },
+    {
+      "start": 6053.6,
+      "end": 6064.7,
+      "speaker": "c10/SPEAKER_01",
+      "text": "de cap grup municipal que està ací, sinó és una realitat dels bombers i me'n veres. Crec que esta moció de lo que parla, de la meua reivindicació, parla de denunciar i de defensar un servei públic que és essencial,"
+    },
+    {
+      "start": 6064.7,
+      "end": 6076.5,
+      "speaker": "c10/SPEAKER_01",
+      "text": "que ara mateix se sosté per hores extraordinàries, plantilles mínimes i això és una negligència institucional i hem de posar en valor esta realitat, que torne a reiterar és una realitat que plantegen els professionals tècnics i no és una cosa política."
+    },
+    {
+      "start": 6076.5,
+      "end": 6090,
+      "speaker": "c10/SPEAKER_01",
+      "text": "En este sentit hi ha condicions laborals indignes perquè denuncien els cossos dels bombers i a més s'ha incomplit eixe preacord firmat, signat en març de l'any 2025,"
+    },
+    {
+      "start": 6090,
+      "end": 6104.9,
+      "speaker": "c10/SPEAKER_01",
+      "text": "és a dir, este passat març i la situació és ara mateix desorbitada perquè lo que està passant és que hi ha un sobreesforç per els bombers i les mees bombers. Hi ha una inacció de les institucions públiques de la Diputació de València i això és una realitat i a més"
+    },
+    {
+      "start": 6104.9,
+      "end": 6118.8,
+      "speaker": "c10/SPEAKER_01",
+      "text": "en este sentit parlant concretament de Riba-roja com hem parlat en el punt anterior som un poble que té una gran extensió forestal, urbanitzacions en contacte amb zones de risc i per tant és un tema molt important, no? Per a altres pobles pero concretament per al nostre poble per a les nostres característiques."
+    },
+    {
+      "start": 6118.8,
+      "end": 6131,
+      "speaker": "c10/SPEAKER_01",
+      "text": "Crec que en este punt hem d'estar totes i tots units perquè és una reivindicació dels bombers i les mees bombers, no és una reivindicació concreta dels espais polítics i per tant qualsevol excusa o qualsevol intenció de desviar l'atenció és una negligència política."
+    },
+    {
+      "start": 6137.9,
+      "end": 6140,
+      "speaker": "c10/SPEAKER_00",
+      "text": "¿Més paraules? Compromís."
+    },
+    {
+      "start": 6140,
+      "end": 6141,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Sí, gràcies."
+    },
+    {
+      "start": 6142.2,
+      "end": 6156.4,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Esta moció es tracta de donar suport a les reivindicacions dels treballadors del Consorci Provincial de Bombers, és a dir dels professionals. Més que ningú més que ells sabran lo que estan patint."
+    },
+    {
+      "start": 6156.4,
+      "end": 6169.5,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Lo que és cert és que la gestió actual ha posat de relleu deficiències greus i conflictes interns des de dos mil vint-i-quatre. Diversos sindicats han advertit la precarietat estructural del servei"
+    },
+    {
+      "start": 6169.5,
+      "end": 6180.8,
+      "speaker": "c10/SPEAKER_02",
+      "text": "amb plantilles clarament insuficients per la falta d'ocupació de les vacants i vehicles inoperatius. Els representants sindicals del consorci han alertat d'aquesta situació"
+    },
+    {
+      "start": 6180.8,
+      "end": 6193.3,
+      "speaker": "c10/SPEAKER_02",
+      "text": "que aquesta situació posa en risc les vides i la reducció continuada d'efectius agreuja la capacitat de resposta. La cobertura actual de la plantilla és clarament insuficient,"
+    },
+    {
+      "start": 6193.3,
+      "end": 6205.8,
+      "speaker": "c10/SPEAKER_02",
+      "text": "segons els sindicats, i dic segons els sindicats, el consorci disposa d'un sis-cents efectius, dels quals vora dos-cents estan vacants i per cobrir."
+    },
+    {
+      "start": 6205.8,
+      "end": 6217.4,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Fet que obliga als professionals a suplir estes mancances amb hores extra continuades. Només en dos mil vint-i-quatre es van realitzar unes dos-centes quaranta-tres mil quatre-centes hores extraordinàries per a cobrir"
+    },
+    {
+      "start": 6217.4,
+      "end": 6226.7,
+      "speaker": "c10/SPEAKER_02",
+      "text": "el servei mínim amb un cost de uns quinze milions d'euros. Aquesta dependència de les hores de estrés desgasta la plantilla"
+    },
+    {
+      "start": 6226.7,
+      "end": 6236.4,
+      "speaker": "c10/SPEAKER_02",
+      "text": "i sobrecarrega la despesa pública. A més, els sindicats denuncien que la direcció del consorci ha incomplit"
+    },
+    {
+      "start": 6236.4,
+      "end": 6247.3,
+      "speaker": "c10/SPEAKER_02",
+      "text": "ha incomplit compromisos i s'han sentit traïts. Després d'un preacord de març, que ja hem parlat per ací, de dos mil vint-i-cinc, la institució s'ha negat"
+    },
+    {
+      "start": 6247.3,
+      "end": 6258.9,
+      "speaker": "c10/SPEAKER_02",
+      "text": "a reforçar els efectius i s'ha limitat a oferir augments salarials als comandaments. Com a reacció, el personal va iniciar una vaga de cel"
+    },
+    {
+      "start": 6258.9,
+      "end": 6270.8,
+      "speaker": "c10/SPEAKER_02",
+      "text": "des del vint-i-nou de juny del dos mil vint-i-cinc i ha refusat fer hores extra. Aquesta protesta interna ha provocat el tancament temporal de parcs de Catarroja, Moncada,"
+    },
+    {
+      "start": 6270.8,
+      "end": 6282.7,
+      "speaker": "c10/SPEAKER_02",
+      "text": "Oliva, la Pobla de Vallbona, Xàtiva, Ontinyent, etcètera, que no podien cobrir els torns mínims, uns vint efectius menys al dia."
+    },
+    {
+      "start": 6282.7,
+      "end": 6295.3,
+      "speaker": "c10/SPEAKER_02",
+      "text": "La presidència del consorci no ha sigut capaç de cobrir les vacants per mitjà dels mecanismes habituals dels processos selectius corresponents a les ofertes públiques d'ocupació, ni per mitjà"
+    },
+    {
+      "start": 6295.3,
+      "end": 6305.6,
+      "speaker": "c10/SPEAKER_02",
+      "text": "de borses de treball. Les condicions materials tampoc són les òptimes i denuncien que si hores d'ara hi haguera una altra catàstrofe de la magnitud de la DANA del passat vint-i-nou d'octubre"
+    },
+    {
+      "start": 6305.6,
+      "end": 6315.6,
+      "speaker": "c10/SPEAKER_02",
+      "text": "estem pitjor que aleshores i no podríem respondre de manera efectiva. Per tant, estos acords i compromisos"
+    },
+    {
+      "start": 6315.6,
+      "end": 6327.4,
+      "speaker": "c10/SPEAKER_02",
+      "text": "s'han tancat acords i compromisos sense tindre en compte s'han tancat acords i compromisos sense tindre en compte els informes tècnics i jurídics vinculants. Gràcies."
+    },
+    {
+      "start": 6327.4,
+      "end": 6332.9,
+      "speaker": "c10/SPEAKER_00",
+      "text": "¿Més paraules? Raquel, la meua intervenció."
+    },
+    {
+      "start": 6332.9,
+      "end": 6348.8,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Sí. Bueno, en quant al partit el portaveu del Partit Popular i el portaveu del partit de Vox em pareix increïble que primer dubten de l'àudio, que ara els explicaré què és, perquè és l'actualitat pura i dura de lo que està passant, i després que dubten de les manifestacions que estan fent les els bombers i les bomberes"
+    },
+    {
+      "start": 6348.8,
+      "end": 6360.5,
+      "speaker": "c10/SPEAKER_03",
+      "text": "en carrer. Aleshores que dubten d'açò, una de dos, és que els falta moltíssima informació d'actualitat. Este àudio que que he posat ha eixit en La Sexta, en Cadena SER, en Europa Press,"
+    },
+    {
+      "start": 6360.5,
+      "end": 6373.1,
+      "speaker": "c10/SPEAKER_03",
+      "text": "en Antena 3, en tots els mitjans de comunicació. A més este vídeo és del Público, d'un periòdic d'actualitat. Aleshores lo que em fa entendre és que no estan en l'actualitat del dia a dia que està passant ni tenen tota la informació."
+    },
+    {
+      "start": 6373.1,
+      "end": 6386.4,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Parlem de diners. No sé si us pareix molt o poc que cobra un bomber. Jo de veres no entenc què vol expressar el portaveu del Partit Popular. Fan el seu treball"
+    },
+    {
+      "start": 6386.4,
+      "end": 6396.9,
+      "speaker": "c10/SPEAKER_03",
+      "text": "i costa molt de fer. I després pot ser que algú pense que la Diputació no té diners, no té diners o no pot invertir més en el Consorci de Bombers."
+    },
+    {
+      "start": 6396.9,
+      "end": 6409.8,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Bueno, vaig a fer un spoiler. No és una qüestió de diners, és una qüestió de prioritats. La Diputació actualment té deu coma nou milions de l'Albinet,"
+    },
+    {
+      "start": 6409.8,
+      "end": 6422.3,
+      "speaker": "c10/SPEAKER_03",
+      "text": "nou milions d'un resultat pressupostari de superàvit i quaranta-tres milions d'un remanent de tresoreria de gastos generals. És a dir, clar que hi han diners i el que no hi ha és voluntat."
+    },
+    {
+      "start": 6422.3,
+      "end": 6434.6,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Altra dada més, la Diputació de València en un periòdic que va titular es va gastar cinc-cents mil euros en el cinc càrrecs del nou Centre d'Assumptes Taurins."
+    },
+    {
+      "start": 6434.6,
+      "end": 6447.1,
+      "speaker": "c10/SPEAKER_03",
+      "text": "És a dir, tindrem un director taurí que cobrarà uns vuitanta-vuit mil euros a l'any, més que el propi president Mazón. Però no hi han diners, no? No hi han diners o ens pareix moltíssim que un bomber cobre eixa quantitat que dubte, però bueno, segons ha dit el portaveu del Partit Popular."
+    },
+    {
+      "start": 6447.1,
+      "end": 6459.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Així que el que tenen que fer és complir el que firmaren en eixe pacte del vint-i-cinc de març i incorporar de manera urgent eixos quaranta-cinc professionals que estan demanant."
+    },
+    {
+      "start": 6459.7,
+      "end": 6472,
+      "speaker": "c10/SPEAKER_03",
+      "text": "I és molt fàcil. El Partit Popular diu que ho han gestionat molt bé, que tenen un pressupost enorme, però la realitat és que els bombers i bomberes porten un mes de vaga reivindicant serveis bàsics."
+    },
+    {
+      "start": 6472,
+      "end": 6484.5,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Han tancat tres parcs de bombers, el de Moncada, el de Catarroja, el d'Ontinyent. Hui en l'assemblea del Consorci de Bombers Oliva reclamava i demanava que per favor, que entenia les dificultats, però que ficaren efectius"
+    },
+    {
+      "start": 6484.5,
+      "end": 6496.2,
+      "speaker": "c10/SPEAKER_03",
+      "text": "al parc d'Oliva, perquè el tenen baix mínims. O també el de Burjassot, i això està passant ara mateix, hui. Tampoc se estan complint els serveis mínims. Ells diuen que falten camions, vehicles, personal i equipament."
+    },
+    {
+      "start": 6496.2,
+      "end": 6507.8,
+      "speaker": "c10/SPEAKER_03",
+      "text": "Però tinguem un pressupost enorme i segons lo que diu el Partit Popular ja cobren prou, no? Com per a no queixar-se. Què significa açò? Pues que el Partit Popular sempre acaba fent el mateix, acaba retallant,"
+    },
+    {
+      "start": 6507.8,
+      "end": 6519.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "acaba eliminant els serveis que més necessitem. Ja va passar en dos mil vint-i-tres quan va entrar Mazón a la Generalitat, que es va carregar la la UVE, la Unitat Valenciana d'Emergències, perquè deia que era un xiringuito."
+    },
+    {
+      "start": 6519.7,
+      "end": 6532.7,
+      "speaker": "c10/SPEAKER_03",
+      "text": "I així i així. El que creguem nosaltres i en esta moció és que no podem escatimar en seguretat, no podem tindre un superàvit i no treure contractes i han de prendre acció, han d'arromangar-se i posar-se a treballar"
+    },
+    {
+      "start": 6532.7,
+      "end": 6542.4,
+      "speaker": "c10/SPEAKER_03",
+      "text": "perquè si els incendis i també les DANEs tornen a plegar, els bombers han de tindre totes les garanties per a poder combatre-ho. Gràcies."
+    },
+    {
+      "start": 6542.4,
+      "end": 6546.9,
+      "speaker": "c10/SPEAKER_00",
+      "text": "¿Més paraules? Alberto, la teua intervenció."
+    },
+    {
+      "start": 6548.8,
+      "end": 6562.1,
+      "speaker": "c10/SPEAKER_04",
+      "text": "A veure, en este mòbil tinc jo gravacions fetes per mi del dimecres passat de hui en l'assemblea. No tinc que anar ni a La Vanguardia ni al Periódico ni a cap diari. Jo les he gravat. Els he vist com carregaven contra la Policia Nacional."
+    },
+    {
+      "start": 6562.1,
+      "end": 6574.6,
+      "speaker": "c10/SPEAKER_04",
+      "text": "Es va veure el dimecres com gastaven mitjos públics per a reivindicar coses privades. En este mòbil. La Policia Local de València i els bombers de València"
+    }
+  ],
+  "rows": [
+    {
+      "label": "c03/SPEAKER_08",
+      "bloc": "PSOE",
+      "slug": "jose-angel-hernandez-carrizosa",
+      "heardAs": "José Ángel",
+      "evidence": [
+        {
+          "spokenBy": "c03/SPEAKER_02",
+          "at": 2033,
+          "quote": "Qui té la paraula? José Ángel.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c03/SPEAKER_11",
+      "bloc": "EU-Podem",
+      "slug": "jose-manuel-gallardo-martinez",
+      "heardAs": "José Manuel",
+      "evidence": [
+        {
+          "spokenBy": "c03/SPEAKER_02",
+          "at": 2741,
+          "quote": "José Manuel, Esquerra Unida Podem",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c08/SPEAKER_06",
+      "bloc": "PP",
+      "slug": "alberto-gimeno-calvo",
+      "heardAs": "Alberto",
+      "evidence": [
+        {
+          "spokenBy": "c08/SPEAKER_02",
+          "at": 5044.5,
+          "quote": "Més paraules? Alberto?",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c10/SPEAKER_02",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": null,
+      "evidence": [
+        {
+          "spokenBy": "c10/SPEAKER_00",
+          "at": 6137.9,
+          "quote": "Compromís",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c10/SPEAKER_04",
+      "bloc": "PP",
+      "slug": "alberto-gimeno-calvo",
+      "heardAs": "Alberto",
+      "evidence": [
+        {
+          "spokenBy": "c10/SPEAKER_00",
+          "at": 6542.4,
+          "quote": "Alberto, la teua intervenció",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    }
+  ],
+  "rejected": [
+    {
+      "label": "c00/SPEAKER_00",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 60.1s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c00/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "heard \"secretaria\" matches nobody"
+    },
+    {
+      "label": "c00/SPEAKER_02",
+      "reason": "unresolvable",
+      "detail": "heard \"concejal de Hacienda\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c00/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "416.7s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c00/SPEAKER_04",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "439.4s is SPEAKER_04, cited as SPEAKER_00"
+    },
+    {
+      "label": "c02/SPEAKER_00",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "278s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c02/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "278s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c02/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "245s is SPEAKER_02, cited as SPEAKER_00"
+    },
+    {
+      "label": "c02/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "249s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c02/SPEAKER_04",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "253s is SPEAKER_04, cited as SPEAKER_00"
+    },
+    {
+      "label": "c02/SPEAKER_05",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "257s is SPEAKER_05, cited as SPEAKER_00"
+    },
+    {
+      "label": "c02/SPEAKER_06",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "307s is SPEAKER_06, cited as SPEAKER_00"
+    },
+    {
+      "label": "c03/SPEAKER_01",
+      "reason": "relation-contradicted",
+      "detail": "reply, but 12s follows SPEAKER_02"
+    },
+    {
+      "label": "c03/SPEAKER_02",
+      "reason": "unresolvable",
+      "detail": "heard \"Alcalde\" matches nobody"
+    },
+    {
+      "label": "c03/SPEAKER_03",
+      "reason": "roll-call",
+      "detail": "turn-grant at 211s «Grup Socialista?» is answered only by «A favor.» — a vote read back"
+    },
+    {
+      "label": "c03/SPEAKER_04",
+      "reason": "roll-call",
+      "detail": "turn-grant at 213.7s «Partit Popular?» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c03/SPEAKER_05",
+      "reason": "roll-call",
+      "detail": "turn-grant at 215.8s «Vox?» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c03/SPEAKER_06",
+      "reason": "roll-call",
+      "detail": "turn-grant at 217.2s «Esquerra Unida Podem?» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c03/SPEAKER_07",
+      "reason": "roll-call",
+      "detail": "turn-grant at 218.8s «Compromís?» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c03/SPEAKER_09",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 345s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c04/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c04/SPEAKER_01",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 1.9s is followed by SPEAKER_00"
+    },
+    {
+      "label": "c04/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "160s is SPEAKER_02, cited as SPEAKER_00"
+    },
+    {
+      "label": "c04/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "468.6s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c05/SPEAKER_00",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 213.6s"
+    },
+    {
+      "label": "c05/SPEAKER_01",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 49.3s"
+    },
+    {
+      "label": "c05/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "349.9s is SPEAKER_03, cited as SPEAKER_01"
+    },
+    {
+      "label": "c05/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "349.9s is SPEAKER_03, cited as SPEAKER_01"
+    },
+    {
+      "label": "c05/SPEAKER_04",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "371.9s is SPEAKER_04, cited as SPEAKER_01"
+    },
+    {
+      "label": "c05/SPEAKER_05",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "389s is SPEAKER_05, cited as SPEAKER_01"
+    },
+    {
+      "label": "c05/SPEAKER_06",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 480s"
+    },
+    {
+      "label": "c06/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "heard \"Robert Raga Gadea (Alcalde)\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c06/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c06/SPEAKER_02",
+      "reason": "short-answer",
+      "detail": "reply at 92.2s «Autonómico» is answered only by «Autonómico.»"
+    },
+    {
+      "label": "c06/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "372.4s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c06/SPEAKER_04",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "58.7s is SPEAKER_04, cited as SPEAKER_00"
+    },
+    {
+      "label": "c06/SPEAKER_05",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "60.1s is SPEAKER_05, cited as SPEAKER_00"
+    },
+    {
+      "label": "c06/SPEAKER_06",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "62s is SPEAKER_06, cited as SPEAKER_00"
+    },
+    {
+      "label": "c06/SPEAKER_07",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 580.8s is followed by nothing"
+    },
+    {
+      "label": "c07/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "20.5s is SPEAKER_01, cited as SPEAKER_02"
+    },
+    {
+      "label": "c07/SPEAKER_05",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 316s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c07/SPEAKER_06",
+      "reason": "ambiguous",
+      "detail": "heard \"José Manuel\" fits 2: José Manuel Vila Oltra, José Manuel Gallardo Martínez"
+    },
+    {
+      "label": "c08/SPEAKER_01",
+      "reason": "relation-contradicted",
+      "detail": "reply, but 133.5s follows SPEAKER_02"
+    },
+    {
+      "label": "c08/SPEAKER_02",
+      "reason": "unresolvable",
+      "detail": "heard \"Presidencia / Alcalde\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c08/SPEAKER_03",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 27.5s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c08/SPEAKER_05",
+      "reason": "ambiguous",
+      "detail": "heard \"José Luis\" fits 2: José Luis Ramos March, José Luis Fernández Santamaría"
+    },
+    {
+      "label": "c10/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c10/SPEAKER_01",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 137.9s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c10/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "332.9s is SPEAKER_03, cited as SPEAKER_00"
+    }
+  ],
+  "stats": {
+    "chunksExpected": 20,
+    "chunksTranscribed": 10,
+    "failedChunks": [
+      {
+        "chunk": 9,
+        "why": "covered 11% (floor 85%)",
+        "attempts": 1,
+        "givenUpUnder": {
+          "prompt": "speaker-map-v2",
+          "floor": 0.85,
+          "thinking": "low"
+        }
+      },
+      {
+        "chunk": 11,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 12,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 13,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 14,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 15,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 16,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 17,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 18,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 19,
+        "why": "never attempted (call budget spent; resumes next run)"
+      }
+    ],
+    "labelsSeen": 59,
+    "rowsAccepted": 5,
+    "rowsRejected": 49,
+    "rejectedBy": {
+      "relation-contradicted": 9,
+      "unresolvable": 8,
+      "evidence-speaker-mismatch": 21,
+      "roll-call": 5,
+      "evidence-outside-transcript": 3,
+      "short-answer": 1,
+      "ambiguous": 2
+    },
+    "attemptedThisRun": 11,
+    "apiCalls": 16,
+    "coverage": 0.5596112926930904
+  }
+}

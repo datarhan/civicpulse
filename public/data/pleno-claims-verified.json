@@ -1,23 +1,23 @@
 {
-  "generatedAt": "2026-12-08T00:08:16.012Z",
-  "baseHuella": "8268f2fec19b",
-  "composedAt": "2026-12-08T00:08:17.664Z",
+  "generatedAt": "2026-12-14T10:25:59.950Z",
+  "baseHuella": "167486822686",
+  "composedAt": "2026-12-14T10:26:01.264Z",
   "source": {
     "description": "Fact-check verdicts for every pleno-claims-suggestions.json entry. Cross-references against tenders / BDNS / budget / promises. Pure deterministic — no LLM judgement.",
     "contract": "Machine-written verdicts; a curator reviews before surfacing contradicho or promesa-repetida editorially."
   },
   "stats": {
-    "total": 9495,
+    "total": 9504,
     "byVerdict": {
       "verificado": 9,
       "parcial": 24,
       "contradicho": 1,
-      "sin-datos": 9461,
+      "sin-datos": 9470,
       "promesa-repetida": 0
     },
     "sinDatosPorque": {
-      "sinCorpus": 4063,
-      "comprobadoSinHallar": 4227,
+      "sinCorpus": 4068,
+      "comprobadoSinHallar": 4231,
       "noConsta": 1171
     }
   },
@@ -67920,7 +67920,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zObCw4gxc5XgL1BHd3qjQA%3D%3D",
-            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENLY SOCIEDAD LIMITADA · architecture · 8500 €",
+            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENDLY S.L. · architecture · 8500 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -68258,7 +68258,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zObCw4gxc5XgL1BHd3qjQA%3D%3D",
-            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENLY SOCIEDAD LIMITADA · architecture · 8500 €",
+            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENDLY S.L. · architecture · 8500 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -125955,8 +125955,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dukyIWQ3V8T%2Fa9DgO%2BoYKQ%3D%3D",
-            "snippet": "Contrato verbal de servicio de oficiales con maquinaria para limpiar y recoger escombro en la vía pública (Els Pous, c/ Ànimes y Pedanía del Oliveral) como consecuencia del temporal de lluvias (DANA) producido el pasado 29 de octubre de 2024 mediante tramitación de emergencia, a favor de Becsa, S.A. con CIF A46041711 · Ayuntamiento de Riba-roja de Túria · BECSA, SA · environment · 5706 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5dHMlg8mKGsQyBAnWzHfCg%3D%3D",
+            "snippet": "Contrato menor de obras de reposición de alumbrado público en zona industrial de Riba-roja de Túria, como actuaciones de emergencia tras daños por la DANA (Ctto. 168M/2025). · Ayuntamiento de Riba-roja de Túria · INSDAGAR SOCIEDAD LIMITADA · construction · 39.605 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -206508,7 +206508,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=RA3UtS1JvGqkU02jNGj1Fw%3D%3D",
-            "snippet": "contrato basado en acuerdo marco para servicios Postales de Carta Certificada y ordinaria, envíos publicitarios y paquetes postales a la Diputación Provincial de Valencia, al Consorcio Provincial de Bomberos y a las Entidades Locales Adheridas a la Central de Compras de la Diputación Provincial de Valencia. _Ctto.115-2026. · Ayuntamiento de Riba-roja de Túria · SOCIEDAD ESTATAL CORREOS Y TELÉGRAFOS, S.A. · telecom · estado: awarded",
+            "snippet": "contrato basado en acuerdo marco para servicios Postales de Carta Certificada y ordinaria, envíos publicitarios y paquetes postales a la Diputación Provincial de Valencia, al Consorcio Provincial de Bomberos y a las Entidades Locales Adheridas a la Central de Compras de la Diputación Provincial de Valencia. _Ctto.115-2026. · Ayuntamiento de Riba-roja de Túria · SOCIEDAD ESTATAL CORREOS Y TELEGRAFOS SA, SME · telecom · estado: awarded",
             "similarity": 1,
             "stance": "checked"
           }
@@ -207163,7 +207163,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dukyIWQ3V8T%2Fa9DgO%2BoYKQ%3D%3D",
-            "snippet": "Contrato verbal de servicio de oficiales con maquinaria para limpiar y recoger escombro en la vía pública (Els Pous, c/ Ànimes y Pedanía del Oliveral) como consecuencia del temporal de lluvias (DANA) producido el pasado 29 de octubre de 2024 mediante tramitación de emergencia, a favor de Becsa, S.A. con CIF A46041711 · Ayuntamiento de Riba-roja de Túria · BECSA, SA · environment · estado: awarded",
+            "snippet": "Contrato verbal de servicio de oficiales con maquinaria para limpiar y recoger escombro en la vía pública (Els Pous, c/ Ànimes y Pedanía del Oliveral) como consecuencia del temporal de lluvias (DANA) producido el pasado 29 de octubre de 2024 mediante tramitación de emergencia, a favor de Becsa, S.A. con CIF A46041711 · Ayuntamiento de Riba-roja de Túria · BECSA SA · environment · estado: awarded",
             "similarity": 1,
             "stance": "checked"
           }
@@ -208046,7 +208046,7 @@
         "plenoDate": "2025-07-28",
         "segmentIndex": 207,
         "type": "acusacion_publica",
-        "speakerGroup": null,
+        "speakerGroup": "PP",
         "verbatim": "Es vaig veure el dimecres com gastaven mitjos públics per reivindicar coses privades.",
         "context": "Jo les he gravat, els he vist com carregaven contra la policia nacional. Es vaig veure el dimecres com gastaven mitjos públics per reivindicar coses privades.",
         "topic": "transparencia",
@@ -208116,7 +208116,7 @@
         "plenoDate": "2025-07-28",
         "segmentIndex": 208,
         "type": "acusacion_publica",
-        "speakerGroup": null,
+        "speakerGroup": "PP",
         "verbatim": "Van intervindre perquè estaven gastos en mitjans públics que no tenien permís per fer-ho.",
         "context": "Mencionando un vídeo del móvil con la policia local de València i els bombers de València ciutat, el orador afirma que estos cuerpos intervinieron por un gasto no autorizado en medios públicos.",
         "topic": "seguridad",
@@ -234755,22 +234755,22 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-013-afi-2b62b0",
+        "id": "1uqimx0-012-afi-2b62b0",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 13,
+        "segmentIndex": 12,
         "type": "afirmacion_numerica",
         "speakerGroup": null,
         "verbatim": "aprobar los 69 compromisos y 163 indicadores de seguimiento, que conforman la carta de servicios de Riva Roja y Tudia 2025",
-        "context": "Se propone al Pleno la adopción del acuerdo de aprobar los 69 compromisos y 163 indicadores de seguimiento que conforman la carta de servicios de Riba-roja de Túria 2025, para su posterior publicación en tablón de anuncios, BOP y portal de transparencia.",
+        "context": "Propuesta de acuerdo al Pleno dentro del punto sobre la Carta de servicis 2025, detallando el número total de compromisos e indicadores que se someten a aprobación.",
         "topic": "transparencia",
         "entities": {
           "count": 163,
           "countUnit": "indicadores de seguimiento",
-          "referencedEntity": "carta de servicios de riba-roja de túria 2025"
+          "referencedEntity": "carta de servicios riba-roja de túria 2025"
         },
-        "confidence": 0.8,
-        "reasoning": "Cifra concreta de indicadores de seguimiento asociados a la carta de servicios; verificable contra el documento oficial del expediente 1724/2025/GEN.",
+        "confidence": 0.85,
+        "reasoning": "Cifra total de indicadores de seguimiento de la carta de servicios sometida a votación, verificable contra el texto oficial del acuerdo del expediente 1724/2025/GEN.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -234779,7 +234779,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-013-afi-2b62b0",
+        "claimId": "1uqimx0-012-afi-2b62b0",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -234852,22 +234852,22 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-013-afi-8dc961",
+        "id": "1uqimx0-012-afi-8dc961",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 13,
+        "segmentIndex": 12,
         "type": "afirmacion_numerica",
         "speakerGroup": null,
         "verbatim": "aprobar los 69 compromisos y 163 indicadores de seguimiento, que conforman la carta de servicios de Riva Roja y Tudia 2025",
-        "context": "Se propone al Pleno la adopción del acuerdo de aprobar los 69 compromisos y 163 indicadores de seguimiento que conforman la carta de servicios de Riba-roja de Túria 2025, para su posterior publicación en tablón de anuncios, BOP y portal de transparencia.",
+        "context": "Propuesta de acuerdo al Pleno dentro del punto sobre la Carta de servicis 2025, detallando el número total de compromisos e indicadores que se someten a aprobación.",
         "topic": "transparencia",
         "entities": {
           "count": 69,
           "countUnit": "compromisos",
-          "referencedEntity": "carta de servicios de riba-roja de túria 2025"
+          "referencedEntity": "carta de servicios riba-roja de túria 2025"
         },
-        "confidence": 0.8,
-        "reasoning": "Cifra concreta de compromisos aprobados en la carta de servicios; verificable contra el texto oficial del expediente 1724/2025/GEN aprobado en pleno.",
+        "confidence": 0.85,
+        "reasoning": "Cifra total de compromisos de la carta de servicios sometida a votación, directamente verificable contra el texto del acuerdo del expediente 1724/2025/GEN.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -234876,7 +234876,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-013-afi-8dc961",
+        "claimId": "1uqimx0-012-afi-8dc961",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -234914,39 +234914,6 @@
         "checkedAgainst": [
           "tenders",
           "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-008-pro-baeb51",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 8,
-        "type": "promesa",
-        "speakerGroup": null,
-        "verbatim": "Se ha aprovechado para incorporar nuevos compromisos y áreas en el ámbito de esta cartera de servicios para 2025, algunos de ellos con carácter temporal, por ejemplo, en materia de gestión de ayudas o acciones directas para la ciudadanía o las empresas afectadas por las inundaciones.",
-        "context": "El orador explica que, con motivo de la actualización de la Carta de Servicios 2025, se han incorporado nuevos compromisos y áreas de actuación, algunos temporales, orientados a la gestión de ayudas o acciones directas para ciudadanía y empresas afectadas por las inundaciones de la dana de octubre.",
-        "topic": "social",
-        "entities": {
-          "referencedEntity": "carta de servicios 2025"
-        },
-        "confidence": 0.55,
-        "reasoning": "Es un compromiso futuro concreto (nuevos compromisos/áreas para 2025 en gestión de ayudas a afectados por la dana) incluido en un documento oficial, la Carta de Servicios 2025 (expediente 1724/2025/GEN), por lo que puede contrastarse con el contenido efectivo de dicho expediente aprobado.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-008-pro-baeb51",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "promises"
         ]
       }
     },
@@ -235054,125 +235021,20 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-011-cit-687ac4",
+        "id": "1uqimx0-008-pro-baeb51",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 11,
-        "type": "cita_obra",
+        "segmentIndex": 8,
+        "type": "promesa",
         "speakerGroup": null,
-        "verbatim": "el Centro de Formación de Personas Adultas y el Departamento de Promoción de la Salud.",
-        "context": "incorporamos dos nuevos departamentos a la carta, el Centro de Formación de Personas Adultas y el Departamento de Promoción de la Salud.",
-        "topic": "transparencia",
+        "verbatim": "Se ha aprovechado para incorporar nuevos compromisos y áreas en el ámbito de esta cartera de servicios para 2025, algunos de ellos con carácter temporal, por ejemplo, en materia de gestión de ayudas o acciones directas para la ciudadanía o las empresas afectadas por las inundaciones.",
+        "context": "El orador explica que, con motivo de la actualización de la Carta de Servicios 2025, se han incorporado nuevos compromisos y áreas de actuación, algunos temporales, orientados a la gestión de ayudas o acciones directas para ciudadanía y empresas afectadas por las inundaciones de la dana de octubre.",
+        "topic": "social",
         "entities": {
-          "count": 2,
-          "countUnit": "departamentos",
-          "referencedEntity": "carta de servicis 2025 - nuevos departamentos incorporados"
-        },
-        "confidence": 0.6,
-        "reasoning": "Afirma la incorporación de dos departamentos concretos a la carta de servicios, verificable contra el alcance oficial del expediente 1724/2025/GEN.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-011-cit-687ac4",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-011-afi-01ab60",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 11,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "Esto involucra a más de cuarenta y cinco personas empleadas públicas de veintiséis departamentos municipales.",
-        "context": "Esto involucra a más de cuarenta y cinco personas empleadas públicas de veintiséis departamentos municipales.",
-        "topic": "transparencia",
-        "entities": {
-          "count": 45,
-          "countUnit": "personas empleadas públicas",
-          "referencedEntity": "veintiséis departamentos municipales"
-        },
-        "confidence": 0.6,
-        "reasoning": "Cifra de personal y departamentos implicados en la carta de servicios, contrastable con la plantilla municipal y la estructura de departamentos.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-011-afi-01ab60",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-016-afi-cc2bce",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 16,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "Entre 13 a favor i 7 abstencions. Passem al següent punt de l'ordre del dia.",
-        "context": "Tras las intervenciones de voto ('A favor', 'I compromís', 'A favor'), se cierra la votación del punto anterior del orden del día con el resultado numérico indicado antes de pasar al punto 3.",
-        "topic": "transparencia",
-        "entities": {
-          "count": 13,
-          "countUnit": "vots a favor",
-          "date": "2025-05-12",
-          "referencedEntity": "votación punto anterior del orden del día (carta de servicis 2025)"
-        },
-        "confidence": 0.75,
-        "reasoning": "El resultado de la votación (13 a favor, 7 abstenciones) es un dato verificable contra el acta/pleno-votes oficial del punto correspondiente.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-016-afi-cc2bce",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-067-afi-ccb086",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 67,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "Segons o metre la informació pública per plaç de vint dies avilers, eh anuncio del canvi de nombre.",
-        "context": "Segundo punto de acuerdo leído por el concejal: sometimiento a información pública del cambio de nombre de calle por un plazo de veinte días.",
-        "topic": "transparencia",
-        "entities": {
-          "count": 20,
-          "countUnit": "dies",
-          "referencedEntity": "información pública canvi de nom de carrer"
+          "referencedEntity": "carta de servicios 2025"
         },
         "confidence": 0.55,
-        "reasoning": "Afirma un plazo administrativo concreto (20 días) de exposición pública que puede verificarse contra el expediente 2321/2025/GEN y su publicación oficial; la transcripción de Whisper está degradada en esta frase.",
+        "reasoning": "Es un compromiso futuro concreto (nuevos compromisos/áreas para 2025 en gestión de ayudas a afectados por la dana) incluido en un documento oficial, la Carta de Servicios 2025 (expediente 1724/2025/GEN), por lo que puede contrastarse con el contenido efectivo de dicho expediente aprobado.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -235181,11 +235043,13 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-067-afi-ccb086",
+        "claimId": "1uqimx0-008-pro-baeb51",
         "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
-        "checkedAgainst": []
+        "checkedAgainst": [
+          "promises"
+        ]
       }
     },
     {
@@ -235320,6 +235184,212 @@
     },
     {
       "claim": {
+        "id": "1uqimx0-010-afi-01ab60",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 10,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "Esto involucra a más de cuarenta y cinco personas empleadas públicas de veintiséis departamentos municipales.",
+        "context": "el Centro de Formación de Personas Adultas y el Departamento de Promoción de la Salud. Esto involucra a más de cuarenta y cinco personas empleadas públicas de veintiséis departamentos municipales.",
+        "topic": "transparencia",
+        "entities": {
+          "count": 45,
+          "countUnit": "personas empleadas públicas",
+          "referencedEntity": "26 departamentos municipales"
+        },
+        "confidence": 0.7,
+        "reasoning": "Cifra de personal público implicado en la implementación de la Carta de Servicios, verificable contra datos internos de personal municipal del expediente 1724/2025/GEN.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-010-afi-01ab60",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-011-cit-687ac4",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 11,
+        "type": "cita_obra",
+        "speakerGroup": null,
+        "verbatim": "el Centro de Formación de Personas Adultas y el Departamento de Promoción de la Salud.",
+        "context": "incorporamos dos nuevos departamentos a la carta, el Centro de Formación de Personas Adultas y el Departamento de Promoción de la Salud.",
+        "topic": "transparencia",
+        "entities": {
+          "count": 2,
+          "countUnit": "departamentos",
+          "referencedEntity": "carta de servicis 2025 - nuevos departamentos incorporados"
+        },
+        "confidence": 0.6,
+        "reasoning": "Afirma la incorporación de dos departamentos concretos a la carta de servicios, verificable contra el alcance oficial del expediente 1724/2025/GEN.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-011-cit-687ac4",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-016-afi-cc2bce",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 16,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "Entre 13 a favor i 7 abstencions. Passem al següent punt de l'ordre del dia.",
+        "context": "Tras las intervenciones de voto ('A favor', 'I compromís', 'A favor'), se cierra la votación del punto anterior del orden del día con el resultado numérico indicado antes de pasar al punto 3.",
+        "topic": "transparencia",
+        "entities": {
+          "count": 13,
+          "countUnit": "vots a favor",
+          "date": "2025-05-12",
+          "referencedEntity": "votación punto anterior del orden del día (carta de servicis 2025)"
+        },
+        "confidence": 0.75,
+        "reasoning": "El resultado de la votación (13 a favor, 7 abstenciones) es un dato verificable contra el acta/pleno-votes oficial del punto correspondiente.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-016-afi-cc2bce",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-067-afi-ccb086",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 67,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "Segons o metre la informació pública per plaç de vint dies avilers, eh anuncio del canvi de nombre.",
+        "context": "Segundo punto de acuerdo leído por el concejal: sometimiento a información pública del cambio de nombre de calle por un plazo de veinte días.",
+        "topic": "transparencia",
+        "entities": {
+          "count": 20,
+          "countUnit": "dies",
+          "referencedEntity": "información pública canvi de nom de carrer"
+        },
+        "confidence": 0.55,
+        "reasoning": "Afirma un plazo administrativo concreto (20 días) de exposición pública que puede verificarse contra el expediente 2321/2025/GEN y su publicación oficial; la transcripción de Whisper está degradada en esta frase.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-067-afi-ccb086",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-016-cit-6c70f1",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 16,
+        "type": "cita_obra",
+        "speakerGroup": null,
+        "verbatim": "we have requested the directora general de formación profesional de la Generalitat the implantation de nuevos ciclos formativos",
+        "context": "El regidor explica que, en colaboración con el IES Plaza de Nadal y el área de fomento económico, se ha solicitado a la directora general de formación profesional de la Generalitat la implantación de nuevos ciclos formativos.",
+        "topic": "educacion",
+        "entities": {
+          "referencedEntity": "ies plaza de nadal - implantación de ciclos formativos"
+        },
+        "confidence": 0.55,
+        "reasoning": "Afirma una solicitud concreta a la Generalitat para implantar ciclos formativos en el IES Plaza de Nadal; verificable contra expediente 2343/2025/GEN y comunicaciones con la Conselleria. La mezcla de idiomas sugiere degradación de Whisper que reduce la confianza literal.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-016-cit-6c70f1",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-016-cit-eb5a52",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 16,
+        "type": "cita_obra",
+        "speakerGroup": null,
+        "verbatim": "el grado superior in transporte y logística, el grado medio in actividades comerciales y el grado medio in cuidados auxiliares de enfermería",
+        "context": "Tras mencionar la solicitud a la Generalitat, el regidor detalla los ciclos formativos concretos que se pretenden implantar en el centro educativo.",
+        "topic": "educacion",
+        "entities": {
+          "count": 3,
+          "countUnit": "ciclos formativos",
+          "referencedEntity": "ies plaza de nadal - grado superior transporte y logística, grado medio actividades comerciales, grado medio cuidados auxiliares de enfermería"
+        },
+        "confidence": 0.6,
+        "reasoning": "Lista específica y verificable de los ciclos formativos solicitados, contrastable con el expediente 2343/2025/GEN del orden del día y con la resolución de la Conselleria de Educación.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-016-cit-eb5a52",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
+      }
+    },
+    {
+      "claim": {
         "id": "1uqimx0-017-cit-30bec2",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -235419,76 +235489,6 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-016-cit-6c70f1",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 16,
-        "type": "cita_obra",
-        "speakerGroup": null,
-        "verbatim": "we have requested the directora general de formación profesional de la Generalitat the implantation de nuevos ciclos formativos",
-        "context": "El regidor explica que, en colaboración con el IES Plaza de Nadal y el área de fomento económico, se ha solicitado a la directora general de formación profesional de la Generalitat la implantación de nuevos ciclos formativos.",
-        "topic": "educacion",
-        "entities": {
-          "referencedEntity": "ies plaza de nadal - implantación de ciclos formativos"
-        },
-        "confidence": 0.55,
-        "reasoning": "Afirma una solicitud concreta a la Generalitat para implantar ciclos formativos en el IES Plaza de Nadal; verificable contra expediente 2343/2025/GEN y comunicaciones con la Conselleria. La mezcla de idiomas sugiere degradación de Whisper que reduce la confianza literal.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-016-cit-6c70f1",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-016-cit-eb5a52",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 16,
-        "type": "cita_obra",
-        "speakerGroup": null,
-        "verbatim": "el grado superior in transporte y logística, el grado medio in actividades comerciales y el grado medio in cuidados auxiliares de enfermería",
-        "context": "Tras mencionar la solicitud a la Generalitat, el regidor detalla los ciclos formativos concretos que se pretenden implantar en el centro educativo.",
-        "topic": "educacion",
-        "entities": {
-          "count": 3,
-          "countUnit": "ciclos formativos",
-          "referencedEntity": "ies plaza de nadal - grado superior transporte y logística, grado medio actividades comerciales, grado medio cuidados auxiliares de enfermería"
-        },
-        "confidence": 0.6,
-        "reasoning": "Lista específica y verificable de los ciclos formativos solicitados, contrastable con el expediente 2343/2025/GEN del orden del día y con la resolución de la Conselleria de Educación.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-016-cit-eb5a52",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
         "id": "1uqimx0-020-afi-796383",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -235557,37 +235557,6 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-026-afi-2e78df",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 26,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "eixe setanta coma divuit per cent de persones desocupades que estan sense formació",
-        "context": "Crec que també en l'expedient hi ha un na un dato molt important que és eixe setanta coma divuit per cent de persones desocupades que estan sense formació i per tant contribuirà a millorar eixa eixe dato i per tant promoure la formació crec que és important.",
-        "topic": "empleo",
-        "entities": {
-          "referencedEntity": "dato del expedient de formació professional sobre desocupació sense formació"
-        },
-        "confidence": 0.55,
-        "reasoning": "Cita una cifra concreta (70,18%) atribuida al expediente de implantación de FP, verificable contrastando con los datos/estadísticas de desempleo y formación citados en el propio expediente municipal; la transcripción de Whisper es algo dudosa en la pronunciación del porcentaje.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-026-afi-2e78df",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
         "id": "1uqimx0-043-afi-d1ebcf",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -235613,6 +235582,37 @@
       },
       "verification": {
         "claimId": "1uqimx0-043-afi-d1ebcf",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-026-afi-2e78df",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 26,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "eixe setanta coma divuit per cent de persones desocupades que estan sense formació",
+        "context": "Crec que també en l'expedient hi ha un na un dato molt important que és eixe setanta coma divuit per cent de persones desocupades que estan sense formació i per tant contribuirà a millorar eixa eixe dato i per tant promoure la formació crec que és important.",
+        "topic": "empleo",
+        "entities": {
+          "referencedEntity": "dato del expedient de formació professional sobre desocupació sense formació"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cita una cifra concreta (70,18%) atribuida al expediente de implantación de FP, verificable contrastando con los datos/estadísticas de desempleo y formación citados en el propio expediente municipal; la transcripción de Whisper es algo dudosa en la pronunciación del porcentaje.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-026-afi-2e78df",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -235722,6 +235722,39 @@
     },
     {
       "claim": {
+        "id": "1uqimx0-034-pro-1d35f9",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 34,
+        "type": "promesa",
+        "speakerGroup": null,
+        "verbatim": "nosaltres anem a veure si podem aconseguir que ells oferixen aixos graus i el d'infermeria en el polígono.",
+        "context": "E aixa xira este grau, perquè si estiguera complet no podría oferir-ho, suposo, no ho entenc, però de totes formes, entenent que la proposta és que a partir d'una sol·licitat del pla de Nadal a l'Ajuntament de Ribarrocha nosaltres anem a veure si podem aconseguir que ells oferixen aixos graus i el d'infermeria en el polígono.",
+        "topic": "educacion",
+        "entities": {
+          "referencedEntity": "implantació de formació professional en transport i logística i infermeria (exp. 2343/2025/gen)"
+        },
+        "confidence": 0.5,
+        "reasoning": "Es un compromiso de gestionar ante la administración competente la implantación de estos ciclos de FP (transporte/logística e infermeria); verificable comprobando si posteriormente se tramitó y se obtuvo la oferta de estos grados en Riba-roja.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-034-pro-1d35f9",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ]
+      }
+    },
+    {
+      "claim": {
         "id": "1uqimx0-035-cit-d400f1",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -235751,39 +235784,6 @@
         "checkedAgainst": [
           "tenders",
           "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-034-pro-1d35f9",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 34,
-        "type": "promesa",
-        "speakerGroup": null,
-        "verbatim": "nosaltres anem a veure si podem aconseguir que ells oferixen aixos graus i el d'infermeria en el polígono.",
-        "context": "E aixa xira este grau, perquè si estiguera complet no podría oferir-ho, suposo, no ho entenc, però de totes formes, entenent que la proposta és que a partir d'una sol·licitat del pla de Nadal a l'Ajuntament de Ribarrocha nosaltres anem a veure si podem aconseguir que ells oferixen aixos graus i el d'infermeria en el polígono.",
-        "topic": "educacion",
-        "entities": {
-          "referencedEntity": "implantació de formació professional en transport i logística i infermeria (exp. 2343/2025/gen)"
-        },
-        "confidence": 0.5,
-        "reasoning": "Es un compromiso de gestionar ante la administración competente la implantación de estos ciclos de FP (transporte/logística e infermeria); verificable comprobando si posteriormente se tramitó y se obtuvo la oferta de estos grados en Riba-roja.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-034-pro-1d35f9",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "promises"
         ]
       }
     },
@@ -236086,10 +236086,10 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-047-afi-562d7d",
+        "id": "1uqimx0-046-afi-562d7d",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 47,
+        "segmentIndex": 46,
         "type": "afirmacion_numerica",
         "speakerGroup": null,
         "verbatim": "que hem de tenir 90 llocs de treball.",
@@ -236098,10 +236098,10 @@
         "entities": {
           "count": 90,
           "countUnit": "llocs de treball",
-          "referencedEntity": "residències previstes"
+          "referencedEntity": "residències (centres de dia / 24 hores)"
         },
-        "confidence": 0.6,
-        "reasoning": "Cifra concreta de puestos de trabajo asociados a la construcción de las residencias; contrastable contra memorias del proyecto o convenio de empleo asociado.",
+        "confidence": 0.55,
+        "reasoning": "Cifra concreta de 90 puestos de trabajo vinculados a las residencias anunciadas; verificable contrastando con estudios de impacto laboral o memorias del proyecto si existen.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -236110,7 +236110,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-047-afi-562d7d",
+        "claimId": "1uqimx0-046-afi-562d7d",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -236150,20 +236150,20 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-050-cit-b05431",
+        "id": "1uqimx0-049-cit-b05431",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 50,
+        "segmentIndex": 49,
         "type": "cita_convenio",
         "speakerGroup": null,
         "verbatim": "Sabéis que en marzo llevamos la aprobación provisional.",
-        "context": "Sí, bueno, buenas tardes a todos. Sabéis que en marzo llevamos la aprobación provisional [del Convenio Urbanístico de construcción y gestión de la bassa de laminación del sector Masia de Sant Rafael].",
+        "context": "Al tomar la palabra sobre el acuerdo relativo a la aprobación definitiva del Convenio Urbanístico de construcción y gestión de la bassa de laminación 3 del sector Masía de San Rafael, la regidora de urbanismo recuerda que en marzo se llevó a pleno la aprobación provisional de ese mismo convenio.",
         "topic": "urbanismo",
         "entities": {
-          "referencedEntity": "aprobación provisional del convenio urbanístico masia de sant rafael"
+          "referencedEntity": "convenio urbanístico bassa de laminació 3 sector masia de sant rafael"
         },
         "confidence": 0.55,
-        "reasoning": "Afirma que en marzo de 2025 se llevó a pleno la aprobación provisional de este convenio urbanístico; verificable contra el acta del pleno de marzo 2025.",
+        "reasoning": "Afirma un hecho procedimental concreto (aprobación provisional en marzo de este mismo convenio urbanístico) que puede contrastarse con las actas del pleno de marzo de 2025; la frase está cortada y no fija día exacto, de ahí la confianza moderada.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -236172,7 +236172,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-050-cit-b05431",
+        "claimId": "1uqimx0-049-cit-b05431",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -236213,20 +236213,20 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-052-cit-616a4f",
+        "id": "1uqimx0-051-afi-a374d4",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 52,
-        "type": "cita_convenio",
+        "segmentIndex": 51,
+        "type": "afirmacion_numerica",
         "speakerGroup": null,
-        "verbatim": "Celebrado por parte del Ayuntamiento de Riva Roja, el Ayuntamiento de Loriguilla y las Mercantiles Inversiones Doromín, Servicios, Estudios, Obras y Mantenimientos y Loyola Gestión Inmobiliaria, todo esto para la construcción y gestión de la balsa de laminación número tres del sector Masías San Rafael.",
-        "context": "Se describe el convenio urbanístico celebrado entre el Ayuntamiento de Riba-roja, el Ayuntamiento de Loriguilla y las mercantiles Inversiones Doromín, Servicios Estudios Obras y Mantenimientos, y Loyola Gestión Inmobiliaria, para la construcción y gestión de la balsa de laminación nº3 del sector Masía de San Rafael.",
+        "verbatim": "Sabéis que en marzo llevamos la aprobación provisional.",
+        "context": "Sí, bueno, buenas tardes a todos. Sabéis que en marzo llevamos la aprobación provisional. Por parte del departamento proponente, en este caso el de urbanismo, se ha emitido un informe de memoria justificativa...",
         "topic": "urbanismo",
         "entities": {
-          "referencedEntity": "convenio urbanístico balsa de laminación nº3 sector masía de san rafael entre ayuntamiento de riba-roja, ayuntamiento de loriguilla, inversiones doromín seom y loyola gestión inmobiliaria"
+          "referencedEntity": "aprobación provisional del convenio urbanístico balsa de laminación 3"
         },
-        "confidence": 0.6,
-        "reasoning": "Es un convenio administrativo con partes firmantes concretas, verificable contra el expediente 756/2025/GEN del PGOU; nombres propios (Doromín, Loyola, Riva Roja) pueden estar distorsionados por Whisper.",
+        "confidence": 0.55,
+        "reasoning": "Afirma que en marzo de 2025 el pleno aprobó provisionalmente este convenio; verificable contra el acta de la sesión plenaria de marzo 2025.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -236235,11 +236235,108 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-052-cit-616a4f",
+        "claimId": "1uqimx0-051-afi-a374d4",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
         "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-051-afi-26207d",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 51,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "se ha emitido un informe de memoria justificativa con fecha tres de febrero del veinticinco para la aprobación inicial,",
+        "context": "Por parte del departamento proponente, en este caso el de urbanismo, se ha emitido un informe de memoria justificativa con fecha tres de febrero del veinticinco para la aprobación inicial, exposición al público y posterior formalización del convenio administrativo.",
+        "topic": "urbanismo",
+        "entities": {
+          "date": "2025-02-03",
+          "referencedEntity": "informe de memoria justificativa, departamento de urbanismo"
+        },
+        "confidence": 0.7,
+        "reasoning": "Cita una fecha concreta (3 de febrero de 2025) de un informe administrativo; verificable contra el expediente 756/2025/GEN.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-051-afi-26207d",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-051-cit-616a4f",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 51,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "Celebrado por parte del Ayuntamiento de Riva Roja, el Ayuntamiento de Loriguilla y las Mercantiles Inversiones Doromín, Servicios, Estudios, Obras y Mantenimientos y Loyola Gestión Inmobiliaria, todo esto para la construcción y gestión",
+        "context": "exposición al público y posterior formalización del convenio administrativo. Celebrado por parte del Ayuntamiento de Riva Roja, el Ayuntamiento de Loriguilla y las Mercantiles Inversiones Doromín, Servicios, Estudios, Obras y Mantenimientos y Loyola Gestión Inmobiliaria, todo esto para la construcción y gestión de la balsa de laminación número tres.",
+        "topic": "urbanismo",
+        "entities": {
+          "referencedEntity": "convenio urbanístico entre ayuntamiento de riba-roja, ayuntamiento de loriguilla y mercantiles privadas para la balsa de laminación 3"
+        },
+        "confidence": 0.55,
+        "reasoning": "Identifica las partes firmantes de un convenio administrativo (dos ayuntamientos y varias mercantiles); verificable contra el texto del convenio del expediente 756/2025/GEN, aunque los nombres de las empresas pueden estar distorsionados por Whisper.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-051-cit-616a4f",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-051-cit-4644cd",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 51,
+        "type": "cita_obra",
+        "speakerGroup": null,
+        "verbatim": "gestión de la balsa de laminación número tres del sector Masías San Rafael.",
+        "context": "todo esto para la construcción y gestión de la balsa de laminación número tres del sector Masías San Rafael. El objeto del convenio, como ya comentamos, es posibilitar la ejecución anticipada de la balsa de laminación.",
+        "topic": "urbanismo",
+        "entities": {
+          "referencedEntity": "balsa de laminación 3, sector masía de sant rafael (pgou riba-roja de túria)"
+        },
+        "confidence": 0.75,
+        "reasoning": "Referencia a una obra/infraestructura concreta (balsa de laminación 3) ligada al expediente 756/2025/GEN del PGOU; verificable contra la documentación urbanística del convenio.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-051-cit-4644cd",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
       }
     },
     {
@@ -236378,118 +236475,52 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-051-afi-a374d4",
+        "id": "1uqimx0-054-cit-5b67fd",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 51,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "Sabéis que en marzo llevamos la aprobación provisional.",
-        "context": "Sí, bueno, buenas tardes a todos. Sabéis que en marzo llevamos la aprobación provisional. Por parte del departamento proponente, en este caso el de urbanismo, se ha emitido un informe de memoria justificativa...",
-        "topic": "urbanismo",
-        "entities": {
-          "referencedEntity": "aprobación provisional del convenio urbanístico balsa de laminación 3"
-        },
-        "confidence": 0.55,
-        "reasoning": "Afirma que en marzo de 2025 el pleno aprobó provisionalmente este convenio; verificable contra el acta de la sesión plenaria de marzo 2025.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-051-afi-a374d4",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-051-afi-26207d",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 51,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "se ha emitido un informe de memoria justificativa con fecha tres de febrero del veinticinco para la aprobación inicial,",
-        "context": "Por parte del departamento proponente, en este caso el de urbanismo, se ha emitido un informe de memoria justificativa con fecha tres de febrero del veinticinco para la aprobación inicial, exposición al público y posterior formalización del convenio administrativo.",
-        "topic": "urbanismo",
-        "entities": {
-          "date": "2025-02-03",
-          "referencedEntity": "informe de memoria justificativa, departamento de urbanismo"
-        },
-        "confidence": 0.7,
-        "reasoning": "Cita una fecha concreta (3 de febrero de 2025) de un informe administrativo; verificable contra el expediente 756/2025/GEN.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-051-afi-26207d",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-051-cit-4644cd",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 51,
-        "type": "cita_obra",
-        "speakerGroup": null,
-        "verbatim": "gestión de la balsa de laminación número tres del sector Masías San Rafael.",
-        "context": "todo esto para la construcción y gestión de la balsa de laminación número tres del sector Masías San Rafael. El objeto del convenio, como ya comentamos, es posibilitar la ejecución anticipada de la balsa de laminación.",
-        "topic": "urbanismo",
-        "entities": {
-          "referencedEntity": "balsa de laminación 3, sector masía de sant rafael (pgou riba-roja de túria)"
-        },
-        "confidence": 0.75,
-        "reasoning": "Referencia a una obra/infraestructura concreta (balsa de laminación 3) ligada al expediente 756/2025/GEN del PGOU; verificable contra la documentación urbanística del convenio.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-051-cit-4644cd",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-055-cit-209432",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 55,
+        "segmentIndex": 54,
         "type": "cita_convenio",
         "speakerGroup": null,
-        "verbatim": "se sometió en formación pública la propuesta del convenio en la web municipal, en el tablón de anuncios del ayuntamiento y en el BOP el día 24 de marzo del 25.",
+        "verbatim": "no generarán costes ni darán lugar a contraprestaciones financieras con cargo a los presupuestos de gastos de nuestro Ayuntamiento",
+        "context": "y colaboración previstas en el convenio no generarán, esto lo quiero remarcar, porque creo que es importante dentro de la labor que se ha hecho desde el Ayuntamiento, no generarán costes ni darán lugar a contraprestaciones financieras con cargo a los presupuestos de gastos de nuestro Ayuntamiento.",
+        "topic": "urbanismo",
+        "entities": {
+          "referencedEntity": "convenio urbanístico bassa de laminación 3 - masia de sant rafael"
+        },
+        "confidence": 0.75,
+        "reasoning": "Afirmación verificable contrastando el texto del convenio urbanístico (expediente 756/2025/GEN) para comprobar si efectivamente no implica coste ni contraprestación financiera para el Ayuntamiento.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-054-cit-5b67fd",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-054-cit-209432",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 54,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "se sometió en formación pública la propuesta del convenio en la web municipal, en el tablón de anuncios del ayuntamiento y en el BOP el día 24 de marzo del 25",
         "context": "En cumplimiento con el acuerdo que aprobamos el 3 de marzo, se sometió en formación pública la propuesta del convenio en la web municipal, en el tablón de anuncios del ayuntamiento y en el BOP el día 24 de marzo del 25.",
         "topic": "urbanismo",
         "entities": {
           "date": "2025-03-24",
-          "referencedEntity": "conveni urbanístic de construcció i gestió de la bassa de laminació 3 del sector masia de sant rafael"
+          "referencedEntity": "publicación bop del convenio urbanístico masia de sant rafael"
         },
-        "confidence": 0.75,
-        "reasoning": "Afirma una fecha concreta de publicación en el BOP de la exposición pública del convenio urbanístico; verificable contra el propio BOP y el expediente administrativo 756/2025/GEN.",
+        "confidence": 0.7,
+        "reasoning": "Fecha y canal de exposición pública verificables consultando el Boletín Oficial de la Provincia (BOP) y el tablón de anuncios municipal correspondientes a esa fecha.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -236498,7 +236529,71 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-055-cit-209432",
+        "claimId": "1uqimx0-054-cit-209432",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-054-cit-9a0ba4",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 54,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "En cumplimiento con el acuerdo que aprobamos el 3 de marzo",
+        "context": "En cumplimiento con el acuerdo que aprobamos el 3 de marzo, se sometió en formación pública la propuesta del convenio en la web municipal, en el tablón de anuncios del ayuntamiento y en el BOP el día 24 de marzo del 25.",
+        "topic": "urbanismo",
+        "entities": {
+          "date": "2025-03-03",
+          "referencedEntity": "acuerdo plenario previo sobre el convenio urbanístico"
+        },
+        "confidence": 0.5,
+        "reasoning": "Referencia a un acuerdo plenario anterior con fecha concreta, verificable contra el acta de la sesión del 3 de marzo de 2025; la fecha exacta podría estar algo degradada por Whisper.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-054-cit-9a0ba4",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-054-cit-033fd6",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 54,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "Con fecha 25 de abril, se ha emitido informe por parte del responsable del servicio de atención al ciudadano, en el que confirma que no consta que se haya presentado alegaciones, sugerencias u observaciones a la información pública de dicho convenio.",
+        "context": "Con fecha 25 de abril, se ha emitido informe por parte del responsable del servicio de atención al ciudadano, en el que confirma que no consta que se haya presentado alegaciones, sugerencias u observaciones a la información pública de dicho convenio.",
+        "topic": "urbanismo",
+        "entities": {
+          "date": "2025-04-25",
+          "referencedEntity": "informe del servicio de atención al ciudadano sobre alegaciones al convenio"
+        },
+        "confidence": 0.7,
+        "reasoning": "Existencia, fecha y contenido del informe son verificables contra el expediente administrativo 756/2025/GEN, que debería contener dicho informe.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-054-cit-033fd6",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -236636,20 +236731,20 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-054-cit-5b67fd",
+        "id": "1uqimx0-057-cit-31a90d",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 54,
+        "segmentIndex": 57,
         "type": "cita_convenio",
         "speakerGroup": null,
-        "verbatim": "no generarán costes ni darán lugar a contraprestaciones financieras con cargo a los presupuestos de gastos de nuestro Ayuntamiento",
-        "context": "y colaboración previstas en el convenio no generarán, esto lo quiero remarcar, porque creo que es importante dentro de la labor que se ha hecho desde el Ayuntamiento, no generarán costes ni darán lugar a contraprestaciones financieras con cargo a los presupuestos de gastos de nuestro Ayuntamiento.",
+        "verbatim": "notificar el presente acuerdo al Ayuntamiento de Loriguilla y a las mercantiles implicadas",
+        "context": "En cuarto lugar, notificar el presente acuerdo al Ayuntamiento de Loriguilla y a las mercantiles implicadas. En el quinto, comunicar el convenio formalizado junto con el certificado de aprobación del convenio al Departamento de Secretaría.",
         "topic": "urbanismo",
         "entities": {
-          "referencedEntity": "convenio urbanístico bassa de laminación 3 - masia de sant rafael"
+          "referencedEntity": "ayuntamiento de loriguilla y mercantiles implicadas en el convenio de la balsa de laminación 3"
         },
-        "confidence": 0.75,
-        "reasoning": "Afirmación verificable contrastando el texto del convenio urbanístico (expediente 756/2025/GEN) para comprobar si efectivamente no implica coste ni contraprestación financiera para el Ayuntamiento.",
+        "confidence": 0.65,
+        "reasoning": "Identifica a un ayuntamiento vecino (Loriguilla) y a entidades mercantiles como partes implicadas en el convenio urbanístico, dato verificable contra el texto del convenio registrado.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -236658,71 +236753,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-054-cit-5b67fd",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-054-cit-9a0ba4",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 54,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "En cumplimiento con el acuerdo que aprobamos el 3 de marzo",
-        "context": "En cumplimiento con el acuerdo que aprobamos el 3 de marzo, se sometió en formación pública la propuesta del convenio en la web municipal, en el tablón de anuncios del ayuntamiento y en el BOP el día 24 de marzo del 25.",
-        "topic": "urbanismo",
-        "entities": {
-          "date": "2025-03-03",
-          "referencedEntity": "acuerdo plenario previo sobre el convenio urbanístico"
-        },
-        "confidence": 0.5,
-        "reasoning": "Referencia a un acuerdo plenario anterior con fecha concreta, verificable contra el acta de la sesión del 3 de marzo de 2025; la fecha exacta podría estar algo degradada por Whisper.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-054-cit-9a0ba4",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-054-cit-033fd6",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 54,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "Con fecha 25 de abril, se ha emitido informe por parte del responsable del servicio de atención al ciudadano, en el que confirma que no consta que se haya presentado alegaciones, sugerencias u observaciones a la información pública de dicho convenio.",
-        "context": "Con fecha 25 de abril, se ha emitido informe por parte del responsable del servicio de atención al ciudadano, en el que confirma que no consta que se haya presentado alegaciones, sugerencias u observaciones a la información pública de dicho convenio.",
-        "topic": "urbanismo",
-        "entities": {
-          "date": "2025-04-25",
-          "referencedEntity": "informe del servicio de atención al ciudadano sobre alegaciones al convenio"
-        },
-        "confidence": 0.7,
-        "reasoning": "Existencia, fecha y contenido del informe son verificables contra el expediente administrativo 756/2025/GEN, que debería contener dicho informe.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-054-cit-033fd6",
+        "claimId": "1uqimx0-057-cit-31a90d",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -236754,37 +236785,6 @@
       },
       "verification": {
         "claimId": "1uqimx0-058-cit-df23b2",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-057-cit-31a90d",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 57,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "notificar el presente acuerdo al Ayuntamiento de Loriguilla y a las mercantiles implicadas",
-        "context": "En cuarto lugar, notificar el presente acuerdo al Ayuntamiento de Loriguilla y a las mercantiles implicadas. En el quinto, comunicar el convenio formalizado junto con el certificado de aprobación del convenio al Departamento de Secretaría.",
-        "topic": "urbanismo",
-        "entities": {
-          "referencedEntity": "ayuntamiento de loriguilla y mercantiles implicadas en el convenio de la balsa de laminación 3"
-        },
-        "confidence": 0.65,
-        "reasoning": "Identifica a un ayuntamiento vecino (Loriguilla) y a entidades mercantiles como partes implicadas en el convenio urbanístico, dato verificable contra el texto del convenio registrado.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-057-cit-31a90d",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -237092,39 +237092,6 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-083-afi-e7fdc7",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 83,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "la proposta nostra és que siga d'un pla d'amortització de 10 anys amb una carència de 3 anys i un tipus d'interès 0.",
-        "context": "el que es tracta és de sol·licitar a l'Estat que s'habilite un sistema de financiació per a les ajuntaments afectats i este sistema, la proposta nostra és que siga d'un pla d'amortització de 10 anys amb una carència de 3 anys i un tipus d'interès 0.",
-        "topic": "fiscal",
-        "entities": {
-          "count": 10,
-          "countUnit": "anys (pla d'amortització)",
-          "referencedEntity": "sistema de financiació ico per a municipis afectats per la dana"
-        },
-        "confidence": 0.7,
-        "reasoning": "Cita las condiciones numéricas concretas propuestas en la moción (10 años de amortización, 3 de carencia, interés 0%), verificables contra el texto oficial de la moción presentada al pleno.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-083-afi-e7fdc7",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
         "id": "1uqimx0-082-cit-61cb8e",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -237191,21 +237158,22 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-086-afi-ad658a",
+        "id": "1uqimx0-083-afi-e7fdc7",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 86,
+        "segmentIndex": 83,
         "type": "afirmacion_numerica",
         "speakerGroup": null,
-        "verbatim": "este any les ajuntaments rebran mil doscents d'euros milions d'euros menys en concepte d'entregues a compter per la falta de l'actualització de la participació en els pressupostos de l'Estat.",
-        "context": "n'hi ha que dir que este any les ajuntaments rebran mil doscents d'euros milions d'euros menys en concepte d'entregues a compter per la falta de l'actualització de la participació en els pressupostos de l'Estat.",
+        "verbatim": "la proposta nostra és que siga d'un pla d'amortització de 10 anys amb una carència de 3 anys i un tipus d'interès 0.",
+        "context": "el que es tracta és de sol·licitar a l'Estat que s'habilite un sistema de financiació per a les ajuntaments afectats i este sistema, la proposta nostra és que siga d'un pla d'amortització de 10 anys amb una carència de 3 anys i un tipus d'interès 0.",
         "topic": "fiscal",
         "entities": {
-          "amountEuros": 1200000000,
-          "referencedEntity": "entregues a compte / participació en els pressupostos de l'estat"
+          "count": 10,
+          "countUnit": "anys (pla d'amortització)",
+          "referencedEntity": "sistema de financiació ico per a municipis afectats per la dana"
         },
-        "confidence": 0.55,
-        "reasoning": "Cifra concreta (1.200 millones de euros menos en entregas a cuenta a los ayuntamientos) que se puede contrastar con los Presupuestos Generales del Estado y las liquidaciones de participación en tributos del Estado; Whisper pudo distorsionar la cifra exacta.",
+        "confidence": 0.7,
+        "reasoning": "Cita las condiciones numéricas concretas propuestas en la moción (10 años de amortización, 3 de carencia, interés 0%), verificables contra el texto oficial de la moción presentada al pleno.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -237214,78 +237182,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-086-afi-ad658a",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. En el presupuesto municipal no se buscó. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-086-afi-f7612f",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 86,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "La no liquidació d'aquests pressupostos fa que l'exercici 2023 se sumi i tingui una pèrdua acumulada de 6.300 milions d'euros.",
-        "context": "La no liquidació d'aquests pressupostos fa que l'exercici 2023 se sumi i tingui una pèrdua acumulada de 6.300 milions d'euros.",
-        "topic": "fiscal",
-        "entities": {
-          "amountEuros": 6300000000,
-          "referencedEntity": "liquidació dels pressupostos de l'estat - exercici 2023"
-        },
-        "confidence": 0.5,
-        "reasoning": "Cifra concreta de pérdida acumulada atribuida a la falta de liquidación de los presupuestos estatales de 2023, verificable contra datos oficiales de liquidación presupuestaria del Estado.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-086-afi-f7612f",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. En el presupuesto municipal no se buscó. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-089-cit-7ead12",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 89,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "la pròrroga en rang legal amb una disposició adicional sisena de la llei d'estabilitat pressupostària i sostenibilitat.",
-        "context": "per assegurar la vigència indefinida d'esta mesura que permetria una planificació plurianual realista i més eficaç.",
-        "topic": "fiscal",
-        "entities": {
-          "referencedEntity": "disposición adicional sexta de la ley de estabilidad presupuestaria y sostenibilidad financiera"
-        },
-        "confidence": 0.5,
-        "reasoning": "Cita un instrumento legal concreto (disposición adicional sexta de la ley de estabilidad presupuestaria) que se puede verificar contra el texto legal real y contra el contenido exacto de la moción presentada.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-089-cit-7ead12",
+        "claimId": "1uqimx0-083-afi-e7fdc7",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -237294,20 +237191,22 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-089-cit-689baa",
+        "id": "1uqimx0-084-afi-ad658a",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 89,
-        "type": "cita_convenio",
+        "segmentIndex": 84,
+        "type": "afirmacion_numerica",
         "speakerGroup": null,
-        "verbatim": "se autoriza formalización con otras administraciones de los convenios u otros instrumentos de colaboración and cooperación en su artículo dos.",
-        "context": "no, también habla de vamos yo leo textualmente uh eh y se autoriza formalización con otras administraciones de los convenios u otros instrumentos de colaboración and cooperación en su artículo dos.",
+        "verbatim": "este any les ajuntaments rebran mil doscents d'euros milions d'euros menys en concepte d'entregues a compter per la falta de l'actualització de la participació en els pressupostos de l'Estat",
+        "context": "Eh vosotros también volemos dir que que con siempre la falta de presupuestos genera incerteza y una reducción directa de ingresos pero de mucho menos. n'hi ha que dir que este any les ajuntaments rebran mil doscents d'euros milions d'euros menys en concepte d'entregues a compter per la falta de l'actualització de la participació en els pressupostos de l'Estat.",
         "topic": "fiscal",
         "entities": {
-          "referencedEntity": "artículo 2 del decreto/instrumento normativo citado sobre créditos ico/dana"
+          "amountEuros": 1200000000,
+          "date": "2025-05-12",
+          "referencedEntity": "entregas a cuenta / participación de los ayuntamientos en los presupuestos del estado"
         },
-        "confidence": 0.55,
-        "reasoning": "El hablante indica que lee textualmente el artículo 2 de una norma, lo que permite cotejar el texto citado contra el articulado real del decreto referido sobre convenios de colaboración entre administraciones para los créditos de la Dana.",
+        "confidence": 0.5,
+        "reasoning": "Cifra concreta sobre la reducción de entregas a cuenta a los ayuntamientos por falta de actualización presupuestaria estatal; verificable contra datos oficiales de financiación local, aunque la transcripción Whisper de la cifra ('mil doscents d'euros milions d'euros') es confusa y podría no corresponder exactamente a 1.200 millones.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -237316,7 +237215,109 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-089-cit-689baa",
+        "claimId": "1uqimx0-084-afi-ad658a",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. En el presupuesto municipal no se buscó. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-085-afi-f7612f",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 85,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "La no liquidació d'aquests pressupostos fa que l'exercici 2023 se sumi i tingui una pèrdua acumulada de 6.300 milions d'euros.",
+        "context": "n'hi ha que dir que este any les ajuntaments rebran mil doscents d'euros milions d'euros menys [...] La no liquidació d'aquests pressupostos fa que l'exercici 2023 se sumi i tingui una pèrdua acumulada de 6.300 milions d'euros.",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 6300000000,
+          "referencedEntity": "liquidació dels pressupostos de l'estat - exercici 2023"
+        },
+        "confidence": 0.6,
+        "reasoning": "Cifra específica de pérdida acumulada (6.300 millones de euros) atribuida a la falta de liquidación presupuestaria estatal del ejercicio 2023; dato contrastable con informes oficiales de liquidación de entregas a cuenta/PIE.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-085-afi-f7612f",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. En el presupuesto municipal no se buscó. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-087-cit-244447",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 87,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "l'actualització immediata de les entregues a conta per a este any 2025 i el compliment dins del termini del pagament de la liquidació als municipis de la participació en els tributs de l'Estat corresponent a l'any 2023.",
+        "context": "Segon punt de la moció, reclamant a l'Estat l'actualització de les entregues a conta de 2025 i el pagament dins de termini de la liquidació de la participació en els tributs de l'Estat de 2023.",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "participació en els tributs de l'estat (pie) corresponent a 2023"
+        },
+        "confidence": 0.6,
+        "reasoning": "Afirmació verificable contra dades d'Hisenda/BDNS sobre si existeix un retard en la liquidació de la participació en tributs de l'Estat de 2023 i si la moció aprovada reclama este pagament.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-087-cit-244447",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-087-cit-7ead12",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 87,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "la pròrroga en rang legal amb una disposició adicional sisena de la llei d'estabilitat pressupostària i sostenibilitat.",
+        "context": "Tercer punt de la moció, on es demana prorrogar en rang legal una disposició addicional concreta de la llei d'estabilitat pressupostària i sostenibilitat.",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "llei d'estabilitat pressupostària i sostenibilitat - disposició addicional sisena"
+        },
+        "confidence": 0.55,
+        "reasoning": "Es pot verificar l'existència i contingut real de la disposició addicional sisena de la llei d'estabilitat pressupostària, així com si el text de la moció aprovada inclou efectivament esta petició de pròrroga.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-087-cit-7ead12",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -237391,20 +237392,20 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-087-cit-244447",
+        "id": "1uqimx0-089-cit-689baa",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 87,
+        "segmentIndex": 89,
         "type": "cita_convenio",
         "speakerGroup": null,
-        "verbatim": "l'actualització immediata de les entregues a conta per a este any 2025 i el compliment dins del termini del pagament de la liquidació als municipis de la participació en els tributs de l'Estat corresponent a l'any 2023.",
-        "context": "Segon punt de la moció, reclamant a l'Estat l'actualització de les entregues a conta de 2025 i el pagament dins de termini de la liquidació de la participació en els tributs de l'Estat de 2023.",
+        "verbatim": "se autoriza formalización con otras administraciones de los convenios u otros instrumentos de colaboración and cooperación en su artículo dos.",
+        "context": "no, también habla de vamos yo leo textualmente uh eh y se autoriza formalización con otras administraciones de los convenios u otros instrumentos de colaboración and cooperación en su artículo dos.",
         "topic": "fiscal",
         "entities": {
-          "referencedEntity": "participació en els tributs de l'estat (pie) corresponent a 2023"
+          "referencedEntity": "artículo 2 del decreto/instrumento normativo citado sobre créditos ico/dana"
         },
-        "confidence": 0.6,
-        "reasoning": "Afirmació verificable contra dades d'Hisenda/BDNS sobre si existeix un retard en la liquidació de la participació en tributs de l'Estat de 2023 i si la moció aprovada reclama este pagament.",
+        "confidence": 0.55,
+        "reasoning": "El hablante indica que lee textualmente el artículo 2 de una norma, lo que permite cotejar el texto citado contra el articulado real del decreto referido sobre convenios de colaboración entre administraciones para los créditos de la Dana.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -237413,7 +237414,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-087-cit-244447",
+        "claimId": "1uqimx0-089-cit-689baa",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -237458,38 +237459,6 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-100-acu-cc8f9a",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 100,
-        "type": "acusacion_publica",
-        "speakerGroup": null,
-        "verbatim": "para utilizar las administraciones y su eh Gobierno como una absoluta dictadura donde yo aquí meto todo y a ver si sale",
-        "context": "En el debate sobre si debía votarse cada punto por separado, se acusa a que la forma de actuar consiste en mezclar varios asuntos ('churras con merinas') y tramitarlos todos juntos en el Gobierno municipal, calificando esa práctica de 'absoluta dictadura'.",
-        "topic": "transparencia",
-        "entities": {
-          "referencedEntity": "partido socialista"
-        },
-        "accusationSubtype": "opinativa",
-        "confidence": 0.55,
-        "reasoning": "Es una valoración sobre el estilo de gobierno ('dictadura', 'meter todo y a ver si sale') sin cifras, votos concretos ni convenios citados, por lo que no es verificable automáticamente contra datos; solo cabe revisión editorial del tono y del contexto del debate.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-100-acu-cc8f9a",
-        "verdict": "sin-datos",
-        "summary": "Acusación sobre carácter o estilo de gobierno — no se verifica automáticamente. Revisión editorial manual.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
         "id": "1uqimx0-099-acu-68d7c4",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -237525,6 +237494,38 @@
     },
     {
       "claim": {
+        "id": "1uqimx0-099-acu-cc8f9a",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 99,
+        "type": "acusacion_publica",
+        "speakerGroup": null,
+        "verbatim": "para utilizar las administraciones y su eh Gobierno como una absoluta dictadura donde yo aquí meto todo y a ver si sale",
+        "context": "Se explica por qué se votó en contra del punto conjunto, afirmando que el Partido Socialista suele actuar así 'casi siempre en el Gobierno', calificando esa forma de gestionar como 'una absoluta dictadura'.",
+        "topic": "transparencia",
+        "entities": {
+          "referencedEntity": "estilo de gestión de mociones/puntos en el pleno"
+        },
+        "accusationSubtype": "opinativa",
+        "confidence": 0.6,
+        "reasoning": "Es una valoración sobre el estilo y la intención de gobierno ('dictadura', 'meter todo y a ver si sale') sin cifras ni entidades concretas, por lo que no es verificable automáticamente y requiere revisión editorial.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-099-acu-cc8f9a",
+        "verdict": "sin-datos",
+        "summary": "Acusación sobre carácter o estilo de gobierno — no se verifica automáticamente. Revisión editorial manual.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
         "id": "1uqimx0-101-cit-dd1274",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -237548,70 +237549,6 @@
       },
       "verification": {
         "claimId": "1uqimx0-101-cit-dd1274",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-104-afi-db666e",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 104,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "en una área industrial que financia prácticamente el treinta y pico por ciento del presupuesto",
-        "context": "en una área industrial que financia prácticamente el treinta y pico por ciento del presupuesto y nosotros nos tenemos que ayudar al sáenz y área industrial que lo hemos alzado y hemos ayudado muchísimo pues en traer ya dinero y anticipar en empresas",
-        "topic": "fiscal",
-        "entities": {
-          "count": 30,
-          "countUnit": "% del presupuesto municipal",
-          "referencedEntity": "área industrial"
-        },
-        "confidence": 0.55,
-        "reasoning": "Cifra concreta (en torno al 30%) atribuida a la aportación del área industrial al presupuesto municipal; verificable contrastando con las cuentas/presupuesto del ayuntamiento, aunque Whisper registra 'treinta y pico' de forma imprecisa.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-104-afi-db666e",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-104-cit-d2b4aa",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 104,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "de la Generalitat Valenciana tenim l'Institut Valencià de Finances.",
-        "context": "i després ho farem també a l'IBF perquè l'ICO és el finançament de l'Estat, però de la Generalitat Valenciana tenim l'Institut Valencià de Finances. que també mos podia ajudar,",
-        "topic": "fiscal",
-        "entities": {
-          "referencedEntity": "institut valencià de finances"
-        },
-        "confidence": 0.5,
-        "reasoning": "Se referencia una entidad financiera pública concreta (IVF) como posible vía de ayuda a los municipios afectados, lo que es verificable contrastando si existe una línea o convenio efectivo del IVF para este fin.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-104-cit-d2b4aa",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -237680,6 +237617,70 @@
         "checkedAgainst": [
           "promises"
         ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-104-afi-db666e",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 104,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "en una área industrial que financia prácticamente el treinta y pico por ciento del presupuesto",
+        "context": "en una área industrial que financia prácticamente el treinta y pico por ciento del presupuesto y nosotros nos tenemos que ayudar al sáenz y área industrial que lo hemos alzado y hemos ayudado muchísimo pues en traer ya dinero y anticipar en empresas",
+        "topic": "fiscal",
+        "entities": {
+          "count": 30,
+          "countUnit": "% del presupuesto municipal",
+          "referencedEntity": "área industrial"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cifra concreta (en torno al 30%) atribuida a la aportación del área industrial al presupuesto municipal; verificable contrastando con las cuentas/presupuesto del ayuntamiento, aunque Whisper registra 'treinta y pico' de forma imprecisa.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-104-afi-db666e",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-104-cit-d2b4aa",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 104,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "de la Generalitat Valenciana tenim l'Institut Valencià de Finances.",
+        "context": "i després ho farem també a l'IBF perquè l'ICO és el finançament de l'Estat, però de la Generalitat Valenciana tenim l'Institut Valencià de Finances. que també mos podia ajudar,",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "institut valencià de finances"
+        },
+        "confidence": 0.5,
+        "reasoning": "Se referencia una entidad financiera pública concreta (IVF) como posible vía de ayuda a los municipios afectados, lo que es verificable contrastando si existe una línea o convenio efectivo del IVF para este fin.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-104-cit-d2b4aa",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
       }
     },
     {
@@ -237922,68 +237923,6 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-113-afi-115fcf",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 113,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "desde tesorería se está diciendo que para mantener o para poder cubrir todo el gasto que tiene el ayuntamiento se incrementen los impuestos a nuestros vecinos",
-        "context": "desde tesorería se está diciendo que para mantener o para poder cubrir todo el gasto que tiene el ayuntamiento se incrementen los impuestos a nuestros vecinos y es el punto que a nosotros más nos preocupa. En el anterior pleno se comentó",
-        "topic": "fiscal",
-        "entities": {
-          "referencedEntity": "informe/recomendación de tesorería municipal (pla de tresoreria 2025)"
-        },
-        "confidence": 0.55,
-        "reasoning": "Afirma que un informe técnico de tesorería recomienda subir impuestos para cubrir el gasto municipal; es contrastable contra el Pla de Tresoreria 2025 u otros informes de tesorería presentados al pleno.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-113-afi-115fcf",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-113-afi-ba0066",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 113,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "El aumento de patrimonio que había tenido el Ayuntamiento en estos últimos años",
-        "context": "El aumento de patrimonio que había tenido el Ayuntamiento en estos últimos años, yo creo que a los vecinos de poco nos vale incrementar mucho el patrimonio, pero a la vez incrementar la carga fiscal.",
-        "topic": "fiscal",
-        "entities": {
-          "referencedEntity": "patrimonio municipal del ayuntamiento"
-        },
-        "confidence": 0.5,
-        "reasoning": "Remite a una cifra de incremento patrimonial del ayuntamiento comentada en un pleno anterior; es verificable contra las cuentas/balance de patrimonio neto municipal (p.ej. liquidación del presupuesto 2024).",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-113-afi-ba0066",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
         "id": "1uqimx0-112-acu-184733",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -238089,21 +238028,20 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-116-afi-fb0bc0",
+        "id": "1uqimx0-113-afi-115fcf",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 116,
+        "segmentIndex": 113,
         "type": "afirmacion_numerica",
         "speakerGroup": null,
-        "verbatim": "hemos entrado 1.471.000 euros del Ministerio de Inclusión Social",
-        "context": "Pero tiene que haber una serie de cuestiones que desde esos ingresos, que no están dentro del cuadro del plan de tesorería, tienen, por ejemplo, ella ha hecho una indicación, hemos entrado 1.471.000 euros del Ministerio de Inclusión Social y es 14 millones y medio de lo que es también para la reconstrucción que tenemos que ingresar el día 10 o 11 de...",
+        "verbatim": "desde tesorería se está diciendo que para mantener o para poder cubrir todo el gasto que tiene el ayuntamiento se incrementen los impuestos a nuestros vecinos",
+        "context": "desde tesorería se está diciendo que para mantener o para poder cubrir todo el gasto que tiene el ayuntamiento se incrementen los impuestos a nuestros vecinos y es el punto que a nosotros más nos preocupa. En el anterior pleno se comentó",
         "topic": "fiscal",
         "entities": {
-          "amountEuros": 1471000,
-          "referencedEntity": "ministerio de inclusión social"
+          "referencedEntity": "informe/recomendación de tesorería municipal (pla de tresoreria 2025)"
         },
-        "confidence": 0.65,
-        "reasoning": "Cifra concreta de un ingreso al ayuntamiento procedente del Ministerio de Inclusión Social, verificable contra el plan de tesorería o las resoluciones de ingresos; Whisper puede haber alterado el nombre exacto del ministerio o la cifra.",
+        "confidence": 0.55,
+        "reasoning": "Afirma que un informe técnico de tesorería recomienda subir impuestos para cubrir el gasto municipal; es contrastable contra el Pla de Tresoreria 2025 u otros informes de tesorería presentados al pleno.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -238112,34 +238050,96 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-116-afi-fb0bc0",
+        "claimId": "1uqimx0-113-afi-115fcf",
         "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-113-afi-ba0066",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 113,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "El aumento de patrimonio que había tenido el Ayuntamiento en estos últimos años",
+        "context": "El aumento de patrimonio que había tenido el Ayuntamiento en estos últimos años, yo creo que a los vecinos de poco nos vale incrementar mucho el patrimonio, pero a la vez incrementar la carga fiscal.",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "patrimonio municipal del ayuntamiento"
+        },
+        "confidence": 0.5,
+        "reasoning": "Remite a una cifra de incremento patrimonial del ayuntamiento comentada en un pleno anterior; es verificable contra las cuentas/balance de patrimonio neto municipal (p.ej. liquidación del presupuesto 2024).",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-113-afi-ba0066",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-114-acu-13f916",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 114,
+        "type": "acusacion_publica",
+        "speakerGroup": null,
+        "verbatim": "la carga fiscal y más después de esta última subida. del impostor a basura es elevada como para seguir las recomendaciones de tesorería",
+        "context": "Incrementar el patrimonio yo creo que nadie no se pueda alegrar de que el Ayuntamiento cada vez tenga más patrimonio, tenga más elementos, más infraestructuras, más servicios, pero claro, la carga fiscal y más después de esta última subida del impuesto a basura es elevada como para seguir las recomendaciones de tesorería.",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "subida del impuesto/tasa de basura"
+        },
+        "accusationSubtype": "factual",
+        "confidence": 0.5,
+        "reasoning": "Afirma que ha habido una reciente subida del impuesto/tasa de basura que eleva la carga fiscal; es verificable contra la ordenanza fiscal municipal y sus actualizaciones publicadas, aunque Whisper degrada 'impuesto' como 'impostor'.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-114-acu-13f916",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
         "checkedAgainst": [
           "tenders",
-          "tenders-ted",
-          "bdns"
+          "tenders-ted"
         ]
       }
     },
     {
       "claim": {
-        "id": "1uqimx0-115-acu-8735f3",
+        "id": "1uqimx0-114-acu-8735f3",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 115,
+        "segmentIndex": 114,
         "type": "acusacion_publica",
         "speakerGroup": null,
-        "verbatim": "que el equipo de gobierno sigue las recomendaciones de aumentar la presión fiscal",
-        "context": "que el equipo de gobierno sigue las recomendaciones de aumentar la presión fiscal, también debería de seguir las recomendaciones evitando el continuo reconocimiento de facturas y haciendo un recorte de forma inmediata.",
+        "verbatim": "que el equipo de gobierno sigue las recomendaciones de aumentar la presión fiscal, también debería de seguir las recomendaciones evitando el continuo reconocimiento de facturas y haciendo un recorte de forma inmediata",
+        "context": "Entendemos que el equipo de gobierno sigue las recomendaciones de aumentar la presión fiscal, también debería de seguir las recomendaciones evitando el continuo reconocimiento de facturas y haciendo un recorte de forma inmediata. Nos gustaría saber si al respecto estas dos condiciones que se recogen en el informe pues tiene alguna medida en mente.",
         "topic": "fiscal",
         "entities": {
-          "referencedEntity": "informe de intervención / recomendaciones sobre presión fiscal"
+          "referencedEntity": "informe/recomendaciones de tesorería sobre reconocimiento extrajudicial de facturas"
         },
         "accusationSubtype": "factual",
         "confidence": 0.55,
-        "reasoning": "Afirma que el equipo de gobierno ha seguido una recomendación concreta de aumentar la presión fiscal, presumiblemente recogida en un informe de intervención; es contrastable contra ese informe y contra las ordenanzas fiscales aprobadas en el periodo.",
+        "reasoning": "Acusa al equipo de gobierno de aplicar selectivamente las recomendaciones de un informe de tesorería (subir impuestos sí, recortar gasto y evitar reconocimientos extrajudiciales de crédito no); es verificable cotejando el contenido real del informe de tesorería/intervención citado en el orden del día (puntos 7 y 9) con las medidas efectivamente adoptadas.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -238148,7 +238148,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-115-acu-8735f3",
+        "claimId": "1uqimx0-114-acu-8735f3",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -238195,21 +238195,21 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-114-acu-13f916",
+        "id": "1uqimx0-116-afi-fb0bc0",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 114,
-        "type": "acusacion_publica",
+        "segmentIndex": 116,
+        "type": "afirmacion_numerica",
         "speakerGroup": null,
-        "verbatim": "la carga fiscal y más después de esta última subida. del impostor a basura es elevada como para seguir las recomendaciones de tesorería",
-        "context": "Incrementar el patrimonio yo creo que nadie no se pueda alegrar de que el Ayuntamiento cada vez tenga más patrimonio, tenga más elementos, más infraestructuras, más servicios, pero claro, la carga fiscal y más después de esta última subida del impuesto a basura es elevada como para seguir las recomendaciones de tesorería.",
+        "verbatim": "hemos entrado 1.471.000 euros del Ministerio de Inclusión Social",
+        "context": "Pero tiene que haber una serie de cuestiones que desde esos ingresos, que no están dentro del cuadro del plan de tesorería, tienen, por ejemplo, ella ha hecho una indicación, hemos entrado 1.471.000 euros del Ministerio de Inclusión Social y es 14 millones y medio de lo que es también para la reconstrucción que tenemos que ingresar el día 10 o 11 de...",
         "topic": "fiscal",
         "entities": {
-          "referencedEntity": "subida del impuesto/tasa de basura"
+          "amountEuros": 1471000,
+          "referencedEntity": "ministerio de inclusión social"
         },
-        "accusationSubtype": "factual",
-        "confidence": 0.5,
-        "reasoning": "Afirma que ha habido una reciente subida del impuesto/tasa de basura que eleva la carga fiscal; es verificable contra la ordenanza fiscal municipal y sus actualizaciones publicadas, aunque Whisper degrada 'impuesto' como 'impostor'.",
+        "confidence": 0.65,
+        "reasoning": "Cifra concreta de un ingreso al ayuntamiento procedente del Ministerio de Inclusión Social, verificable contra el plan de tesorería o las resoluciones de ingresos; Whisper puede haber alterado el nombre exacto del ministerio o la cifra.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -238218,13 +238218,14 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-114-acu-13f916",
+        "claimId": "1uqimx0-116-afi-fb0bc0",
         "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
         "checkedAgainst": [
           "tenders",
-          "tenders-ted"
+          "tenders-ted",
+          "bdns"
         ]
       }
     },
@@ -238290,187 +238291,6 @@
       },
       "verification": {
         "claimId": "1uqimx0-117-afi-4c18e6",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-119-cit-198f19",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 119,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "els 200.000 euros que hem ingressat a Generalitat",
-        "context": "els 200.000 euros que hem ingressat a Generalitat, més els altres 95.000 euros que depenen d'ingressar, 150.000 euros que hem ingressat a Diputació,",
-        "topic": "fiscal",
-        "entities": {
-          "amountEuros": 200000,
-          "referencedEntity": "generalitat"
-        },
-        "confidence": 0.8,
-        "reasoning": "Cifra concreta de ingreso ya recibido de la Generalitat; verificable contra las cuentas/tesorería municipal y transferencias de la Generalitat.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-119-cit-198f19",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-119-cit-bab6e6",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 119,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "els altres 95.000 euros que depenen d'ingressar",
-        "context": "els 200.000 euros que hem ingressat a Generalitat, més els altres 95.000 euros que depenen d'ingressar, 150.000 euros que hem ingressat a Diputació,",
-        "topic": "fiscal",
-        "entities": {
-          "amountEuros": 95000,
-          "referencedEntity": "generalitat"
-        },
-        "confidence": 0.75,
-        "reasoning": "Cifra de ingreso pendiente (presumiblemente de la Generalitat según el contexto); verificable contra el calendario de transferencias pendientes.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-119-cit-bab6e6",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-119-cit-496a82",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 119,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "150.000 euros que hem ingressat a Diputació",
-        "context": "els 200.000 euros que hem ingressat a Generalitat, més els altres 95.000 euros que depenen d'ingressar, 150.000 euros que hem ingressat a Diputació,",
-        "topic": "fiscal",
-        "entities": {
-          "amountEuros": 150000,
-          "referencedEntity": "diputació"
-        },
-        "confidence": 0.8,
-        "reasoning": "Cifra concreta de ingreso ya recibido de la Diputació; verificable contra registros contables municipales y de la Diputació.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-119-cit-496a82",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-119-cit-be5c6f",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 119,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "741.000 euros que aquesta setmana passada, dia 8, hem aprovat el Ministeri de Juventud i Infància i Juventut.",
-        "context": "741.000 euros que aquesta setmana passada, dia 8, hem aprovat el Ministeri de Juventud i Infància i Juventut. és quatre-cents i santa mil euros del Ministeri de Polítiques Territorials,",
-        "topic": "fiscal",
-        "entities": {
-          "amountEuros": 741000,
-          "date": "2025-05-08",
-          "referencedEntity": "ministeri de juventud i infància"
-        },
-        "confidence": 0.55,
-        "reasoning": "Cifra de subvención ministerial con fecha de aprobación citada (dia 8); verificable contra el BOE/resoluciones del ministerio, aunque la transcripción está degradada (repetición 'Juventut' y nombre de ministerio confuso).",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-119-cit-be5c6f",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-119-cit-3597e2",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 119,
-        "type": "cita_convenio",
-        "speakerGroup": null,
-        "verbatim": "cent vint-i-sis mil euros també del Ministeri de Transició Ecològica",
-        "context": "és quatre-cents i santa mil euros del Ministeri de Polítiques Territorials, i el m eh cent vint-i-sis mil euros també del Ministeri de Transició Ecològica,",
-        "topic": "fiscal",
-        "entities": {
-          "amountEuros": 126000,
-          "referencedEntity": "ministeri de transició ecològica"
-        },
-        "confidence": 0.65,
-        "reasoning": "Cifra concreta de subvención del Ministerio de Transición Ecológica; verificable contra BDNS/resoluciones del ministerio pese a pequeñas vacilaciones en el audio.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-119-cit-3597e2",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -238723,6 +238543,187 @@
       },
       "verification": {
         "claimId": "1uqimx0-118-afi-455bf6",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-119-cit-198f19",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 119,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "els 200.000 euros que hem ingressat a Generalitat",
+        "context": "els 200.000 euros que hem ingressat a Generalitat, més els altres 95.000 euros que depenen d'ingressar, 150.000 euros que hem ingressat a Diputació,",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 200000,
+          "referencedEntity": "generalitat"
+        },
+        "confidence": 0.8,
+        "reasoning": "Cifra concreta de ingreso ya recibido de la Generalitat; verificable contra las cuentas/tesorería municipal y transferencias de la Generalitat.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-119-cit-198f19",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-119-cit-bab6e6",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 119,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "els altres 95.000 euros que depenen d'ingressar",
+        "context": "els 200.000 euros que hem ingressat a Generalitat, més els altres 95.000 euros que depenen d'ingressar, 150.000 euros que hem ingressat a Diputació,",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 95000,
+          "referencedEntity": "generalitat"
+        },
+        "confidence": 0.75,
+        "reasoning": "Cifra de ingreso pendiente (presumiblemente de la Generalitat según el contexto); verificable contra el calendario de transferencias pendientes.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-119-cit-bab6e6",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-119-cit-496a82",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 119,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "150.000 euros que hem ingressat a Diputació",
+        "context": "els 200.000 euros que hem ingressat a Generalitat, més els altres 95.000 euros que depenen d'ingressar, 150.000 euros que hem ingressat a Diputació,",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 150000,
+          "referencedEntity": "diputació"
+        },
+        "confidence": 0.8,
+        "reasoning": "Cifra concreta de ingreso ya recibido de la Diputació; verificable contra registros contables municipales y de la Diputació.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-119-cit-496a82",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-119-cit-be5c6f",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 119,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "741.000 euros que aquesta setmana passada, dia 8, hem aprovat el Ministeri de Juventud i Infància i Juventut.",
+        "context": "741.000 euros que aquesta setmana passada, dia 8, hem aprovat el Ministeri de Juventud i Infància i Juventut. és quatre-cents i santa mil euros del Ministeri de Polítiques Territorials,",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 741000,
+          "date": "2025-05-08",
+          "referencedEntity": "ministeri de juventud i infància"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cifra de subvención ministerial con fecha de aprobación citada (dia 8); verificable contra el BOE/resoluciones del ministerio, aunque la transcripción está degradada (repetición 'Juventut' y nombre de ministerio confuso).",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-119-cit-be5c6f",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-119-cit-3597e2",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 119,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "cent vint-i-sis mil euros també del Ministeri de Transició Ecològica",
+        "context": "és quatre-cents i santa mil euros del Ministeri de Polítiques Territorials, i el m eh cent vint-i-sis mil euros també del Ministeri de Transició Ecològica,",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 126000,
+          "referencedEntity": "ministeri de transició ecològica"
+        },
+        "confidence": 0.65,
+        "reasoning": "Cifra concreta de subvención del Ministerio de Transición Ecológica; verificable contra BDNS/resoluciones del ministerio pese a pequeñas vacilaciones en el audio.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-119-cit-3597e2",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -239012,22 +239013,22 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-128-afi-9117c2",
+        "id": "1uqimx0-127-afi-9117c2",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 128,
+        "segmentIndex": 127,
         "type": "afirmacion_numerica",
         "speakerGroup": null,
-        "verbatim": "que puxen a esos 87 millons de euros de patrimonio que m'he incrementat desde el 2015 fins ara",
+        "verbatim": "que puxen a esos 87 millons de euros de patrimonio que m'he incrementat desde el 2015 fins ara. Desde que entravem així i que en la fecha actual 87 millons de euros.",
         "context": "Entonces operacions de tesoreria no son operacions de compra de immobiliari que puxen a esos 87 millons de euros de patrimonio que m'he incrementat desde el 2015 fins ara. Desde que entravem així i que en la fecha actual 87 millons de euros.",
         "topic": "fiscal",
         "entities": {
           "amountEuros": 87000000,
           "date": "2015-01-01",
-          "referencedEntity": "patrimonio municipal (incremento 2015-2025)"
+          "referencedEntity": "incremento del patrimonio municipal desde 2015"
         },
         "confidence": 0.5,
-        "reasoning": "Afirma un incremento del patrimonio municipal hasta 87 millones de euros desde 2015, cifra verificable contra el inventario de bienes o balance patrimonial del ayuntamiento.",
+        "reasoning": "Se afirma que el patrimonio municipal se ha incrementado hasta 87 millones de euros desde 2015; dato verificable contra los balances patrimoniales o cuentas anuales del ayuntamiento.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -239036,7 +239037,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-128-afi-9117c2",
+        "claimId": "1uqimx0-127-afi-9117c2",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -239254,6 +239255,73 @@
     },
     {
       "claim": {
+        "id": "1uqimx0-138-acu-1adee6",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 138,
+        "type": "acusacion_publica",
+        "speakerGroup": null,
+        "verbatim": "gastos excessius que no és sols el Partit Popular el que ho diu sinó els organos habilitats",
+        "context": "períodes mitjans de pagament que augmenten, interessos, tensió en la liquidesa, gastos excessius que no és sols el Partit Popular el que ho diu sinó els organos habilitats. En este cas, en este informe, tenim...",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "informes 131/2025 i 132/2025 de la funció interventora"
+        },
+        "accusationSubtype": "factual",
+        "confidence": 0.55,
+        "reasoning": "Afirma que òrgans fiscalitzadors oficials (probablement els informes d'intervenció 131/2025 i 132/2025 de l'orde del dia) avalen l'existència de gastos excessius; verificable contrastant el contingut real d'eixos informes.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-138-acu-1adee6",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-138-afi-4044c6",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 138,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "el període mitjà de pagament va baixant, però, i així i tot, està molt llunt de lo legalment estipulat",
+        "context": "Vull dir, vostès si veuen tota la evolució del 2024, el període mitjà de pagament va baixant, però, i així i tot, està molt llunt de lo legalment estipulat.",
+        "topic": "fiscal",
+        "entities": {
+          "date": "2024-01-01",
+          "referencedEntity": "evolució del període mitjà de pagament 2024"
+        },
+        "confidence": 0.6,
+        "reasoning": "Afirma una tendència (el PMP baixa al llarg del 2024 però segueix incomplint el termini legal) contrastable amb les dades trimestrals de morositat publicades per l'ajuntament.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-138-afi-4044c6",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
         "id": "1uqimx0-139-afi-a6d637",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -239277,37 +239345,6 @@
       },
       "verification": {
         "claimId": "1uqimx0-139-afi-a6d637",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-140-afi-4044c6",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 140,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "el període mitjà de pagament va baixant, però, i així i tot, està molt llunt de lo legalment estipulat.",
-        "context": "SPEAKER_61 afirma que el període mitjà de pagament va baixant però continua molt lluny del que marca la llei, en el context de la discussió sobre morositat i informes econòmics.",
-        "topic": "fiscal",
-        "entities": {
-          "referencedEntity": "período medio de pago a proveedores"
-        },
-        "confidence": 0.6,
-        "reasoning": "Afirma que el periodo medio de pago a proveedores está muy lejos del límite legalmente estipulado; contrastable con el informe anual de morosidad 2024 (punto 10 del orden del día).",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-140-afi-4044c6",
         "verdict": "sin-datos",
         "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -239379,41 +239416,6 @@
         "summary": "Acusación sobre carácter o estilo de gobierno — no se verifica automáticamente. Revisión editorial manual.",
         "evidence": [],
         "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-138-acu-1adee6",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 138,
-        "type": "acusacion_publica",
-        "speakerGroup": null,
-        "verbatim": "gastos excessius que no és sols el Partit Popular el que ho diu sinó els organos habilitats",
-        "context": "períodes mitjans de pagament que augmenten, interessos, tensió en la liquidesa, gastos excessius que no és sols el Partit Popular el que ho diu sinó els organos habilitats. En este cas, en este informe, tenim...",
-        "topic": "fiscal",
-        "entities": {
-          "referencedEntity": "informes 131/2025 i 132/2025 de la funció interventora"
-        },
-        "accusationSubtype": "factual",
-        "confidence": 0.55,
-        "reasoning": "Afirma que òrgans fiscalitzadors oficials (probablement els informes d'intervenció 131/2025 i 132/2025 de l'orde del dia) avalen l'existència de gastos excessius; verificable contrastant el contingut real d'eixos informes.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-138-acu-1adee6",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
       }
     },
     {
@@ -239614,6 +239616,70 @@
     },
     {
       "claim": {
+        "id": "1uqimx0-145-afi-b10095",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 145,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "puja 66 dies, efectivament.",
+        "context": "Sabeu vist que així és el primer trimestre, com vostè ha dit, puja 66 dies, efectivament. Ahir tenim una afecció important de la dana.",
+        "topic": "fiscal",
+        "entities": {
+          "count": 66,
+          "countUnit": "dies",
+          "referencedEntity": "període mitjà de pagament (pmp), primer trimestre 2025"
+        },
+        "confidence": 0.7,
+        "reasoning": "Cifra concreta de días del período medio de pago en el primer trimestre, verificable contra el informe de morosidad/PMP presentado al pleno (punto 10 del orden del día).",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-145-afi-b10095",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-145-afi-2894e3",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 145,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "tot això ja ho veníem informant-lo des del 2023.",
+        "context": "Ahir tenim una afecció important de la dana. Però tot això ja ho veníem informant-lo des del 2023.",
+        "topic": "transparencia",
+        "entities": {
+          "referencedEntity": "informes de tresoreria i període mitjà de pagament"
+        },
+        "confidence": 0.55,
+        "reasoning": "Afirma que el problema del período medio de pago/tesorería se viene informando desde 2023; verificable revisando actas e informes de tesorería de plenos anteriores desde esa fecha.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-145-afi-2894e3",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
         "id": "1uqimx0-146-acu-5df7a7",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -239680,106 +239746,6 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-145-afi-b10095",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 145,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "puja 66 dies, efectivament.",
-        "context": "Sabeu vist que així és el primer trimestre, com vostè ha dit, puja 66 dies, efectivament. Ahir tenim una afecció important de la dana.",
-        "topic": "fiscal",
-        "entities": {
-          "count": 66,
-          "countUnit": "dies",
-          "referencedEntity": "període mitjà de pagament (pmp), primer trimestre 2025"
-        },
-        "confidence": 0.7,
-        "reasoning": "Cifra concreta de días del período medio de pago en el primer trimestre, verificable contra el informe de morosidad/PMP presentado al pleno (punto 10 del orden del día).",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-145-afi-b10095",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-145-afi-2894e3",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 145,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "tot això ja ho veníem informant-lo des del 2023.",
-        "context": "Ahir tenim una afecció important de la dana. Però tot això ja ho veníem informant-lo des del 2023.",
-        "topic": "transparencia",
-        "entities": {
-          "referencedEntity": "informes de tresoreria i període mitjà de pagament"
-        },
-        "confidence": 0.55,
-        "reasoning": "Afirma que el problema del período medio de pago/tesorería se viene informando desde 2023; verificable revisando actas e informes de tesorería de plenos anteriores desde esa fecha.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-145-afi-2894e3",
-        "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": []
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-148-afi-1f3eeb",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 148,
-        "type": "afirmacion_numerica",
-        "speakerGroup": null,
-        "verbatim": "Si vostè s'informarà un poquet més, vorà que n'hi ha en els drets reconeguts nets pendents d'ingressos més 1.700.000 euros de l'impost d'activitats econòmiques d'empreses.",
-        "context": "El interviniente responde a una crítica sobre la situación económica municipal señalando que existen derechos reconocidos netos pendientes de ingreso por importe de más de 1.700.000 euros correspondientes al Impuesto de Actividades Económicas (IAE) de empresas, y pregunta qué piensan hacer al respecto.",
-        "topic": "fiscal",
-        "entities": {
-          "amountEuros": 1700000,
-          "referencedEntity": "impost d'activitats econòmiques (iae) pendent de cobrament"
-        },
-        "confidence": 0.75,
-        "reasoning": "Cifra concreta de derechos reconocidos pendientes de ingreso por IAE que puede contrastarse con la liquidación presupuestaria 2024 o el informe de morosidad del ayuntamiento.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-148-afi-1f3eeb",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
-      }
-    },
-    {
-      "claim": {
         "id": "1uqimx0-147-acu-ae64d0",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
@@ -239815,21 +239781,21 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-152-acu-4382e6",
+        "id": "1uqimx0-148-afi-1f3eeb",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 152,
-        "type": "acusacion_publica",
+        "segmentIndex": 148,
+        "type": "afirmacion_numerica",
         "speakerGroup": null,
-        "verbatim": "Pero los impuestos, pacamunt. Contribución, pacamunt. IAE, pacamunt. Impuesto de construcciones, pacamunt.",
-        "context": "Tras decir que no hace falta ni explicarlo, el interviniente enumera varios impuestos municipales (contribución/IBI, IAE, impuesto de construcciones) afirmando que todos han subido ('pacamunt' = 'para arriba').",
+        "verbatim": "Si vostè s'informarà un poquet més, vorà que n'hi ha en els drets reconeguts nets pendents d'ingressos més 1.700.000 euros de l'impost d'activitats econòmiques d'empreses.",
+        "context": "El interviniente responde a una crítica sobre la situación económica municipal señalando que existen derechos reconocidos netos pendientes de ingreso por importe de más de 1.700.000 euros correspondientes al Impuesto de Actividades Económicas (IAE) de empresas, y pregunta qué piensan hacer al respecto.",
         "topic": "fiscal",
         "entities": {
-          "referencedEntity": "impuestos municipales (contribución/ibi, iae, impuesto de construcciones)"
+          "amountEuros": 1700000,
+          "referencedEntity": "impost d'activitats econòmiques (iae) pendent de cobrament"
         },
-        "accusationSubtype": "factual",
-        "confidence": 0.55,
-        "reasoning": "Afirma que varios tributos municipales han subido; verificable contra las ordenanzas fiscales y presupuestos aprobados en mandatos recientes, aunque Whisper transcribe 'para amunt' como 'pacamunt' con baja fiabilidad.",
+        "confidence": 0.75,
+        "reasoning": "Cifra concreta de derechos reconocidos pendientes de ingreso por IAE que puede contrastarse con la liquidación presupuestaria 2024 o el informe de morosidad del ayuntamiento.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -239838,83 +239804,14 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-152-acu-4382e6",
+        "claimId": "1uqimx0-148-afi-1f3eeb",
         "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
         "checkedAgainst": [
           "tenders",
-          "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-152-acu-3f4481",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 152,
-        "type": "acusacion_publica",
-        "speakerGroup": null,
-        "verbatim": "Hombre, pero la culpa es diputación.",
-        "context": "Inmediatamente después de enumerar las subidas de impuestos municipales, se atribuye la responsabilidad de dichas subidas a la Diputación.",
-        "topic": "fiscal",
-        "entities": {
-          "referencedEntity": "diputación"
-        },
-        "accusationSubtype": "factual",
-        "confidence": 0.6,
-        "reasoning": "Atribuye la causa de las subidas fiscales municipales a la Diputación provincial; es verificable comprobando qué administración fija cada tributo citado (IBI, IAE, ICIO son competencia municipal, no provincial).",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-152-acu-3f4481",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-152-acu-f0b669",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 152,
-        "type": "acusacion_publica",
-        "speakerGroup": null,
-        "verbatim": "Vull dir, vostè volent tirar-li la culpa, perfecte, però les factures estan judicials de qui és la culpa.",
-        "context": "En respuesta a la atribución de culpa a la diputación por el servicio, se replica que hay facturas en proceso judicial para determinar responsabilidades.",
-        "topic": "transparencia",
-        "entities": {
-          "referencedEntity": "facturas en litigio judicial"
-        },
-        "accusationSubtype": "factual",
-        "confidence": 0.5,
-        "reasoning": "Afirma la existencia de facturas sometidas a proceso judicial para determinar responsabilidad de impago o gasto; verificable contra expedientes judiciales o informes de intervención del ayuntamiento, aunque la transcripción Whisper es algo confusa.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-152-acu-f0b669",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
+          "tenders-ted",
+          "bdns"
         ]
       }
     },
@@ -240062,23 +239959,21 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-155-acu-a3bd55",
+        "id": "1uqimx0-151-acu-4382e6",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 155,
+        "segmentIndex": 151,
         "type": "acusacion_publica",
         "speakerGroup": null,
-        "verbatim": "als proveïdors tarda més de 360 dies en pagar.",
-        "context": "Jo estic parlant de la Generalitat Valenciana, en la seua demora de les seues obligacions en este Ajuntament... No sols en el pago a les obligacions que té en les administracions, en unes altres administracions... sinó que als proveïdors tarda més de 360 dies en pagar.",
+        "verbatim": "Pero los impuestos, pacamunt. Contribución, pacamunt. IAE, pacamunt. Impuesto de construcciones, pacamunt.",
+        "context": "Si es que no hace falta ni dirli barraza, si es que ya lo saben. Pero los impuestos, pacamunt. Contribución, pacamunt. IAE, pacamunt. Impuesto de construcciones, pacamunt. Hombre, pero la culpa es diputación.",
         "topic": "fiscal",
         "entities": {
-          "count": 360,
-          "countUnit": "dies",
-          "referencedEntity": "generalitat valenciana - pagament a proveïdors"
+          "referencedEntity": "contribución (ibi), iae, impuesto de construcciones"
         },
         "accusationSubtype": "factual",
-        "confidence": 0.6,
-        "reasoning": "Acusació amb xifra concreta (més de 360 dies) sobre el termini de pagament de la Generalitat Valenciana als proveïdors, contrastable amb els informes oficials de període mitjà de pagament (PMP) de la Generalitat.",
+        "confidence": 0.5,
+        "reasoning": "Afirma que varios tributos municipales (IBI/contribución, IAE, impuesto de construcciones) han subido; verificable contrastando las ordenanzas fiscales y tipos impositivos aprobados en ejercicios recientes. 'pacamunt' parece una distorsión de Whisper de una expresión valenciana equivalente a 'sube'.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -240087,7 +239982,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-155-acu-a3bd55",
+        "claimId": "1uqimx0-151-acu-4382e6",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -240099,21 +239994,21 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-155-acu-c9a567",
+        "id": "1uqimx0-152-acu-3f4481",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 155,
+        "segmentIndex": 152,
         "type": "acusacion_publica",
         "speakerGroup": null,
-        "verbatim": "Jo estic parlant de la Generalitat Valenciana, en la seua demora de les seues obligacions en este Ajuntament, que me consta que no soles en este Ajuntament, a més ajuntaments, en la seua demora.",
-        "context": "No sé vostè com haguera entregat el tema aquest... A través de la Diputació? No ho sé. Jo estic parlant de la Generalitat Valenciana, en la seua demora de les seues obligacions en este Ajuntament, que me consta que no soles en este Ajuntament, a més ajuntaments, en la seua demora.",
+        "verbatim": "Hombre, pero la culpa es diputación.",
+        "context": "Inmediatamente después de enumerar las subidas de impuestos municipales, se atribuye la responsabilidad de dichas subidas a la Diputación.",
         "topic": "fiscal",
         "entities": {
-          "referencedEntity": "generalitat valenciana - obligacions de pagament als ajuntaments"
+          "referencedEntity": "diputación"
         },
         "accusationSubtype": "factual",
-        "confidence": 0.5,
-        "reasoning": "Acusa la Generalitat Valenciana de retard en el compliment de les seues obligacions financeres amb aquest ajuntament i amb altres, afirmació contrastable amb registres de transferències i pagaments pendents de la Generalitat als municipis.",
+        "confidence": 0.6,
+        "reasoning": "Atribuye la causa de las subidas fiscales municipales a la Diputación provincial; es verificable comprobando qué administración fija cada tributo citado (IBI, IAE, ICIO son competencia municipal, no provincial).",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -240122,7 +240017,42 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-155-acu-c9a567",
+        "claimId": "1uqimx0-152-acu-3f4481",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-152-acu-f0b669",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 152,
+        "type": "acusacion_publica",
+        "speakerGroup": null,
+        "verbatim": "Vull dir, vostè volent tirar-li la culpa, perfecte, però les factures estan judicials de qui és la culpa.",
+        "context": "En respuesta a la atribución de culpa a la diputación por el servicio, se replica que hay facturas en proceso judicial para determinar responsabilidades.",
+        "topic": "transparencia",
+        "entities": {
+          "referencedEntity": "facturas en litigio judicial"
+        },
+        "accusationSubtype": "factual",
+        "confidence": 0.5,
+        "reasoning": "Afirma la existencia de facturas sometidas a proceso judicial para determinar responsabilidad de impago o gasto; verificable contra expedientes judiciales o informes de intervención del ayuntamiento, aunque la transcripción Whisper es algo confusa.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-152-acu-f0b669",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -240196,20 +240126,23 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-158-pro-f1553d",
+        "id": "1uqimx0-155-acu-a3bd55",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 158,
-        "type": "promesa",
+        "segmentIndex": 155,
+        "type": "acusacion_publica",
         "speakerGroup": null,
-        "verbatim": "Anem a treure ya la licitació de fet, i es ya la licitació para millorar el servici, eh?",
-        "context": "...plenos cuantos. Anem a treure ya la licitació de fet, i es ya la licitació para millorar el servici, eh? Y que el servici siga el de no dotze anys, sino el de ara y de d'así catorze anys. Gràcies.",
-        "topic": "other",
+        "verbatim": "als proveïdors tarda més de 360 dies en pagar.",
+        "context": "Jo estic parlant de la Generalitat Valenciana, en la seua demora de les seues obligacions en este Ajuntament... No sols en el pago a les obligacions que té en les administracions, en unes altres administracions... sinó que als proveïdors tarda més de 360 dies en pagar.",
+        "topic": "fiscal",
         "entities": {
-          "referencedEntity": "licitació del servici"
+          "count": 360,
+          "countUnit": "dies",
+          "referencedEntity": "generalitat valenciana - pagament a proveïdors"
         },
-        "confidence": 0.5,
-        "reasoning": "Es un compromiso de sacar próximamente a licitación la mejora de un servicio municipal (no se identifica cuál por degradación del audio); verificable contra el perfil del contratante/BOP para confirmar si y cuándo se publicó la licitación.",
+        "accusationSubtype": "factual",
+        "confidence": 0.6,
+        "reasoning": "Acusació amb xifra concreta (més de 360 dies) sobre el termini de pagament de la Generalitat Valenciana als proveïdors, contrastable amb els informes oficials de període mitjà de pagament (PMP) de la Generalitat.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -240218,32 +240151,33 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-158-pro-f1553d",
+        "claimId": "1uqimx0-155-acu-a3bd55",
         "verdict": "sin-datos",
-        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
         "checkedAgainst": [
-          "promises"
+          "tenders",
+          "tenders-ted"
         ]
       }
     },
     {
       "claim": {
-        "id": "1uqimx0-158-afi-39b489",
+        "id": "1uqimx0-155-acu-c9a567",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 158,
-        "type": "afirmacion_numerica",
+        "segmentIndex": 155,
+        "type": "acusacion_publica",
         "speakerGroup": null,
-        "verbatim": "donaven que fèiem una eh una revisió sobre el impost d'activitats econòmiques que s'havien eh eh contabilitzat en el 2025, a principis de 2025, quan realment s'havia de comptabilitzar eh el dia trenta de desembre del 2024.",
-        "context": "I si vos comentat abans que en donar conter i donaven conter el punt 11, que estava la liquidació inicial, però donaven que fèiem una revisió sobre el impost d'activitats econòmiques... Entonces se ha reformulado y a lo que dice, no me apuntes del del material.",
+        "verbatim": "Jo estic parlant de la Generalitat Valenciana, en la seua demora de les seues obligacions en este Ajuntament, que me consta que no soles en este Ajuntament, a més ajuntaments, en la seua demora.",
+        "context": "No sé vostè com haguera entregat el tema aquest... A través de la Diputació? No ho sé. Jo estic parlant de la Generalitat Valenciana, en la seua demora de les seues obligacions en este Ajuntament, que me consta que no soles en este Ajuntament, a més ajuntaments, en la seua demora.",
         "topic": "fiscal",
         "entities": {
-          "date": "2024-12-30",
-          "referencedEntity": "impost d'activitats econòmiques (iae) - reformulació liquidació pressupost 2024"
+          "referencedEntity": "generalitat valenciana - obligacions de pagament als ajuntaments"
         },
-        "confidence": 0.6,
-        "reasoning": "Afirma que un ingreso del IAE se contabilizó erróneamente a principios de 2025 cuando debía imputarse al 30 de diciembre de 2024, motivando la reformulación de la liquidación presupuestaria 2024 (Resolución de Alcaldía 1428/2025); verificable contra dicha resolución y los informes de intervención asociados.",
+        "accusationSubtype": "factual",
+        "confidence": 0.5,
+        "reasoning": "Acusa la Generalitat Valenciana de retard en el compliment de les seues obligacions financeres amb aquest ajuntament i amb altres, afirmació contrastable amb registres de transferències i pagaments pendents de la Generalitat als municipis.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -240252,11 +240186,14 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-158-afi-39b489",
+        "claimId": "1uqimx0-155-acu-c9a567",
         "verdict": "sin-datos",
-        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
-        "checkedAgainst": []
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
       }
     },
     {
@@ -240325,6 +240262,71 @@
         "checkedAgainst": [
           "promises"
         ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-158-pro-f1553d",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 158,
+        "type": "promesa",
+        "speakerGroup": null,
+        "verbatim": "Anem a treure ya la licitació de fet, i es ya la licitació para millorar el servici, eh?",
+        "context": "...plenos cuantos. Anem a treure ya la licitació de fet, i es ya la licitació para millorar el servici, eh? Y que el servici siga el de no dotze anys, sino el de ara y de d'así catorze anys. Gràcies.",
+        "topic": "other",
+        "entities": {
+          "referencedEntity": "licitació del servici"
+        },
+        "confidence": 0.5,
+        "reasoning": "Es un compromiso de sacar próximamente a licitación la mejora de un servicio municipal (no se identifica cuál por degradación del audio); verificable contra el perfil del contratante/BOP para confirmar si y cuándo se publicó la licitación.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-158-pro-f1553d",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-158-afi-39b489",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 158,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "donaven que fèiem una eh una revisió sobre el impost d'activitats econòmiques que s'havien eh eh contabilitzat en el 2025, a principis de 2025, quan realment s'havia de comptabilitzar eh el dia trenta de desembre del 2024.",
+        "context": "I si vos comentat abans que en donar conter i donaven conter el punt 11, que estava la liquidació inicial, però donaven que fèiem una revisió sobre el impost d'activitats econòmiques... Entonces se ha reformulado y a lo que dice, no me apuntes del del material.",
+        "topic": "fiscal",
+        "entities": {
+          "date": "2024-12-30",
+          "referencedEntity": "impost d'activitats econòmiques (iae) - reformulació liquidació pressupost 2024"
+        },
+        "confidence": 0.6,
+        "reasoning": "Afirma que un ingreso del IAE se contabilizó erróneamente a principios de 2025 cuando debía imputarse al 30 de diciembre de 2024, motivando la reformulación de la liquidación presupuestaria 2024 (Resolución de Alcaldía 1428/2025); verificable contra dicha resolución y los informes de intervención asociados.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-158-afi-39b489",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
       }
     },
     {
@@ -240435,21 +240437,21 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-163-afi-05f4fc",
+        "id": "1uqimx0-162-afi-05f4fc",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 163,
+        "segmentIndex": 162,
         "type": "afirmacion_numerica",
         "speakerGroup": null,
         "verbatim": "tots aquests barrancs han estat en dos milions i mig que han tingut obligadament que pagar i liquidar",
-        "context": "I que han tingut que pagar-ho, liquidar-lo, que tots aquests barrancs han estat en dos milions i mig que han tingut obligadament que pagar i liquidar, que han tingut que pagar el camp de futbol que es feia en l'any 97-98",
+        "context": "I que han tingut que pagar-ho, liquidar-lo, que tots aquests barrancs han estat en dos milions i mig que han tingut obligadament que pagar i liquidar, que han tingut que pagar el camp de futbol que es feia en l'any 97-98,",
         "topic": "urbanismo",
         "entities": {
           "amountEuros": 2500000,
-          "referencedEntity": "liquidación de deuda por obras de barrancs"
+          "referencedEntity": "obres de barrancs"
         },
         "confidence": 0.55,
-        "reasoning": "Cifra concreta (2,5 millones de euros) presentada como pago/liquidación obligatoria por obras de barrancs; verificable contra liquidaciones presupuestarias o convenios urbanísticos del ayuntamiento.",
+        "reasoning": "Cifra de 2,5 millones de euros atribuida al pago/liquidación de obras en barrancos, contrastable con las liquidaciones presupuestarias del ayuntamiento.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -240458,7 +240460,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-163-afi-05f4fc",
+        "claimId": "1uqimx0-162-afi-05f4fc",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -240471,20 +240473,20 @@
     },
     {
       "claim": {
-        "id": "1uqimx0-163-cit-73469d",
+        "id": "1uqimx0-162-cit-73469d",
         "plenoId": "1uqimx0",
         "plenoDate": "2025-05-12",
-        "segmentIndex": 163,
+        "segmentIndex": 162,
         "type": "cita_obra",
         "speakerGroup": null,
         "verbatim": "que han tingut que pagar el camp de futbol que es feia en l'any 97-98",
-        "context": "tots aquests barrancs han estat en dos milions i mig que han tingut obligadament que pagar i liquidar, que han tingut que pagar el camp de futbol que es feia en l'any 97-98, tot això està ben xerrat, que avui acabem aquesta setmana que hem de pagar l'últim trosset",
+        "context": "que tots aquests barrancs han estat en dos milions i mig que han tingut obligadament que pagar i liquidar, que han tingut que pagar el camp de futbol que es feia en l'any 97-98, tot això està ben xerrat, que avui acabem aquesta setmana que hem de pagar l'últim trosset,",
         "topic": "other",
         "entities": {
-          "referencedEntity": "camp de futbol construït en 1997-98"
+          "referencedEntity": "camp de futbol (construït 1997-98)"
         },
         "confidence": 0.5,
-        "reasoning": "Referencia a una obra concreta (campo de fútbol construido en 1997-98) cuya deuda asociada se sigue liquidando; contrastable con expedientes de deuda municipal histórica.",
+        "reasoning": "Referencia a una obra concreta (campo de fútbol construido en 1997-98) cuyo pago/liquidación se sigue produciendo; verificable contra el historial de deuda municipal asociada a esa infraestructura.",
         "extraidaPor": {
           "backend": "claude-code",
           "model": "claude-code:claude-sonnet-5",
@@ -240493,7 +240495,7 @@
         "requiresHumanApproval": true
       },
       "verification": {
-        "claimId": "1uqimx0-163-cit-73469d",
+        "claimId": "1uqimx0-162-cit-73469d",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -240536,6 +240538,42 @@
           "tenders",
           "tenders-ted",
           "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-165-cit-4599ba",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 165,
+        "type": "cita_obra",
+        "speakerGroup": null,
+        "verbatim": "la Casa dels Serres que té 2.000 metres de pati, sense construir",
+        "context": "i tot això són aportacions no de futur, sinó que la gent ja està gaudint, o la Casa dels Serres que té 2.000 metres de pati, sense construir, i que si no l'haveran comprat, mostrarem demà una expropiació segurament rogada.",
+        "topic": "urbanismo",
+        "entities": {
+          "count": 2000,
+          "countUnit": "metres de pati",
+          "referencedEntity": "casa dels serres"
+        },
+        "confidence": 0.5,
+        "reasoning": "Referencia a una propiedad municipal concreta ('Casa dels Serres') con una superficie de patio citada (2.000 metros) sin construir, dato verificable contra el inventario de bienes municipales o el patrimonio del Ayuntamiento.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-165-cit-4599ba",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
         ]
       }
     },
@@ -240599,42 +240637,6 @@
       },
       "verification": {
         "claimId": "1uqimx0-166-cit-add1f7",
-        "verdict": "sin-datos",
-        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
-        "evidence": [],
-        "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
-      }
-    },
-    {
-      "claim": {
-        "id": "1uqimx0-165-cit-4599ba",
-        "plenoId": "1uqimx0",
-        "plenoDate": "2025-05-12",
-        "segmentIndex": 165,
-        "type": "cita_obra",
-        "speakerGroup": null,
-        "verbatim": "la Casa dels Serres que té 2.000 metres de pati, sense construir",
-        "context": "i tot això són aportacions no de futur, sinó que la gent ja està gaudint, o la Casa dels Serres que té 2.000 metres de pati, sense construir, i que si no l'haveran comprat, mostrarem demà una expropiació segurament rogada.",
-        "topic": "urbanismo",
-        "entities": {
-          "count": 2000,
-          "countUnit": "metres de pati",
-          "referencedEntity": "casa dels serres"
-        },
-        "confidence": 0.5,
-        "reasoning": "Referencia a una propiedad municipal concreta ('Casa dels Serres') con una superficie de patio citada (2.000 metros) sin construir, dato verificable contra el inventario de bienes municipales o el patrimonio del Ayuntamiento.",
-        "extraidaPor": {
-          "backend": "claude-code",
-          "model": "claude-code:claude-sonnet-5",
-          "promptVersion": "pleno-claim-v5"
-        },
-        "requiresHumanApproval": true
-      },
-      "verification": {
-        "claimId": "1uqimx0-165-cit-4599ba",
         "verdict": "sin-datos",
         "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
         "evidence": [],
@@ -240713,6 +240715,311 @@
           "tenders",
           "tenders-ted",
           "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-169-afi-1a454c",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 169,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "i estem en un 110% del PIB de deuda.",
+        "context": "Però l'Estat, el nostre també, perquè no quedessin quatre, en el pressupost prorrogat, que ja és dos anys, i estem en un 110% del PIB de deuda.",
+        "topic": "fiscal",
+        "entities": {
+          "count": 110,
+          "countUnit": "% del PIB",
+          "referencedEntity": "deuda pública de l'estat espanyol"
+        },
+        "confidence": 0.7,
+        "reasoning": "Cifra de deuda pública estatal como porcentaje del PIB, contrastable con datos oficiales de deuda/PIB publicados por el Banco de España o Eurostat.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-169-afi-1a454c",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-169-afi-6c7781",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 169,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "20.000 vecinos y una capacidad de gestión tremenda de ingresos,",
+        "context": "Y nosotros, ¿por qué debemos, con una capacidad de 1.400 empresas, 20.000 vecinos y una capacidad de gestión tremenda de ingresos, tenemos que estar al gaos porque Montoro nos puso la estabilidad presupuestaria?",
+        "topic": "other",
+        "entities": {
+          "count": 20000,
+          "countUnit": "vecinos",
+          "referencedEntity": "población de riba-roja de túria"
+        },
+        "confidence": 0.6,
+        "reasoning": "Cifra de población citada como dato demográfico; contrastable con el padrón municipal oficial.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-169-afi-6c7781",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-170-afi-7ad92e",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 170,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "en el pressupost prorrogat, que ja és dos anys,",
+        "context": "en el pressupost prorrogat, que ja és dos anys, i estem en un 110% del PIB de deuda.",
+        "topic": "fiscal",
+        "entities": {
+          "count": 2,
+          "countUnit": "años",
+          "referencedEntity": "presupuesto municipal prorrogado"
+        },
+        "confidence": 0.7,
+        "reasoning": "Afirma que el presupuesto municipal lleva prorrogado dos años; verificable contra las actas/expedientes de aprobación presupuestaria del ayuntamiento.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-170-afi-7ad92e",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-170-afi-79fa71",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 170,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "con una capacidad de 1.400 empresas,",
+        "context": "Y nosotros, ¿por qué debemos, con una capacidad de 1.400 empresas, 20.000 vecinos y una capacidad de gestión tremenda de ingresos, tenemos que estar al gaos porque Montoro nos puso la estabilidad presupuestaria?",
+        "topic": "fiscal",
+        "entities": {
+          "count": 1400,
+          "countUnit": "empresas",
+          "referencedEntity": "tejido empresarial del municipio"
+        },
+        "confidence": 0.6,
+        "reasoning": "Cifra de número de empresas en el municipio citada como hecho, contrastable con el censo de actividades económicas o el IAE municipal.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-170-afi-79fa71",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-170-acu-3795f9",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 170,
+        "type": "acusacion_publica",
+        "speakerGroup": null,
+        "verbatim": "Porque Montoro fue el que nos ahogó a todos los ayuntamientos, generando 30.000 millones de euros de nuestros bolsillos para que se financiara el Estado.",
+        "context": "Que la interventora se ha ido, pero ojalá se hubiera quedado. Porque Montoro fue el que nos ahogó a todos los ayuntamientos, generando 30.000 millones de euros de nuestros bolsillos para que se financiara el Estado.",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 30000000000,
+          "referencedEntity": "cristóbal montoro / regla de estabilidad presupuestaria"
+        },
+        "accusationSubtype": "factual",
+        "confidence": 0.65,
+        "reasoning": "Acusación con cifra concreta (30.000 millones de euros) sobre el efecto de las políticas de estabilidad presupuestaria del ex-ministro Montoro en los ayuntamientos; verificable contra análisis de superávit municipal retenido a nivel estatal.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-170-acu-3795f9",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-175-acu-05064f",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 175,
+        "type": "acusacion_publica",
+        "speakerGroup": null,
+        "verbatim": "Peyporta que si no podia pagar, això no és curar-se, però és una realitat. Que no se podían pagar líneas nóminas.",
+        "context": "...jo simplement des diria que criden a Peyporta, el PP de Peyporta o a Vox, criden a Catarrocha, criden a Picanha, criden al Dalla i que es diguin en quina situació estan aquests ajuntaments. Peyporta que si no podia pagar, això no és curar-se, però és una realitat. Que no se podían pagar líneas nóminas.",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "ajuntament de paiporta (transcrit com 'peyporta')"
+        },
+        "accusationSubtype": "factual",
+        "confidence": 0.5,
+        "reasoning": "Se afirma que el ayuntamiento de un municipio (posiblemente Paiporta, deformado por Whisper como 'Peyporta') no podía pagar las nóminas; es una afirmación fáctica comprobable contra registros municipales o prensa de la época, aunque el nombre propio está distorsionado por la transcripción automática.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-175-acu-05064f",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-175-cit-386011",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 175,
+        "type": "cita_convenio",
+        "speakerGroup": null,
+        "verbatim": "Y pero el último acabar en el tema de la basura, que no es un impuesto, es una tasa y es una directiva europea.",
+        "context": "Y nosotros, pues con mucha templanza, tenemos una presión fiscal moderada. Y pero el último acabar en el tema de la basura, que no es un impuesto, es una tasa y es una directiva europea. Pero la tasa esa, que ahora lo que han hecho,",
+        "topic": "fiscal",
+        "entities": {
+          "referencedEntity": "directiva europea sobre la tasa de residuos"
+        },
+        "confidence": 0.55,
+        "reasoning": "Se afirma que la tasa de basuras no es un impuesto sino una tasa amparada en una directiva europea; es verificable contrastando la normativa europea (p.ej. directiva marco de residuos) y la naturaleza jurídica fijada en la ordenanza fiscal municipal.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-175-cit-386011",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": []
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-179-afi-aaa16d",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 179,
+        "type": "afirmacion_numerica",
+        "speakerGroup": null,
+        "verbatim": "duguem ingressats ja en contrast de l'Estat ingressats fora 18 milions d'euros.",
+        "context": "I per últim acabar un tema molt important. Joan, Joan, duguem ingressats ja en contrast de l'Estat ingressats fora 18 milions d'euros. I de la Generalitat Valenciana, 12.000.",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 18000000,
+          "referencedEntity": "ingressos procedents de l'estat"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cita una xifra concreta (18 milions d'euros) com a ingressos rebuts de l'Estat; és contrastable amb els comptes/execució pressupostària municipal, encara que la frase prèvia està molt degradada per Whisper.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-179-afi-aaa16d",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ]
+      }
+    },
+    {
+      "claim": {
+        "id": "1uqimx0-184-cit-d26b56",
+        "plenoId": "1uqimx0",
+        "plenoDate": "2025-05-12",
+        "segmentIndex": 184,
+        "type": "cita_obra",
+        "speakerGroup": null,
+        "verbatim": "centralitzar tot\nLa reconstrucció té molts importants i delegar les competències de l'alcaldia en el regidor perquè estigui tot focalitzat.",
+        "context": "efectivament el que hem considerat, ho ha fet el municipi, no tots, però hem considerat que centralitzar tot La reconstrucció té molts importants i delegar les competències de l'alcaldia en el regidor perquè estigui tot focalitzat.",
+        "topic": "other",
+        "entities": {
+          "referencedEntity": "delegación de competencias de alcaldía en el regidor para la reconstrucción"
+        },
+        "confidence": 0.5,
+        "reasoning": "Afirma que se ha delegado formalmente competencias de alcaldía en un regidor para centralizar la coordinación de la reconstrucción; contrastable con la resolución de alcaldía sobre modificación de áreas de gestión política y delegaciones citada en el orden del día.",
+        "extraidaPor": {
+          "backend": "claude-code",
+          "model": "claude-code:claude-sonnet-5",
+          "promptVersion": "pleno-claim-v5"
+        },
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1uqimx0-184-cit-d26b56",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
         ]
       }
     },

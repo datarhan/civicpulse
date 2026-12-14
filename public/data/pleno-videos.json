@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-10T08:30:26.875Z",
+  "generatedAt": "2026-12-14T08:30:28.558Z",
   "source": {
     "channelUrl": "https://www.youtube.com/@ajuntam_riba_roja_de_turia",
     "description": "Ajuntament de Riba-roja YouTube channel — pleno recordings only. Feed produced via `yt-dlp --flat-playlist --dump-json --extractor-args youtube:lang=ca`. A pleno whose title yields no date (no day, no year, or a form the parser cannot read) is listed in `sinFecha` with its reason, never tied to a session."
   },
   "stats": {
-    "totalVideosScanned": 671,
-    "plenoVideosMatched": 81,
+    "totalVideosScanned": 672,
+    "plenoVideosMatched": 82,
     "byKind": {
-      "ordinario": 57,
+      "ordinario": 58,
       "extraordinario": 11,
       "urgente": 10,
       "otro": 3
@@ -22,8 +22,8 @@
       },
       {
         "pestana": "Ajuntament de Riba-roja de Túria - En directe",
-        "leidas": 170,
-        "total": 170
+        "leidas": 171,
+        "total": 171
       },
       {
         "pestana": "Ajuntament de Riba-roja de Túria - Curts",
@@ -33,6 +33,13 @@
     ]
   },
   "items": [
+    {
+      "ytId": "bwspq4CJRGA",
+      "title": "Ple Ordinari 14 desembre de 2026.",
+      "plenoDate": "2026-12-14",
+      "kind": "ordinario",
+      "url": "https://www.youtube.com/watch?v=bwspq4CJRGA"
+    },
     {
       "ytId": "zt_JAJf81rw",
       "title": "Ple extraordinari 1 de desembre de 2026",
