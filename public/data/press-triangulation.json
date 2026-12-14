@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T20:18:23.398Z",
+  "generatedAt": "2026-12-14T21:42:05.161Z",
   "clusters": [
     {
       "clusterId": "1hbe2sw",
@@ -27,6 +27,27 @@
         "parcial": 0,
         "contradicho": 0,
         "sin-datos": 0,
+        "promesa-repetida": 0
+      }
+    },
+    {
+      "clusterId": "1b8filc",
+      "articleIds": [
+        "mvtlzi",
+        "w2pys7"
+      ],
+      "outlets": [
+        "Castelló Extra",
+        "Traders Union"
+      ],
+      "fuentesOficiales": [],
+      "earliestDate": "2026-12-09T13:30:04.000Z",
+      "latestDate": "2026-12-09T14:36:37.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 1,
         "promesa-repetida": 0
       }
     },
@@ -98,13 +119,13 @@
     }
   ],
   "stats": {
-    "totalClusters": 4,
+    "totalClusters": 5,
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "1deac5568a54",
+    "plenos-agendas.json": "85df64f16700",
     "press-claims-verified.json": "a2be9390a90b",
-    "press.json": "369f8d00b561",
+    "press.json": "40dc502d2ed4",
     "promises.json": "ce6e93a36cd9"
   }
 }

@@ -1,23 +1,120 @@
 {
-  "generatedAt": "2026-12-13T19:33:47.172Z",
+  "generatedAt": "2026-12-14T21:36:21.658Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
     "listEndpoint": "https://ribaocupacio.portalemp.com/ofertas.html?acc=tableData"
   },
   "stats": {
-    "total": 45,
-    "openTotal": 45,
+    "total": 46,
+    "openTotal": 46,
     "inRibaRoja": 34,
-    "closingSoon": 11,
-    "withDetail": 45,
+    "closingSoon": 14,
+    "withDetail": 46,
     "byMonth": {
-      "2026-12": 6,
+      "2026-12": 7,
       "2026-11": 17,
       "2026-10": 22
     }
   },
   "items": [
+    {
+      "id": "2588",
+      "fo": 2588,
+      "codigo": "2026/00281",
+      "titulo": "Carretilleros/as con discapacidad",
+      "publishedAt": "2026-12-14",
+      "deadline": "2027-02-14",
+      "location": "Pobla de Vallbona (la) (Valencia)",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2588",
+      "inRibaRoja": false,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00281"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Carretilleros/as con discapacidad"
+          },
+          {
+            "label": "Observaciones",
+            "value": "El éxito es la suma de pequeños esfuerzos repetidos todos los dias Jornada completa. Turnos rotativos mañana, tarde y noche de lunes a viernes. Contrato un año prorrogable."
+          },
+          {
+            "label": "Porcentaje de discapacidad",
+            "value": "Igual o superior a 33%"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATACION DISCAPACIDAD"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Pobla de Vallbona (la), Provincia: Valencia, CP: 46185"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa Turnos: Turno rotativo"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "Turnos rotativos"
+          },
+          {
+            "label": "Horario",
+            "value": "6:00 a 14:00; 14:00 a 22:00; 22:00 a 06:00"
+          },
+          {
+            "label": "Salario",
+            "value": "18.000€ a 20.000€"
+          },
+          {
+            "label": "Convenio colectivo aplicable",
+            "value": "CEE"
+          },
+          {
+            "label": "Funciones",
+            "value": "Funciones: - Verificar que disponemos de todo el material necesario. - Ubicar la mercancía en la zona designada. - Abastecimiento de materias primas y retirada de producto acabado de los puestos de trabajo. - Mantener el orden en la zona de almacenaje. - Disponer la mercancía acabada para su almacenaje y posterior transporte, facilitando la manipulación. - Revisar que los palés estén en buenas condiciones. - Apoyo en línea de producción. - Ejecución de las Órdenes de Trabajo y/o tareas que se asignen."
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATACION DISCAPACIDAD",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "1",
+        "observaciones": "El éxito es la suma de pequeños esfuerzos repetidos todos los dias Jornada completa. Turnos rotativos mañana, tarde y noche de lunes a viernes. Contrato un año prorrogable.",
+        "municipio": "Pobla de Vallbona (la)",
+        "provincia": "Valencia",
+        "cp": "46185",
+        "jornada": "Completa Turnos: Turno rotativo",
+        "horario": "6:00 a 14:00; 14:00 a 22:00; 22:00 a 06:00",
+        "salario": "18.000€ a 20.000€",
+        "funciones": "Funciones: - Verificar que disponemos de todo el material necesario. - Ubicar la mercancía en la zona designada. - Abastecimiento de materias primas y retirada de producto acabado de los puestos de trabajo. - Mantener el orden en la zona de almacenaje. - Disponer la mercancía acabada para su almacenaje y posterior transporte, facilitando la manipulación. - Revisar que los palés estén en buenas condiciones. - Apoyo en línea de producción. - Ejecución de las Órdenes de Trabajo y/o tareas que se asignen.",
+        "vehiculo": "Sí",
+        "ocupaciones": [
+          {
+            "nombre": "CONDUCTORES-OPERADORES DE CARRETILLA ELEVADORA, EN GENERAL"
+          },
+          {
+            "nombre": "Operadores de carretillas elevadoras"
+          }
+        ]
+      }
+    },
     {
       "id": "2544",
       "fo": 2544,
