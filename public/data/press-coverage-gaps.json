@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-14T05:49:44.588Z",
+  "generatedAt": "2026-12-14T07:42:41.621Z",
   "windowDays": 14,
   "items": [
+    {
+      "kind": "promise",
+      "refId": "ac-psoe-1cj9pd7",
+      "label": "Transformación de la parcela de Pacadar en 50.000 m² de espacio público",
+      "date": "2026-12-11",
+      "keyword": ""
+    },
     {
       "kind": "promise",
       "refId": "ac-psoe-10lmeys",
@@ -20,15 +27,15 @@
   "covered": [],
   "stats": {
     "plenoItemsUncovered": 0,
-    "promisesUncovered": 2,
-    "candidatesExamined": 2,
+    "promisesUncovered": 3,
+    "candidatesExamined": 3,
     "tramitesExcluidos": 0,
     "titularesConsiderados": 30
   },
   "builtFrom": {
-    "plenos-agendas.json": "54d51e9a23c1",
+    "plenos-agendas.json": "312c9f52fb5c",
     "press-claims-verified.json": "442acf726ab5",
     "press.json": "369f8d00b561",
-    "promises.json": "67c2a973c6b9"
+    "promises.json": "ce6e93a36cd9"
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-07T07:30:10.007Z",
+  "generatedAt": "2026-12-14T07:30:10.101Z",
   "frozenUntil": null,
   "legalNotice": "CivicPulse es un proyecto de civic-tech independiente, sin vinculación con el Ayuntamiento de Riba-roja de Túria ni con ningún partido político. Las promesas listadas son compromisos públicos atribuidos a partidos y cargos, cada uno con su fuente enlazada: el documento oficial o la noticia de prensa que recoge la cita. Para correcciones, derecho de rectificación o propuesta de nuevas fuentes: abrir una issue en github.com/datarhan/civicpulse con la etiqueta correccion-promesa. Plazo de revisión: 24 h. Plazo de resolución: 72 h. Durante el periodo electoral oficial (LOREG art. 50), el tracker entra en modo solo-lectura y los estados quedan congelados a la fecha publicada en cada ficha.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new?labels=correccion-promesa",
@@ -527,14 +527,27 @@
       "madeAt": "2026-12-04",
       "topic": "other",
       "kind": "anuncio-gobierno",
-      "status": "documentada",
-      "evidence": [],
+      "status": "en-progreso",
+      "evidence": [
+        {
+          "date": "2026-12-04",
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio",
+          "quote": "Riba-roja activa el comercio local con 2.000 bonos que duplican el poder de compra: por 50 euros se obtienen 100 para gastar en los establecimientos del municipio",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "kind": "press",
+          "addedBy": "auto-curation-v1"
+        }
+      ],
       "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-14",
+      "response": null,
       "autoPublished": {
-        "at": "2026-12-07T07:30:10.007Z",
+        "at": "2026-12-14T07:30:10.101Z",
         "by": "auto-curation-v1",
-        "confidence": 0.7,
-        "reviewState": "pending-review"
+        "confidence": 0.85,
+        "reviewState": "pending-review",
+        "priorStatus": "documentada",
+        "appendedEvidenceUrl": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio"
       }
     },
     {
@@ -549,14 +562,27 @@
       "madeAt": "2026-12-01",
       "topic": "fiscal",
       "kind": "anuncio-gobierno",
-      "status": "documentada",
-      "evidence": [],
+      "status": "en-progreso",
+      "evidence": [
+        {
+          "date": "2026-12-01",
+          "url": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os",
+          "quote": "El pleno de Riba-roja de Túria aprueba destinar los 3'3 millones de euros del remanente del pasado año a cancelar préstamos bancarios y aplicar en los asientos contables pagos de hace 30 años",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "kind": "press",
+          "addedBy": "auto-curation-v1"
+        }
+      ],
       "createdAt": "2026-12-07",
+      "updatedAt": "2026-12-14",
+      "response": null,
       "autoPublished": {
-        "at": "2026-12-07T07:30:10.007Z",
+        "at": "2026-12-14T07:30:10.101Z",
         "by": "auto-curation-v1",
-        "confidence": 0.8,
-        "reviewState": "pending-review"
+        "confidence": 0.9,
+        "reviewState": "pending-review",
+        "priorStatus": "documentada",
+        "appendedEvidenceUrl": "https://www.ribarroja.es/es/noticia/el-pleno-de-riba-roja-de-t%C3%BAria-aprueba-destinar-los-3%273-millones-de-euros-del-remanente-del-pasado-a%C3%B1o-a-cancelar-pr%C3%A9stamos-bancarios-y-aplicar-en-los-asientos-contables-pagos-de-hace-30-a%C3%B1os"
       }
     },
     {
@@ -574,6 +600,7 @@
       "status": "documentada",
       "evidence": [],
       "createdAt": "2026-12-07",
+      "response": null,
       "autoPublished": {
         "at": "2026-12-07T07:30:10.007Z",
         "by": "auto-curation-v1",
@@ -596,6 +623,7 @@
       "status": "documentada",
       "evidence": [],
       "createdAt": "2026-12-07",
+      "response": null,
       "autoPublished": {
         "at": "2026-12-07T07:30:10.007Z",
         "by": "auto-curation-v1",
@@ -618,10 +646,33 @@
       "status": "documentada",
       "evidence": [],
       "createdAt": "2026-12-07",
+      "response": null,
       "autoPublished": {
         "at": "2026-12-07T07:30:10.007Z",
         "by": "auto-curation-v1",
         "confidence": 0.72,
+        "reviewState": "pending-review"
+      }
+    },
+    {
+      "id": "ac-psoe-1cj9pd7",
+      "party": "PSOE",
+      "title": "Transformación de la parcela de Pacadar en 50.000 m² de espacio público",
+      "quote": "Los nueve millones de euros que el Ayuntamiento de Riba-roja de Túria ha recibido del Plan Edil se destinarán a la transformación íntegra de la parcela de Pacadar, una amplia zona de 50.000 metros cuadrados, en el corazón del municipio, que en los próximos cuatro años será un nuevo espacio urbano dotacional para el disfrute de los vecinos y vecinas de Riba-roja de Túria.",
+      "source": {
+        "url": "https://www.ribarroja.es/es/noticia/la-transformaci%C3%B3n-de-pacadar-recuperar%C3%A1-50.000-m%C2%B2-de-%C3%A1rea-p%C3%BAblica-polivalente-en-el-coraz%C3%B3n-de-riba-roja",
+        "publisher": "Ayuntamiento Riba-roja"
+      },
+      "madeAt": "2026-12-11",
+      "topic": "urbanismo",
+      "kind": "anuncio-gobierno",
+      "status": "documentada",
+      "evidence": [],
+      "createdAt": "2026-12-14",
+      "autoPublished": {
+        "at": "2026-12-14T07:30:10.101Z",
+        "by": "auto-curation-v1",
+        "confidence": 0.75,
         "reviewState": "pending-review"
       }
     }
