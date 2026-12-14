@@ -467,7 +467,25 @@ describe('un plazo reabierto no se da, ni el viejo ni el nuevo', () => {
     expect(leeReapertura(DANZA)).toContain('se abre un nuevo plazo de presentación de solicitudes')
   })
 
-  it('en valenciano', () => {
+  it('una palabra partida al final de la línea se lee igual', () => {
+    expect(
+      leeReapertura('Disponer la reaper-\ntura del plazo de presenta- \n ción de instancias.'),
+    ).toBe('Disponer la reapertura del plazo de presentación de instancias.')
+  })
+
+  // Frases inventadas: ningún documento leído las trae todavía.
+  it('otras redacciones que también lo reabren', () => {
+    for (const f of [
+      'Por Resolución de Alcaldía No 1021/2026 se dispone la reapertura del plazo de solicitudes.',
+      'Si no presentó la suya, ahora puede: se abre un nuevo plazo de presentación de solicitudes.',
+      'Se concede un nuevo plazo de veinte días hábiles para la presentación de instancias.',
+      'Se acuerda reabrir el plazo para presentar solicitudes.',
+      "S'obri un nou termini per a presentar sol·licituds.",
+    ])
+      expect(leeReapertura(f), f).not.toBeNull()
+  })
+
+  it('en valenciano (frases inventadas)', () => {
     expect(
       leeReapertura('Segon. Disposar la reobertura del termini de presentació de sol·licituds.'),
     ).not.toBeNull()
@@ -483,6 +501,10 @@ describe('un plazo reabierto no se da, ni el viejo ni el nuevo', () => {
       'Se abre un nuevo plazo de presentación de alegaciones a las solicitudes excluidas.',
       'La corrección no supone la reapertura del plazo de presentación de solicitudes.',
       'Se corrigen las bases sin reapertura del plazo de presentación de instancias.',
+      'Desestimar la solicitud de reapertura del plazo de presentación de instancias.',
+      'El sindicato solicitó la reapertura del plazo de presentación de instancias, lo que se desestima.',
+      'Se informa sobre un nuevo plazo de presentación de solicitudes de ayudas.',
+      'Se abre un nuevo plazo de presentación de solicitudes de subsanación.',
       'En caso de modificarse las bases, se procederá a la reapertura del plazo de presentación de solicitudes.',
       'Esta publicación determinará la apertura del plazo de presentación de solicitudes, que será de veinte días naturales.',
     ])
@@ -531,6 +553,12 @@ describe('un plazo reabierto no se da, ni el viejo ni el nuevo', () => {
     expect(prestaAnterior(sinLeer, { plazo: null, motivo: 'varios-plazos' })).toEqual({
       plazo: null,
       motivo: 'varios-plazos',
+    })
+    // Sin saber si ayer tenía uno o varios plazos, no se dice que se reabrió «el» plazo.
+    expect(prestaAnterior(sinLeer, undefined)).toEqual({ plazo: null, motivo: SIN_LEER })
+    expect(prestaAnterior(sinLeer, { plazo: null, motivo: SIN_LEER })).toEqual({
+      plazo: null,
+      motivo: SIN_LEER,
     })
     expect(prestaAnterior(nada, undefined)).toEqual({ plazo: null, motivo: SIN_LEER })
   })

@@ -35,6 +35,14 @@
  * fecha— que cita el anuncio, y ningún otro proceso lo cita. Ante cualquier
  * duda, ningún plazo: un plazo sin localizar se dice; uno de otro proceso
  * publicado como suyo sería una fecha falsa con apariencia de oficial.
+ *
+ * LAS REAPERTURAS. Un plazo reabierto deja falso el que se contó del primer
+ * anuncio: la Resolución 1021/2026 reabrió el de 18 plazas de educación infantil
+ * por citar mal el boletín. Si un documento de la página lo reabre
+ * (`leeReapertura`), no se da ningún plazo y se enlaza ese documento; el nuevo
+ * cuenta desde otro anuncio y aquí no se calcula. Una ampliación del plazo sin
+ * reabrirlo no se reconoce: ningún documento leído hasta diciembre de 2026 trae
+ * una, y no hay redacción real con la que probarla.
  */
 import { FESTIVOS_DE_LA_SEDE, problemasDelCalendario, type FestivosPorAnio } from './queja-router'
 
@@ -278,6 +286,40 @@ export function leeReglaDelPlazo(texto: string): ReglaDelPlazo | null {
     (r) => r.dias === primera.dias && r.unidad === primera.unidad && r.boletin === primera.boletin,
   )
   return iguales ? primera : null
+}
+
+// El plazo de solicitudes, con o sin su duración en medio. «Presentación de
+// alegaciones a las solicitudes» y «solicitudes de subsanación» son otro plazo.
+const DE_PRESENTAR =
+  '(?:plazo|termini)(?:\\s+de\\s+[^,;:]{1,40}?(?:d[ií]as|dies)(?:\\s+(?:naturales|naturals|h[áa]bil[eè]?s|hàbils))?)?' +
+  "\\s+(?:de|para|per\\s+a)\\s+(?:(?:la\\s+)?presentaci(?:ón|on|ó)\\s+(?:de\\s+|d[’'])|presentar\\s+)?(?:las\\s+|les\\s+)?" +
+  "(?:solicitudes|instancias|sol·licituds|instàncies)(?!\\s+(?:de\\s+subsanaci|d[’']esmena))"
+const REAPERTURA_RE = new RegExp(
+  `(?<![\\p{L}])(?:(?:reapertura|reobertura|reabr\\p{L}*|reobr\\p{L}*)\\s+(?:del|el|de\\s+un|un)\\s+(?:nuevo\\s+|nou\\s+)?` +
+    `|(?:apertura\\s+de|obertura\\s+d[’'e]|abr\\p{L}*|obr\\p{L}*|conced\\p{L}*|otorg\\p{L}*|habilit\\p{L}*)\\s*(?:un\\s+)?(?:nuevo|nou)\\s+)${DE_PRESENTAR}`,
+  'iu',
+)
+// Nada se reabre si se niega en la misma cláusula («no supone la reapertura»,
+// «sin reapertura»; ni «no obstante» ni «Resolución No 1021» niegan), si es una
+// hipótesis («en caso de modificarse…, se procederá a la reapertura») o si lo
+// que hace la frase es desestimarlo.
+const NO_REABRE_RE =
+  /(?<![\p{L}])(?:(?:no(?!\s+obstant|\s+\d)|sin|sense|ni)(?![\p{L}])[^,;:]{0,60}|(?:en cas[o]? de|si|podr[áàa])(?![\p{L}])[^;:]*)$/iu
+const SE_DESESTIMA_RE = /(?<![\p{L}])(?:desestim|deneg)/iu
+
+/**
+ * La frase de un documento que reabre el plazo de presentación de solicitudes,
+ * literal, o `null`. Si hay más de una, la última: en una resolución, lo que se
+ * dispone va detrás de los antecedentes. Las palabras que el PDF parte con un
+ * guion al final de la línea («reaper-/tura») se juntan antes de leer.
+ */
+export function leeReapertura(texto: string): string | null {
+  let hallada: string | null = null
+  for (const f of frases(texto.replace(/(\p{Ll})-[^\S\n]*\n\s*(?=\p{Ll})/gu, '$1'))) {
+    const m = REAPERTURA_RE.exec(f)
+    if (m && !NO_REABRE_RE.test(f.slice(0, m.index)) && !SE_DESESTIMA_RE.test(f)) hallada = f
+  }
+  return hallada
 }
 
 const CITA_BOP_RE = new RegExp(
@@ -544,7 +586,13 @@ export interface PlazoSolicitudes {
 }
 
 /** Por qué un proceso se queda sin plazo. */
-export const MOTIVOS_SIN_PLAZO = ['sin-anuncio', 'sin-regla', 'ambiguo', 'varios-plazos'] as const
+export const MOTIVOS_SIN_PLAZO = [
+  'sin-anuncio',
+  'sin-regla',
+  'ambiguo',
+  'varios-plazos',
+  'reabierto',
+] as const
 export type MotivoSinPlazo = (typeof MOTIVOS_SIN_PLAZO)[number]
 
 /**
@@ -554,9 +602,16 @@ export type MotivoSinPlazo = (typeof MOTIVOS_SIN_PLAZO)[number]
  */
 export const SIN_LEER = 'sin-leer' as const
 
+/** El documento de la página del proceso que reabre su plazo. */
+export interface Reapertura {
+  url: string
+  /** La frase que lo reabre, literal. */
+  literal: string
+}
+
 export type PlazoCasado =
-  | { plazo: PlazoSolicitudes; motivo?: never }
-  | { plazo: null; motivo: MotivoSinPlazo | typeof SIN_LEER }
+  | { plazo: PlazoSolicitudes; motivo?: never; reapertura?: never }
+  | { plazo: null; motivo: MotivoSinPlazo | typeof SIN_LEER; reapertura?: Reapertura }
 
 export interface ProcesoParaCasar {
   id: string
@@ -570,6 +625,8 @@ export interface ProcesoParaCasar {
    * porque la cita perdida podía ser la que lo hacía ambiguo.
    */
   incompleto?: boolean
+  /** Un documento de la página reabre el plazo. */
+  reapertura?: Reapertura
 }
 
 const claveCita = (c: CitaBop) => `${c.numero}|${c.fecha}`
@@ -609,6 +666,10 @@ function plazoDe(
  * «Ningún otro proceso» sólo se sabe si se leyeron todos: con un proceso
  * `incompleto`, todo proceso que cita el BOP de un anuncio del BOE queda
  * `sin-leer`, y el incompleto también.
+ *
+ * Con una reapertura, ninguno (`reabierto`), tenga o no un plazo localizado. La
+ * excepción es `varios-plazos`: una página con varias convocatorias (la de
+ * estabilización) no dice cuál se reabrió.
  */
 export function casaPlazos(
   procesos: ProcesoParaCasar[],
@@ -632,7 +693,11 @@ export function casaPlazos(
   const out = new Map<string, PlazoCasado>()
   for (const p of procesos) {
     if (p.incompleto || (hayIncompletos && p.citasBop.some((c) => basesDelBoe.has(claveCita(c))))) {
-      out.set(p.id, { plazo: null, motivo: SIN_LEER })
+      out.set(p.id, {
+        plazo: null,
+        motivo: SIN_LEER,
+        ...(p.reapertura && { reapertura: p.reapertura }),
+      })
       continue
     }
     const candidatos: PlazoSolicitudes[] = []
@@ -672,13 +737,46 @@ export function casaPlazos(
     const distintos = new Map(
       candidatos.map((c) => [`${c.desde}|${c.hasta}|${c.hastaNoAntesDe}`, c]),
     )
-    if (distintos.size === 1) out.set(p.id, { plazo: [...distintos.values()][0] })
-    else if (distintos.size > 1) out.set(p.id, { plazo: null, motivo: 'varios-plazos' })
+    if (distintos.size > 1) out.set(p.id, { plazo: null, motivo: 'varios-plazos' })
+    else if (p.reapertura)
+      out.set(p.id, { plazo: null, motivo: 'reabierto', reapertura: p.reapertura })
+    else if (distintos.size === 1) out.set(p.id, { plazo: [...distintos.values()][0] })
     else if (ambiguo) out.set(p.id, { plazo: null, motivo: 'ambiguo' })
     else if (sinRegla) out.set(p.id, { plazo: null, motivo: 'sin-regla' })
     else out.set(p.id, { plazo: null, motivo: 'sin-anuncio' })
   }
   return out
+}
+
+/** Lo que la instantánea anterior decía del plazo de un proceso. */
+export interface PlazoAnterior {
+  plazo: PlazoSolicitudes | null
+  motivo?: MotivoSinPlazo | typeof SIN_LEER
+  reapertura?: Reapertura
+}
+
+/**
+ * Qué se publica de un proceso que hoy no se leyó entero: lo de ayer. Salvo que
+ * hoy se haya leído su reapertura: el plazo viejo ya es falso aunque falle otro
+ * documento. Si ayer tenía varios plazos, o no se sabe qué tenía, no se dice que
+ * se reabrió «el» plazo. Lo que esto no cubre: si lo que hoy no se pudo leer es
+ * la propia reapertura, recién publicada, sigue el plazo de ayer hasta leerla.
+ */
+export function prestaAnterior(
+  hoy: PlazoCasado | undefined,
+  anterior: PlazoAnterior | undefined,
+): PlazoCasado {
+  const unSoloPlazo =
+    !!anterior?.plazo ||
+    (!!anterior?.motivo && anterior.motivo !== SIN_LEER && anterior.motivo !== 'varios-plazos')
+  if (hoy?.reapertura && unSoloPlazo)
+    return { plazo: null, motivo: 'reabierto', reapertura: hoy.reapertura }
+  if (anterior?.plazo) return { plazo: anterior.plazo }
+  return {
+    plazo: null,
+    motivo: anterior?.motivo ?? SIN_LEER,
+    ...(anterior?.reapertura && { reapertura: anterior.reapertura }),
+  }
 }
 
 // ─── Lo que lee el raspador de cada página ──────────────────────────────────
