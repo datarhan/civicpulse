@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T09:27:32.796Z",
+  "generatedAt": "2026-12-14T09:31:31.641Z",
   "source": {
     "description": "Neutral editorial summaries for press articles audited by the lab",
     "contract": "src/scraper/press-summary-llm.ts"

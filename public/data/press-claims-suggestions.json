@@ -1,61 +1,65 @@
 {
-  "generatedAt": "2026-12-07T09:27:28.352Z",
+  "generatedAt": "2026-12-14T09:31:26.828Z",
   "source": {
     "description": "Press claims extracted by the laboratory pipeline",
     "contract": "src/scraper/press-claim.ts"
   },
   "stats": {
-    "total": 249,
+    "total": 273,
     "byType": {
-      "promesa": 23,
-      "afirmacion_numerica": 111,
+      "promesa": 28,
+      "afirmacion_numerica": 118,
       "cita_obra": 6,
       "cita_convenio": 7,
       "acusacion_publica": 0,
-      "dato_municipal": 102
+      "dato_municipal": 114
     },
     "bySource": {
-      "Periòdic del Camp de Túria": 53,
-      "Levante-EMV": 11,
+      "Periòdic del Camp de Túria": 54,
+      "Levante-EMV": 12,
       "Actualidad Valencia": 2,
-      "Valencia Plaza": 9,
-      "Ayuntamiento de Riba-roja de Túria": 166,
+      "Valencia Plaza": 12,
+      "Ayuntamiento de Riba-roja de Túria": 180,
       "Las Provincias": 2,
       "El Periódico de Aquí": 1,
       "elperiodic.com": 2,
       "Valencia Noticias": 1,
       "ComarcalCV": 1,
-      "La Razón": 1
+      "La Razón": 1,
+      "boletinbien.com": 1,
+      "València Extra": 2,
+      "Castelló Extra": 1,
+      "Valencia News": 1
     },
     "byTopic": {
       "fiscal": 30,
-      "vivienda": 7,
+      "vivienda": 14,
       "movilidad": 24,
-      "medio-ambiente": 55,
+      "medio-ambiente": 56,
       "social": 15,
       "cultura": 10,
       "seguridad": 4,
-      "empleo": 10,
-      "urbanismo": 27,
+      "empleo": 19,
+      "urbanismo": 29,
       "salud": 1,
-      "transparencia": 9,
-      "educacion": 12,
+      "transparencia": 11,
+      "educacion": 13,
       "demografia": 4,
-      "other": 41
+      "other": 43
     },
     "byAttributedSource": {
-      "outlet": 119,
-      "municipal": 115,
+      "outlet": 130,
+      "municipal": 126,
       "opposition": 2,
-      "unspecified": 13
+      "unspecified": 15
     },
     "articlesProcessed": 25,
-    "articlesAvailable": 153,
+    "articlesAvailable": 154,
     "llmUnavailable": 0,
-    "extraccionesSinRespuesta": 0,
-    "windowFrom": "2026-11-30T18:45:14.000Z",
-    "windowTo": "2026-12-05T07:00:00.000Z",
-    "articulosVistos": 207
+    "extraccionesSinRespuesta": 1,
+    "windowFrom": "2026-11-30T08:00:00.000Z",
+    "windowTo": "2026-12-11T13:21:07.000Z",
+    "articulosVistos": 232
   },
   "articulos": [
     {
@@ -89,10 +93,22 @@
       "procesadoEl": "2026-11-16T09:28:33.155Z"
     },
     {
+      "articleId": "138dg0o",
+      "fingerprint": "lrmc47",
+      "desenlace": "sin-afirmaciones",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "139t7yw",
       "fingerprint": "6z1o74",
       "desenlace": "llm-no-disponible",
       "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "13sy0tc",
+      "fingerprint": "1tb1wgo",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "13zosn4",
@@ -105,6 +121,12 @@
       "fingerprint": "1oeuiiq",
       "desenlace": "extraido",
       "procesadoEl": "2026-10-19T08:28:17.385Z"
+    },
+    {
+      "articleId": "146tls4",
+      "fingerprint": "1m82vs",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "14ekj8o",
@@ -123,6 +145,12 @@
       "fingerprint": "2w05ns",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-16T09:28:33.155Z"
+    },
+    {
+      "articleId": "157jpu4",
+      "fingerprint": "b8qa14",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "15f7ek4",
@@ -257,6 +285,12 @@
       "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
+      "articleId": "1b35pfk",
+      "fingerprint": "sia63s",
+      "desenlace": "sin-afirmaciones",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "1b8xp5w",
       "fingerprint": "16ixve",
       "desenlace": "sin-afirmaciones",
@@ -267,6 +301,12 @@
       "fingerprint": "1cgbsla",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-10-19T08:28:17.385Z"
+    },
+    {
+      "articleId": "1bhv8r9",
+      "fingerprint": "1nhbz3v",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "1br15ao",
@@ -335,6 +375,12 @@
       "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
+      "articleId": "1fkonh8",
+      "fingerprint": "130vs4s",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "1g1feij",
       "fingerprint": "1s5y8j8",
       "desenlace": "llm-no-disponible",
@@ -389,6 +435,12 @@
       "procesadoEl": "2026-11-09T09:31:44.266Z"
     },
     {
+      "articleId": "1hvrx1c",
+      "fingerprint": "1wcq2jn",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "1hz8q7k",
       "fingerprint": "n35rog",
       "desenlace": "descartado-en-triaje",
@@ -405,6 +457,12 @@
       "fingerprint": "1hto5xc",
       "desenlace": "extraido",
       "procesadoEl": "2026-10-19T08:28:17.385Z"
+    },
+    {
+      "articleId": "1iejhmo",
+      "fingerprint": "1qtmo7o",
+      "desenlace": "llm-no-disponible",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "1j0h5rc",
@@ -459,6 +517,12 @@
       "fingerprint": "et7lsi",
       "desenlace": "sin-afirmaciones",
       "procesadoEl": "2026-10-26T09:27:06.953Z"
+    },
+    {
+      "articleId": "1lesywa",
+      "fingerprint": "17c91o9",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "1ljaipo",
@@ -519,6 +583,12 @@
       "fingerprint": "yy5ycg",
       "desenlace": "sin-afirmaciones",
       "procesadoEl": "2026-11-23T09:28:05.459Z"
+    },
+    {
+      "articleId": "1o7ufc",
+      "fingerprint": "1c217mk",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "1ota6hb",
@@ -653,6 +723,12 @@
       "procesadoEl": "2026-11-30T09:15:38.274Z"
     },
     {
+      "articleId": "1xncdaw",
+      "fingerprint": "1c9mcu0",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "1y0t4r4",
       "fingerprint": "r18xie",
       "desenlace": "llm-no-disponible",
@@ -687,6 +763,12 @@
       "fingerprint": "m6lwg4",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "31brec",
+      "fingerprint": "1kibbin",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "3da6js",
@@ -749,6 +831,12 @@
       "procesadoEl": "2026-11-02T09:21:51.958Z"
     },
     {
+      "articleId": "5c38v8",
+      "fingerprint": "1e9axag",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "5iht08",
       "fingerprint": "eqsunl",
       "desenlace": "extraido",
@@ -773,6 +861,12 @@
       "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
+      "articleId": "6b200c",
+      "fingerprint": "1n0h4zc",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "6mxh64",
       "fingerprint": "v1pf50",
       "desenlace": "extraido",
@@ -789,6 +883,12 @@
       "fingerprint": "1ofwrd4",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-23T09:28:05.459Z"
+    },
+    {
+      "articleId": "7x2o0w",
+      "fingerprint": "vnxf6w",
+      "desenlace": "descartado-en-triaje",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "8hij1g",
@@ -849,6 +949,12 @@
       "fingerprint": "1pym6j4",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-09T09:31:44.266Z"
+    },
+    {
+      "articleId": "axbui0",
+      "fingerprint": "amgngk",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "b240d4",
@@ -935,6 +1041,12 @@
       "procesadoEl": "2026-10-26T09:27:06.953Z"
     },
     {
+      "articleId": "eqg78r",
+      "fingerprint": "zp4otw",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "es76b4",
       "fingerprint": "9gagp4",
       "desenlace": "llm-no-disponible",
@@ -957,6 +1069,12 @@
       "fingerprint": "1oq9rbg",
       "desenlace": "extraido",
       "procesadoEl": "2026-11-02T09:21:51.958Z"
+    },
+    {
+      "articleId": "graje4",
+      "fingerprint": "1uuww8v",
+      "desenlace": "sin-afirmaciones",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "gs6fd4",
@@ -1169,6 +1287,12 @@
       "procesadoEl": "2026-10-19T08:28:17.385Z"
     },
     {
+      "articleId": "rgw4aj",
+      "fingerprint": "1ww4svo",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "rn4ct8",
       "fingerprint": "10b978",
       "desenlace": "extraido",
@@ -1199,10 +1323,22 @@
       "procesadoEl": "2026-12-07T09:27:28.352Z"
     },
     {
+      "articleId": "tcrgno",
+      "fingerprint": "1n9393k",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "tv7wn4",
       "fingerprint": "q1oww8",
       "desenlace": "llm-no-disponible",
       "procesadoEl": "2026-11-30T09:15:38.274Z"
+    },
+    {
+      "articleId": "u01ww7",
+      "fingerprint": "or5ud1",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "uacj7g",
@@ -1241,6 +1377,12 @@
       "procesadoEl": "2026-10-19T08:28:17.385Z"
     },
     {
+      "articleId": "w2pys7",
+      "fingerprint": "1b8filc",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
+    },
+    {
       "articleId": "w85btc",
       "fingerprint": "10ybkig",
       "desenlace": "extraido",
@@ -1251,6 +1393,12 @@
       "fingerprint": "da7jwk",
       "desenlace": "descartado-en-triaje",
       "procesadoEl": "2026-11-09T09:31:44.266Z"
+    },
+    {
+      "articleId": "xb6blc",
+      "fingerprint": "xeemar",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "xcbiyc",
@@ -1269,6 +1417,12 @@
       "fingerprint": "1ioq0m0",
       "desenlace": "extraido",
       "procesadoEl": "2026-12-07T09:27:28.352Z"
+    },
+    {
+      "articleId": "ya3mha",
+      "fingerprint": "of4ucg",
+      "desenlace": "extraido",
+      "procesadoEl": "2026-12-14T09:31:26.828Z"
     },
     {
       "articleId": "ycmko0",
@@ -7131,6 +7285,564 @@
       },
       "confidence": 0.5,
       "reasoning": "Es una afirmación factual y temporal (hora, estado del cauce) atribuida a la policía municipal que podría contrastarse con registros o partes policiales, aunque solo se dispone del titular, sin cuerpo del artículo.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "axbui0-0-num",
+      "articleId": "axbui0",
+      "articleFingerprint": "amgngk",
+      "articleSource": "Valencia Plaza",
+      "articleSourceHost": "valenciaplaza.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQdFBGdnpyNFFEWEtoSXgyYl9nUVdJOC0xV3JFb1I0ci1tQVFqdloxNG1WblJRM25OY2VqRmlEd2FRNzJzN21UWHFYdGM4UC1XTVRVX2lYUXZ6clF6MG9jdlo2TnNUY19helpzX3g2RjJIY2ZFQWM1Mk52OUdIdGxNcXVMMklSdW1kOHN4MFAzSzczS3k0ZjZ5TnpPbGhKT1VXT3VhaFFMWWt6THRnemdVNU10OG9xUTllX3lrODRic1hfQW81MXF1YmVlNmRxd0FjZDc4MGJVckJmMlNUNXhRaEtFQ0dWMC1l?oc=5",
+      "articleDate": "2026-12-11T13:21:07.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "se convertirá en un parque inundable de 50.000 metros cuadrados",
+      "context": "La zona de Pacadar en Riba-roja se convertirá en un parque inundable de 50.000 metros cuadrados",
+      "topic": "medio-ambiente",
+      "entities": {
+        "count": 50000,
+        "countUnit": "metros cuadrados",
+        "referencedEntity": "zona de Pacadar"
+      },
+      "confidence": 0.5,
+      "reasoning": "El titular aporta una cifra concreta de superficie (50.000 m²) para el futuro parque, un dato verificable frente a documentación municipal u oficial del proyecto, aunque no se dispone del cuerpo del artículo para contextualizarlo.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "146tls4-0-pro",
+      "articleId": "146tls4",
+      "articleFingerprint": "1m82vs",
+      "articleSource": "Levante-EMV",
+      "articleSourceHost": "levante-emv.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNSVFSd18wX0FDQWNwX2Y5TXU0M1BGcW8zWEtHQmo2ektHT01iQTlqbnY3UktOTXZoNWlhQ1EzcXhVMTN6cVNMWlhnQkcxOHFkT0hqV2NZYlZUQXEwMlFWUEZHZVdRTXFRVUx3cW5BQlhCdElOSmdLYTFWNzhsLVRLWDhUdUNDS0w1RHRGN25uQUNxTEtYNFFWc0RtX0t4OG0zQ200alNBcno2MnFJMHNoclpsRFotblZCVWxLREJoMWpHWklRaFEtV1B4alIwbXdJNWZOcUV3RzhBMktlLVBYbnhBNHhWSlVtQktOTzFmVmZMd9IB9wFBVV95cUxNRzNlV2h3b0JLXy02Z2hjZ3hSaHpUMTNLTV9jVjZCX2dJcjFzaHdPV21ack4wdDhlTE42Rk5hM295NjN5TEdCR3laTW1ra3hvcGctVGI0Uk54cC1GcWJVVHp2Y0VCVVV6elg1V2V6bjhmcTVNMUJ6MjEya0RMLUp1VDJ6cnkwMVlTM1U5Tld0UUI4OUdUSlhIVEhEQlJ0dnVHdzUyM3p1VlRibVphSkhxTnlEM3REbWE5c0ViQkNudmxDMnRTOUI4WFZ4bWgwd0drcEt3cllLRU1hR2pNNXNIVjhXVEt4d2FFUi1oc1pnZmh0Z3NWejRJ?oc=5",
+      "articleDate": "2026-12-11T12:52:38.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "promesa",
+      "attributedSource": "outlet",
+      "verbatim": "Riba-roja transformará los terrenos de Pacadar en un gran parque de 50.000 metros cuadrados para frenar inundaciones",
+      "context": "Titular del artículo de Levante-EMV (11/12/2026): \"Riba-roja transformará los terrenos de Pacadar en un gran parque de 50.000 metros cuadrados para frenar inundaciones\". No se dispone del cuerpo del artículo, solo del titular.",
+      "topic": "urbanismo",
+      "entities": {
+        "count": 50000,
+        "countUnit": "metros cuadrados",
+        "referencedEntity": "Pacadar"
+      },
+      "confidence": 0.5,
+      "reasoning": "El titular anuncia una actuación municipal futura con una superficie concreta y verificable, aunque solo se dispone del titular y no del cuerpo del artículo para contextualizarla.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "rgw4aj-0-pro",
+      "articleId": "rgw4aj",
+      "articleFingerprint": "1ww4svo",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/la-transformaci%C3%B3n-de-pacadar-recuperar%C3%A1-50.000-m%C2%B2-de-%C3%A1rea-p%C3%BAblica-polivalente-en-el-coraz%C3%B3n-de-riba-roja",
+      "articleDate": "2026-12-11T12:29:06.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "promesa",
+      "attributedSource": "municipal",
+      "verbatim": "La transformación de Pacadar recuperará 50.000 m² de área pública polivalente en el corazón de Riba-roja",
+      "context": "Titular del artículo publicado por el Ayuntamiento de Riba-roja de Túria (11/12/2026) sobre el proyecto de transformación del antiguo complejo Pacadar.",
+      "topic": "urbanismo",
+      "entities": {
+        "count": 50000,
+        "countUnit": "m²",
+        "referencedEntity": "Pacadar"
+      },
+      "confidence": 0.55,
+      "reasoning": "Es una cifra concreta y futura (50.000 m² de área pública) atribuible al Ayuntamiento, verificable cuando se complete el proyecto.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "u01ww7-0-num",
+      "articleId": "u01ww7",
+      "articleFingerprint": "or5ud1",
+      "articleSource": "boletinbien.com",
+      "articleSourceHost": "boletinbien.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaHoxSUxFVWlFSEp3NVVZZV9kU2NGUHRoZVQyZVhxQTJ6VDFJdUtNRHdyY2RscEhTYmZYT1BIYmFYLVVXcXpnWDB3ZWk5dzkwb2YtcmNZVWFmd25tdnNSa0dUZnhUVFdOcDMzcVBzX2RQXzlueVlNQXVvWGNFQzdIcjNpcTh4MS1TUkFmeGp0ekplUmJTdnA3bW1UbjN2NGtKZTRORFF3?oc=5",
+      "articleDate": "2026-12-11T10:23:05.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "Ocho concejales de Riba-roja ofician las bodas de diciembre",
+      "context": "Titular del artículo publicado en boletinbien.com (11/12/2026): \"Ocho concejales de Riba-roja ofician las bodas de diciembre\". No se dispone del cuerpo del artículo, solo del titular.",
+      "topic": "other",
+      "entities": {
+        "count": 8,
+        "countUnit": "concejales",
+        "referencedEntity": "Ayuntamiento de Riba-roja de Túria"
+      },
+      "confidence": 0.3,
+      "reasoning": "El número de concejales que oficiaron bodas en diciembre es un dato verificable contra registros municipales, pero solo se dispone del titular sin el cuerpo del artículo que lo sustente.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "xb6blc-0-dat",
+      "articleId": "xb6blc",
+      "articleFingerprint": "xeemar",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-del-personal-docente-de-administraci%C3%B3n-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:17:38.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "Dichos certificados se impartirán en el marco del programa mixto de Empleo-Formación Talento Joven Garantía Juvenil, denominado TALENT JOVE RIBACTIVA, expediente FOTAV/2026/17/46, promovido por el Ayuntamiento de Riba-roja de Túria.",
+      "context": "...de la familia profesional de Administración y Gestión: ADGG0408... ADGG0208... Dichos certificados se impartirán en el marco del programa mixto de Empleo-Formación Talento Joven Garantía Juvenil, denominado TALENT JOVE RIBACTIVA, expediente FOTAV/2026/17/46, promovido por el Ayuntamiento de Riba-roja de Túria.",
+      "topic": "empleo",
+      "entities": {
+        "referencedEntity": "TALENT JOVE RIBACTIVA (FOTAV/2026/17/46)"
+      },
+      "confidence": 0.6,
+      "reasoning": "Identifica el programa, su expediente administrativo y el organismo promotor, dato contrastable con el registro oficial FOTAV/2026/17/46, pero el fragmento supera 200 caracteres.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "xb6blc-1-dat",
+      "articleId": "xb6blc",
+      "articleFingerprint": "xeemar",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-del-personal-docente-de-administraci%C3%B3n-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:17:38.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "ADGG0408: Operaciones auxiliares de servicios administrativos y generales.ADGG0208: Actividades administrativas en la relación con el cliente.",
+      "context": "...en el procedimiento de selección del personal docente para la impartición de los siguientes certificados de profesionalidad de la familia profesional de Administración y Gestión: ADGG0408: Operaciones auxiliares de servicios administrativos y generales.ADGG0208: Actividades administrativas en la relación con el cliente.",
+      "topic": "educacion",
+      "entities": {
+        "count": 2,
+        "countUnit": "certificados de profesionalidad",
+        "referencedEntity": "ADGG0408, ADGG0208"
+      },
+      "confidence": 0.85,
+      "reasoning": "Son códigos oficiales de certificados de profesionalidad verificables contra el catálogo nacional de cualificaciones.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "xb6blc-2-num",
+      "articleId": "xb6blc",
+      "articleFingerprint": "xeemar",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-del-personal-docente-de-administraci%C3%B3n-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:17:38.000Z",
+      "segmentIndex": 2,
+      "segmentKind": "body",
+      "type": "afirmacion_numerica",
+      "attributedSource": "municipal",
+      "verbatim": "se concede un plazo de 2 días hábiles para formular alegaciones, a contar desde el día siguiente al de la publicación de este anuncio",
+      "context": "Respecto de esta última candidatura, se concede un plazo de 2 días hábiles para formular alegaciones, a contar desde el día siguiente al de la publicación de este anuncio. Las alegaciones podrán presentarse preferentemente por medios electrónicos a través de la sede electrónica del Ayuntamiento.",
+      "topic": "transparencia",
+      "entities": {
+        "count": 2,
+        "countUnit": "días hábiles",
+        "referencedEntity": "candidatura adicional"
+      },
+      "confidence": 0.9,
+      "reasoning": "Es una cifra de plazo administrativo verificable frente a la normativa y el propio expediente de selección.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "eqg78r-0-dat",
+      "articleId": "eqg78r",
+      "articleFingerprint": "zp4otw",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:06:19.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "La fecha prevista de inicio del programa y de contratación del alumnado-trabajador seleccionado es el 1 de enero de 2027.",
+      "context": "Se informa a las personas seleccionadas de que serán contactadas telefónicamente... La fecha prevista de inicio del programa y de contratación del alumnado-trabajador seleccionado es el 1 de enero de 2027.",
+      "topic": "empleo",
+      "entities": {
+        "date": "2027-01-01",
+        "referencedEntity": "programa Talent Jove Ribactiva"
+      },
+      "confidence": 0.9,
+      "reasoning": "Es una fecha concreta de inicio de contratación que puede verificarse comprobando si el programa efectivamente arrancó esa fecha.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "eqg78r-1-dat",
+      "articleId": "eqg78r",
+      "articleFingerprint": "zp4otw",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:06:19.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "ADGG0408: Operaciones auxiliares de servicios administrativos y generales.",
+      "context": "El proyecto comprende los siguientes certificados de profesionalidad de la familia profesional de Administración y Gestión: ADGG0408: Operaciones auxiliares de servicios administrativos y generales.ADGG0208: Actividades administrativas en la relación con el cliente.",
+      "topic": "empleo",
+      "entities": {
+        "referencedEntity": "ADGG0408"
+      },
+      "confidence": 0.85,
+      "reasoning": "Cita un código oficial de certificado de profesionalidad verificable en el catálogo público del SEPE.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "eqg78r-2-dat",
+      "articleId": "eqg78r",
+      "articleFingerprint": "zp4otw",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:06:19.000Z",
+      "segmentIndex": 2,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "ADGG0208: Actividades administrativas en la relación con el cliente.",
+      "context": "El proyecto comprende los siguientes certificados de profesionalidad de la familia profesional de Administración y Gestión: ADGG0408: Operaciones auxiliares de servicios administrativos y generales.ADGG0208: Actividades administrativas en la relación con el cliente.",
+      "topic": "empleo",
+      "entities": {
+        "referencedEntity": "ADGG0208"
+      },
+      "confidence": 0.85,
+      "reasoning": "Cita un segundo código oficial de certificado de profesionalidad verificable en el catálogo público del SEPE.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "eqg78r-3-dat",
+      "articleId": "eqg78r",
+      "articleFingerprint": "zp4otw",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:06:19.000Z",
+      "segmentIndex": 3,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "expediente FOTAV/2026/17/46, promovido por el Ayuntamiento de Riba-roja de Túria",
+      "context": "Se hace pública el acta definitiva de la Comisión Mixta de Selección, en la que se recoge el resultado definitivo del proceso de selección de las personas participantes como alumnado-trabajador en el programa TALENT JOVE RIBACTIVA, expediente FOTAV/2026/17/46, promovido por el Ayuntamiento de Riba-roja de Túria.",
+      "topic": "empleo",
+      "entities": {
+        "referencedEntity": "FOTAV/2026/17/46"
+      },
+      "confidence": 0.8,
+      "reasoning": "Identifica un número de expediente administrativo verificable contra el registro municipal.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "eqg78r-4-dat",
+      "articleId": "eqg78r",
+      "articleFingerprint": "zp4otw",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-10T13:06:19.000Z",
+      "segmentIndex": 4,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "estar inscritas en el Sistema Nacional de Garantía Juvenil en el momento de su contratación",
+      "context": "Asimismo, se recuerda que las personas seleccionadas deberán reunir los requisitos exigidos para su participación en el programa y estar inscritas en el Sistema Nacional de Garantía Juvenil en el momento de su contratación.",
+      "topic": "empleo",
+      "entities": {
+        "referencedEntity": "Sistema Nacional de Garantía Juvenil"
+      },
+      "confidence": 0.8,
+      "reasoning": "Establece un requisito verificable de inscripción en un registro estatal como condición de contratación.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "tcrgno-0-pro",
+      "articleId": "tcrgno",
+      "articleFingerprint": "1n9393k",
+      "articleSource": "Valencia Plaza",
+      "articleSourceHost": "valenciaplaza.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
+      "articleDate": "2026-12-10T05:10:37.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "promesa",
+      "attributedSource": "outlet",
+      "verbatim": "Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana",
+      "context": "Titular: Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana con alquileres de entre 300 y 500 euros",
+      "topic": "vivienda",
+      "entities": {
+        "count": 40,
+        "countUnit": "viviendas de protección pública (VPP)",
+        "date": "2028",
+        "referencedEntity": "afectados de la Dana"
+      },
+      "confidence": 0.55,
+      "reasoning": "Compromiso de entrega de un número concreto de viviendas en una fecha determinada, contrastable con el calendario municipal real.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "tcrgno-1-num",
+      "articleId": "tcrgno",
+      "articleFingerprint": "1n9393k",
+      "articleSource": "Valencia Plaza",
+      "articleSourceHost": "valenciaplaza.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
+      "articleDate": "2026-12-10T05:10:37.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "con alquileres de entre 300 y 500 euros",
+      "context": "Titular: Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana con alquileres de entre 300 y 500 euros",
+      "topic": "vivienda",
+      "entities": {
+        "countUnit": "euros/mes",
+        "referencedEntity": "VPP Riba-roja"
+      },
+      "confidence": 0.5,
+      "reasoning": "Rango de precio de alquiler anunciado que podrá verificarse contra las cuantías finalmente adjudicadas.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1hvrx1c-0-pro",
+      "articleId": "1hvrx1c",
+      "articleFingerprint": "1wcq2jn",
+      "articleSource": "Periòdic del Camp de Túria",
+      "articleSourceHost": "infoturia.com",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87906-les-claus-de-les-40-noves-vpp-en-riba-roja-sentregaran-a-final-de-2027.html",
+      "articleDate": "2026-12-09T20:01:01.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "promesa",
+      "attributedSource": "outlet",
+      "verbatim": "Les claus de les 40 noves VPP en Riba-roja s'entregaran a final de 2027",
+      "context": "Titular del artículo publicado en Periòdic del Camp de Túria (09/12/2026): 'Les claus de les 40 noves VPP en Riba-roja s'entregaran a final de 2027'. No se dispone de cuerpo de artículo adicional.",
+      "topic": "vivienda",
+      "entities": {
+        "count": 40,
+        "countUnit": "viviendas VPP",
+        "date": "final de 2027",
+        "referencedEntity": "Riba-roja de Túria"
+      },
+      "confidence": 0.55,
+      "reasoning": "El titular formula un compromiso verificable con cifra (40 VPP) y fecha límite (finales de 2027) para la entrega de llaves.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "ya3mha-0-pro",
+      "articleId": "ya3mha",
+      "articleFingerprint": "of4ucg",
+      "articleSource": "València Extra",
+      "articleSourceHost": "valenciaextra.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
+      "articleDate": "2026-12-09T18:24:40.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "promesa",
+      "attributedSource": "unspecified",
+      "verbatim": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
+      "context": "Titular del artículo de València Extra (09/12/2026) que anuncia la futura disponibilidad de viviendas protegidas en alquiler destinadas a personas afectadas por la dana en el municipio de Riba-roja de Túria.",
+      "topic": "vivienda",
+      "entities": {
+        "count": 40,
+        "countUnit": "viviendas",
+        "referencedEntity": "afectados por la dana en Riba-roja de Túria"
+      },
+      "confidence": 0.55,
+      "reasoning": "Cifra aproximada de viviendas ('cerca de 40') y el plan en sí son verificables contra registros municipales futuros.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "ya3mha-1-num",
+      "articleId": "ya3mha",
+      "articleFingerprint": "of4ucg",
+      "articleSource": "València Extra",
+      "articleSourceHost": "valenciaextra.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
+      "articleDate": "2026-12-09T18:24:40.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "unspecified",
+      "verbatim": "por entre 300 y 500 euros al mes para afectados por la dana",
+      "context": "Titular del artículo de València Extra (09/12/2026): 'Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana'.",
+      "topic": "vivienda",
+      "entities": {
+        "countUnit": "euros/mes",
+        "referencedEntity": "viviendas protegidas en alquiler en Riba-roja de Túria"
+      },
+      "confidence": 0.6,
+      "reasoning": "Rango de precio mensual de alquiler citado en el titular, contrastable con la normativa o convenio de vivienda protegida que se publique.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1lesywa-0-dat",
+      "articleId": "1lesywa",
+      "articleFingerprint": "17c91o9",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/adjudicaci%C3%B3n-provisional-subvenciones-a-clubes-y-entidades-deportivas-a%C3%B1o-2026",
+      "articleDate": "2026-12-09T14:02:28.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "Anuncio de la adjudicació provisional de las subvenciones destinadas a clubes y entidades deportivas de Riba-roja de Túria año 2026 (temporada 25/26)",
+      "context": "Esports Adjudicación provisional subvenciones a clubes y entidades deportivas año 2026 Anuncio de la adjudicació provisional de las subvenciones destinadas a clubes y entidades deportivas de Riba-roja de Túria año 2026 (temporada 25/26) 09 de diciembre de 2026",
+      "topic": "other",
+      "entities": {
+        "date": "2026 (temporada 25/26)",
+        "referencedEntity": "clubes y entidades deportivas de Riba-roja de Túria"
+      },
+      "confidence": 0.85,
+      "reasoning": "Es un acto administrativo verificable: la publicación de la resolución provisional de subvenciones deportivas 2026 debe constar en el expediente municipal.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "1lesywa-1-dat",
+      "articleId": "1lesywa",
+      "articleFingerprint": "17c91o9",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/adjudicaci%C3%B3n-provisional-subvenciones-a-clubes-y-entidades-deportivas-a%C3%B1o-2026",
+      "articleDate": "2026-12-09T14:02:28.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "municipal",
+      "verbatim": "Fecha para entregar alegaciones: hasta día 23/12/26 incluido.",
+      "context": "09 de diciembre de 2026 Fecha para entregar alegaciones: hasta día 23/12/26 incluido. Anuncio adjudicación provisional clubes 2026",
+      "topic": "transparencia",
+      "entities": {
+        "date": "2026-12-23"
+      },
+      "confidence": 0.9,
+      "reasoning": "Es un plazo administrativo concreto y verificable contra el expediente de subvenciones publicado por el Ayuntamiento.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "w2pys7-0-num",
+      "articleId": "w2pys7",
+      "articleFingerprint": "1b8filc",
+      "articleSource": "Castelló Extra",
+      "articleSourceHost": "castelloextra.com",
+      "articleUrl": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNVE5teG9HYnlYbm45ZUlmY3VSMVZhbElvOGtPTmxNMWxpNkVTSEpNT1JtdEZxSWswOEVfZ0Q3ZnlFUEpLdHlLTGVsc1ZncG4tMk40cVV6eEUxd1QxVnh3NUZ4RU0zZTlWZzZuSExrWlNrM3lTZmZHQ2dQTkplTkN2NVhJb3QxanJQbWZud2VnZ0hzZXh3UFBDSFROV2t1NGJ2LW9iMUh6bEVFQU9ZWkZaOV94WEZ0R0I5ZVhsZzRkWWQ0Sm5mbUEtTm5JandrUDM0OWZNUTZ0ZGtWYTlXVkNMOTB0TTlWTjZtdGFpdjdB?oc=5",
+      "articleDate": "2026-12-09T13:30:04.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "La Generalitat ha iniciado el proceso para construir unas 40 viviendas protegidas en Riba-roja de Túria",
+      "context": "La Generalitat ha iniciado el proceso para construir unas 40 viviendas protegidas en Riba-roja de Túria",
+      "topic": "vivienda",
+      "entities": {
+        "count": 40,
+        "countUnit": "viviendas protegidas",
+        "referencedEntity": "Generalitat"
+      },
+      "confidence": 0.6,
+      "reasoning": "El titular afirma una cifra concreta de viviendas y una acción institucional iniciada por la Generalitat, verificable contra fuentes oficiales, aunque no se dispone del cuerpo del artículo para mayor contexto.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "13sy0tc-0-num",
+      "articleId": "13sy0tc",
+      "articleFingerprint": "1tb1wgo",
+      "articleSource": "Valencia News",
+      "articleSourceHost": "valencianews.es",
+      "articleUrl": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSlFyN0Q1X3RoTjRMZzN4SVRYSkhfQnMwYlk5ckxWNnRsY2I4U2FnNzJFbFBHbUJocTRRdThHS1FpUUlId1B0dmZhU184UHI3eUIwaDBYSjJFaDEzM2VyU3ZJMnZHN3Qxcl8xclptZWJKSFlkNlVKa2xsb3VQN0tkcTlkbw?oc=5",
+      "articleDate": "2026-12-09T13:21:02.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "title",
+      "type": "afirmacion_numerica",
+      "attributedSource": "outlet",
+      "verbatim": "Riba-roja tendrá 40 viviendas de alquiler asequible",
+      "context": "Titular del artículo publicado por Valencia News el 2026-12-09: 'Riba-roja tendrá 40 viviendas de alquiler asequible'. No se dispone de más texto del cuerpo de la noticia.",
+      "topic": "vivienda",
+      "entities": {
+        "count": 40,
+        "countUnit": "viviendas",
+        "referencedEntity": "Riba-roja de Túria"
+      },
+      "confidence": 0.55,
+      "reasoning": "El titular afirma una cifra concreta de viviendas que es verificable frente a registros o anuncios municipales, aunque no hay cuerpo de artículo que la corrobore.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "5c38v8-0-dat",
+      "articleId": "5c38v8",
+      "articleFingerprint": "1e9axag",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-correcci%C3%B3n-de-errores-del-acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-09T12:43:36.000Z",
+      "segmentIndex": 0,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "Se publica el acta de corrección de errores del acta provisional de baremación correspondiente al procedimiento de selección del alumnado-trabajador del programa TALENT JOVE RIBACTIVA.",
+      "context": "Se publica el acta de corrección de errores del acta provisional de baremación correspondiente al procedimiento de selección del alumnado-trabajador del programa TALENT JOVE RIBACTIVA. La corrección afecta a un error material detectado en el acta de fecha 3 de diciembre de 2026...",
+      "topic": "empleo",
+      "entities": {
+        "date": "2026-12-09",
+        "referencedEntity": "Talent Jove Ribactiva (FOTAV/2026/17/46)"
+      },
+      "confidence": 0.6,
+      "reasoning": "Afirma la publicación concreta de un acta administrativa identificable por expediente, verificable contra el tablón oficial.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "5c38v8-1-dat",
+      "articleId": "5c38v8",
+      "articleFingerprint": "1e9axag",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-correcci%C3%B3n-de-errores-del-acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-09T12:43:36.000Z",
+      "segmentIndex": 1,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "La corrección afecta a un error material detectado en el acta de fecha 3 de diciembre de 2026, relativo a la especialidad ADGG0408 OPERACIONES AUXILIARES DE SERVICIOS ADMINISTRATIVOS Y GENERALES + ADGG0208 ACTIVIDADES ADMINISTRATIVAS EN LA RELACIÓN CON EL CLIENTE.",
+      "context": "La corrección afecta a un error material detectado en el acta de fecha 3 de diciembre de 2026, relativo a la especialidad ADGG0408 OPERACIONES AUXILIARES DE SERVICIOS ADMINISTRATIVOS Y GENERALES + ADGG0208 ACTIVIDADES ADMINISTRATIVAS EN LA RELACIÓN CON EL CLIENTE.",
+      "topic": "empleo",
+      "entities": {
+        "date": "2026-12-03",
+        "referencedEntity": "ADGG0408 + ADGG0208"
+      },
+      "confidence": 0.5,
+      "reasoning": "Especifica el alcance exacto del error corregido y la especialidad formativa afectada, dato comprobable en el acta original; cita larga por lo que se limita la confianza.",
+      "requiresHumanApproval": true
+    },
+    {
+      "id": "5c38v8-2-dat",
+      "articleId": "5c38v8",
+      "articleFingerprint": "1e9axag",
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSourceHost": "ribarroja.es",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-correcci%C3%B3n-de-errores-del-acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleDate": "2026-12-09T12:43:36.000Z",
+      "segmentIndex": 2,
+      "segmentKind": "body",
+      "type": "dato_municipal",
+      "attributedSource": "outlet",
+      "verbatim": "Se mantienen los plazos para la presentación de alegaciones establecidos en el acta provisional de 3 de diciembre de 2026.",
+      "context": "La corrección afecta a un error material detectado en el acta de fecha 3 de diciembre de 2026... Se mantienen los plazos para la presentación de alegaciones establecidos en el acta provisional de 3 de diciembre de 2026.",
+      "topic": "empleo",
+      "entities": {
+        "date": "2026-12-03"
+      },
+      "confidence": 0.65,
+      "reasoning": "Afirma que no se alteran los plazos administrativos de alegaciones, dato verificable comparando ambas actas publicadas.",
       "requiresHumanApproval": true
     }
   ]

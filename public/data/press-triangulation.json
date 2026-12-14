@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T07:42:41.617Z",
+  "generatedAt": "2026-12-14T09:38:58.773Z",
   "clusters": [
     {
       "clusterId": "1hbe2sw",
@@ -47,7 +47,7 @@
         "verificado": 0,
         "parcial": 0,
         "contradicho": 0,
-        "sin-datos": 0,
+        "sin-datos": 2,
         "promesa-repetida": 0
       }
     },
@@ -102,8 +102,8 @@
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "312c9f52fb5c",
-    "press-claims-verified.json": "442acf726ab5",
+    "plenos-agendas.json": "d43b8b4acb8c",
+    "press-claims-verified.json": "a2be9390a90b",
     "press.json": "369f8d00b561",
     "promises.json": "ce6e93a36cd9"
   }
