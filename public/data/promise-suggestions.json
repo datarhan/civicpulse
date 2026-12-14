@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-13T19:39:01.532Z",
+  "generatedAt": "2026-12-14T21:41:50.897Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
   "counts": {
-    "total": 19,
+    "total": 20,
     "byProposedStatus": {
-      "documentada": 15,
+      "documentada": 16,
       "en-progreso": 4
     },
     "llmEvidence": 0
@@ -42,7 +42,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -72,7 +72,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -103,7 +103,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -111,7 +111,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -119,7 +119,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -138,7 +138,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -158,7 +158,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -222,7 +222,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -302,7 +302,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -369,7 +369,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -401,17 +401,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
-          "date": "2026-12-10",
-          "quote": "Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana con alquileres de entre 300 y 500 euros",
-          "kind": "press",
-          "publisher": "Valencia Plaza",
-          "matchedKeywords": [
-            "euro",
-            "entre"
-          ]
-        },
-        {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
           "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
@@ -432,10 +421,21 @@
             "euro",
             "local"
           ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/el-pleno-municipal-de-riba-roja-de-t%C3%BAria-felicita-al-alumnado-de-la-localidad-con-expedientes-acad%C3%A9micos-de-excelencia-durante-el-curso-2025-2026",
+          "date": "2026-11-19",
+          "quote": "El pleno municipal de Riba-roja de Túria felicita al alumnado de la localidad con expedientes académicos de excelencia durante el curso 2025-2026",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "2025",
+            "localidad"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -443,7 +443,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -517,7 +517,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -563,6 +563,21 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQcHZEQUFUMnBJcE5LaEdqUFhZeDJfdG1ETFVVVXNCd2czMTZla1NFV0hZNG15bkxSc3RITFI3NmxZNGk5SS1OZzZVekhqcWQ1bGcxaWpzLUI4cTRFaXQ1Z1lIV3BZYkkxRlRyVjktb3NfMjlURmFzN2E3NEhtTEJkTDhaMHY3YW9vVjJTeU1wS2poYmlxTXR0azBxYmZsMkREelhNSlJOa3BMQ0xWN3BMeDUya2licXN0YkxoenhhYmtPRXBySWxDUVlrdzJTbnRHTXhrNi16TUN3OE5raWdiRFQweUFGUzlHVWpNTDRB0gHzAUFVX3lxTFBvakJjWENicjNHZW9VLXBOMXFWM1FOVUJBWXRab0RyTndKc2NRM3hhRXBMNlN0RVg5aFJ6VGE5cVBaUjJuVjA1WjNfdEJpenUwUjdCQjI0STVkSjJHcWNSalphNVpGZDBGS3pLckZMZzlVOHo1NnR2LU9Cc01mN3ZDMV9uT3EyUHExdklmb1U5N21lZDVCUmFwcmYwRWFfUHVZS0J0QjlLUUxWSjJhdUVrVGdVdDZoWVpEemtjTDROYkRheVJGdDdXdUNyX0xERlJzM1pWOTJtbXRVenBxWmF1NlVyNVJ6cENxNWZzTGU5MGRxMA?oc=5",
+          "date": "2026-11-09",
+          "quote": "Riba-roja cede un solar para construir 40 viviendas protegidas con prioridad para los afectados por la dana que perdieron su casa",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "vivienda",
+            "prioridad",
+            "afectado",
+            "dana",
+            "perdieron",
+            "casa"
+          ]
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
           "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
@@ -570,17 +585,6 @@
           "publisher": "València Extra",
           "matchedKeywords": [
             "vivienda",
-            "afectado",
-            "dana"
-          ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
-          "date": "2026-12-10",
-          "quote": "Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana con alquileres de entre 300 y 500 euros",
-          "kind": "press",
-          "publisher": "Valencia Plaza",
-          "matchedKeywords": [
             "afectado",
             "dana"
           ]
@@ -598,7 +602,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -634,7 +638,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -665,7 +669,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -687,7 +691,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -707,10 +711,21 @@
             "municipio",
             "limitrof"
           ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOZThBWG1ZeG4yX3QwN05yQnItUUFySEZORjAzZUpLQWY0cmFod28ycEhyQXpoNmlnc3gwN29EYkdBVWdEcm4xaDYyejRzdnVWQnNHMmpMaHhWanpyU2NUYmFIUzlsMXJBbDhubW51MHZGd0FTekUzWVRhU09XS0tYTW1ydmZRV3A2UUo2Qi1RTlQwa1pRdUxNYUJJOE9aQ0hWWlNoeE1CaFVXTlUtWm5zcVlLb3dOQXJ2cTV6U2h2NW0wczRIOHlpeUoyZUE1QUhVdGVaSXBtU1FRTE45Tk53VFA4V3pKMVloZUJ0SkN6N2VOQ0JaLXJBcW1zOEFmVXk4cUE?oc=5",
+          "date": "2026-10-23",
+          "quote": "Riba-roja proyecta 30 kilómetros de vías ciclopeatonales para conectar el municipio y recuperar la senda del Túria",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "vias",
+            "municipio"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -732,7 +747,53 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-13T19:39:01.410Z"
+      "generatedAt": "2026-12-14T21:41:50.721Z"
+    },
+    {
+      "promiseId": "ac-psoe-1cj9pd7",
+      "proposedStatus": "documentada",
+      "confidence": 0.4,
+      "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQdFBGdnpyNFFEWEtoSXgyYl9nUVdJOC0xV3JFb1I0ci1tQVFqdloxNG1WblJRM25OY2VqRmlEd2FRNzJzN21UWHFYdGM4UC1XTVRVX2lYUXZ6clF6MG9jdlo2TnNUY19helpzX3g2RjJIY2ZFQWM1Mk52OUdIdGxNcXVMMklSdW1kOHN4MFAzSzczS3k0ZjZ5TnpPbGhKT1VXT3VhaFFMWWt6THRnemdVNU10OG9xUTllX3lrODRic1hfQW81MXF1YmVlNmRxd0FjZDc4MGJVckJmMlNUNXhRaEtFQ0dWMC1l?oc=5",
+          "date": "2026-12-11",
+          "quote": "La zona de Pacadar en Riba-roja se convertirá en un parque inundable de 50.000 metros cuadrados",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "pacadar",
+            "zona",
+            "metro",
+            "cuadrado"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNSVFSd18wX0FDQWNwX2Y5TXU0M1BGcW8zWEtHQmo2ektHT01iQTlqbnY3UktOTXZoNWlhQ1EzcXhVMTN6cVNMWlhnQkcxOHFkT0hqV2NZYlZUQXEwMlFWUEZHZVdRTXFRVUx3cW5BQlhCdElOSmdLYTFWNzhsLVRLWDhUdUNDS0w1RHRGN25uQUNxTEtYNFFWc0RtX0t4OG0zQ200alNBcno2MnFJMHNoclpsRFotblZCVWxLREJoMWpHWklRaFEtV1B4alIwbXdJNWZOcUV3RzhBMktlLVBYbnhBNHhWSlVtQktOTzFmVmZMd9IB9wFBVV95cUxNRzNlV2h3b0JLXy02Z2hjZ3hSaHpUMTNLTV9jVjZCX2dJcjFzaHdPV21ack4wdDhlTE42Rk5hM295NjN5TEdCR3laTW1ra3hvcGctVGI0Uk54cC1GcWJVVHp2Y0VCVVV6elg1V2V6bjhmcTVNMUJ6MjEya0RMLUp1VDJ6cnkwMVlTM1U5Tld0UUI4OUdUSlhIVEhEQlJ0dnVHdzUyM3p1VlRibVphSkhxTnlEM3REbWE5c0ViQkNudmxDMnRTOUI4WFZ4bWgwd0drcEt3cllLRU1hR2pNNXNIVjhXVEt4d2FFUi1oc1pnZmh0Z3NWejRJ?oc=5",
+          "date": "2026-12-11",
+          "quote": "Riba-roja transformará los terrenos de Pacadar en un gran parque de 50.000 metros cuadrados para frenar inundaciones",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "pacadar",
+            "metro",
+            "cuadrado"
+          ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/la-transformaci%C3%B3n-de-pacadar-recuperar%C3%A1-50.000-m%C2%B2-de-%C3%A1rea-p%C3%BAblica-polivalente-en-el-coraz%C3%B3n-de-riba-roja",
+          "date": "2026-12-11",
+          "quote": "La transformación de Pacadar recuperará 50.000 m² de área pública polivalente en el corazón de Riba-roja",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "transformacion",
+            "pacadar",
+            "corazon"
+          ]
+        }
+      ],
+      "requiresHumanApproval": true,
+      "generatedAt": "2026-12-14T21:41:50.721Z"
     }
   ],
   "llmEvidence": [],
