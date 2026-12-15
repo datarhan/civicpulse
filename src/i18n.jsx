@@ -243,7 +243,15 @@ export const CATALOGUE = {
       'Hemos localizado su anuncio, pero no la regla de su plazo de solicitudes.',
     'empleoPublico.plazo.sinLeer':
       'Hoy no hemos podido leer sus documentos, así que no damos su plazo.',
+    'empleoPublico.plazo.reabierto':
+      'No damos su plazo: el Ayuntamiento acordó reabrirlo, y no hemos calculado el nuevo.',
+    'empleoPublico.plazo.reabiertoDocumento': 'El documento que lo reabre',
     'empleoPublico.plazo.regla': 'La regla del boletín, literal',
+    'empleoPublico.bolsas.vigentes1':
+      'El Ayuntamiento publica en otra página las bolsas que da por vigentes, cada una con su fecha: ',
+    'empleoPublico.bolsas.vigentesEnlace': 'estado de las bolsas de trabajo vigentes',
+    'empleoPublico.bolsas.vigentes2':
+      '. Que una bolsa esté vigente no quiere decir que admita solicitudes.',
     'empleoPublico.tipo.oposicion': 'Plazas y puestos',
     'empleoPublico.tipo.bolsa': 'Bolsas de trabajo',
     'empleoPublico.tipo.estabilizacion': 'Estabilización',
@@ -4202,7 +4210,15 @@ export const CATALOGUE = {
       'Hem localitzat el seu anunci, però no la regla del seu termini de sol·licituds.',
     'empleoPublico.plazo.sinLeer':
       'Hui no hem pogut llegir els seus documents, així que no en donem el termini.',
+    'empleoPublico.plazo.reabierto':
+      'No en donem el termini: l’Ajuntament va acordar reobrir-lo, i no hem calculat el nou.',
+    'empleoPublico.plazo.reabiertoDocumento': 'El document que el reobri',
     'empleoPublico.plazo.regla': 'La regla del butlletí, literal',
+    'empleoPublico.bolsas.vigentes1':
+      'L’Ajuntament publica en una altra pàgina les borses que dona per vigents, cadascuna amb la seua data: ',
+    'empleoPublico.bolsas.vigentesEnlace': 'estat de les borses de treball vigents',
+    'empleoPublico.bolsas.vigentes2':
+      '. Que una borsa estiga vigent no vol dir que admeta sol·licituds.',
     'empleoPublico.tipo.oposicion': 'Places i llocs',
     'empleoPublico.tipo.bolsa': 'Borses de treball',
     'empleoPublico.tipo.estabilizacion': 'Estabilització',

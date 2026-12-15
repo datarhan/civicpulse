@@ -23,10 +23,13 @@ import {
   cuentaDelPlazo,
   exigeTechoSinRegla,
   casaPlazos,
+  leeReapertura,
+  prestaAnterior,
   MOTIVOS_SIN_PLAZO,
   SIN_LEER,
   type AnuncioBoe,
   type AnuncioBop,
+  type ProcesoParaCasar,
 } from '../src/scraper/plazo-solicitudes'
 import { FESTIVOS_DE_LA_SEDE } from '../src/scraper/queja-router'
 
@@ -430,5 +433,133 @@ describe('casar plazos con procesos (por número y fecha del BOP de las bases)',
       plazo: null,
       motivo: 'sin-regla',
     })
+  })
+})
+
+// «Resolución de la Alcaldía nº 1021/2026», texto del PDF que enlaza la página
+// del proceso (sin el bloque de firmas). Reabre el plazo de 18 plazas de
+// educación infantil: cualquier plazo contado desde el primer anuncio es falso.
+describe('un plazo reabierto no se da, ni el viejo ni el nuevo', () => {
+  const RESOLUCION = readFileSync(
+    join(FIX, 'ribarroja_resolucion-1021-2026_2026-03-17.txt'),
+    'utf8',
+  )
+  // Anuncio de rectificación de bases de Danza (expte. 6185/2023), literal.
+  const DANZA =
+    'Lo que se hace público para el general conocimiento de las personas interesadas, informando que se abre un nuevo plazo de presentación de solicitudes que será de 20 días hábiles, contados a partir del siguiente al de la publicación de este anuncio en el Boletín Oficial de la Provincia de Valencia.'
+  const reapertura = { url: 'https://www.ribarroja.es/r.pdf', literal: 'Disponer la reapertura' }
+  const unPlazo = (id: string): ProcesoParaCasar => ({
+    id,
+    citasBop: [],
+    anunciosBop: [
+      {
+        numero: 36,
+        fecha: '2026-02-23',
+        registro: '2026/01658',
+        url: 'https://bop.dival.es/x',
+        regla: { dias: 20, unidad: 'naturales', boletin: 'bop-valencia', literal: 'x' },
+      },
+    ],
+  })
+
+  it('la resolución 1021/2026 y el anuncio de Danza lo reabren', () => {
+    expect(leeReapertura(RESOLUCION)).toMatch(/reapertura del plazo de presentación de/)
+    expect(leeReapertura(DANZA)).toContain('se abre un nuevo plazo de presentación de solicitudes')
+  })
+
+  it('una palabra partida al final de la línea se lee igual', () => {
+    expect(
+      leeReapertura('Disponer la reaper-\ntura del plazo de presenta- \n ción de instancias.'),
+    ).toBe('Disponer la reapertura del plazo de presentación de instancias.')
+  })
+
+  // Frases inventadas: ningún documento leído las trae todavía.
+  it('otras redacciones que también lo reabren', () => {
+    for (const f of [
+      'Por Resolución de Alcaldía No 1021/2026 se dispone la reapertura del plazo de solicitudes.',
+      'Si no presentó la suya, ahora puede: se abre un nuevo plazo de presentación de solicitudes.',
+      'Se concede un nuevo plazo de veinte días hábiles para la presentación de instancias.',
+      'Se acuerda reabrir el plazo para presentar solicitudes.',
+      "S'obri un nou termini per a presentar sol·licituds.",
+    ])
+      expect(leeReapertura(f), f).not.toBeNull()
+  })
+
+  it('en valenciano (frases inventadas)', () => {
+    expect(
+      leeReapertura('Segon. Disposar la reobertura del termini de presentació de sol·licituds.'),
+    ).not.toBeNull()
+    expect(
+      leeReapertura("S'obri un nou termini de presentació d'instàncies de 20 dies hàbils."),
+    ).not.toBeNull()
+  })
+
+  it('otros plazos, una negación o una hipótesis no reabren nada', () => {
+    for (const f of [
+      'Se acuerda la apertura de un plazo de 5 días hábiles para la presentación de reclamaciones.',
+      'Se concederá un nuevo plazo de dos días para la formulación de alegaciones.',
+      'Se abre un nuevo plazo de presentación de alegaciones a las solicitudes excluidas.',
+      'La corrección no supone la reapertura del plazo de presentación de solicitudes.',
+      'Se corrigen las bases sin reapertura del plazo de presentación de instancias.',
+      'Desestimar la solicitud de reapertura del plazo de presentación de instancias.',
+      'El sindicato solicitó la reapertura del plazo de presentación de instancias, lo que se desestima.',
+      'Se informa sobre un nuevo plazo de presentación de solicitudes de ayudas.',
+      'Se abre un nuevo plazo de presentación de solicitudes de subsanación.',
+      'En caso de modificarse las bases, se procederá a la reapertura del plazo de presentación de solicitudes.',
+      'Esta publicación determinará la apertura del plazo de presentación de solicitudes, que será de veinte días naturales.',
+    ])
+      expect(leeReapertura(f), f).toBeNull()
+  })
+
+  it('con un solo plazo localizado y una reapertura: sin plazo, motivo «reabierto» y el documento', () => {
+    expect(casaPlazos([unPlazo('a')], []).get('a')!.plazo).not.toBeNull()
+    expect(casaPlazos([{ ...unPlazo('a'), reapertura }], []).get('a')).toEqual({
+      plazo: null,
+      motivo: 'reabierto',
+      reapertura,
+    })
+    expect(MOTIVOS_SIN_PLAZO).toContain('reabierto')
+  })
+
+  it('una página con varios plazos distintos sigue diciendo eso: no se sabe cuál se reabrió', () => {
+    const p = unPlazo('a')
+    p.anunciosBop.push({ ...p.anunciosBop[0], fecha: '2026-05-04', registro: '2026/05000' })
+    expect(casaPlazos([{ ...p, reapertura }], []).get('a')).toEqual({
+      plazo: null,
+      motivo: 'varios-plazos',
+    })
+  })
+
+  it('un día de lectura incompleta no presta el plazo viejo si ya se leyó la reapertura', () => {
+    const sinLeer = casaPlazos([{ ...unPlazo('a'), incompleto: true, reapertura }], []).get('a')!
+    const viejo = casaPlazos([unPlazo('a')], []).get('a')!.plazo!
+    expect(prestaAnterior(sinLeer, { plazo: viejo })).toEqual({
+      plazo: null,
+      motivo: 'reabierto',
+      reapertura,
+    })
+    // Sin reapertura leída, lo de ayer: plazo, motivo, y el documento si lo había.
+    const nada = { plazo: null, motivo: SIN_LEER }
+    expect(prestaAnterior(nada, { plazo: viejo })).toEqual({ plazo: viejo })
+    expect(prestaAnterior(nada, { plazo: null, motivo: 'reabierto', reapertura })).toEqual({
+      plazo: null,
+      motivo: 'reabierto',
+      reapertura,
+    })
+    expect(prestaAnterior(nada, { plazo: null, motivo: 'varios-plazos' })).toEqual({
+      plazo: null,
+      motivo: 'varios-plazos',
+    })
+    expect(prestaAnterior(sinLeer, { plazo: null, motivo: 'varios-plazos' })).toEqual({
+      plazo: null,
+      motivo: 'varios-plazos',
+    })
+    // Sin saber si ayer tenía uno o varios plazos, no se dice que se reabrió «el» plazo.
+    expect(prestaAnterior(sinLeer, undefined)).toEqual({ plazo: null, motivo: SIN_LEER })
+    expect(prestaAnterior(sinLeer, { plazo: null, motivo: SIN_LEER })).toEqual({
+      plazo: null,
+      motivo: SIN_LEER,
+    })
+    expect(prestaAnterior(nada, undefined)).toEqual({ plazo: null, motivo: SIN_LEER })
   })
 })

@@ -7,6 +7,13 @@ import { agruparProcesos, hoyEnLaSede } from '../lib/empleo-publico'
 import { useT } from '../i18n'
 import { rellena } from '../lib/formatters'
 
+/**
+ * La página municipal con el estado de las bolsas ya constituidas. Se enlaza y no
+ * se raspa: sus PDF pueden nombrar a los aspirantes.
+ */
+const BOLSAS_VIGENTES_URL =
+  'https://www.ribarroja.es/es/publicaciones_procesos_selectivos/estado_actualizado_bolsas_de_trabajo_vigentes'
+
 /** El título de cada grupo. Llamadas literales: el guard del catálogo las lee. */
 function tituloDeTipo(tipo, t) {
   if (tipo === 'oposicion') return t('empleoPublico.tipo.oposicion')
@@ -113,6 +120,28 @@ export default function EmpleoPublico() {
                   {g.procesos.length}
                 </span>
               </h3>
+              {g.tipo === 'bolsa' && (
+                <p
+                  data-bolsas-vigentes
+                  style={{
+                    margin: '6px 0 0',
+                    color: 'var(--ink70)',
+                    lineHeight: 1.55,
+                    maxWidth: '64ch',
+                  }}
+                >
+                  {t('empleoPublico.bolsas.vigentes1')}
+                  <a
+                    href={BOLSAS_VIGENTES_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'var(--civic)', textDecoration: 'underline' }}
+                  >
+                    {t('empleoPublico.bolsas.vigentesEnlace')}
+                  </a>
+                  {t('empleoPublico.bolsas.vigentes2')}
+                </p>
+              )}
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 10 }}>
                 {g.procesos.map((p) => (
                   <Card key={p.url} hover>
@@ -133,6 +162,7 @@ export default function EmpleoPublico() {
                     <PlazoSolicitudes
                       plazo={p.plazoSolicitudes ?? null}
                       motivo={p.motivoSinPlazo ?? null}
+                      reapertura={p.reapertura ?? null}
                       hoy={hoy}
                       de={p.url}
                     />

@@ -17,6 +17,9 @@
  * de los anuncios del BOE ya leídos vive en la propia instantánea (`boe`): el
  * sumario es diario y una ventana rodante olvidaría las convocatorias viejas.
  * La primera vez, o para rellenar un hueco: `-- --boe-desde AAAA-MM-DD`.
+ * Si un PDF de la página reabre el plazo, no se publica ninguno: motivo
+ * «reabierto» y el documento. Un día de lectura incompleta publica lo de ayer,
+ * salvo que hoy se haya leído la reapertura (`prestaAnterior`).
  *
  * Usage: npm run scrape:procesos-selectivos [-- --boe-desde 2022-10-01]
  */
@@ -44,15 +47,20 @@ import {
   enlacesPdf,
   esConvocatoriaEnElSumario,
   exigeTechoSinRegla,
+  leeReapertura,
   parseAnuncioBoe,
   parseAnuncioBop,
   textoDePagina,
+  prestaAnterior,
   MOTIVOS_SIN_PLAZO,
   SIN_LEER,
   type AnuncioBoe,
   type AnuncioBop,
   type CitaBop,
   type MotivoSinPlazo,
+  type PlazoAnterior,
+  type Reapertura,
+  type PlazoCasado,
   type PlazoSolicitudes,
   type ProcesoParaCasar,
 } from '../src/scraper/plazo-solicitudes'
@@ -72,6 +80,8 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 type ProcesoPublicado = ProcesoSelectivo & {
   plazoSolicitudes: PlazoSolicitudes | null
   motivoSinPlazo?: MotivoSinPlazo | typeof SIN_LEER
+  /** El documento que reabre el plazo, cuando el motivo es «reabierto». */
+  reapertura?: Reapertura
 }
 
 /** El registro de lo que ya se ha mirado en el BOE, que viaja en la instantánea. */
@@ -85,8 +95,7 @@ interface RegistroBoe {
 
 interface Anterior {
   titulos: Map<string, ProcesoSelectivo>
-  plazos: Map<string, PlazoSolicitudes | null>
-  motivos: Map<string, ProcesoPublicado['motivoSinPlazo']>
+  plazos: Map<string, PlazoAnterior>
   boe: RegistroBoe | null
   /** Había instantánea anterior con procesos. */
   existia: boolean
@@ -97,7 +106,6 @@ async function anterior(): Promise<Anterior> {
   const out: Anterior = {
     titulos: new Map(),
     plazos: new Map(),
-    motivos: new Map(),
     boe: null,
     existia: false,
   }
@@ -112,8 +120,12 @@ async function anterior(): Promise<Anterior> {
   for (const p of snap.procesos || []) {
     if (!p.url) continue
     if (p.tituloDe === 'pagina') out.titulos.set(p.url, p as ProcesoSelectivo)
-    if ('plazoSolicitudes' in p) out.plazos.set(p.url, p.plazoSolicitudes ?? null)
-    if (p.motivoSinPlazo) out.motivos.set(p.url, p.motivoSinPlazo)
+    if ('plazoSolicitudes' in p)
+      out.plazos.set(p.url, {
+        plazo: p.plazoSolicitudes ?? null,
+        motivo: p.motivoSinPlazo,
+        reapertura: p.reapertura,
+      })
   }
   if (snap.boe && Array.isArray(snap.boe.anuncios)) out.boe = snap.boe
   return out
@@ -257,6 +269,16 @@ async function recorreBoe(previo: RegistroBoe | null, hoy: string, habiaInstanta
   return { registro, cuenta }
 }
 
+function publica(p: ProcesoSelectivo, c: PlazoCasado): ProcesoPublicado {
+  if (c.plazo) return { ...p, plazoSolicitudes: c.plazo }
+  return {
+    ...p,
+    plazoSolicitudes: null,
+    motivoSinPlazo: c.motivo,
+    ...(c.motivo === 'reabierto' && c.reapertura && { reapertura: c.reapertura }),
+  }
+}
+
 async function main() {
   const html = await fetchProcesosHtml()
   if (!html) throw new Error('procesos-selectivos: list page fetch failed')
@@ -332,6 +354,7 @@ async function main() {
     let incompleto = false
     const citas: CitaBop[] = citasDelBop(textoDePagina(pagina.html))
     const anunciosBop: AnuncioBop[] = []
+    let reapertura: Reapertura | undefined
     for (const url of enlacesPdf(pagina.html)) {
       pdfs.enlazados++
       const r = await textoDePdf(url, CACHE)
@@ -343,6 +366,8 @@ async function main() {
       pdfs.leidos++
       if (r.deCache) pdfs.deCache++
       citas.push(...citasDelBop(r.texto))
+      const literal = leeReapertura(r.texto)
+      if (literal) reapertura ??= { url, literal }
       const bop = parseAnuncioBop(r.texto)
       if (bop) {
         anunciosBop.push(bop)
@@ -350,7 +375,7 @@ async function main() {
         citas.push({ numero: bop.numero, fecha: bop.fecha })
       }
     }
-    paraCasar.push({ id: p.url, citasBop: citas, anunciosBop, incompleto })
+    paraCasar.push({ id: p.url, citasBop: citas, anunciosBop, incompleto, reapertura })
   }
 
   const { registro: boe, cuenta: cuentaBoe } = await recorreBoe(previa.boe, hoy, previa.existia)
@@ -373,19 +398,17 @@ async function main() {
       // No se pudo leer todo lo que decide su plazo: lo de la instantánea
       // anterior, plazo o motivo, si lo había. Se cuenta aparte: no es «sin plazo».
       sinLeer++
-      const previo = previa.plazos.get(p.url) ?? null
-      if (previo) plazosReutilizados++
-      return previo
-        ? { ...p, plazoSolicitudes: previo }
-        : { ...p, plazoSolicitudes: null, motivoSinPlazo: previa.motivos.get(p.url) ?? SIN_LEER }
+      const prestado = prestaAnterior(c, previa.plazos.get(p.url))
+      if (prestado.plazo) plazosReutilizados++
+      return publica(p, prestado)
     }
     if (c.plazo) {
       conPlazo++
       if (c.plazo.hasta === null) sinCalendario++
-      return { ...p, plazoSolicitudes: c.plazo }
+      return publica(p, c)
     }
     sinPlazo[c.motivo as MotivoSinPlazo]++
-    return { ...p, plazoSolicitudes: null, motivoSinPlazo: c.motivo }
+    return publica(p, c)
   })
 
   await mkdir(dirname(OUT), { recursive: true })

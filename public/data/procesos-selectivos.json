@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:40:23.995Z",
+  "generatedAt": "2026-12-14T22:02:16.664Z",
   "source": "https://www.ribarroja.es/es/noticia/publicaciones-procesos-selectivos",
   "titulos": {
     "enteros": 8,
@@ -14,8 +14,9 @@
     "sinPlazo": {
       "sin-anuncio": 9,
       "sin-regla": 0,
-      "ambiguo": 2,
-      "varios-plazos": 1
+      "ambiguo": 1,
+      "varios-plazos": 1,
+      "reabierto": 1
     },
     "sinLeer": 0,
     "reutilizados": 0,
@@ -23,13 +24,13 @@
     "pdfs": {
       "enlazados": 92,
       "leidos": 92,
-      "deCache": 0,
+      "deCache": 92,
       "fallidos": []
     },
     "boe": {
       "pedidos": 4,
       "leidos": 3,
-      "deCache": 0,
+      "deCache": 2,
       "sinSumario": 1,
       "fallidos": 0,
       "nuevos": 0,
@@ -178,7 +179,11 @@
       "url": "https://www.ribarroja.es/es/noticia/proceso-selectivo-promoci%C3%B3n-interna-restringida-18-plazas-t%C3%A9cnico/a-superior-educaci%C3%B3n-infantil",
       "tituloDe": "pagina",
       "plazoSolicitudes": null,
-      "motivoSinPlazo": "ambiguo"
+      "motivoSinPlazo": "reabierto",
+      "reapertura": {
+        "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/20260409%20Reso%20rectif%20bases%20promoc%20intern%20restr%20tec%20sup%20educ%20inf.pdf",
+        "literal": "Disponer la reapertura del plazo de presentación de instancias, que será de veinte (20) días naturales, contados a partir del día siguiente al de la publicación del correspondiente anuncio de rectificación en el Boletín Oficial de la Provincia de Valencia."
+      }
     },
     {
       "id": "proceso-selectivo-bolsa-de-ingeniero-t%C3%A9cnico",
