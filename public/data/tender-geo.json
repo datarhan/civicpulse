@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T21:42:03.334Z",
+  "generatedAt": "2026-12-16T01:02:21.069Z",
   "source": {
-    "tenders": "2026-12-14T21:28:04.292Z",
+    "tenders": "2026-12-16T00:41:01.118Z",
     "geo": "2026-12-13T19:28:19.108Z"
   },
   "universe": {
@@ -3598,6 +3598,6 @@
     "geo.json": "6e97e0e56422",
     "place-overrides.json": "5878849f1684",
     "streets.json": "3329eaa06a3d",
-    "tenders.json": "18a478f7c68d"
+    "tenders.json": "2b25bc88d112"
   }
 }

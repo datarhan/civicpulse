@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:58:46.961Z",
+  "generatedAt": "2026-12-16T01:02:22.494Z",
   "windowDays": 14,
   "items": [
     {
@@ -15,27 +15,20 @@
       "label": "Nueva campaña de bonos de comercio local: 2.000 bonos de 50€ por 100€",
       "date": "2026-12-04",
       "keyword": ""
-    },
-    {
-      "kind": "promise",
-      "refId": "ac-psoe-1qvklf9",
-      "label": "Destino de 3,3 millones del remanente de 2025 a cancelar préstamos bancarios",
-      "date": "2026-12-01",
-      "keyword": ""
     }
   ],
   "covered": [],
   "stats": {
     "plenoItemsUncovered": 0,
-    "promisesUncovered": 3,
-    "candidatesExamined": 3,
+    "promisesUncovered": 2,
+    "candidatesExamined": 2,
     "tramitesExcluidos": 0,
-    "titularesConsiderados": 27
+    "titularesConsiderados": 28
   },
   "builtFrom": {
-    "plenos-agendas.json": "01de95e1bee4",
+    "plenos-agendas.json": "4d83d6bed675",
     "press-claims-verified.json": "a2be9390a90b",
-    "press.json": "40dc502d2ed4",
+    "press.json": "32ce3acfcecf",
     "promises.json": "ce6e93a36cd9"
   }
 }

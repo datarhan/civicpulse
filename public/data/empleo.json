@@ -1,23 +1,162 @@
 {
-  "generatedAt": "2026-12-14T21:36:21.658Z",
+  "generatedAt": "2026-12-16T00:52:50.657Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
     "listEndpoint": "https://ribaocupacio.portalemp.com/ofertas.html?acc=tableData"
   },
   "stats": {
-    "total": 46,
-    "openTotal": 46,
-    "inRibaRoja": 34,
-    "closingSoon": 14,
-    "withDetail": 46,
+    "total": 45,
+    "openTotal": 45,
+    "inRibaRoja": 32,
+    "closingSoon": 18,
+    "withDetail": 45,
     "byMonth": {
-      "2026-12": 7,
+      "2026-12": 9,
       "2026-11": 17,
-      "2026-10": 22
+      "2026-10": 19
     }
   },
   "items": [
+    {
+      "id": "2556",
+      "fo": 2556,
+      "codigo": "2026/00256",
+      "titulo": "Ayudante de camarero",
+      "publishedAt": "2026-12-15",
+      "deadline": "2027-02-15",
+      "location": "Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2556",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00256"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Ayudante de camarero"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Parcial"
+          },
+          {
+            "label": "Horario",
+            "value": "Jueves viernes y sábados 19:00 a 00:00 horas, domingos 9:30 a 14:00 horas"
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio"
+          },
+          {
+            "label": "Funciones",
+            "value": "Atención al público, limpieza y organización del puesto de trabajo"
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "1",
+        "jornada": "Parcial",
+        "horario": "Jueves viernes y sábados 19:00 a 00:00 horas, domingos 9:30 a 14:00 horas",
+        "salario": "Según convenio",
+        "funciones": "Atención al público, limpieza y organización del puesto de trabajo",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2153",
+      "fo": 2153,
+      "codigo": "2025/00184",
+      "titulo": "Vigilante seguridad con Tip Valencia",
+      "publishedAt": "2026-12-15",
+      "deadline": "2027-02-15",
+      "location": "Riba- roja , Quart y zonas limítrofes Valencia (Valencia)",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2153",
+      "inRibaRoja": false,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2025/00184"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Vigilante seguridad con Tip Valencia"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "5"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Riba- roja , Quart y zonas limítrofes, Municipio: Valencia, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa Turnos: Turno rotativo, Festivos"
+          },
+          {
+            "label": "Horario",
+            "value": "turnos indistintos"
+          },
+          {
+            "label": "Salario",
+            "value": "SEGUN CONVENIO"
+          },
+          {
+            "label": "Funciones",
+            "value": "Control de accesos, proteger y vigilar bienes e inmuebles"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          },
+          {
+            "label": "Habilidades",
+            "value": "No se requiere experiencia se requiere tener el curso de TIP"
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "5",
+        "jornada": "Completa Turnos: Turno rotativo, Festivos",
+        "horario": "turnos indistintos",
+        "salario": "SEGUN CONVENIO",
+        "funciones": "Control de accesos, proteger y vigilar bienes e inmuebles",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
     {
       "id": "2588",
       "fo": 2588,
@@ -2150,71 +2289,6 @@
       }
     },
     {
-      "id": "2556",
-      "fo": 2556,
-      "codigo": "2026/00256",
-      "titulo": "Ayudante de camarero",
-      "publishedAt": "2026-10-30",
-      "deadline": "2026-12-30",
-      "location": "Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2556",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00256"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Ayudante de camarero"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Parcial"
-          },
-          {
-            "label": "Horario",
-            "value": "Jueves viernes y sábados 19:00 a 00:00 horas, domingos 9:30 a 14:00 horas"
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "Atención al público, limpieza y organización del puesto de trabajo"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "1",
-        "jornada": "Parcial",
-        "horario": "Jueves viernes y sábados 19:00 a 00:00 horas, domingos 9:30 a 14:00 horas",
-        "salario": "Según convenio",
-        "funciones": "Atención al público, limpieza y organización del puesto de trabajo",
-        "ocupaciones": []
-      }
-    },
-    {
       "id": "2559",
       "fo": 2559,
       "codigo": "2026/00255",
@@ -2554,160 +2628,6 @@
         "horario": "De 14:00 a 22:30 horas. Dos días libres consecutivos: martes y miércoles",
         "salario": "1.500€/mes",
         "funciones": "Manejo de freidora y plancha, entre otras.",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2554",
-      "fo": 2554,
-      "codigo": "2026/00253",
-      "titulo": "Operario/a para control de calidad en obras de construcción",
-      "publishedAt": "2026-10-28",
-      "deadline": "2026-12-28",
-      "location": "C/ Pedrapiquers, s/n-Pol. Ind. Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2554",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00253"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Operario/a para control de calidad en obras de construcción"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Requisitos:"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "C/ Pedrapiquers, s/n-Pol. Ind., Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "Jornada de lunes a viernes de 08:00h. a 18:00h."
-          },
-          {
-            "label": "Horario",
-            "value": "Jornada de lunes a viernes de 08:00h. a 18:00h."
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio + variable"
-          },
-          {
-            "label": "Funciones",
-            "value": "La persona seleccionada tendrá como misión realizar el control de calidad en obra acudiendo con la furgoneta de empresa, siguiendo la ruta marcada por el responsable, realizando las siguientes funciones: - Realización de ensayos de materiales en obra según normativa. - Toma de muestras. - Registro de datos de las muestras recogidas. - Recogida de muestras de materiales de obra (hormigón, morteros, aceros, ladrillos, suelos, zahorras, etc.). - Categorización de las muestras obtenidas. - Transporte de muestras recogidas al laboratorio para su posterior análisis. - Mantenimiento básico de equipos y vehículos. - Apoyo en el laboratorio descargando, cargando y desmoldando probetas. Orden y limpieza."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "numPuestos": "1",
-        "observaciones": "Requisitos:",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "Jornada de lunes a viernes de 08:00h. a 18:00h.",
-        "salario": "Según convenio + variable",
-        "funciones": "La persona seleccionada tendrá como misión realizar el control de calidad en obra acudiendo con la furgoneta de empresa, siguiendo la ruta marcada por el responsable, realizando las siguientes funciones: - Realización de ensayos de materiales en obra según normativa. - Toma de muestras. - Registro de datos de las muestras recogidas. - Recogida de muestras de materiales de obra (hormigón, morteros, aceros, ladrillos, suelos, zahorras, etc.). - Categorización de las muestras obtenidas. - Transporte de muestras recogidas al laboratorio para su posterior análisis. - Mantenimiento básico de equipos y vehículos. - Apoyo en el laboratorio descargando, cargando y desmoldando probetas. Orden y limpieza.",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2555",
-      "fo": 2555,
-      "codigo": "2026/00252",
-      "titulo": "Operario/a para control de calidad en obras de construcción (climatización, electricidad, fontanería)",
-      "publishedAt": "2026-10-28",
-      "deadline": "2026-12-28",
-      "location": "C/ Pedrapiquers, s/n-Pol. Ind. \"El Oliveral\" 46190 Ribarroja del Turia (Valencia) Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2555",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00252"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Operario/a para control de calidad en obras de construcción (climatización, electricidad, fontanería)"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Requisitos:"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "C/ Pedrapiquers, s/n-Pol. Ind. \"El Oliveral\" 46190 Ribarroja del Turia (Valencia), Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "Jornada de lunes a viernes de 08:00h. a 18:00h."
-          },
-          {
-            "label": "Horario",
-            "value": "Jornada de lunes a viernes de 08:00h. a 18:00h."
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio + variable"
-          },
-          {
-            "label": "Funciones",
-            "value": "La persona seleccionada tendrá como misión realizar el control de calidad en obra acudiendo con la furgoneta de empresa, siguiendo la ruta marcada por el responsable, realizando las siguientes funciones: - Realización de ensayos en obra según normativa. - Pruebas de estanqueidad en cubiertas y ventanas para comprobar filtraciones, pruebas de fontanería, saneamiento, baja tensión, PCI, ACS, climatización, Blower Door - Registro de datos de los ensayos realizados. - Mantenimiento básico de equipos y vehículos. - Apoyo en oficina técnica. - Realización de informes. - Apoyo en el laboratorio. Orden y limpieza."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "numPuestos": "1",
-        "observaciones": "Requisitos:",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "Jornada de lunes a viernes de 08:00h. a 18:00h.",
-        "salario": "Según convenio + variable",
-        "funciones": "La persona seleccionada tendrá como misión realizar el control de calidad en obra acudiendo con la furgoneta de empresa, siguiendo la ruta marcada por el responsable, realizando las siguientes funciones: - Realización de ensayos en obra según normativa. - Pruebas de estanqueidad en cubiertas y ventanas para comprobar filtraciones, pruebas de fontanería, saneamiento, baja tensión, PCI, ACS, climatización, Blower Door - Registro de datos de los ensayos realizados. - Mantenimiento básico de equipos y vehículos. - Apoyo en oficina técnica. - Realización de informes. - Apoyo en el laboratorio. Orden y limpieza.",
         "vehiculo": "Sí",
         "ocupaciones": []
       }
