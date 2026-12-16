@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T21:32:34.266Z",
+  "generatedAt": "2026-12-16T15:40:52.810Z",
   "source": {
     "platform": "OSM Overpass API",
     "endpoint": "https://overpass-api.de/api/interpreter",
@@ -231,6 +231,14 @@
       "lng": -0.5672742
     },
     {
+      "id": "node-12534269260",
+      "name": "Clínica Guzmán",
+      "category": "salud",
+      "kind": "clinic",
+      "lat": 39.5462751,
+      "lng": -0.5774104
+    },
+    {
       "id": "way-1097455245",
       "name": "Farmacia Sanchis Ribarroja",
       "category": "salud",
@@ -296,13 +304,13 @@
     }
   ],
   "stats": {
-    "total": 36,
+    "total": 37,
     "byCategory": {
       "civico": 5,
       "cultura": 4,
       "deporte": 7,
       "educacion": 11,
-      "salud": 4,
+      "salud": 5,
       "verde": 5
     }
   }

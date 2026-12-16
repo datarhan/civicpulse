@@ -1,18 +1,28 @@
 {
-  "generatedAt": "2026-12-16T00:47:08.570Z",
+  "generatedAt": "2026-12-16T15:37:35.324Z",
   "source": {
     "name": "Boletín Oficial de la Provincia de València",
     "home": "https://bop.dival.es/bop/",
     "note": "Last 30 days · anuncios del Ayuntamiento de Riba-roja de Túria"
   },
   "stats": {
-    "total": 8,
-    "daysCovered": 20,
+    "total": 9,
+    "daysCovered": 21,
     "daysRequested": 30,
     "fetchFailures": 0,
-    "latestDate": "2026-12-14"
+    "latestDate": "2026-12-16"
   },
   "anuncios": [
+    {
+      "id": "36e55547bbbd",
+      "regNumber": "2026/15297",
+      "title": "Anuncio del Ayuntamiento de Riba-roja de Túria sobre la convocatoria de las prestaciones económicas de urgencia para el ejercicio 2027. Identificador BDNS: 946689",
+      "entity": "Ayuntamiento de Riba-roja de Túria",
+      "date": "2026-12-16",
+      "bulletinDate": "16/12/2026",
+      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F15297",
+      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=16%2F12%2F2026"
+    },
     {
       "id": "01f0a9369bfe",
       "regNumber": "2026/15120",

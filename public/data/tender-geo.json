@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-16T01:02:21.069Z",
+  "generatedAt": "2026-12-16T15:52:43.594Z",
   "source": {
-    "tenders": "2026-12-16T00:41:01.118Z",
+    "tenders": "2026-12-16T15:36:34.745Z",
     "geo": "2026-12-13T19:28:19.108Z"
   },
   "universe": {
-    "totalContracts": 712,
-    "totalAmount": 126820684.77999994,
+    "totalContracts": 715,
+    "totalAmount": 127666007.16999993,
     "locatedContracts": 40,
     "locatedAmount": 3469216.14,
     "situatedContracts": 116,
@@ -18,7 +18,7 @@
     "dateMin": "2018-01-18",
     "dateMax": "2026-05-27",
     "totalDateMin": "2017-07-03",
-    "totalDateMax": "2026-12-10"
+    "totalDateMax": "2026-12-15"
   },
   "zones": [
     {
@@ -1090,6 +1090,31 @@
       }
     },
     {
+      "id": "695744",
+      "zones": [
+        "el-molinet"
+      ],
+      "matchedAlias": {
+        "el-molinet": "molinet"
+      },
+      "dana": false,
+      "amount": 10807.16,
+      "amountKind": "final",
+      "date": "2019-08-05",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.5544196,
+        -0.5510476
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "el Molinet",
+        "matchedText": "el Molinet",
+        "sourceId": "el-molinet"
+      }
+    },
+    {
       "id": "555312",
       "zones": [],
       "matchedAlias": {},
@@ -1213,31 +1238,6 @@
         "name": "Centre Social",
         "matchedText": "Centre Social",
         "sourceId": "way-662835745"
-      }
-    },
-    {
-      "id": "695744",
-      "zones": [
-        "el-molinet"
-      ],
-      "matchedAlias": {
-        "el-molinet": "molinet"
-      },
-      "dana": false,
-      "amount": 10807.16,
-      "amountKind": "final",
-      "date": "2019-08-05",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5544196,
-        -0.5510476
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "el Molinet",
-        "matchedText": "el Molinet",
-        "sourceId": "el-molinet"
       }
     },
     {
@@ -2907,27 +2907,6 @@
       }
     },
     {
-      "id": "1561776",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 37602.98,
-      "amountKind": "final",
-      "date": "2021-11-10",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5460249,
-        -0.5806981
-      ],
-      "place": {
-        "kind": "poi",
-        "name": "Polideportivo",
-        "matchedText": "Polideportivo",
-        "sourceId": "way-39586076"
-      }
-    },
-    {
       "id": "77637",
       "zones": [
         "urbanitzacio-entretarongers"
@@ -3067,6 +3046,27 @@
         "name": "Urbanització La Reva",
         "matchedText": "Urbanització La Reva",
         "sourceId": "urbanitzacio-la-reva"
+      }
+    },
+    {
+      "id": "1561776",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 37602.98,
+      "amountKind": "final",
+      "date": "2021-11-10",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5460249,
+        -0.5806981
+      ],
+      "place": {
+        "kind": "poi",
+        "name": "Polideportivo",
+        "matchedText": "Polideportivo",
+        "sourceId": "way-39586076"
       }
     },
     {
@@ -3296,6 +3296,27 @@
       }
     },
     {
+      "id": "649191",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 7997,
+      "amountKind": "final",
+      "date": "2019-03-30",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.5465928,
+        -0.572529
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carrer del Cronista Cerveró",
+        "matchedText": "Carrer del Cronista Cerveró",
+        "sourceId": "carrer-del-cronista-cervero"
+      }
+    },
+    {
       "id": "4863213",
       "zones": [],
       "matchedAlias": {},
@@ -3487,27 +3508,6 @@
       }
     },
     {
-      "id": "649191",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 7997,
-      "amountKind": "final",
-      "date": "2019-03-30",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5465928,
-        -0.572529
-      ],
-      "place": {
-        "kind": "street",
-        "name": "Carrer del Cronista Cerveró",
-        "matchedText": "Carrer del Cronista Cerveró",
-        "sourceId": "carrer-del-cronista-cervero"
-      }
-    },
-    {
       "id": "4811930",
       "zones": [
         "el-molinet"
@@ -3593,11 +3593,11 @@
     }
   ],
   "builtFrom": {
-    "civic-poi.json": "993f5c61c488",
+    "civic-poi.json": "3a586dc5d965",
     "gazetteer-supplement.json": "b3013a1e0efe",
     "geo.json": "6e97e0e56422",
     "place-overrides.json": "5878849f1684",
-    "streets.json": "3329eaa06a3d",
-    "tenders.json": "2b25bc88d112"
+    "streets.json": "38baabf0e9ec",
+    "tenders.json": "dccb5e980fb2"
   }
 }

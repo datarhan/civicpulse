@@ -1,15 +1,36 @@
 {
-  "generatedAt": "2026-12-16T15:00:03.046Z",
+  "generatedAt": "2026-12-16T15:52:45.554Z",
   "source": "queja-contract-relations engine v1 (deterministic)",
   "stats": {
     "frozen": false,
     "quejasScanned": 1,
-    "contractsScanned": 717,
+    "contractsScanned": 720,
     "tierA": 3,
-    "tierB": 34,
+    "tierB": 36,
     "reason": null
   },
   "links": [
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iEEx8MGWc%2BKdkQsA7ROvsg%3D%3D",
+      "tenderId": "4889055#11125659",
+      "tenderTitle": "Servicio de auditoría externa de Carta de Servicios municipal, con el fin de verificar el cumplimiento de los requisitos establecidos en la Norma UNE 93200:2008, evaluar la eficacia de los compromisos asumidos y obtener o renovar la correspondiente certificación de calidad. Servicios de arquitectura e ingeniería, consultoría y asistencia técnica.(Ctto127/2026-SDA 1/2025).",
+      "tenderAwardDate": "2026-12-01",
+      "tenderAmount": 2400,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.0516604938271605
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
     {
       "quejaId": "Q-KJY6XSVG",
       "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=8p%2Fwsq%2B3XH9eKgd8LfVV9g%3D%3D",
@@ -457,6 +478,48 @@
     },
     {
       "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nungG1kyVg8mMOlAXxDEjw%3D%3D",
+      "tenderId": "4889055#11166321",
+      "tenderTitle": "Contratación del servicio de dirección de obra en el proyecto de Reforma y ampliación parcial del edificio La Mallà de Riba-roja de Turia, contrato derivado del SDA de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales.",
+      "tenderAwardDate": "2026-12-10",
+      "tenderAmount": 3999,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.35166049382716
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FkhmkNb0THlJ8Trn0ZPzLw%3D%3D",
+      "tenderId": "5210154",
+      "tenderTitle": "Contratación de las Obras de reurbanización y mejora de la calle Joan Martorell a la calle Sagunto por procedimiento abierto simplificado, varios criterios de adjudicación, con condición de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 11 de Ciudades y comunidades sostenibles de la Agenda 2030, por tramitación ordinaria (Ctto. 37/2026)",
+      "tenderAwardDate": "2026-12-15",
+      "tenderAmount": 819112.39,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.518327160493827
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
       "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=qW6k6jv%2FMO%2FnSoTX3z%2F7wA%3D%3D",
       "tenderId": "96520",
       "tenderTitle": "contrato de obras de colocación de Centros Culturales e instalaciones al servicio de las Urbanizaciones Monte Alcedo y Valencia La Vella, por procedimiento abierto, simplificado mejor relación calidad-precio, varios criterios de adjudicación con cláusulas medioambientales como criterio de adjudicación y con condición especial de ejecución de carácter medioambiental.",
@@ -476,6 +539,27 @@
       "score": 0.85,
       "relationLabel": "misma zona y materia",
       "requiresHumanApproval": false
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YP1ieDIXdCVrhBlEHQFSKA%3D%3D",
+      "tenderId": "4889055#11177396",
+      "tenderTitle": "Servicio de consultoría y auditoría interna para el seguimiento anual de la Carta de Servicios municipal con el fin de garantizar la mejora continua y el cumplimiento de la norma UNE 93200:2008 sobre Cartas de Servicios como Contrato Derivado SDA servicios de arquitectura e ingeniería, consultoría y asistencia técnica (Ctto 81/2026 - ESDA1/2025).",
+      "tenderAwardDate": "2026-12-14",
+      "tenderAmount": 3400,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.484993827160494
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
     },
     {
       "quejaId": "Q-KJY6XSVG",
@@ -575,48 +659,6 @@
         },
         "temporal": {
           "monthsAfter": 5.084993827160494
-        }
-      },
-      "tier": "B",
-      "score": 0.55,
-      "relationLabel": "misma materia y fechas próximas",
-      "requiresHumanApproval": true
-    },
-    {
-      "quejaId": "Q-KJY6XSVG",
-      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=iEEx8MGWc%2BKdkQsA7ROvsg%3D%3D",
-      "tenderId": "4889055#11125659",
-      "tenderTitle": "Servicio de auditoría externa de Carta de Servicios municipal, con el fin de verificar el cumplimiento de los requisitos establecidos en la Norma UNE 93200:2008, evaluar la eficacia de los compromisos asumidos y obtener o renovar la correspondiente certificación de calidad. Servicios de arquitectura e ingeniería, consultoría y asistencia técnica.(Ctto127/2026-SDA 1/2025).",
-      "tenderAwardDate": "2026-12-01",
-      "tenderAmount": 2400,
-      "via": "deterministic",
-      "signals": {
-        "department": {
-          "slug": "urbanismo"
-        },
-        "temporal": {
-          "monthsAfter": 5.0516604938271605
-        }
-      },
-      "tier": "B",
-      "score": 0.55,
-      "relationLabel": "misma materia y fechas próximas",
-      "requiresHumanApproval": true
-    },
-    {
-      "quejaId": "Q-KJY6XSVG",
-      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nungG1kyVg8mMOlAXxDEjw%3D%3D",
-      "tenderId": "4889055#11166321",
-      "tenderTitle": "Contratación del servicio de dirección de obra en el proyecto de Reforma y ampliación parcial del edificio La Mallà de Riba-roja de Turia, contrato derivado del SDA de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales.",
-      "tenderAwardDate": "2026-12-10",
-      "tenderAmount": 3999,
-      "via": "deterministic",
-      "signals": {
-        "department": {
-          "slug": "urbanismo"
-        },
-        "temporal": {
-          "monthsAfter": 5.35166049382716
         }
       },
       "tier": "B",
@@ -797,7 +839,7 @@
   "builtFrom": {
     "promises.json": "ce6e93a36cd9",
     "quejas.json": "734f840ad4a0",
-    "tender-geo.json": "6cba5e27fd00",
-    "tenders.json": "2b25bc88d112"
+    "tender-geo.json": "07633b979a45",
+    "tenders.json": "dccb5e980fb2"
   }
 }

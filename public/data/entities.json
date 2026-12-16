@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-16T01:02:21.797Z",
+  "generatedAt": "2026-12-16T15:52:44.294Z",
   "source": "derived: tenders.json assignees + officials.json · overrides: entity-overrides.json",
   "stats": {
-    "companies": 384,
+    "companies": 385,
     "people": 21,
     "variantsMerged": 1,
-    "contractRefs": 717
+    "contractRefs": 720
   },
   "companies": [
     {
       "id": "co-79ldtg",
       "nameKey": "hidraqua gestion integral de aguas de levante sa",
-      "canonicalName": "HIDRAQUA GESTION INTEGRAL DE AGUAS DE LEVANTE, S.A.",
+      "canonicalName": "HIDRAQUA, GESTIÓN INTEGRAL DE AGUAS DE LEVANTE,S.A.",
       "variants": [
-        "HIDRAQUA GESTION INTEGRAL DE AGUAS DE LEVANTE, S.A."
+        "HIDRAQUA, GESTIÓN INTEGRAL DE AGUAS DE LEVANTE,S.A."
       ],
       "contractIds": [
         "1888628",
@@ -38,8 +38,8 @@
         "1412877",
         "1399533",
         "4571869",
-        "16495",
         "78189",
+        "16495",
         "4582798",
         "4653394#7729190"
       ],
@@ -49,11 +49,11 @@
       "lastAwardDate": "2025-09-10"
     },
     {
-      "id": "co-1t8ddt4",
-      "nameKey": "agricultores de la vega de valencia sa",
-      "canonicalName": "AGRICULTORES DE LA VEGA DE VALENCIA S.A.",
+      "id": "co-gstnhv",
+      "nameKey": "s a agricultores de la vega de valencia",
+      "canonicalName": "S.A. AGRICULTORES DE LA VEGA DE VALENCIA",
       "variants": [
-        "AGRICULTORES DE LA VEGA DE VALENCIA S.A."
+        "S.A. AGRICULTORES DE LA VEGA DE VALENCIA"
       ],
       "contractIds": [
         "285368",
@@ -70,9 +70,9 @@
     {
       "id": "co-4b10do",
       "nameKey": "pavasal empresa constructora sa",
-      "canonicalName": "PAVASAL EMPRESA CONSTRUCTORA, S.A.",
+      "canonicalName": "PAVASAL EMPRESA CONSTRUCTORA S.A.U.",
       "variants": [
-        "PAVASAL EMPRESA CONSTRUCTORA, S.A."
+        "PAVASAL EMPRESA CONSTRUCTORA S.A.U."
       ],
       "contractIds": [
         "86685",
@@ -229,12 +229,12 @@
         "BECSA SA"
       ],
       "contractIds": [
-        "4366489#5460543",
         "62507",
         "101026",
         "1561143#2858649",
         "4905058",
         "4366489#5460542",
+        "4366489#5460543",
         "4366489#5460547",
         "1931390",
         "4558191#6852924",
@@ -291,9 +291,9 @@
         "4682823",
         "4561450#6867528",
         "99572#159832",
-        "4669086#7832484",
         "1942464",
-        "1794806"
+        "1794806",
+        "4669086#7832484"
       ],
       "contractCount": 9,
       "awardedTotalEur": 920293.45,
@@ -316,6 +316,21 @@
       "awardedTotalEur": 826889.04,
       "firstAwardDate": "2019-03-30",
       "lastAwardDate": "2021-10-22"
+    },
+    {
+      "id": "co-1xd59wb",
+      "nameKey": "rebogar obras y servicios sl",
+      "canonicalName": "REBOGAR OBRAS Y SERVICIOS S.L.",
+      "variants": [
+        "REBOGAR OBRAS Y SERVICIOS S.L."
+      ],
+      "contractIds": [
+        "5210154"
+      ],
+      "contractCount": 1,
+      "awardedTotalEur": 819112.39,
+      "firstAwardDate": "2026-12-15",
+      "lastAwardDate": "2026-12-15"
     },
     {
       "id": "co-1lug66s",
@@ -367,9 +382,9 @@
     {
       "id": "co-e2skq8",
       "nameKey": "grupo considera sl",
-      "canonicalName": "Grupo CONSIDERA SL",
+      "canonicalName": "GRUPO CONSIDERA SOCIEDAD LIMITADA",
       "variants": [
-        "Grupo CONSIDERA SL"
+        "GRUPO CONSIDERA SOCIEDAD LIMITADA"
       ],
       "contractIds": [
         "2005592"
@@ -480,9 +495,9 @@
     {
       "id": "co-9xht1f",
       "nameKey": "coordinadora de gestion de ingresos sa",
-      "canonicalName": "COORDINADORA DE GESTIÓN DE INGRESOS, S.A.",
+      "canonicalName": "COORDINADORA DE GESTIÓN DE INGRESOS, SA",
       "variants": [
-        "COORDINADORA DE GESTIÓN DE INGRESOS, S.A."
+        "COORDINADORA DE GESTIÓN DE INGRESOS, SA"
       ],
       "contractIds": [
         "1543723"
@@ -500,9 +515,9 @@
         "SEÑALIZACIONES TRILLO"
       ],
       "contractIds": [
-        "2517549",
         "2064843",
         "2064781",
+        "2517549",
         "2520567",
         "4881951"
       ],
@@ -563,11 +578,11 @@
       "lastAwardDate": "2025-04-16"
     },
     {
-      "id": "co-1u0pis8",
-      "nameKey": "sulo iberica sa",
-      "canonicalName": "Sulo Ibérica, S.A.",
+      "id": "co-zxgc7z",
+      "nameKey": "sulo iberica",
+      "canonicalName": "SULO IBERICA",
       "variants": [
-        "Sulo Ibérica, S.A."
+        "SULO IBERICA"
       ],
       "contractIds": [
         "10559259"
@@ -690,17 +705,17 @@
     {
       "id": "co-196u850",
       "nameKey": "andacar 2000 sa",
-      "canonicalName": "ANDACAR 2000, S.A.",
+      "canonicalName": "ANDACAR 2000 S A",
       "variants": [
-        "ANDACAR 2000, S.A."
+        "ANDACAR 2000 S A"
       ],
       "contractIds": [
-        "1577734#2799491",
         "67336#125442",
         "67336#125441",
         "1577734#2799489",
         "1577734#2799492",
-        "1577734#2799490"
+        "1577734#2799490",
+        "1577734#2799491"
       ],
       "contractCount": 6,
       "awardedTotalEur": 356616,
@@ -898,9 +913,9 @@
     {
       "id": "co-1pl5yo",
       "nameKey": "serovial sl",
-      "canonicalName": "SEROVIAL SL",
+      "canonicalName": "SEROVIAL, S.L",
       "variants": [
-        "SEROVIAL SL"
+        "SEROVIAL, S.L"
       ],
       "contractIds": [
         "39046",
@@ -929,9 +944,9 @@
     {
       "id": "co-1iadv0w",
       "nameKey": "vareser 96 sl",
-      "canonicalName": "VARESER 96, S.L.",
+      "canonicalName": "VARESER 96 SOCIEDAD LIMITADA",
       "variants": [
-        "VARESER 96, S.L."
+        "VARESER 96 SOCIEDAD LIMITADA"
       ],
       "contractIds": [
         "1399312"
@@ -958,11 +973,11 @@
       "lastAwardDate": "2024-12-10"
     },
     {
-      "id": "co-15ou5sz",
-      "nameKey": "sece",
-      "canonicalName": "SECE",
+      "id": "co-1jn7e00",
+      "nameKey": "sociedad espanola de construcciones electricas sa",
+      "canonicalName": "SOCIEDAD ESPAÑOLA DE CONSTRUCCIONES ELÉCTRICAS, S.A",
       "variants": [
-        "SECE"
+        "SOCIEDAD ESPAÑOLA DE CONSTRUCCIONES ELÉCTRICAS, S.A"
       ],
       "contractIds": [
         "58428"
@@ -1116,8 +1131,8 @@
         "Licitaciones y Obras Hambit, S.L."
       ],
       "contractIds": [
-        "1878593",
         "555312",
+        "1878593",
         "5456102",
         "440383",
         "692227",
@@ -1185,9 +1200,9 @@
         "AGLOMERADOS LOS SERRANOS, S.A.U."
       ],
       "contractIds": [
+        "649191",
         "329628",
-        "62344#39324",
-        "649191"
+        "62344#39324"
       ],
       "contractCount": 3,
       "awardedTotalEur": 163579.62,
@@ -1244,11 +1259,11 @@
       "lastAwardDate": "2026-07-02"
     },
     {
-      "id": "co-1icmpq4",
-      "nameKey": "elecnor s a o k",
-      "canonicalName": "ELECNOR, S.A. (O.K.)",
+      "id": "co-cxnxgo",
+      "nameKey": "elecnor sa",
+      "canonicalName": "ELECNOR S.A.",
       "variants": [
-        "ELECNOR, S.A. (O.K.)"
+        "ELECNOR S.A."
       ],
       "contractIds": [
         "60362",
@@ -1415,6 +1430,25 @@
       "lastAwardDate": "2026-09-08"
     },
     {
+      "id": "co-ciwcpc",
+      "nameKey": "grupo a riure",
+      "canonicalName": "GRUPO A RIURE",
+      "variants": [
+        "GRUPO A RIURE"
+      ],
+      "contractIds": [
+        "1794430#4001483",
+        "1794430#10511696",
+        "2738728",
+        "1794430#5439451",
+        "1794430#11181047"
+      ],
+      "contractCount": 5,
+      "awardedTotalEur": 128385.5,
+      "firstAwardDate": "2021-12-28",
+      "lastAwardDate": "2026-12-15"
+    },
+    {
       "id": "co-1ho3ebw",
       "nameKey": "formacion informatica desarrollo y comunicaciones sl",
       "canonicalName": "FORMACIÓN INFORMÁTICA  DESARROLLO Y COMUNICACIONES, S.L.",
@@ -1422,13 +1456,13 @@
         "FORMACIÓN INFORMÁTICA  DESARROLLO Y COMUNICACIONES, S.L."
       ],
       "contractIds": [
+        "1719226#3661195",
+        "2678021",
         "1701582#3707306",
         "1701582#3707300",
         "4032354",
         "1936232",
         "1936305",
-        "2678021",
-        "1719226#3661195",
         "9492398",
         "10517717"
       ],
@@ -1438,11 +1472,11 @@
       "lastAwardDate": "2026-07-20"
     },
     {
-      "id": "co-p3pkfc",
-      "nameKey": "sice",
-      "canonicalName": "SICE",
+      "id": "co-aqojcg",
+      "nameKey": "sociedad iberica de construcciones electricas sa",
+      "canonicalName": "SOCIEDAD IBERICA DE CONSTRUCCIONES ELECTRICAS SA",
       "variants": [
-        "SICE"
+        "SOCIEDAD IBERICA DE CONSTRUCCIONES ELECTRICAS SA"
       ],
       "contractIds": [
         "132946",
@@ -1580,24 +1614,6 @@
       "awardedTotalEur": 109447.57,
       "firstAwardDate": "2023-05-04",
       "lastAwardDate": "2023-05-04"
-    },
-    {
-      "id": "co-ciwcpc",
-      "nameKey": "grupo a riure",
-      "canonicalName": "GRUPO A RIURE",
-      "variants": [
-        "GRUPO A RIURE"
-      ],
-      "contractIds": [
-        "1794430#10511696",
-        "1794430#4001483",
-        "2738728",
-        "1794430#5439451"
-      ],
-      "contractCount": 4,
-      "awardedTotalEur": 105575.5,
-      "firstAwardDate": "2021-12-28",
-      "lastAwardDate": "2026-07-20"
     },
     {
       "id": "co-1ykwaj8",
@@ -1934,11 +1950,11 @@
       "lastAwardDate": "2023-07-27"
     },
     {
-      "id": "co-1orchkg",
-      "nameKey": "puntodis accesible solultions in sig writting sl",
-      "canonicalName": "PUNTODIS, ACCESIBLE SOLULTIONS IN SIG-WRITTING, S.L.",
+      "id": "co-1hfgfsw",
+      "nameKey": "puntodis accessible solutions in sing writting sl",
+      "canonicalName": "PUNTODIS ACCESSIBLE SOLUTIONS IN SING-WRITTING SL",
       "variants": [
-        "PUNTODIS, ACCESIBLE SOLULTIONS IN SIG-WRITTING, S.L."
+        "PUNTODIS ACCESSIBLE SOLUTIONS IN SING-WRITTING SL"
       ],
       "contractIds": [
         "4892093"
@@ -2049,9 +2065,9 @@
     {
       "id": "co-1g9z1w",
       "nameKey": "techfriendly sl",
-      "canonicalName": "TECHFRIENDLY S.L.",
+      "canonicalName": "TECHFRIENDLY SL",
       "variants": [
-        "TECHFRIENDLY S.L."
+        "TECHFRIENDLY SL"
       ],
       "contractIds": [
         "4889055#9504648",
@@ -2114,9 +2130,9 @@
     {
       "id": "co-vmkwj4",
       "nameKey": "t systems itc iberia sa",
-      "canonicalName": "T-SYSTEMS ITC IBERIA, SAU",
+      "canonicalName": "T-SYSTEMS ITC IBERIA S.A.",
       "variants": [
-        "T-SYSTEMS ITC IBERIA, SAU"
+        "T-SYSTEMS ITC IBERIA S.A."
       ],
       "contractIds": [
         "1701582#3707296"
@@ -2313,11 +2329,11 @@
       "lastAwardDate": "2018-01-30"
     },
     {
-      "id": "co-a18e8s",
-      "nameKey": "compania de tratamientos levante sl",
-      "canonicalName": "Compañía de Tratamientos Levante, s.l.",
+      "id": "co-bcbmt8",
+      "nameKey": "elis pest control sl",
+      "canonicalName": "ELIS PEST CONTROL, SLU",
       "variants": [
-        "Compañía de Tratamientos Levante, s.l."
+        "ELIS PEST CONTROL, SLU"
       ],
       "contractIds": [
         "75365",
@@ -2671,9 +2687,9 @@
     {
       "id": "co-jljz5o",
       "nameKey": "mondo iberica sa",
-      "canonicalName": "MONDO IBERICA, S.A.U.",
+      "canonicalName": "MONDO IBÉRICA SAU",
       "variants": [
-        "MONDO IBERICA, S.A.U."
+        "MONDO IBÉRICA SAU"
       ],
       "contractIds": [
         "3925762"
@@ -3140,9 +3156,9 @@
     {
       "id": "co-110cdrc",
       "nameKey": "xuquer arqing sl",
-      "canonicalName": "XÚQUER-ARQING, S.L.",
+      "canonicalName": "XUQUER-ARQING SOCIEDAD LIMITADA",
       "variants": [
-        "XÚQUER-ARQING, S.L."
+        "XUQUER-ARQING SOCIEDAD LIMITADA"
       ],
       "contractIds": [
         "5106848#9743660",
@@ -3337,11 +3353,11 @@
       "lastAwardDate": "2025-12-16"
     },
     {
-      "id": "co-1q2ufww",
-      "nameKey": "movea consulting mobility sl",
-      "canonicalName": "MOVEA CONSULTING MOBILITY, S.L.U.",
+      "id": "co-ezfzto",
+      "nameKey": "movea consulting",
+      "canonicalName": "MOVEA CONSULTING",
       "variants": [
-        "MOVEA CONSULTING MOBILITY, S.L.U."
+        "MOVEA CONSULTING"
       ],
       "contractIds": [
         "4892112"
@@ -3354,9 +3370,9 @@
     {
       "id": "co-chf3iw",
       "nameKey": "deepsense sl",
-      "canonicalName": "DEEPSENSE S.L.",
+      "canonicalName": "DEEPSENSE SOCIEDAD LIMITADA",
       "variants": [
-        "DEEPSENSE S.L."
+        "DEEPSENSE SOCIEDAD LIMITADA"
       ],
       "contractIds": [
         "4807297"
@@ -3419,8 +3435,8 @@
         "ELICLIMA S.L."
       ],
       "contractIds": [
-        "9414120",
-        "77524"
+        "77524",
+        "9414120"
       ],
       "contractCount": 2,
       "awardedTotalEur": 25086.8,
@@ -3567,9 +3583,9 @@
     {
       "id": "co-193x1lk",
       "nameKey": "imesapi sa",
-      "canonicalName": "IMESAPI, S.A.",
+      "canonicalName": "IMESAPI S.A.",
       "variants": [
-        "IMESAPI, S.A."
+        "IMESAPI S.A."
       ],
       "contractIds": [
         "1591482",
@@ -3835,9 +3851,9 @@
     {
       "id": "co-1kor2p4",
       "nameKey": "espublico servicios para la administracion sa",
-      "canonicalName": "ESPUBLICO SERVICIOS PARA LA ADMINISTRACIÓN, SA",
+      "canonicalName": "ESPUBLICO SERVICIOS PARA LA ADMINISTRACION SA",
       "variants": [
-        "ESPUBLICO SERVICIOS PARA LA ADMINISTRACIÓN, SA"
+        "ESPUBLICO SERVICIOS PARA LA ADMINISTRACION SA"
       ],
       "contractIds": [
         "2989478"
@@ -3850,9 +3866,9 @@
     {
       "id": "co-1y04a80",
       "nameKey": "aranzadi la ley sa",
-      "canonicalName": "ARANZADI LA LEY SAU",
+      "canonicalName": "Aranzadi la Ley, S.A.U.",
       "variants": [
-        "ARANZADI LA LEY SAU"
+        "Aranzadi la Ley, S.A.U."
       ],
       "contractIds": [
         "7484485",
@@ -4200,11 +4216,11 @@
       "lastAwardDate": "2026-05-29"
     },
     {
-      "id": "co-1mt6zpk",
-      "nameKey": "sociedad estatal para la gestion de la innovacion y las tecnologias turisticas",
-      "canonicalName": "Sociedad Estatal para la Gestión de la Innovación y las Tecnologías Turísticas",
+      "id": "co-8g7wl4",
+      "nameKey": "segittur",
+      "canonicalName": "SEGITTUR",
       "variants": [
-        "Sociedad Estatal para la Gestión de la Innovación y las Tecnologías Turísticas"
+        "SEGITTUR"
       ],
       "contractIds": [
         "10190435"
@@ -4503,11 +4519,27 @@
       "lastAwardDate": "2025-05-12"
     },
     {
+      "id": "co-1aknh4g",
+      "nameKey": "masuno soluciones sl",
+      "canonicalName": "MASUNO SOLUCIONES S.L.",
+      "variants": [
+        "MASUNO SOLUCIONES S.L."
+      ],
+      "contractIds": [
+        "554850",
+        "4889055#11177396"
+      ],
+      "contractCount": 2,
+      "awardedTotalEur": 12948,
+      "firstAwardDate": "2018-04-11",
+      "lastAwardDate": "2026-12-14"
+    },
+    {
       "id": "co-r0qalb",
       "nameKey": "viatorplusultra sl",
-      "canonicalName": "Viatorplusultra S.L",
+      "canonicalName": "VIATORPLUSULTRA S.L.",
       "variants": [
-        "Viatorplusultra S.L"
+        "VIATORPLUSULTRA S.L."
       ],
       "contractIds": [
         "9049099"
@@ -4579,11 +4611,11 @@
       "lastAwardDate": "2023-11-24"
     },
     {
-      "id": "co-1ksm248",
-      "nameKey": "vigilancia y seguridad inteligente 10 sl",
-      "canonicalName": "VIGILANCIA Y SEGURIDAD INTELIGENTE, 10, S.L.",
+      "id": "co-1dxnkjb",
+      "nameKey": "vigilancia y seguridad inteligente 10 sociedad de responsabilidad limitada",
+      "canonicalName": "VIGILANCIA Y SEGURIDAD INTELIGENTE 10 SOCIEDAD DE RESPONSABILIDAD LIMITADA",
       "variants": [
-        "VIGILANCIA Y SEGURIDAD INTELIGENTE, 10, S.L."
+        "VIGILANCIA Y SEGURIDAD INTELIGENTE 10 SOCIEDAD DE RESPONSABILIDAD LIMITADA"
       ],
       "contractIds": [
         "2355127"
@@ -4633,8 +4665,8 @@
       "contractIds": [
         "7484026",
         "4889055#10390635",
-        "7884264",
-        "4889055#10175692"
+        "4889055#10175692",
+        "7884264"
       ],
       "contractCount": 4,
       "awardedTotalEur": 12147.92,
@@ -4778,11 +4810,11 @@
       "lastAwardDate": "2021-07-07"
     },
     {
-      "id": "co-lhpli3",
-      "nameKey": "siemens financial services sa",
-      "canonicalName": "SIEMENS FINANCIAL SERVICES SA",
+      "id": "co-ohksrg",
+      "nameKey": "viva aquaservice spain sa",
+      "canonicalName": "VIVA AQUASERVICE SPAIN, S.A.",
       "variants": [
-        "SIEMENS FINANCIAL SERVICES SA"
+        "VIVA AQUASERVICE SPAIN, S.A."
       ],
       "contractIds": [
         "3370373"
@@ -4898,21 +4930,6 @@
       "lastAwardDate": "2025-07-09"
     },
     {
-      "id": "co-1aknh4g",
-      "nameKey": "masuno soluciones sl",
-      "canonicalName": "MASUNO SOLUCIONES S.L.",
-      "variants": [
-        "MASUNO SOLUCIONES S.L."
-      ],
-      "contractIds": [
-        "554850"
-      ],
-      "contractCount": 1,
-      "awardedTotalEur": 9548,
-      "firstAwardDate": "2018-04-11",
-      "lastAwardDate": "2018-04-11"
-    },
-    {
       "id": "co-1xeusu0",
       "nameKey": "carpas valencia sl",
       "canonicalName": "CARPAS VALENCIA SL",
@@ -4958,11 +4975,11 @@
       "lastAwardDate": "2026-05-29"
     },
     {
-      "id": "co-1qxxa54",
-      "nameKey": "sociedad estatal correos y telegrafos sa sme",
-      "canonicalName": "SOCIEDAD ESTATAL CORREOS Y TELEGRAFOS SA, SME",
+      "id": "co-2x4f48",
+      "nameKey": "sociedad estatal correos y telegrafos sa",
+      "canonicalName": "SOCIEDAD ESTATAL CORREOS Y TELÉGRAFOS, S.A.",
       "variants": [
-        "SOCIEDAD ESTATAL CORREOS Y TELEGRAFOS SA, SME"
+        "SOCIEDAD ESTATAL CORREOS Y TELÉGRAFOS, S.A."
       ],
       "contractIds": [
         "2597134",
@@ -5021,11 +5038,11 @@
       "lastAwardDate": "2022-11-10"
     },
     {
-      "id": "co-paq6bc",
-      "nameKey": "isolved suministros y distribuciones sl",
-      "canonicalName": "ISOLVED SUMINISTROS Y DISTRIBUCIONES SOCIEDAD LIMITADA",
+      "id": "co-g7ixiw",
+      "nameKey": "isolved suministros y dist sl",
+      "canonicalName": "ISOLVED SUMINISTROS Y DIST. S.L.",
       "variants": [
-        "ISOLVED SUMINISTROS Y DISTRIBUCIONES SOCIEDAD LIMITADA"
+        "ISOLVED SUMINISTROS Y DIST. S.L."
       ],
       "contractIds": [
         "4589674"
@@ -5638,11 +5655,11 @@
       "lastAwardDate": "2022-08-10"
     },
     {
-      "id": "co-1hi9xu4",
-      "nameKey": "ingenium iuris slp",
-      "canonicalName": "INGENIUM IURIS SLP",
+      "id": "co-usf5l8",
+      "nameKey": "ingenium iuris s l p",
+      "canonicalName": "INGENIUM  IURIS,S.L.P.",
       "variants": [
-        "INGENIUM IURIS SLP"
+        "INGENIUM  IURIS,S.L.P."
       ],
       "contractIds": [
         "4889055#11166321"
@@ -5730,9 +5747,9 @@
     {
       "id": "co-ktme8",
       "nameKey": "cooltra motos sl",
-      "canonicalName": "Cooltra Motos SL",
+      "canonicalName": "COOLTRA MOTOS,SL",
       "variants": [
-        "Cooltra Motos SL"
+        "COOLTRA MOTOS,SL"
       ],
       "contractIds": [
         "4493453#6460738"
@@ -5880,9 +5897,9 @@
     {
       "id": "co-6susnk",
       "nameKey": "valbit ingenieria sl",
-      "canonicalName": "VALBIT INGENIERIA S.L.",
+      "canonicalName": "VALBIT INGENIERÍA,S.L.",
       "variants": [
-        "VALBIT INGENIERIA S.L."
+        "VALBIT INGENIERÍA,S.L."
       ],
       "contractIds": [
         "124697"
@@ -6233,7 +6250,7 @@
   ],
   "builtFrom": {
     "entity-overrides.json": "a41cc20172e9",
-    "officials.json": "7f7a5d2ce8c0",
-    "tenders.json": "2b25bc88d112"
+    "officials.json": "4e9459d68016",
+    "tenders.json": "dccb5e980fb2"
   }
 }

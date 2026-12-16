@@ -1,25 +1,15 @@
 {
-  "generatedAt": "2026-12-16T00:47:29.655Z",
+  "generatedAt": "2026-12-16T15:37:52.436Z",
   "source": {
     "url": "https://www.ribarroja.es/es/eventos/rss.xml",
     "platform": "Drupal RSS (oficial)"
   },
   "stats": {
     "total": 50,
-    "upcoming": 20,
+    "upcoming": 21,
     "nextDate": "2026-12-28T08:30:00.000Z"
   },
   "events": [
-    {
-      "id": "u5y8w0",
-      "title": "Competiciones deportivas 18 de octubre de 2026",
-      "link": "https://www.ribarroja.es/es/evento/competiciones-deportivas-18-de-octubre-de-2026",
-      "eventDate": "2026-10-18T07:00:00.000Z",
-      "eventDateText": "18 de octubre de 2026 09:00",
-      "publishedDate": "2026-10-15T10:10:39.000Z",
-      "excerpt": "&nbsp;",
-      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/Competiciones%20deportivas%20reducida_9.png?itok=ROS0vfSe"
-    },
     {
       "id": "1an67si",
       "title": "Competiciones deportivas 24 de octubre de 2026",
@@ -479,6 +469,16 @@
       "publishedDate": "2026-11-10T08:48:42.000Z",
       "excerpt": "&nbsp;",
       "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/5%20Ogro%20el%20musical.jpg?itok=MAHhF7B5"
+    },
+    {
+      "id": "kqt1ds",
+      "title": "Monólogo Preguntamelón",
+      "link": "https://www.ribarroja.es/es/evento/mon%C3%B3logo-preguntamel%C3%B3n",
+      "eventDate": "2027-04-11T16:00:00.000Z",
+      "eventDateText": "11 de abril de 2027 18:00",
+      "publishedDate": "2026-12-16T14:07:15.000Z",
+      "excerpt": null,
+      "image": "https://www.ribarroja.es/sites/www.ribarroja.es/files/styles/interior_contenido_/public/20261216%206%20millan%20salcedo.jpg?itok=K20MjP56"
     },
     {
       "id": "19r7mnx",

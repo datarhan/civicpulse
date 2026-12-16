@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:02:31.032Z",
+  "generatedAt": "2026-12-16T15:52:53.446Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2024,
   "source": {
@@ -8651,21 +8651,21 @@
       "etiqueta": "Contratos con un solo licitador",
       "descripcion": "De los contratos adjudicados que declaran cuántas ofertas recibieron, cuántos recibieron exactamente una.",
       "numerador": {
-        "valor": 340,
+        "valor": 341,
         "estado": "declarado",
         "fuente": "tenders:adjudicados:numberOfProposals=1"
       },
       "denominador": {
-        "valor": 717,
+        "valor": 720,
         "estado": "declarado",
         "fuente": "tenders:adjudicados:conOfertasDeclaradas"
       },
-      "valor": 0.47419804741980476,
+      "valor": 0.4736111111111111,
       "formato": "porcentaje",
       "periodo": "2017–2026",
       "caveats": [
         "Un licitador único no es irregular por sí mismo: hay mercados con un solo proveedor capaz. Es el indicador que la Comisión Europea usa para vigilar la competencia en compra pública, y lo que mide es cuánta de ella hubo.",
-        "Ningún contrato adjudicado se queda fuera: los 717 declaran cuántas ofertas recibieron, así que el denominador coincide con el total de adjudicados."
+        "Ningún contrato adjudicado se queda fuera: los 720 declaran cuántas ofertas recibieron, así que el denominador coincide con el total de adjudicados."
       ],
       "citas": [
         {
@@ -8686,11 +8686,11 @@
         "fuente": "tenders:adjudicados:sinPublicidad"
       },
       "denominador": {
-        "valor": 717,
+        "valor": 720,
         "estado": "declarado",
         "fuente": "tenders:adjudicados"
       },
-      "valor": 0.401673640167364,
+      "valor": 0.4,
       "formato": "porcentaje",
       "periodo": "2017–2026",
       "caveats": [
@@ -8715,16 +8715,16 @@
         "fuente": "tenders:adjudicados:top5Importe"
       },
       "denominador": {
-        "valor": 126820684.77999994,
+        "valor": 127666007.16999993,
         "estado": "declarado",
         "fuente": "tenders:adjudicados:importeTotal"
       },
-      "valor": 0.6673894528075267,
+      "valor": 0.6629704280427213,
       "formato": "porcentaje",
       "periodo": "2017–2026",
       "caveats": [
         "Suma importes de adjudicación de años distintos y de contratos de duración muy distinta, así que mide concentración del importe adjudicado en el periodo, no gasto anual.",
-        "Una sola adjudicación —HIDRAQUA GESTION INTEGRAL DE AGUAS DE LEVANTE, S.A.— supone el 44 % del importe del periodo. Las concesiones se adjudican por todo su plazo de una vez, así que su importe no es comparable con el de un contrato anual."
+        "Una sola adjudicación —HIDRAQUA, GESTIÓN INTEGRAL DE AGUAS DE LEVANTE,S.A.— supone el 44 % del importe del periodo. Las concesiones se adjudican por todo su plazo de una vez, así que su importe no es comparable con el de un contrato anual."
       ],
       "citas": [
         {

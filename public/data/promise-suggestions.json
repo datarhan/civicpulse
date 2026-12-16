@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:02:09.946Z",
+  "generatedAt": "2026-12-16T15:52:25.504Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -54,7 +54,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -84,7 +84,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -115,7 +115,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -123,7 +123,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -131,7 +131,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -150,25 +150,13 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
       "proposedStatus": "documentada",
-      "confidence": 0.287,
+      "confidence": 0.175,
       "reasoning": [
-        {
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ0czb1kyczZ1QVBIaTBwZnZ1TjlXNjA4c1lGaFJ1N3MyeHQ4RERPOFZ6YllUaEczV0RfZXVtRHJ5NHBQeVBObG44dWpPWUpkcmttcFRWMEpZX01vbEdjZFR4ZUpvZVJDOVlvOGRTUzlGU01VZ2l4MGlCbXdnbEdkdzQxN280MkkxMGJvX1Y2TFZEWHBqdFFpa0VicEdHNm93eWtV?oc=5",
-          "date": "2026-09-16",
-          "quote": "Ayudas para el informe de evaluación de edificios en Riba-roja de Túria",
-          "kind": "press",
-          "publisher": "boletinbien.com",
-          "matchedKeywords": [
-            "ayuda",
-            "evaluacion",
-            "edificio"
-          ]
-        },
         {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
@@ -193,7 +181,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -246,7 +234,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -326,7 +314,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -393,7 +381,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -459,7 +447,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -479,7 +467,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -531,6 +519,17 @@
           ]
         },
         {
+          "url": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-personal-docente-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+          "date": "2026-12-16",
+          "quote": "Acta de resolución de alegaciones y definitiva personal docente programa TALENT JOVE RIBACTIVA (FOTAV/2026/17/46)",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "2026",
+            "programa"
+          ]
+        },
+        {
           "url": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-del-personal-docente-de-administraci%C3%B3n-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
           "date": "2026-12-10",
           "quote": "Acta de resolución de alegaciones del personal docente de administración del programa TALENT JOVE RIBACTIVA (FOTAV/2026/17/46)",
@@ -540,21 +539,10 @@
             "2026",
             "programa"
           ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
-          "date": "2026-12-10",
-          "quote": "Acta de resolución de alegaciones y definitiva del alumnado-trabajador del programa Talent Jove Ribactiva (FOTAV/2026/17/46)",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "2026",
-            "programa"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -584,37 +572,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX1kzTngwTlZ4Q2FZVmV0NE9uWVNwR0kzVFNWYU1aaERVNEZVbnRyemFvX0ZSTk45N2k2LVRmWm5yV2lTTTNnaGZXWmFpdml3NjN4NUl4amZtWTA3RFA1OEJpNXlOQVRUR3pMVFdfOUxQRkk2V2lGbkxwY2NGSnpWZnJZRHFIU2JfQV80ak9MWVJzQmlmdUNrTjFxOXBBelZyTVp2SGhCTEVsVURHVFpGQUd1MEM1dHBaLUVoT19aQVdzd1RRMDdRYmVNQVlZZU1IdVlLUU1WQzJ4bUlmcnJfOXIyTGRiR2s?oc=5",
-          "date": "2026-11-09",
-          "quote": "Riba-roja construirá 40 VPP y dará prioridad a los vecinos que perdieron sus casas por la Dana",
-          "kind": "press",
-          "publisher": "Valencia Plaza",
-          "matchedKeywords": [
-            "prioridad",
-            "dana",
-            "construira",
-            "dara",
-            "vecino",
-            "perdieron",
-            "casa"
-          ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQcHZEQUFUMnBJcE5LaEdqUFhZeDJfdG1ETFVVVXNCd2czMTZla1NFV0hZNG15bkxSc3RITFI3NmxZNGk5SS1OZzZVekhqcWQ1bGcxaWpzLUI4cTRFaXQ1Z1lIV3BZYkkxRlRyVjktb3NfMjlURmFzN2E3NEhtTEJkTDhaMHY3YW9vVjJTeU1wS2poYmlxTXR0azBxYmZsMkREelhNSlJOa3BMQ0xWN3BMeDUya2licXN0YkxoenhhYmtPRXBySWxDUVlrdzJTbnRHTXhrNi16TUN3OE5raWdiRFQweUFGUzlHVWpNTDRB0gHzAUFVX3lxTFBvakJjWENicjNHZW9VLXBOMXFWM1FOVUJBWXRab0RyTndKc2NRM3hhRXBMNlN0RVg5aFJ6VGE5cVBaUjJuVjA1WjNfdEJpenUwUjdCQjI0STVkSjJHcWNSalphNVpGZDBGS3pLckZMZzlVOHo1NnR2LU9Cc01mN3ZDMV9uT3EyUHExdklmb1U5N21lZDVCUmFwcmYwRWFfUHVZS0J0QjlLUUxWSjJhdUVrVGdVdDZoWVpEemtjTDROYkRheVJGdDdXdUNyX0xERlJzM1pWOTJtbXRVenBxWmF1NlVyNVJ6cENxNWZzTGU5MGRxMA?oc=5",
-          "date": "2026-11-09",
-          "quote": "Riba-roja cede un solar para construir 40 viviendas protegidas con prioridad para los afectados por la dana que perdieron su casa",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "vivienda",
-            "prioridad",
-            "afectado",
-            "dana",
-            "perdieron",
-            "casa"
-          ]
-        },
-        {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
           "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
@@ -636,10 +593,21 @@
             "vivienda",
             "publica"
           ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
+          "date": "2026-11-11",
+          "quote": "Riba-roja alcanza su máximo histórico de trabajadores autónomos, hasta 1.885 afiliaciones",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "hasta",
+            "maximo"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -675,7 +643,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -706,7 +674,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -728,7 +696,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -751,7 +719,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -773,7 +741,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -842,7 +810,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T01:02:09.814Z"
+      "generatedAt": "2026-12-16T15:52:25.372Z"
     }
   ],
   "llmEvidence": [],
