@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:57:27.374Z",
+  "generatedAt": "2026-12-16T15:00:02.346Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1412,47 +1412,13 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "14rades",
-      "articleFingerprint": "168tgzt",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-premia-el-compromiso-y-el-voluntariado-ambiental",
-      "date": "2026-11-16T11:38:30.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
-      "articleId": "1b317gg",
-      "articleFingerprint": "1o0zzh4",
-      "outlet": "La Vanguardia",
-      "outletHost": "lavanguardia.com",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOOE9tYUxDakJSTVFpaTcxYVJYeWJUZERzb2paay1mc1lheS1DcllBVXA3VW1oSFNaUWtHTjE0Sm5Ya2NaMXl3QTlLMEVrQU1kaDJKSExtc3Rsa2xDSkdqanJxc3BEVjlpQVliQnFSMjRYMzlFQl9GYWhzRlhWTnU1UjVsQjBXaXJnX3dDd3BpakRvODZ4aXFoRUsyTV8yWDYwWjFHTzBpb04xcG0xVmduUDZyX3RLcmJEeWxWNFRqelowSkJfWXZYMzhVU29IX3daOTd6RnA4dXNNMnNf?oc=5",
-      "date": "2026-11-16T10:17:05.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 33,
+      "articleCount": 32,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 2,
@@ -1461,7 +1427,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 13,
-      "meanTrustScore": 1.76,
+      "meanTrustScore": 1.78,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1800,26 +1766,10 @@
       "meanTrustScore": 1,
       "verifiedRatio": null,
       "contradictedRatio": null
-    },
-    {
-      "outlet": "La Vanguardia",
-      "outletHost": "lavanguardia.com",
-      "articleCount": 1,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 0,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 0,
-      "meanTrustScore": 1,
-      "verifiedRatio": null,
-      "contradictedRatio": null
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "5d348f07784f",
+    "plenos-agendas.json": "5501fce6329e",
     "press-claims-verified.json": "a2be9390a90b",
     "press.json": "32ce3acfcecf",
     "promises.json": "ce6e93a36cd9"

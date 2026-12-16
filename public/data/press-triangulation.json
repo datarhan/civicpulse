@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T06:57:27.398Z",
+  "generatedAt": "2026-12-16T15:00:02.357Z",
   "clusters": [
     {
       "clusterId": "106jgdk",
@@ -103,7 +103,7 @@
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "5d348f07784f",
+    "plenos-agendas.json": "5501fce6329e",
     "press-claims-verified.json": "a2be9390a90b",
     "press.json": "32ce3acfcecf",
     "promises.json": "ce6e93a36cd9"
