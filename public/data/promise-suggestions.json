@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-16T15:52:25.504Z",
+  "generatedAt": "2026-12-17T11:27:19.603Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
   "counts": {
     "total": 20,
     "byProposedStatus": {
-      "documentada": 16,
-      "en-progreso": 4
+      "documentada": 15,
+      "en-progreso": 5
     },
     "llmEvidence": 0
   },
@@ -54,7 +54,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -84,7 +84,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -115,7 +115,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -123,7 +123,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -131,7 +131,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -150,13 +150,25 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
       "proposedStatus": "documentada",
-      "confidence": 0.175,
+      "confidence": 0.287,
       "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZ0czb1kyczZ1QVBIaTBwZnZ1TjlXNjA4c1lGaFJ1N3MyeHQ4RERPOFZ6YllUaEczV0RfZXVtRHJ5NHBQeVBObG44dWpPWUpkcmttcFRWMEpZX01vbEdjZFR4ZUpvZVJDOVlvOGRTUzlGU01VZ2l4MGlCbXdnbEdkdzQxN280MkkxMGJvX1Y2TFZEWHBqdFFpa0VicEdHNm93eWtV?oc=5",
+          "date": "2026-09-16",
+          "quote": "Ayudas para el informe de evaluación de edificios en Riba-roja de Túria",
+          "kind": "press",
+          "publisher": "boletinbien.com",
+          "matchedKeywords": [
+            "ayuda",
+            "evaluacion",
+            "edificio"
+          ]
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
@@ -167,21 +179,10 @@
             "euro",
             "vivienda"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
-          "date": "2026-12-09",
-          "quote": "Alquileres de 300 a 500 euros en Riba-roja: así será la nueva promoción de 40 viviendas",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "euro",
-            "vivienda"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -234,7 +235,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -314,7 +315,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -381,7 +382,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -447,13 +448,28 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
-      "proposedStatus": "documentada",
-      "confidence": 0.175,
+      "proposedStatus": "en-progreso",
+      "confidence": 0.7,
       "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaXhMaXQ4RVJKRllpdUNIRDRkdVV3ekNCNzFqRnhqYm1wQ3Nza0RwbDZBclY1cmhwWFY5MlVJNzdRWXJ0Q0g0bW5MTlZVWVNITkFWcjdVWnBVTjRjTUpMelNDOWJxQm9CUFVKUnVabUVhU1hSVy1kWm1tWUNHSktjcDB2NFVPNEQtODFrSmxVZ0FMaE9pV09mRjd2cXJic1VCdzF4bXh3ekpkMkw4el96MXQ1dy1UQVVQUFVn0gHAAUFVX3lxTE1heGVhaGlBUnFpRTBqU1Z2b1pvSGN4NWdYZE9XQVdfcmk1cUUxRXk1a0p5eEhwU3lLeTdTNjZEY3pmc2lNbkliRnlDZ3FSUUNCNXZwV3o2RHVlVEo5U2ROeEZORmswS2tWck5ZOFU1UnZVc2ZPOUVVNlhkdTRmRUZ5bS0yV0dzdF9SbHpUWGVMWHBZb3JXT09tRnczMTlLVG1jWjZtUmhEQ1JvQ1VLbGlsSjk3N0tSdkMtRFJuVUlsZg?oc=5",
+          "date": "2026-10-08",
+          "quote": "Riba-roja firma el nuevo contrato del agua por 17 años: 2,3 millones de euros y tarifas congeladas",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "tarifa",
+            "agua",
+            "anos",
+            "nuevo",
+            "contrato",
+            "congelada"
+          ]
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmFBOURma2pjQXhiMWpFR0FMQnlKSUwtenlRS3ZObUNKZG5fc01jaFFGeWFBUmpKQ0F1dFlyNmFCREF6T19xT2dIQTByNjItdW5UTHNuNXZnYUJqTFhxZ2swME8zNUdmaG8zZnloTWhLZjdLUkdxdGdUalZSZ1AwTHRycWl6YlNJdzk1bUdPa1FwTnNfTUdLeHBWUHdrWUN1ZVA0Qk5CU1lNUTRyRHRKSUJ6Mm9jclplbGo40gHAAUFVX3lxTE9TNnV6RkxKTk90aHI3MUFkRlNUb0dGcG4yWVdhQmhCRllKVldraGc4alg5MGEzSnQ5Wl9NdlRqOFFSTGpVLVY3SGQ2clJ3bk10b0ktajBwRHN1NkljYVhXdXhmVndRUExtOVU0dWdRV2Q1X2tuWnVnVFVvMzF3c2Q2WkJUT3AydTlsYTdaMUFBMHJsNkVXaG1kVkpjenJXTTdhS3J4b0JvTEw4dnMzZDBRNHVKZE4yb05PT0tNdmRDQQ?oc=5",
           "date": "2026-12-15",
@@ -467,7 +483,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -542,7 +558,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -572,6 +588,37 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQcHZEQUFUMnBJcE5LaEdqUFhZeDJfdG1ETFVVVXNCd2czMTZla1NFV0hZNG15bkxSc3RITFI3NmxZNGk5SS1OZzZVekhqcWQ1bGcxaWpzLUI4cTRFaXQ1Z1lIV3BZYkkxRlRyVjktb3NfMjlURmFzN2E3NEhtTEJkTDhaMHY3YW9vVjJTeU1wS2poYmlxTXR0azBxYmZsMkREelhNSlJOa3BMQ0xWN3BMeDUya2licXN0YkxoenhhYmtPRXBySWxDUVlrdzJTbnRHTXhrNi16TUN3OE5raWdiRFQweUFGUzlHVWpNTDRB0gHzAUFVX3lxTFBvakJjWENicjNHZW9VLXBOMXFWM1FOVUJBWXRab0RyTndKc2NRM3hhRXBMNlN0RVg5aFJ6VGE5cVBaUjJuVjA1WjNfdEJpenUwUjdCQjI0STVkSjJHcWNSalphNVpGZDBGS3pLckZMZzlVOHo1NnR2LU9Cc01mN3ZDMV9uT3EyUHExdklmb1U5N21lZDVCUmFwcmYwRWFfUHVZS0J0QjlLUUxWSjJhdUVrVGdVdDZoWVpEemtjTDROYkRheVJGdDdXdUNyX0xERlJzM1pWOTJtbXRVenBxWmF1NlVyNVJ6cENxNWZzTGU5MGRxMA?oc=5",
+          "date": "2026-11-09",
+          "quote": "Riba-roja cede un solar para construir 40 viviendas protegidas con prioridad para los afectados por la dana que perdieron su casa",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "vivienda",
+            "prioridad",
+            "afectado",
+            "dana",
+            "perdieron",
+            "casa"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX1kzTngwTlZ4Q2FZVmV0NE9uWVNwR0kzVFNWYU1aaERVNEZVbnRyemFvX0ZSTk45N2k2LVRmWm5yV2lTTTNnaGZXWmFpdml3NjN4NUl4amZtWTA3RFA1OEJpNXlOQVRUR3pMVFdfOUxQRkk2V2lGbkxwY2NGSnpWZnJZRHFIU2JfQV80ak9MWVJzQmlmdUNrTjFxOXBBelZyTVp2SGhCTEVsVURHVFpGQUd1MEM1dHBaLUVoT19aQVdzd1RRMDdRYmVNQVlZZU1IdVlLUU1WQzJ4bUlmcnJfOXIyTGRiR2s?oc=5",
+          "date": "2026-11-09",
+          "quote": "Riba-roja construirá 40 VPP y dará prioridad a los vecinos que perdieron sus casas por la Dana",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "prioridad",
+            "dana",
+            "construira",
+            "dara",
+            "vecino",
+            "perdieron",
+            "casa"
+          ]
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
           "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
@@ -593,21 +640,10 @@
             "vivienda",
             "publica"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
-          "date": "2026-11-11",
-          "quote": "Riba-roja alcanza su máximo histórico de trabajadores autónomos, hasta 1.885 afiliaciones",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "hasta",
-            "maximo"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -643,7 +679,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -671,10 +707,23 @@
             "asiento",
             "contabl"
           ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmNvdTR6N2Vjd3lYRnZPVEJSN19MWXpwTnJtd3o1N0pIeEhMNk9hbzBldkgzVkVDdkpUOW1wVDZwNGhhVnI4VUNVaHk2ZGdLMlVmU1l6WXBQN2VxRXZaV2VaR0ljanJzbTYxMW11ZDd2Q3A0TnRjVGJQeTAyR2RaaTdTbmp6UXp5RFM3ZUl2UTlYNEUxNWswMFNBbUZlVEpCbElBNVVnU3E5OFR5X1FySGtPaFdNNkVJc05yNWZnTmtDOG5mYkxGRmR3a1dpZw?oc=5",
+          "date": "2026-12-01",
+          "quote": "Riba-roja destina 3,3 millones a cancelar préstamos y sanear su contabilidad",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "millon",
+            "cancelar",
+            "prestamo",
+            "sanear"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -696,7 +745,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -719,7 +768,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -741,7 +790,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -810,7 +859,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-16T15:52:25.372Z"
+      "generatedAt": "2026-12-17T11:27:19.481Z"
     }
   ],
   "llmEvidence": [],

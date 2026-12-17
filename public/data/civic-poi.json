@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:40:52.810Z",
+  "generatedAt": "2026-12-17T11:15:55.121Z",
   "source": {
     "platform": "OSM Overpass API",
     "endpoint": "https://overpass-api.de/api/interpreter",
@@ -231,14 +231,6 @@
       "lng": -0.5672742
     },
     {
-      "id": "node-12534269260",
-      "name": "Clínica Guzmán",
-      "category": "salud",
-      "kind": "clinic",
-      "lat": 39.5462751,
-      "lng": -0.5774104
-    },
-    {
       "id": "way-1097455245",
       "name": "Farmacia Sanchis Ribarroja",
       "category": "salud",
@@ -255,14 +247,6 @@
       "lng": -0.5626679
     },
     {
-      "id": "node-14206811854",
-      "name": "Sanchis",
-      "category": "salud",
-      "kind": "pharmacy",
-      "lat": 39.5450112,
-      "lng": -0.5730381
-    },
-    {
       "id": "way-572095263",
       "name": "Parc de Rosalía de Castro",
       "category": "verde",
@@ -277,14 +261,6 @@
       "kind": "park",
       "lat": 39.5477716,
       "lng": -0.5797717
-    },
-    {
-      "id": "way-33654935",
-      "name": "Parc Municipal Montealcedo",
-      "category": "verde",
-      "kind": "park",
-      "lat": 39.5528084,
-      "lng": -0.5415844
     },
     {
       "id": "way-551533189",
@@ -304,14 +280,14 @@
     }
   ],
   "stats": {
-    "total": 37,
+    "total": 34,
     "byCategory": {
       "civico": 5,
       "cultura": 4,
       "deporte": 7,
       "educacion": 11,
-      "salud": 5,
-      "verde": 5
+      "salud": 3,
+      "verde": 4
     }
   }
 }

@@ -1,30 +1,28 @@
 {
-  "generatedAt": "2026-12-17T10:44:50.139Z",
+  "generatedAt": "2026-12-17T11:27:38.375Z",
   "clusters": [
     {
       "clusterId": "106jgdk",
       "articleIds": [
         "1af6560",
-        "1ilkqcw",
+        "1dt2hbk",
         "1jyax7s",
         "44du5s",
         "6ag2pr",
         "7x2o0w",
-        "tn8njk",
-        "zice70"
+        "tn8njk"
       ],
       "outlets": [
         "ABC",
+        "Canarias7",
         "El Periódico de Aquí",
         "LaSexta",
-        "Las Provincias",
         "Levante-EMV",
-        "Libertad Digital",
         "Mundo Deportivo"
       ],
       "fuentesOficiales": [],
       "earliestDate": "2026-11-25T08:00:00.000Z",
-      "latestDate": "2026-11-30T08:00:00.000Z",
+      "latestDate": "2026-12-16T17:32:18.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -105,9 +103,9 @@
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "a535483e53b3",
+    "plenos-agendas.json": "a922ed1421b8",
     "press-claims-verified.json": "a2be9390a90b",
-    "press.json": "05d4e4d156c1",
+    "press.json": "da5daf4b630b",
     "promises.json": "ce6e93a36cd9"
   }
 }

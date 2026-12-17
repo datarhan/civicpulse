@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:46:29.452Z",
+  "generatedAt": "2026-12-17T11:21:02.050Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
@@ -9,15 +9,192 @@
     "total": 45,
     "openTotal": 45,
     "inRibaRoja": 32,
-    "closingSoon": 18,
+    "closingSoon": 17,
     "withDetail": 45,
     "byMonth": {
-      "2026-12": 9,
+      "2026-12": 11,
       "2026-11": 17,
-      "2026-10": 19
+      "2026-10": 17
     }
   },
   "items": [
+    {
+      "id": "2552",
+      "fo": 2552,
+      "codigo": "2026/00250",
+      "titulo": "Auxiliar gerocultor/a",
+      "publishedAt": "2026-12-17",
+      "deadline": "2027-02-17",
+      "location": "RESIDENCIA DE MAYORES SAN ANTONIO DE BENAGÉBER San Antonio de Benagéber (Valencia)",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2552",
+      "inRibaRoja": false,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00250"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Auxiliar gerocultor/a"
+          },
+          {
+            "label": "Observaciones",
+            "value": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa."
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "ACTIVIDADES SANITARIAS Y DE SERVICIOS SOCIALES"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "De 1 a 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "7"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "Ingenieros Técnicos, Peritos y Ayudantes Titulados"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "RESIDENCIA DE MAYORES SAN ANTONIO DE BENAGÉBER, Municipio: San Antonio de Benagéber, Provincia: Valencia, CP: 46184"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa Turnos: Turno mañana, Turno tarde, Turno noche"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa."
+          },
+          {
+            "label": "Horario",
+            "value": "Horario de mañana, o de tarde o de noche."
+          },
+          {
+            "label": "Salario",
+            "value": "1.443,41 € BRUTO AL MES"
+          },
+          {
+            "label": "Funciones",
+            "value": "Atención a personas mayores en las actividades de la vida diaria."
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
+        "duracion": "De 1 a 6 meses",
+        "numPuestos": "7",
+        "categoria": "Ingenieros Técnicos, Peritos y Ayudantes Titulados",
+        "observaciones": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa.",
+        "municipio": "San Antonio de Benagéber",
+        "provincia": "Valencia",
+        "cp": "46184",
+        "jornada": "Completa Turnos: Turno mañana, Turno tarde, Turno noche",
+        "horario": "Horario de mañana, o de tarde o de noche.",
+        "salario": "1.443,41 € BRUTO AL MES",
+        "funciones": "Atención a personas mayores en las actividades de la vida diaria.",
+        "vehiculo": "Sí",
+        "ocupaciones": [
+          {
+            "nombre": "AUXILIARES DE ENFERMERÍA DE GERIATRÍA"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2281",
+      "fo": 2281,
+      "codigo": "2025/00311",
+      "titulo": "Técnico/a de climatización",
+      "publishedAt": "2026-12-17",
+      "deadline": "2027-02-17",
+      "location": "P.I. LA LLOMA Paiporta (Valencia)",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2281",
+      "inRibaRoja": false,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2025/00311"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Técnico/a de climatización"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Se valorará: - Formación en PRL 20 horas - IPRL trabajos en altura"
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "SUMINISTRO DE ENERGÍA ELÉCTRICA, GAS, VAPOR Y AIRE ACONDICIONADO"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "2"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "OFICIAL DE 1ª"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "P.I. LA LLOMA, Municipio: Paiporta, Provincia: Valencia, CP: 46960"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa Turnos: Turno partido"
+          },
+          {
+            "label": "Horario",
+            "value": "08:30-14 / 16:00-19:00 de lunes a viernes"
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio industria del metal"
+          },
+          {
+            "label": "Funciones",
+            "value": "Desempeñará sus tareas de manera independiente o conjunta en trabajos dedicados al montaje, mantenimiento, diagnóstico, reparación y puesta en marcha de equipos y sistemas de climatización, aire acondicionado, calefacción, tratamiento de aire, ventilación."
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "numPuestos": "2",
+        "categoria": "OFICIAL DE 1ª",
+        "observaciones": "Se valorará: - Formación en PRL 20 horas - IPRL trabajos en altura",
+        "municipio": "Paiporta",
+        "provincia": "Valencia",
+        "cp": "46960",
+        "jornada": "Completa Turnos: Turno partido",
+        "horario": "08:30-14 / 16:00-19:00 de lunes a viernes",
+        "salario": "Según convenio industria del metal",
+        "funciones": "Desempeñará sus tareas de manera independiente o conjunta en trabajos dedicados al montaje, mantenimiento, diagnóstico, reparación y puesta en marcha de equipos y sistemas de climatización, aire acondicionado, calefacción, tratamiento de aire, ventilación.",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
     {
       "id": "2556",
       "fo": 2556,
@@ -2714,101 +2891,6 @@
       }
     },
     {
-      "id": "2552",
-      "fo": 2552,
-      "codigo": "2026/00250",
-      "titulo": "Auxiliar gerocultor/a",
-      "publishedAt": "2026-10-27",
-      "deadline": "2026-12-26",
-      "location": "RESIDENCIA DE MAYORES SAN ANTONIO DE BENAGÉBER San Antonio de Benagéber (Valencia)",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2552",
-      "inRibaRoja": false,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00250"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Auxiliar gerocultor/a"
-          },
-          {
-            "label": "Observaciones",
-            "value": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa."
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "ACTIVIDADES SANITARIAS Y DE SERVICIOS SOCIALES"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "7"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "Ingenieros Técnicos, Peritos y Ayudantes Titulados"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "RESIDENCIA DE MAYORES SAN ANTONIO DE BENAGÉBER, Municipio: San Antonio de Benagéber, Provincia: Valencia, CP: 46184"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno mañana, Turno tarde, Turno noche"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa."
-          },
-          {
-            "label": "Horario",
-            "value": "Horario de mañana, o de tarde o de noche."
-          },
-          {
-            "label": "Salario",
-            "value": "1.443,41 € BRUTO AL MES"
-          },
-          {
-            "label": "Funciones",
-            "value": "Atención a personas mayores en las actividades de la vida diaria."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "7",
-        "categoria": "Ingenieros Técnicos, Peritos y Ayudantes Titulados",
-        "observaciones": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa.",
-        "municipio": "San Antonio de Benagéber",
-        "provincia": "Valencia",
-        "cp": "46184",
-        "jornada": "Completa Turnos: Turno mañana, Turno tarde, Turno noche",
-        "horario": "Horario de mañana, o de tarde o de noche.",
-        "salario": "1.443,41 € BRUTO AL MES",
-        "funciones": "Atención a personas mayores en las actividades de la vida diaria.",
-        "vehiculo": "Sí",
-        "ocupaciones": [
-          {
-            "nombre": "AUXILIARES DE ENFERMERÍA DE GERIATRÍA"
-          }
-        ]
-      }
-    },
-    {
       "id": "2551",
       "fo": 2551,
       "codigo": "2026/00249",
@@ -3498,94 +3580,6 @@
         "horario": "9:00 a 13:30 miércoles, viernes, sábado y domingo.",
         "salario": "Según convenio.",
         "funciones": "Atención al cliente, servir y recoger mesas, auxiliar de barra(lavavajillas, tostadas, limpieza)",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2548",
-      "fo": 2548,
-      "codigo": "2026/00245",
-      "titulo": "Operarios/as con discapacidad envasado y repaletizado en Cheste",
-      "publishedAt": "2026-10-16",
-      "deadline": "2026-12-16",
-      "location": "Cheste (Valencia)",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2548",
-      "inRibaRoja": false,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00245"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Operarios/as con discapacidad envasado y repaletizado en Cheste"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Buscamos operarios/as con discapacidad para el puesto de manipulado, envasado y paletizado de productos de limpieza (detergentes, dispensadores lavavajillas, etc.). El puesto requiere poder estar 8h de pie y tener destreza manual (para envasar). Consiste en segregar productos para su posterior reenvasado. Además de repaletizar producto envasado (de palet europea a americano). El trabajador/a debe poder agacharse y coger peso. Turno rotativo: mañana, tarde y noche. Contrato inicial de 12 meses con posibilidad de continuar. Salario 1443€ brutos al mes en 12 pagas. Es recomendable tener coche para acceder hasta el centro de trabajo ya que está situado en el polígono. Indispensable disponer del certificado de discapacidad del 33% o más."
-          },
-          {
-            "label": "Porcentaje de discapacidad",
-            "value": "Igual o superior a 33%"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "INDUSTRIA MANUFACTURERA"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATACION DISCAPACIDAD"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "12 meses prorrogable"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "2"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "PEONES"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Cheste, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno mañana, Turno tarde, Turno noche"
-          },
-          {
-            "label": "Horario",
-            "value": "Turno rotativo: mañana, tarde y noche"
-          },
-          {
-            "label": "Salario",
-            "value": "1443 euros/bruto/mensual"
-          },
-          {
-            "label": "Funciones",
-            "value": "Envasar y repaletizar"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATACION DISCAPACIDAD",
-        "duracion": "12 meses prorrogable",
-        "numPuestos": "2",
-        "categoria": "PEONES",
-        "observaciones": "Buscamos operarios/as con discapacidad para el puesto de manipulado, envasado y paletizado de productos de limpieza (detergentes, dispensadores lavavajillas, etc.). El puesto requiere poder estar 8h de pie y tener destreza manual (para envasar). Consiste en segregar productos para su posterior reenvasado. Además de repaletizar producto envasado (de palet europea a americano). El trabajador/a debe poder agacharse y coger peso. Turno rotativo: mañana, tarde y noche. Contrato inicial de 12 meses con posibilidad de continuar. Salario 1443€ brutos al mes en 12 pagas. Es recomendable tener coche para acceder hasta el centro de trabajo ya que está situado en el polígono. Indispensable disponer del certificado de discapacidad del 33% o más.",
-        "jornada": "Completa Turnos: Turno mañana, Turno tarde, Turno noche",
-        "horario": "Turno rotativo: mañana, tarde y noche",
-        "salario": "1443 euros/bruto/mensual",
-        "funciones": "Envasar y repaletizar",
         "vehiculo": "Sí",
         "ocupaciones": []
       }
