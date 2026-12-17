@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-14T10:07:53.823Z",
+  "generatedAt": "2026-12-17T10:04:29.458Z",
   "source": {
     "description": "Vote suggestions inferred automatically from YouTube-derived pleno transcripts. Every record carries requiresHumanApproval:true and MUST be reviewed by a curator before promotion to pleno-votes.json via `npm run pleno-vote`.",
     "contract": "Machine-written; never substitutes for the published human-verified record."
   },
   "stats": {
-    "total": 22,
+    "total": 26,
     "byEngine": {
       "regex": 9,
-      "llm": 13
+      "llm": 17
     },
     "byPleno": {
       "51k7yx": 5,
@@ -20,7 +20,8 @@
       "anrfd5": 2,
       "1sk3q3c": 6,
       "1ci5p5s": 1,
-      "1uqimx0": 2
+      "1uqimx0": 2,
+      "19xkzxw": 4
     }
   },
   "items": [
@@ -724,6 +725,129 @@
         "regmeetOutcome": "aprobada",
         "regmeetTitle": "11/2025/PGRU, Moció del Grup Municipal Socialista de Riba-roja per a l'habilitació de crèdits ICO sense interés per als municipis afectats per la Dana",
         "status": "match"
+      }
+    },
+    {
+      "plenoId": "19xkzxw",
+      "plenoDate": "2024-09-09",
+      "itemNumber": 3,
+      "excerpt": "del punt 3, que és l'acord relatiu delegació de minimització d'impacte de la partida de llobatera polígon 40 parcel·la 9. Ho llevem a favor. No s'ha aprovat per unanimitat.",
+      "outcome": "aprobado",
+      "votes": [
+        {
+          "bloc": "PSOE",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "PP",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "VOX",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "Compromís",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "EU-Podem",
+          "direction": "a_favor"
+        }
+      ],
+      "confidence": 0.7,
+      "requiresHumanApproval": true,
+      "engine": "llm",
+      "regmeetCheck": {
+        "regmeetOutcome": "aprobada",
+        "regmeetTitle": "Expedient: 6555/2023/GEN, Acord relatiu a la Declaració Individualitzada de Minimització d'impacte territorial en PARTIDA “LA LLOVATERA” POLÍGON 40, PARCEL·LA 9",
+        "status": "match"
+      }
+    },
+    {
+      "plenoId": "19xkzxw",
+      "plenoDate": "2024-09-09",
+      "itemNumber": 5,
+      "excerpt": "nosotros desde el grupo municipal de compromis eh anem a votar a favor de eh... donar les gràcies al regidor per l'explicació del este reconeixement extrajudicial",
+      "outcome": null,
+      "votes": [
+        {
+          "bloc": "Compromís",
+          "direction": "a_favor"
+        }
+      ],
+      "confidence": 0.65,
+      "requiresHumanApproval": true,
+      "engine": "llm",
+      "regmeetCheck": {
+        "regmeetOutcome": "aprobada",
+        "regmeetTitle": "Expedient: 4204/2024/GEN, Aprovació de l'expedient de reconeixement extrajudicial núm. 2-2024-PLE.",
+        "status": "outcome-mismatch"
+      }
+    },
+    {
+      "plenoId": "19xkzxw",
+      "plenoDate": "2024-09-09",
+      "itemNumber": 6,
+      "excerpt": "Passem a la votació del punt 6... Queda aprovada per recol·loix a favor de Guxavistes, abstenció de Vox, d'Escarolina Podem i del Partit Popular.",
+      "outcome": "aprobado",
+      "votes": [
+        {
+          "bloc": "VOX",
+          "direction": "abstencion"
+        },
+        {
+          "bloc": "EU-Podem",
+          "direction": "abstencion"
+        },
+        {
+          "bloc": "PP",
+          "direction": "abstencion"
+        }
+      ],
+      "confidence": 0.65,
+      "requiresHumanApproval": true,
+      "engine": "llm",
+      "regmeetCheck": {
+        "regmeetOutcome": "aprobada",
+        "regmeetTitle": "Expedient: 3281/2024/GEN, Aprovació del Compte General corresponent a l'exercici 2023",
+        "status": "match"
+      }
+    },
+    {
+      "plenoId": "19xkzxw",
+      "plenoDate": "2024-09-09",
+      "itemNumber": 9,
+      "excerpt": "Passem a la votació del punt nou que es aprovació de este nou manual... Queda aprovada a favor dels socialistes, abstenció de Vox, Esquerra Unida i Podemos... a favor també Esquerra Unida i compromís, perdoneu, no passa res, es rectifica, i vaig en contra del Partit Popular",
+      "outcome": "aprobado",
+      "votes": [
+        {
+          "bloc": "PSOE",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "VOX",
+          "direction": "abstencion"
+        },
+        {
+          "bloc": "EU-Podem",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "Compromís",
+          "direction": "a_favor"
+        },
+        {
+          "bloc": "PP",
+          "direction": "en_contra"
+        }
+      ],
+      "confidence": 0.85,
+      "requiresHumanApproval": true,
+      "engine": "llm",
+      "regmeetCheck": {
+        "regmeetOutcome": null,
+        "status": "item-not-found"
       }
     }
   ]

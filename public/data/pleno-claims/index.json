@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T10:26:29.184Z",
+  "generatedAt": "2026-12-17T10:28:52.443Z",
   "version": "1",
   "plenos": [
     {
@@ -123,7 +123,7 @@
         "movilidad": 4,
         "salud": 1
       },
-      "bytes": 416078
+      "bytes": 416080
     },
     {
       "plenoId": "brxx5g",
@@ -264,7 +264,7 @@
         "empleo": 3,
         "movilidad": 1
       },
-      "bytes": 324583
+      "bytes": 324579
     },
     {
       "plenoId": "ma87e0",
@@ -389,7 +389,7 @@
         "cultura": 6,
         "educacion": 2
       },
-      "bytes": 347166
+      "bytes": 347200
     },
     {
       "plenoId": "1pe3qs8",
@@ -649,7 +649,7 @@
         "educacion": 9,
         "salud": 3
       },
-      "bytes": 488316
+      "bytes": 488322
     },
     {
       "plenoId": "1sk3q3c",
@@ -671,7 +671,7 @@
         "medio-ambiente": 8,
         "transparencia": 1
       },
-      "bytes": 20566
+      "bytes": 20578
     },
     {
       "plenoId": "1ci5p5s",
@@ -703,7 +703,7 @@
         "empleo": 7,
         "seguridad": 2
       },
-      "bytes": 260005
+      "bytes": 260017
     },
     {
       "plenoId": "1uqimx0",
@@ -732,6 +732,36 @@
         "cultura": 2
       },
       "bytes": 258449
+    },
+    {
+      "plenoId": "19xkzxw",
+      "plenoDate": "2024-09-09",
+      "chunkPath": "pleno-claims/19xkzxw.json",
+      "itemCount": 178,
+      "toggleCount": 178,
+      "byVerdict": {
+        "sin-datos": 178
+      },
+      "byType": {
+        "afirmacion_numerica": 82,
+        "cita_obra": 61,
+        "cita_convenio": 4,
+        "promesa": 31
+      },
+      "byTopic": {
+        "fiscal": 27,
+        "urbanismo": 55,
+        "medio-ambiente": 26,
+        "vivienda": 4,
+        "transparencia": 4,
+        "other": 19,
+        "movilidad": 34,
+        "empleo": 5,
+        "social": 1,
+        "educacion": 2,
+        "seguridad": 1
+      },
+      "bytes": 293372
     },
     {
       "plenoId": "1tgd1h4",
@@ -836,64 +866,64 @@
     }
   ],
   "totals": {
-    "items": 5351,
-    "literalesDistintos": 4996,
-    "plenos": 29,
+    "items": 5529,
+    "literalesDistintos": 5160,
+    "plenos": 30,
     "byVerdict": {
-      "sin-datos": 5320,
+      "sin-datos": 5498,
       "parcial": 22,
       "verificado": 9
     },
     "byTopicVerdict": {
       "transparencia": {
-        "sin-datos": 622,
+        "sin-datos": 626,
         "verificado": 3,
         "parcial": 1
       },
       "empleo": {
-        "sin-datos": 248,
+        "sin-datos": 253,
         "parcial": 1
       },
       "cultura": {
         "sin-datos": 239
       },
       "fiscal": {
-        "sin-datos": 909,
+        "sin-datos": 936,
         "parcial": 1
       },
       "urbanismo": {
-        "sin-datos": 940,
+        "sin-datos": 995,
         "parcial": 5,
         "verificado": 5
       },
       "educacion": {
-        "sin-datos": 253,
+        "sin-datos": 255,
         "parcial": 2
       },
       "vivienda": {
-        "sin-datos": 165
+        "sin-datos": 169
       },
       "other": {
-        "sin-datos": 396,
+        "sin-datos": 415,
         "parcial": 1
       },
       "social": {
-        "sin-datos": 360,
+        "sin-datos": 361,
         "parcial": 4
       },
       "seguridad": {
-        "sin-datos": 178,
+        "sin-datos": 179,
         "parcial": 1
       },
       "salud": {
         "sin-datos": 144
       },
       "movilidad": {
-        "sin-datos": 254,
+        "sin-datos": 288,
         "parcial": 2
       },
       "medio-ambiente": {
-        "sin-datos": 612,
+        "sin-datos": 638,
         "parcial": 4,
         "verificado": 1
       }
@@ -901,27 +931,27 @@
     "cobertura": {
       "porTipo": {
         "promesa": {
-          "total": 624,
+          "total": 655,
           "sinCorpus": 0,
-          "comprobadoSinHallar": 580,
+          "comprobadoSinHallar": 611,
           "noConsta": 44
         },
         "cita_obra": {
-          "total": 1701,
+          "total": 1762,
           "sinCorpus": 6,
-          "comprobadoSinHallar": 1244,
+          "comprobadoSinHallar": 1305,
           "noConsta": 451
         },
         "afirmacion_numerica": {
-          "total": 2314,
-          "sinCorpus": 1592,
-          "comprobadoSinHallar": 522,
+          "total": 2396,
+          "sinCorpus": 1660,
+          "comprobadoSinHallar": 536,
           "noConsta": 200
         },
         "cita_convenio": {
-          "total": 709,
-          "sinCorpus": 582,
-          "comprobadoSinHallar": 69,
+          "total": 713,
+          "sinCorpus": 585,
+          "comprobadoSinHallar": 70,
           "noConsta": 58
         },
         "valoracion_politica": {
@@ -933,15 +963,15 @@
       },
       "porTema": {
         "transparencia": {
-          "total": 626,
-          "sinCorpus": 391,
+          "total": 630,
+          "sinCorpus": 395,
           "comprobadoSinHallar": 132,
           "noConsta": 103
         },
         "empleo": {
-          "total": 249,
-          "sinCorpus": 148,
-          "comprobadoSinHallar": 76,
+          "total": 254,
+          "sinCorpus": 152,
+          "comprobadoSinHallar": 77,
           "noConsta": 25
         },
         "cultura": {
@@ -951,45 +981,45 @@
           "noConsta": 33
         },
         "fiscal": {
-          "total": 910,
-          "sinCorpus": 411,
-          "comprobadoSinHallar": 388,
+          "total": 937,
+          "sinCorpus": 422,
+          "comprobadoSinHallar": 404,
           "noConsta": 111
         },
         "urbanismo": {
-          "total": 950,
-          "sinCorpus": 255,
-          "comprobadoSinHallar": 511,
+          "total": 1005,
+          "sinCorpus": 279,
+          "comprobadoSinHallar": 542,
           "noConsta": 184
         },
         "educacion": {
-          "total": 255,
+          "total": 257,
           "sinCorpus": 94,
-          "comprobadoSinHallar": 140,
+          "comprobadoSinHallar": 142,
           "noConsta": 21
         },
         "vivienda": {
-          "total": 165,
-          "sinCorpus": 82,
-          "comprobadoSinHallar": 71,
+          "total": 169,
+          "sinCorpus": 84,
+          "comprobadoSinHallar": 73,
           "noConsta": 12
         },
         "other": {
-          "total": 397,
-          "sinCorpus": 193,
-          "comprobadoSinHallar": 165,
+          "total": 416,
+          "sinCorpus": 200,
+          "comprobadoSinHallar": 177,
           "noConsta": 39
         },
         "social": {
-          "total": 364,
+          "total": 365,
           "sinCorpus": 152,
-          "comprobadoSinHallar": 172,
+          "comprobadoSinHallar": 173,
           "noConsta": 40
         },
         "seguridad": {
-          "total": 179,
+          "total": 180,
           "sinCorpus": 88,
-          "comprobadoSinHallar": 55,
+          "comprobadoSinHallar": 56,
           "noConsta": 36
         },
         "salud": {
@@ -999,41 +1029,41 @@
           "noConsta": 26
         },
         "movilidad": {
-          "total": 256,
-          "sinCorpus": 52,
-          "comprobadoSinHallar": 172,
+          "total": 290,
+          "sinCorpus": 59,
+          "comprobadoSinHallar": 199,
           "noConsta": 32
         },
         "medio-ambiente": {
-          "total": 617,
-          "sinCorpus": 187,
-          "comprobadoSinHallar": 336,
+          "total": 643,
+          "sinCorpus": 199,
+          "comprobadoSinHallar": 350,
           "noConsta": 94
         }
       },
       "corpus": {
-        "promises": 580,
-        "tenders": 1831,
-        "tenders-ted": 1819,
-        "bdns": 601,
+        "promises": 611,
+        "tenders": 1907,
+        "tenders-ted": 1895,
+        "bdns": 616,
         "curator-downgrade": 38,
         "verdict-engine": 457,
         "plenos-agendas": 3
       },
       "porClaseDocumental": {
         "porClase": {
-          "presupuesto": 72,
-          "informe-tecnico": 43,
+          "presupuesto": 73,
+          "informe-tecnico": 48,
           "convenio": 56,
-          "contrato": 91,
+          "contrato": 92,
           "acta": 5,
           "plan-interno": 13,
-          "expediente": 25,
+          "expediente": 27,
           "ordenanza": 10
         },
-        "sinDocumento": 1856,
+        "sinDocumento": 1918,
         "apartadas": 24,
-        "total": 2180
+        "total": 2251
       },
       "pasadas": {
         "porMarca": {
@@ -1056,10 +1086,10 @@
       }
     },
     "retenidas": {
-      "acusacion_publica": 3573,
+      "acusacion_publica": 3666,
       "promesa": 86,
       "cita_obra": 137,
-      "afirmacion_numerica": 293,
+      "afirmacion_numerica": 294,
       "cita_convenio": 63,
       "valoracion_politica": 1
     },
@@ -1068,9 +1098,9 @@
       "literal-traducido": 574,
       "literal-alucinado": 2,
       "retirada": 2,
-      "contradicho": 1,
-      "acusacion-opinativa": 1438,
-      "acusacion-cotejada-sin-respaldo": 1678,
+      "contradicho": 2,
+      "acusacion-opinativa": 1452,
+      "acusacion-cotejada-sin-respaldo": 1757,
       "acusacion-sin-corpus": 153,
       "acusacion-no-consta": 303
     },
@@ -1079,7 +1109,7 @@
         "literal-traducido": 574,
         "literal-alucinado": 2
       },
-      "evaluadas": 5927,
+      "evaluadas": 6105,
       "sinVigente": 0,
       "sinJuzgar": {
         "fuente-sin-lengua": 18,
@@ -1089,7 +1119,7 @@
     },
     "retenidasSinProcedencia": 2,
     "procedenciaDelLiteral": {
-      "en-vigente": 4330,
+      "en-vigente": 4508,
       "solo-en-sustituida": 814,
       "sin-determinar": 186,
       "transcripcion-dudosa": 21
@@ -1098,8 +1128,8 @@
       "literal-no-dicho": 2
     },
     "sinDatosPorque": {
-      "sinCorpus": 2180,
-      "comprobadoSinHallar": 2386,
+      "sinCorpus": 2251,
+      "comprobadoSinHallar": 2493,
       "noConsta": 754
     }
   }

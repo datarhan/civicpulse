@@ -1,6 +1,6 @@
 {
   "plenoId": "anrfd5",
-  "generatedAt": "2026-12-14T10:24:05.486Z",
+  "generatedAt": "2026-12-17T10:13:43.266Z",
   "model": "gemini-3.5-flash",
   "promptVersion": "speaker-map-v2",
   "chunkSeconds": 600,
@@ -4888,6 +4888,5292 @@
       "end": 6574.6,
       "speaker": "c10/SPEAKER_04",
       "text": "Es va veure el dimecres com gastaven mitjos públics per a reivindicar coses privades. En este mòbil. La Policia Local de València i els bombers de València"
+    },
+    {
+      "start": 5400,
+      "end": 5405.3,
+      "speaker": "c09/SPEAKER_00",
+      "text": "de l'estació de veres què passa en la zona nord i m'escapa avall en els ponts que hi havia una trepa de fusta que passava a la Vallesa."
+    },
+    {
+      "start": 5405.3,
+      "end": 5412,
+      "speaker": "c09/SPEAKER_00",
+      "text": "I eixos dos ponts diuen que siguen que és per a anar per el el camí que mos duia fins al Saler, que anàvem en bici o o caminant."
+    },
+    {
+      "start": 5412,
+      "end": 5418,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Exactament ahí és on ha de faltar eixos dos ponts. Aixina és que ahí tota la força que pugam fer, pues millor."
+    },
+    {
+      "start": 5418,
+      "end": 5423.6,
+      "speaker": "c09/SPEAKER_00",
+      "text": "I a més, eh, el l'IBA entrarà de l'institucional, perquè malauradament, si de matí tenim un incendi i passa d'això,"
+    },
+    {
+      "start": 5423.6,
+      "end": 5429.5,
+      "speaker": "c09/SPEAKER_00",
+      "text": "pues tot el món correria. I que ara se pensa que no té problemes, després tindria problemes."
+    },
+    {
+      "start": 5429.5,
+      "end": 5435.7,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Nosaltres, eh, aprovant açò, sí que tenim la consciència tranquil·la i a més pensem que se deu de fer en caràcter d'emergència."
+    },
+    {
+      "start": 5435.7,
+      "end": 5443.1,
+      "speaker": "c09/SPEAKER_00",
+      "text": "De perquè és molt més important, no perquè Vila Marchante o Pedralba o altres llocs no s'ho mereixquen, és que nosaltres som el poble que més"
+    },
+    {
+      "start": 5443.1,
+      "end": 5450.1,
+      "speaker": "c09/SPEAKER_00",
+      "text": "xalets tenim per, bueno, per l'urbanisme dels anys 70, 80, 90, més tenim la zona d'interfaz. I a més,"
+    },
+    {
+      "start": 5450.1,
+      "end": 5456.6,
+      "speaker": "c09/SPEAKER_00",
+      "text": "està el pulmó de la Vallesa. I eixe és clau per a València, per a Paterna i per a tot això."
+    },
+    {
+      "start": 5456.6,
+      "end": 5463.8,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Una pavesa d'una canya que incendiarà el com ja va passar en l'any 94 la Vallesa seria un problema de primer ordre."
+    },
+    {
+      "start": 5463.8,
+      "end": 5470.3,
+      "speaker": "c09/SPEAKER_00",
+      "text": "I per a que els bombers puguen actuar rapidíssimament tenen que tindre eixos sistemes que que abans no tenien, val?"
+    },
+    {
+      "start": 5470.3,
+      "end": 5473.8,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Passem a a la votació d'este punt, si vos pareix."
+    },
+    {
+      "start": 5473.8,
+      "end": 5482.5,
+      "speaker": "c09/SPEAKER_00",
+      "text": "[pausa]"
+    },
+    {
+      "start": 5482.5,
+      "end": 5486.8,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Són dos, no?"
+    },
+    {
+      "start": 5486.8,
+      "end": 5491.2,
+      "speaker": "c09/SPEAKER_01",
+      "text": "[inaudible]"
+    },
+    {
+      "start": 5491.2,
+      "end": 5497.4,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Són de, sí, sí, sí. S'aprova per unanimitat lo de l'esponja, val?"
+    },
+    {
+      "start": 5497.4,
+      "end": 5503.5,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Eh, passem al següent punt de l'ordre del dia, que és el nou, que és una moció conjunta del Grup Municipal Socialista, Compromís per Riba-roja"
+    },
+    {
+      "start": 5503.5,
+      "end": 5508.6,
+      "speaker": "c09/SPEAKER_00",
+      "text": "i, eh, Esquerra Unida Podem. Té la paraula, eh, i qui, Raquel."
+    },
+    {
+      "start": 5508.6,
+      "end": 5514.7,
+      "speaker": "c09/SPEAKER_02",
+      "text": "Gràcies, alcalde. Bueno, hui al nostre grup, el Grup Municipal Socialista, Compromís i Esquerra Unida Podem,"
+    },
+    {
+      "start": 5514.7,
+      "end": 5520.7,
+      "speaker": "c09/SPEAKER_02",
+      "text": "el sembla veu per totes les reivindicacions que estan portant des de fa un mes els bombers i bomberes del Consorci Provincial de València."
+    },
+    {
+      "start": 5520.7,
+      "end": 5526.9,
+      "speaker": "c09/SPEAKER_02",
+      "text": "Bomberes i bombers que quan Riba-roja va patir la DANA, ahí estaven, que quan hem patit i patim els incendis, ahí tornen a estar,"
+    },
+    {
+      "start": 5526.9,
+      "end": 5533.2,
+      "speaker": "c09/SPEAKER_02",
+      "text": "i perquè davant qualsevol emergència, sempre han estat, defenent les nostres vides, les nostres cases i els nostres béns."
+    },
+    {
+      "start": 5533.2,
+      "end": 5540.3,
+      "speaker": "c09/SPEAKER_02",
+      "text": "Per elles i per ells, hui vos demane que escolteu este àudio que vaig a posar. No és ficció, és realitat,"
+    },
+    {
+      "start": 5540.3,
+      "end": 5546.9,
+      "speaker": "c09/SPEAKER_02",
+      "text": "un àudio de les manifestacions que estan fent estos dies simplement per defendre allò que tots nosaltres mereixem,"
+    },
+    {
+      "start": 5546.9,
+      "end": 5551.7,
+      "speaker": "c09/SPEAKER_02",
+      "text": "una garantia de seguretat i protecció davant de les emergències."
+    },
+    {
+      "start": 5551.7,
+      "end": 5555.8,
+      "speaker": "c09/SPEAKER_03",
+      "text": "Estamos aquí porque la Diputación nos ha abandonado."
+    },
+    {
+      "start": 5555.8,
+      "end": 5560.8,
+      "speaker": "c09/SPEAKER_03",
+      "text": "Nos dijeron que íbamos a que nos iban a modernizar con la situación de la DANA, que iban a invertir en nosotros,"
+    },
+    {
+      "start": 5560.8,
+      "end": 5565.7,
+      "speaker": "c09/SPEAKER_03",
+      "text": "y lo que nos hemos encontrado es una propuesta de incremento de personal a partir de 2027."
+    },
+    {
+      "start": 5565.7,
+      "end": 5571.1,
+      "speaker": "c09/SPEAKER_03",
+      "text": "Es una propuesta de personal que ya casi que la tendría que abordar la siguiente legislatura."
+    },
+    {
+      "start": 5571.1,
+      "end": 5576.6,
+      "speaker": "c09/SPEAKER_03",
+      "text": "Entendemos que la próxima DANA y los y y las exigencias las tenemos ya. Hoy por los incendios forestales"
+    },
+    {
+      "start": 5576.6,
+      "end": 5582.1,
+      "speaker": "c09/SPEAKER_03",
+      "text": "en en otoño por la DANA, estamos sin vehículos, estamos sin formación, estamos totalmente abandonados."
+    },
+    {
+      "start": 5582.1,
+      "end": 5587.6,
+      "speaker": "c09/SPEAKER_03",
+      "text": "Y el el ciudadano tiene que saber que no existe ningún plan ni ninguna estrategia para poder afrontar este otoño la próxima DANA."
+    },
+    {
+      "start": 5587.6,
+      "end": 5592.4,
+      "speaker": "c09/SPEAKER_04",
+      "text": "Lo que nos están ofreciendo es que subestimemos nuestras condiciones laborales"
+    },
+    {
+      "start": 5592.4,
+      "end": 5597.6,
+      "speaker": "c09/SPEAKER_04",
+      "text": "y precarias. Nos están diciendo y poniéndonos a nuestra merced que escojamos entre salud"
+    },
+    {
+      "start": 5597.6,
+      "end": 5602.9,
+      "speaker": "c09/SPEAKER_04",
+      "text": "o personal, y eso no puede ser."
+    },
+    {
+      "start": 5602.9,
+      "end": 5608.6,
+      "speaker": "c09/SPEAKER_02",
+      "text": "Així no podem seguir, com heu escoltat. I esta reflexió va per a tot este ple, també per als veïns i veïnes que ens poden escoltar,"
+    },
+    {
+      "start": 5608.6,
+      "end": 5614.3,
+      "speaker": "c09/SPEAKER_02",
+      "text": "i la pregunta va directa al portaveu del Partit Popular. Vosté, que està treballant en la Diputació de València,"
+    },
+    {
+      "start": 5614.3,
+      "end": 5619.7,
+      "speaker": "c09/SPEAKER_02",
+      "text": "sap tot el que està passant actualment? Què opina sobre les reivindicacions que estan fent els bombers i les bomberes?"
+    },
+    {
+      "start": 5619.7,
+      "end": 5626.7,
+      "speaker": "c09/SPEAKER_02",
+      "text": "Està al costat d'ells i d'elles? Creu que la Diputació ha de reprendre les negociacions? Gràcies."
+    },
+    {
+      "start": 5626.7,
+      "end": 5634.3,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Més paraules? Alberto."
+    },
+    {
+      "start": 5634.3,
+      "end": 5640.2,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Bueno, jo, eh, la moció entenc que els tres grups van conjunta, però jo estos"
+    },
+    {
+      "start": 5640.2,
+      "end": 5646.5,
+      "speaker": "c09/SPEAKER_05",
+      "text": "àudios jo li podria ficar un àudio completament dient lo contrari. No sé qui són les persones que han comentat en el àudio lo que han comentat,"
+    },
+    {
+      "start": 5646.5,
+      "end": 5652.1,
+      "speaker": "c09/SPEAKER_05",
+      "text": "que em pareix molt lícit el que diguen lo que diguen, però no per això creïble."
+    },
+    {
+      "start": 5652.1,
+      "end": 5658,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Jo sols dir que els pressupostos de la Diputació de València s'han incrementat"
+    },
+    {
+      "start": 5658,
+      "end": 5663.3,
+      "speaker": "c09/SPEAKER_05",
+      "text": "molt notòriament des de que el Partit Popular està en la Diputació."
+    },
+    {
+      "start": 5663.3,
+      "end": 5669.4,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Eixa persona, la primera que ha parlat, si eren dos o si no serà al principi, ha dit que fins al 2027 no s'incrementa la plantilla. Mentida."
+    },
+    {
+      "start": 5669.4,
+      "end": 5675.6,
+      "speaker": "c09/SPEAKER_05",
+      "text": "En gener del 2026 hauran acabat la formació 246 bombers que s'incorporaran."
+    },
+    {
+      "start": 5675.6,
+      "end": 5680.4,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Quan ara n'hi han 108 interins treballant."
+    },
+    {
+      "start": 5680.4,
+      "end": 5685.4,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Els bombers, clar que els tenim que agrair molt, moltíssim."
+    },
+    {
+      "start": 5685.4,
+      "end": 5691.6,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Tot el món té que saber que al millor per exemple un bomber hui en dia cobra 125.000 euros un bomber,"
+    },
+    {
+      "start": 5691.6,
+      "end": 5696.8,
+      "speaker": "c09/SPEAKER_05",
+      "text": "no un oficial ni un mando, un bomber 125.000 en hores extres."
+    },
+    {
+      "start": 5696.8,
+      "end": 5702.2,
+      "speaker": "c09/SPEAKER_05",
+      "text": "125.000 euros."
+    },
+    {
+      "start": 5702.2,
+      "end": 5707.7,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Més de 20 milions de pessetes anuals."
+    },
+    {
+      "start": 5707.7,
+      "end": 5713.2,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Anuals."
+    },
+    {
+      "start": 5713.2,
+      "end": 5718.8,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Que fiquen en perill la vida, que salven vides? Sí. Que ho han elegit ells? Sí. Que els tenim que estar agraïts? Per supost."
+    },
+    {
+      "start": 5718.8,
+      "end": 5724.7,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Però cada u té que saber on es troba i per què es troba. La Diputació lo que està fent, lo que està intentant"
+    },
+    {
+      "start": 5724.7,
+      "end": 5730.4,
+      "speaker": "c09/SPEAKER_05",
+      "text": "fer és incrementar la plantilla dels bombers del Consorci per a que de esta forma"
+    },
+    {
+      "start": 5730.4,
+      "end": 5736,
+      "speaker": "c09/SPEAKER_05",
+      "text": "els 9 milions d'euros que n'hi han pressupostats per al 2025 per a hores extres, 9 milions"
+    },
+    {
+      "start": 5736,
+      "end": 5741.2,
+      "speaker": "c09/SPEAKER_05",
+      "text": "d'euros per a unes 400 persones, 9 milions d'euros en hores extres,"
+    },
+    {
+      "start": 5741.2,
+      "end": 5746.7,
+      "speaker": "c09/SPEAKER_05",
+      "text": "se reduïsca dràsticament i el número de bombers siga augmentat de forma dràstica."
+    },
+    {
+      "start": 5746.7,
+      "end": 5752.2,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Durant els anys en el que Compromís va estar al mando del Consorci, el número de bombers caigué."
+    },
+    {
+      "start": 5752.2,
+      "end": 5757.7,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Caigué perquè ells no ficaren lo que tenien que ficar, diners, i les oposicions tardaven molt en eixir i perquè altres institucions com la"
+    },
+    {
+      "start": 5757.7,
+      "end": 5763.3,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Diputació d'Alacant, la Diputació de les Illes Balears traien oposicions i els que estaven treballant ací"
+    },
+    {
+      "start": 5763.3,
+      "end": 5769.3,
+      "speaker": "c09/SPEAKER_05",
+      "text": "se n'anaven a aquelles institucions perquè tenien la plaça fixa. Ara, com he dit, en el 2026,"
+    },
+    {
+      "start": 5769.3,
+      "end": 5775,
+      "speaker": "c09/SPEAKER_05",
+      "text": "en gener, finalitzaran la formació 246 bombers."
+    },
+    {
+      "start": 5775,
+      "end": 5780.2,
+      "speaker": "c09/SPEAKER_05",
+      "text": "I pro- i pròximament se està fent una altra OPE per a incorporar més quantitat de bombers en tots els parcs."
+    },
+    {
+      "start": 5780.2,
+      "end": 5785.9,
+      "speaker": "c09/SPEAKER_05",
+      "text": "Lo que està clar és que els bombers salven vides, els bombers han elegit ser bombers,"
+    },
+    {
+      "start": 5785.9,
+      "end": 5791.8,
+      "speaker": "c09/SPEAKER_05",
+      "text": "però també està clar que, com va dir José Ángel de Cuenca quan va vindre ací, intervenció en el"
+    },
+    {
+      "start": 5791.8,
+      "end": 5797.6,
+      "speaker": "c09/SPEAKER_05",
+      "text": "quan se juntaren a parlar que les vostés diuen en la moció que les negociacions no se tallen, mai s'han tallat. En març de, acabe ja,"
+    },
+    {
+      "start": 5797.6,
+      "end": 5803.2,
+      "speaker": "c09/SPEAKER_05",
+      "text": "en març de enguany se dugué a cap uns acords. Intervenció la tirat per a carrer perquè trenquen"
+    },
+    {
+      "start": 5803.2,
+      "end": 5808.8,
+      "speaker": "c09/SPEAKER_05",
+      "text": "les regles del gasto legal, de la llur legal que des del Govern d'Espanya se marca. Hores d'ara eixe acord és il·legal econòmicament. Continué després, gràcies."
+    },
+    {
+      "start": 5808.8,
+      "end": 5817,
+      "speaker": "c09/SPEAKER_00",
+      "text": "Més paraules? Eh, Vox, José Luis."
+    },
+    {
+      "start": 5817,
+      "end": 5823.8,
+      "speaker": "c09/SPEAKER_06",
+      "text": "[inaudible] se pueda hacer con bomberos, es verdad, o sea, nos salvan la vida, nos ayudan, etc."
+    },
+    {
+      "start": 5823.8,
+      "end": 5829.5,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Pero sinceramente creo que este tipo de manifestaciones está completamente dirigida."
+    },
+    {
+      "start": 5829.5,
+      "end": 5836.5,
+      "speaker": "c09/SPEAKER_06",
+      "text": "La propuesta de más medios, más recursos..."
+    },
+    {
+      "start": 5836.5,
+      "end": 5840,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Gracias."
+    },
+    {
+      "start": 5840,
+      "end": 5845.6,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Eh, indicaba que es muy complicado que alguien se pudiera meter con con el cuerpo y con el Consorcio de Bomberos. Es realmente"
+    },
+    {
+      "start": 5845.6,
+      "end": 5851.2,
+      "speaker": "c09/SPEAKER_06",
+      "text": "complicado por todo lo que hacen y lo único que podemos estar es agradecidos. Pero creo sinceramente que este tipo"
+    },
+    {
+      "start": 5851.2,
+      "end": 5856.9,
+      "speaker": "c09/SPEAKER_06",
+      "text": "de reclamaciones, más en este momento, como a la izquierda se le han acabado ya los argumentos, eh creo que está completamente dirigida."
+    },
+    {
+      "start": 5856.9,
+      "end": 5862.6,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Le voy a dar algunos datos. El coste destinado a los bomberos en la Generalitat Valenciana ha experimentado un incremento"
+    },
+    {
+      "start": 5862.6,
+      "end": 5868.2,
+      "speaker": "c09/SPEAKER_06",
+      "text": "significativo en los últimos años. En el 2025 el presupuesto de la Sociedad Valenciana de Gestión Integral de Servicios de Emergencia,"
+    },
+    {
+      "start": 5868.2,
+      "end": 5873.6,
+      "speaker": "c09/SPEAKER_06",
+      "text": "que incluye bomberos forestales, etcétera, incrementó un 30,3 % respecto del 2024,"
+    },
+    {
+      "start": 5873.6,
+      "end": 5879.1,
+      "speaker": "c09/SPEAKER_06",
+      "text": "de 57,4 millones a 74,8 millones de euros."
+    },
+    {
+      "start": 5879.1,
+      "end": 5884.7,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Y este aumento en el presupuesto refleja por supuesto un mayor compromiso para mejorar los medios. ¿Que hacen falta?"
+    },
+    {
+      "start": 5884.7,
+      "end": 5890.1,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Por supertíscimo que hacen falta más medios."
+    },
+    {
+      "start": 5890.1,
+      "end": 5895.5,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Adicionalmente el Consorcio de Bomberos de Valencia tuvo para el 2024"
+    },
+    {
+      "start": 5895.5,
+      "end": 5901,
+      "speaker": "c09/SPEAKER_06",
+      "text": "el mayor presupuesto de la historia, el mayor, con un total aprobado de 93,97 millones,"
+    },
+    {
+      "start": 5901,
+      "end": 5906.7,
+      "speaker": "c09/SPEAKER_06",
+      "text": "es decir, un 5,39 % de incremento sobre el año anterior. Es cierto que se necesitan más medios,"
+    },
+    {
+      "start": 5906.7,
+      "end": 5912.4,
+      "speaker": "c09/SPEAKER_06",
+      "text": "eh trajes, cuando he hablado con ellos en la DANA, trajes todavía de más calidad, pero al final eh tenemos unos recursos limitados."
+    },
+    {
+      "start": 5912.4,
+      "end": 5918.2,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Ojalá si se practicaran unas políticas de eh económicas reales donde se pudiera recaudar más, se pudiera necesitar se pudiera dotar a esta a estos bomberos"
+    },
+    {
+      "start": 5918.2,
+      "end": 5923.8,
+      "speaker": "c09/SPEAKER_06",
+      "text": "de mejores camiones, de mejores trajes, eh de más seguridad, etcétera."
+    },
+    {
+      "start": 5923.8,
+      "end": 5928,
+      "speaker": "c09/SPEAKER_06",
+      "text": "Vuelvo a repetir, es algo complicado porque"
+    },
+    {
+      "start": 6600,
+      "end": 6608.2,
+      "speaker": "c11/SPEAKER_01",
+      "text": "ciutat varen intervenir perquè estaven gastant mitjans públics que no tenien permís per a fer-ho."
+    },
+    {
+      "start": 6608.2,
+      "end": 6616.4,
+      "speaker": "c11/SPEAKER_01",
+      "text": "La UVE no constava ni de una persona en el carrer, ni de un efectivo, ni uno. La UVE, la Unitat Valenciana d'Emergències que vostè anomena, soles tenia personal administratiu"
+    },
+    {
+      "start": 6616.4,
+      "end": 6625.1,
+      "speaker": "c11/SPEAKER_01",
+      "text": "en un despacho. No valia per a res perquè no existia. No existia, soles estava configurat, com moltes coses que vostès fan, el nom, la publicitat i les"
+    },
+    {
+      "start": 6625.1,
+      "end": 6636.3,
+      "speaker": "c11/SPEAKER_01",
+      "text": "publicacions que vostès poden fer en les xarxes socials. Clar que un bomber se ho mereix tot, per supost, però si vostè diu que ací un funcionari del grup C cobra cent vint-i-cinc mil euros anuals,"
+    },
+    {
+      "start": 6636.3,
+      "end": 6648.9,
+      "speaker": "c11/SPEAKER_01",
+      "text": "si tots no ho troben una barbaritat, començant pel regidor d'Hisenda, n'hi haurà que fer-se ho mirar, perquè un funcionari del grup C cobre cent vint-i-cinc mil euros anuals..."
+    },
+    {
+      "start": 6648.9,
+      "end": 6659.9,
+      "speaker": "c11/SPEAKER_01",
+      "text": "Per què? Perquè n'hi ha un dèficit de plantilla, per supost que n'hi ha un dèficit de plantilla, però no està creat pel Partit Popular. El Partit Popular quan vingué, en inversió si volen,"
+    },
+    {
+      "start": 6659.9,
+      "end": 6669.8,
+      "speaker": "c11/SPEAKER_01",
+      "text": "en el dos mil vint-i-un el Botànic feu una inversió en cotxes, camions, vehicles, maquinària, roba"
+    },
+    {
+      "start": 6669.8,
+      "end": 6679.5,
+      "speaker": "c11/SPEAKER_01",
+      "text": "de un milió d'euros, de un milió d'euros, un milió trenta-cinc en el dos mil vint-i-dos, set milions"
+    },
+    {
+      "start": 6679.5,
+      "end": 6690,
+      "speaker": "c11/SPEAKER_01",
+      "text": "l'any passat, sense comptar els vint milions de la DANA la Diputació de València, set milions en el dos mil vint-i-quatre, un milió en el dos mil vint-i-dos."
+    },
+    {
+      "start": 6690,
+      "end": 6700.8,
+      "speaker": "c11/SPEAKER_01",
+      "text": "La DANA va trencar vehicles, va trencar camions, i si tornara a passar, ja li dic que no estem preparats ni l'Ajuntament de Riba-roja, ni el de València, ni ningú,"
+    },
+    {
+      "start": 6700.8,
+      "end": 6712.5,
+      "speaker": "c11/SPEAKER_01",
+      "text": "perquè lo que passà, que no vulgam que torne a passar, Déu no ho vulga, és inconcebible, és un desastre natural, una catàstrofe i ningú està preparat,"
+    },
+    {
+      "start": 6712.5,
+      "end": 6725,
+      "speaker": "c11/SPEAKER_01",
+      "text": "ni l'administració pública de Riba-roja, ni la de València, ni la de la Comunitat Valenciana. Moltes gràcies."
+    },
+    {
+      "start": 6725,
+      "end": 6728,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Paraules Vox, José."
+    },
+    {
+      "start": 6728,
+      "end": 6736.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Gracias, a ver... yo sepa no he hablado nada del... sí, sí, gracias. Yo sepa no he hablado nada del sueldo"
+    },
+    {
+      "start": 6736.5,
+      "end": 6746.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "de ningún bombero, he dicho que se ha incrementado y que están con el mayor presupuesto de la historia. Es más, hoy"
+    },
+    {
+      "start": 6746.5,
+      "end": 6759.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "se ha realizado la asamblea del consorcio de bomberos y se han incrementado en veintitrés plazas dando parte de... o sea, han aceptado las reclamaciones del colectivo."
+    },
+    {
+      "start": 6759.5,
+      "end": 6772.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Desde luego lo que estoy diciendo es que muchas de las manifestaciones pueden resultar dirigidas, no que... no es que de lo que cobran es que ni no lo he comentado."
+    },
+    {
+      "start": 6772.5,
+      "end": 6782.5,
+      "speaker": "c11/SPEAKER_03",
+      "text": "Pero sí que he dicho y no me ha contestado que ahora mismo tienen el mayor presupuesto de la historia y el mayor incremento en número de personas."
+    },
+    {
+      "start": 6782.5,
+      "end": 6798,
+      "speaker": "c11/SPEAKER_03",
+      "text": "A partir de ahí, desde luego subirse al carro de una reclamación de este tipo es lo más sencillo, pero al final es demagogia que es lo que normalmente suele hacer la izquierda. Gracias."
+    },
+    {
+      "start": 6798,
+      "end": 6802,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Més paraules? Compromís, Rafa."
+    },
+    {
+      "start": 6802,
+      "end": 6814,
+      "speaker": "c11/SPEAKER_04",
+      "text": "No vaig a parlar de de l'adquisició de les instal·lacions estratègiques per al servei d'emergències a Vinaròs en una zona clarament inundable, que s'ha demostrat del tot irresponsable, obra del Partit Popular."
+    },
+    {
+      "start": 6814,
+      "end": 6824.5,
+      "speaker": "c11/SPEAKER_04",
+      "text": "Tampoc vaig a parlar del nomenament per al lloc de gerent de un condemnat per falsedat documental i estafa, també del Partit Popular, d'això no vaig a parlar."
+    },
+    {
+      "start": 6824.5,
+      "end": 6840,
+      "speaker": "c11/SPEAKER_04",
+      "text": "Vaig a parlar que sense personal per cobrir torns mínims s'han produït episodis tan greus com el del passat cinc de juliol del dos mil vint-i-cinc en plena alerta"
+    },
+    {
+      "start": 6840,
+      "end": 6855,
+      "speaker": "c11/SPEAKER_04",
+      "text": "alerta tres per onada de calor al parc d'Ontinyent va romandre tancat per manca de bombers, deixant trenta-quatre municipis, o sia lo que és tota la Vall d'Albaida, sense cobertura immediata."
+    },
+    {
+      "start": 6855,
+      "end": 6870,
+      "speaker": "c11/SPEAKER_04",
+      "text": "O el mateix dia cinc de juliol davant d'un accident de trànsit amb persones ferides a La Safor amb el parc d'Oliva tancat a escassos metres de l'accident,"
+    },
+    {
+      "start": 6870,
+      "end": 6883,
+      "speaker": "c11/SPEAKER_04",
+      "text": "van haver de ser els bombers de Dénia els que atengueren la emergència demostrant el desastre i perillositat en el qual ens trobem en l'actualitat. Aquestes situacions en períodes de risc extrem d'incendis posen en greu perill"
+    },
+    {
+      "start": 6883,
+      "end": 6896,
+      "speaker": "c11/SPEAKER_04",
+      "text": "la seguretat de la població, ja que l'emergència no pot ser atesa amb la celeritat que exigeix un servei essencial empitjorant"
+    },
+    {
+      "start": 6896,
+      "end": 6902,
+      "speaker": "c11/SPEAKER_04",
+      "text": "les isòcrones."
+    },
+    {
+      "start": 6902,
+      "end": 6914,
+      "speaker": "c11/SPEAKER_04",
+      "text": "L'episodi més greu va ser el cinc de juliol del dos mil vint-i-cinc en plena alerta tres per la onada de calor al parc d'Ontinyent, com he dit,"
+    },
+    {
+      "start": 6914,
+      "end": 6924.5,
+      "speaker": "c11/SPEAKER_04",
+      "text": "per parcs tancats, manca de reforços forestals, que evidencien un funcionament molt deficient de la gestió d'emergències."
+    },
+    {
+      "start": 6924.5,
+      "end": 6936.5,
+      "speaker": "c11/SPEAKER_04",
+      "text": "En definitiva, denúncies sindicals, mobilitzacions, pràctiques opaques, talls de serveis,"
+    },
+    {
+      "start": 6936.5,
+      "end": 6950.5,
+      "speaker": "c11/SPEAKER_04",
+      "text": "manca de reforços forestals i tancament de parcs de bombers entre molts altres demostren una gestió deficient com mai s'havia vist."
+    },
+    {
+      "start": 6950.5,
+      "end": 6959.5,
+      "speaker": "c11/SPEAKER_04",
+      "text": "I m'agradaria acabar la meua intervenció en una de les afirmacions que ha fet el portaveu del grup Vox:"
+    },
+    {
+      "start": 6959.5,
+      "end": 6968.5,
+      "speaker": "c11/SPEAKER_04",
+      "text": "\"si se poguera recaptar més\", vostè ho ha dit en la seua primera intervenció, doncs jo li diria que això li ho tindrà que dir"
+    },
+    {
+      "start": 6968.5,
+      "end": 6979,
+      "speaker": "c11/SPEAKER_04",
+      "text": "a la persona que estava en el Ventorro el dia vint-i-nou d'octubre del dos mil vint-i-quatre que és feu que ha fet una rebaixa fiscal als més rics i que ha deixat de recaptar cinc-cents milions d me'n d'euros. Gràcies."
+    },
+    {
+      "start": 6979,
+      "end": 6981.5,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Última intervenció, un minut, Raquel."
+    },
+    {
+      "start": 6981.5,
+      "end": 6991,
+      "speaker": "c11/SPEAKER_05",
+      "text": "Bueno, en totes les intervencions hem posat de manifest dos coses i és que el govern actual no és capaç de gestionar una emergència"
+    },
+    {
+      "start": 6991,
+      "end": 7002,
+      "speaker": "c11/SPEAKER_05",
+      "text": "i ara mateix acaba de demostrar que no són capaços de gestionar les manifestacions que estan havent dels bombers i les meves del consorci provincial de València, no són capaços"
+    },
+    {
+      "start": 7002,
+      "end": 7012,
+      "speaker": "c11/SPEAKER_05",
+      "text": "de negociar i de pactar. Jo acabe de mirar que cobra un bomber o meva en salari brut anual que oscil·la entre vint-i-huit mil i cinquanta mil euros. Jo no sé el portaveu del Partit Popular quin dato té"
+    },
+    {
+      "start": 7012,
+      "end": 7023,
+      "speaker": "c11/SPEAKER_05",
+      "text": "si serà rigorós o no serà de un sou de de un bomber, així que li demanaria que fora rigorós en les seues intervencions"
+    },
+    {
+      "start": 7023,
+      "end": 7031,
+      "speaker": "c11/SPEAKER_05",
+      "text": "i sobretot que no se posa en contra de lo que cobraria o deixa de cobrar un professional i sobretot en les emergències."
+    },
+    {
+      "start": 7031,
+      "end": 7042,
+      "speaker": "c11/SPEAKER_05",
+      "text": "Simplement vull manifestar que nosaltres sí que estem al costat dels bombers i meves, sí que ho estem perquè siguin els d'en treballar, l'any passat en els incendis que tinguérem ací i tots els anteriors que hem tingut en Riba-roja, val?"
+    },
+    {
+      "start": 7042,
+      "end": 7053.5,
+      "speaker": "c11/SPEAKER_05",
+      "text": "I sí que estem al seu costat com també la vigilància que estan fent divuit hores que estan fent en el nostre parc natural els coordinadors forestals Fabiola i Isidro des de ací moltíssimes gràcies"
+    },
+    {
+      "start": 7053.5,
+      "end": 7062.5,
+      "speaker": "c11/SPEAKER_05",
+      "text": "perquè fan una magnífica feina en el nostre poble de vigilar i de mantindre'ns precavaguts i clar que demanen més, per supost."
+    },
+    {
+      "start": 7062.5,
+      "end": 7068,
+      "speaker": "c11/SPEAKER_05",
+      "text": "Simplement que sí que creiem i sí que defensem"
+    },
+    {
+      "start": 7068,
+      "end": 7078,
+      "speaker": "c11/SPEAKER_05",
+      "text": "que fa falta este servei públic i a més que té que comptar amb tots els recursos, per favor, que estan demanant que són eixos camions per a poder respondre d'una manera adecuada a una emergència."
+    },
+    {
+      "start": 7078,
+      "end": 7090,
+      "speaker": "c11/SPEAKER_05",
+      "text": "Reclamar a la Diputació i a la presidència que torne a eixes negociacions que no han agafat des de març, tornen a parlar amb ells i complisquen això que va se va pactar en eixa negociació."
+    },
+    {
+      "start": 7090,
+      "end": 7102,
+      "speaker": "c11/SPEAKER_05",
+      "text": "També instem a la Diputació de València a dotar pressupostàriament el que toque per a garantir este compliment d'este servei mínim, perquè si estan tots tan bé, aleshores per què estan tancant els parcs de bombers?"
+    },
+    {
+      "start": 7102,
+      "end": 7111,
+      "speaker": "c11/SPEAKER_05",
+      "text": "En Moncada, en Catarroja i en el Burjassot. Per què estan tancant-los? Perquè si estigueren bé, açò no estaria passant."
+    },
+    {
+      "start": 7111,
+      "end": 7123,
+      "speaker": "c11/SPEAKER_05",
+      "text": "Simplement recordar que Riba-roja és un és un poble que té cinquanta-set quilòmetres qua- quilòmetres quadrats amb una gran extensió forestal com ha compa- ha comentat el regidor de Medi Ambient, amb una alta vulnerabilitat als incendis per la casuística que tenim d'eixes cases pegades al nostre riu i per supost necessitem un consorci fort"
+    },
+    {
+      "start": 7123,
+      "end": 7135,
+      "speaker": "c11/SPEAKER_05",
+      "text": "que puga atendre de manera adequada el servei de prevenció i actuació. Gràcies."
+    },
+    {
+      "start": 7135,
+      "end": 7140,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Bueno, doncs ja hem fet el el debat corresponent."
+    },
+    {
+      "start": 7140,
+      "end": 7147,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Jo sí que crec una cosa, bueno, més enllà del que ha dit el portaveu del Partit Popular, que és propietat i queda en actes les paraules que ha dit,"
+    },
+    {
+      "start": 7147,
+      "end": 7153,
+      "speaker": "c11/SPEAKER_02",
+      "text": "lo que sí que queria dir als veïns i veïnes nostres és una qüestió important:"
+    },
+    {
+      "start": 7153,
+      "end": 7160,
+      "speaker": "c11/SPEAKER_02",
+      "text": "si nosaltres ara tancàrem dos dies el retén de la Policia Local i no n'hi hagueren policies locals, la culpa de qui seria?"
+    },
+    {
+      "start": 7160,
+      "end": 7172,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Si jo he firmat un conveni, un conveni firmat per mi i les parts en els sindicats en esta taula o en la taula que tindran, que n'hi han tècnics també, i s'ha firmat en març i eixe conveni s'ha de complir, i és veritat que pot ser que l'interventor o interventora o o, en fi, i de la part de l'habilitat nacional de la Diputació diu que això no es pot fer,"
+    },
+    {
+      "start": 7172,
+      "end": 7181,
+      "speaker": "c11/SPEAKER_02",
+      "text": "però estem tancant tancant bombers, retens, què faríem?"
+    },
+    {
+      "start": 7181,
+      "end": 7190,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Doncs jo crec que de vegades, justificadament hi ha que assumir un risc, hi ha que parlar, hi ha que raonar, hi ha que entendre's, però estem parlant de les emergències."
+    },
+    {
+      "start": 7190,
+      "end": 7200,
+      "speaker": "c11/SPEAKER_02",
+      "text": "Emergències significa que tot lo que estem parlant hui, que ojalà no passe, i tot el que heu dit els portaveus, si malgrat de demà pegara foc i que no passe i no vuidonar cap idea a ningú, per supost, qualsevol tipus de d'emergència"
+    },
+    {
+      "start": 7200,
+      "end": 7205.3,
+      "speaker": "c12/SPEAKER_00",
+      "text": "tancat el el el el el centre de Burjassot, que han tancat aquesta setmana, i ha passat algo ací,"
+    },
+    {
+      "start": 7205.3,
+      "end": 7209,
+      "speaker": "c12/SPEAKER_00",
+      "text": "eh quines responsabilitats tindria cada u?"
+    },
+    {
+      "start": 7209,
+      "end": 7213,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Perquè els bombers no tanquen els parcs."
+    },
+    {
+      "start": 7213,
+      "end": 7218,
+      "speaker": "c12/SPEAKER_00",
+      "text": "I tal vegada millor, si un no fa una reflexió i no entra en demagògia, veuria"
+    },
+    {
+      "start": 7218,
+      "end": 7222,
+      "speaker": "c12/SPEAKER_00",
+      "text": "que quan parlem de setanta-cinc mil no és el salari d'un bomber."
+    },
+    {
+      "start": 7222,
+      "end": 7227.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Són les hores tal vegada millor de fer quaranta-huit hores seguides"
+    },
+    {
+      "start": 7227.5,
+      "end": 7231,
+      "speaker": "c12/SPEAKER_00",
+      "text": "d'extinció o de guàrdies, etcètera. I si jo parlara de lo que es guanya"
+    },
+    {
+      "start": 7231,
+      "end": 7236.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "en la Diputació i què guanyen després en altres llocs els polítics,"
+    },
+    {
+      "start": 7236.5,
+      "end": 7239.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "doncs segurament els bombers es quedarien curts."
+    },
+    {
+      "start": 7239.5,
+      "end": 7241.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Curts se quedarien."
+    },
+    {
+      "start": 7241.5,
+      "end": 7245,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Però no anem a entrar en eixe debat. Sin embargo, n'hi ha una emergència, val el polític?"
+    },
+    {
+      "start": 7245,
+      "end": 7248,
+      "speaker": "c12/SPEAKER_00",
+      "text": "I dic i dic de tots els partits, eh? Perquè no s'entre en ningun."
+    },
+    {
+      "start": 7248,
+      "end": 7253.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Sin embargo, se qüestiona ací que en hores extres un bomber guanye setanta-cinc mil."
+    },
+    {
+      "start": 7253.5,
+      "end": 7257.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Quantes hores extres? Cinquanta, cent, dos-centes, mil al any"
+    },
+    {
+      "start": 7257.5,
+      "end": 7261.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "per apagar incendis, per entrar en vivendes quan una persona està ofegant-se o té un foc?"
+    },
+    {
+      "start": 7261.5,
+      "end": 7266,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Doncs la veritat és que crec que, al final, lo que hem escoltat"
+    },
+    {
+      "start": 7266,
+      "end": 7310,
+      "speaker": "c12/SPEAKER_00",
+      "text": "és, ací els sindicats, que vostè també representava un sindicat quan ha tingut vostè la tancada ací en mi reivindicant millores per a la Policia Local, tancats, i li han xillat a l'alcalde quan passava perquè no arribàvem a acords, i vostè sap lo que significa això. I, per tant, en eixe sentit, bueno, vostè ara se posa d'acord del costat de la Diputació, que és qui li paga, allà vostè i el seu partit polític. Lo que sí que és una realitat és que Burjassot ha tingut tancat un centre d'emergències, i els bombers no l'han tancat. És per decisió política perquè no n'hi han efectius. I, clar, si no n'hi han efectius, o pague hores o o o no n'hi han. I tot això tenim que mirar-ho. Per tant, jo no dic que al cent per cent tots tinguen la raó,"
+    },
+    {
+      "start": 7310,
+      "end": 7315,
+      "speaker": "c12/SPEAKER_00",
+      "text": "però sí que és de veres que crec que ha fet una intervenció certament per a mi injusta col- col- la feta en José des del punt de vista meu de l'alcaldia,"
+    },
+    {
+      "start": 7315,
+      "end": 7320,
+      "speaker": "c12/SPEAKER_00",
+      "text": "perquè si tancaren dos dies el retén de Policia Local perquè no no he complit el conveni,"
+    },
+    {
+      "start": 7320,
+      "end": 7324.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "vostè em diria, \"En José, i vostè per què tanca el dos dos dies el retén, si és una emergència?\""
+    },
+    {
+      "start": 7324.5,
+      "end": 7328.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "I això és lo que està passant hui. Podem mirar per on vulguam i, per tant, em me nega la major"
+    },
+    {
+      "start": 7328.5,
+      "end": 7331.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "de que siga ninguna instrumentalització de l'esquerra,"
+    },
+    {
+      "start": 7331.5,
+      "end": 7335.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "que ho haja hagut a Vox, perquè Vox teniu un problema serio."
+    },
+    {
+      "start": 7335.5,
+      "end": 7339.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Qualsevol mobilització d'efectius que hi haja en este momento o d'identitat"
+    },
+    {
+      "start": 7339.5,
+      "end": 7345.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "veieu que està darrere el PSOE, Izquierda Unida, los bolivarianos, i no és verdad."
+    },
+    {
+      "start": 7345.5,
+      "end": 7348.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Hi ha condicions laborals, no és verdad,"
+    },
+    {
+      "start": 7348.5,
+      "end": 7352,
+      "speaker": "c12/SPEAKER_00",
+      "text": "perquè en les modificacions sindicals hi ha de tots els frentes i formes,"
+    },
+    {
+      "start": 7352,
+      "end": 7355,
+      "speaker": "c12/SPEAKER_00",
+      "text": "vale? I hi ha un problema real. O se aborda eixe problema"
+    },
+    {
+      "start": 7355,
+      "end": 7359,
+      "speaker": "c12/SPEAKER_00",
+      "text": "en base a lo que se firmó en marzo, que lo firmó la Diputación Provincial,"
+    },
+    {
+      "start": 7359,
+      "end": 7363,
+      "speaker": "c12/SPEAKER_00",
+      "text": "lo firmó el diputado provincial, sí, sí, escolte perquè li li tinc que contar a vostè,"
+    },
+    {
+      "start": 7363,
+      "end": 7367,
+      "speaker": "c12/SPEAKER_00",
+      "text": "i ho va firmar amb la seua firma i ho va acordar i després no s'ha complit."
+    },
+    {
+      "start": 7367,
+      "end": 7371,
+      "speaker": "c12/SPEAKER_00",
+      "text": "I a partir d'ahí, ha hagut una DANA, com ha dit el ha hagut una DANA,"
+    },
+    {
+      "start": 7371,
+      "end": 7375,
+      "speaker": "c12/SPEAKER_00",
+      "text": "n'hi ha gent que té que llevar-se els trajes, els camions no estan en condicions,"
+    },
+    {
+      "start": 7375,
+      "end": 7378.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "i això és una emergència, i les emergències en este país i concretament en esta comunitat"
+    },
+    {
+      "start": 7378.5,
+      "end": 7382.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "tenien que passar per damunt dels toros i d'altres qüestions."
+    },
+    {
+      "start": 7382.5,
+      "end": 7386,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Per damunt. I ho ha dit ben la regidora,"
+    },
+    {
+      "start": 7386,
+      "end": 7390.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "perquè són emergències. Jo vull dir perquè quede clar, vale?"
+    },
+    {
+      "start": 7390.5,
+      "end": 7393,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Anem a passar a la votació d'este punt."
+    },
+    {
+      "start": 7393,
+      "end": 7421,
+      "speaker": "c12/SPEAKER_00",
+      "text": "[pausa]"
+    },
+    {
+      "start": 7421,
+      "end": 7446,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Este vota ja."
+    },
+    {
+      "start": 7446,
+      "end": 7450,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Vale, pues tretze a favor, sis en contra i una abstenció. Per cert, a mi em van passar un WhatsApp que un bomber cobra cinquanta-tres mil euros,"
+    },
+    {
+      "start": 7450,
+      "end": 7452.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "per a que quede en l'acta."
+    },
+    {
+      "start": 7452.5,
+      "end": 7458,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Passem al següent punt de l'ordre del dia."
+    },
+    {
+      "start": 7458,
+      "end": 7463.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Quan, el grup el Grup Municipal Socialista? A favor."
+    },
+    {
+      "start": 7463.5,
+      "end": 7467,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Eh, PP? En contra."
+    },
+    {
+      "start": 7467,
+      "end": 7471,
+      "speaker": "c12/SPEAKER_00",
+      "text": "En contra. Vox? Abstenció."
+    },
+    {
+      "start": 7471,
+      "end": 7475.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Eh, Esquerra Unida Podem? A favor."
+    },
+    {
+      "start": 7475.5,
+      "end": 7480,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Eh, Rafa, Compromís? A favor."
+    },
+    {
+      "start": 7480,
+      "end": 7484.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Queda aprovat per tretze a favor, sis en contra i una abstenció."
+    },
+    {
+      "start": 7484.5,
+      "end": 7488.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Passem al següent punt de l'ordre del dia que és"
+    },
+    {
+      "start": 7488.5,
+      "end": 7492,
+      "speaker": "c12/SPEAKER_00",
+      "text": "moció conjunta. Està per urgència. Votem la urgència. Qui la va a defensar, Rafa?"
+    },
+    {
+      "start": 7492,
+      "end": 7497,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Pues Rafa defensa la urgència i després passem al punt, que és una moció sobre"
+    },
+    {
+      "start": 7497,
+      "end": 7500,
+      "speaker": "c12/SPEAKER_00",
+      "text": "la condemna del discurs d'odi i la violència en favor de la convivència i la democràcia. Rafa, quan vulgues."
+    },
+    {
+      "start": 7500,
+      "end": 7503,
+      "speaker": "c12/SPEAKER_01",
+      "text": "A veure, la urgència simplement és perquè durant"
+    },
+    {
+      "start": 7503,
+      "end": 7507,
+      "speaker": "c12/SPEAKER_01",
+      "text": "els fets que comentem en la moció,"
+    },
+    {
+      "start": 7507,
+      "end": 7511,
+      "speaker": "c12/SPEAKER_01",
+      "text": "no poguérem preparar la moció per a per a les comissions informatives perquè"
+    },
+    {
+      "start": 7511,
+      "end": 7515,
+      "speaker": "c12/SPEAKER_01",
+      "text": "se tancava el termini i vàrem decidir esperar-se i presentar-la per urgència"
+    },
+    {
+      "start": 7515,
+      "end": 7519,
+      "speaker": "c12/SPEAKER_01",
+      "text": "i intentar consensuar-la en"
+    },
+    {
+      "start": 7519,
+      "end": 7522,
+      "speaker": "c12/SPEAKER_01",
+      "text": "en els demés grups de l'esquerra."
+    },
+    {
+      "start": 7522,
+      "end": 7527,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Al final la moció la portem conjunta Esquerra Unida Podem i Compromís."
+    },
+    {
+      "start": 7527,
+      "end": 7530.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Passem a la votació de la urgència. Està explicada. Votem la urgència."
+    },
+    {
+      "start": 7530.5,
+      "end": 7534.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Votem la urgència primer tots."
+    },
+    {
+      "start": 7534.5,
+      "end": 7538.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Faltaran dos a vots. S'esperem o o s'esperem o no no podem esperar-se."
+    },
+    {
+      "start": 7538.5,
+      "end": 7544,
+      "speaker": "c12/SPEAKER_00",
+      "text": "No, no, si Bueno, la urgència s'aprova igual."
+    },
+    {
+      "start": 7544,
+      "end": 7548,
+      "speaker": "c12/SPEAKER_00",
+      "text": "No, m'ho dic perquè no quede reflexat en la votació, que és En majoria."
+    },
+    {
+      "start": 7550,
+      "end": 7553.5,
+      "speaker": "c12/SPEAKER_02",
+      "text": "Una pregunta, Ilenia. ¿Ahora ellos podrían votar en el punto o como ya no están en la urgencia?"
+    },
+    {
+      "start": 7553.5,
+      "end": 7557,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Sí, en el punto, ah, en el punto sí, sí, sí, en el punto no hay problema. Sí, sí. Bueno, o hace la aclaración para que se sepa que en cualquier momento se puede."
+    },
+    {
+      "start": 7557,
+      "end": 7560,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Vale, pues passem a l'explicació de la moció. Rafa, quan vulgues."
+    },
+    {
+      "start": 7560,
+      "end": 7563,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Sí."
+    },
+    {
+      "start": 7563,
+      "end": 7567,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Grà- Va?"
+    },
+    {
+      "start": 7567,
+      "end": 7571,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Gràcies. Els recents fets ocorreguts a Torre-Pacheco"
+    },
+    {
+      "start": 7571,
+      "end": 7575,
+      "speaker": "c12/SPEAKER_01",
+      "text": "són l'enèsim exemple del perill real que suposa l'expansió del discurs de l'odi"
+    },
+    {
+      "start": 7575,
+      "end": 7579,
+      "speaker": "c12/SPEAKER_01",
+      "text": "quan estos es transformen en acció violenta. La brutal agressió a un veí"
+    },
+    {
+      "start": 7579,
+      "end": 7583,
+      "speaker": "c12/SPEAKER_01",
+      "text": "i les posteriors mobilitzacions racistes amb actituds de de assenyalament"
+    },
+    {
+      "start": 7583,
+      "end": 7587,
+      "speaker": "c12/SPEAKER_01",
+      "text": "col- col·lectiu no poden ser entesos com a fets aïllats o espontanis. Són el resultat d'una normalització"
+    },
+    {
+      "start": 7587,
+      "end": 7591,
+      "speaker": "c12/SPEAKER_01",
+      "text": "mediàtica, política i social del discurs de l'odi, especialment contra persones migrants."
+    },
+    {
+      "start": 7591,
+      "end": 7595,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Malauradament, no és un cas aïllat. Al País Valencià un fet similar va tindre lloc"
+    },
+    {
+      "start": 7595,
+      "end": 7599,
+      "speaker": "c12/SPEAKER_01",
+      "text": "al municipi de Gata, on es va aprofitar un crim per a encendre un relat racista i de criminalització"
+    },
+    {
+      "start": 7599,
+      "end": 7602.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "de la migració."
+    },
+    {
+      "start": 7602.5,
+      "end": 7606.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Condemnem rotundament totes les meues agressions motivades per l'odi i exigim una resposta clara i decidida per part de les institucions."
+    },
+    {
+      "start": 7606.5,
+      "end": 7610.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Els discursos que assenyalen col·lectius enters, que identifiquen la diversitat com una amenaça i que fomenten la por"
+    },
+    {
+      "start": 7610.5,
+      "end": 7614.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "com a eina política són incompatibles amb la democràcia."
+    },
+    {
+      "start": 7614.5,
+      "end": 7618.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "L'ultradreta amb Vox al capdavant ha aprofitat els fets per a difondre missatges incendiaris"
+    },
+    {
+      "start": 7618.5,
+      "end": 7622.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "i xenòfobs, culpabilitzant sistemàticament a la migració"
+    },
+    {
+      "start": 7622.5,
+      "end": 7626.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "de la inseguretat i la deteriorització social. Dirigents d'este partit han visitat el municipi i han llançat discursos"
+    },
+    {
+      "start": 7626.5,
+      "end": 7630.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "que encoratgen la violència i generen alarma social. La permissivitat"
+    },
+    {
+      "start": 7630.5,
+      "end": 7634.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "i l'entrada d'estos discursos en en les institucions han normalitzat la presència i el discurs"
+    },
+    {
+      "start": 7634.5,
+      "end": 7638.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "d'organitzacions radicalitzades, racistes i xenòfobes."
+    },
+    {
+      "start": 7638.5,
+      "end": 7642.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "La convivència és un valor que es construeix dia a dia des del respecte,"
+    },
+    {
+      "start": 7642.5,
+      "end": 7646.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "la empatia i el reconeixement mutu."
+    },
+    {
+      "start": 7646.5,
+      "end": 7650.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Torre-Pacheco, com tants municipis de l'Estat, ha estat forjat gràcies a la diversitat dels qui hi habiten."
+    },
+    {
+      "start": 7650.5,
+      "end": 7654.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Apostar per la convivència no és només rebutjar l'odi, sinó també promoure espais de trobada,"
+    },
+    {
+      "start": 7654.5,
+      "end": 7658.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "diàleg i cooperació que enfrontes- enfortisquen el teixit social i garantisquen"
+    },
+    {
+      "start": 7658.5,
+      "end": 7662.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "la seguretat i el benestar de totes les persones sense distinció."
+    },
+    {
+      "start": 7662.5,
+      "end": 7666.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Al País Valencià hem viscut un augment de casos d'agressions homòfobes, racistes i antivalencianes."
+    },
+    {
+      "start": 7666.5,
+      "end": 7670.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Un dels més recents ha sigut l'atac amb pintades feixistes a la seu de Compromís de Picanya o les pintades a la seu del Partit Socialista"
+    },
+    {
+      "start": 7670.5,
+      "end": 7674.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "de València. Estes accions no són casuals ni anecdòtiques. Formen part d'un clima alimentat per discursos d'odi"
+    },
+    {
+      "start": 7674.5,
+      "end": 7678.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "que es legitimen des de des de determinats espais polítics, mediàtics i digitals."
+    },
+    {
+      "start": 7678.5,
+      "end": 7682.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Enfront del racisme i la xenofòbia, la resposta ha de ser la unitat i la solidaritat."
+    },
+    {
+      "start": 7682.5,
+      "end": 7686.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "És fonamental que cada ciutadà i ciutadana defenga els drets humans com a pilars que garantisquen la dignitat de cada persona."
+    },
+    {
+      "start": 7686.5,
+      "end": 7690.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "El nostre compromís ha de ser construir una societat plural on la diversitat siga una fortalesa justa i segura per a totes."
+    },
+    {
+      "start": 7690.5,
+      "end": 7694.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Els ajuntaments, com a administració més propera a la ciutadania, tenim la responsabilitat de defensar la convivència, protegir les víctimes"
+    },
+    {
+      "start": 7694.5,
+      "end": 7698.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "i garantir una resposta institucional clara davant qualsevol forma de violència motivada per l'odi."
+    },
+    {
+      "start": 7698.5,
+      "end": 7702.5,
+      "speaker": "c12/SPEAKER_01",
+      "text": "I per això hem proposat de votar acords, que supose que se'ls haureu llegit"
+    },
+    {
+      "start": 7702.5,
+      "end": 7706,
+      "speaker": "c12/SPEAKER_01",
+      "text": "per no cansar a personal."
+    },
+    {
+      "start": 7706,
+      "end": 7708,
+      "speaker": "c12/SPEAKER_01",
+      "text": "Perquè després no diguen que me passe."
+    },
+    {
+      "start": 7708,
+      "end": 7712.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Molt bé, i agraït per part de tots."
+    },
+    {
+      "start": 7712.5,
+      "end": 7716.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Passem a les paraules."
+    },
+    {
+      "start": 7716.5,
+      "end": 7720.5,
+      "speaker": "c12/SPEAKER_00",
+      "text": "Les paraules. David."
+    },
+    {
+      "start": 7720.5,
+      "end": 7724,
+      "speaker": "c12/SPEAKER_03",
+      "text": "Sí, buenas tardes a todos y a todas. Por ir un poco en consonancia, ¿no?, con la intervención del Grupo Municipal de"
+    },
+    {
+      "start": 7800,
+      "end": 7801.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "De Compromís."
+    },
+    {
+      "start": 7801.9,
+      "end": 7806.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Hoy se presenta una moción que consideramos profundamente necesaria"
+    },
+    {
+      "start": 7806.2,
+      "end": 7809.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "porque no hablamos solo de un hecho puntual ni de un debate abstracto."
+    },
+    {
+      "start": 7809.2,
+      "end": 7816.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Hablamos de personas, de derechos fundamentales y de la necesidad urgente de defender algo tan básico como la convivencia democrática en nuestro país."
+    },
+    {
+      "start": 7816.2,
+      "end": 7824.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Desde nuestro municipio y como administración local que está en contacto directo con la ciudadanía, no podemos pasar por alto el crecimiento de discursos de odio que criminalizan a las personas por su origen,"
+    },
+    {
+      "start": 7824.9,
+      "end": 7828.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "nacionalidad o mismamente por el color de piel."
+    },
+    {
+      "start": 7828.3,
+      "end": 7835.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Y no lo vamos a hacer por convicción democrática o por principios, sino también, sobre todo, porque los hechos están de nuestro lado."
+    },
+    {
+      "start": 7835.1,
+      "end": 7840,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Mirad, en Riba-roja convivimos personas de más de setenta nacionalidades diferentes"
+    },
+    {
+      "start": 7840,
+      "end": 7844.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "y lo hacemos con respeto, colaboración y sentido de comunidad. Aquí no hablamos de integración como concepto abstracto,"
+    },
+    {
+      "start": 7844.8,
+      "end": 7850.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "la practicamos todos los días desde nuestras políticas públicas, nuestras escuelas, nuestros servicios sociales y nuestras calles."
+    },
+    {
+      "start": 7850.8,
+      "end": 7857.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Es por ello que desde el Ayuntamiento, por e ir en consonancia con los puntos de de acuerdo de de la moción,"
+    },
+    {
+      "start": 7857.4,
+      "end": 7863.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "apostamos por programas de inclusión social sin distinción de origen, garantizando el acceso equitativo a recursos como el empleo, la formación o la sanidad."
+    },
+    {
+      "start": 7863.8,
+      "end": 7872.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Promovemos la educación intercultural y el respeto desde la base a través de actividades educativas y de sensibilización en centros escolares y espacios comunitarios."
+    },
+    {
+      "start": 7872.1,
+      "end": 7880.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "También contamos con personal técnico y policial formado en prevención y actuación ante discursos de odio o situaciones discriminatorias, y trabajamos con entidades locales, sobre todo asociaciones,"
+    },
+    {
+      "start": 7880.9,
+      "end": 7888.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "eh que para diseñar políticas desde el territorio, desde la proximidad, sin paternalismo pero con la responsabilidad institucional que nos conlleva a cabo."
+    },
+    {
+      "start": 7888.9,
+      "end": 7897.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Riba-roja no es solo un ejemplo de convivencia, es un modelo de cohesión social real y efectiva y eso es lo que venimos a defender hoy. Por dar unos unas pinceladas, ¿no?, en cuanto a datos"
+    },
+    {
+      "start": 7897.4,
+      "end": 7901.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "por también refrendar un poco esta moción,"
+    },
+    {
+      "start": 7901.4,
+      "end": 7907,
+      "speaker": "c13/SPEAKER_00",
+      "text": "uno de los aspectos más peligrosos del discurso de odio es el intento de asociar la inmigración con la delincuencia"
+    },
+    {
+      "start": 7907,
+      "end": 7911.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "y esa idea, además de injusta, es rotundamente falsa."
+    },
+    {
+      "start": 7911.4,
+      "end": 7920.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Según datos oficiales del Ministerio del Interior del año 2023-2024, el setenta y cinco coma dos por cien de los delitos registrados en España fueron cometidos por personas de nacionalidad española."
+    },
+    {
+      "start": 7920.3,
+      "end": 7929.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Solo el veinticuatro coma ocho de los delitos implicaron a personas extranjeras, un porcentaje que no es superior a su peso demográfico y que además incluye tanto residentes como personas en tránsito."
+    },
+    {
+      "start": 7929.5,
+      "end": 7937.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Y en concreto, la Comunitat Valenciana, la población extranjera representa alrededor del quince por cien y su implicación deli- su implicación delictiva es proporcional o incluso inferior en muchas tipologías penales."
+    },
+    {
+      "start": 7937.4,
+      "end": 7947.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Además, otro otro estudio, ¿no?, que he querido destacar es el estudio de Derechos Humanos de la Universitat de València en el año 2023 en el que reafirma, ¿no?, que no existe correlación causal entre la inmigración y la delincuencia,"
+    },
+    {
+      "start": 7947.2,
+      "end": 7956.4,
+      "speaker": "c13/SPEAKER_00",
+      "text": "que las tasas delictivas se explican por condiciones estructurales, es decir, precariedad económica, falta de oportunidades y exclusión social y estas afectan tanto a nacionales como a migrantes."
+    },
+    {
+      "start": 7956.4,
+      "end": 7964.7,
+      "speaker": "c13/SPEAKER_00",
+      "text": "En contextos de integración sólida y y acceso a derechos como el que promovemos en nuestro municipio, la conflictividad es menor y la convivencia es mucho más estable."
+    },
+    {
+      "start": 7964.7,
+      "end": 7971.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Por tanto, no hay excusas, no se puede utilizar el miedo como justificación para señalar a comunidades enteras."
+    },
+    {
+      "start": 7971.1,
+      "end": 7976.7,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Porque consideramos que no es un problema de seguridad, es un problema de discurso político. Y esta moción no va contra nadie, ¿no?, desde nuestro"
+    },
+    {
+      "start": 7976.7,
+      "end": 7984.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "desde nuestro grupo municipal consideramos que esta moción no va contra nadie, sino a favor de todos, a favor de de municipios, ¿no?, en el que ninguna persona tema por su vida o dignidad por cómo se apellida o de dónde viene su familia,"
+    },
+    {
+      "start": 7984.2,
+      "end": 7990.2,
+      "speaker": "c13/SPEAKER_00",
+      "text": "a favor de una sociedad que no caiga en el odio fácil ni en el populismo que busca dividirnos. Muchas gracias."
+    },
+    {
+      "start": 7990.2,
+      "end": 7998.8,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Més paraules? Eh, Alberto, PP."
+    },
+    {
+      "start": 7998.8,
+      "end": 8005.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Jo, eh, nosaltres volem presentar una eh esmena a la moció"
+    },
+    {
+      "start": 8005.1,
+      "end": 8008.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "per a votar-la a favor."
+    },
+    {
+      "start": 8008.6,
+      "end": 8012.7,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Si retira tota la exposició de motius, nosaltres votem a favor."
+    },
+    {
+      "start": 8012.7,
+      "end": 8023.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "O o o bueno, als tres grups, si revoquen tota la exposició de motius, moció de condemna al discurs d'odi i violència en favor de la convivència i la democràcia, i tots els punts d'acord, nosaltres votaríem a favor."
+    },
+    {
+      "start": 8023.5,
+      "end": 8033.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Perquè no pot dir que extrema dreta son grups paramilitars quan l'únic partit"
+    },
+    {
+      "start": 8033.1,
+      "end": 8040.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "en el Estado español que té a assassinats que han matat a persones és Bildu, que és d'esquerres. Quan l'Esquerra Republicana de Catalunya ha fet més mal en mobiliari públic"
+    },
+    {
+      "start": 8040.2,
+      "end": 8047.9,
+      "speaker": "c13/SPEAKER_02",
+      "text": "i contra les forces armades de l'Estado español que qualsevol"
+    },
+    {
+      "start": 8047.9,
+      "end": 8052.7,
+      "speaker": "c13/SPEAKER_02",
+      "text": "grup que vostè diu paramilitar o com vulga dir-ho d'extrema dreta."
+    },
+    {
+      "start": 8052.7,
+      "end": 8063.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Eixos dos partits d'esquerres son els que més percentatge de violència en assassinats inclosos en homicidis en persones mortes a les seues esquenes i no son de dretes ni d'extrema dreta, son d'esquerres."
+    },
+    {
+      "start": 8063.2,
+      "end": 8067.3,
+      "speaker": "c13/SPEAKER_02",
+      "text": "I altra cosa,"
+    },
+    {
+      "start": 8067.3,
+      "end": 8071.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "David, usar los tantos por cien es es"
+    },
+    {
+      "start": 8071.6,
+      "end": 8075.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "es muy relativo."
+    },
+    {
+      "start": 8075.1,
+      "end": 8082.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Los tantos por cien de delitos cometidos en España, por supuesto que los de españoles superan a los de"
+    },
+    {
+      "start": 8082.8,
+      "end": 8086.9,
+      "speaker": "c13/SPEAKER_02",
+      "text": "inmigrantes o migrantes, pero el tanto por cien de migrantes"
+    },
+    {
+      "start": 8086.9,
+      "end": 8094.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "respecto al de españoles es mucho menor, entonces el número de delitos por migrante sería mucho mayor que el de españoles, pero yo no quiero entrar ahí, yo solo decir"
+    },
+    {
+      "start": 8094.6,
+      "end": 8103.4,
+      "speaker": "c13/SPEAKER_02",
+      "text": "que si se retira toda la exposición de motivos, nosotros votaremos a favor, porque tanto tanta culpa tienen"
+    },
+    {
+      "start": 8103.4,
+      "end": 8109.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "los de la derecha como culpa tienen los de la izquierda, violencia ninguna,"
+    },
+    {
+      "start": 8109.2,
+      "end": 8114.9,
+      "speaker": "c13/SPEAKER_02",
+      "text": "convivencia toda y democracia más aún. Gracias."
+    },
+    {
+      "start": 8114.9,
+      "end": 8118.5,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Més paraules? Eh, Vox, José Luis."
+    },
+    {
+      "start": 8118.5,
+      "end": 8121.4,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Muchas gracias."
+    },
+    {
+      "start": 8121.4,
+      "end": 8127.3,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Este mensaje principalmente va dirigido para todas las personas que nos están oyendo."
+    },
+    {
+      "start": 8127.3,
+      "end": 8132.6,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Desde Vox, el inmigrante ilegal o el inmigrante que roba se va."
+    },
+    {
+      "start": 8132.6,
+      "end": 8138.2,
+      "speaker": "c13/SPEAKER_03",
+      "text": "El inmigrante o inmigrante ilegal que mata se va de nuestro país."
+    },
+    {
+      "start": 8138.2,
+      "end": 8145.6,
+      "speaker": "c13/SPEAKER_03",
+      "text": "El inmigrante o inmigrante ilegal que viola se va del país, billete de vuelta."
+    },
+    {
+      "start": 8145.6,
+      "end": 8151.4,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Y esto está en nuestro ADN y en nuestro programa electoral."
+    },
+    {
+      "start": 8151.4,
+      "end": 8157.6,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Frente al consenso de la gran mayoría de partidos del arco parlamentario,"
+    },
+    {
+      "start": 8157.6,
+      "end": 8165.1,
+      "speaker": "c13/SPEAKER_03",
+      "text": "nosotros sí que relacionamos directamente la inmigración ilegal con inseguridad y además con datos aportados del propio ministerio."
+    },
+    {
+      "start": 8165.1,
+      "end": 8175.4,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Más del cincuenta por ciento de las condenas de agresiones sexuales fueron cometidos por extranjeros que pueden suponer un diecisiete o un dieciocho por ciento."
+    },
+    {
+      "start": 8175.4,
+      "end": 8179.8,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Como muy bien ha comentado Alberto,"
+    },
+    {
+      "start": 8179.8,
+      "end": 8185.1,
+      "speaker": "c13/SPEAKER_03",
+      "text": "el total de actividades delictivas en donde hay hurtos, etcétera,"
+    },
+    {
+      "start": 8185.1,
+      "end": 8189.9,
+      "speaker": "c13/SPEAKER_03",
+      "text": "el número mayor sí que se puede haber hecho por residentes españoles."
+    },
+    {
+      "start": 8189.9,
+      "end": 8196.1,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Pero lo que está ocurriendo es gravísimo, que un señor vaya por la calle y de pronto le peguen una paliza porque sí,"
+    },
+    {
+      "start": 8196.1,
+      "end": 8204.9,
+      "speaker": "c13/SPEAKER_03",
+      "text": "que a una chica la prendan fuego y luego la izquierda tan feminista no dice ni pío en esto ni se manifiesta,"
+    },
+    {
+      "start": 8204.9,
+      "end": 8212.3,
+      "speaker": "c13/SPEAKER_03",
+      "text": "¿por qué?, porque ha sido un inmigrante ilegal, pues hombre yo creo que al final son personas, yo no sé si tiene es de color blanco, de color amarillo, del color que sea,"
+    },
+    {
+      "start": 8212.3,
+      "end": 8218,
+      "speaker": "c13/SPEAKER_03",
+      "text": "que eso a nosotros nos da com- completamente igual, nosotros valoramos los comportamientos de la persona,"
+    },
+    {
+      "start": 8218,
+      "end": 8224,
+      "speaker": "c13/SPEAKER_03",
+      "text": "no si la nacionalidad es una u otra, porque aquí tenemos muchísimos inmigrantes que vienen de otras culturas,"
+    },
+    {
+      "start": 8224,
+      "end": 8229.2,
+      "speaker": "c13/SPEAKER_03",
+      "text": "como es Hispanoamérica, que se integran, están trabajando"
+    },
+    {
+      "start": 8229.2,
+      "end": 8234.9,
+      "speaker": "c13/SPEAKER_03",
+      "text": "y ya empiezan a decir que es verdad que vienen de otras culturas"
+    },
+    {
+      "start": 8234.9,
+      "end": 8241.7,
+      "speaker": "c13/SPEAKER_03",
+      "text": "donde no se puede convivir con ellos y lo que pretendemos es defender por supuesto a los españoles y a esos inmigrantes tan buenos y que tanto están aportando en nuestro país."
+    },
+    {
+      "start": 8241.7,
+      "end": 8248.2,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Por todo ello nosotros qué proponemos: un endurecimiento generalizado de la legislación vigente en inmigración y que ese efecto llamada"
+    },
+    {
+      "start": 8248.2,
+      "end": 8253.2,
+      "speaker": "c13/SPEAKER_03",
+      "text": "que principalmente lo tienen mafias se acabe."
+    },
+    {
+      "start": 8253.2,
+      "end": 8260.5,
+      "speaker": "c13/SPEAKER_03",
+      "text": "A mí me sigue sorprendiendo que la izquierda feminista esté defendiendo culturas que denigran a la mujer, que les hacen ir con burka,"
+    },
+    {
+      "start": 8260.5,
+      "end": 8267.4,
+      "speaker": "c13/SPEAKER_03",
+      "text": "etcétera, lo saben todo y yo creo que en su interior no sé, me costaría pensar que por lo menos"
+    },
+    {
+      "start": 8267.4,
+      "end": 8274.3,
+      "speaker": "c13/SPEAKER_03",
+      "text": "algo de de idea de que ir vestido así por la calle les parezca completamente normal."
+    },
+    {
+      "start": 8274.3,
+      "end": 8281.8,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Miren la proporción de delitos sexuales en lo que va del 2025"
+    },
+    {
+      "start": 8281.8,
+      "end": 8289.9,
+      "speaker": "c13/SPEAKER_03",
+      "text": "el cincuenta y tres por ciento de los asesinatos de mujeres se ha cometido por extranjeros, lo que representa un récord histórico en nuestro país"
+    },
+    {
+      "start": 8289.9,
+      "end": 8296.1,
+      "speaker": "c13/SPEAKER_03",
+      "text": "y cuadriplica la tasa de los cometidos por españoles en proporción poblacional, digan lo que digan."
+    },
+    {
+      "start": 8296.1,
+      "end": 8304.6,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Las detenciones por ejemplo en un en una provincia donde hay muchísima inmigración, que es Barcelona,"
+    },
+    {
+      "start": 8304.6,
+      "end": 8312.2,
+      "speaker": "c13/SPEAKER_03",
+      "text": "en el 2024 el setenta y tres por ciento de los arrestados por agresiones sexuales era de origen extranjero,"
+    },
+    {
+      "start": 8312.2,
+      "end": 8318.5,
+      "speaker": "c13/SPEAKER_03",
+      "text": "el setenta y tres por ciento. ¿Sabes lo que pasa?, que esto al final luego la ciudadanía lo sabe y cuando decimos"
+    },
+    {
+      "start": 8318.5,
+      "end": 8323.8,
+      "speaker": "c13/SPEAKER_03",
+      "text": "que estos señores no van a entrar y se les tiene que enviar a sus países,"
+    },
+    {
+      "start": 8323.8,
+      "end": 8328.8,
+      "speaker": "c13/SPEAKER_03",
+      "text": "la gente la gente de la calle lo sabe y al final"
+    },
+    {
+      "start": 8328.8,
+      "end": 8336.2,
+      "speaker": "c13/SPEAKER_03",
+      "text": "es cierto que estamos teniendo un crecimiento en estimación de voto y es por esto, porque quieren las personas quieren seguridad en la calle, ¿y quién está cometiendo normalmente esos crímenes?,"
+    },
+    {
+      "start": 8336.2,
+      "end": 8338.9,
+      "speaker": "c13/SPEAKER_03",
+      "text": "la inmigración ilegal."
+    },
+    {
+      "start": 8338.9,
+      "end": 8344.7,
+      "speaker": "c13/SPEAKER_03",
+      "text": "La mujer violada en Madrid el veintiocho de junio cerca del centro de acogida de inmigrantes,"
+    },
+    {
+      "start": 8344.7,
+      "end": 8348.8,
+      "speaker": "c13/SPEAKER_03",
+      "text": "un joven veintiún años de origen de Malí y residente de este centro."
+    },
+    {
+      "start": 8348.8,
+      "end": 8352.1,
+      "speaker": "c13/SPEAKER_03",
+      "text": "Y las cifras a nivel nacional en el 2025"
+    },
+    {
+      "start": 8352.1,
+      "end": 8357.4,
+      "speaker": "c13/SPEAKER_03",
+      "text": "se denunciaron mil doscientas cuarenta y dos violaciones y tres mil quinientas dieciocho"
+    },
+    {
+      "start": 8357.4,
+      "end": 8362.4,
+      "speaker": "c13/SPEAKER_03",
+      "text": "agresiones sexuales sin penetración, según datos oficiales del ministerio,"
+    },
+    {
+      "start": 8362.4,
+      "end": 8364.9,
+      "speaker": "c13/SPEAKER_03",
+      "text": "la mayoría de inmigrantes."
+    },
+    {
+      "start": 8364.9,
+      "end": 8370.6,
+      "speaker": "c13/SPEAKER_03",
+      "text": "En violencia grupal, en otros casos mediáticos como el Pellicot catalán"
+    },
+    {
+      "start": 8370.6,
+      "end": 8374.6,
+      "speaker": "c13/SPEAKER_03",
+      "text": "de violación continuada de un menor en un centro de MENAs,"
+    },
+    {
+      "start": 8374.6,
+      "end": 8380.4,
+      "speaker": "c13/SPEAKER_03",
+      "text": "y los datos que usted ha dicho que los tengo aquí, una acumulación del 2017 al 2024,"
+    },
+    {
+      "start": 8380.4,
+      "end": 8385.5,
+      "speaker": "c13/SPEAKER_03",
+      "text": "en el 2017 el total de infracciones penales que se produjo en España fue de dos millones cuarenta y cinco mil y un millón novecientos noventa mil quinientos setenta y cinco"
+    },
+    {
+      "start": 8400,
+      "end": 8404.5,
+      "speaker": "c14/SPEAKER_01",
+      "text": "datos sacados de la página web del Ministerio del Interior."
+    },
+    {
+      "start": 8404.5,
+      "end": 8408.2,
+      "speaker": "c14/SPEAKER_01",
+      "text": "En total se ha disminuido, es cierto,"
+    },
+    {
+      "start": 8408.2,
+      "end": 8410.3,
+      "speaker": "c14/SPEAKER_01",
+      "text": "pero les voy a dar algún dato."
+    },
+    {
+      "start": 8410.3,
+      "end": 8415.6,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Delitos graves con lesiones y riñas tumultuarias, un incremento, termino enseguida,"
+    },
+    {
+      "start": 8415.6,
+      "end": 8416.7,
+      "speaker": "c14/SPEAKER_01",
+      "text": "un sesenta y dos por ciento."
+    },
+    {
+      "start": 8416.7,
+      "end": 8420.3,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Agresiones con penetración de mil trescientos ochenta y siete"
+    },
+    {
+      "start": 8420.3,
+      "end": 8423.4,
+      "speaker": "c14/SPEAKER_01",
+      "text": "a cinco mil doscientos seis,"
+    },
+    {
+      "start": 8423.4,
+      "end": 8425.1,
+      "speaker": "c14/SPEAKER_01",
+      "text": "un doscientos setenta y cinco por ciento."
+    },
+    {
+      "start": 8425.1,
+      "end": 8427.2,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Luego les diré algunos datos más."
+    },
+    {
+      "start": 8427.2,
+      "end": 8430.5,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Así que inmigración ilegal es sinónimo"
+    },
+    {
+      "start": 8430.5,
+      "end": 8431.9,
+      "speaker": "c14/SPEAKER_01",
+      "text": "de delincuencia. Gracias."
+    },
+    {
+      "start": 8431.9,
+      "end": 8434,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Més paraules?"
+    },
+    {
+      "start": 8434,
+      "end": 8436.6,
+      "speaker": "c14/SPEAKER_02",
+      "text": "És que no em veia."
+    },
+    {
+      "start": 8436.6,
+      "end": 8439.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "En primer lloc voldria contestar a Alberto del Partit Popular,"
+    },
+    {
+      "start": 8439.5,
+      "end": 8443.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "que jo crec que ells no ho saben de sobte del Partit Popular,"
+    },
+    {
+      "start": 8443.1,
+      "end": 8446.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "que és un partit que ha afirmat sentències,"
+    },
+    {
+      "start": 8446.1,
+      "end": 8447.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "ha afirmat sentències de mort."
+    },
+    {
+      "start": 8447.9,
+      "end": 8451,
+      "speaker": "c14/SPEAKER_03",
+      "text": "És a dir, això és el que és el Partit Popular perquè ha tingut ministres franquistes"
+    },
+    {
+      "start": 8451,
+      "end": 8453,
+      "speaker": "c14/SPEAKER_03",
+      "text": "que ho han fet així. Vull dir, jo no sé,"
+    },
+    {
+      "start": 8453,
+      "end": 8456.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "vostè està parlant de que..."
+    },
+    {
+      "start": 8456.5,
+      "end": 8457.6,
+      "speaker": "c14/SPEAKER_01",
+      "text": "¿La democracia firmaba?"
+    },
+    {
+      "start": 8457.6,
+      "end": 8461.2,
+      "speaker": "c14/SPEAKER_03",
+      "text": "El Partit Popular ve de Alianza Popular, jo crec que tots hauríem de saber..."
+    },
+    {
+      "start": 8461.2,
+      "end": 8463.8,
+      "speaker": "c14/SPEAKER_01",
+      "text": "El Partit Popular ha firmado... [inaudible]"
+    },
+    {
+      "start": 8463.8,
+      "end": 8465.3,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Me parece una barbaridad."
+    },
+    {
+      "start": 8465.3,
+      "end": 8468.3,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Un moment. Apaga el microfón."
+    },
+    {
+      "start": 8468.3,
+      "end": 8472.8,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Cada u pot tindre una opinió i després"
+    },
+    {
+      "start": 8472.8,
+      "end": 8478.4,
+      "speaker": "c14/SPEAKER_02",
+      "text": "cadascú pot tindre una opinió i ací s'han sentit moltes coses de molts plens que he estat jo, molts."
+    },
+    {
+      "start": 8478.4,
+      "end": 8480.9,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Ací no s'ha insultat a ningú. Estan dient una intervenció"
+    },
+    {
+      "start": 8480.9,
+      "end": 8484.8,
+      "speaker": "c14/SPEAKER_02",
+      "text": "política que després vostè, que després vostè dirà el que tinga que dir"
+    },
+    {
+      "start": 8484.8,
+      "end": 8488.5,
+      "speaker": "c14/SPEAKER_02",
+      "text": "i dirà el que tinga que fer i farà el que tinga que fer en la seua intervenció."
+    },
+    {
+      "start": 8488.5,
+      "end": 8490,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Per tant,"
+    },
+    {
+      "start": 8490,
+      "end": 8494.6,
+      "speaker": "c14/SPEAKER_02",
+      "text": "no n'hi ha ninguna al·lusió personal, no he sentit insultar a ningú i està en l'ús de la paraula"
+    },
+    {
+      "start": 8494.6,
+      "end": 8499.8,
+      "speaker": "c14/SPEAKER_02",
+      "text": "i l'han tallat una vegada més a una persona que és superrespectuosa"
+    },
+    {
+      "start": 8499.8,
+      "end": 8503.5,
+      "speaker": "c14/SPEAKER_02",
+      "text": "com és José en tots els plens. Per tant, prenguen nota"
+    },
+    {
+      "start": 8503.5,
+      "end": 8507,
+      "speaker": "c14/SPEAKER_02",
+      "text": "i quan arriben a la seua intervenció diguen el que tinguen que dir."
+    },
+    {
+      "start": 8507,
+      "end": 8510.6,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Les demane per favor. Sinó a vostè José li vaig a donar un minut més"
+    },
+    {
+      "start": 8510.6,
+      "end": 8514.7,
+      "speaker": "c14/SPEAKER_02",
+      "text": "i mig perquè li toca... Seguisca, per favor."
+    },
+    {
+      "start": 8514.7,
+      "end": 8518,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Lo que estava dient, que el Partit Popular, de Alianza Popular,"
+    },
+    {
+      "start": 8518,
+      "end": 8521.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "ha sigut un partit polític que ha afirmat sentències de sang, per tant,"
+    },
+    {
+      "start": 8521.3,
+      "end": 8525.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "hauria de saber el Partit Popular d'on ve."
+    },
+    {
+      "start": 8525.1,
+      "end": 8528.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Per contestar també al partit de Vox,"
+    },
+    {
+      "start": 8528.5,
+      "end": 8531.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "jo crec que hi ha una falta de coneixement"
+    },
+    {
+      "start": 8531.7,
+      "end": 8534.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en lo que és la legislació d'estrangeria."
+    },
+    {
+      "start": 8534.4,
+      "end": 8537.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Val? Perquè vostè lo que diu és: qui faça un delicte,"
+    },
+    {
+      "start": 8537.8,
+      "end": 8540,
+      "speaker": "c14/SPEAKER_03",
+      "text": "que se me'n vaja fora"
+    },
+    {
+      "start": 8540,
+      "end": 8542.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "d'Espanya. Vostè ha dit això. I hi ha una legislació que jo li vaig a dir que mira si està,"
+    },
+    {
+      "start": 8542.7,
+      "end": 8547.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "la Llei d'Estrangeria, la primera llei d'estrangeria de la democràcia en l'any vuitanta-cinc, ja preveu en el seu article número vint-i-un"
+    },
+    {
+      "start": 8547.9,
+      "end": 8551.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "que les persones estrangeres que no estiguen regularitzades"
+    },
+    {
+      "start": 8551.7,
+      "end": 8556.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "tindran una ordre d'expulsió si cometessen un delicte en Espanya. Però és que a més,"
+    },
+    {
+      "start": 8556.4,
+      "end": 8561.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en l'any dos mil quinze, en el Codi Penal, també s'establix la expulsió a migrants"
+    },
+    {
+      "start": 8561.4,
+      "end": 8565.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "que estiguen regularitzats. A més, també hauria de saber que moltíssimes persones migrants"
+    },
+    {
+      "start": 8565.7,
+      "end": 8569.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "lo que tenen és una targeta de residencia que es renova"
+    },
+    {
+      "start": 8569.5,
+      "end": 8573,
+      "speaker": "c14/SPEAKER_03",
+      "text": "i també hauria de saber que si tenen un delicte i eixa targeta no es renova,"
+    },
+    {
+      "start": 8573,
+      "end": 8576.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "per tant, se li obri una ordre d'expulsió i això passa."
+    },
+    {
+      "start": 8576.8,
+      "end": 8581.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Saps què passa? Jo perquè puga vostè entendre-ho li vaig a posar un exemple."
+    },
+    {
+      "start": 8581.7,
+      "end": 8584.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Del seu portaveu de feminismes, el Carlos Flores,"
+    },
+    {
+      "start": 8584.9,
+      "end": 8587.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "saps qui és?"
+    },
+    {
+      "start": 8587.3,
+      "end": 8590.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Si eixa persona haguera sigut migrant,"
+    },
+    {
+      "start": 8590.4,
+      "end": 8594.2,
+      "speaker": "c14/SPEAKER_03",
+      "text": "li hagueren fet una ordre d'expulsió baix esta normativa i no haguera pogut estar en Espanya."
+    },
+    {
+      "start": 8594.2,
+      "end": 8597.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Saps lo que no haguera pogut fer? Presentar-se en el seu partit,"
+    },
+    {
+      "start": 8597.8,
+      "end": 8600.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en una llista, no haguera pogut ser diputat,"
+    },
+    {
+      "start": 8600.7,
+      "end": 8603.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "per tant, vostè diu: qui faça un delicte fora."
+    },
+    {
+      "start": 8603.9,
+      "end": 8607.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Per què diu: valoramos el comportamiento de la persona."
+    },
+    {
+      "start": 8607.1,
+      "end": 8610.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Sabeu lo que valoreu? Si és espanyol o no."
+    },
+    {
+      "start": 8610.4,
+      "end": 8613.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "I ahí és on està el problema de la dreta i de l'extrema dreta. I per això hem de posar"
+    },
+    {
+      "start": 8613.9,
+      "end": 8617.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "estes mocions en evidència, perquè vosaltres lo que feu és"
+    },
+    {
+      "start": 8617.4,
+      "end": 8620.2,
+      "speaker": "c14/SPEAKER_03",
+      "text": "relacionar la migració en un problema."
+    },
+    {
+      "start": 8620.2,
+      "end": 8623.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "I el problema és: si jo sóc Carlos Flores i com sóc espanyol"
+    },
+    {
+      "start": 8623.8,
+      "end": 8627.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "puc estar en una llista encara que siga un maltractador, perquè és lo que vostè"
+    },
+    {
+      "start": 8627.1,
+      "end": 8631,
+      "speaker": "c14/SPEAKER_03",
+      "text": "defensa ací a nivell polític. És una basura política, però és que és lo que vostè defensa."
+    },
+    {
+      "start": 8631,
+      "end": 8634.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Si parlem de dades, vostès estan mentint en les dades."
+    },
+    {
+      "start": 8634.3,
+      "end": 8637.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Els delictes sexuals en la població migrant"
+    },
+    {
+      "start": 8637.4,
+      "end": 8641,
+      "speaker": "c14/SPEAKER_03",
+      "text": "han baixat un vint-i-set coma tres per cent, en canvi,"
+    },
+    {
+      "start": 8641,
+      "end": 8644.6,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en el primer trimestre de l'any dos mil vint-i-cinc, en canvi han pujat un set coma sis per cent"
+    },
+    {
+      "start": 8644.6,
+      "end": 8648.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en nacionals d'Espanya. Però si seguim en les dades, perquè vosaltres lo que feu és"
+    },
+    {
+      "start": 8648.5,
+      "end": 8651.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "anem a a eliminar els migrants, als vuit milions de migrants perquè no ens interessen"
+    },
+    {
+      "start": 8651.8,
+      "end": 8655.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "suposadament, però és que vostè també hauria de saber que"
+    },
+    {
+      "start": 8655.4,
+      "end": 8658.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "la persona migrant aporta el vint-i-cinco per cent del creixement econòmic del nostre país i si parlem de sectors"
+    },
+    {
+      "start": 8658.8,
+      "end": 8662.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "econòmics anem a parlar-lo, parlem de que en el treball domèstic suposen el seixanta-vuit coma cinc per cent,"
+    },
+    {
+      "start": 8662.3,
+      "end": 8666.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en les feines de cures el cinquanta coma vint-i-dos, en restauració i agricultura el quaranta-nou,"
+    },
+    {
+      "start": 8666.3,
+      "end": 8670.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en peons de la construcció, ets i ramaderia el quaranta-tres per cent."
+    },
+    {
+      "start": 8670.3,
+      "end": 8674,
+      "speaker": "c14/SPEAKER_03",
+      "text": "És a dir, sense població migrant Espanya es cau i vosaltres"
+    },
+    {
+      "start": 8674,
+      "end": 8677.6,
+      "speaker": "c14/SPEAKER_03",
+      "text": "lo que defenseu és un model per a trencar Espanya econòmicament"
+    },
+    {
+      "start": 8677.6,
+      "end": 8681.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "i el Partit Popular lo que fa és ajuntar-se amb l'extrema dreta i defensar un discurs que és absolutament d'odi."
+    },
+    {
+      "start": 8681.3,
+      "end": 8685,
+      "speaker": "c14/SPEAKER_03",
+      "text": "I lo que jo crec que vosaltres no sou conscients és que amb estos discursos, amb estes pràctiques"
+    },
+    {
+      "start": 8685,
+      "end": 8689,
+      "speaker": "c14/SPEAKER_03",
+      "text": "polítiques en contra d'una població que esteu vinculant"
+    },
+    {
+      "start": 8689,
+      "end": 8692,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en delictes sense cap de rigor"
+    },
+    {
+      "start": 8692,
+      "end": 8695.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "científic, lo que esteu fent és vosaltres diu les paraules que altres persones, altres grups organitzats"
+    },
+    {
+      "start": 8695.4,
+      "end": 8698.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "neonazis lo que fan és maltractar i avassallar"
+    },
+    {
+      "start": 8698.9,
+      "end": 8702.2,
+      "speaker": "c14/SPEAKER_03",
+      "text": "les persones migrants en els carrers. Vostès porteu les paraules"
+    },
+    {
+      "start": 8702.2,
+      "end": 8705.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "políticament, els seus espais polítics fan això per a que altra gent en el carrer massacre a la població"
+    },
+    {
+      "start": 8705.8,
+      "end": 8709.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "migrant sense ninguna evidència científica i sense les dades del vostre costat."
+    },
+    {
+      "start": 8709.7,
+      "end": 8711.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Moltes gràcies."
+    },
+    {
+      "start": 8711.1,
+      "end": 8715.6,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Gràcies. Compromís, Rafa."
+    },
+    {
+      "start": 8715.6,
+      "end": 8719.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Sí, gràcies. A veure,"
+    },
+    {
+      "start": 8719.4,
+      "end": 8722.9,
+      "speaker": "c14/SPEAKER_04",
+      "text": "no vaig a parlar de dades perquè crec que al final anem a marejar molt"
+    },
+    {
+      "start": 8722.9,
+      "end": 8724.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "a la gent."
+    },
+    {
+      "start": 8724.5,
+      "end": 8728,
+      "speaker": "c14/SPEAKER_04",
+      "text": "La moció es tracta de condemnar els discursos d'odi."
+    },
+    {
+      "start": 8728,
+      "end": 8729.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Vale?"
+    },
+    {
+      "start": 8729.5,
+      "end": 8733.1,
+      "speaker": "c14/SPEAKER_04",
+      "text": "És evident que el Partit Popular,"
+    },
+    {
+      "start": 8733.1,
+      "end": 8736.8,
+      "speaker": "c14/SPEAKER_04",
+      "text": "amb la intervenció del seu portaveu,"
+    },
+    {
+      "start": 8736.8,
+      "end": 8740.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "lo que ha fet clarament és blanquejar"
+    },
+    {
+      "start": 8740.5,
+      "end": 8744.2,
+      "speaker": "c14/SPEAKER_04",
+      "text": "el discurs d'odi del grup Vox."
+    },
+    {
+      "start": 8744.2,
+      "end": 8747.8,
+      "speaker": "c14/SPEAKER_04",
+      "text": "En la moció, en la exposició de motius que per cert ja li avance que no"
+    },
+    {
+      "start": 8747.8,
+      "end": 8751.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "anem a acceptar la esmena al millor i crec que José Manuel tampoc,"
+    },
+    {
+      "start": 8751.4,
+      "end": 8755,
+      "speaker": "c14/SPEAKER_04",
+      "text": "vale, diem que existix un fenomen"
+    },
+    {
+      "start": 8755,
+      "end": 8758.7,
+      "speaker": "c14/SPEAKER_04",
+      "text": "recent que és l'alça de de youtubers i influencers"
+    },
+    {
+      "start": 8758.7,
+      "end": 8762.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "d'extrema dreta que sumen centenars de milers de seguidors i difonen missatges"
+    },
+    {
+      "start": 8762.4,
+      "end": 8766.1,
+      "speaker": "c14/SPEAKER_04",
+      "text": "ultraliberals, de d'antimigració,"
+    },
+    {
+      "start": 8766.1,
+      "end": 8769.8,
+      "speaker": "c14/SPEAKER_04",
+      "text": "antifeministes i contraris al moviment LGTBI,"
+    },
+    {
+      "start": 8769.8,
+      "end": 8773.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "utilitzen faules i desinformació per a polaritzar"
+    },
+    {
+      "start": 8773.4,
+      "end": 8777.1,
+      "speaker": "c14/SPEAKER_04",
+      "text": "el debat, alimentar la por i legitimitzar"
+    },
+    {
+      "start": 8777.1,
+      "end": 8780.8,
+      "speaker": "c14/SPEAKER_04",
+      "text": "discursos d'odi, especialment entre la joventut"
+    },
+    {
+      "start": 8780.8,
+      "end": 8784.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "que consumix estos continguts de manera massiva i sense filtres"
+    },
+    {
+      "start": 8784.5,
+      "end": 8786.1,
+      "speaker": "c14/SPEAKER_04",
+      "text": "crítics."
+    },
+    {
+      "start": 8786.1,
+      "end": 8789.8,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Per lo que parlàvem del"
+    },
+    {
+      "start": 8789.8,
+      "end": 8793.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "de les declaracions,"
+    },
+    {
+      "start": 8793.5,
+      "end": 8797.1,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Fúnez, el president de Vox de la regió de de Múrcia,"
+    },
+    {
+      "start": 8797.1,
+      "end": 8800.8,
+      "speaker": "c14/SPEAKER_04",
+      "text": "José Ángel Antelo, va llançar des de Torre-Pacheco"
+    },
+    {
+      "start": 8800.8,
+      "end": 8804.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "un missatge ferm contra la immigració illegal i la inseguretat"
+    },
+    {
+      "start": 8804.5,
+      "end": 8808.2,
+      "speaker": "c14/SPEAKER_04",
+      "text": "que generen les polítiques del bipartidisme."
+    },
+    {
+      "start": 8808.2,
+      "end": 8811.9,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Dient que la immigració illegal que financen PSOE i PP"
+    },
+    {
+      "start": 8811.9,
+      "end": 8815.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "és la mateixa que agredix els nostres ancians als carrers,"
+    },
+    {
+      "start": 8815.5,
+      "end": 8819.2,
+      "speaker": "c14/SPEAKER_04",
+      "text": "que agredix als homosexuals, que me la nostres filla."
+    },
+    {
+      "start": 8819.2,
+      "end": 8822.9,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Si vostè pensa que això"
+    },
+    {
+      "start": 8822.9,
+      "end": 8826.6,
+      "speaker": "c14/SPEAKER_04",
+      "text": "no és un discurs d'odi que vinga,"
+    },
+    {
+      "start": 8826.6,
+      "end": 8830.3,
+      "speaker": "c14/SPEAKER_04",
+      "text": "com diuen els cristians, que vinga Déu i ho veja."
+    },
+    {
+      "start": 8830.3,
+      "end": 8833.9,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Continuava dient que no volem gent així als nostres carrers"
+    },
+    {
+      "start": 8833.9,
+      "end": 8837.6,
+      "speaker": "c14/SPEAKER_04",
+      "text": "ni al nostre país, els deportarem a tots, no quedarà ni un."
+    },
+    {
+      "start": 8837.6,
+      "end": 8841.3,
+      "speaker": "c14/SPEAKER_04",
+      "text": "A Espanya es ve a treballar i a generar riquesa i no a delinquir"
+    },
+    {
+      "start": 8841.3,
+      "end": 8843.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "ni a sembrar el terror."
+    },
+    {
+      "start": 8843.5,
+      "end": 8847.2,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Les dades que li acaba de donar"
+    },
+    {
+      "start": 8847.2,
+      "end": 8850.9,
+      "speaker": "c14/SPEAKER_04",
+      "text": "José Manuel crec que ho evidencien i no li les dóna ell,"
+    },
+    {
+      "start": 8850.9,
+      "end": 8853,
+      "speaker": "c14/SPEAKER_04",
+      "text": "la setmana passada"
+    },
+    {
+      "start": 8853,
+      "end": 8856.7,
+      "speaker": "c14/SPEAKER_04",
+      "text": "eixien dades de"
+    },
+    {
+      "start": 8856.7,
+      "end": 8860.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "del del del paro,"
+    },
+    {
+      "start": 8860.4,
+      "end": 8864,
+      "speaker": "c14/SPEAKER_04",
+      "text": "de l'increment de la productivitat a Espanya,"
+    },
+    {
+      "start": 8864,
+      "end": 8867.7,
+      "speaker": "c14/SPEAKER_04",
+      "text": "vostès parlen d'això perquè no poden parlar d'economia, perquè en economia"
+    },
+    {
+      "start": 8867.7,
+      "end": 8871.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "el país va bé, per molt que vostès"
+    },
+    {
+      "start": 8871.4,
+      "end": 8874,
+      "speaker": "c14/SPEAKER_04",
+      "text": "vulguen criticar-ho."
+    },
+    {
+      "start": 8874,
+      "end": 8877.7,
+      "speaker": "c14/SPEAKER_04",
+      "text": "A més, vaig a a repetir"
+    },
+    {
+      "start": 8877.7,
+      "end": 8881.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "una frase que va dir un diputat en el Congrés"
+    },
+    {
+      "start": 8881.4,
+      "end": 8885.1,
+      "speaker": "c14/SPEAKER_04",
+      "text": "quan vostès"
+    },
+    {
+      "start": 8885.1,
+      "end": 8888.7,
+      "speaker": "c14/SPEAKER_04",
+      "text": "varen dir i seguixen dient que sobren vuit milions d'estrangers."
+    },
+    {
+      "start": 8888.7,
+      "end": 8892.4,
+      "speaker": "c14/SPEAKER_04",
+      "text": "No crec que aproven eixa extradició"
+    },
+    {
+      "start": 8892.4,
+      "end": 8896.1,
+      "speaker": "c14/SPEAKER_04",
+      "text": "perquè si no li va a tocar treballar al seu president."
+    },
+    {
+      "start": 8896.1,
+      "end": 8897.5,
+      "speaker": "c14/SPEAKER_04",
+      "text": "Gràcies."
+    },
+    {
+      "start": 8897.5,
+      "end": 8901.9,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Més paraules? Segona intervenció dos minut cadascú."
+    },
+    {
+      "start": 8901.9,
+      "end": 8907,
+      "speaker": "c14/SPEAKER_05",
+      "text": "Como dijo alguien de la Policía Nacional, Francisco Pardo, \"el patriota, la patriota,"
+    },
+    {
+      "start": 8907,
+      "end": 8909.7,
+      "speaker": "c14/SPEAKER_05",
+      "text": "aquí no hay ciudadanos de primera ni de segunda\"."
+    },
+    {
+      "start": 8909.7,
+      "end": 8913.7,
+      "speaker": "c14/SPEAKER_05",
+      "text": "Aquí no construimos desde el odio ni desde la sospecha, sino desde la empatía, la justicia social y la verdad,"
+    },
+    {
+      "start": 8913.7,
+      "end": 8918.2,
+      "speaker": "c14/SPEAKER_05",
+      "text": "porque quien siembra odio recoge confrontación y quien siembra convivencia recoge comunidad."
+    },
+    {
+      "start": 8918.2,
+      "end": 8922.2,
+      "speaker": "c14/SPEAKER_05",
+      "text": "Hoy defendemos esa comunidad con datos, con razones y con firmeza."
+    },
+    {
+      "start": 8922.2,
+      "end": 8927.2,
+      "speaker": "c14/SPEAKER_05",
+      "text": "Y en lo que respecta a los puntos de la de la moción,"
+    },
+    {
+      "start": 8927.2,
+      "end": 8931.5,
+      "speaker": "c14/SPEAKER_05",
+      "text": "votaremos a favor, pero sí que nos gustaría destacar que en lo que respecta al tres, cuatro, cinco,"
+    },
+    {
+      "start": 8931.5,
+      "end": 8935.8,
+      "speaker": "c14/SPEAKER_05",
+      "text": "sobre todo en el cuatro y en el cinco que hace un poco más referencia al municipio,"
+    },
+    {
+      "start": 8935.8,
+      "end": 8940.3,
+      "speaker": "c14/SPEAKER_05",
+      "text": "decir que que ya se están llevando a cabo esas políticas y esas acciones. En Servicios Sociales tenemos la oficina Pangea, que es la atención al migrante,"
+    },
+    {
+      "start": 8940.3,
+      "end": 8945.1,
+      "speaker": "c14/SPEAKER_05",
+      "text": "donde existe un equipo jurídico y trabajadores sociales que atienden a las personas que llegan a nuestro municipio y nos consta también que desde la Policía Local"
+    },
+    {
+      "start": 8945.1,
+      "end": 8951.4,
+      "speaker": "c14/SPEAKER_05",
+      "text": "existe una oficina de mediación e integración social que atiende todo este tipo de casuística que va enfocada a lo que pide la moción. Así que votaremos a favor."
+    },
+    {
+      "start": 9000,
+      "end": 9006,
+      "speaker": "c15/SPEAKER_01",
+      "text": "formación continua en materia en esta materia. Así que nada más, muchas gracias."
+    },
+    {
+      "start": 9006,
+      "end": 9014.1,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Més paraules? Segon torn d'intervenció, dos minuts. Alberto."
+    },
+    {
+      "start": 9014.1,
+      "end": 9022,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Ya suposava jo que no aprovarien la nostra esmena perquè vostès com sempre són sectaris."
+    },
+    {
+      "start": 9022,
+      "end": 9027.5,
+      "speaker": "c15/SPEAKER_03",
+      "text": "De fet, sempre que n'hi ha ací confrontació, la creen vostès en les seues mocions."
+    },
+    {
+      "start": 9027.5,
+      "end": 9035.8,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Jo volguera saber quin membre de Alianza Popular en democràcia ha firmat una sentència de mort."
+    },
+    {
+      "start": 9035.8,
+      "end": 9040.5,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Perquè jo li'n diria de Bildu que han matat."
+    },
+    {
+      "start": 9040.5,
+      "end": 9043.1,
+      "speaker": "c15/SPEAKER_03",
+      "text": "I vostè en sap."
+    },
+    {
+      "start": 9043.1,
+      "end": 9048,
+      "speaker": "c15/SPEAKER_03",
+      "text": "I si no en sap estan les les els les dades en internet perquè es busque."
+    },
+    {
+      "start": 9048,
+      "end": 9053,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Una persona que durant la democràcia haja afirmat una condemna de mort."
+    },
+    {
+      "start": 9053,
+      "end": 9060.1,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Una, tant de Alianza Popular com del Partido Socialista com de del partit polític que vostè vulga, per favor. Per favor."
+    },
+    {
+      "start": 9060.1,
+      "end": 9065.6,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Vostès lo que no volen és que esta moció siga lo que els punts d'acord diuen."
+    },
+    {
+      "start": 9065.6,
+      "end": 9073.1,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Vostès esta moció volen que siga lo que a vostès els convé que siga."
+    },
+    {
+      "start": 9073.1,
+      "end": 9077.8,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Una moció sectària que la única veritat és la seua."
+    },
+    {
+      "start": 9077.8,
+      "end": 9085.5,
+      "speaker": "c15/SPEAKER_03",
+      "text": "No la de tots els espanyols, la seua, la que vostès volen imposar. Volem arreplegar a un diàleg, a un acord, sí, però el nostre."
+    },
+    {
+      "start": 9085.5,
+      "end": 9090.7,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Què plantegem? Estos acords, estos acords, però els nostres. Els els seus no són viables."
+    },
+    {
+      "start": 9090.7,
+      "end": 9098.4,
+      "speaker": "c15/SPEAKER_03",
+      "text": "I si van a aprovar esta moció, modifiquen el punt nou, per lo menos, perquè l'Ajuntament de XXX crec que encara no existeix. Gràcies."
+    },
+    {
+      "start": 9098.4,
+      "end": 9144.1,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Més paraules? Vox, dos minuts, segon torn d'intervenció."
+    },
+    {
+      "start": 9144.1,
+      "end": 9155.5,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Muchas gracias. Una falta de respeto a lo que ha dicho sobre el tema del Partido Popular, eh... pero no me extraña porque al final ustedes pactan con asesinos, con asesinos reales."
+    },
+    {
+      "start": 9155.5,
+      "end": 9165.7,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Los datos que ha dado la izquierda radical, que la gente ya se da cuenta de qué tipología de políticos son, son completamente falsos."
+    },
+    {
+      "start": 9165.7,
+      "end": 9173,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Hay un dato y es que la gente empieza a tener miedo de circular por las calles. Y los delitos los cometen casi siempre los mismos."
+    },
+    {
+      "start": 9173,
+      "end": 9183,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Y desde Vox esto, si podemos llegar a las instituciones, desde luego tenemos claro lo que vamos a hacer."
+    },
+    {
+      "start": 9183,
+      "end": 9197,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Económicamente, eh... porque además no dicen correctamente lo... yo no he hablado de que haya... la inmigración es completamente necesaria, estoy hablando de inmigración ilegal, lo que pasa es que ustedes interpretan lo que quieren e... interpretar."
+    },
+    {
+      "start": 9197,
+      "end": 9216,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Los gastos aproximadamente entre el dos mil veintidós y dos mil veinticuatro eh... de acción concertada para ONG de ayudas a la inmigración ilegal son cerca de más de mil, en torno a mil quinientos millones de de euros, mil quinientos millones de euros. Además concentradas entre tres entidades."
+    },
+    {
+      "start": 9216,
+      "end": 9228,
+      "speaker": "c15/SPEAKER_04",
+      "text": "En Canarias, esta última ONG que se ha cerrado en Canarias, son más de ciento treinta millones de euros lo que eh... se están dando. En Cruz Social setenta y siete pueden ser que hayan recibido entre sesenta, setenta millones de euros que nos cuesta esa inmigración ilegal."
+    },
+    {
+      "start": 9228,
+      "end": 9240,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Yo les hago la observación, luego el alcalde desde luego estoy convencido que hará eh... su discurso final donde sentencia absolutamente en cada intervención cuando hay un tema político eh... lo que él entiende que tiene que hacer, pero yo les digo a los ciudadanos:"
+    },
+    {
+      "start": 9240,
+      "end": 9248.5,
+      "speaker": "c15/SPEAKER_04",
+      "text": "¿Ustedes quieren un centro de menas al lado de su casa? ¿Ustedes quieren inmigración ilegal? Yo estoy convencido que en la mayoría de los casos la respuesta es no."
+    },
+    {
+      "start": 9248.5,
+      "end": 9253.2,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Y eso es lo que denunciamos: la inmigración ilegal trae delincuencia. Gracias."
+    },
+    {
+      "start": 9253.2,
+      "end": 9259,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Més paraules? Jose Manuel."
+    },
+    {
+      "start": 9259,
+      "end": 9268,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Gràcies. Jo crec que és molt important quan nosaltres parlem, parlar en dades oficials i amb evidència científica."
+    },
+    {
+      "start": 9268,
+      "end": 9280,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Aleshores dir categòricament esta afirmació és un error, és una pràctica xenòfoba i racista i és eixa la eixa és la línia. Nosaltres les dades que parlem és que inclús fins i tot parlem de dades de del Banc d'Espanya."
+    },
+    {
+      "start": 9280,
+      "end": 9292,
+      "speaker": "c15/SPEAKER_05",
+      "text": "És a dir les dades del creixement econòmic que hi ha per la per la població migrant són del Banc d'Espanya. Aleshores és que ja no estem parlant d'un espai polític ni d'altre sinó de dades absolutament oficials. A lo millor vostè fa afirmacions abstractes sense cap tipus de sentit, però no està parlant de dades clares."
+    },
+    {
+      "start": 9292,
+      "end": 9304,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Després, contestar-li a Alberto del Partido Popular. Eh... jo entenc que si una persona és assassinada abans de la democràcia, després de la democràcia no no no sobreviu."
+    },
+    {
+      "start": 9304,
+      "end": 9314,
+      "speaker": "c15/SPEAKER_05",
+      "text": "És a dir, encara que la meitat haja sigut en abans de la democràcia, vull dir, eh... vostè hauria de saber què és Alianza Popular, vostè hauria de saber i vostè hauria de saber la història que té el Partido Popular."
+    },
+    {
+      "start": 9314,
+      "end": 9324,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Vostè hauria de saber i vostè hauria de saber les sentències que han firmat els ministres de el Partido Popular ja en democràcia. Abans de la democràcia, però han estat en la democràcia eixos ministres."
+    },
+    {
+      "start": 9324,
+      "end": 9336,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Dita això, centrant-me en esta en esta proposta, eh... crec que és essencial parlar de dades al voltant per a intentar un poquet fer també pedagogia."
+    },
+    {
+      "start": 9336,
+      "end": 9347,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Vosaltres parleu de la migració de les persones en situació irregular. Són dades que no estan clares, el concepte és clar: administració, eh... persones en situació d'administració irregular."
+    },
+    {
+      "start": 9347,
+      "end": 9364,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Administrativament irregular, són dades que no que no que no són clares, no tenen una evidència científica, és que no puc no puc cotejar-les, de fet jo li convide a que públicament puga puga publicar dades de de persones migrants en situació irregular."
+    },
+    {
+      "start": 9364,
+      "end": 9376,
+      "speaker": "c15/SPEAKER_05",
+      "text": "No les té, aleshores vostè dona un missatge genèric, abstracte, que lo que fa és perpetuar violència cap a estes persones. De fet, vostè també hauria de saber que una persona que no té una targeta de una targeta de residència no té accés a moltíssimes ajudes, per exemple, per la meua pràctica professional:"
+    },
+    {
+      "start": 9376,
+      "end": 9391,
+      "speaker": "c15/SPEAKER_05",
+      "text": "jo atenc a moltíssimes persones sordes que venen per a poder, per exemple, tindre doncs l'opció d'un implant coclear o d'un audífon perquè hi ha recursos que en altres països no hi ha. Estes persones no poden accedir absolutament a res perquè no tenen targeta de residència, és a dir, no poden accedir ni a tramitar la seua discapacitat,"
+    },
+    {
+      "start": 9391,
+      "end": 9404,
+      "speaker": "c15/SPEAKER_05",
+      "text": "vull dir, és que vostè planteja la immigració ilegal és que no és de veres. O siga, vostè lo que hauria de dir i de saber és que si no tens targeta de residència moltes voltes no tens accés a moltíssimes ajudes ni a moltíssims drets que sí que tenen les persones que tenen targeta de residència o que han nascut en Espanya."
+    },
+    {
+      "start": 9404,
+      "end": 9418,
+      "speaker": "c15/SPEAKER_05",
+      "text": "I ja per a acabar, eh... donar altre dato: nosaltres en Espanya som el país, estem entre els vint-i-sis països més segurs del món. Vull dir, és que això és important. Sap sap qui està en el cent trenta-dos?"
+    },
+    {
+      "start": 9418,
+      "end": 9434,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Estats Units. Vull dir, el el seu eh... aliat, el senyor Trump. I eixe eixe país està en el cent trenta-dos, per tant deixeu de desviar l'atenció, de focalitzar l'atenció en els migrants i centreu-vos en, per exemple, no posar a un maltractador,"
+    },
+    {
+      "start": 9434,
+      "end": 9449,
+      "speaker": "c15/SPEAKER_05",
+      "text": "que és lo que fa el seu partit polític, i ho reiteré per a que tot el món ho sàpiga i vostè també ho sàpiga, de que té un maltractador en les seues files, el problema no és el migrante, el problema a lo millor és els espais polítics com vostè que posen a maltractadors en les files i que, bueno, lideren espais polítics com el vostre. La basura política del nostre país."
+    },
+    {
+      "start": 9449,
+      "end": 9457,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Més paraules? Última intervenció, Rafa."
+    },
+    {
+      "start": 9457,
+      "end": 9469,
+      "speaker": "c15/SPEAKER_06",
+      "text": "Eh... mm... sí. Eh... en quant a al representant del Partido Socialista, eh... dir-li que evidentment és cert, no? Que que esta fent és més,"
+    },
+    {
+      "start": 9469,
+      "end": 9480,
+      "speaker": "c15/SPEAKER_06",
+      "text": "eh... ara estava comentant amb Jose que en el punt eh... nou, en el del la triple X, un fallo de copia-pega, val?"
+    },
+    {
+      "start": 9480,
+      "end": 9493,
+      "speaker": "c15/SPEAKER_06",
+      "text": "Eh... crec que hauríem d'haver posat l'Ajuntament de Riba-roja de Túria seguirà impulsant accions, si li pareix bé modificarem eixe punt en eixe en eixa puntualització, val?"
+    },
+    {
+      "start": 9493,
+      "end": 9504,
+      "speaker": "c15/SPEAKER_06",
+      "text": "I després m'agradaria acabar la meua intervenció eh... vaig a dir-li una advertència: Hitler no va començar peschant els camps d'extermini, va començar amb això,"
+    },
+    {
+      "start": 9504,
+      "end": 9517,
+      "speaker": "c15/SPEAKER_06",
+      "text": "prohibir llibres, atacar a la premsa, culpar els immigrants, convertir els veïns en enemics, retallar el finançament de la cultura, sembrar la por al diferent, demonitzar a docents i intel·lectuals,"
+    },
+    {
+      "start": 9517,
+      "end": 9524,
+      "speaker": "c15/SPEAKER_06",
+      "text": "i podria allargar-me més, i allò va dir se, crec que hauríem de prendre nota, gràcies."
+    },
+    {
+      "start": 9524,
+      "end": 9535,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Gràcies a tots. Eh... ara va la intervenció de l'alcalde, com m'ha invitat vaig a fer-la, ho sent. Bueno, el punt més serio, el riure perquè bueno, també hi ha que distendre un poquet la qüestió, no?"
+    },
+    {
+      "start": 9535,
+      "end": 9548,
+      "speaker": "c15/SPEAKER_02",
+      "text": "I preocupant, serio i preocupant. Però bueno, jo per dir dades també, que són molt importants, David ha dit algunes dades que cada u ací manipula com vol les coses, però les dades oficials són les que són, val?"
+    },
+    {
+      "start": 9548,
+      "end": 9562,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Espanya és un dels països més segurs, per això venen a viure eh... migrants de tot el món, especialment de classe alta. Els de Veneçuela, doncs dels que estan contra el règim de Veneçuela, i venen a viure a Espanya, a Madrid concretament, i també de los rusos. Però sempre classe alta..."
+    },
+    {
+      "start": 9600,
+      "end": 9605.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "clases. Y los que, como va esto de clases, porque sigue habiendo una lucha de clases,"
+    },
+    {
+      "start": 9605.3,
+      "end": 9610.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "donde los pobres son pobres, sí, sí, y los ricos son ricos. Cuando el migrante es rico,"
+    },
+    {
+      "start": 9610.9,
+      "end": 9615.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "pues no pasa nada, uno se toma una botella de champán con él y disfruta de la vida y no pasa nada."
+    },
+    {
+      "start": 9615.3,
+      "end": 9618.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Cuando el migrante es pobre, sea de donde sea,"
+    },
+    {
+      "start": 9618.7,
+      "end": 9622.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "pues es pobre. Y ahí es donde viene realmente el problema"
+    },
+    {
+      "start": 9622.4,
+      "end": 9627.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "de creo yo las derechas, que ya son igual prácticamente extremas las dos, ¿vale?"
+    },
+    {
+      "start": 9627.5,
+      "end": 9633.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Porque la intervención que ha hecho Alberto coincide con la tuya y la tuya con la de Alberto,"
+    },
+    {
+      "start": 9633.7,
+      "end": 9637.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "porque ya te dije que al PP le quería adelantar por la derecha, porque está ganándole votos por un tubo, es verdad."
+    },
+    {
+      "start": 9637.8,
+      "end": 9642.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Es verdad, para la preocupación de los españoles. Yo estaría preocupado."
+    },
+    {
+      "start": 9642.4,
+      "end": 9647.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Pero bueno, esto por la derecha os pasarán. Craso error que lo pagaréis en un futuro."
+    },
+    {
+      "start": 9647.7,
+      "end": 9652.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Como partido democristiano, deberían ser europeos en el sentido de la conservador europeo,"
+    },
+    {
+      "start": 9652.4,
+      "end": 9656.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "como la Wohl der Balle, pero bueno, allá cada uno con su historia que siempre"
+    },
+    {
+      "start": 9656.6,
+      "end": 9661.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "España pues tendrá cada uno su historia. Nosotros somos tan españoles como vosotros, lo ha dicho de patriota a patriota."
+    },
+    {
+      "start": 9661.3,
+      "end": 9666.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Algunos nos sentimos más valencianos porque no nos dejaban hablar nuestra lengua"
+    },
+    {
+      "start": 9666.8,
+      "end": 9671.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "y bueno, ahora con la democracia sí. No, no, no nos dejaban, nadie nos dejaba hablar la lengua en valenciano."
+    },
+    {
+      "start": 9671.7,
+      "end": 9677,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y ahora sí. Y estoy haciendo la intervención en castellano para que todo el mundo, porque no hay sesenta,"
+    },
+    {
+      "start": 9677,
+      "end": 9681.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "aquí tenemos vecinos de cien países, de cien países."
+    },
+    {
+      "start": 9681.3,
+      "end": 9686.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y algunos evidentemente no entenderán el valenciano, por si acaso llega que me entiendan porque quiero que me entienda todo el mundo."
+    },
+    {
+      "start": 9686.8,
+      "end": 9693.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Bueno, dos cosas. El Partido Popular pactó con Bildu, con HB en aquel momento, en la época de plomo."
+    },
+    {
+      "start": 9693.6,
+      "end": 9700.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Concretamente en el noventa y tres, UPN-PP, UPN-PP pactó en la época de plomo."
+    },
+    {
+      "start": 9700.8,
+      "end": 9706.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Cuando estaban matando, por ejemplo, a dos agentes de mucha mierda, de la policía local, y pactó."
+    },
+    {
+      "start": 9706.1,
+      "end": 9709.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Cuando asesinaron a casi en la tetina Hipercor."
+    },
+    {
+      "start": 9709.8,
+      "end": 9716.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Excarceló a trescientos asnar. Trescientos acercó al País Vasco."
+    },
+    {
+      "start": 9716.1,
+      "end": 9721.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "La de esa derechita cobarde que decís, esa derechita cobarde,"
+    },
+    {
+      "start": 9721.2,
+      "end": 9725.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "quiso hablar el catalán en la intimidad para ceder tráfico la Guardia Civil a Cataluña, que lo hizo,"
+    },
+    {
+      "start": 9725.7,
+      "end": 9729.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "y el IRPF también. Y todo esto"
+    },
+    {
+      "start": 9729.8,
+      "end": 9734.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "hacéis una amalgama, como ha dicho bien José Manuel, muy peligrosa."
+    },
+    {
+      "start": 9734.4,
+      "end": 9739.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Porque efectivamente nuestro municipio es un municipio históricamente de inmigrantes, pero no de ahora."
+    },
+    {
+      "start": 9739.1,
+      "end": 9745.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Ya vinieron y por suerte y hubo sus roces y sus problemas"
+    },
+    {
+      "start": 9745.2,
+      "end": 9750.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "por pensamientos como el tuyo en su momento, casi siempre de la derecha."
+    },
+    {
+      "start": 9750.3,
+      "end": 9755.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y vinieron de Andalucía, y de Extremadura, y de Castilla-La Mancha, y de Aragón,"
+    },
+    {
+      "start": 9755.6,
+      "end": 9761.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "y estuvieron años trabajando y trabajando hasta que se incorporaron y fíjate eran todos españoles, pues aun así todo"
+    },
+    {
+      "start": 9761.4,
+      "end": 9766.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "los que pensaban como tú todavía generaban problemas en esa migración que era española."
+    },
+    {
+      "start": 9766.5,
+      "end": 9773,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Por lo tanto, yo creo y en ese sentido, yo sí que os pediría, aquí yo creo que la gente"
+    },
+    {
+      "start": 9773,
+      "end": 9779.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "en general es moderada, tengo que reconocerlo, tanto el Partido Popular como como Vox,"
+    },
+    {
+      "start": 9779.3,
+      "end": 9784.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "y creo que debemos de seguir en ese en esa línea. Ahora bien, no podemos participe de ni un ápice"
+    },
+    {
+      "start": 9784.8,
+      "end": 9788.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "de vuestros principios ideológicos."
+    },
+    {
+      "start": 9788.7,
+      "end": 9793.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "No puedo participar. Nos separan más no siete mares."
+    },
+    {
+      "start": 9793.1,
+      "end": 9797.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y vamos a luchar para que no gobernéis nunca con esos principios. Ahora si los cambiáis como Broseta,"
+    },
+    {
+      "start": 9797.8,
+      "end": 9801.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "igual estamos ahí."
+    },
+    {
+      "start": 9801.2,
+      "end": 9807.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Pero vamos a luchar hasta la de estructuración democráticamente para que no gobernéis. Y que el PP antes pueda aliarse con el PSOE,"
+    },
+    {
+      "start": 9807.2,
+      "end": 9811.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "como han hecho los alemanes y hicieron en su momento, que con Vox en un Gobierno."
+    },
+    {
+      "start": 9811.5,
+      "end": 9816.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Vamos a intentarlo, no sé si podrá ser o no, ¿vale? Y y quería decir y terminar"
+    },
+    {
+      "start": 9816.5,
+      "end": 9822.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "que nuestro querido y y recordado fallecido por la DANA, Rachid,"
+    },
+    {
+      "start": 9822.8,
+      "end": 9825.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "era un migrante"
+    },
+    {
+      "start": 9825.8,
+      "end": 9829.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "que vino de manera ilegal,"
+    },
+    {
+      "start": 9829.4,
+      "end": 9835,
+      "speaker": "c16/SPEAKER_00",
+      "text": "que estuvo cuarenta, treinta años trabajando aquí de lo que no querían hacer los"
+    },
+    {
+      "start": 9835,
+      "end": 9841,
+      "speaker": "c16/SPEAKER_00",
+      "text": "aborígenes, nosotros, porque bueno, porque la huerta es pesada, por muchas circunstancias,"
+    },
+    {
+      "start": 9841,
+      "end": 9846.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "y desgraciadamente se lo llevó como a la embarazada, que estaba conduciendo un camión"
+    },
+    {
+      "start": 9846.5,
+      "end": 9850.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "con un embarazo con una persona de ocho meses,"
+    },
+    {
+      "start": 9850.7,
+      "end": 9855.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "porque necesita ganarse el jornal y no debería de estar conduciendo ese camión."
+    },
+    {
+      "start": 9855.4,
+      "end": 9860.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Debería estar en su casa descansando a punto de parir. Y así haría una lista de gente que ha contribuido"
+    },
+    {
+      "start": 9860.4,
+      "end": 9865.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "a que nosotros nuestra economía actualmente funcione."
+    },
+    {
+      "start": 9865.2,
+      "end": 9870.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Por lo tanto los discursos de odio sinceramente yo creo que son abominables."
+    },
+    {
+      "start": 9870.8,
+      "end": 9876.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y vamos a seguir luchando para que no pase, desde nuestros principios democráticos, bienvenidos, y espero que el Partido Popular espero"
+    },
+    {
+      "start": 9876.7,
+      "end": 9881.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "cuando decidís lo de expulsar ocho millones de inmigrantes, que no lo creéis ni vosotros,"
+    },
+    {
+      "start": 9881.8,
+      "end": 9886.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "pero Trump lo está haciendo, espero que el Partido Popular rectifique. Los delincuentes son delincuentes,"
+    },
+    {
+      "start": 9886.9,
+      "end": 9892,
+      "speaker": "c16/SPEAKER_00",
+      "text": "españoles, italianos, alemanes, franceses o de la clase que sea."
+    },
+    {
+      "start": 9892,
+      "end": 9897,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Son delincuentes. Y cuando uno hace una barbaridad, porque te has dejado muchas barbaridades, yo te hablaría de la manada,"
+    },
+    {
+      "start": 9897,
+      "end": 9901.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "más grande que esa barbaridad, ¿españoles?"
+    },
+    {
+      "start": 9901.6,
+      "end": 9905.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Con la bandera de España aquí en el reloj, sino la llevas tú. La manada de lo que pasó en San Fermín."
+    },
+    {
+      "start": 9905.8,
+      "end": 9911.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y no era y pero eso eso es condenable como si lo hiciera un marroquí, como si lo hiciera un ruso o un alemán."
+    },
+    {
+      "start": 9911.9,
+      "end": 9916.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y por tanto la justicia actúa sobre el hecho,"
+    },
+    {
+      "start": 9916.5,
+      "end": 9921,
+      "speaker": "c16/SPEAKER_00",
+      "text": "no sobre la clase social ni de dónde viene."
+    },
+    {
+      "start": 9921,
+      "end": 9926.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Y eso lo estáis confundiendo mucho y es peligroso, creo que es peligroso."
+    },
+    {
+      "start": 9926.5,
+      "end": 9930.6,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Yo creo que en el fondo no te lo crees. O me sabría muy mal que te lo creyeras."
+    },
+    {
+      "start": 9930.6,
+      "end": 9934.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Te lo digo sinceramente. Más allá de que estés en el partido. Me sabría muy mal que te lo creyeras de verdad,"
+    },
+    {
+      "start": 9934.3,
+      "end": 9938.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿vale? Porque creo que no tú no eres esa persona, creo yo, ¿vale?"
+    },
+    {
+      "start": 9938.9,
+      "end": 9944.2,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Així que anem a passar a la votació y y avancem en este tema."
+    },
+    {
+      "start": 9944.2,
+      "end": 9947.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Falta un vot. Vale, pues ya está. Tres a favor, siete en contra. ¿Grupo Socialista?"
+    },
+    {
+      "start": 9947.8,
+      "end": 9949.3,
+      "speaker": "c16/SPEAKER_01",
+      "text": "A favor."
+    },
+    {
+      "start": 9949.3,
+      "end": 9950.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿El Partido Popular?"
+    },
+    {
+      "start": 9950.5,
+      "end": 9951.6,
+      "speaker": "c16/SPEAKER_02",
+      "text": "En contra."
+    },
+    {
+      "start": 9951.6,
+      "end": 9952.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿Y Vox?"
+    },
+    {
+      "start": 9952.4,
+      "end": 9953.4,
+      "speaker": "c16/SPEAKER_03",
+      "text": "En contra."
+    },
+    {
+      "start": 9953.4,
+      "end": 9954.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿Esquerra Unida Podem?"
+    },
+    {
+      "start": 9954.3,
+      "end": 9955.2,
+      "speaker": "c16/SPEAKER_04",
+      "text": "A favor."
+    },
+    {
+      "start": 9955.2,
+      "end": 9958.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿Compromís? I havia dit Rafa, Compromís."
+    },
+    {
+      "start": 9958.5,
+      "end": 9959.7,
+      "speaker": "c16/SPEAKER_05",
+      "text": "A favor."
+    },
+    {
+      "start": 9959.7,
+      "end": 9965.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "No. Passem al següent punt del dia, que és de ya passem a la part d'informació i control dels òrgans de govern."
+    },
+    {
+      "start": 9965.1,
+      "end": 9971.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "L'intervenció donar compte al Ple de l'última correcció d'errors. José Ángel..."
+    },
+    {
+      "start": 9971.3,
+      "end": 9973.1,
+      "speaker": "c16/SPEAKER_06",
+      "text": "Sí, senyor alcalde."
+    },
+    {
+      "start": 9973.1,
+      "end": 9974.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Sí, sí."
+    },
+    {
+      "start": 9974.3,
+      "end": 9981.1,
+      "speaker": "c16/SPEAKER_06",
+      "text": "Bueno, damos cuenta de la corrección de errores del informe de la viceintervención, informe número doscientos veinte/dos mil veinticinco,"
+    },
+    {
+      "start": 9981.1,
+      "end": 9986.7,
+      "speaker": "c16/SPEAKER_06",
+      "text": "sobre evaluación del objetivo de estabilidad presupuestaria, regla del gasto y límite de deuda"
+    },
+    {
+      "start": 9986.7,
+      "end": 9991.8,
+      "speaker": "c16/SPEAKER_06",
+      "text": "por la reformulación de la liquidación del presupuesto municipal del dos mil veinticuatro,"
+    },
+    {
+      "start": 9991.8,
+      "end": 9996.7,
+      "speaker": "c16/SPEAKER_06",
+      "text": "y también hacer constar que la información remitida por la viceintervención municipal al Ministerio de Hacienda es la correcta,"
+    },
+    {
+      "start": 9996.7,
+      "end": 10001.3,
+      "speaker": "c16/SPEAKER_06",
+      "text": "que el documento de cálculo que acompaña al informe es correcto"
+    },
+    {
+      "start": 10001.3,
+      "end": 10006,
+      "speaker": "c16/SPEAKER_06",
+      "text": "y detectándose el error únicamente en la transcripción de los importes"
+    },
+    {
+      "start": 10006,
+      "end": 10011,
+      "speaker": "c16/SPEAKER_06",
+      "text": "al informe de la viceintervención, informe como he dicho número doscientos veinte/dos mil veinticinco,"
+    },
+    {
+      "start": 10011,
+      "end": 10015.5,
+      "speaker": "c16/SPEAKER_06",
+      "text": "del que entendemos que hay que dar cuenta. Gracias."
+    },
+    {
+      "start": 10015.5,
+      "end": 10017.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿Alguna qüestió a este punt?"
+    },
+    {
+      "start": 10017.8,
+      "end": 10020.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "¿Alguna cosa més? Se té que votar? No, és donar compte. Vale."
+    },
+    {
+      "start": 10020.5,
+      "end": 10024.4,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Passem al següent punt de l'ordre del dia, que és donar compte del programa de formació en intel·ligència artificial, la IA,"
+    },
+    {
+      "start": 10024.4,
+      "end": 10030.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "per a les empleats públics, que estem molt contents i en línia de desenvolupament, si vols un poc..."
+    },
+    {
+      "start": 10030.7,
+      "end": 10037.5,
+      "speaker": "c16/SPEAKER_07",
+      "text": "Eh, como como tenéis en el en el expediente se se da cuenta de este programa de formación en materia de inteligencia artificial que tuvo lugar los días veintiuno de mayo, seis, trece y veinte de junio de dos mil veinticinco."
+    },
+    {
+      "start": 10037.5,
+      "end": 10043.3,
+      "speaker": "c16/SPEAKER_07",
+      "text": "Esto forma parte de eh no solamente de una iniciativa eh que realmente ha su- resultado pionera, sino que también es una obligación legal porque así lo establece"
+    },
+    {
+      "start": 10043.3,
+      "end": 10049.6,
+      "speaker": "c16/SPEAKER_07",
+      "text": "el artículo cuatro del Reglamento de del Reglamento Europeo de Inteligencia Artificial, que insta a las administraciones públicas y también a las empresas y a todos los usuarios a llevar a cabo una alfabetización en materia de inteligencia artificial."
+    },
+    {
+      "start": 10049.6,
+      "end": 10056,
+      "speaker": "c16/SPEAKER_07",
+      "text": "¿vale? Lo que se pretende es formar a todos los empleados y empleadas públicos. En este en este itinerario formativo han participado nada más y nada menos que ciento once empleadas y empleados públicos."
+    },
+    {
+      "start": 10056,
+      "end": 10061.3,
+      "speaker": "c16/SPEAKER_07",
+      "text": "Tenéis el porcentaje del en función de los diferentes departamentos. Como veis ha sido muy transversal, han participado eh pues empleadas y empleados de de muy diversos departamentos y áreas municipales."
+    },
+    {
+      "start": 10061.3,
+      "end": 10068.2,
+      "speaker": "c16/SPEAKER_07",
+      "text": "Y el siguiente paso una vez llevado a cabo esta formación es la creación de un grupo de trabajo para la elaboración de un código ético y de uso responsable de la inteligencia artificial y el establecimiento de determinados programas piloto que vamos a llevar a cabo en las a través de las distintas de las distintas áreas."
+    },
+    {
+      "start": 10068.2,
+      "end": 10071.2,
+      "speaker": "c16/SPEAKER_07",
+      "text": "Todo esto dentro del área de de innovación que que dirige el el alcalde."
+    },
+    {
+      "start": 10071.2,
+      "end": 10073,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Gràcies, José Ángel. Personal."
+    },
+    {
+      "start": 10073,
+      "end": 10078.4,
+      "speaker": "c16/SPEAKER_08",
+      "text": "Sí, jo volia ressaltar i agrair a Secretaria i a l'àrea d'Innovació el treball que estan fent"
+    },
+    {
+      "start": 10078.4,
+      "end": 10084.7,
+      "speaker": "c16/SPEAKER_08",
+      "text": "i al conjunt dels treballadors que han apostat i que la veritat és que ha sigut un èxit el el és el programa de de Hub"
+    },
+    {
+      "start": 10084.7,
+      "end": 10088.7,
+      "speaker": "c16/SPEAKER_08",
+      "text": "de Innovació RibaLab i que és eh vamos,"
+    },
+    {
+      "start": 10088.7,
+      "end": 10095.2,
+      "speaker": "c16/SPEAKER_08",
+      "text": "és una iniciativa molt bona i que eh utilitzar la IA per fer més eficiència la la administració pública, pues bueno,"
+    },
+    {
+      "start": 10095.2,
+      "end": 10098.7,
+      "speaker": "c16/SPEAKER_08",
+      "text": "segur que va a donar eh fruits d'ací a poquet."
+    },
+    {
+      "start": 10098.7,
+      "end": 10103.2,
+      "speaker": "c16/SPEAKER_08",
+      "text": "Jo agrair a a la Secretaria i al vosaltres agrair a la Secretaria i a l'àrea de Secretaria per el treball que estan fent i al conjunt de treballadors. Gràcies."
+    },
+    {
+      "start": 10103.2,
+      "end": 10111,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Com com la gent que parla dels majors i la IA és la intel·ligència artificial, per a que ho tinguem clar i quan venim a la gent que diu \"¿Això què és, això de la IA?\". Bueno, pues això."
+    },
+    {
+      "start": 10111,
+      "end": 10117,
+      "speaker": "c16/SPEAKER_00",
+      "text": "Eh passem a donem compte, pues, del punt tretze, que és conèixer les resolucions per al grup polític Partido Popular,"
+    },
+    {
+      "start": 10117,
+      "end": 10119,
+      "speaker": "c16/SPEAKER_00",
+      "text": "eh Vox..."
+    },
+    {
+      "start": 10200,
+      "end": 10208.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Podem, Compromís, ara precs i preguntes per blocs, Partit Popular."
+    },
+    {
+      "start": 10214.9,
+      "end": 10222.8,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Sí, perdón. Sí, buenas tardes. A ver, yo voy a hacer un prec... va dirigido en dos fases y lo primero es decir a la población, ya que hoy todo el mundo quiere dirigirse a la población,"
+    },
+    {
+      "start": 10222.8,
+      "end": 10234,
+      "speaker": "c17/SPEAKER_01",
+      "text": "pues que este gobierno realmente está votado para que cumplan pues con los deberes y obligaciones que todo ciudadano quiere, ¿no? Sobre todo que cumplan con los servicios mínimos,"
+    },
+    {
+      "start": 10234,
+      "end": 10244.5,
+      "speaker": "c17/SPEAKER_01",
+      "text": "máxime cuando se han subido los impuestos en un porcentaje elevado y eso es real, no son porcentajes de prensa, son reales. Esto, señora Pam Blanco, son noticias del día a día municipal"
+    },
+    {
+      "start": 10244.5,
+      "end": 10250.9,
+      "speaker": "c17/SPEAKER_01",
+      "text": "que creo que a los votantes les interesa. Miren, este fin de semana han colgado unos vídeos,"
+    },
+    {
+      "start": 10250.9,
+      "end": 10262.9,
+      "speaker": "c17/SPEAKER_01",
+      "text": "a mí me generan una sonrisa y me ayudan a andar porque me aburre mucho andar y cuando los veo, pues voy pensando y digo: «coño, hay que tener valor para colgar un vídeo y decir"
+    },
+    {
+      "start": 10262.9,
+      "end": 10273.1,
+      "speaker": "c17/SPEAKER_01",
+      "text": "que se han ido a unos contenedores que yo no los sitúo dónde están, pero que me imagino que estarán a las afueras de este pueblo, llenos de bueno, de de cosas rotas, de tal, que no atienden a los contenedores que tiene este municipio, este pueblo y estas urbanizaciones»."
+    },
+    {
+      "start": 10273.1,
+      "end": 10283,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Hablan de personas incívicas. Yo creo que la gran mayoría de los ciudadanos de Riba-roja somos personas cívicas, cumplimos, pagamos nuestros impuestos y deseamos un mínimo exigente"
+    },
+    {
+      "start": 10283,
+      "end": 10294.7,
+      "speaker": "c17/SPEAKER_01",
+      "text": "a este ayuntamiento de de lo que sería tener condiciones. Ustedes no hablan en este vídeo, contenedores rotos, camiones que es insoportable el líquido que desprenden y más en esta época de verano,"
+    },
+    {
+      "start": 10294.7,
+      "end": 10305.7,
+      "speaker": "c17/SPEAKER_01",
+      "text": "tapas rotas, igual llego y hoy te lo tiro aquí que mañana lo subo a una acera en el pueblo, que en la urbanización te lo dejan en una esquina que tienes que volver a a gritarle. Vale."
+    },
+    {
+      "start": 10305.7,
+      "end": 10316.7,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Esto por un lado eh sería importante que ustedes... Este es uno. El siguiente pues me dirijo a usted, señor alcalde."
+    },
+    {
+      "start": 10316.7,
+      "end": 10328.5,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Y hace bien, es decir, usted hace eco de fomentar el uso del ecoparque y a mí me parece extraordinario. Lo que no sé si es consciente o a usted le comunican en qué situación está el ecoparque."
+    },
+    {
+      "start": 10328.5,
+      "end": 10335.8,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Esa sería una pregunta. ¿Sabe si funciona? ¿Va todo en orden?"
+    },
+    {
+      "start": 10335.8,
+      "end": 10343.5,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Yo hasta ahí puedo leer, ¿no? Puntos suspensivos. Bueno, pues yo le diría a usted que no. En esta época estamos en una época eh en urbanizaciones y tenemos muchas urbanizaciones y mucho terreno, usted lo sabe,"
+    },
+    {
+      "start": 10343.5,
+      "end": 10353.8,
+      "speaker": "c17/SPEAKER_01",
+      "text": "donde las podas ya empiezan a ser voluminosas, cuando pasa el camión no puede recoger, y esto no es culpa de los empleados, es culpa de la gestión, no pueden recoger residuos."
+    },
+    {
+      "start": 10353.8,
+      "end": 10365.7,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Me voy al ecoparque y el ecoparque me encuentro con que me dicen que no, no pueden recoger porque está lleno el contenedor. Esto el fin de semana."
+    },
+    {
+      "start": 10365.7,
+      "end": 10378.2,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Vuelves hoy y le preguntas directamente: «pero ¿existe algún problema?». «Sí. No se llevaron el camión esto por problemas del camión. Pero usted a mí no me lo pregunte, pregúnteselo al alcalde». Yo se lo pregunto al señor alcalde, no sé si usted es conocedor de esto."
+    },
+    {
+      "start": 10378.2,
+      "end": 10389.2,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Pero viendo los datos y como está el pueblo, el titular, ya que a la señora Pam Blanco tanto le ha gustado la prensa y estudió periodismo y lo hace muy bien, así todos aprendemos, el titular sería realmente: en la actualidad del día, ¿son capaces de gestionar"
+    },
+    {
+      "start": 10389.2,
+      "end": 10400.7,
+      "speaker": "c17/SPEAKER_01",
+      "text": "o es que no tienen capacidad para hacerlo o no lo quieren hacer porque no hay dinero para solucionar el problema? Porque hay otro punto importante: en este mismo vídeo hablan del futuro, un futuro que viene muy bonito."
+    },
+    {
+      "start": 10400.7,
+      "end": 10410.5,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Tendremos nuevos camiones, tendremos nuevo mucho más servicio, pero bueno, díganle a la población que este nuevo servicio quedará obsoleto como ya se ha dicho por parte del Partido Popular."
+    },
+    {
+      "start": 10410.5,
+      "end": 10420.8,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Simplemente calculando el número de población que crecerá y el volumen de de gestión que tendrán que mover en no muchos años volveremos a encontrarnos en la situación que este pueblo está."
+    },
+    {
+      "start": 10420.8,
+      "end": 10433.1,
+      "speaker": "c17/SPEAKER_01",
+      "text": "Y bueno, un titular que está aquí no se puede poner porque no es legal si es legal poner un audio que publican en prensa, sí, pero los chats, los chats afortunadamente a la gente de Riba-roja ya no les engañan."
+    },
+    {
+      "start": 10433.1,
+      "end": 10444.3,
+      "speaker": "c17/SPEAKER_01",
+      "text": "O sea, no les pueden engañar. Yo les pediría en nombre de los ciudadanos de Riba-roja no sigan engañando, no justifiquen gente incívica con que la mayoría, no, están justificando churras y mezclan churras con merinas, iba a decir, me me mezclan el cartón y la basura. Mire, lo que realmente causa"
+    },
+    {
+      "start": 10444.3,
+      "end": 10458.8,
+      "speaker": "c17/SPEAKER_01",
+      "text": "ratas, insectos, lo siento, es un prec largo pero lo es, señor alcalde. No es demagogia, si usted me permitiera utilizar medios televisivos con dinero público como usted hace para que pudiésemos hablar a nuestros ciudadanos les podríamos exponer muchas cosas, pero no tenemos, no nos permiten medios. Y con esto acabo, muchas gracias."
+    },
+    {
+      "start": 10458.8,
+      "end": 10467,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Més precs, preguntes del PP? No?"
+    },
+    {
+      "start": 10467,
+      "end": 10469,
+      "speaker": "c17/SPEAKER_00",
+      "text": "A la faena, Rafa."
+    },
+    {
+      "start": 10469,
+      "end": 10476.7,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Pues vamos a ver. Para empezar, ¿el contrato de basuras es ineficiente? Sí. ¿Quién redactó ese contrato? El Partido Popular."
+    },
+    {
+      "start": 10476.7,
+      "end": 10488.7,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Los que hablan de gestión ineficiente y los que hablan de qué buenos somos nosotros gestionando y qué malos son ustedes, y menos mal que lo hemos ampliado porque aún era más desastroso."
+    },
+    {
+      "start": 10488.7,
+      "end": 10497.7,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Pero es que encima se atreve a hablar de determinadas gestiones que han empeorado desde que ustedes gobiernan, como el ecoparque y el consorcio."
+    },
+    {
+      "start": 10497.7,
+      "end": 10503.4,
+      "speaker": "c17/SPEAKER_02",
+      "text": "¿Pero cómo habla del ecoparque si es responsabilidad del Partido Popular?"
+    },
+    {
+      "start": 10503.4,
+      "end": 10514.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Es que... bueno, pues cada uno tiene su tono, no está insultando a nadie... Un momento, un moment, un moment que siempre interrumpís, siempre interrumpís en todas las intervenciones."
+    },
+    {
+      "start": 10514.9,
+      "end": 10523,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Cuando no os gusta, ale, «materia»..."
+    },
+    {
+      "start": 10523,
+      "end": 10531,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Bueno, ves con los padres, a tú la educación política te la... educat, que no la tienes."
+    },
+    {
+      "start": 10531,
+      "end": 10545.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "No, porque ser respetuoso en lo que te dicen. Porque uno cuando la tiene después contesta o no contesta si van alusiones pues le da la palabra si no hay alusiones no, pero que tenga la voz más elevada o no, no comiencen a hacer todo lo que están haciendo, no deberían."
+    },
+    {
+      "start": 10545.5,
+      "end": 10555,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Bajen un poco el tono para que estén más tranquilos, que no se ofendan tanto, si leen las verdades del barquero entonces se ofenderán más. Rafa."
+    },
+    {
+      "start": 10555,
+      "end": 10566.1,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Bueno, la cuestión es que ustedes hablen del ecoparque cuando es una gestión y una responsabilidad suya, que desde que la tienen hace dos años ha empeorado notablemente"
+    },
+    {
+      "start": 10566.1,
+      "end": 10575.9,
+      "speaker": "c17/SPEAKER_02",
+      "text": "y además subiendo la tasa un veintitrés por cien, que es esas cosas que a ustedes no les gusta decir. Claro que vamos a futuro con un mejor contrato."
+    },
+    {
+      "start": 10575.9,
+      "end": 10586.4,
+      "speaker": "c17/SPEAKER_02",
+      "text": "El contrato que pasará las recogidas de vertederos de dos que tenían ustedes a cuatro que subimos nosotros y vamos a subir a doce."
+    },
+    {
+      "start": 10586.4,
+      "end": 10596.9,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Claro que va a haber unos contenedores nuevos que además estarán controlados con sensorizaciones de volumétricos y que además van a tener mucha más capacidad. Pues claro."
+    },
+    {
+      "start": 10596.9,
+      "end": 10608,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Claro que se va a recoger la basura más días, pues claro, estamos haciendo un contrato a futuro. Pero no a futuro para de aquí a unos meses que cuándo se pondrá en marcha, un contrato para los próximos años,"
+    },
+    {
+      "start": 10608,
+      "end": 10618.1,
+      "speaker": "c17/SPEAKER_02",
+      "text": "cosa que ustedes no hicieron y hay que explicarlo. Pero también es verdad que hay determinados comportamientos incívicos que tienen que ser denunciados."
+    },
+    {
+      "start": 10618.1,
+      "end": 10628.1,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Y eso no significa que todo el mundo tenga un comportamiento incívico, por supuesto que no. Pero claro que hay comportamientos incívicos que lo peor de todo no es que critiquen la labor de este gobierno,"
+    },
+    {
+      "start": 10628.1,
+      "end": 10638.3,
+      "speaker": "c17/SPEAKER_02",
+      "text": "es que los justifican con su actitud. Ustedes con la intervención que acaban de hacer están justificando los comportamientos incívicos de cosas que a veces rozan el delito medioambiental,"
+    },
+    {
+      "start": 10638.3,
+      "end": 10648.9,
+      "speaker": "c17/SPEAKER_02",
+      "text": "y eso es lo que están haciendo con esa actitud. Una cosa es la crítica, hablar de este punto, por qué no pasa esto, por qué tal, pero es que han justificado comportamientos incívicos."
+    },
+    {
+      "start": 10648.9,
+      "end": 10659.7,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Nosotros eso pues no lo podemos compartir ni lo podemos pues sostener. A partir de ahí, cualquier otra cuestión de la que podamos hablar, claro que hay una mejora de los servicios, es lógico,"
+    },
+    {
+      "start": 10659.7,
+      "end": 10670.7,
+      "speaker": "c17/SPEAKER_02",
+      "text": "y por eso va a estar. Porque verdaderamente les gustará que se lo diga o no les gustará que no se lo diga, pero tenemos un contrato heredado que era escaso, insuficiente, un contrato elaborado por el Partido Popular."
+    },
+    {
+      "start": 10670.7,
+      "end": 10682,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Y un tema que ya viene de largo encima se ha incrementado por culpa de la gestión del Partido Popular en el consorcio en estos dos años. Y aumentando la tasa un veintitrés por cien."
+    },
+    {
+      "start": 10682,
+      "end": 10692.6,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Entonces cuando ustedes hablen de las cuestiones que hay que mejorar las podremos hablar cuando quieran. Es evidente que existen y por eso sale este nuevo contrato,"
+    },
+    {
+      "start": 10692.6,
+      "end": 10702.8,
+      "speaker": "c17/SPEAKER_02",
+      "text": "que parece que les sepa mal, parece que les sepa mal que va a salir el nuevo contrato, y sin embargo de aquello que sí que es su responsabilidad, su responsabilidad, no dicen nada."
+    },
+    {
+      "start": 10702.8,
+      "end": 10712.9,
+      "speaker": "c17/SPEAKER_02",
+      "text": "Parece como que no vaya con ustedes. En definitiva, nosotros vamos a mejorar el servicio, ya está adjudicado, no es una cosa a futuro que a ver qué vamos a hacer, ya hay una empresa adjudicataria"
+    },
+    {
+      "start": 10712.9,
+      "end": 10723.5,
+      "speaker": "c17/SPEAKER_02",
+      "text": "y se va a poner en unos meses en breve con todas las mejoras que ya en su momento explicó el concejal de contratación y de personal. A partir de ahí tendremos que seguir con las reuniones"
+    },
+    {
+      "start": 10723.5,
+      "end": 10733.8,
+      "speaker": "c17/SPEAKER_02",
+      "text": "que se van a seguir pidiendo para mejorar el servicio de aquella parte de los residuos que está en su gestión y que ya hemos ido a pedir explicaciones y que ya hemos exigido y que seguiremos exigiendo,"
+    },
+    {
+      "start": 10733.8,
+      "end": 10742.4,
+      "speaker": "c17/SPEAKER_02",
+      "text": "que es la parte del consorcio que está en sus manos. Así que bueno, pues seguiremos mejorando en la parte que nos toca a nosotros"
+    },
+    {
+      "start": 10742.4,
+      "end": 10753.4,
+      "speaker": "c17/SPEAKER_02",
+      "text": "y exigiendo en la parte que en estos momentos gestionan ustedes y que cada vez va a peor, y esa es una realidad efectiva con un incremento de la tasa que ustedes han realizado. Gracias."
+    },
+    {
+      "start": 10753.4,
+      "end": 10762.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Al trabajador que le ha preguntado, que hablaré con él, que ha dicho que le... «ah, le ha preguntado al alcalde», trabajador que la nómina se la paga no el Ayuntamiento,"
+    },
+    {
+      "start": 10762.9,
+      "end": 10772,
+      "speaker": "c17/SPEAKER_00",
+      "text": "la empresa que trabaja para el consorcio que gobiernan ustedes. Yo he sido presidente del consorcio durante cuatro años,"
+    },
+    {
+      "start": 10772,
+      "end": 10779.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "invité a todos los partidos a participar en la junta de gobierno, menos el PP que no quiso."
+    },
+    {
+      "start": 10800,
+      "end": 10805.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Gobernamos con todos: Ciudadanos, Compromís, Esquerra Unida, Podemos..."
+    },
+    {
+      "start": 10805.3,
+      "end": 10812,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Porque el Consorcio, que hay que explicarlo y hay que hacer más vídeos de estos, son sesenta y dos municipios."
+    },
+    {
+      "start": 10812,
+      "end": 10813.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Sesenta y dos."
+    },
+    {
+      "start": 10813.5,
+      "end": 10818,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Es de los más grandes, coge hasta Liria. Y no es fácil gobernarlo."
+    },
+    {
+      "start": 10818,
+      "end": 10822.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Pero si se gobierna sin participar con la oposición, sin darte datos,"
+    },
+    {
+      "start": 10822.8,
+      "end": 10830.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "subiendo el veinte y tres por cien sin pactar nada, porque ustedes, ustedes... El presidente del consorcio, la junta directiva nueva,"
+    },
+    {
+      "start": 10830.7,
+      "end": 10838.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "que es toda del PP, que no ha querido ni tan siquiera poner a nadie de VOX, porque hay uno de Náquera que podía estar, que es el alcalde de Náquera, es todo PP. No nos dejaron entrar a nadie."
+    },
+    {
+      "start": 10838.6,
+      "end": 10841.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Han subido el veinte y tres por cien."
+    },
+    {
+      "start": 10841.8,
+      "end": 10849.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "El veinte y tres por cien de eso que usted anda, que anda por ahí y ve los contenedores amarillos"
+    },
+    {
+      "start": 10849.3,
+      "end": 10852.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "sobreexplotados, hechos polvo,"
+    },
+    {
+      "start": 10852.8,
+      "end": 10857.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "como los de cartón, azules,"
+    },
+    {
+      "start": 10857.1,
+      "end": 10860.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "que no caben más, apilonados. Y eso es el Consorcio,"
+    },
+    {
+      "start": 10860.7,
+      "end": 10863.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "el que gobiernan ustedes"
+    },
+    {
+      "start": 10863.6,
+      "end": 10867.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "y que ha subido el veinte y tres por cien, como bien se lo he dicho."
+    },
+    {
+      "start": 10867.8,
+      "end": 10875.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Por tanto, en cuanto al Ecoparque, lo primero que tiene es descolgar usted como concejal, que también tiene responsabilidad en su partido,"
+    },
+    {
+      "start": 10875.3,
+      "end": 10921.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "avisar al presidente del Consorcio, como hemos hecho nosotros, y decirle: «Oye, esto no funciona. Ha subido el veinte y tres por cien y tengo los contenedores de Masía que no me los vacían». Ustedes. Porque los nuestros, que es el Ayuntamiento los que gestiona, que están medio rotos algunos, y tiene razón, es porque el contrato que hicieron ustedes cuando gobernaban era de catorce años o diez y pico. Y no se dimensionó suficientemente para los habitantes que en base al plan general querían ustedes de crecimiento. Como tampoco lo hicieron con el centro de salud, que está un centro de salud pues abarrotado, en mal sitio... Y así diría una ristra. Pero no, en este pliego que me he hecho, o plec que m'ha fet, pues tinc que contemplar tot lo que tenia. Pero en cuanto al Ecoparc no va a ser la Junta de Riba-roja, mire el Consorcio Provincial,"
+    },
+    {
+      "start": 10921.2,
+      "end": 10925.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Consorcio de Valencia Interior. Se llama Consorcio Valencia Interior."
+    },
+    {
+      "start": 10925.7,
+      "end": 10938.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y la gestión des descuelgue el teléfono de su partido, de la Diputación, que también tiene que ver porque cobran los los recibos, que nos han subido el veinte y tres por cien, y que llamen al presidente y que le digan: «Esto no funciona. Cambia las políticas»."
+    },
+    {
+      "start": 10938.8,
+      "end": 10943.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Amarillos, lo voy a recordar, los amarillos, plástico y el cartón. El cristal es otra cosa."
+    },
+    {
+      "start": 10943.9,
+      "end": 10946.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Que el cristal funciona bastante bien."
+    },
+    {
+      "start": 10946.4,
+      "end": 10953.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y el contrato nuevo, mal que les pese, que parece que les pesa, pues cuando lo está adjudicado ya,"
+    },
+    {
+      "start": 10953.2,
+      "end": 10957.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "queríamos en este pleno ya hacerlo definitivamente, no ha podido ser, será en el próximo..."
+    },
+    {
+      "start": 10957.9,
+      "end": 10959.4,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Está adjudicado ya."
+    },
+    {
+      "start": 10959.4,
+      "end": 10962.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Está adjudicado, pero tiene que ir a pleno. La adjudicación definitiva viene a pleno, ¿no?"
+    },
+    {
+      "start": 10962.7,
+      "end": 10963.6,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Sí."
+    },
+    {
+      "start": 10963.6,
+      "end": 10965.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Viene a pleno. Pues está adjudicado ya,"
+    },
+    {
+      "start": 10965.7,
+      "end": 10966.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "a falta de pleno."
+    },
+    {
+      "start": 10966.7,
+      "end": 10970.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Bueno... aclararlo."
+    },
+    {
+      "start": 10970.8,
+      "end": 10973.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Que la adjudicación, por lo menos que quede claro."
+    },
+    {
+      "start": 10973.3,
+      "end": 10980.2,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Vale, es que en el en el pleno anterior aprobamos la clasificación efectuada por la mesa de contratación donde se seleccionaba al adjudicatario."
+    },
+    {
+      "start": 10980.2,
+      "end": 10988.4,
+      "speaker": "c18/SPEAKER_01",
+      "text": "A esta al adjudicatario que está seleccionado ya se le ha requerido para que aporte la garantía y la documentación necesaria, cosa que ha hecho. Se ha celebrado la correspondiente mesa de contratación"
+    },
+    {
+      "start": 10988.4,
+      "end": 10995.4,
+      "speaker": "c18/SPEAKER_01",
+      "text": "proponiendo su adjudicación definitiva y está pendiente de fiscalización por intervención. En cuanto se fiscalice se traerá de nuevo al pleno para la adjudicación definitiva."
+    },
+    {
+      "start": 10995.4,
+      "end": 11000.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "O sea, lo que yo he dicho. En el próximo pleno. Pero está adjudicada a la empresa y todo. Vale."
+    },
+    {
+      "start": 11000.7,
+      "end": 11008.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "¿Qué hemos hecho? Voy a explicar otra vez porque es un tema que está candente. Por eso pregunta, yo entiendo su pregunta. Lo que no entiendo es que esté tan equivocado, pero eso es cosa de usted."
+    },
+    {
+      "start": 11008.5,
+      "end": 11013.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Eh... ¿qué está candente ahora? Pues efectivamente los contenedores que van son contenedores nuevos,"
+    },
+    {
+      "start": 11013.9,
+      "end": 11018.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "los contenedores se van a un contenedor mucho más cómodo, son de más litros, pasamos de a tres mil doscientos creo que son,"
+    },
+    {
+      "start": 11018.4,
+      "end": 11022.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "por tanto son más grandes, la recogida es más fácil, hay el casco urbano se recogerá a siete días"
+    },
+    {
+      "start": 11022.8,
+      "end": 11026.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "por su casuística particular. Además hay una empresa"
+    },
+    {
+      "start": 11026.2,
+      "end": 11031.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "contratada que ustedes no contrataron que fiscaliza mediante informes técnicos"
+    },
+    {
+      "start": 11031.2,
+      "end": 11037.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "cómo gestiona la empresa contratada, que eso es muy importante para que no se me escabullan en nada."
+    },
+    {
+      "start": 11037.7,
+      "end": 11044.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "¿Vale? Y por tanto en ese sentido vamos a recoger lo que usted ha confundido. El vídeo que ha hecho Rafa"
+    },
+    {
+      "start": 11044.5,
+      "end": 11047.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "está en los vertederos incontrolados,"
+    },
+    {
+      "start": 11047.9,
+      "end": 11050.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "que les invito a que paseen y lo vean."
+    },
+    {
+      "start": 11050.7,
+      "end": 11055.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Porque están en el término. El casco urbano... Riba-roja no es solo el casco urbano, es el término,"
+    },
+    {
+      "start": 11055.4,
+      "end": 11057.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "cincuenta y siete kilómetros cuadrados."
+    },
+    {
+      "start": 11057.6,
+      "end": 11062.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "¿Vale? Y de esos cincuenta y siete kilómetros cuadrados usted puede, si se da una vuelta y anda más allá del casco urbano,"
+    },
+    {
+      "start": 11062.7,
+      "end": 11067,
+      "speaker": "c18/SPEAKER_00",
+      "text": "verá que tenemos varios vertederos incontrolados."
+    },
+    {
+      "start": 11067,
+      "end": 11071.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y esos vertederos incontrolados al lado tienen sus correspondientes contenedores"
+    },
+    {
+      "start": 11071.7,
+      "end": 11075.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "que funcionan para los vecinos que tienen viviendas."
+    },
+    {
+      "start": 11075.5,
+      "end": 11078.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y alrededor hay cientos de toneladas"
+    },
+    {
+      "start": 11078.4,
+      "end": 11081.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "de muebles, de de residuos"
+    },
+    {
+      "start": 11081.4,
+      "end": 11083.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "que lo lo generan aquellos"
+    },
+    {
+      "start": 11083.4,
+      "end": 11088.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "vecinos o personas, que a veces no son vecinos, incívicos, que no van al Ecoparque como usted sí que ha hecho,"
+    },
+    {
+      "start": 11088.7,
+      "end": 11092.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "aunque le toque ir dos veces más, que no pasa nada. Pues se deja el mueble y de aquí dos semanas se lo cogerán."
+    },
+    {
+      "start": 11092.8,
+      "end": 11095.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "¿Entiende? Eso es incivismo."
+    },
+    {
+      "start": 11095.4,
+      "end": 11100.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Por eso vamos a limpiar esta semana por tercera vez ya."
+    },
+    {
+      "start": 11100.2,
+      "end": 11105.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Hemos contratado una vez al mes, cuando el contrato de ustedes era dos veces al año, cada mes irán a esos vertederos incontrolados"
+    },
+    {
+      "start": 11105.8,
+      "end": 11109.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "para tener una mejor... Pero también vamos a sancionar, y quiero que quede claro para los vecinos."
+    },
+    {
+      "start": 11109.8,
+      "end": 11112.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Vamos a poner cámaras."
+    },
+    {
+      "start": 11112.3,
+      "end": 11117.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y eso que usted ha justificado nosotros no lo justificamos. Es al revés, habrá sanciones."
+    },
+    {
+      "start": 11117.8,
+      "end": 11127.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y el que tire los escombros donde no tiene que tirar, el que tire el cartón donde no tiene que tirar, con las cámaras que vamos a tener y la Sección de Medio Ambiente de Policía Local que vamos a especializar, se denunciará."
+    },
+    {
+      "start": 11127.1,
+      "end": 11130.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Porque es casi un delito contra el medio ambiente. Eso no puede funcionar así."
+    },
+    {
+      "start": 11130.4,
+      "end": 11132.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y eso pasa en nuestro término."
+    },
+    {
+      "start": 11132.9,
+      "end": 11134.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Haga quien lo haga. Eso es incivismo."
+    },
+    {
+      "start": 11134.8,
+      "end": 11138.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y por tanto en ese sentido hay que clarificarlo. Vamos a tener mejor contrata,"
+    },
+    {
+      "start": 11138.4,
+      "end": 11148.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "vamos a apretar al Consorcio, que espero que me ayude en esa carta que me ha pedido Alberto o que le he dicho que le pondría, de cosas del PP que no funcionan y que nos puede ayudar porque es su partido, que entra en la gobernabilidad. Uno es el Consorcio."
+    },
+    {
+      "start": 11148.6,
+      "end": 11153.6,
+      "speaker": "c18/SPEAKER_00",
+      "text": "La gestión de los contenedores amarillos y azules."
+    },
+    {
+      "start": 11153.6,
+      "end": 11158.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Que vengan más. Aunque aunque tengamos que pagar un poquito más, que es lo que le digo."
+    },
+    {
+      "start": 11158.3,
+      "end": 11160.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Aunque tengamos que pagar un poquito más. Pues nosotros preferimos pagar un poquito más y tenerlo bien."
+    },
+    {
+      "start": 11160.7,
+      "end": 11163.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y no como hace el Partido Popular."
+    },
+    {
+      "start": 11163.3,
+      "end": 11168.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "De hecho, tengo que decirle otra cosa para que quede también en el acta. Cuando nosotros gestionamos el el Consorcio,"
+    },
+    {
+      "start": 11168.1,
+      "end": 11173.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "de lunes a domingo abríamos el Ecoparque. Y pagamos un poquito más."
+    },
+    {
+      "start": 11173.1,
+      "end": 11176.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y ahora los domingos tenemos que cerrar. Porque la empresa no encuentra no sé quién, porque no sé cuántos, por rollos patateros."
+    },
+    {
+      "start": 11176.8,
+      "end": 11181.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Pero cuando nosotros gobernamos, siete días el Ecoparque abierto."
+    },
+    {
+      "start": 11181.5,
+      "end": 11183.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Y gestionándolo bien."
+    },
+    {
+      "start": 11183.3,
+      "end": 11187.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Lo digo porque usted me habla de gestión. Así que llame a quien le toque,"
+    },
+    {
+      "start": 11187.9,
+      "end": 11196.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "mire bien... El Consorcio tiene una página que podéis entrar todo el mundo. Los vecinos pueden entrar y ver las toneladas que se recogen. Es una es una web abierta."
+    },
+    {
+      "start": 11196.4,
+      "end": 11201.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Todo el mundo puede hacer consultas, pueden enviar e-mails quejándose de los amarillos y de los azules,"
+    },
+    {
+      "start": 11201.7,
+      "end": 11204.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "de cómo se... Todo el mundo lo puede hacer. Por tanto, en ese sentido le invito a que lo haga"
+    },
+    {
+      "start": 11204.9,
+      "end": 11207.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "y que hable con el presidente del Consorcio."
+    },
+    {
+      "start": 11207.9,
+      "end": 11210.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "O la Junta Directiva, me da igual."
+    },
+    {
+      "start": 11210.8,
+      "end": 11213.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "¿Vale? Nosotros en eso estamos."
+    },
+    {
+      "start": 11213.2,
+      "end": 11218.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Eh... ¿precs e preguntes de VOX? ¿Preguntes? ¿Pregunte?"
+    },
+    {
+      "start": 11218.5,
+      "end": 11220.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Vale. ¿Compromís?"
+    },
+    {
+      "start": 11220.2,
+      "end": 11223.8,
+      "speaker": "c18/SPEAKER_02",
+      "text": "Eh, no, res. Preguntar..."
+    },
+    {
+      "start": 11223.8,
+      "end": 11232.7,
+      "speaker": "c18/SPEAKER_02",
+      "text": "El divendres passat vam tenir una junta de portaveus on ens vau dir que si estaven tots els expedients hui dilluns se convocarien les comissions informatives i el ple de pressupostos."
+    },
+    {
+      "start": 11232.7,
+      "end": 11237.9,
+      "speaker": "c18/SPEAKER_02",
+      "text": "Eh, saber algo del tema perquè estem a dilluns, bueno, ja pràcticament no queda res"
+    },
+    {
+      "start": 11237.9,
+      "end": 11239.4,
+      "speaker": "c18/SPEAKER_02",
+      "text": "de dilluns,"
+    },
+    {
+      "start": 11239.4,
+      "end": 11243.5,
+      "speaker": "c18/SPEAKER_02",
+      "text": "i ja que cap pregunta, jo sí que estic interessat. Gràcies."
+    },
+    {
+      "start": 11243.5,
+      "end": 11247.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Yo creo que el interés es de todos. Eh... independiente de la pregunta, José."
+    },
+    {
+      "start": 11247.8,
+      "end": 11250.7,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Eh, sí, efectivament. Demà se convocarà les"
+    },
+    {
+      "start": 11250.7,
+      "end": 11255.5,
+      "speaker": "c18/SPEAKER_03",
+      "text": "comissions informatives i i el i el ple. Aprofite per a dir que"
+    },
+    {
+      "start": 11255.5,
+      "end": 11261.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "teniu el meu telèfon en qualsevol moment. Quedem, parlem del pressupost i"
+    },
+    {
+      "start": 11261.1,
+      "end": 11264.9,
+      "speaker": "c18/SPEAKER_03",
+      "text": "intentem arribar a acords que estem encar en temps. Gràcies."
+    },
+    {
+      "start": 11264.9,
+      "end": 11272,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Recorde vostè que quedarem sempre que les comissions foren dimecres pel matí, vale? I el ple per... Que les comissions sí que son urgents i extraordinàries."
+    },
+    {
+      "start": 11272,
+      "end": 11274.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "I el ple és extraordinari, vale? Que són dos coses diferents."
+    },
+    {
+      "start": 11274.9,
+      "end": 11277.5,
+      "speaker": "c18/SPEAKER_00",
+      "text": "El ple serà a les vuit i mitja del dijous"
+    },
+    {
+      "start": 11277.5,
+      "end": 11280.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "i les comissions a les vuit i mitja dimecres."
+    },
+    {
+      "start": 11280.9,
+      "end": 11283.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Dijous, digamos jueves, ¿vale?"
+    },
+    {
+      "start": 11283.4,
+      "end": 11286.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Jueves 8:30 pleno,"
+    },
+    {
+      "start": 11286.2,
+      "end": 11288.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "eh miércoles 8:30 comisiones."
+    },
+    {
+      "start": 11288.9,
+      "end": 11290.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Voy a estar algo más descansado."
+    },
+    {
+      "start": 11290.8,
+      "end": 11294.6,
+      "speaker": "c18/SPEAKER_02",
+      "text": "Sí, per puntualitzar. Ens vau dir que si el dilluns estaven tots els expedients..."
+    },
+    {
+      "start": 11294.6,
+      "end": 11296.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Pero con la tarde ahí pendientes..."
+    },
+    {
+      "start": 11296.3,
+      "end": 11302.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Están hechos ya, está toda la intervención, el FE, y todo lo que falta, ¿vale? Pero"
+    },
+    {
+      "start": 11302.8,
+      "end": 11307,
+      "speaker": "c18/SPEAKER_00",
+      "text": "como habíamos quedado, el dimecres comissió informativa per a preguntar"
+    },
+    {
+      "start": 11307,
+      "end": 11311,
+      "speaker": "c18/SPEAKER_00",
+      "text": "tot lo que vulgueu, les hores que vulgueu. Voltants tenim d'exposicions tècnics"
+    },
+    {
+      "start": 11311,
+      "end": 11314.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "per a que expliquen lo que tinguen que explicar. Comissió informativa es dimecres."
+    },
+    {
+      "start": 11314.8,
+      "end": 11318.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "¿Hi ha alguna cosa més per part de algú? Raquel."
+    },
+    {
+      "start": 11318.3,
+      "end": 11324.2,
+      "speaker": "c18/SPEAKER_04",
+      "text": "Fer un prec al Partit Popular, i és que en les seues intervencions intentara des de lo possible ser rigurosos"
+    },
+    {
+      "start": 11324.2,
+      "end": 11329.7,
+      "speaker": "c18/SPEAKER_04",
+      "text": "quan diuen informació, intentar contrastar-la abans de dir-la, per dos motius:"
+    },
+    {
+      "start": 11329.7,
+      "end": 11335.1,
+      "speaker": "c18/SPEAKER_04",
+      "text": "un és en el ple anterior, que el el portaveu del Partit Popular Alberto"
+    },
+    {
+      "start": 11335.1,
+      "end": 11339.1,
+      "speaker": "c18/SPEAKER_04",
+      "text": "em va dir, bueno va dir que hi havia associacions que no tenien molt bona relació en l'Ajuntament."
+    },
+    {
+      "start": 11339.1,
+      "end": 11342.4,
+      "speaker": "c18/SPEAKER_04",
+      "text": "Li vaig preguntar que quina associació era"
+    },
+    {
+      "start": 11342.4,
+      "end": 11347,
+      "speaker": "c18/SPEAKER_04",
+      "text": "felina, que és en este cas de Felina..."
+    },
+    {
+      "start": 11400,
+      "end": 11403.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "no vas a saber dir quina. Aleshores després la sorpresa que vas tindre és que em va contactar una regidora"
+    },
+    {
+      "start": 11403.6,
+      "end": 11410.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "del Partido Popular de l'Oringuilla que em va comentar uns casos d'unes colònies. Aleshores"
+    },
+    {
+      "start": 11410.6,
+      "end": 11416,
+      "speaker": "c19/SPEAKER_00",
+      "text": "agrairia que si així és donen les dades les donen de tot. No era una associació,"
+    },
+    {
+      "start": 11416,
+      "end": 11420.7,
+      "speaker": "c19/SPEAKER_00",
+      "text": "era una regidora del Partido Popular de l'Oringuilla."
+    },
+    {
+      "start": 11420.7,
+      "end": 11424.3,
+      "speaker": "c19/SPEAKER_00",
+      "text": "I després simplement en quant a la intervenció que ha tingut en el xou dels bombers,"
+    },
+    {
+      "start": 11424.3,
+      "end": 11427.8,
+      "speaker": "c19/SPEAKER_00",
+      "text": "li demanaria que també fora rigorós perquè eixa informació no és verdadera"
+    },
+    {
+      "start": 11427.8,
+      "end": 11433.3,
+      "speaker": "c19/SPEAKER_00",
+      "text": "i que a la pròxima s'informara millor per tal de no confondre la ciutadania. Gràcies."
+    },
+    {
+      "start": 11433.3,
+      "end": 11437.8,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Bueno, pues queda replegat... Ah, sí, sí. Té la paraula."
+    },
+    {
+      "start": 11437.8,
+      "end": 11444.5,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Per al·lusions."
+    },
+    {
+      "start": 11444.5,
+      "end": 11450,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Sóc rigorós. Hi han associacions que no se duen bé en l'Ajuntament de Riba-roja. Sóc rigorós."
+    },
+    {
+      "start": 11450,
+      "end": 11456.6,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Te cride... després qui et cride. Sóc rigorós. Hi han associacions que no se duen bé en l'Ajuntament de Riba-roja."
+    },
+    {
+      "start": 11456.6,
+      "end": 11460.6,
+      "speaker": "c19/SPEAKER_02",
+      "text": "I segon data, lo que ha dit el senyor alcalde és cert."
+    },
+    {
+      "start": 11460.6,
+      "end": 11472.4,
+      "speaker": "c19/SPEAKER_02",
+      "text": "La nòmina d'un bomber, el sou bàsic, triennis, complement específic i de destinació és de cinquanta-tres mil i arreplega a cent vint-i-cinc mil euros anuals en retencions"
+    },
+    {
+      "start": 11472.4,
+      "end": 11480.1,
+      "speaker": "c19/SPEAKER_02",
+      "text": "en la declaració a Hisenda per el còmput final de les gratificacions extraordinàries anuals."
+    },
+    {
+      "start": 11480.1,
+      "end": 11484.4,
+      "speaker": "c19/SPEAKER_02",
+      "text": "I et puc ensenyar vàries nòmines, no una, vàries."
+    },
+    {
+      "start": 11484.4,
+      "end": 11487.3,
+      "speaker": "c19/SPEAKER_02",
+      "text": "I sóc rigorós."
+    },
+    {
+      "start": 11487.3,
+      "end": 11495.3,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Eh, quan tu no dius associacions, cites la font de l'associació, perquè si no és com si diguera el PP, tots li ho diuen al PP. Pues és mentida."
+    },
+    {
+      "start": 11495.3,
+      "end": 11504.8,
+      "speaker": "c19/SPEAKER_01",
+      "text": "No, no, perdona, veus com no? Jo t'he tallat? T'ha tallat la regidora? I per què ho fas constantment?"
+    },
+    {
+      "start": 11504.8,
+      "end": 11513.9,
+      "speaker": "c19/SPEAKER_01",
+      "text": "No, no, jo no vaig a prendre la paraula, però no t'ha xapat la paraula, simplement volia dir que quan n'hi han al·lusions personals,"
+    },
+    {
+      "start": 11513.9,
+      "end": 11526,
+      "speaker": "c19/SPEAKER_01",
+      "text": "sí, riu-te i fes lo que vulgues, perquè és que al final com parem o et ries o et bandetges o et tires. Anem a veure, a veure, la regidora un ple que té el dret com qualsevol regidor i li has contestat, val?"
+    },
+    {
+      "start": 11526,
+      "end": 11533.2,
+      "speaker": "c19/SPEAKER_01",
+      "text": "I jo l'únic que volia dir sobre lo que acabeu ara, abans de que acabe el ple, és dues coses:"
+    },
+    {
+      "start": 11533.2,
+      "end": 11545.7,
+      "speaker": "c19/SPEAKER_01",
+      "text": "una, que quan es diu que n'hi han associacions que se duen malament amb l'Ajuntament, deuria citar-se si n'hi ha alguna per a que la coneguem, però per lo menys que dir-se, pues l'associació tal no se du bé, i aleshores és rigorós, si no és demagògia."
+    },
+    {
+      "start": 11545.7,
+      "end": 11554.2,
+      "speaker": "c19/SPEAKER_01",
+      "text": "I després sobre els bombers, quan se citen xifres, tots els bombers no cobren cent vint-i-cinc mil euros i tu ho saps de massa."
+    },
+    {
+      "start": 11554.2,
+      "end": 11568.3,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Per tant, un exemple demagògic, que és cert que pot ser que un és que ha cobrat cent vint-i-cinc mil, com quan tu ets policia local i fas hores extres, que fas hores extres que és normal i les fas en dissabte, pues cobries x mil."
+    },
+    {
+      "start": 11568.3,
+      "end": 11576.2,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Però això no ho fa tota la policia local. Per tant hi ha que ser rigorós. Lo que estan demanant els bombers és altra cosa,"
+    },
+    {
+      "start": 11576.2,
+      "end": 11587.1,
+      "speaker": "c19/SPEAKER_01",
+      "text": "és complir el conveni més allà de que en el discurs o en el o en l'argumentari vostre posau lo dels cent vint-i-cinc mil euros, crec que si us hagueu equivocat posant eixos exemples, perquè no són comuns, són extraordinaris eixos exemples."
+    },
+    {
+      "start": 11587.1,
+      "end": 11594.3,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Si passen quinze hores o vint cada dia en un incendi, pues no quan cobren això o lo que siga, per això estan les extres."
+    },
+    {
+      "start": 11594.3,
+      "end": 11600.1,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Però lo que estan demanant és plantilla, no cobrar hores extres, plantilla per a dur a terme els llocs."
+    },
+    {
+      "start": 11600.1,
+      "end": 11604.9,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Alcem el ple. N'hi ha algú del público que vulga dir algo? Pues alcem el ple. Vinga, passeu bones vacances."
+    },
+    {
+      "start": 11604.9,
+      "end": 11614.1,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Els dichós, els dichós. Que teniu un bon estiu."
     }
   ],
   "rows": [
@@ -4965,6 +10251,150 @@
           "spokenBy": "c10/SPEAKER_00",
           "at": 6542.4,
           "quote": "Alberto, la teua intervenció",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c09/SPEAKER_02",
+      "bloc": "PSOE",
+      "slug": "raquel-pamblanco-paredes",
+      "heardAs": "Raquel",
+      "evidence": [
+        {
+          "spokenBy": "c09/SPEAKER_00",
+          "at": 5507.8,
+          "quote": "Té la paraula, eh, i qui, Raquel.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c09/SPEAKER_05",
+      "bloc": "PP",
+      "slug": "alberto-gimeno-calvo",
+      "heardAs": "Alberto",
+      "evidence": [
+        {
+          "spokenBy": "c09/SPEAKER_00",
+          "at": 5633.8,
+          "quote": "Alberto.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c09/SPEAKER_06",
+      "bloc": "VOX",
+      "slug": "jose-luis-fernandez-santamaria",
+      "heardAs": "José Luis",
+      "evidence": [
+        {
+          "spokenBy": "c09/SPEAKER_00",
+          "at": 5816.3,
+          "quote": "Eh, Vox, José Luis.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c11/SPEAKER_03",
+      "bloc": "VOX",
+      "slug": "jose-luis-fernandez-santamaria",
+      "heardAs": "José",
+      "evidence": [
+        {
+          "spokenBy": "c11/SPEAKER_02",
+          "at": 6726,
+          "quote": "Paraules Vox, José.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c11/SPEAKER_04",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": "Rafa",
+      "evidence": [
+        {
+          "spokenBy": "c11/SPEAKER_02",
+          "at": 6800,
+          "quote": "Més paraules? Compromís, Rafa.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c11/SPEAKER_05",
+      "bloc": "PSOE",
+      "slug": "raquel-pamblanco-paredes",
+      "heardAs": "Raquel",
+      "evidence": [
+        {
+          "spokenBy": "c11/SPEAKER_02",
+          "at": 6980,
+          "quote": "Última intervenció, un minut, Raquel.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c15/SPEAKER_03",
+      "bloc": "PP",
+      "slug": "alberto-gimeno-calvo",
+      "heardAs": "Alberto",
+      "evidence": [
+        {
+          "spokenBy": "c15/SPEAKER_02",
+          "at": 9011,
+          "quote": "Segon torn d'intervenció, dos minuts. Alberto.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c15/SPEAKER_04",
+      "bloc": "VOX",
+      "slug": "jose-luis-fernandez-santamaria",
+      "heardAs": null,
+      "evidence": [
+        {
+          "spokenBy": "c15/SPEAKER_02",
+          "at": 9100,
+          "quote": "Més paraules? Vox, dos minuts, segon torn d'intervenció.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c16/SPEAKER_06",
+      "bloc": "PSOE",
+      "slug": "jose-angel-hernandez-carrizosa",
+      "heardAs": "José Ángel",
+      "evidence": [
+        {
+          "spokenBy": "c16/SPEAKER_00",
+          "at": 9965.1,
+          "quote": "José Ángel...",
           "relation": "turn-grant"
         }
       ],
@@ -5217,73 +10647,141 @@
       "label": "c10/SPEAKER_03",
       "reason": "evidence-speaker-mismatch",
       "detail": "332.9s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c09/SPEAKER_00",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 107.8s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c14/SPEAKER_02",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 315.6s is followed by SPEAKER_04"
+    },
+    {
+      "label": "c14/SPEAKER_03",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 109.8s is followed by SPEAKER_02"
+    },
+    {
+      "label": "c14/SPEAKER_04",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "315.6s is SPEAKER_04, cited as SPEAKER_02"
+    },
+    {
+      "label": "c15/SPEAKER_02",
+      "reason": "unresolvable",
+      "detail": "heard \"Alcalde\" matches nobody"
+    },
+    {
+      "label": "c15/SPEAKER_05",
+      "reason": "ambiguous",
+      "detail": "heard \"Jose Manuel\" fits 2: José Manuel Vila Oltra, José Manuel Gallardo Martínez"
+    },
+    {
+      "label": "c15/SPEAKER_06",
+      "reason": "ambiguous",
+      "detail": "heard \"Rafa\" fits 2: Rafael Gómez Sánchez, Rafael Folgado Navarro"
+    },
+    {
+      "label": "c16/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "heard \"alcalde\" matches nobody"
+    },
+    {
+      "label": "c16/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "347.8s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c16/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "350.5s is SPEAKER_02, cited as SPEAKER_00"
+    },
+    {
+      "label": "c16/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "352.4s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c16/SPEAKER_04",
+      "reason": "roll-call",
+      "detail": "turn-grant at 353.4s «¿Esquerra Unida Podem?» is answered only by «A favor.» — a vote read back"
+    },
+    {
+      "label": "c16/SPEAKER_05",
+      "reason": "roll-call",
+      "detail": "turn-grant at 355.2s «¿Compromís? I havia dit Rafa, Compromís.» is answered only by «A favor.» — a vote read back"
+    },
+    {
+      "label": "c17/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "heard \"Presidencia / Alcalde\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c17/SPEAKER_01",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 8.2s"
+    },
+    {
+      "label": "c17/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "269s is SPEAKER_02, cited as SPEAKER_00"
+    },
+    {
+      "label": "c18/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c18/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "162.7s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c18/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "420.2s is SPEAKER_02, cited as SPEAKER_00"
+    },
+    {
+      "label": "c18/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "447.8s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c18/SPEAKER_04",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "518.3s is SPEAKER_04, cited as SPEAKER_00"
+    },
+    {
+      "label": "c19/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "heard \"regidora\" matches nobody"
+    },
+    {
+      "label": "c19/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "heard \"alcalde\" matches nobody"
     }
   ],
   "stats": {
     "chunksExpected": 20,
-    "chunksTranscribed": 10,
-    "failedChunks": [
-      {
-        "chunk": 9,
-        "why": "covered 11% (floor 85%)",
-        "attempts": 1,
-        "givenUpUnder": {
-          "prompt": "speaker-map-v2",
-          "floor": 0.85,
-          "thinking": "low"
-        }
-      },
-      {
-        "chunk": 11,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 12,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 13,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 14,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 15,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 16,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 17,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 18,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 19,
-        "why": "never attempted (call budget spent; resumes next run)"
-      }
-    ],
-    "labelsSeen": 59,
-    "rowsAccepted": 5,
-    "rowsRejected": 49,
+    "chunksTranscribed": 20,
+    "failedChunks": [],
+    "labelsSeen": 51,
+    "rowsAccepted": 14,
+    "rowsRejected": 72,
     "rejectedBy": {
-      "relation-contradicted": 9,
-      "unresolvable": 8,
-      "evidence-speaker-mismatch": 21,
-      "roll-call": 5,
-      "evidence-outside-transcript": 3,
+      "relation-contradicted": 12,
+      "unresolvable": 14,
+      "evidence-speaker-mismatch": 30,
+      "roll-call": 7,
+      "evidence-outside-transcript": 4,
       "short-answer": 1,
-      "ambiguous": 2
+      "ambiguous": 4
     },
-    "attemptedThisRun": 11,
-    "apiCalls": 16,
-    "coverage": 0.5596112926930904
+    "attemptedThisRun": 10,
+    "apiCalls": 10,
+    "coverage": 1
   }
 }

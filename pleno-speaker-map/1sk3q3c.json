@@ -1,0 +1,1082 @@
+{
+  "plenoId": "1sk3q3c",
+  "generatedAt": "2026-12-17T10:27:06.584Z",
+  "model": "gemini-3.5-flash",
+  "promptVersion": "speaker-map-v2",
+  "chunkSeconds": 600,
+  "segments": [
+    {
+      "start": 600,
+      "end": 624.8,
+      "speaker": "c01/SPEAKER_00",
+      "text": "popular don Pedro Tortajada Arriaga, el cual ya de conformidad con lo previsto en la legislación de régimen electoral por parte del Ayuntamiento hemos recibido la correspondiente credencial y el concejal entrante ha suscrito ya su declaración de bienes e intereses ante la Secretaría Municipal, por lo tanto está en condiciones de tomar posesión de su cargo, por lo tanto le invitamos a que pase al estrado y jure o prometa su cargo."
+    },
+    {
+      "start": 670,
+      "end": 676.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Bueno, pues desprès de este jurament del càrrec, benvingut a al Ple de l'Ajuntament."
+    },
+    {
+      "start": 676.5,
+      "end": 685.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Passem al punt tres, que seria donar compte de la modificació de composició i portaveusia del grup polític municipal del Partido Popular."
+    },
+    {
+      "start": 691.5,
+      "end": 708.5,
+      "speaker": "c01/SPEAKER_02",
+      "text": "Bona vesprada. Sí, bueno, lo que fem és el canvi del portaveu, en este cas se quedaria Alberto José Gimeno Calvo i passaria com a suplent María José Pradas Ramos."
+    },
+    {
+      "start": 709.5,
+      "end": 719.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "És un donar compte. És un donar compte, per tant no hi ha ninguna qüestió al respecte. Passem al punt quatre."
+    },
+    {
+      "start": 720.5,
+      "end": 739.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Bueno, també volia desitjar-li molta sort a l'anterior regidora que com la tenim també pues eixa part de tot de li desitgem molt bé en la nova vida que té, eh? Vull dir que en nom de tots coincidim, val?"
+    },
+    {
+      "start": 740.5,
+      "end": 749.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "El punt quatre seria acord relatiu a la modificació de composició de les comissions informatives també permanents com a conseqüència del canvi. José Ángel?"
+    },
+    {
+      "start": 752,
+      "end": 764.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Sí, és donar compte i hi han canvis dins de les pròpies comissions informatives i que se repleguen en els propis expedients conforme a lo que vosaltres heu demanat."
+    },
+    {
+      "start": 768,
+      "end": 777.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Si no n'hi ha ninguna paraula és passar a la votació i ja està. Vots a favor? Bueno, votem ací ja directament?"
+    },
+    {
+      "start": 777.5,
+      "end": 780.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Sí, ja poden votar en la pantalla."
+    },
+    {
+      "start": 789.5,
+      "end": 797.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Falten... Falta un vot. Falta un vot?"
+    },
+    {
+      "start": 798.5,
+      "end": 804.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "No fa falta algun seure ací, no? O sí? Ah, ahí està. David, ja està."
+    },
+    {
+      "start": 804.5,
+      "end": 812.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Doncs s'aprova per unanimitat els canvis, val? S'aprova per unanimitat de tots els grups polítics, de tots els regidors. Passem al punt cinquè."
+    },
+    {
+      "start": 812.5,
+      "end": 820.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Aprovació... Bueno, sabeu que és un ple molt... punts de l'orde del dia, anem a veure si podem administrar el millor possible."
+    },
+    {
+      "start": 820.5,
+      "end": 831.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "El punt cinquè és aprovació del conveni marc de col·laboració per al desenvolupament i implementació d'entorns controlats de prova en la ciutat de Riba-roja, és a dir el Riba Sandbox."
+    },
+    {
+      "start": 831.5,
+      "end": 834.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Jo crec que la secretària vos podia, que està coordinant un poc, Ilenia."
+    },
+    {
+      "start": 835,
+      "end": 847.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Sí. Bien, pues buenas tardes de nuevo. De lo que se trata en este punto es de la aprobación del marco regulatorio del Riba Sandbox, que es el Sandbox que hemos constituido o que se pretende poner en marcha en Riba-roja de Túria."
+    },
+    {
+      "start": 847.5,
+      "end": 863.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Un Sandbox es un espacio controlado de pruebas en donde bueno pues se pueden desarrollar proyectos piloto en materia de innovación, tanto por parte de empresas, centros de investigación, universidades, a los efectos de que estas estas nuevas bueno nuevas innovaciones"
+    },
+    {
+      "start": 863.5,
+      "end": 878.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "tengan un espacio que esté totalmente controlado por parte de la administración y que al mismo tiempo sea seguro para desarrollar esas pruebas innovadoras, ¿no? Y por lo tanto bueno pues el Ayuntamiento de Riba-roja de Túria se pondría pues un poco a la altura de"
+    },
+    {
+      "start": 878.5,
+      "end": 892.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "algunos ayuntamientos importantes que han llevado a cabo estas prácticas como el Ayuntamiento de Madrid, Barcelona o Valencia que ya han puesto en funcionamiento estos estos Sandbox. Este Sandbox se anunció con carácter general, se presentó a"
+    },
+    {
+      "start": 892.5,
+      "end": 905.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "las empresas, universidades y centros de investigación el pasado veintiocho de mayo, se abrió un periodo de exposición público por si se quería presentar algún tipo de propuesta, alegaciones, etcétera, y transcurrido el mismo se trae al pleno lo que es el marco regulatorio"
+    },
+    {
+      "start": 905.5,
+      "end": 911.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "a través de este de este convenio que tenéis en el en el expediente."
+    },
+    {
+      "start": 911.5,
+      "end": 917.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "¿Alguna palabra al respecto a este punto? ¿Alguna cuestión? No? Vale, pues si no hay ninguna cuestión vamos a votar."
+    },
+    {
+      "start": 923.5,
+      "end": 936.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Bueno, mientras que ponemos esto decir que ya hay varias empresas del ámbito privado que se han puesto que tienen interés en en en esta nueva propuesta innovadora, ¿val? Y que en breve pues ya van a hacer la presentación como os dice Ilenia."
+    },
+    {
+      "start": 936.5,
+      "end": 949.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Cualquier cuestión que tengáis de ampliación de información pues a través del departamento que está coordinando en este caso Secretaría o la mi propia área, porque es de la d'alcaldia pues lo hablamos y os ampliamos información al respecto, ¿val?"
+    },
+    {
+      "start": 949.5,
+      "end": 955.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Pasemos a la votación de este punto por favor."
+    },
+    {
+      "start": 955.5,
+      "end": 962.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Falten dos vots. Se aprova por unanimidad. Passem al següent punt de l'orde del dia."
+    },
+    {
+      "start": 962.5,
+      "end": 975.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Com està sense dictaminar este punt, val? Que és un punt important perquè lo que s'ha fet és donar compte de la mesa de contractació de l'adjudicació del servei de arreplegada de residus orgànics, val?"
+    },
+    {
+      "start": 975.5,
+      "end": 988.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Per tant anem primer a ratificar la inclusió en l'orde del dia en caràcter d'urgència perquè no està dictaminat. Correcte? És així? Vale. O siga anem a votar la la urgència de d'este punt. I per a dictaminar..."
+    },
+    {
+      "start": 988.5,
+      "end": 992.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Si quieres que explique un poquito..."
+    },
+    {
+      "start": 992.5,
+      "end": 1002.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Explica primer, perdona. Explica un poc, José Ángel."
+    },
+    {
+      "start": 1002.5,
+      "end": 1015.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Sí, bona vesprada de nou. Bueno, el punt és urgent perquè sabeu de la importància que té este servici, eh? I que quan abans se puguen dur-ho endavant millor."
+    },
+    {
+      "start": 1015.5,
+      "end": 1032.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "En la mesa de en la Comissió Especial de Contractació que estigué el tècnic i comentàrem que en la el mateix dia a la una estava la la la taula de contractació se reunia ja per a dictaminar qui era, bueno, la proposta d'ells de qui era els licitadors amb què quedava el resultat de la licitació."
+    },
+    {
+      "start": 1032.5,
+      "end": 1047.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "En tot cas, la importància d'açò és que a més de que anara a una altra ple i quan portem a este ple pues millor perquè aixina en el pròxim ple podrem dur ja la la adjudicació definitiva del del propi contracte i servici i aixina quan abans estiga ja en vigor pues veurem eixos canvis de millora per a la ciutadania en lo que és la RSU. Gràcies."
+    },
+    {
+      "start": 1047.5,
+      "end": 1053.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Passem a la votació, si no hi ha ninguna cosa més. Vots a favor..."
+    },
+    {
+      "start": 1053.5,
+      "end": 1057.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "No, pero no se ha votado..."
+    },
+    {
+      "start": 1057.5,
+      "end": 1060.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "No, pero no s'ha votat."
+    },
+    {
+      "start": 1060.5,
+      "end": 1062.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Ja heu votat la urgència."
+    },
+    {
+      "start": 1062.5,
+      "end": 1068.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "No s'ha votat? No. Ah, no s'ha votat la urgència? No, doncs la votem, per dir d'ací."
+    },
+    {
+      "start": 1068.5,
+      "end": 1078.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Pues queda aprovada per onze vots a favor i deu abstencions. Ara sí que està votada."
+    },
+    {
+      "start": 1078.5,
+      "end": 1082.5,
+      "speaker": "c01/SPEAKER_00",
+      "text": "Si quieres preguntar para que quede constancia del resultado..."
+    },
+    {
+      "start": 1082.5,
+      "end": 1086.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Sí, vamos a preguntar. ¿Grupo Municipal Socialista?"
+    },
+    {
+      "start": 1086.5,
+      "end": 1088,
+      "speaker": "c01/SPEAKER_04",
+      "text": "A favor."
+    },
+    {
+      "start": 1088,
+      "end": 1089.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "¿Partido Popular?"
+    },
+    {
+      "start": 1089.5,
+      "end": 1091,
+      "speaker": "c01/SPEAKER_05",
+      "text": "Abstención."
+    },
+    {
+      "start": 1091,
+      "end": 1092.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "¿Vox?"
+    },
+    {
+      "start": 1092.5,
+      "end": 1094,
+      "speaker": "c01/SPEAKER_06",
+      "text": "Abstención."
+    },
+    {
+      "start": 1094,
+      "end": 1095.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "¿Esquerra Unida Podem?"
+    },
+    {
+      "start": 1095.5,
+      "end": 1097,
+      "speaker": "c01/SPEAKER_07",
+      "text": "A favor."
+    },
+    {
+      "start": 1097,
+      "end": 1098.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "¿Compromís?"
+    },
+    {
+      "start": 1098.5,
+      "end": 1100,
+      "speaker": "c01/SPEAKER_08",
+      "text": "Abstención."
+    },
+    {
+      "start": 1100,
+      "end": 1112.5,
+      "speaker": "c01/SPEAKER_01",
+      "text": "Vale, o sea que pasamos ya al punto en concreto, el punto seis, que es explicar ya más en detalle por parte del concejal la contratación de este nuevo servicio tan importante."
+    },
+    {
+      "start": 1112.5,
+      "end": 1124.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "Sí, el contrato de servicio de prestación de recogida de residuos consta de dos lotes, el lote número uno es el servicio de recogida RSU, residuos sólidos urbanos, modelo luminoso y y voluminosos"
+    },
+    {
+      "start": 1124.5,
+      "end": 1136.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "y el lote número dos como novedad es el servicio de asistencia técnica y apoyo para el control y super y supervisión sobre la prestación del contrato de RSU. Vamos, una ayuda para controlar que el servicio de recogida de residuos se realiza adecuadamente."
+    },
+    {
+      "start": 1136.5,
+      "end": 1146.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "En el lote número uno, el de recogida de residuos sólidos urbanos, la duración es de es de catorce años y el importe base de licitación para todo el plazo en vigor"
+    },
+    {
+      "start": 1146.5,
+      "end": 1157.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "es de dieciséis millones cuatrocientos sesenta mil euros más IVA, en total dieciocho millones ciento seis mil euros. Se han presentado cuatro ofertas de cuatro mercantiles,"
+    },
+    {
+      "start": 1157.5,
+      "end": 1166.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "FCC Medio Ambiente, Garbialdi, Sociedad Agricultores de la Vega y Urbaser. Y el lote número dos de asistencia técnica y apoyo para el control y supervisión sobre la prestación del servicio,"
+    },
+    {
+      "start": 1166.5,
+      "end": 1177.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "el importe base de licitación es de ciento setenta y dos mil euros más IVA, doscientos ochenta mil euros y el periodo también es de catorce años. Ha presentado una única oferta la empresa Auditesa."
+    },
+    {
+      "start": 1177.5,
+      "end": 1188.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "En cuanto a lo que se considera la la duración del cator del contrato de catorce años es así de acuerdo con el cálculo de retorno de la inversión según instrucciones"
+    },
+    {
+      "start": 1188.5,
+      "end": 1199.5,
+      "speaker": "c01/SPEAKER_03",
+      "text": "de la Junta Superior de Contratación Administrativa de la Comunitat Valenciana y por tanto con su informe a favor."
+    },
+    {
+      "start": 1200,
+      "end": 1206.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "indicar que este expediente se inicia conforme a acuerdo plenario el ocho de mayo del dos mil veintitrés"
+    },
+    {
+      "start": 1206.4,
+      "end": 1214.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y que ha incorporado todas las indicaciones de acuerdo con el informe preceptivo de la Junta Superior de Contratación Administrativa de la Comunitat Valenciana."
+    },
+    {
+      "start": 1214.8,
+      "end": 1225.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Presentadas las ofertas en tiempo y forma, se constituye la mesa de contratación y en las diferentes mesas con la presentación de los sobres preceptivos sobre proyectos técnicos y ofertas económicas."
+    },
+    {
+      "start": 1225.5,
+      "end": 1231,
+      "speaker": "c02/SPEAKER_00",
+      "text": "En el lote dos, la oferta de Auditesa es adecuada a la oferta solicitada,"
+    },
+    {
+      "start": 1231,
+      "end": 1243.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y en el lote uno se propone ante el órgano de contratación propuesta de adjudicación del servicio de recogida de residuos sólidos urbanos podas y voluminosos a favor de la entidad mejor calificada, en este caso Garbialdi S.A."
+    },
+    {
+      "start": 1243.1,
+      "end": 1248.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "En base al expediente y la propuesta de adjudicación de la mesa de contratación, se propone al pleno el siguiente acuerdo:"
+    },
+    {
+      "start": 1248.9,
+      "end": 1259.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "aceptar la propuesta de adjudicación de los dos de los dos lotes elevada por los miembros de la mesa de contratación de conformidad con la clasificación ordenadas en las ofertas."
+    },
+    {
+      "start": 1259.8,
+      "end": 1306.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Lote uno del servicio de RSU a Garbialdi S.A. y lote dos de servicio de control y supervisión a Auditesa S.L., requerir la documentación preceptiva, documentación acreditativa de la solvencia económica, financiera, técnica y profesional, constitución de la garantía, notificar este acuerdo también a las entidades propuestas y requerir la documentación preceptiva en un plazo de diez días hábiles."
+    },
+    {
+      "start": 1306.6,
+      "end": 1307.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Gracias."
+    },
+    {
+      "start": 1324,
+      "end": 1325.6,
+      "speaker": "c02/SPEAKER_01",
+      "text": "¿Paraules al respecte?"
+    },
+    {
+      "start": 1327.8,
+      "end": 1329,
+      "speaker": "c02/SPEAKER_01",
+      "text": "¿Alguna paraula més?"
+    },
+    {
+      "start": 1330.6,
+      "end": 1333.5,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Vox, José Luis."
+    },
+    {
+      "start": 1339.7,
+      "end": 1345.5,
+      "speaker": "c02/SPEAKER_02",
+      "text": "Nuestro voto va a ser el de abstención principalmente. Sabemos que esto es y hemos comentado ya varias veces"
+    },
+    {
+      "start": 1345.5,
+      "end": 1352,
+      "speaker": "c02/SPEAKER_02",
+      "text": "una obligación impuesta por Bruselas, pero consideramos que"
+    },
+    {
+      "start": 1352,
+      "end": 1362.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "los Objetivos de Desarrollo Sostenible lo único que hacen es gobernarnos y dirigirnos desde otros entes sin tener ninguna capacidad de actuación y de gestión nada más que"
+    },
+    {
+      "start": 1362.7,
+      "end": 1369.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "poder contrastar algunos presupuestos y al entender que es una obligación impuesta tener que aceptar este contrato y no podernos negar,"
+    },
+    {
+      "start": 1369.8,
+      "end": 1373.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "el sentido de nuestro voto va a ser el de abstención. Gracias."
+    },
+    {
+      "start": 1378.6,
+      "end": 1380.2,
+      "speaker": "c02/SPEAKER_01",
+      "text": "¿Més paraules?"
+    },
+    {
+      "start": 1381.9,
+      "end": 1383.7,
+      "speaker": "c02/SPEAKER_01",
+      "text": "José Ángel, su intervención."
+    },
+    {
+      "start": 1384.2,
+      "end": 1390.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Sí, yo querría resaltar la importancia de este pliego y su licitación y aprobación,"
+    },
+    {
+      "start": 1390.9,
+      "end": 1399.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "ya que en este caso esta licitación ha primado sobre todo la calidad sobre el precio."
+    },
+    {
+      "start": 1399.1,
+      "end": 1408.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "De ahí que la fórmula sobre el precio no dé grandes diferencias entre las ofertas, es una fórmula que consensuamos en la comisión especial de contratación."
+    },
+    {
+      "start": 1408.5,
+      "end": 1412.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "De esta forma hemos evitado bajas temerarias."
+    },
+    {
+      "start": 1412.7,
+      "end": 1422,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El resultado es un pliego con mejoras substanciales sobre el actual servicio e incremento de servicios y mejoras propuestas en las propias ofertas."
+    },
+    {
+      "start": 1422,
+      "end": 1431.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Voy a hacer un pequeño resumen de esas mejoras que creo que son muy relevantes, muy importantes y que se van a ver reflejadas y bueno y creo que lo va a agradecer la ciudadanía."
+    },
+    {
+      "start": 1431.7,
+      "end": 1438.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Por ejemplo, el aumento en un treinta por cien del volumen de los contenedores de RSU en casco urbano y urbanizaciones"
+    },
+    {
+      "start": 1438.9,
+      "end": 1444.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "sin disminuir puntos de recogida ni número de contenedores."
+    },
+    {
+      "start": 1444.7,
+      "end": 1452.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El volumen de los mismos se amplía a tres mil litros, actualmente son de dos mil litros, o sea hay una ampliación de los propios contenedores."
+    },
+    {
+      "start": 1452.8,
+      "end": 1457.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "El aumento de las frecuencias de recogida, la recogida del RSU en casco urbano"
+    },
+    {
+      "start": 1457.6,
+      "end": 1463.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "será todos los días de la semana, actualmente se recoge de lunes a sábado y en este de lunes al sábado no, perdón,"
+    },
+    {
+      "start": 1463.2,
+      "end": 1469.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y se recoge seis días y en este caso será siete días."
+    },
+    {
+      "start": 1469.4,
+      "end": 1474.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Recogida de RSU en zonas diseminadas cuatro días a la semana, actualmente se recoge tres días."
+    },
+    {
+      "start": 1474.6,
+      "end": 1479.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Recogida de RSU en polígonos industriales cinco días semanales, actualmente se recoge cuatro días semanales."
+    },
+    {
+      "start": 1479.7,
+      "end": 1489.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Y recogida domiciliaria de biorresiduo y con contenedor cerrado previa adhesión vivienda al programa, que actualmente no se realiza y sabéis que se conllevará también un bono"
+    },
+    {
+      "start": 1489.4,
+      "end": 1495.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "de bonificación en la tasa de un veinte por cien. Eliminación de los soterrados"
+    },
+    {
+      "start": 1495.3,
+      "end": 1503.1,
+      "speaker": "c02/SPEAKER_00",
+      "text": "también, la recogida de vertederos incontrolados dos veces al año, en estos momentos actualmente son dos veces al año"
+    },
+    {
+      "start": 1503.1,
+      "end": 1506.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "servicio de recogida de muebles, se incorpora al servicio el proyecto Recircula,"
+    },
+    {
+      "start": 1506.9,
+      "end": 1514.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "muebles que aún estén en buen uso y podrán ser solicitados por otros vecinos y la recogida será también en el interior de las casas para personas que acrediten movilidad reducida."
+    },
+    {
+      "start": 1514.9,
+      "end": 1523,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Servicio de recogida de podas se mejorará con la creación de zonas de compostaje, servicio de control del servicio de mejora con la sensorización de los contenedores,"
+    },
+    {
+      "start": 1523,
+      "end": 1528.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "sistema de incidencias, control de programas como la recogida de biorresiduo o la del cartón de comercio,"
+    },
+    {
+      "start": 1528.7,
+      "end": 1532.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "flota de vehículos eléctrica e híbrida,"
+    },
+    {
+      "start": 1532.2,
+      "end": 1540.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "nuevo contrato de asistencia técnica externa para el control de los servicios del pliego y los ofertados por la adjudicataria."
+    },
+    {
+      "start": 1540.5,
+      "end": 1545.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Y al contrato de la recogida pues eso se han presentado cuatro empresas,"
+    },
+    {
+      "start": 1545.9,
+      "end": 1553.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "las cuatro pues han hecho mejoras en sus propuestas, en sus ofertas y la ganadora pues es la que mejor oferta ha realizado"
+    },
+    {
+      "start": 1553.4,
+      "end": 1563.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "y las diferencias de precio entre unas y otras son pequeñas, afortunadamente pues gracias a a una fórmula que no premia tanto la parte económica sino que la parte de la de la calidad."
+    },
+    {
+      "start": 1563.3,
+      "end": 1570.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "En definitiva un servicio que va a mejorar sustancialmente y que lo vamos a ver toda la ciudadanía cuanto antes mejor. Gracias."
+    },
+    {
+      "start": 1574.7,
+      "end": 1575.8,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Alberto."
+    },
+    {
+      "start": 1578.1,
+      "end": 1587.8,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Nosaltres com a com el grup municipal Vox anem a votar abstenció, però també per varios motius que ja hem recalcat i tornarem a recalcar."
+    },
+    {
+      "start": 1587.8,
+      "end": 1596.9,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Ens pareix una exageració una amortització un contracte de catorze anys de vida, que està clar que és per la amortització única i exclusivament dels vehicles."
+    },
+    {
+      "start": 1596.9,
+      "end": 1604.9,
+      "speaker": "c02/SPEAKER_03",
+      "text": "No una millora del servici que hui pot ser un servici top i d'ací catorze anys pot estar desfasat com el actual."
+    },
+    {
+      "start": 1604.9,
+      "end": 1608.8,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Fer el contracte qui el fera en el temps que el fera,"
+    },
+    {
+      "start": 1608.8,
+      "end": 1618.5,
+      "speaker": "c02/SPEAKER_03",
+      "text": "però catorze anys hui en dia és en lo que se refereix a tot lo públic és una vida molt llarga i en catorze anys pues probablement la vida de la societat haja canviat prou."
+    },
+    {
+      "start": 1618.5,
+      "end": 1629.3,
+      "speaker": "c02/SPEAKER_03",
+      "text": "N'hi han altres vies de de contractes com podia ser la adquisició dels vehicles per part de l'Ajuntament, que pot ser parega una animalada, però el contracte variaria en més d'un milió, dos milions d'euros,"
+    },
+    {
+      "start": 1629.3,
+      "end": 1632.8,
+      "speaker": "c02/SPEAKER_03",
+      "text": "que te t'hagueres que fer càrrec tu dels vehicles, sí,"
+    },
+    {
+      "start": 1632.8,
+      "end": 1638.3,
+      "speaker": "c02/SPEAKER_03",
+      "text": "però el contracte variaria i podries deixar el contracte en un període de temps inferior a l'actual."
+    },
+    {
+      "start": 1638.3,
+      "end": 1648.9,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Nosaltres pensem que clar, que va a millorar el actual servici, per supost que el va a millorar, però per què el va a millorar? Perquè l'actual servici està desfasat."
+    },
+    {
+      "start": 1648.9,
+      "end": 1653,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Això és lo que ens passarà d'ací catorze anys,"
+    },
+    {
+      "start": 1653,
+      "end": 1660.6,
+      "speaker": "c02/SPEAKER_03",
+      "text": "que el contracte que tenim o que d'ací poc s'aprovarà en vigor estarà desfasat, tan desfasat que millorar-lo serà"
+    },
+    {
+      "start": 1660.6,
+      "end": 1664.6,
+      "speaker": "c02/SPEAKER_03",
+      "text": "vindre els diumenges en vegada de els dissabtes."
+    },
+    {
+      "start": 1664.6,
+      "end": 1667.4,
+      "speaker": "c02/SPEAKER_03",
+      "text": "Aleshores nosaltres votarem abstenció per tot això. Gràcies."
+    },
+    {
+      "start": 1670,
+      "end": 1671.1,
+      "speaker": "c02/SPEAKER_01",
+      "text": "¿Més paraules?"
+    },
+    {
+      "start": 1672.6,
+      "end": 1674.7,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Més paraules, José, última intervención."
+    },
+    {
+      "start": 1675.2,
+      "end": 1683.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Sí, sol és deixar clar que la duració del contracte de catorze anys no és una intenció del govern ni dels tècnics, és una qüestió, per això ho he dit al principi,"
+    },
+    {
+      "start": 1683.4,
+      "end": 1693.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que és conforme al informe de la Junta Superior de Contractació Administrativa de la Comunitat Valenciana, no és una qüestió tècnica nostra."
+    },
+    {
+      "start": 1693.5,
+      "end": 1703.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "La qüestió tamé que si se justifica al llarg de d'este període se podran fer millores i se podran fer ajustos a la realitat de en eixos moments, com hem fet en este."
+    },
+    {
+      "start": 1703.2,
+      "end": 1709.3,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Este que tenim sí que té ampliacions. José Luis estava comentant lo de la replegada del vertedero,"
+    },
+    {
+      "start": 1709.3,
+      "end": 1712.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "que era en dos i s'amplià a quatre, aixina com altres servicis de poda"
+    },
+    {
+      "start": 1712.9,
+      "end": 1714.8,
+      "speaker": "c02/SPEAKER_02",
+      "text": "No, no, no, ara son dotze."
+    },
+    {
+      "start": 1715.7,
+      "end": 1722.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "No, no, ara ara com he dit seran, bueno no vaig a son se incrementa se incrementa a dotze, se incrementa a dotze."
+    },
+    {
+      "start": 1722.6,
+      "end": 1728.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "O siga, dos eren les inicials, quatre en la millora que fèrem i dotze"
+    },
+    {
+      "start": 1728.2,
+      "end": 1730.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "son els que van en esta oferta."
+    },
+    {
+      "start": 1730.8,
+      "end": 1732.7,
+      "speaker": "c02/SPEAKER_02",
+      "text": "A veure, un moment, per favor, no pregunteu per estar en l'ús de la paraula."
+    },
+    {
+      "start": 1736,
+      "end": 1737.4,
+      "speaker": "c02/SPEAKER_01",
+      "text": "Vos ho explique."
+    },
+    {
+      "start": 1738.5,
+      "end": 1742.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Vos ho explique. La replegada ara actualment son de quatre,"
+    },
+    {
+      "start": 1742.4,
+      "end": 1746.9,
+      "speaker": "c02/SPEAKER_00",
+      "text": "però inicialment en el contracte del dos mil onze era de dos."
+    },
+    {
+      "start": 1746.9,
+      "end": 1752.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "I actualment son quatre, fèrem una ampliació, en lo qual se podran millorar les coses."
+    },
+    {
+      "start": 1752.4,
+      "end": 1757.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "I en i en este contracte nou son dotze vegades,"
+    },
+    {
+      "start": 1757.5,
+      "end": 1763.8,
+      "speaker": "c02/SPEAKER_00",
+      "text": "eh, con lo qual se multiplica per tres, n'hi ha un increment important i substancial,"
+    },
+    {
+      "start": 1763.8,
+      "end": 1770.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "eh, se podran fer modificacions a lo llarg de del servici dels catorze anys, sempre que se justifique i se duga a ple i s'aprove, tot és millorable."
+    },
+    {
+      "start": 1770.6,
+      "end": 1776.4,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Lo que sí que és de veres és que va a millorar lo que n'hi ha, però ja no perquè el contenidor estiga trencat el que està, que efectivament està trencat,"
+    },
+    {
+      "start": 1776.4,
+      "end": 1784.2,
+      "speaker": "c02/SPEAKER_00",
+      "text": "és que se va a millorar el tipo de de contenedor i va a tindre més capacitat i això és un fet, no estem parlant de que se posen o no se posen contenedors, és que millora."
+    },
+    {
+      "start": 1784.2,
+      "end": 1788.6,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Millora el servici tamé dels vehicles, son vehicles més moderns, clar està,"
+    },
+    {
+      "start": 1788.6,
+      "end": 1797.5,
+      "speaker": "c02/SPEAKER_00",
+      "text": "però eixos vehicles tenen en funció del de lo que hem dit el tribunal tenen que ser eixos, tenen que ser en una amortització a catorze anys."
+    },
+    {
+      "start": 1797.5,
+      "end": 1801.7,
+      "speaker": "c02/SPEAKER_00",
+      "text": "Si n'hi ha que canviar-los ací se vindrà a un pleno en el futur i se faran les modificacions oportunes,"
+    },
+    {
+      "start": 1801.7,
+      "end": 1810,
+      "speaker": "c02/SPEAKER_00",
+      "text": "eh, però substancialment sí que se reflectix clarament que n'hi ha una però una millora pero vamos total del"
+    }
+  ],
+  "rows": [
+    {
+      "label": "c01/SPEAKER_03",
+      "bloc": "PSOE",
+      "slug": "jose-angel-hernandez-carrizosa",
+      "heardAs": "José Ángel",
+      "evidence": [
+        {
+          "spokenBy": "c01/SPEAKER_01",
+          "at": 749,
+          "quote": "José Ángel?",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    }
+  ],
+  "rejected": [
+    {
+      "label": "c01/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "heard \"Ilenia\" matches nobody"
+    },
+    {
+      "label": "c01/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "heard \"Alcalde / Presidencia\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c01/SPEAKER_02",
+      "reason": "unresolvable",
+      "detail": "heard \"Alberto José Gimeno Calvo\" matches nobody"
+    },
+    {
+      "label": "c01/SPEAKER_04",
+      "reason": "roll-call",
+      "detail": "turn-grant at 485s «¿Grupo Municipal Socialista?» is answered only by «A favor.» — a vote read back"
+    },
+    {
+      "label": "c01/SPEAKER_05",
+      "reason": "roll-call",
+      "detail": "turn-grant at 488s «¿Partido Popular?» is answered only by «Abstención.» — a vote read back"
+    },
+    {
+      "label": "c01/SPEAKER_06",
+      "reason": "roll-call",
+      "detail": "turn-grant at 491s «¿Vox?» is answered only by «Abstención.» — a vote read back"
+    },
+    {
+      "label": "c01/SPEAKER_07",
+      "reason": "roll-call",
+      "detail": "turn-grant at 494s «¿Esquerra Unida Podem?» is answered only by «A favor.» — a vote read back"
+    },
+    {
+      "label": "c01/SPEAKER_08",
+      "reason": "roll-call",
+      "detail": "turn-grant at 497s «¿Compromís?» is answered only by «Abstención.» — a vote read back"
+    },
+    {
+      "label": "c02/SPEAKER_00",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 183.7s"
+    },
+    {
+      "label": "c02/SPEAKER_01",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 183.7s"
+    },
+    {
+      "label": "c02/SPEAKER_02",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 133.5s"
+    },
+    {
+      "label": "c02/SPEAKER_03",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 375.8s"
+    }
+  ],
+  "stats": {
+    "chunksExpected": 27,
+    "chunksTranscribed": 2,
+    "failedChunks": [
+      {
+        "chunk": 0,
+        "why": "covered 0% (floor 85%)",
+        "attempts": 1,
+        "givenUpUnder": {
+          "prompt": "speaker-map-v2",
+          "floor": 0.85,
+          "thinking": "low"
+        }
+      },
+      {
+        "chunk": 3,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 4,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 5,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 6,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 7,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 8,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 9,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 10,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 11,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 12,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 13,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 14,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 15,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 16,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 17,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 18,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 19,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 20,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 21,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 22,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 23,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 24,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 25,
+        "why": "never attempted (call budget spent; resumes next run)"
+      },
+      {
+        "chunk": 26,
+        "why": "never attempted (call budget spent; resumes next run)"
+      }
+    ],
+    "labelsSeen": 13,
+    "rowsAccepted": 1,
+    "rowsRejected": 12,
+    "rejectedBy": {
+      "unresolvable": 3,
+      "roll-call": 5,
+      "evidence-outside-transcript": 4
+    },
+    "attemptedThisRun": 3,
+    "apiCalls": 6,
+    "coverage": 0.08083552941000824
+  }
+}
