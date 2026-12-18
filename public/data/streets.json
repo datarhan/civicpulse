@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T15:41:25.635Z",
+  "generatedAt": "2026-12-18T10:53:24.623Z",
   "source": {
     "platform": "OSM Overpass API",
     "endpoint": "https://overpass-api.de/api/interpreter",
@@ -5422,8 +5422,8 @@
       "slug": "ronda-del-port-de-valencia",
       "kind": "calle",
       "point": [
-        39.4911007,
-        -0.5368012
+        39.4916761,
+        -0.536018
       ]
     }
   ],

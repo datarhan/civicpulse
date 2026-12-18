@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:21:02.050Z",
+  "generatedAt": "2026-12-18T10:56:28.791Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
@@ -19,22 +19,22 @@
   },
   "items": [
     {
-      "id": "2552",
-      "fo": 2552,
-      "codigo": "2026/00250",
+      "id": "2589",
+      "fo": 2589,
+      "codigo": "2026/00282",
       "titulo": "Auxiliar gerocultor/a",
-      "publishedAt": "2026-12-17",
-      "deadline": "2027-02-17",
+      "publishedAt": "2026-12-18",
+      "deadline": "2027-02-18",
       "location": "RESIDENCIA DE MAYORES SAN ANTONIO DE BENAGÉBER San Antonio de Benagéber (Valencia)",
       "status": "Abierta",
       "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2552",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2589",
       "inRibaRoja": false,
       "detail": {
         "fields": [
           {
             "label": "Código",
-            "value": "2026/00250"
+            "value": "2026/00282"
           },
           {
             "label": "Nombre de la oferta",
@@ -42,7 +42,7 @@
           },
           {
             "label": "Observaciones",
-            "value": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa."
+            "value": "Debe poseer uno de estos títulos: Título de Técnico en Cuidados Auxiliares de Enfermería, Grado Medio en Atención a Personas en situación de Dependencia, Certificado de Profesionalidad de Atención Sociosanitaria a Personas Dependientes en Instituciones Sociales, Certificado de Atención sociosanitaria a personas en el domicilio o Certificado de Auxiliar de ayuda a domicilio."
           },
           {
             "label": "Sector CNAE",
@@ -54,11 +54,11 @@
           },
           {
             "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
+            "value": "Menos de 1 mes"
           },
           {
             "label": "Número de puestos",
-            "value": "7"
+            "value": "1"
           },
           {
             "label": "Categoría profesional",
@@ -70,19 +70,23 @@
           },
           {
             "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno mañana, Turno tarde, Turno noche"
+            "value": "Completa Turnos: Turno mañana"
           },
           {
             "label": "Observaciones jornada",
-            "value": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa."
+            "value": "1 plazas por sustitución de licencia de un mes de duración, en jornada completa, horario de mañana."
           },
           {
             "label": "Horario",
-            "value": "Horario de mañana, o de tarde o de noche."
+            "value": "Horario de mañana."
           },
           {
             "label": "Salario",
-            "value": "1.443,41 € BRUTO AL MES"
+            "value": "1.519,77 € BRUTO AL MES"
+          },
+          {
+            "label": "Convenio colectivo aplicable",
+            "value": "XI convenio colectivo laboral para el sector privado de residencias para la tercera edad, servicios de atención a las personas dependientes y desarrollo de la promoción de la autonomía personal en la Comunitat Valenciana."
           },
           {
             "label": "Funciones",
@@ -94,16 +98,16 @@
           }
         ],
         "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "7",
+        "duracion": "Menos de 1 mes",
+        "numPuestos": "1",
         "categoria": "Ingenieros Técnicos, Peritos y Ayudantes Titulados",
-        "observaciones": "7 plazas por sustitución de licencia de un mes de duración (4 de mañana, 1 de tarde y 2 de noche) a jornada completa.",
+        "observaciones": "Debe poseer uno de estos títulos: Título de Técnico en Cuidados Auxiliares de Enfermería, Grado Medio en Atención a Personas en situación de Dependencia, Certificado de Profesionalidad de Atención Sociosanitaria a Personas Dependientes en Instituciones Sociales, Certificado de Atención sociosanitaria a personas en el domicilio o Certificado de Auxiliar de ayuda a domicilio.",
         "municipio": "San Antonio de Benagéber",
         "provincia": "Valencia",
         "cp": "46184",
-        "jornada": "Completa Turnos: Turno mañana, Turno tarde, Turno noche",
-        "horario": "Horario de mañana, o de tarde o de noche.",
-        "salario": "1.443,41 € BRUTO AL MES",
+        "jornada": "Completa Turnos: Turno mañana",
+        "horario": "Horario de mañana.",
+        "salario": "1.519,77 € BRUTO AL MES",
         "funciones": "Atención a personas mayores en las actividades de la vida diaria.",
         "vehiculo": "Sí",
         "ocupaciones": [

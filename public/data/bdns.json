@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T11:16:51.001Z",
+  "generatedAt": "2026-12-18T10:54:04.142Z",
   "source": {
     "url": "https://www.pap.hacienda.gob.es/bdnstrans/api/convocatorias/busqueda",
     "query": "riba-roja",
@@ -7,11 +7,11 @@
     "concesiones": "https://www.pap.hacienda.gob.es/bdnstrans/api/concesiones/busqueda?vpd=GE&nifCif=P4621600H"
   },
   "stats": {
-    "total": 177,
+    "total": 178,
     "granted": 162,
-    "received": 15,
+    "received": 16,
     "descartadas": 4,
-    "latestDate": "2026-12-03T00:00:00.000Z",
+    "latestDate": "2026-12-17T00:00:00.000Z",
     "concesiones": {
       "total": 155,
       "convocatorias": 128,
@@ -23,6 +23,17 @@
     }
   },
   "items": [
+    {
+      "id": 1150890,
+      "bdnsCode": "949329",
+      "description": "Subvención nominativa 2026. Adecuación de espacios exteriores e interiores del trinquet municipal El Rullo TM Riba-Roja del Túria.",
+      "date": "2026-12-17T00:00:00.000Z",
+      "organ": "LOCAL · DIPUTACIÓN PROV. DE VALENCIA · DIPUTACIÓN PROVINCIAL DE VALENCIA",
+      "level1": "LOCAL",
+      "level2": "DIPUTACIÓN PROV. DE VALENCIA",
+      "direction": "received",
+      "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/949329"
+    },
     {
       "id": 1148250,
       "bdnsCode": "946689",
