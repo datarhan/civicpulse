@@ -337,7 +337,11 @@
         "reclamada": {
           "fecha": "2026-12-07",
           "ante": "consell-cv",
-          "registro": "GVRTE/2026/5650283"
+          "registro": "GVRTE/2026/5650283",
+          "admitida": {
+            "fecha": "2026-12-17",
+            "expediente": "GESOC/RE/2026/1247"
+          }
         }
       }
     ]

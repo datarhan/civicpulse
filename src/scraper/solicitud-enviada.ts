@@ -260,6 +260,21 @@ export interface EnvioSolicitud {
      * continuar la frase («limitada a …»). Sin él se lee que cubre todo.
      */
     alcance?: string
+    /**
+     * El órgano de garantía comunicó que la admite a trámite y abrió
+     * expediente. Lo estrenaron dos del Consell el 17-12-2026.
+     *
+     * Es un paso de procedimiento, no un juicio sobre el fondo: dice que la
+     * reclamación reúne los requisitos, no que el Consell dé la razón a nadie.
+     * Por eso la frase dice sólo la fecha y el expediente, sin el plazo para
+     * resolver que cita el escrito, y el estado de la fila no cambia.
+     */
+    admitida?: {
+      /** La fecha del escrito de admisión, la de su firma. */
+      fecha: string
+      /** El número de expediente que abre el órgano: sin él no se comprueba. */
+      expediente: string
+    }
   }
 }
 
@@ -415,8 +430,18 @@ export function fraseDeEnvio(e: EnvioSolicitud, hoy: string): string {
   return (
     `${frase} El ${enCastellano(r.fecha)} se presentó una reclamación ante el ` +
     `${ORGANO_ETIQUETA[r.ante]}, con registro ${r.registro}` +
-    (r.alcance ? `, ${r.alcance}.` : '.')
+    (r.alcance ? `, ${r.alcance}.` : '.') +
+    (r.admitida
+      ? ` El ${NOMBRE_CORTO[r.ante]} la admitió a trámite el ${enCastellano(r.admitida.fecha)}, ` +
+        `con expediente ${r.admitida.expediente}.`
+      : '')
   )
+}
+
+/** Para nombrar de nuevo al órgano en la frase siguiente sin repetir su nombre entero. */
+const NOMBRE_CORTO: Record<OrganoReclamacion, string> = {
+  'consell-cv': 'Consell',
+  ctbg: 'Consejo',
 }
 
 /** La frase sin la reclamación: el envío y su reloj. */
