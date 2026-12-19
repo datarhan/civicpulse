@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T11:02:42.837Z",
+  "generatedAt": "2026-12-19T06:20:17.825Z",
   "windowDays": 14,
   "items": [
     {
@@ -8,25 +8,18 @@
       "label": "Transformación de la parcela de Pacadar en 50.000 m² de espacio público",
       "date": "2026-12-11",
       "keyword": ""
-    },
-    {
-      "kind": "promise",
-      "refId": "ac-psoe-10lmeys",
-      "label": "Nueva campaña de bonos de comercio local: 2.000 bonos de 50€ por 100€",
-      "date": "2026-12-04",
-      "keyword": ""
     }
   ],
   "covered": [],
   "stats": {
     "plenoItemsUncovered": 0,
-    "promisesUncovered": 2,
-    "candidatesExamined": 2,
+    "promisesUncovered": 1,
+    "candidatesExamined": 1,
     "tramitesExcluidos": 0,
-    "titularesConsiderados": 24
+    "titularesConsiderados": 22
   },
   "builtFrom": {
-    "plenos-agendas.json": "97fea6f126f3",
+    "plenos-agendas.json": "45d1059bb8aa",
     "press-claims-verified.json": "a2be9390a90b",
     "press.json": "6bf285eda5f4",
     "promises.json": "ce6e93a36cd9"
