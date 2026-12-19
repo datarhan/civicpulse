@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T06:20:17.781Z",
+  "generatedAt": "2026-12-19T09:48:18.970Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1361,47 +1361,13 @@
         "opinionFraction": 0
       },
       "score": 3
-    },
-    {
-      "articleId": "123u2ry",
-      "articleFingerprint": "uw32gc",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/proceso-de-selecci%C3%B3n-del-alumnado-trabajador-y-del-equipo-directivo-y-docente-del-programa-talent-jove-ribactiva-expediente-fotav_2026_17_46",
-      "date": "2026-11-19T08:43:24.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
-      "articleId": "11wi49k",
-      "articleFingerprint": "ek19uv",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/el-pleno-municipal-de-riba-roja-de-t%C3%BAria-felicita-al-alumnado-de-la-localidad-con-expedientes-acad%C3%A9micos-de-excelencia-durante-el-curso-2025-2026",
-      "date": "2026-11-19T07:58:19.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 36,
+      "articleCount": 34,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
@@ -1410,7 +1376,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 7,
-      "meanTrustScore": 1.64,
+      "meanTrustScore": 1.68,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1704,7 +1670,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "45d1059bb8aa",
+    "plenos-agendas.json": "a1e065b5a39e",
     "press-claims-verified.json": "a2be9390a90b",
     "press.json": "6bf285eda5f4",
     "promises.json": "ce6e93a36cd9"
