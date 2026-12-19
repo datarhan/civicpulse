@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:54:04.142Z",
+  "generatedAt": "2026-12-19T10:22:18.145Z",
   "source": {
     "url": "https://www.pap.hacienda.gob.es/bdnstrans/api/convocatorias/busqueda",
     "query": "riba-roja",
@@ -13,9 +13,9 @@
     "descartadas": 4,
     "latestDate": "2026-12-17T00:00:00.000Z",
     "concesiones": {
-      "total": 155,
-      "convocatorias": 128,
-      "importe": 48266084.87,
+      "total": 157,
+      "convocatorias": 130,
+      "importe": 48574049.77,
       "otrosInstrumentos": 0,
       "sinImporte": 0,
       "desde": "2022-02-08",
@@ -2022,6 +2022,19 @@
   ],
   "concesiones": [
     {
+      "id": 161044817,
+      "codConcesion": "SB161044817",
+      "bdnsCode": "949329",
+      "convocatoria": "Subvención nominativa 2026. Adecuación de espacios exteriores e interiores del trinquet municipal El Rullo TM Riba-Roja del Túria.",
+      "fecha": "2026-12-03T00:00:00.000Z",
+      "importe": 234644.9,
+      "instrumento": "SUBVENCIÓN y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+      "esSubvencion": true,
+      "organ": "LOCAL · DIPUTACIÓN PROV. DE VALENCIA · DIPUTACIÓN PROVINCIAL DE VALENCIA",
+      "level1": "LOCAL",
+      "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/949329"
+    },
+    {
       "id": 160831321,
       "codConcesion": "SB160831321",
       "bdnsCode": "947799",
@@ -2059,6 +2072,19 @@
       "organ": "LOCAL · DIPUTACIÓN PROV. DE VALENCIA · DIPUTACIÓN PROVINCIAL DE VALENCIA",
       "level1": "LOCAL",
       "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/895390"
+    },
+    {
+      "id": 161072546,
+      "codConcesion": "SB161072546",
+      "bdnsCode": "948854",
+      "convocatoria": "Resolución por la que se concede subvención directa al Ayuntamiento de València y los municipios integrantes del Área Metropolitana de Valéncia adheridos a la ATMV para la cofinanciación del transporte colectivo urbano ejercicio 2026",
+      "fecha": "2026-11-11T00:00:00.000Z",
+      "importe": 73320,
+      "instrumento": "SUBVENCIÓN y ENTREGA DINERARIA SIN CONTRAPRESTACIÓN",
+      "esSubvencion": true,
+      "organ": "AUTONOMICA · COMUNITAT VALENCIANA · AUTORIDAD DE TRANSPORTE METROPOLITANO DE VALENCIA",
+      "level1": "AUTONOMICA",
+      "sourceUrl": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/948854"
     },
     {
       "id": 160784039,

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T11:02:27.966Z",
+  "generatedAt": "2026-12-19T10:30:13.837Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -54,7 +54,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -84,7 +84,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -115,7 +115,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -123,7 +123,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -131,7 +131,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -150,7 +150,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -182,7 +182,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -235,7 +235,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -315,7 +315,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -371,7 +371,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -438,13 +438,26 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
       "proposedStatus": "documentada",
-      "confidence": 0.287,
+      "confidence": 0.4,
       "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOaFdsQmhCV1F2cHJvbHJ6RlU5bThHajduSi1BRW5ZczNXTzUzRlpYSUhndlBFOHRRZUFONzI2bFdDZFNHMDY4dUp5Yll6Rmt2UEkwdHNneUx4emltcmJKeWNTUHQ1akVqOHFOQVVIZzNXSkR5ZTc3WHJ1OXVJaGtGUUtUbmJRdHEtbGJHV2V4TXNWVmw2OXRIeDd5dzVIQXcxRExmc2ZtZHdDZjJ2RW03TG80QlFBMkZpM2ZqdUdibVc0ci1FN2dHd05HUWo4M3pZU3cwUUM3RXFIVnlRYjgxTF8yNG5mQW91cmdKcy1xbmlQZXNiRlptaEVGbDdEOWc?oc=5",
+          "date": "2026-10-15",
+          "quote": "Riba-roja formaliza con Veolia un nuevo contrato para la gestión integral del agua y modernizar infraestructuras",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "agua",
+            "nuevo",
+            "contrato",
+            "veolia"
+          ]
+        },
         {
           "url": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
           "date": "2026-12-17",
@@ -470,7 +483,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -545,7 +558,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -596,21 +609,10 @@
             "vivienda",
             "publica"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
-          "date": "2026-11-11",
-          "quote": "Riba-roja alcanza su máximo histórico de trabajadores autónomos, hasta 1.885 afiliaciones",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "hasta",
-            "maximo"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -646,7 +648,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -690,7 +692,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -712,7 +714,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -735,7 +737,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -757,7 +759,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -826,7 +828,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-18T11:02:27.804Z"
+      "generatedAt": "2026-12-19T10:30:13.720Z"
     }
   ],
   "llmEvidence": [],
