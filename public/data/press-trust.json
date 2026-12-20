@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T10:30:29.588Z",
+  "generatedAt": "2026-12-20T09:51:55.610Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1395,39 +1395,22 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "1dvhivo",
-      "articleFingerprint": "rprxcc",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/riba-roja-estrena-contenedores-en-todo-el-municipio%3A-320-unidades-con-m%C3%A1s-capacidad%2C-m%C3%A1s-accesibles-y-fabricadas-en-el-pol%C3%ADgono",
-      "date": "2026-11-19T12:51:22.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 34,
+      "articleCount": 33,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
         "contradicho": 0,
-        "sin-datos": 34,
+        "sin-datos": 32,
         "promesa-repetida": 0
       },
       "checkedClaims": 7,
-      "meanTrustScore": 1.68,
+      "meanTrustScore": 1.64,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1769,7 +1752,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "eacef61f3649",
+    "plenos-agendas.json": "fa748b098746",
     "press-claims-verified.json": "a2be9390a90b",
     "press.json": "ab507ef2629d",
     "promises.json": "ce6e93a36cd9"
