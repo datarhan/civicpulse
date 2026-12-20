@@ -1005,6 +1005,23 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
     }
   })
 
+  // Una admisión sin expediente no se puede comprobar, y una anterior a la
+  // reclamación es una fecha mal copiada.
+  it('cada admisión lleva expediente y va después de la reclamación', () => {
+    const admitidas = d.solicitudes.items.filter((x) => x.reclamada?.admitida)
+    for (const e of admitidas) {
+      const r = e.reclamada!
+      const a = r.admitida!
+      expect(a.expediente.trim(), `${e.organismo}: admitida sin expediente`).not.toBe('')
+      expect(a.fecha).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(
+        new Date(`${a.fecha}T00:00:00Z`).toISOString().slice(0, 10),
+        `${e.organismo}: fecha de admisión imposible`,
+      ).toBe(a.fecha)
+      expect(a.fecha >= r.fecha, `${e.organismo}: admitida antes de reclamarse`).toBe(true)
+    }
+  })
+
   it('cada suspensión dice hasta qué, va después del envío y consta dicha', () => {
     for (const e of d.solicitudes.items.filter((x) => x.suspendida)) {
       const s = e.suspendida!
@@ -1083,6 +1100,19 @@ it('mide algo: alguna instantánea publica una remisión', () => {
       ).solicitudes.items,
   ).filter((e) => e.remitida)
   expect(conRemision.length).toBeGreaterThan(0)
+})
+
+// Igual con la admisión: sin una fila que la tenga, su comprobación no mira nada.
+it('mide algo: alguna instantánea publica una admisión a trámite', () => {
+  const conAdmision = PIEZAS.flatMap(
+    (slug) =>
+      (
+        JSON.parse(readFileSync(`public/data/reportajes/${slug}.json`, 'utf8')) as {
+          solicitudes: { items: EnvioSolicitud[] }
+        }
+      ).solicitudes.items,
+  ).filter((e) => e.reclamada?.admitida)
+  expect(conAdmision.length).toBeGreaterThan(0)
 })
 
 it('mide algo: alguna instantánea publica una suspensión', () => {
@@ -1217,6 +1247,7 @@ describe('un apartado de solicitudes que se movió tras publicarse lo dice', () 
       e.suspendida?.fecha,
       e.ampliada?.fecha,
       e.reclamada?.fecha,
+      e.reclamada?.admitida?.fecha,
       ...(e.incidencias ?? []).map((i) => i.fecha),
     ].filter((f): f is string => !!f)
 
@@ -1293,6 +1324,49 @@ describe('una reclamación ante el Consell se dice y no mueve el reloj', () => {
 
   it('sin reclamación, la frase no la menciona', () => {
     expect(fraseDeEnvio(vencida, '2026-12-08')).not.toMatch(/reclamaci/)
+  })
+
+  // La admisión a trámite es un paso del Consell, no un juicio sobre el fondo:
+  // se dice con su fecha y su expediente, y el estado de la fila no cambia.
+  const admitida: EnvioSolicitud = {
+    ...reclamada,
+    reclamada: {
+      ...reclamada.reclamada!,
+      admitida: { fecha: '2026-12-17', expediente: 'GESOC/RE/2026/1247' },
+    },
+  }
+
+  it('admitida, la frase añade cuándo y con qué expediente, tras la de la reclamación', () => {
+    const f = fraseDeEnvio(admitida, '2026-12-18')
+    expect(f.startsWith(fraseDeEnvio(reclamada, '2026-12-18'))).toBe(true)
+    expect(f).toMatch(
+      /con registro GVRTE\/2026\/5650630\. En un escrito del 17 de diciembre de 2026, el Consell de Transparència comunicó que la reclamación está admitida a trámite y en período de instrucción, con expediente GESOC\/RE\/2026\/1247\.$/,
+    )
+  })
+
+  it('admitida y con alcance, el alcance sigue en la frase de la reclamación', () => {
+    const ambas: EnvioSolicitud = {
+      ...admitida,
+      reclamada: { ...admitida.reclamada!, alcance: 'limitada a los nueve documentos' },
+    }
+    expect(fraseDeEnvio(ambas, '2026-12-18')).toMatch(
+      /limitada a los nueve documentos\. En un escrito del 17 de diciembre de 2026, el Consell de Transparència comunicó que la reclamación está admitida a trámite y en período de instrucción, con expediente GESOC\/RE\/2026\/1247\.$/,
+    )
+  })
+
+  it('ante el CTBG, lo nombra como Consejo de Transparencia', () => {
+    const ctbg: EnvioSolicitud = {
+      ...admitida,
+      reclamada: { ...admitida.reclamada!, ante: 'ctbg' },
+    }
+    expect(fraseDeEnvio(ctbg, '2026-12-18')).toMatch(
+      /En un escrito del 17 de diciembre de 2026, el Consejo de Transparencia comunicó que la reclamación está admitida a trámite y en período de instrucción, con expediente GESOC\/RE\/2026\/1247\.$/,
+    )
+  })
+
+  it('admitida, el estado y la pastilla no cambian: sigue sin resolverse', () => {
+    expect(estadoDeEnvio(admitida, '2026-12-18')).toBe('vencida-sin-respuesta')
+    expect(etiquetaDeEnvio(admitida, '2026-12-18')).toBe(etiquetaDeEnvio(reclamada, '2026-12-18'))
   })
 })
 
