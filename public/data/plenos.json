@@ -1,28 +1,35 @@
 {
-  "generatedAt": "2026-12-19T10:23:49.186Z",
+  "generatedAt": "2026-12-20T10:28:44.434Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "platform": "Regmeet — aytoribarroja/sesiones_categorias/3b56be67439045acfbc7c1552d87a166/<year>"
   },
   "stats": {
-    "total": 64,
+    "total": 65,
     "byYear": {
       "2023": 17,
       "2024": 18,
       "2025": 15,
-      "2026": 14
+      "2026": 15
     },
-    "latestDate": "2026-11-02",
+    "latestDate": "2026-12-14",
     "ventana": {
       "desde": 2023,
       "hasta": 2026
     },
     "aniosIntentados": 4,
     "aniosFallidos": 0,
-    "sesionesRefrescadas": 64,
+    "sesionesRefrescadas": 65,
     "sesionesArrastradas": 0
   },
   "items": [
+    {
+      "id": "t60my8",
+      "title": "Sesión de fecha 14 de diciembre de 2026",
+      "date": "2026-12-14",
+      "kind": "ordinario",
+      "link": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano"
+    },
     {
       "id": "51k7yx",
       "title": "Sesión de fecha 02 de noviembre de 2026",

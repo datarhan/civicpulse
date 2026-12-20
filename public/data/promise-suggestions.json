@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-19T10:30:13.837Z",
+  "generatedAt": "2026-12-20T10:34:49.548Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
   "counts": {
     "total": 20,
     "byProposedStatus": {
-      "documentada": 16,
-      "en-progreso": 4
+      "documentada": 15,
+      "en-progreso": 5
     },
     "llmEvidence": 0
   },
@@ -54,7 +54,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -84,7 +84,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -104,6 +104,18 @@
           ]
         },
         {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "tasa",
+            "residuo",
+            "servicio",
+            "fiscal"
+          ]
+        },
+        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/aba18772fc70c8cbf79a79f413ef102b?idioma=castellano",
           "date": "2026-07-03",
           "quote": "Debate y adopción de acuerdos en relación con la gestión del servicio de recogida de RSU, poda y voluminosos, la situación contractual del servicio y la tasa de basura",
@@ -115,7 +127,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -123,7 +135,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -131,13 +143,23 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
       "proposedStatus": "en-progreso",
       "confidence": 0.3,
       "reasoning": [
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Contratación · CONTRATACIÓN, Aprobación del expediente administrativo de contratación para el suministro, retirada e instalación del nuevo pavimento de césped artificial del estadio de fútbol Roberto Gil de Riba-roja de Túria, en régimen de arrendamiento, con opción de compra, por procedimiento abierto mejor relación calidad-precio, varios criterios de adjudicación, con condiciones especiales de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 y ODS 13, contrato sujeto a regulación armonizada, siendo su tramitación anticipada",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "instalacion",
+            "futbol"
+          ]
+        },
         {
           "url": "https://regmeet.com/aytoribarroja/participaciones/2e3d2c4f33a7a1f58bc6c81cacd21e9c?idioma=castellano",
           "date": "2026-10-05",
@@ -150,7 +172,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -182,7 +204,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -232,10 +254,20 @@
             "euro",
             "destina"
           ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Hacienda · TESORERÍA, Operación de Tesorería 2026-2027",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "2026",
+            "2027"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -304,18 +336,38 @@
           ]
         },
         {
-          "url": "https://regmeet.com/aytoribarroja/participaciones/2e3d2c4f33a7a1f58bc6c81cacd21e9c?idioma=castellano",
-          "date": "2026-10-05",
-          "quote": "Contratación · Inicio del expediente de contratación para la licitación del suministro de sustitución del pavimento de césped artificial de la instalación del estadio de fútbol Roberto Gil en régimen de arrendamiento, con opción de compra, por procedimiento abierto, varios criterios de adjudicación, con condición de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 de “Producción y consumo responsables” y ODS 13 “Acción por el clima” de la Agenda 2030, contrato sujeto a regulación armonizada, siendo su tramitación anticipada. (Ctto. 122/2026)",
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Contratación · CONTRATACIÓN, Aprobación del expediente administrativo de contratación para el suministro, retirada e instalación del nuevo pavimento de césped artificial del estadio de fútbol Roberto Gil de Riba-roja de Túria, en régimen de arrendamiento, con opción de compra, por procedimiento abierto mejor relación calidad-precio, varios criterios de adjudicación, con condiciones especiales de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 y ODS 13, contrato sujeto a regulación armonizada, siendo su tramitación anticipada",
           "kind": "pleno",
           "matchedKeywords": [
-            "consumo",
+            "nuevo",
             "social"
+          ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Innovación · INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD).(Sin dictaminar)",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "gasto",
+            "derivado"
+          ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Innovación · Urgencia INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD)",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "gasto",
+            "derivado"
           ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -368,10 +420,31 @@
             "turistica",
             "destino"
           ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "residuo",
+            "medio",
+            "ambiente"
+          ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la aprobación del Plan de Disposición de Fondos de la Tesorería del Ayuntamiento de Riba-roja de Túria ejercicio 2026 y siguientes",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "plan",
+            "fondo"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -438,13 +511,28 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
-      "proposedStatus": "documentada",
-      "confidence": 0.4,
+      "proposedStatus": "en-progreso",
+      "confidence": 0.7,
       "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaXhMaXQ4RVJKRllpdUNIRDRkdVV3ekNCNzFqRnhqYm1wQ3Nza0RwbDZBclY1cmhwWFY5MlVJNzdRWXJ0Q0g0bW5MTlZVWVNITkFWcjdVWnBVTjRjTUpMelNDOWJxQm9CUFVKUnVabUVhU1hSVy1kWm1tWUNHSktjcDB2NFVPNEQtODFrSmxVZ0FMaE9pV09mRjd2cXJic1VCdzF4bXh3ekpkMkw4el96MXQ1dy1UQVVQUFVn0gHAAUFVX3lxTE1heGVhaGlBUnFpRTBqU1Z2b1pvSGN4NWdYZE9XQVdfcmk1cUUxRXk1a0p5eEhwU3lLeTdTNjZEY3pmc2lNbkliRnlDZ3FSUUNCNXZwV3o2RHVlVEo5U2ROeEZORmswS2tWck5ZOFU1UnZVc2ZPOUVVNlhkdTRmRUZ5bS0yV0dzdF9SbHpUWGVMWHBZb3JXT09tRnczMTlLVG1jWjZtUmhEQ1JvQ1VLbGlsSjk3N0tSdkMtRFJuVUlsZg?oc=5",
+          "date": "2026-10-08",
+          "quote": "Riba-roja firma el nuevo contrato del agua por 17 años: 2,3 millones de euros y tarifas congeladas",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "tarifa",
+            "agua",
+            "anos",
+            "nuevo",
+            "contrato",
+            "congelada"
+          ]
+        },
         {
           "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOaFdsQmhCV1F2cHJvbHJ6RlU5bThHajduSi1BRW5ZczNXTzUzRlpYSUhndlBFOHRRZUFONzI2bFdDZFNHMDY4dUp5Yll6Rmt2UEkwdHNneUx4emltcmJKeWNTUHQ1akVqOHFOQVVIZzNXSkR5ZTc3WHJ1OXVJaGtGUUtUbmJRdHEtbGJHV2V4TXNWVmw2OXRIeDd5dzVIQXcxRExmc2ZtZHdDZjJ2RW03TG80QlFBMkZpM2ZqdUdibVc0ci1FN2dHd05HUWo4M3pZU3cwUUM3RXFIVnlRYjgxTF8yNG5mQW91cmdKcy1xbmlQZXNiRlptaEVGbDdEOWc?oc=5",
           "date": "2026-10-15",
@@ -471,6 +559,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
+          "date": "2026-12-20",
+          "quote": "El Plan Estratégico de Metrovalencia 2030-2050 planifica la construcción de nuevos tramos soterrados en 12 municipios del área metropolitana",
+          "kind": "press",
+          "publisher": "Comunica GVA",
+          "matchedKeywords": [
+            "nuevo",
+            "municipio"
+          ]
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmFBOURma2pjQXhiMWpFR0FMQnlKSUwtenlRS3ZObUNKZG5fc01jaFFGeWFBUmpKQ0F1dFlyNmFCREF6T19xT2dIQTByNjItdW5UTHNuNXZnYUJqTFhxZ2swME8zNUdmaG8zZnloTWhLZjdLUkdxdGdUalZSZ1AwTHRycWl6YlNJdzk1bUdPa1FwTnNfTUdLeHBWUHdrWUN1ZVA0Qk5CU1lNUTRyRHRKSUJ6Mm9jclplbGo40gHAAUFVX3lxTE9TNnV6RkxKTk90aHI3MUFkRlNUb0dGcG4yWVdhQmhCRllKVldraGc4alg5MGEzSnQ5Wl9NdlRqOFFSTGpVLVY3SGQ2clJ3bk10b0ktajBwRHN1NkljYVhXdXhmVndRUExtOVU0dWdRV2Q1X2tuWnVnVFVvMzF3c2Q2WkJUT3AydTlsYTdaMUFBMHJsNkVXaG1kVkpjenJXTTdhS3J4b0JvTEw4dnMzZDBRNHVKZE4yb05PT0tNdmRDQQ?oc=5",
           "date": "2026-12-15",
           "quote": "Riba-roja reclama que el metro llegue al caso urbano tras 20 años de promesas: \"Esperamos que se cumpla de una vez por todas\"",
@@ -480,10 +579,20 @@
             "anos",
             "tras"
           ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Contratación · CONTRATACIÓN, Aprobación del expediente administrativo de contratación para el suministro, retirada e instalación del nuevo pavimento de césped artificial del estadio de fútbol Roberto Gil de Riba-roja de Túria, en régimen de arrendamiento, con opción de compra, por procedimiento abierto mejor relación calidad-precio, varios criterios de adjudicación, con condiciones especiales de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 y ODS 13, contrato sujeto a regulación armonizada, siendo su tramitación anticipada",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "nuevo",
+            "contrato"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -555,10 +664,20 @@
             "2026",
             "programa"
           ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la aprobación del Plan de Disposición de Fondos de la Tesorería del Ayuntamiento de Riba-roja de Túria ejercicio 2026 y siguientes",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "2026",
+            "fondo"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -588,6 +707,21 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQcHZEQUFUMnBJcE5LaEdqUFhZeDJfdG1ETFVVVXNCd2czMTZla1NFV0hZNG15bkxSc3RITFI3NmxZNGk5SS1OZzZVekhqcWQ1bGcxaWpzLUI4cTRFaXQ1Z1lIV3BZYkkxRlRyVjktb3NfMjlURmFzN2E3NEhtTEJkTDhaMHY3YW9vVjJTeU1wS2poYmlxTXR0azBxYmZsMkREelhNSlJOa3BMQ0xWN3BMeDUya2licXN0YkxoenhhYmtPRXBySWxDUVlrdzJTbnRHTXhrNi16TUN3OE5raWdiRFQweUFGUzlHVWpNTDRB0gHzAUFVX3lxTFBvakJjWENicjNHZW9VLXBOMXFWM1FOVUJBWXRab0RyTndKc2NRM3hhRXBMNlN0RVg5aFJ6VGE5cVBaUjJuVjA1WjNfdEJpenUwUjdCQjI0STVkSjJHcWNSalphNVpGZDBGS3pLckZMZzlVOHo1NnR2LU9Cc01mN3ZDMV9uT3EyUHExdklmb1U5N21lZDVCUmFwcmYwRWFfUHVZS0J0QjlLUUxWSjJhdUVrVGdVdDZoWVpEemtjTDROYkRheVJGdDdXdUNyX0xERlJzM1pWOTJtbXRVenBxWmF1NlVyNVJ6cENxNWZzTGU5MGRxMA?oc=5",
+          "date": "2026-11-09",
+          "quote": "Riba-roja cede un solar para construir 40 viviendas protegidas con prioridad para los afectados por la dana que perdieron su casa",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "vivienda",
+            "prioridad",
+            "afectado",
+            "dana",
+            "perdieron",
+            "casa"
+          ]
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxOZTl2dldzeXo0bDFTeUlla3dOOWdmLXhZR2pzVXlEMnhMcVlMNjNHVlA2eHZGOG9RaE1IU1V6b1paLWN5VTBJQzFEb3k5eEt6aDJ2N1JETEVTQWJjdFNQQzBYcjlPSlloMzg5NENtRE1sT283OXotUUw2Zzd3cld6cFpBckxhdzJBeVlmZTNUVTU0NGlGUm1iTUF3Yi1JN2NaVDNfcmFnTTdVdDlMZU5aYWphREhheTk4UnNfWm1lakVHN0dneFh1cnRmeW8tN29ZRWVDU2JqdzM5b2xsS1ljOVBVR2RFY1RiVDg0cWRxM3FXWG5rWVZLRjJaRHV6MWdob0s2U1FUaHVKQ29nOGhsa2c1ejRRZlk?oc=5",
           "date": "2026-12-09",
           "quote": "Riba-roja de Túria tendrá cerca de 40 viviendas protegidas en alquiler por entre 300 y 500 euros al mes para afectados por la dana",
@@ -609,10 +743,21 @@
             "vivienda",
             "publica"
           ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
+          "date": "2026-11-11",
+          "quote": "Riba-roja alcanza su máximo histórico de trabajadores autónomos, hasta 1.885 afiliaciones",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "hasta",
+            "maximo"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -648,7 +793,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -689,10 +834,20 @@
             "prestamo",
             "sanear"
           ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la información trimestral correspondiente al Tercer Trimestre de 2026: Cálculo del Período Medio de Pago a proveedores e Informe trimestral de seguimiento de deuda comercial",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "cuenta",
+            "pago"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -714,7 +869,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -737,7 +892,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -756,10 +911,30 @@
             "capacidad",
             "fabricada"
           ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "medio",
+            "ambiente"
+          ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la información trimestral correspondiente al Tercer Trimestre de 2026: Cálculo del Período Medio de Pago a proveedores e Informe trimestral de seguimiento de deuda comercial",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "cuenta",
+            "medio"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -780,6 +955,18 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
+          "date": "2026-12-20",
+          "quote": "El Plan Estratégico de Metrovalencia 2030-2050 planifica la construcción de nuevos tramos soterrados en 12 municipios del área metropolitana",
+          "kind": "press",
+          "publisher": "Comunica GVA",
+          "matchedKeywords": [
+            "plan",
+            "municipio",
+            "nuevo"
+          ]
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmFBOURma2pjQXhiMWpFR0FMQnlKSUwtenlRS3ZObUNKZG5fc01jaFFGeWFBUmpKQ0F1dFlyNmFCREF6T19xT2dIQTByNjItdW5UTHNuNXZnYUJqTFhxZ2swME8zNUdmaG8zZnloTWhLZjdLUkdxdGdUalZSZ1AwTHRycWl6YlNJdzk1bUdPa1FwTnNfTUdLeHBWUHdrWUN1ZVA0Qk5CU1lNUTRyRHRKSUJ6Mm9jclplbGo40gHAAUFVX3lxTE9TNnV6RkxKTk90aHI3MUFkRlNUb0dGcG4yWVdhQmhCRllKVldraGc4alg5MGEzSnQ5Wl9NdlRqOFFSTGpVLVY3SGQ2clJ3bk10b0ktajBwRHN1NkljYVhXdXhmVndRUExtOVU0dWdRV2Q1X2tuWnVnVFVvMzF3c2Q2WkJUT3AydTlsYTdaMUFBMHJsNkVXaG1kVkpjenJXTTdhS3J4b0JvTEw4dnMzZDBRNHVKZE4yb05PT0tNdmRDQQ?oc=5",
           "date": "2026-12-15",
           "quote": "Riba-roja reclama que el metro llegue al caso urbano tras 20 años de promesas: \"Esperamos que se cumpla de una vez por todas\"",
@@ -789,18 +976,6 @@
             "metro",
             "anos",
             "urbano"
-          ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNSVFSd18wX0FDQWNwX2Y5TXU0M1BGcW8zWEtHQmo2ektHT01iQTlqbnY3UktOTXZoNWlhQ1EzcXhVMTN6cVNMWlhnQkcxOHFkT0hqV2NZYlZUQXEwMlFWUEZHZVdRTXFRVUx3cW5BQlhCdElOSmdLYTFWNzhsLVRLWDhUdUNDS0w1RHRGN25uQUNxTEtYNFFWc0RtX0t4OG0zQ200alNBcno2MnFJMHNoclpsRFotblZCVWxLREJoMWpHWklRaFEtV1B4alIwbXdJNWZOcUV3RzhBMktlLVBYbnhBNHhWSlVtQktOTzFmVmZMd9IB9wFBVV95cUxNRzNlV2h3b0JLXy02Z2hjZ3hSaHpUMTNLTV9jVjZCX2dJcjFzaHdPV21ack4wdDhlTE42Rk5hM295NjN5TEdCR3laTW1ra3hvcGctVGI0Uk54cC1GcWJVVHp2Y0VCVVV6elg1V2V6bjhmcTVNMUJ6MjEya0RMLUp1VDJ6cnkwMVlTM1U5Tld0UUI4OUdUSlhIVEhEQlJ0dnVHdzUyM3p1VlRibVphSkhxTnlEM3REbWE5c0ViQkNudmxDMnRTOUI4WFZ4bWgwd0drcEt3cllLRU1hR2pNNXNIVjhXVEt4d2FFUi1oc1pnZmh0Z3NWejRJ?oc=5",
-          "date": "2026-12-11",
-          "quote": "Riba-roja transformará los terrenos de Pacadar en un gran parque de 50.000 metros cuadrados para frenar inundaciones",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "pacadar",
-            "metro",
-            "cuadrado"
           ]
         },
         {
@@ -816,19 +991,30 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR3Y0bjV0bTRoTkNxZUY4RXE2ZFpXXzZnQmVBWkdTbWFZc0tpcGxJMGRULUpzd0NENkxCRFZkbDliVmNZUWpjNWF4S2ZVblJ0Q0kwS1BfSjAyTkRVcXV3Z0xHSXdHZUJoalpQZGZ0QldDNlNNWXFvTW82Mmc0TS1OcjlkSmtsSVYyaDc2dHVnZ0swRVBxVjRpbWlXZWVLRjdGSVRkUldQY1VfZGRqWGcyN3dlbTRQZXpJV0dlbTFGVlYwMDFHSzhjdUk3cXYyR19SLTRfZTJMY1poWDJOSUJsd290a2FUMGZiQmE0ZTA5Z1VnZw?oc=5",
-          "date": "2026-12-15",
-          "quote": "La Generalitat recupera su compromiso con Riba-roja para llevar el metro hasta el centro del municipio",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNSVFSd18wX0FDQWNwX2Y5TXU0M1BGcW8zWEtHQmo2ektHT01iQTlqbnY3UktOTXZoNWlhQ1EzcXhVMTN6cVNMWlhnQkcxOHFkT0hqV2NZYlZUQXEwMlFWUEZHZVdRTXFRVUx3cW5BQlhCdElOSmdLYTFWNzhsLVRLWDhUdUNDS0w1RHRGN25uQUNxTEtYNFFWc0RtX0t4OG0zQ200alNBcno2MnFJMHNoclpsRFotblZCVWxLREJoMWpHWklRaFEtV1B4alIwbXdJNWZOcUV3RzhBMktlLVBYbnhBNHhWSlVtQktOTzFmVmZMd9IB9wFBVV95cUxNRzNlV2h3b0JLXy02Z2hjZ3hSaHpUMTNLTV9jVjZCX2dJcjFzaHdPV21ack4wdDhlTE42Rk5hM295NjN5TEdCR3laTW1ra3hvcGctVGI0Uk54cC1GcWJVVHp2Y0VCVVV6elg1V2V6bjhmcTVNMUJ6MjEya0RMLUp1VDJ6cnkwMVlTM1U5Tld0UUI4OUdUSlhIVEhEQlJ0dnVHdzUyM3p1VlRibVphSkhxTnlEM3REbWE5c0ViQkNudmxDMnRTOUI4WFZ4bWgwd0drcEt3cllLRU1hR2pNNXNIVjhXVEt4d2FFUi1oc1pnZmh0Z3NWejRJ?oc=5",
+          "date": "2026-12-11",
+          "quote": "Riba-roja transformará los terrenos de Pacadar en un gran parque de 50.000 metros cuadrados para frenar inundaciones",
           "kind": "press",
-          "publisher": "Valencia Plaza",
+          "publisher": "Levante-EMV",
           "matchedKeywords": [
+            "pacadar",
             "metro",
-            "municipio"
+            "cuadrado"
+          ]
+        },
+        {
+          "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+          "date": "2026-12-14",
+          "quote": "Urbanismo · URBANISMO, Propuesta al Pleno relativa a la solicitud de expropiación de la parcela R.C 9199608YJ0799N0001FA (Sin dictaminar)",
+          "kind": "pleno",
+          "matchedKeywords": [
+            "parcela",
+            "urbanismo"
           ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-19T10:30:13.720Z"
+      "generatedAt": "2026-12-20T10:34:49.417Z"
     }
   ],
   "llmEvidence": [],

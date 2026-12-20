@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T09:51:55.617Z",
+  "generatedAt": "2026-12-20T10:35:02.855Z",
   "clusters": [
     {
       "clusterId": "106jgdk",
@@ -65,7 +65,7 @@
         "Valencia Plaza"
       ],
       "fuentesOficiales": [],
-      "earliestDate": "2026-12-11T12:52:38.000Z",
+      "earliestDate": "2026-12-11T08:00:00.000Z",
       "latestDate": "2026-12-11T13:21:07.000Z",
       "verdictMix": {
         "verificado": 0,
@@ -105,9 +105,9 @@
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "fa748b098746",
+    "plenos-agendas.json": "0a8833da097a",
     "press-claims-verified.json": "a2be9390a90b",
-    "press.json": "ab507ef2629d",
+    "press.json": "6dd2bdc3918a",
     "promises.json": "ce6e93a36cd9"
   }
 }
