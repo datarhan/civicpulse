@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-18T11:02:42.836Z",
+  "generatedAt": "2026-12-20T10:35:02.855Z",
   "clusters": [
     {
       "clusterId": "106jgdk",
       "articleIds": [
-        "141t6u",
         "1af6560",
         "1jyax7s",
         "44du5s",
         "6ag2pr",
+        "7vbbng",
         "7x2o0w",
         "rsptzo",
         "tn8njk"
@@ -17,14 +17,35 @@
         "ABC",
         "Diario de Sevilla",
         "El Periódico de Aquí",
-        "Hoy",
         "LaSexta",
+        "Leonoticias",
         "Levante-EMV",
         "Mundo Deportivo"
       ],
       "fuentesOficiales": [],
       "earliestDate": "2026-11-25T08:00:00.000Z",
       "latestDate": "2026-12-18T04:53:11.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      }
+    },
+    {
+      "clusterId": "15my8hc",
+      "articleIds": [
+        "1gb260w",
+        "jjky0"
+      ],
+      "outlets": [
+        "7TeleValencia",
+        "elperiodic.com"
+      ],
+      "fuentesOficiales": [],
+      "earliestDate": "2026-12-04T08:00:00.000Z",
+      "latestDate": "2026-12-04T08:00:00.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -44,7 +65,7 @@
         "Valencia Plaza"
       ],
       "fuentesOficiales": [],
-      "earliestDate": "2026-12-11T12:52:38.000Z",
+      "earliestDate": "2026-12-11T08:00:00.000Z",
       "latestDate": "2026-12-11T13:21:07.000Z",
       "verdictMix": {
         "verificado": 0,
@@ -69,7 +90,7 @@
         "Ayuntamiento de Riba-roja de Túria"
       ],
       "earliestDate": "2026-11-27T08:00:00.000Z",
-      "latestDate": "2026-11-27T12:24:02.000Z",
+      "latestDate": "2026-11-27T10:21:14.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -80,13 +101,13 @@
     }
   ],
   "stats": {
-    "totalClusters": 3,
+    "totalClusters": 4,
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "97fea6f126f3",
+    "plenos-agendas.json": "0a8833da097a",
     "press-claims-verified.json": "a2be9390a90b",
-    "press.json": "6bf285eda5f4",
+    "press.json": "6dd2bdc3918a",
     "promises.json": "ce6e93a36cd9"
   }
 }

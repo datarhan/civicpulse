@@ -269,6 +269,31 @@ const masDias = (fecha, n) => {
  * después de hoy. El dato de hoy no trae ninguna sesión futura, así que la
  * tarjeta con fecha nacería sin leer en valencià.
  */
+/**
+ * El último pleno con UN solo informe y un punto de urgencia para decidir. Las
+ * dos ramas («1 informe (no se vota)» y «de urgencia») las cubría el dato del
+ * día: el último pleno de noviembre traía un informe y un asunto de urgencia.
+ * La nocturna del 2026-12-20 trajo el del 14-12, con tres informes, y las dos
+ * cadenas se quedaron sin pintar con la página intacta. Se fijan aquí para que
+ * la cobertura no dependa de qué pleno fue el último.
+ */
+function ultimoPlenoConUnInformeYUrgencia() {
+  const mapa = structuredClone(sirve())
+  const id = ultimaDe(mapa)
+  const sesion = mapa[RUTAS.agendas].plenos.find((p) => p.id === id)
+  const informativas = sesion.agenda.filter((a) => a.section === 'informativa')
+  for (const a of informativas.slice(1)) a.section = 'apertura'
+  if (informativas.length === 0) {
+    const otra = sesion.agenda.find((a) => a.section !== 'ruegos')
+    otra.section = 'informativa'
+  }
+  const resolutivas = sesion.agenda.filter(
+    (a) => a.section === 'resolutiva' && !esAprobacionDeActa(a.title),
+  )
+  resolutivas[0].title = `Asuntos de urgencia. ${resolutivas[0].title}`
+  return mapa
+}
+
 function conElProximo() {
   const mapa = structuredClone(sirve())
   const items = mapa[RUTAS.plenos].items
@@ -390,6 +415,10 @@ const ESCENARIOS = [
   escenario(
     'el último pleno con un solo punto y una votación',
     ultimoPlenoCon(['aprobado'], { unPunto: true }),
+  ),
+  escenario(
+    'el último pleno con un solo informe y un asunto de urgencia',
+    ultimoPlenoConUnInformeYUrgencia(),
   ),
   escenario('el próximo pleno ya en el índice', conElProximo()),
   escenario('un pleno ordinario que no fue en lunes', unOrdinarioEnMartes()),

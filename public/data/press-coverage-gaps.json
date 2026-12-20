@@ -1,34 +1,97 @@
 {
-  "generatedAt": "2026-12-18T11:02:42.837Z",
+  "generatedAt": "2026-12-20T10:35:02.857Z",
   "windowDays": 14,
   "items": [
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:2",
+      "label": "Contratación · CONTRATACIÓN, Aprobación del expediente administrativo de contratación para el suministro, retirada e instalación del nuevo pavimento de césped artificial del estadio de fútbol Roberto Gil de Riba-roja de Túria, en régimen de arrendamiento, con opción de compra, por procedimiento abierto mejor relación calidad-precio, varios criterios de adjudicación, con condiciones especiales de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 y ODS 13, contrato sujeto a regulación armonizada, siendo su tramitación anticipada",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:3",
+      "label": "Hacienda · TESORERÍA, Operación de Tesorería 2026-2027",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:4",
+      "label": "Innovación · INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD).(Sin dictaminar)",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:5",
+      "label": "Urbanismo · URBANISMO, Propuesta al Pleno relativa a la solicitud de expropiación de la parcela R.C 9199608YJ0799N0001FA (Sin dictaminar)",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:6",
+      "label": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:7",
+      "label": "Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la revisión de la ubicación de los colegios electorales y la división de algunas mesas electorales",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:8",
+      "label": "Urgencia Moción",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:9",
+      "label": "Innovación · Urgencia INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD)",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:10",
+      "label": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la aprobación del Plan de Disposición de Fondos de la Tesorería del Ayuntamiento de Riba-roja de Túria ejercicio 2026 y siguientes",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:11",
+      "label": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la información trimestral correspondiente al Tercer Trimestre de 2026: Cálculo del Período Medio de Pago a proveedores e Informe trimestral de seguimiento de deuda comercial",
+      "date": "2026-12-14",
+      "keyword": ""
+    },
     {
       "kind": "promise",
       "refId": "ac-psoe-1cj9pd7",
       "label": "Transformación de la parcela de Pacadar en 50.000 m² de espacio público",
       "date": "2026-12-11",
       "keyword": ""
-    },
-    {
-      "kind": "promise",
-      "refId": "ac-psoe-10lmeys",
-      "label": "Nueva campaña de bonos de comercio local: 2.000 bonos de 50€ por 100€",
-      "date": "2026-12-04",
-      "keyword": ""
     }
   ],
   "covered": [],
   "stats": {
-    "plenoItemsUncovered": 0,
-    "promisesUncovered": 2,
-    "candidatesExamined": 2,
-    "tramitesExcluidos": 0,
-    "titularesConsiderados": 24
+    "plenoItemsUncovered": 10,
+    "promisesUncovered": 1,
+    "candidatesExamined": 11,
+    "tramitesExcluidos": 3,
+    "titularesConsiderados": 21
   },
   "builtFrom": {
-    "plenos-agendas.json": "97fea6f126f3",
+    "plenos-agendas.json": "0a8833da097a",
     "press-claims-verified.json": "a2be9390a90b",
-    "press.json": "6bf285eda5f4",
+    "press.json": "6dd2bdc3918a",
     "promises.json": "ce6e93a36cd9"
   }
 }

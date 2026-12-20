@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-18T10:55:54.212Z",
+  "generatedAt": "2026-12-20T10:28:59.361Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "description": "Ayuntamiento de Riba-roja de Túria — sesiones plenarias en regmeet.com (aytoribarroja); cada página individual publica el orden del día en la tabla #tableOrdenDia. El departamento se infiere del título del punto."
   },
   "stats": {
-    "plenosFetched": 64,
-    "agendaItemsTotal": 638,
-    "agendaItemsWithDepartment": 229,
-    "plenosWithRuegos": 42,
+    "plenosFetched": 65,
+    "agendaItemsTotal": 651,
+    "agendaItemsWithDepartment": 237,
+    "plenosWithRuegos": 43,
     "uniqueDepartments": 24,
-    "sessionsTotal": 64,
-    "sessionsWithAgenda": 64,
+    "sessionsTotal": 65,
+    "sessionsWithAgenda": 65,
     "refreshedThisRun": 6,
     "recoveredFromLive": 6,
-    "carriedForward": 58,
+    "carriedForward": 59,
     "recoveredFromArchive": 0,
     "archiveLookupsSkipped": 0,
     "sessionsNotAttempted": 0,
@@ -25,17 +25,17 @@
   "topDepartments": [
     {
       "department": "hacienda",
-      "count": 40,
+      "count": 43,
       "departmentSlug": "hacienda"
     },
     {
       "department": "contratacion",
-      "count": 35,
+      "count": 36,
       "departmentSlug": "contratacion"
     },
     {
       "department": "urbanismo",
-      "count": 25,
+      "count": 26,
       "departmentSlug": "urbanismo"
     },
     {
@@ -59,14 +59,14 @@
       "departmentSlug": "servicios-sociales"
     },
     {
+      "department": "medio-ambiente",
+      "count": 9,
+      "departmentSlug": "medio-ambiente"
+    },
+    {
       "department": "cultura",
       "count": 9,
       "departmentSlug": "cultura"
-    },
-    {
-      "department": "medio-ambiente",
-      "count": 8,
-      "departmentSlug": "medio-ambiente"
     },
     {
       "department": "educacion",
@@ -85,6 +85,128 @@
     }
   ],
   "plenos": [
+    {
+      "id": "t60my8",
+      "date": "2026-12-14",
+      "title": "Sesión de fecha 14 de diciembre de 2026",
+      "kind": "ordinario",
+      "link": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
+      "agenda": [
+        {
+          "number": 1,
+          "title": "Aprobación Acta Ordinaria anterior de fecha 2 de noviembre de 2026 y Acta Extraordinaria de fecha 1 de diciembre de 2026",
+          "section": "resolutiva",
+          "department": null,
+          "departmentSlug": null,
+          "expediente": null
+        },
+        {
+          "number": 2,
+          "title": "CONTRATACIÓN, Aprobación del expediente administrativo de contratación para el suministro, retirada e instalación del nuevo pavimento de césped artificial del estadio de fútbol Roberto Gil de Riba-roja de Túria, en régimen de arrendamiento, con opción de compra, por procedimiento abierto mejor relación calidad-precio, varios criterios de adjudicación, con condiciones especiales de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 y ODS 13, contrato sujeto a regulación armonizada, siendo su tramitación anticipada",
+          "section": "resolutiva",
+          "department": "Contratación",
+          "departmentSlug": "contratacion",
+          "expediente": "4447/2026/GEN"
+        },
+        {
+          "number": 3,
+          "title": "TESORERÍA, Operación de Tesorería 2026-2027",
+          "section": "resolutiva",
+          "department": "Hacienda",
+          "departmentSlug": "hacienda",
+          "expediente": "2515/2026/GEN"
+        },
+        {
+          "number": 4,
+          "title": "INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD).(Sin dictaminar)",
+          "section": "resolutiva",
+          "department": "Innovación",
+          "departmentSlug": "innovacion",
+          "expediente": "5453/2026/GEN"
+        },
+        {
+          "number": 5,
+          "title": "URBANISMO, Propuesta al Pleno relativa a la solicitud de expropiación de la parcela R.C 9199608YJ0799N0001FA (Sin dictaminar)",
+          "section": "resolutiva",
+          "department": "Urbanismo",
+          "departmentSlug": "urbanismo",
+          "expediente": "2637/2018/GEN"
+        },
+        {
+          "number": 6,
+          "title": "Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
+          "section": "resolutiva",
+          "department": "Medio ambiente",
+          "departmentSlug": "medio-ambiente",
+          "expediente": "24/2026/PGRU"
+        },
+        {
+          "number": 7,
+          "title": "Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la revisión de la ubicación de los colegios electorales y la división de algunas mesas electorales",
+          "section": "resolutiva",
+          "department": null,
+          "departmentSlug": null,
+          "expediente": "25/2026/PGRU"
+        },
+        {
+          "number": 8,
+          "title": "Urgencia Moción",
+          "section": "resolutiva",
+          "department": null,
+          "departmentSlug": null,
+          "expediente": null
+        },
+        {
+          "number": 9,
+          "title": "Urgencia INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD)",
+          "section": "resolutiva",
+          "department": "Innovación",
+          "departmentSlug": "innovacion",
+          "expediente": "5453/2026/GEN"
+        },
+        {
+          "number": 10,
+          "title": "TESORERÍA, Dación cuenta al Pleno de la aprobación del Plan de Disposición de Fondos de la Tesorería del Ayuntamiento de Riba-roja de Túria ejercicio 2026 y siguientes",
+          "section": "informativa",
+          "department": "Hacienda",
+          "departmentSlug": "hacienda",
+          "expediente": "3795/2026/GEN"
+        },
+        {
+          "number": 11,
+          "title": "TESORERÍA, Dación cuenta al Pleno de la información trimestral correspondiente al Tercer Trimestre de 2026: Cálculo del Período Medio de Pago a proveedores e Informe trimestral de seguimiento de deuda comercial",
+          "section": "informativa",
+          "department": "Hacienda",
+          "departmentSlug": "hacienda",
+          "expediente": "5104/2026/GEN"
+        },
+        {
+          "number": 12,
+          "title": "Dar cuenta de las Resoluciones de la número 3438/2026 a la 4152/2026",
+          "section": "informativa",
+          "department": null,
+          "departmentSlug": null,
+          "expediente": null
+        },
+        {
+          "number": 13,
+          "title": "Ruegos y preguntas",
+          "section": "ruegos",
+          "department": null,
+          "departmentSlug": null,
+          "expediente": null
+        }
+      ],
+      "agendaCount": 13,
+      "departments": [
+        "contratacion",
+        "hacienda",
+        "innovacion",
+        "urbanismo",
+        "medio-ambiente"
+      ],
+      "hasRuegos": true
+    },
     {
       "id": "51k7yx",
       "date": "2026-11-02",
@@ -6181,9 +6303,9 @@
     }
   ],
   "builtFrom": {
-    "officials.json": "bc50b72152ad",
+    "officials.json": "4bf378436a88",
     "pleno-votes.json": "c45bcc239e5a",
     "promises.json": "ce6e93a36cd9",
-    "quejas.json": "a58762a515fe"
+    "quejas.json": "585c4a66001e"
   }
 }

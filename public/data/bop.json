@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T10:47:15.857Z",
+  "generatedAt": "2026-12-20T10:22:37.428Z",
   "source": {
     "name": "Boletín Oficial de la Provincia de València",
     "home": "https://bop.dival.es/bop/",
@@ -7,7 +7,7 @@
   },
   "stats": {
     "total": 9,
-    "daysCovered": 21,
+    "daysCovered": 19,
     "daysRequested": 30,
     "fetchFailures": 0,
     "latestDate": "2026-12-16"

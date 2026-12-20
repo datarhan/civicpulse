@@ -2914,7 +2914,18 @@ interface Lote4Case {
    * removal can be shown to have been DATE-justified — without it, deleting
    * eight arbitrary rows would satisfy the corpus sweep just as well.
    */
-  postDated: Array<{ plenoDate: string; firstKnown: string; permalink: string }>
+  postDated: Array<{
+    plenoDate: string
+    firstKnown: string
+    permalink: string
+    /**
+     * Who the record was awarded to, as the batch read it — a class, never a
+     * name. Frozen because the live awardee string is not stable: the nightly
+     * of 2026-12-16 re-scraped one `empresa` row and upstream dropped its
+     * «, S.A.», which made a company read as a person. See the criterion-2 test.
+     */
+    awardee: 'persona' | 'empresa'
+  }>
   /** Fragments of the defect, which must be gone from title+summary. */
   drops: string[]
   /** Fragments the finding still stands on, which must be intact. */
@@ -2944,6 +2955,7 @@ const LOTE_4: Lote4Case[] = [
         plenoDate: '2026-05-11',
         firstKnown: '2026-06-11',
         permalink: `${PLACSP}2iTqILStUoT%2Fa9DgO%2BoYKQ%3D%3D`,
+        awardee: 'persona',
       },
     ],
     // Prose untouched: lote 1 already deleted the sentence that asserted a
@@ -2975,6 +2987,7 @@ const LOTE_4: Lote4Case[] = [
         plenoDate: '2026-01-19',
         firstKnown: '2026-04-20',
         permalink: `${PLACSP}czdZT44wsgAtm4eBPtV6eQ%3D%3D`,
+        awardee: 'persona',
       },
     ],
     drops: [],
@@ -3008,6 +3021,7 @@ const LOTE_4: Lote4Case[] = [
         plenoDate: '2026-01-19',
         firstKnown: '2026-04-22',
         permalink: `${PLACSP}56xTbbVhVpxxseVhcqrkhw%3D%3D`,
+        awardee: 'persona',
       },
     ],
     // 2026-09-21: la frase que este lote anclaba se retiró (bloque «148 → 150»).
@@ -3039,6 +3053,7 @@ const LOTE_4: Lote4Case[] = [
         plenoDate: '2025-12-01',
         firstKnown: '2026-04-22',
         permalink: `${PLACSP}56xTbbVhVpxxseVhcqrkhw%3D%3D`,
+        awardee: 'persona',
       },
     ],
     drops: [],
@@ -3063,6 +3078,7 @@ const LOTE_4: Lote4Case[] = [
         plenoDate: '2025-12-23',
         firstKnown: '2026-02-10',
         permalink: `${PLACSP}Fyy%2BTlMZfRsadbH3CysQuQ%3D%3D`,
+        awardee: 'empresa',
       },
     ],
     drops: [],
@@ -3093,11 +3109,13 @@ const LOTE_4: Lote4Case[] = [
         // última). Sigue diez meses después de la sesión; la retirada no cambia.
         firstKnown: '2026-07-10',
         permalink: `${PLACSP}G%2BmnRyGH352ExvMJXBMHHQ%3D%3D`,
+        awardee: 'empresa',
       },
       {
         plenoDate: '2025-09-08',
         firstKnown: '2026-02-11',
         permalink: `${PLACSP}E%2BOr0JaUVkecCF8sV%2BqtYA%3D%3D`,
+        awardee: 'empresa',
       },
     ],
     // The only prose in the batch. «Según el registro municipal, consta la
@@ -3138,6 +3156,7 @@ const LOTE_4: Lote4Case[] = [
         plenoDate: '2025-07-31',
         firstKnown: '2025-11-27',
         permalink: `${PLACSP}%2B4nob%2F1X3tzIGlsa0Wad%2Bw%3D%3D`,
+        awardee: 'empresa',
       },
     ],
     drops: [],
@@ -3340,11 +3359,24 @@ describe('published pleno findings — lote 4, the last post-dated cotejos', () 
       expect(assignees.length, `${permalink}: la fila no publica adjudicatario`).toBeGreaterThan(0)
       return assignees.every((a) => !CORPORATE.test(a))
     }
+    // The reason is checked against the class the batch froze, in both
+    // directions. `tenders.json` is then held to it only where it can speak:
+    // a corporate form in a `persona` row is a contradiction, but a missing
+    // one in an `empresa` row is not — the source drops suffixes on re-scrape
+    // («…, S.A.» → «… IBERICA», nightly of 2026-12-16), and absence of a form
+    // never proved a person. A row that turns corporate still reds here.
     for (const { entry, record } of removalsIssued) {
       expect(
         PARTICULAR.test(entry.reason),
-        `${entry.field}: el criterio 2 y el adjudicatario del expediente no concuerdan`,
-      ).toBe(awardedToAPerson(record.permalink))
+        `${entry.field}: el criterio 2 y el adjudicatario congelado no concuerdan`,
+      ).toBe(record.awardee === 'persona')
+      const livePerson = awardedToAPerson(record.permalink)
+      if (record.awardee === 'persona') {
+        expect(
+          livePerson,
+          `${entry.field}: tenders.json publica ahora una forma societaria para un adjudicatario «persona»`,
+        ).toBe(true)
+      }
     }
     // Both halves are non-empty, so neither direction is vacuous. The batch
     // split 4/4; the 2026-08-11 withdrawals took whole findings out of both
