@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-20T10:34:49.548Z",
+  "generatedAt": "2026-12-21T12:27:42.743Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
   "counts": {
-    "total": 20,
+    "total": 21,
     "byProposedStatus": {
-      "documentada": 15,
+      "documentada": 16,
       "en-progreso": 5
     },
     "llmEvidence": 0
@@ -54,7 +54,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -84,7 +84,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -127,7 +127,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -135,7 +135,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -143,7 +143,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -172,7 +172,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -204,7 +204,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -267,7 +267,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -325,11 +325,11 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYnVUX0Q1eWM5RUpzVHhjOFN1bXQtM2JFcWRBRFlaam5oWl9qOW5OUWItZnFYZmFxZkhDWndVQjduRjNmMkI3R3V3MEpXRHFhU2Z1dDFocXQxN19iQnkyVW8wZ1BfcHE5Ml9HSndidm12Q0I1cWd1N1ZQWkt4dElJODRpRENuNmRvTURKNlFUM21JaDNsMXhRb05nOW9ScE16ZFdrZ2JDOVJmTmNFdWwwU1VXeUJzUV9aY3hTZ3I0WXlxSGVtdnhCY0RDX0xmbkxRT1pxVGoxSjlHaUhuVzdJMldmNm8?oc=5",
+          "url": "https://www.ribarroja.es/es/noticia/llega-el-patinaje-sobre-hielo-a-riba-roja-para-dinamizar-el-comercio-y-el-ocio-esta-navidad",
           "date": "2026-12-02",
-          "quote": "Vuelve el patinaje sobre hielo a Riba-roja para dinamizar el comercio y el ocio esta Navidad",
+          "quote": "Llega el patinaje sobre hielo a Riba-roja para dinamizar el comercio y el ocio esta Navidad",
           "kind": "press",
-          "publisher": "Valencia Plaza",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
           "matchedKeywords": [
             "dinamizar",
             "comercio"
@@ -367,7 +367,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -444,7 +444,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -511,7 +511,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -559,17 +559,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
-          "date": "2026-12-20",
-          "quote": "El Plan Estratégico de Metrovalencia 2030-2050 planifica la construcción de nuevos tramos soterrados en 12 municipios del área metropolitana",
-          "kind": "press",
-          "publisher": "Comunica GVA",
-          "matchedKeywords": [
-            "nuevo",
-            "municipio"
-          ]
-        },
-        {
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmFBOURma2pjQXhiMWpFR0FMQnlKSUwtenlRS3ZObUNKZG5fc01jaFFGeWFBUmpKQ0F1dFlyNmFCREF6T19xT2dIQTByNjItdW5UTHNuNXZnYUJqTFhxZ2swME8zNUdmaG8zZnloTWhLZjdLUkdxdGdUalZSZ1AwTHRycWl6YlNJdzk1bUdPa1FwTnNfTUdLeHBWUHdrWUN1ZVA0Qk5CU1lNUTRyRHRKSUJ6Mm9jclplbGo40gHAAUFVX3lxTE9TNnV6RkxKTk90aHI3MUFkRlNUb0dGcG4yWVdhQmhCRllKVldraGc4alg5MGEzSnQ5Wl9NdlRqOFFSTGpVLVY3SGQ2clJ3bk10b0ktajBwRHN1NkljYVhXdXhmVndRUExtOVU0dWdRV2Q1X2tuWnVnVFVvMzF3c2Q2WkJUT3AydTlsYTdaMUFBMHJsNkVXaG1kVkpjenJXTTdhS3J4b0JvTEw4dnMzZDBRNHVKZE4yb05PT0tNdmRDQQ?oc=5",
           "date": "2026-12-15",
           "quote": "Riba-roja reclama que el metro llegue al caso urbano tras 20 años de promesas: \"Esperamos que se cumpla de una vez por todas\"",
@@ -592,7 +581,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -677,7 +666,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -757,7 +746,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -793,7 +782,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -847,7 +836,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -869,7 +858,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -892,7 +881,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -934,7 +923,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -952,18 +941,6 @@
             "zona",
             "metro",
             "cuadrado"
-          ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
-          "date": "2026-12-20",
-          "quote": "El Plan Estratégico de Metrovalencia 2030-2050 planifica la construcción de nuevos tramos soterrados en 12 municipios del área metropolitana",
-          "kind": "press",
-          "publisher": "Comunica GVA",
-          "matchedKeywords": [
-            "plan",
-            "municipio",
-            "nuevo"
           ]
         },
         {
@@ -1003,6 +980,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR3Y0bjV0bTRoTkNxZUY4RXE2ZFpXXzZnQmVBWkdTbWFZc0tpcGxJMGRULUpzd0NENkxCRFZkbDliVmNZUWpjNWF4S2ZVblJ0Q0kwS1BfSjAyTkRVcXV3Z0xHSXdHZUJoalpQZGZ0QldDNlNNWXFvTW82Mmc0TS1OcjlkSmtsSVYyaDc2dHVnZ0swRVBxVjRpbWlXZWVLRjdGSVRkUldQY1VfZGRqWGcyN3dlbTRQZXpJV0dlbTFGVlYwMDFHSzhjdUk3cXYyR19SLTRfZTJMY1poWDJOSUJsd290a2FUMGZiQmE0ZTA5Z1VnZw?oc=5",
+          "date": "2026-12-15",
+          "quote": "La Generalitat recupera su compromiso con Riba-roja para llevar el metro hasta el centro del municipio",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "metro",
+            "municipio"
+          ]
+        },
+        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Urbanismo · URBANISMO, Propuesta al Pleno relativa a la solicitud de expropiación de la parcela R.C 9199608YJ0799N0001FA (Sin dictaminar)",
@@ -1014,7 +1002,32 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-20T10:34:49.417Z"
+      "generatedAt": "2026-12-21T12:27:42.619Z"
+    },
+    {
+      "promiseId": "ac-psoe-g9e6hl",
+      "proposedStatus": "documentada",
+      "confidence": 0.4,
+      "reasoning": [
+        {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-asigna-una-partida-de-10.000-euros-a-entidades-vecinales-para-la-promoci%C3%B3n-de-las-actividades-sociales-y-culturales-y-el-fomento-de-la-participaci%C3%B3n-asociativa",
+          "date": "2026-12-15",
+          "quote": "Riba-roja de Túria asigna una partida de 10.000 euros a entidades vecinales para la promoción de las actividades sociales y culturales y el fomento de la participación asociativa",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "euro",
+            "vecinal",
+            "actividad",
+            "participacion",
+            "asociativa",
+            "partida",
+            "entidad"
+          ]
+        }
+      ],
+      "requiresHumanApproval": true,
+      "generatedAt": "2026-12-21T12:27:42.619Z"
     }
   ],
   "llmEvidence": [],

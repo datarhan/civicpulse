@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:29:30.650Z",
+  "generatedAt": "2026-12-21T12:21:25.111Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
@@ -8,16 +8,662 @@
   "stats": {
     "total": 44,
     "openTotal": 44,
-    "inRibaRoja": 32,
-    "closingSoon": 16,
+    "inRibaRoja": 31,
+    "closingSoon": 6,
     "withDetail": 44,
     "byMonth": {
-      "2026-12": 11,
-      "2026-11": 17,
-      "2026-10": 16
+      "2026-12": 18,
+      "2026-11": 16,
+      "2026-10": 10
     }
   },
   "items": [
+    {
+      "id": "2558",
+      "fo": 2558,
+      "codigo": "2026/00258",
+      "titulo": "Conductor/a de camión con discapacidad para rutas en la provincia de valencia",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2558",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00258"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Conductor/a de camión con discapacidad para rutas en la provincia de valencia"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Incorporación inmediata. Imprescindible estar en posesión del certificado de discapacidad"
+          },
+          {
+            "label": "Porcentaje de discapacidad",
+            "value": "Igual o superior a 33%"
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "TRANSPORTE Y ALMACENAMIENTO"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO EVENTUAL POR CIRCUNSTANCIAS DE LA PRODUCCION"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "4"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Horario",
+            "value": "De lunes a viernes"
+          },
+          {
+            "label": "Salario",
+            "value": "1750€ brutos en 12 pagas"
+          },
+          {
+            "label": "Funciones",
+            "value": "Tener el CAP, el TAC y el saldo de puntos en el permiso de conducir en vigor"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO EVENTUAL POR CIRCUNSTANCIAS DE LA PRODUCCION",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "4",
+        "observaciones": "Incorporación inmediata. Imprescindible estar en posesión del certificado de discapacidad",
+        "municipio": "Riba-roja de Túria",
+        "provincia": "Valencia",
+        "cp": "46190",
+        "jornada": "Completa",
+        "horario": "De lunes a viernes",
+        "salario": "1750€ brutos en 12 pagas",
+        "funciones": "Tener el CAP, el TAC y el saldo de puntos en el permiso de conducir en vigor",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2533",
+      "fo": 2533,
+      "codigo": "2026/00232",
+      "titulo": "Operario/a de camión CIS",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "Zona Valencia: Montroi, Alfafar, Riba-roja, La Pobla, Almenara, C.C. Herón, Manuel, Bétera Valencia (Valencia)",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2533",
+      "inRibaRoja": false,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00232"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Operario/a de camión CIS"
+          },
+          {
+            "label": "Observaciones",
+            "value": "SE VALORARÁ POSITIVAMENTE"
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "SUMINISTRO DE AGUA, ACTIVIDADES DE SANEAMIENTO, GESTIÓN DE RESIDUOS Y DESCONTAMINACIÓN"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "2"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "OFICIAL DE 2ª"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Zona Valencia: Montroi, Alfafar, Riba-roja, La Pobla, Almenara, C.C. Herón, Manuel, Bétera, Municipio: Valencia, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa Turnos: Turno rotativo, Festivos"
+          },
+          {
+            "label": "Horario",
+            "value": "Turnos de: 6:00 a 14:00h, de 14:00 a 22:00 y de 22:00 a 06:00"
+          },
+          {
+            "label": "Salario",
+            "value": "22.000€ salario fijo + variables que se puedan generar."
+          },
+          {
+            "label": "Funciones",
+            "value": "Conducción y manejo del camión CIS. Revisión diaria del vehículo. Asistir al oficial o encargado en todas las tareas que requiera. Cargar y descargar materiales y equipos del vehículo. Realizar cualquier tarea auxiliar necesaria para el buen desarrollo del trabajo. Obligado cumplimiento de las medidas de seguridad y salud establecidas. Colocar y retirar vallas, conos y señales de seguridad. Controlar el tráfico peatonal y vehicular en la zona de trabajo. Mantener el perímetro de seguridad durante los trabajos. Limpiar manualmente con palas, rastrillos y herramientas básicas. Mantener en orden las herramientas y equipo."
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          },
+          {
+            "label": "Habilidades",
+            "value": "Manejo de equipos de limpieza de tuberías. Manejo de herramientas digitales. Conocimiento de materiales de construcción (hormigón, gres, PVC, PEAD). Habilidades: Proactividad y enfoque en la seguridad. Disponibilidad para turnos nocturnos o trabajar en situaciones de emergencia. SE VALORARÁ POSITIVAMENTE: Curso de espacios confinados actualizado. Curso de señalización y corte de tráfico Nociones básicas sobre redes de saneamiento Conocimiento de herramientas y equipos de limpieza Manejo básico de equipos de hidropresión."
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "numPuestos": "2",
+        "categoria": "OFICIAL DE 2ª",
+        "observaciones": "SE VALORARÁ POSITIVAMENTE",
+        "jornada": "Completa Turnos: Turno rotativo, Festivos",
+        "horario": "Turnos de: 6:00 a 14:00h, de 14:00 a 22:00 y de 22:00 a 06:00",
+        "salario": "22.000€ salario fijo + variables que se puedan generar.",
+        "funciones": "Conducción y manejo del camión CIS. Revisión diaria del vehículo. Asistir al oficial o encargado en todas las tareas que requiera. Cargar y descargar materiales y equipos del vehículo. Realizar cualquier tarea auxiliar necesaria para el buen desarrollo del trabajo. Obligado cumplimiento de las medidas de seguridad y salud establecidas. Colocar y retirar vallas, conos y señales de seguridad. Controlar el tráfico peatonal y vehicular en la zona de trabajo. Mantener el perímetro de seguridad durante los trabajos. Limpiar manualmente con palas, rastrillos y herramientas básicas. Mantener en orden las herramientas y equipo.",
+        "vehiculo": "Sí",
+        "ocupaciones": [
+          {
+            "nombre": "CONDUCTORES DE CAMIÓN, EN GENERAL",
+            "experiencia": "1 Años"
+          }
+        ]
+      }
+    },
+    {
+      "id": "2468",
+      "fo": 2468,
+      "codigo": "2026/00168",
+      "titulo": "Enfermera/o",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "L'Eliana Eliana (l') (Valencia)",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2468",
+      "inRibaRoja": false,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00168"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Enfermera/o"
+          },
+          {
+            "label": "Observaciones",
+            "value": "No es necesaria experiencia ni vehículo ya que el metro \"parada l'Eliana\" está justo en la puerta de la residencia. Inicio 01/07/2026. Turnos de 12 horas."
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "De 1 a 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "L'Eliana, Municipio: Eliana (l'), Provincia: Valencia, CP: 46185"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Horario",
+            "value": "Turnos de 12 horas. 40 horas semanales"
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio"
+          }
+        ],
+        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
+        "duracion": "De 1 a 6 meses",
+        "numPuestos": "1",
+        "observaciones": "No es necesaria experiencia ni vehículo ya que el metro \"parada l'Eliana\" está justo en la puerta de la residencia. Inicio 01/07/2026. Turnos de 12 horas.",
+        "municipio": "Eliana (l')",
+        "provincia": "Valencia",
+        "cp": "46185",
+        "jornada": "Completa",
+        "horario": "Turnos de 12 horas. 40 horas semanales",
+        "salario": "Según convenio",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2464",
+      "fo": 2464,
+      "codigo": "2026/00165",
+      "titulo": "Peón de albañilería",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "Valencia y pueblos de alrededores Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2464",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00165"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Peón de albañilería"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Se necesita peon con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después"
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "CONSTRUCCIÓN"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "INDIFERENTE"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "De 1 a 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "PEONES"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Valencia y pueblos de alrededores, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Horario",
+            "value": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso."
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio"
+          },
+          {
+            "label": "Funciones",
+            "value": "Peon de albañilería"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "INDIFERENTE",
+        "duracion": "De 1 a 6 meses",
+        "numPuestos": "1",
+        "categoria": "PEONES",
+        "observaciones": "Se necesita peon con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después",
+        "municipio": "Riba-roja de Túria",
+        "provincia": "Valencia",
+        "cp": "46190",
+        "jornada": "Completa",
+        "horario": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso.",
+        "salario": "Según convenio",
+        "funciones": "Peon de albañilería",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2462",
+      "fo": 2462,
+      "codigo": "2026/00163",
+      "titulo": "Oficial albañil",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "Principalmente Valencia y Riba-roja y alrederdedores Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2462",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00163"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Oficial albañil"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Empresa consolidada, buscamos gente con motivación y ganas de avanzar y aprender. 14 pagas mas posibilidades de incentivos según trabajo realizado. Todo según convenio"
+          },
+          {
+            "label": "Sector CNAE",
+            "value": "CONSTRUCCIÓN"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "OFICIAL DE 1ª"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Principalmente Valencia y Riba-roja y alrederdedores, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Horario",
+            "value": "De lunes a viernes de 8h a 17h"
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio más incentivos y pagas"
+          },
+          {
+            "label": "Funciones",
+            "value": "Trabajo de tabiqueria, maestreado, revestimientos, escayola, toda la albañilería en general. Trabajos en zaguanes, viviendas y facahdas principalmente"
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "1",
+        "categoria": "OFICIAL DE 1ª",
+        "observaciones": "Empresa consolidada, buscamos gente con motivación y ganas de avanzar y aprender. 14 pagas mas posibilidades de incentivos según trabajo realizado. Todo según convenio",
+        "municipio": "Riba-roja de Túria",
+        "provincia": "Valencia",
+        "cp": "46190",
+        "jornada": "Completa",
+        "horario": "De lunes a viernes de 8h a 17h",
+        "salario": "Según convenio más incentivos y pagas",
+        "funciones": "Trabajo de tabiqueria, maestreado, revestimientos, escayola, toda la albañilería en general. Trabajos en zaguanes, viviendas y facahdas principalmente",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2443",
+      "fo": 2443,
+      "codigo": "2026/00146",
+      "titulo": "Soldador TIG",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2443",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00146"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Soldador TIG"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Requiere : Experiencia mínima 1 año en soldadura TIG Vehículo propio PRL para instalaciones, reparaciones, montajes, estructuras metálicas, cerrajería y carpintería metálica"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "3"
+          },
+          {
+            "label": "Categoría profesional",
+            "value": "PEONES"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "INTENSIVA L/V"
+          },
+          {
+            "label": "Horario",
+            "value": "7:00-15:30H"
+          },
+          {
+            "label": "Salario",
+            "value": "22859.28 BRUTO ANUAL"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "3",
+        "categoria": "PEONES",
+        "observaciones": "Requiere : Experiencia mínima 1 año en soldadura TIG Vehículo propio PRL para instalaciones, reparaciones, montajes, estructuras metálicas, cerrajería y carpintería metálica",
+        "municipio": "Riba-roja de Túria",
+        "provincia": "Valencia",
+        "cp": "46190",
+        "jornada": "Completa",
+        "horario": "7:00-15:30H",
+        "salario": "22859.28 BRUTO ANUAL",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2428",
+      "fo": 2428,
+      "codigo": "2026/00130",
+      "titulo": "Mozo/a de almacén con discapacidad",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2428",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00130"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Mozo/a de almacén con discapacidad"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Requisitos : Experiencia mínima: al menos 1 año Disponer de vehículo propio Experiencia previa (valorable)"
+          },
+          {
+            "label": "Porcentaje de discapacidad",
+            "value": "Igual o superior a 33%"
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa Turnos: Turno noche"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "Contrato inicial temporal prorrogable hasta indefinido"
+          },
+          {
+            "label": "Horario",
+            "value": "De martes a sábado de noches. De 24:00 a 08:00 horas."
+          },
+          {
+            "label": "Salario",
+            "value": "25.000 € brutos"
+          },
+          {
+            "label": "Funciones",
+            "value": "- Despaletizar - Ubicación de la mercancía - Utilización de PDA - Mantenimiento de la limpieza del lugar"
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          }
+        ],
+        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "1",
+        "observaciones": "Requisitos : Experiencia mínima: al menos 1 año Disponer de vehículo propio Experiencia previa (valorable)",
+        "jornada": "Completa Turnos: Turno noche",
+        "horario": "De martes a sábado de noches. De 24:00 a 08:00 horas.",
+        "salario": "25.000 € brutos",
+        "funciones": "- Despaletizar - Ubicación de la mercancía - Utilización de PDA - Mantenimiento de la limpieza del lugar",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
+    {
+      "id": "2335",
+      "fo": 2335,
+      "codigo": "2026/00037",
+      "titulo": "Educador/a comedor escolar",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-02-21",
+      "location": "Paterna (Valencia)",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2335",
+      "inRibaRoja": false,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2026/00037"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Educador/a comedor escolar"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Requisitos: - Experiencia mínima necesaria 6 meses. - MAT o titulaciones relacionadas con el ámbito educativo. - Estar en posesión del certificado de negación de delitos de naturaleza sexual actualizado."
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "De 1 a 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Paterna, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Parcial"
+          },
+          {
+            "label": "Horario",
+            "value": "De 12:30 a 15:30 horas"
+          },
+          {
+            "label": "Salario",
+            "value": "Según convenio"
+          },
+          {
+            "label": "Funciones",
+            "value": "- Gestión de grupos escolares durante el horario de comedor. - Servir y retirar mesas. - Educación en bueno ámbitos alimenticios e higiene. - Control y seguimiento de patio."
+          }
+        ],
+        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
+        "duracion": "De 1 a 6 meses",
+        "numPuestos": "1",
+        "observaciones": "Requisitos: - Experiencia mínima necesaria 6 meses. - MAT o titulaciones relacionadas con el ámbito educativo. - Estar en posesión del certificado de negación de delitos de naturaleza sexual actualizado.",
+        "jornada": "Parcial",
+        "horario": "De 12:30 a 15:30 horas",
+        "salario": "Según convenio",
+        "funciones": "- Gestión de grupos escolares durante el horario de comedor. - Servir y retirar mesas. - Educación en bueno ámbitos alimenticios e higiene. - Control y seguimiento de patio.",
+        "ocupaciones": []
+      }
+    },
     {
       "id": "2589",
       "fo": 2589,
@@ -831,80 +1477,6 @@
       }
     },
     {
-      "id": "2586",
-      "fo": 2586,
-      "codigo": "2026/00277",
-      "titulo": "Limpieza mantenimientos farmacia/óptica",
-      "publishedAt": "2026-12-01",
-      "deadline": "2027-02-01",
-      "location": "SAN ANTONIO PRINCIPALMENTE, Y LLIRIA Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2586",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00277"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Limpieza mantenimientos farmacia/óptica"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO A TIEMPO PARCIAL"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "SAN ANTONIO PRINCIPALMENTE, Y LLIRIA, Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Indiferente"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "3 servicios juntos en la misma calle"
-          },
-          {
-            "label": "Horario",
-            "value": "Lunes 10:00 a 13:30 y 17:00 a 19:30 + una comunidad sin horario 2h + martes y viernes 08:00 a 14:00 + jueves 10:00 a 13:30 y 17 a 19:30"
-          },
-          {
-            "label": "Salario",
-            "value": "934.83€ BRUTOS"
-          },
-          {
-            "label": "Funciones",
-            "value": "Se requiere vehículo para desplazamiento, limpieza en farmacias y ópticas, mantenimiento del lugar, y limpieza de mantenimiento en comunidad de propietarios."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO A TIEMPO PARCIAL",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "1",
-        "jornada": "Indiferente",
-        "horario": "Lunes 10:00 a 13:30 y 17:00 a 19:30 + una comunidad sin horario 2h + martes y viernes 08:00 a 14:00 + jueves 10:00 a 13:30 y 17 a 19:30",
-        "salario": "934.83€ BRUTOS",
-        "funciones": "Se requiere vehículo para desplazamiento, limpieza en farmacias y ópticas, mantenimiento del lugar, y limpieza de mantenimiento en comunidad de propietarios.",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
       "id": "2580",
       "fo": 2580,
       "codigo": "2026/00276",
@@ -1456,81 +2028,6 @@
         "horario": "Mañana , tarde y noche",
         "salario": "Según convenio + Complementos",
         "funciones": "Detección y subsanación de incidencias y daños en la carretera, atención a accidentes, señalización en carretera , borrado de pintadas, retirada de obstáculos, limpieza y reposición de balizamiento, reparación de baches , limpieza de drenajes , retirada desprendimientos, etc...",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2571",
-      "fo": 2571,
-      "codigo": "2026/00270",
-      "titulo": "Operario/a de almacén",
-      "publishedAt": "2026-11-17",
-      "deadline": "2027-01-17",
-      "location": "Área Industrial Riba-roja Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2571",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00270"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Operario/a de almacén"
-          },
-          {
-            "label": "Observaciones",
-            "value": "REQUISITOS IMPRESCINDIBLES : Vehículo para acceder al puesto de trabajo Carnet de Carretillero Experiencia mínima de 6 meses en el puesto No se tendrán en cuenta candidaturas que no cumplan estos requisitos"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "PRUEBA + INDEFINIDO"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Área Industrial Riba-roja, Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Horario",
-            "value": "Lunes a Jueves de 8.00-13.30 y de 15.00 - 17.15 Viernes de 7.00-14.15"
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "- Manejo de carretilla - Empaquetado - Atención a Agencias"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "PRUEBA + INDEFINIDO",
-        "numPuestos": "1",
-        "observaciones": "REQUISITOS IMPRESCINDIBLES : Vehículo para acceder al puesto de trabajo Carnet de Carretillero Experiencia mínima de 6 meses en el puesto No se tendrán en cuenta candidaturas que no cumplan estos requisitos",
-        "jornada": "Completa",
-        "horario": "Lunes a Jueves de 8.00-13.30 y de 15.00 - 17.15 Viernes de 7.00-14.15",
-        "salario": "Según convenio",
-        "funciones": "- Manejo de carretilla - Empaquetado - Atención a Agencias",
         "vehiculo": "Sí",
         "ocupaciones": []
       }
@@ -2296,92 +2793,6 @@
       }
     },
     {
-      "id": "2558",
-      "fo": 2558,
-      "codigo": "2026/00258",
-      "titulo": "Conductor/a de camión con discapacidad para rutas en la provincia de valencia",
-      "publishedAt": "2026-10-30",
-      "deadline": "2026-12-30",
-      "location": "Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2558",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00258"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Conductor/a de camión con discapacidad para rutas en la provincia de valencia"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Incorporación inmediata. Imprescindible estar en posesión del certificado de discapacidad"
-          },
-          {
-            "label": "Porcentaje de discapacidad",
-            "value": "Igual o superior a 33%"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "TRANSPORTE Y ALMACENAMIENTO"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO EVENTUAL POR CIRCUNSTANCIAS DE LA PRODUCCION"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "4"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Horario",
-            "value": "De lunes a viernes"
-          },
-          {
-            "label": "Salario",
-            "value": "1750€ brutos en 12 pagas"
-          },
-          {
-            "label": "Funciones",
-            "value": "Tener el CAP, el TAC y el saldo de puntos en el permiso de conducir en vigor"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO EVENTUAL POR CIRCUNSTANCIAS DE LA PRODUCCION",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "4",
-        "observaciones": "Incorporación inmediata. Imprescindible estar en posesión del certificado de discapacidad",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "De lunes a viernes",
-        "salario": "1750€ brutos en 12 pagas",
-        "funciones": "Tener el CAP, el TAC y el saldo de puntos en el permiso de conducir en vigor",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
       "id": "2557",
       "fo": 2557,
       "codigo": "2026/00257",
@@ -2562,176 +2973,6 @@
             "experiencia": "1 Años"
           }
         ]
-      }
-    },
-    {
-      "id": "2533",
-      "fo": 2533,
-      "codigo": "2026/00232",
-      "titulo": "Operario/a de camión CIS",
-      "publishedAt": "2026-10-30",
-      "deadline": "2026-12-30",
-      "location": "Zona Valencia: Montroi, Alfafar, Riba-roja, La Pobla, Almenara, C.C. Herón, Manuel, Bétera Valencia (Valencia)",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2533",
-      "inRibaRoja": false,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00232"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Operario/a de camión CIS"
-          },
-          {
-            "label": "Observaciones",
-            "value": "SE VALORARÁ POSITIVAMENTE"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "SUMINISTRO DE AGUA, ACTIVIDADES DE SANEAMIENTO, GESTIÓN DE RESIDUOS Y DESCONTAMINACIÓN"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "2"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "OFICIAL DE 2ª"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Zona Valencia: Montroi, Alfafar, Riba-roja, La Pobla, Almenara, C.C. Herón, Manuel, Bétera, Municipio: Valencia, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno rotativo, Festivos"
-          },
-          {
-            "label": "Horario",
-            "value": "Turnos de: 6:00 a 14:00h, de 14:00 a 22:00 y de 22:00 a 06:00"
-          },
-          {
-            "label": "Salario",
-            "value": "22.000€ salario fijo + variables que se puedan generar."
-          },
-          {
-            "label": "Funciones",
-            "value": "Conducción y manejo del camión CIS. Revisión diaria del vehículo. Asistir al oficial o encargado en todas las tareas que requiera. Cargar y descargar materiales y equipos del vehículo. Realizar cualquier tarea auxiliar necesaria para el buen desarrollo del trabajo. Obligado cumplimiento de las medidas de seguridad y salud establecidas. Colocar y retirar vallas, conos y señales de seguridad. Controlar el tráfico peatonal y vehicular en la zona de trabajo. Mantener el perímetro de seguridad durante los trabajos. Limpiar manualmente con palas, rastrillos y herramientas básicas. Mantener en orden las herramientas y equipo."
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          },
-          {
-            "label": "Habilidades",
-            "value": "Manejo de equipos de limpieza de tuberías. Manejo de herramientas digitales. Conocimiento de materiales de construcción (hormigón, gres, PVC, PEAD). Habilidades: Proactividad y enfoque en la seguridad. Disponibilidad para turnos nocturnos o trabajar en situaciones de emergencia. SE VALORARÁ POSITIVAMENTE: Curso de espacios confinados actualizado. Curso de señalización y corte de tráfico Nociones básicas sobre redes de saneamiento Conocimiento de herramientas y equipos de limpieza Manejo básico de equipos de hidropresión."
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "numPuestos": "2",
-        "categoria": "OFICIAL DE 2ª",
-        "observaciones": "SE VALORARÁ POSITIVAMENTE",
-        "jornada": "Completa Turnos: Turno rotativo, Festivos",
-        "horario": "Turnos de: 6:00 a 14:00h, de 14:00 a 22:00 y de 22:00 a 06:00",
-        "salario": "22.000€ salario fijo + variables que se puedan generar.",
-        "funciones": "Conducción y manejo del camión CIS. Revisión diaria del vehículo. Asistir al oficial o encargado en todas las tareas que requiera. Cargar y descargar materiales y equipos del vehículo. Realizar cualquier tarea auxiliar necesaria para el buen desarrollo del trabajo. Obligado cumplimiento de las medidas de seguridad y salud establecidas. Colocar y retirar vallas, conos y señales de seguridad. Controlar el tráfico peatonal y vehicular en la zona de trabajo. Mantener el perímetro de seguridad durante los trabajos. Limpiar manualmente con palas, rastrillos y herramientas básicas. Mantener en orden las herramientas y equipo.",
-        "vehiculo": "Sí",
-        "ocupaciones": [
-          {
-            "nombre": "CONDUCTORES DE CAMIÓN, EN GENERAL",
-            "experiencia": "1 Años"
-          }
-        ]
-      }
-    },
-    {
-      "id": "2443",
-      "fo": 2443,
-      "codigo": "2026/00146",
-      "titulo": "Soldador TIG",
-      "publishedAt": "2026-10-30",
-      "deadline": "2026-12-30",
-      "location": "Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2443",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00146"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Soldador TIG"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Requiere : Experiencia mínima 1 año en soldadura TIG Vehículo propio PRL para instalaciones, reparaciones, montajes, estructuras metálicas, cerrajería y carpintería metálica"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "3"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "PEONES"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "INTENSIVA L/V"
-          },
-          {
-            "label": "Horario",
-            "value": "7:00-15:30H"
-          },
-          {
-            "label": "Salario",
-            "value": "22859.28 BRUTO ANUAL"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "3",
-        "categoria": "PEONES",
-        "observaciones": "Requiere : Experiencia mínima 1 año en soldadura TIG Vehículo propio PRL para instalaciones, reparaciones, montajes, estructuras metálicas, cerrajería y carpintería metálica",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "7:00-15:30H",
-        "salario": "22859.28 BRUTO ANUAL",
-        "vehiculo": "Sí",
-        "ocupaciones": []
       }
     },
     {
@@ -3108,175 +3349,6 @@
       }
     },
     {
-      "id": "2464",
-      "fo": 2464,
-      "codigo": "2026/00165",
-      "titulo": "Peón de albañilería",
-      "publishedAt": "2026-10-21",
-      "deadline": "2026-12-21",
-      "location": "Valencia y pueblos de alrededores Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2464",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00165"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Peón de albañilería"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Se necesita peon con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "CONSTRUCCIÓN"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "INDIFERENTE"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "PEONES"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Valencia y pueblos de alrededores, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Horario",
-            "value": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso."
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "Peon de albañilería"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "INDIFERENTE",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "1",
-        "categoria": "PEONES",
-        "observaciones": "Se necesita peon con motivación para Septiembre. Sustitución por baja de paternidad, posibilidad de continuar después",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "De Lunes a viernes de 8:00 a 17:00 horas y una hora de descanso.",
-        "salario": "Según convenio",
-        "funciones": "Peon de albañilería",
-        "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2462",
-      "fo": 2462,
-      "codigo": "2026/00163",
-      "titulo": "Oficial albañil",
-      "publishedAt": "2026-10-21",
-      "deadline": "2026-12-21",
-      "location": "Principalmente Valencia y Riba-roja y alrederdedores Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2462",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00163"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Oficial albañil"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Empresa consolidada, buscamos gente con motivación y ganas de avanzar y aprender. 14 pagas mas posibilidades de incentivos según trabajo realizado. Todo según convenio"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "CONSTRUCCIÓN"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "OFICIAL DE 1ª"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Principalmente Valencia y Riba-roja y alrederdedores, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa"
-          },
-          {
-            "label": "Horario",
-            "value": "De lunes a viernes de 8h a 17h"
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio más incentivos y pagas"
-          },
-          {
-            "label": "Funciones",
-            "value": "Trabajo de tabiqueria, maestreado, revestimientos, escayola, toda la albañilería en general. Trabajos en zaguanes, viviendas y facahdas principalmente"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "1",
-        "categoria": "OFICIAL DE 1ª",
-        "observaciones": "Empresa consolidada, buscamos gente con motivación y ganas de avanzar y aprender. 14 pagas mas posibilidades de incentivos según trabajo realizado. Todo según convenio",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa",
-        "horario": "De lunes a viernes de 8h a 17h",
-        "salario": "Según convenio más incentivos y pagas",
-        "funciones": "Trabajo de tabiqueria, maestreado, revestimientos, escayola, toda la albañilería en general. Trabajos en zaguanes, viviendas y facahdas principalmente",
-        "ocupaciones": []
-      }
-    },
-    {
       "id": "2430",
       "fo": 2430,
       "codigo": "2026/00135",
@@ -3360,76 +3432,6 @@
         "salario": "1400 € brutos/mes 12 pagas",
         "funciones": "Carga de camiones y tareas de almacén.",
         "vehiculo": "Sí",
-        "ocupaciones": []
-      }
-    },
-    {
-      "id": "2335",
-      "fo": 2335,
-      "codigo": "2026/00037",
-      "titulo": "Educador/a comedor escolar",
-      "publishedAt": "2026-10-21",
-      "deadline": "2026-12-21",
-      "location": "Paterna (Valencia)",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2335",
-      "inRibaRoja": false,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00037"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Educador/a comedor escolar"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Requisitos: - Experiencia mínima necesaria 6 meses. - MAT o titulaciones relacionadas con el ámbito educativo. - Estar en posesión del certificado de negación de delitos de naturaleza sexual actualizado."
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Paterna, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Parcial"
-          },
-          {
-            "label": "Horario",
-            "value": "De 12:30 a 15:30 horas"
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "- Gestión de grupos escolares durante el horario de comedor. - Servir y retirar mesas. - Educación en bueno ámbitos alimenticios e higiene. - Control y seguimiento de patio."
-          }
-        ],
-        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "1",
-        "observaciones": "Requisitos: - Experiencia mínima necesaria 6 meses. - MAT o titulaciones relacionadas con el ámbito educativo. - Estar en posesión del certificado de negación de delitos de naturaleza sexual actualizado.",
-        "jornada": "Parcial",
-        "horario": "De 12:30 a 15:30 horas",
-        "salario": "Según convenio",
-        "funciones": "- Gestión de grupos escolares durante el horario de comedor. - Servir y retirar mesas. - Educación en bueno ámbitos alimenticios e higiene. - Control y seguimiento de patio.",
         "ocupaciones": []
       }
     },
