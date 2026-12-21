@@ -1,7 +1,14 @@
 {
-  "generatedAt": "2026-12-21T06:06:29.350Z",
+  "generatedAt": "2026-12-21T07:42:11.043Z",
   "windowDays": 14,
   "items": [
+    {
+      "kind": "promise",
+      "refId": "ac-psoe-g9e6hl",
+      "label": "Línea de subvenciones de 10.000 euros para asociaciones vecinales en actividades socioculturales y participación asociativa",
+      "date": "2026-12-15",
+      "keyword": ""
+    },
     {
       "kind": "pleno-item",
       "refId": "t60my8:2",
@@ -83,15 +90,15 @@
   "covered": [],
   "stats": {
     "plenoItemsUncovered": 10,
-    "promisesUncovered": 1,
-    "candidatesExamined": 11,
+    "promisesUncovered": 2,
+    "candidatesExamined": 12,
     "tramitesExcluidos": 3,
     "titularesConsiderados": 21
   },
   "builtFrom": {
-    "plenos-agendas.json": "25d760cff980",
+    "plenos-agendas.json": "4066ec724338",
     "press-claims-verified.json": "a2be9390a90b",
     "press.json": "6dd2bdc3918a",
-    "promises.json": "ce6e93a36cd9"
+    "promises.json": "fea8947324ef"
   }
 }
