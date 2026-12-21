@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-14T09:31:30.003Z",
+  "generatedAt": "2026-12-21T09:32:40.216Z",
   "source": {
     "description": "Press claims verified against municipal data",
     "contract": "src/scraper/press-verifier.ts"
   },
   "stats": {
-    "total": 273,
+    "total": 316,
     "byVerdict": {
       "verificado": 0,
       "parcial": 5,
       "contradicho": 0,
-      "sin-datos": 267,
+      "sin-datos": 310,
       "promesa-repetida": 1
     }
   },
@@ -10228,9 +10228,1576 @@
         "articleSourceHost": "ribarroja.es",
         "articleFingerprint": "1e9axag"
       }
+    },
+    {
+      "claim": {
+        "id": "hkkfo4-0-num",
+        "articleId": "hkkfo4",
+        "articleFingerprint": "1e3ee9w",
+        "articleSource": "Comunica GVA",
+        "articleSourceHost": "comunica.gva.es",
+        "articleUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
+        "articleDate": "2026-12-20T08:33:06.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "El Plan Estratégico de Metrovalencia 2030-2050 planifica la construcción de nuevos tramos soterrados en 12 municipios del área metropolitana",
+        "context": "Titular del artículo publicado por Comunica GVA (20/12/2026). No se dispone del cuerpo del artículo, solo del titular, por lo que no puede confirmarse si Riba-roja de Túria figura entre los 12 municipios citados.",
+        "topic": "movilidad",
+        "entities": {
+          "count": 12,
+          "countUnit": "municipios",
+          "referencedEntity": "Plan Estratégico de Metrovalencia 2030-2050"
+        },
+        "confidence": 0.5,
+        "reasoning": "La cifra de 12 municipios con nuevos tramos soterrados es un dato cuantificable y contrastable frente al documento oficial del plan, aunque solo se dispone del titular y no del cuerpo del artículo.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "hkkfo4-0-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
+        "articleSource": "Comunica GVA",
+        "articleSourceHost": "comunica.gva.es",
+        "articleFingerprint": "1e3ee9w"
+      }
+    },
+    {
+      "claim": {
+        "id": "sux48w-0-dat",
+        "articleId": "sux48w",
+        "articleFingerprint": "mriaz0",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleDate": "2026-12-17T17:08:15.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "L’alcalde de Riba-roja de Túria, Robert Raga ha visitat aquest matí el nou demostrador d’aigua regenerada situat en l’estació depuradora d’aigües residuals (EDAR) del sector 13 de Riba-roja de Túria.",
+        "context": "El nou demostrador està instal·lat en la planta del sector 13. L’alcalde de Riba-roja de Túria ha visitat aquest matí el nou demostrador d’aigua regenerada situat en l’EDAR del sector 13, acompanyat de representants de Veolia i AIDIMME.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "date": "2026-12-17",
+          "referencedEntity": "EDAR sector 13, Riba-roja de Túria"
+        },
+        "confidence": 0.8,
+        "reasoning": "Es una afirmació fàctica i verificable sobre la ubicació del demostrador i la visita institucional realitzada aquest matí.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "sux48w-0-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "mriaz0"
+      }
+    },
+    {
+      "claim": {
+        "id": "sux48w-1-dat",
+        "articleId": "sux48w",
+        "articleFingerprint": "mriaz0",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleDate": "2026-12-17T17:08:15.000Z",
+        "segmentIndex": 1,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "Aquesta iniciativa ha estat coordinada per l’institut tecnològic AIDIMME, desenvolupada en col·laboració amb Veolia i l’Ajuntament de Riba-roja del Túria",
+        "context": "...juntament amb tècnics encarregats del projecte. Aquesta iniciativa ha estat coordinada per l’institut tecnològic AIDIMME, desenvolupada en col·laboració amb Veolia i l’Ajuntament de Riba-roja del Túria i ha comptat amb el finançament de la Comissió Europea...",
+        "topic": "medio-ambiente",
+        "entities": {
+          "referencedEntity": "AIDIMME, Veolia, Ajuntament de Riba-roja de Túria"
+        },
+        "confidence": 0.75,
+        "reasoning": "Identifica les entitats coordinadores i col·laboradores del projecte, dada verificable contra la documentació oficial del programa.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "sux48w-1-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "mriaz0"
+      }
+    },
+    {
+      "claim": {
+        "id": "sux48w-2-dat",
+        "articleId": "sux48w",
+        "articleFingerprint": "mriaz0",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleDate": "2026-12-17T17:08:15.000Z",
+        "segmentIndex": 2,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "ha comptat amb el finançament de la Comissió Europea a través del programa Horizon Europe, en el marc de la Iniciativa de Ciutats i Regions Circulars",
+        "context": "...desenvolupada en col·laboració amb Veolia i l’Ajuntament de Riba-roja del Túria i ha comptat amb el finançament de la Comissió Europea a través del programa Horizon Europe, en el marc de la Iniciativa de Ciutats i Regions Circulars.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "referencedEntity": "Comissió Europea / Horizon Europe"
+        },
+        "confidence": 0.75,
+        "reasoning": "Afirmació verificable sobre la font de finançament europeu del projecte (programa Horizon Europe).",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "sux48w-2-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "mriaz0"
+      }
+    },
+    {
+      "claim": {
+        "id": "sux48w-3-dat",
+        "articleId": "sux48w",
+        "articleFingerprint": "mriaz0",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleDate": "2026-12-17T17:08:15.000Z",
+        "segmentIndex": 3,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "El projecte europeu Circsyst està alineat amb el ODS 9 que busca construir infraestructures resilients, promoure la industrialització sostenible i fomentar la innovació",
+        "context": "‘El projecte europeu Circsyst està alineat amb el ODS 9 que busca construir infraestructures resilients, promoure la industrialització sostenible i fomentar la innovació i aquesta iniciativa cerca demostrar com un polígon industrial pot cobrir gran part de les seues necessitats d’aigua...’, subratlla l’alcalde de Riba-roja de Túria.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "referencedEntity": "ODS 9 / projecte Circsyst"
+        },
+        "confidence": 0.65,
+        "reasoning": "Cita atribuïda a l'alcaldia que vincula el projecte amb l'ODS 9, contrastable amb la documentació oficial del programa europeu Horizon Europe.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "sux48w-3-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "mriaz0"
+      }
+    },
+    {
+      "claim": {
+        "id": "sux48w-4-num",
+        "articleId": "sux48w",
+        "articleFingerprint": "mriaz0",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleDate": "2026-12-17T17:08:15.000Z",
+        "segmentIndex": 4,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "La nova planta pilot que compta amb dos mòduls, un de desinfecció i un altre de tractament",
+        "context": "...optimitzar la gestió dels recursos hídrics. La nova planta pilot que compta amb dos mòduls, un de desinfecció i un altre de tractament, pretén la reutilització d’aigües residuals industrials, a través d’una unitat de filtració.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "count": 2,
+          "countUnit": "mòduls",
+          "referencedEntity": "planta pilot EDAR sector 13"
+        },
+        "confidence": 0.85,
+        "reasoning": "Afirmació numèrica concreta i verificable: la planta pilot compta amb dos mòduls (desinfecció i tractament).",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "sux48w-4-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88073-la-depuradora-de-riba-roja-produeix-aigues-regenerades-a-la-carta-per-a-us-industrial.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "mriaz0"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-0-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "19, 20, 23, 24 y 25 de diciembre De 10:30 a 14:00 h y de 17:00 a 20:00 h",
+        "context": "1. Horarios de apertura DÍAS HORARIO 19, 20, 23, 24 y 25 de diciembre De 10:30 a 14:00 h y de 17:00 a 20:00 h 21 y 22 de diciembre De 17:00 a 20:00 h LUGAR: Plaza Adolfo Suárez",
+        "topic": "cultura",
+        "entities": {
+          "count": 5,
+          "countUnit": "días",
+          "date": "19, 20, 23, 24 y 25 de diciembre de 2026",
+          "referencedEntity": "Pista de hielo - Plaza Adolfo Suárez"
+        },
+        "confidence": 0.9,
+        "reasoning": "Es un horario de apertura concreto y publicado que puede contrastarse con la programación real del evento.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-0-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-1-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 1,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "21 y 22 de diciembre De 17:00 a 20:00 h",
+        "context": "19, 20, 23, 24 y 25 de diciembre De 10:30 a 14:00 h y de 17:00 a 20:00 h 21 y 22 de diciembre De 17:00 a 20:00 h LUGAR: Plaza Adolfo Suárez",
+        "topic": "cultura",
+        "entities": {
+          "count": 2,
+          "countUnit": "días",
+          "date": "21 y 22 de diciembre de 2026",
+          "referencedEntity": "Pista de hielo - Plaza Adolfo Suárez"
+        },
+        "confidence": 0.9,
+        "reasoning": "Especifica un horario reducido para días concretos, verificable frente al calendario real del evento.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-1-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-2-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 2,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "LUGAR: Plaza Adolfo Suárez",
+        "context": "21 y 22 de diciembre De 17:00 a 20:00 h LUGAR: Plaza Adolfo Suárez",
+        "topic": "cultura",
+        "entities": {
+          "referencedEntity": "Plaza Adolfo Suárez"
+        },
+        "confidence": 0.9,
+        "reasoning": "Identifica la ubicación exacta del evento, comprobable in situ.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-2-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-3-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 3,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "El uso de la pista de hielo está permitido únicamente a partir de los 4 años.",
+        "context": "2. Requisitos de acceso y uso• Edad mínima: El uso de la pista de hielo está permitido únicamente a partir de los 4 años.",
+        "topic": "social",
+        "entities": {
+          "count": 4,
+          "countUnit": "años"
+        },
+        "confidence": 0.9,
+        "reasoning": "Establece un requisito de edad mínima verificable frente a la normativa de acceso publicada.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-3-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-4-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 4,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "De 4 a 7 años (inclusive): Los menores deben acudir acompañados de una persona adulta.",
+        "context": "El uso de la pista de hielo está permitido únicamente a partir de los 4 años.• De 4 a 7 años (inclusive): Los menores deben acudir acompañados de una persona adulta.",
+        "topic": "social",
+        "entities": {
+          "countUnit": "años"
+        },
+        "confidence": 0.85,
+        "reasoning": "Fija una condición de acompañamiento por rango de edad, contrastable con las normas de uso publicadas.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-4-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-5-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 5,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "A partir de 8 años: Pueden patinar de manera independiente.",
+        "context": "Pueden patinar utilizando un soporte de ayuda tipo «pingüino».• A partir de 8 años: Pueden patinar de manera independiente.",
+        "topic": "social",
+        "entities": {
+          "count": 8,
+          "countUnit": "años"
+        },
+        "confidence": 0.9,
+        "reasoning": "Define a partir de qué edad no se requiere acompañamiento, un dato verificable en la normativa del recinto.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-5-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-6-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 6,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "Reparto directo de un ticket por escolar.",
+        "context": "1. Entidades escolares del municipio. Reparto directo de un ticket por escolar.",
+        "topic": "social",
+        "entities": {
+          "count": 1,
+          "countUnit": "ticket por escolar",
+          "referencedEntity": "Entidades escolares del municipio"
+        },
+        "confidence": 0.85,
+        "reasoning": "Describe una vía de reparto concreta y cuantificada de entradas a través de los centros escolares.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-6-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-7-num",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 7,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "Reparto de 200 tickets al día, hasta agotar existencias.",
+        "context": "2. Evento «Papá Noel en las urbanizaciones». Reparto de 200 tickets al día, hasta agotar existencias. Se entregará un ticket por niño o niña. Fechas: 18, 19 y 20 de diciembre.",
+        "topic": "social",
+        "entities": {
+          "count": 200,
+          "countUnit": "tickets/día",
+          "referencedEntity": "Evento Papá Noel en las urbanizaciones"
+        },
+        "confidence": 0.9,
+        "reasoning": "Cifra concreta de tickets diarios distribuidos en un evento específico, verificable contra el reparto real.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-7-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-8-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 8,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "Fechas: 18, 19 y 20 de diciembre.",
+        "context": "Se entregará un ticket por niño o niña. Fechas: 18, 19 y 20 de diciembre.Puntos de recogida.",
+        "topic": "social",
+        "entities": {
+          "count": 3,
+          "countUnit": "días",
+          "date": "18, 19 y 20 de diciembre de 2026",
+          "referencedEntity": "Evento Papá Noel en las urbanizaciones"
+        },
+        "confidence": 0.9,
+        "reasoning": "Acota un periodo concreto de celebración del evento, contrastable con el calendario oficial.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-8-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-10-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 10,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "Sábado 19 de diciembre: de 11:00 a 14:00 h Domingo 20 de diciembre: de 17:00 a 19:00 h",
+        "context": "PUNTO DE RECOGIDA DÍAS Y HORARIOS Ayuntamiento Sábado 19 de diciembre: de 11:00 a 14:00 h Domingo 20 de diciembre: de 17:00 a 19:00 h Territori Jove 21, 22 y 23 de diciembre: de 17:00 a 19:00 h",
+        "topic": "social",
+        "entities": {
+          "date": "19 y 20 de diciembre de 2026",
+          "referencedEntity": "Ayuntamiento (punto de recogida)"
+        },
+        "confidence": 0.85,
+        "reasoning": "Especifica el horario del punto de recogida de tickets en el Ayuntamiento, verificable in situ.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-10-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-11-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 11,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "Territori Jove 21, 22 y 23 de diciembre: de 17:00 a 19:00 h",
+        "context": "Domingo 20 de diciembre: de 17:00 a 19:00 h Territori Jove 21, 22 y 23 de diciembre: de 17:00 a 19:00 h",
+        "topic": "social",
+        "entities": {
+          "date": "21, 22 y 23 de diciembre de 2026",
+          "referencedEntity": "Territori Jove"
+        },
+        "confidence": 0.85,
+        "reasoning": "Indica el horario de recogida de tickets en el punto Territori Jove, contrastable con el servicio real.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-11-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-12-num",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 12,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "Cada reserva corresponde a un turno de 15 minutos.",
+        "context": "5. ¡Recuerda! Condiciones de reserva y acceso• Cada reserva corresponde a un turno de 15 minutos.• El aforo máximo es de 35 personas por turno.",
+        "topic": "cultura",
+        "entities": {
+          "count": 15,
+          "countUnit": "minutos"
+        },
+        "confidence": 0.9,
+        "reasoning": "Define la duración exacta de cada turno de patinaje, un dato operativo verificable.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-12-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-13-num",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 13,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "El aforo máximo es de 35 personas por turno.",
+        "context": "Cada reserva corresponde a un turno de 15 minutos.• El aforo máximo es de 35 personas por turno.• Preséntate 10 minutos antes del inicio de tu turno.",
+        "topic": "cultura",
+        "entities": {
+          "count": 35,
+          "countUnit": "personas"
+        },
+        "confidence": 0.9,
+        "reasoning": "Fija un límite numérico de aforo por turno, contrastable con la capacidad real habilitada.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-13-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-14-num",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 14,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "Preséntate 10 minutos antes del inicio de tu turno.",
+        "context": "El aforo máximo es de 35 personas por turno.• Preséntate 10 minutos antes del inicio de tu turno.• Si pierdes tu turno o llegas tarde, no podrás recuperarlo ni acceder en otro horario.",
+        "topic": "cultura",
+        "entities": {
+          "count": 10,
+          "countUnit": "minutos"
+        },
+        "confidence": 0.85,
+        "reasoning": "Establece un margen de antelación requerido, un dato operativo comprobable en el control de acceso.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-14-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "10ldkt4-15-dat",
+        "articleId": "10ldkt4",
+        "articleFingerprint": "m97ncr",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleDate": "2026-12-17T13:03:06.000Z",
+        "segmentIndex": 15,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "Si pierdes tu turno o llegas tarde, no podrás recuperarlo ni acceder en otro horario.",
+        "context": "Preséntate 10 minutos antes del inicio de tu turno.• Si pierdes tu turno o llegas tarde, no podrás recuperarlo ni acceder en otro horario.• Los días y horarios disponibles dependerán de que no se haya agotado el aforo de los turnos anteriores.",
+        "topic": "social",
+        "entities": {},
+        "confidence": 0.8,
+        "reasoning": "Es una regla de acceso publicada sobre la pérdida del turno, contrastable con la aplicación real de la política.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "10ldkt4-15-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia%2C-aviso/pista-de-hielo-gratuita-riba-roja-de-t%C3%BAria",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "m97ncr"
+      }
+    },
+    {
+      "claim": {
+        "id": "19w2p08-0-dat",
+        "articleId": "19w2p08",
+        "articleFingerprint": "av0ayo",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleDate": "2026-12-17T12:34:13.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "El nuevo sistema de tratamiento instalado en la planta depuradora del sector 13 producirá aguas regeneradas ‘a la carta’ para reducir el consumo hídrico.",
+        "context": "Subtítulo del artículo: El nuevo sistema de tratamiento instalado en la planta depuradora del sector 13 producirá aguas regeneradas 'a la carta' para reducir el consumo hídrico.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "date": "2026-12-17",
+          "referencedEntity": "EDAR sector 13 de Riba-roja de Túria"
+        },
+        "confidence": 0.75,
+        "reasoning": "Afirma una capacidad técnica concreta del sistema instalado en la EDAR, verificable mediante inspección o datos técnicos de la depuradora.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "19w2p08-0-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "av0ayo"
+      }
+    },
+    {
+      "claim": {
+        "id": "19w2p08-1-dat",
+        "articleId": "19w2p08",
+        "articleFingerprint": "av0ayo",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleDate": "2026-12-17T12:34:13.000Z",
+        "segmentIndex": 1,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "ha contado con la financiación de la Comisión Europea a través del programa Horizon Europe, en el marco de la Iniciativa de Ciudades y Regiones Circulares",
+        "context": "Esta iniciativa ha estado coordinada por el instituto tecnológico AIDIMME, desarrollada en colaboración con Veolia y el Ayuntamiento de Riba-roja del Turia y ha contado con la financiación de la Comisión Europea a través del programa Horizon Europe, en el marco de la Iniciativa de Ciudades y Regiones Circulares.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "referencedEntity": "Comisión Europea - Horizon Europe (Iniciativa de Ciudades y Regiones Circulares)"
+        },
+        "confidence": 0.7,
+        "reasoning": "Señala una fuente concreta de financiación europea que puede contrastarse con los registros del programa Horizon Europe.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "19w2p08-1-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "av0ayo"
+      }
+    },
+    {
+      "claim": {
+        "id": "19w2p08-2-obr",
+        "articleId": "19w2p08",
+        "articleFingerprint": "av0ayo",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleDate": "2026-12-17T12:34:13.000Z",
+        "segmentIndex": 2,
+        "segmentKind": "body",
+        "type": "cita_obra",
+        "attributedSource": "municipal",
+        "verbatim": "El proyecto europeo Circsyst está alineado con el ODS 9 que busca construir infraestructuras resilientes, promover la industrialización sostenible y fomentar la innovación y esta iniciativa busca demostrar cómo un polígono industrial puede cubrir gran parte de sus necesidades de agua mediante la recuperación sostenible de sus propios efluentes",
+        "context": "'...', subraya el alcalde de Riba-roja de Túria, Robert Raga.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "referencedEntity": "Proyecto Circsyst / ODS 9"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cita textual atribuida a un representante municipal sobre el objetivo del proyecto Circsyst, contrastable con la documentación oficial del programa.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "19w2p08-2-obr",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders y tenders-ted que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "av0ayo"
+      }
+    },
+    {
+      "claim": {
+        "id": "19w2p08-3-num",
+        "articleId": "19w2p08",
+        "articleFingerprint": "av0ayo",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleDate": "2026-12-17T12:34:13.000Z",
+        "segmentIndex": 3,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "La nueva planta piloto que cuenta con dos módulos, uno de desinfección y otro de tratamiento",
+        "context": "La nueva planta piloto que cuenta con dos módulos, uno de desinfección y otro de tratamiento, pretende la reutilización de aguas residuales industriales, a través de una unidad de filtración.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "count": 2,
+          "countUnit": "módulos",
+          "referencedEntity": "planta piloto EDAR sector 13"
+        },
+        "confidence": 0.8,
+        "reasoning": "Afirma un número concreto y verificable de módulos que componen la planta piloto.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "19w2p08-3-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "av0ayo"
+      }
+    },
+    {
+      "claim": {
+        "id": "19w2p08-4-dat",
+        "articleId": "19w2p08",
+        "articleFingerprint": "av0ayo",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleDate": "2026-12-17T12:34:13.000Z",
+        "segmentIndex": 4,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "Esta iniciativa ha estado coordinada por el instituto tecnológico AIDIMME, desarrollada en colaboración con Veolia y el Ayuntamiento de Riba-roja del Turia",
+        "context": "Esta iniciativa ha estado coordinada por el instituto tecnológico AIDIMME, desarrollada en colaboración con Veolia y el Ayuntamiento de Riba-roja del Turia y ha contado con la financiación de la Comisión Europea.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "referencedEntity": "AIDIMME / Veolia / Ayuntamiento de Riba-roja de Túria"
+        },
+        "confidence": 0.75,
+        "reasoning": "Identifica las entidades responsables de coordinar y desarrollar el proyecto, un dato institucional verificable.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "19w2p08-4-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "av0ayo"
+      }
+    },
+    {
+      "claim": {
+        "id": "19w2p08-5-dat",
+        "articleId": "19w2p08",
+        "articleFingerprint": "av0ayo",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleDate": "2026-12-17T12:34:13.000Z",
+        "segmentIndex": 5,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "las empresas del parque industrial de Riba-roja podrán comunicar sus necesidades de agua regenerada, especificando los volúmenes requeridos y los parámetros de calidad necesarios",
+        "context": "A través de Simbylay, la plataforma de simbiosis industrial de AIDIMME, las empresas del parque industrial de Riba-roja podrán comunicar sus necesidades de agua regenerada, especificando los volúmenes requeridos y los parámetros de calidad necesarios para su actividad y sus procesos productivos.",
+        "topic": "medio-ambiente",
+        "entities": {
+          "referencedEntity": "Simbylay (plataforma de AIDIMME)"
+        },
+        "confidence": 0.65,
+        "reasoning": "Describe una funcionalidad operativa concreta de la plataforma Simbylay, contrastable con su documentación técnica.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "19w2p08-5-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/responsables-del-ayuntamiento-de-riba-roja-de-t%C3%BAria-y-de-veolia-visitan-las-instalaciones-del-nuevo-demostrador-de-agua-regenerada-para-uso-industrial",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "av0ayo"
+      }
+    },
+    {
+      "claim": {
+        "id": "4g1djg-0-num",
+        "articleId": "4g1djg",
+        "articleFingerprint": "dv57is",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-asigna-una-partida-de-10.000-euros-a-entidades-vecinales-para-la-promoci%C3%B3n-de-las-actividades-sociales-y-culturales-y-el-fomento-de-la-participaci%C3%B3n-asociativa",
+        "articleDate": "2026-12-15T09:58:42.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "asigna una partida de 10.000 euros a entidades vecinales para la promoción de las actividades sociales y culturales y el fomento de la participación asociativa",
+        "context": "Riba-roja de Túria asigna una partida de 10.000 euros a entidades vecinales para la promoción de las actividades sociales y culturales y el fomento de la participación asociativa",
+        "topic": "social",
+        "entities": {
+          "amountEuros": 10000,
+          "date": "2026-12-15",
+          "referencedEntity": "entidades vecinales"
+        },
+        "confidence": 0.85,
+        "reasoning": "Es una cifra presupuestaria concreta (10.000 €) con destinatario específico, verificable contra el presupuesto municipal.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "4g1djg-0-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. En el presupuesto municipal no se buscó. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-asigna-una-partida-de-10.000-euros-a-entidades-vecinales-para-la-promoci%C3%B3n-de-las-actividades-sociales-y-culturales-y-el-fomento-de-la-participaci%C3%B3n-asociativa",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "dv57is"
+      }
+    },
+    {
+      "claim": {
+        "id": "1oeyi9q-0-num",
+        "articleId": "1oeyi9q",
+        "articleFingerprint": "1kihieg",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmFBOURma2pjQXhiMWpFR0FMQnlKSUwtenlRS3ZObUNKZG5fc01jaFFGeWFBUmpKQ0F1dFlyNmFCREF6T19xT2dIQTByNjItdW5UTHNuNXZnYUJqTFhxZ2swME8zNUdmaG8zZnloTWhLZjdLUkdxdGdUalZSZ1AwTHRycWl6YlNJdzk1bUdPa1FwTnNfTUdLeHBWUHdrWUN1ZVA0Qk5CU1lNUTRyRHRKSUJ6Mm9jclplbGo40gHAAUFVX3lxTE9TNnV6RkxKTk90aHI3MUFkRlNUb0dGcG4yWVdhQmhCRllKVldraGc4alg5MGEzSnQ5Wl9NdlRqOFFSTGpVLVY3SGQ2clJ3bk10b0ktajBwRHN1NkljYVhXdXhmVndRUExtOVU0dWdRV2Q1X2tuWnVnVFVvMzF3c2Q2WkJUT3AydTlsYTdaMUFBMHJsNkVXaG1kVkpjenJXTTdhS3J4b0JvTEw4dnMzZDBRNHVKZE4yb05PT0tNdmRDQQ?oc=5",
+        "articleDate": "2026-12-15T04:30:21.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "tras 20 años de promesas",
+        "context": "Riba-roja reclama que el metro llegue al caso urbano tras 20 años de promesas: \"Esperamos que se cumpla de una vez por todas\"",
+        "topic": "movilidad",
+        "entities": {
+          "count": 20,
+          "countUnit": "años",
+          "referencedEntity": "llegada del metro al casco urbano de Riba-roja de Túria"
+        },
+        "confidence": 0.45,
+        "reasoning": "Es una afirmación cuantificable (20 años) sobre promesas incumplidas de extensión del metro, contrastable con el historial de anuncios y planes, aunque solo se dispone del titular sin cuerpo de artículo.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1oeyi9q-0-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmFBOURma2pjQXhiMWpFR0FMQnlKSUwtenlRS3ZObUNKZG5fc01jaFFGeWFBUmpKQ0F1dFlyNmFCREF6T19xT2dIQTByNjItdW5UTHNuNXZnYUJqTFhxZ2swME8zNUdmaG8zZnloTWhLZjdLUkdxdGdUalZSZ1AwTHRycWl6YlNJdzk1bUdPa1FwTnNfTUdLeHBWUHdrWUN1ZVA0Qk5CU1lNUTRyRHRKSUJ6Mm9jclplbGo40gHAAUFVX3lxTE9TNnV6RkxKTk90aHI3MUFkRlNUb0dGcG4yWVdhQmhCRllKVldraGc4alg5MGEzSnQ5Wl9NdlRqOFFSTGpVLVY3SGQ2clJ3bk10b0ktajBwRHN1NkljYVhXdXhmVndRUExtOVU0dWdRV2Q1X2tuWnVnVFVvMzF3c2Q2WkJUT3AydTlsYTdaMUFBMHJsNkVXaG1kVkpjenJXTTdhS3J4b0JvTEw4dnMzZDBRNHVKZE4yb05PT0tNdmRDQQ?oc=5",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleFingerprint": "1kihieg"
+      }
+    },
+    {
+      "claim": {
+        "id": "1oxkd5j-0-num",
+        "articleId": "1oxkd5j",
+        "articleFingerprint": "16hyldw",
+        "articleSource": "Confidencial Digital",
+        "articleSourceHost": "elconfidencialdigital.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPX0FGd3k2YVFvZEFBcVV2b2xyVkM1TU9WaXRJcHlBMlhBRXlHUm1SV3lQWFlRMUpUWWZPb09kaWlBd0p6SmJJQ3V0WWxoTEI1c1FwSW55UFB4aUpMSERoaU9EWVEteGV4QVU1TGdsV1g4eXVqZmp1MXBMUWtoeVotVHhkRnRQVDNFZW5IYXkwQURXbVpIMkVYOVZFYW00NXFDOFY3cnBEMzVmdDRaMEZpc0pKdHpUdXBlcGfSAb8BQVVfeXFMTmVpbE9OaTBiMjlCaXRLQ080bUdscnhtQVZsSjZ6YTBsMmdzcFFKUXpQNTF6cVc0aHc2dVZMT196bEFPUV9vVkNUSTdMZ3ZrTXEzLWJxVTRKU0JWVWZzWGFpVHg0SFRWc29id2o3WlFVcGhmeUY3a3NYdmZ1TDJuQ3BoX3VmQ3BKYU1UcEVybXBzVWlOSUJGOElBUkNBM3VJYjN3aHhsTXVoRFM4bEk5SGdtZWYxYWd6Z3hLclBPSUk?oc=5",
+        "articleDate": "2026-12-11T11:03:35.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "Riba-roja prepara cerca de 40 pisos protegidos desde 300 €",
+        "context": "TITULAR: Riba-roja prepara cerca de 40 pisos protegidos desde 300 €",
+        "topic": "vivienda",
+        "entities": {
+          "amountEuros": 300,
+          "count": 40,
+          "countUnit": "pisos protegidos",
+          "referencedEntity": "Riba-roja de Túria"
+        },
+        "confidence": 0.45,
+        "reasoning": "El titular afirma una cifra aproximada de viviendas protegidas y un precio de partida verificable, pero no se aportó el cuerpo del artículo para confirmar detalles.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1oxkd5j-0-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPX0FGd3k2YVFvZEFBcVV2b2xyVkM1TU9WaXRJcHlBMlhBRXlHUm1SV3lQWFlRMUpUWWZPb09kaWlBd0p6SmJJQ3V0WWxoTEI1c1FwSW55UFB4aUpMSERoaU9EWVEteGV4QVU1TGdsV1g4eXVqZmp1MXBMUWtoeVotVHhkRnRQVDNFZW5IYXkwQURXbVpIMkVYOVZFYW00NXFDOFY3cnBEMzVmdDRaMEZpc0pKdHpUdXBlcGfSAb8BQVVfeXFMTmVpbE9OaTBiMjlCaXRLQ080bUdscnhtQVZsSjZ6YTBsMmdzcFFKUXpQNTF6cVc0aHc2dVZMT196bEFPUV9vVkNUSTdMZ3ZrTXEzLWJxVTRKU0JWVWZzWGFpVHg0SFRWc29id2o3WlFVcGhmeUY3a3NYdmZ1TDJuQ3BoX3VmQ3BKYU1UcEVybXBzVWlOSUJGOElBUkNBM3VJYjN3aHhsTXVoRFM4bEk5SGdtZWYxYWd6Z3hLclBPSUk?oc=5",
+        "articleSource": "Confidencial Digital",
+        "articleSourceHost": "elconfidencialdigital.com",
+        "articleFingerprint": "16hyldw"
+      }
+    },
+    {
+      "claim": {
+        "id": "lt87mc-0-num",
+        "articleId": "lt87mc",
+        "articleFingerprint": "1onwm7k",
+        "articleSource": "Las Provincias",
+        "articleSourceHost": "lasprovincias.es",
+        "articleUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdXAxX0ZSeVRMZDZBV0UyUUxHS0pTWE1lRWVyTzdLZzl4SGZjSW5UX3RhMDh2Z2NNR0E1cGJGMXNwTDNSSEFyUEMtX2l3NVVlZUJhZDlKRWNGd005Y0pydm1McmtvZDJSdjUwYXNCZENhLVl5blhVNUNHUkRRV1hpdWgyT1g5OW95NXR2Q2w0SHhPX21OSWJmb1hlNXN3V3hNdlJyYmxpTFJMVm1TQjZ1SmRRZkI0NWvSAbwBQVVfeXFMTWU1dG5aTHAxRWhiVU1wZmpCM1NSckJKQ1ZGT3ZmU1hNTVd0ZXJDaVphN1dxQ3ZOcWs1ajZCSkpXRFNPckptaWlfRjZfTGhNeUJNMjZCcUFYS2x1Z2FWRHhWX3F4Mi1CUWlfZE9hUVYyVTUyYWgtdlhuNUktblg4UTlGeUoyZ1JRZFdueTExRFZZZVk0V256dE93UDdnZUhwWTZiNGVadUpSTFJIUXM5cTVkWHN3NVZqbzllVGk?oc=5",
+        "articleDate": "2026-12-09T08:00:00.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "Impulsan 40 viviendas públicas industrializadas en Riba-roja",
+        "context": "Impulsan 40 viviendas públicas industrializadas en Riba-roja",
+        "topic": "vivienda",
+        "entities": {
+          "count": 40,
+          "countUnit": "viviendas",
+          "referencedEntity": "Riba-roja de Túria"
+        },
+        "confidence": 0.55,
+        "reasoning": "El titular del medio afirma una cifra concreta de viviendas públicas que es verificable contra registros municipales, pero no se dispone del cuerpo del artículo para confirmar contexto ni fuente.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "lt87mc-0-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdXAxX0ZSeVRMZDZBV0UyUUxHS0pTWE1lRWVyTzdLZzl4SGZjSW5UX3RhMDh2Z2NNR0E1cGJGMXNwTDNSSEFyUEMtX2l3NVVlZUJhZDlKRWNGd005Y0pydm1McmtvZDJSdjUwYXNCZENhLVl5blhVNUNHUkRRV1hpdWgyT1g5OW95NXR2Q2w0SHhPX21OSWJmb1hlNXN3V3hNdlJyYmxpTFJMVm1TQjZ1SmRRZkI0NWvSAbwBQVVfeXFMTWU1dG5aTHAxRWhiVU1wZmpCM1NSckJKQ1ZGT3ZmU1hNTVd0ZXJDaVphN1dxQ3ZOcWs1ajZCSkpXRFNPckptaWlfRjZfTGhNeUJNMjZCcUFYS2x1Z2FWRHhWX3F4Mi1CUWlfZE9hUVYyVTUyYWgtdlhuNUktblg4UTlGeUoyZ1JRZFdueTExRFZZZVk0V256dE93UDdnZUhwWTZiNGVadUpSTFJIUXM5cTVkWHN3NVZqbzllVGk?oc=5",
+        "articleSource": "Las Provincias",
+        "articleSourceHost": "lasprovincias.es",
+        "articleFingerprint": "1onwm7k"
+      }
+    },
+    {
+      "claim": {
+        "id": "f75wfc-0-num",
+        "articleId": "f75wfc",
+        "articleFingerprint": "c5gw40",
+        "articleSource": "Valencia Plaza",
+        "articleSourceHost": "valenciaplaza.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmNvdTR6N2Vjd3lYRnZPVEJSN19MWXpwTnJtd3o1N0pIeEhMNk9hbzBldkgzVkVDdkpUOW1wVDZwNGhhVnI4VUNVaHk2ZGdLMlVmU1l6WXBQN2VxRXZaV2VaR0ljanJzbTYxMW11ZDd2Q3A0TnRjVGJQeTAyR2RaaTdTbmp6UXp5RFM3ZUl2UTlYNEUxNWswMFNBbUZlVEpCbElBNVVnU3E5OFR5X1FySGtPaFdNNkVJc05yNWZnTmtDOG5mYkxGRmR3a1dpZw?oc=5",
+        "articleDate": "2026-12-01T08:00:00.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "Riba-roja destina 3,3 millones a cancelar préstamos y sanear su contabilidad",
+        "context": "Titular del artículo de Valencia Plaza (2026-12-01) sobre Riba-roja de Túria. No se proporcionó el cuerpo del artículo, solo el titular.",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 3300000,
+          "referencedEntity": "Riba-roja de Túria"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cifra concreta (3,3 millones de euros) destinada a cancelar préstamos y sanear contabilidad, verificable contra presupuestos o actas municipales.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "f75wfc-0-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmNvdTR6N2Vjd3lYRnZPVEJSN19MWXpwTnJtd3o1N0pIeEhMNk9hbzBldkgzVkVDdkpUOW1wVDZwNGhhVnI4VUNVaHk2ZGdLMlVmU1l6WXBQN2VxRXZaV2VaR0ljanJzbTYxMW11ZDd2Q3A0TnRjVGJQeTAyR2RaaTdTbmp6UXp5RFM3ZUl2UTlYNEUxNWswMFNBbUZlVEpCbElBNVVnU3E5OFR5X1FySGtPaFdNNkVJc05yNWZnTmtDOG5mYkxGRmR3a1dpZw?oc=5",
+        "articleSource": "Valencia Plaza",
+        "articleSourceHost": "valenciaplaza.com",
+        "articleFingerprint": "c5gw40"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-0-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "La rambla de Poyo va de punta a punta, més aigua ací no cap, no obstant això ací no ha plogut des de fa més d'una hora, que serà tot el que ve de Xiva",
+        "context": "assenyalaven els agents entre les 12:02 i les 12:21 hores del 29 d'octubre de 2024, segons la transcripció incorporada a la investigació sobre les comunicacions internes de la Policia Local de Riba-roja.",
+        "topic": "seguridad",
+        "entities": {
+          "date": "2024-10-29",
+          "referencedEntity": "Barranc del Poyo"
+        },
+        "confidence": 0.75,
+        "reasoning": "Cita literal de la transcripció de comunicacions policials incorporada a la causa judicial pel TSJCV, verificable amb la providència.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-0-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-1-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 1,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "va alertar a les 13:07 hores que el llit estava «desbordat completament», amb persones atrapades en vehicles, segons les comunicacions que s'han incorporat a la causa.",
+        "context": "La Policia Local de Riba-roja va comunicar internament el dia de la dana sobre les 12:02 hores que en el barranc de Poyo «més aigua no cap» i va alertar a les 13:07 hores que el llit estava desbordat completament.",
+        "topic": "seguridad",
+        "entities": {
+          "date": "2024-10-29",
+          "referencedEntity": "Policia Local de Riba-roja de Túria"
+        },
+        "confidence": 0.75,
+        "reasoning": "Fet horari concret (13:07h) sobre desbordament i persones atrapades, contrastable amb la transcripció judicial incorporada a la causa.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-1-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-2-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 2,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "sobre les 13:07 hores van advertir que hi havia «dos vehicles amb persones atrapades dins»",
+        "context": "Sobre les 12:28 hores, les comunicacions internes afegien que «estava a punt de desbordar» i que «tot estava negat»; sobre les 13:07 hores van advertir que hi havia dos vehicles amb persones atrapades dins.",
+        "topic": "seguridad",
+        "entities": {
+          "count": 2,
+          "countUnit": "vehicles",
+          "date": "2024-10-29",
+          "referencedEntity": "Policia Local de Riba-roja de Túria"
+        },
+        "confidence": 0.75,
+        "reasoning": "Xifra concreta (dos vehicles) i hora exacta, verificable amb la documentació judicial incorporada.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-2-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-3-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 3,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "una comunicació entre el Centre de Coordinació d'Emergències i Metrovalencia (a les 11:51 hores) sobre la interrupció de la circulació entre Alginet i Castelló i fanals en risc de caiguda",
+        "context": "la magistrada de Catarroja ha incorporat també altres gravacions que reflecteixen diferents incidències registrades durant el matí del 29 d'octubre, com aquesta comunicació entre el CCE i Metrovalencia.",
+        "topic": "movilidad",
+        "entities": {
+          "date": "2024-10-29",
+          "referencedEntity": "Metrovalencia"
+        },
+        "confidence": 0.7,
+        "reasoning": "Comunicació horària concreta entre dos organismes públics sobre una incidència de trànsit, contrastable amb els registres incorporats a la causa.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-3-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-4-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 4,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "un arbre de grans dimensions sobre un vehicle a Torrent (entre les 16:22 i les 17:01 hores)",
+        "context": "incidències registrades durant el matí del 29 d'octubre, com fanals en risc de caiguda i un arbre de grans dimensions sobre un vehicle a Torrent.",
+        "topic": "seguridad",
+        "entities": {
+          "date": "2024-10-29",
+          "referencedEntity": "Torrent"
+        },
+        "confidence": 0.7,
+        "reasoning": "Incident horari concret descrit en les comunicacions incorporades a la causa judicial.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-4-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-5-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 5,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "en les quals se sol·licita ajuda per a albergar a persones a Requena i aconseguir mantes per als afectats",
+        "context": "s'han incorporat al sumari les comunicacions entre Creu Roja i el Centre de Coordinació d'Emergències (entre les 18:08 i les 18:29 hores) en les quals se sol·licita ajuda per a albergar a persones a Requena.",
+        "topic": "social",
+        "entities": {
+          "date": "2024-10-29",
+          "referencedEntity": "Creu Roja / Requena"
+        },
+        "confidence": 0.7,
+        "reasoning": "Sol·licitud concreta d'ajuda humanitària entre organismes, amb franja horària, contrastable amb els registres incorporats.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-5-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-6-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 6,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "dos agents van advertir que estaven en perill en l'A-7 direcció Alacant i van sol·licitar un helicòpter (a les 18:31 hores)",
+        "context": "També s'han aportat les alertes de la Policia Local de Torrent al 112, ja que dos agents van advertir que estaven en perill en l'A-7 direcció Alacant i van sol·licitar un helicòpter.",
+        "topic": "seguridad",
+        "entities": {
+          "count": 2,
+          "countUnit": "agents",
+          "date": "2024-10-29",
+          "referencedEntity": "Policia Local de Torrent"
+        },
+        "confidence": 0.75,
+        "reasoning": "Alerta policial amb hora exacta i xifra de dos agents en perill, contrastable amb els registres del 112.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-6-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-7-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 7,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "una altra patrulla de Torrent va comunicar al 112 que necessitaven suport aeri perquè hi havia una família aïllada sobre una casa",
+        "context": "Minuts més tard (a les 19:13 hores) una altra patrulla de Torrent va comunicar al 112 que necessitaven suport aeri perquè hi havia una família aïllada sobre una casa.",
+        "topic": "seguridad",
+        "entities": {
+          "date": "2024-10-29",
+          "referencedEntity": "Policia Local de Torrent"
+        },
+        "confidence": 0.75,
+        "reasoning": "Comunicació horària concreta sobre una família aïllada, contrastable amb els registres del 112.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-7-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-8-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 8,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "es va comunicar al Centre d'Informació i Coordinació d'Urgències (CICU) que el centre de salut Torrent 2 havia sigut desallotjat i tancat davant el risc d'inundació pel barranc",
+        "context": "Finalment (a les 19.19 hores) es va comunicar al Centre d'Informació i Coordinació d'Urgències (CICU) que el centre de salut Torrent 2 havia sigut desallotjat i tancat davant el risc d'inundació pel barranc.",
+        "topic": "salud",
+        "entities": {
+          "date": "2024-10-29",
+          "referencedEntity": "Centre de salut Torrent 2"
+        },
+        "confidence": 0.75,
+        "reasoning": "Fet concret i datat sobre el tancament d'un centre de salut per risc d'inundació, contrastable amb els registres del CICU.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-8-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-9-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 9,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "sol·licita a l'Agència Valenciana de Seguretat i Resposta a les Emergències (AVSRE) que identifique als funcionaris que van ocupar determinats llocs de comunicacions",
+        "context": "La providència d'aquest dilluns també sol·licita a l'AVSRE que identifique als funcionaris que van ocupar determinats llocs de comunicacions, tant en torn de demà com de vesprada del dia de la dana.",
+        "topic": "transparencia",
+        "entities": {
+          "referencedEntity": "AVSRE"
+        },
+        "confidence": 0.7,
+        "reasoning": "Petició formal i verificable de la magistrada a un organisme públic, recollida en la providència judicial feta pública pel TSJCV.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-9-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
+    },
+    {
+      "claim": {
+        "id": "1iejhmo-10-dat",
+        "articleId": "1iejhmo",
+        "articleFingerprint": "1qtmo7o",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleDate": "2026-11-30T17:02:12.000Z",
+        "segmentIndex": 10,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "La magistrada sol·licita un informe forense sobre danys morals i seqüeles d'ordre psíquic patits per una afectada arran de la defunció d'un familiar.",
+        "context": "Així mateix, acorda incorporar a la causa principal declaracions de diversos perjudicats i recaptar gravacions d'anomenades al 112. La magistrada sol·licita un informe forense sobre danys morals i seqüeles psíquiques.",
+        "topic": "salud",
+        "entities": {},
+        "confidence": 0.7,
+        "reasoning": "Petició judicial concreta d'un informe forense, verificable mitjançant la providència del TSJCV.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1iejhmo-10-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1qtmo7o"
+      }
     }
   ],
-  "sourceGeneratedAt": "2026-12-14T09:31:26.828Z",
+  "sourceGeneratedAt": "2026-12-21T09:32:37.914Z",
   "extraccion": {
     "articulos": [
       {
@@ -10238,6 +11805,18 @@
         "fingerprint": "1skh6cw",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-10-19T08:28:17.385Z"
+      },
+      {
+        "articleId": "10ldkt4",
+        "fingerprint": "m97ncr",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
+        "articleId": "10ukui0",
+        "fingerprint": "14sudyk",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "11s7c3b",
@@ -10420,6 +11999,12 @@
         "procesadoEl": "2026-11-16T09:28:33.155Z"
       },
       {
+        "articleId": "19w2p08",
+        "fingerprint": "av0ayo",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "1a26xkg",
         "fingerprint": "o59dva",
         "desenlace": "extraido",
@@ -10462,6 +12047,12 @@
         "procesadoEl": "2026-12-14T09:31:26.828Z"
       },
       {
+        "articleId": "1b62u8k",
+        "fingerprint": "1pozuhk",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "1b8xp5w",
         "fingerprint": "16ixve",
         "desenlace": "sin-afirmaciones",
@@ -10498,6 +12089,12 @@
         "procesadoEl": "2026-10-12T08:31:15.395Z"
       },
       {
+        "articleId": "1bwaatw",
+        "fingerprint": "xwbfe8",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "1c2qm9k",
         "fingerprint": "194qqhc",
         "desenlace": "extraido",
@@ -10532,6 +12129,12 @@
         "fingerprint": "rprxcc",
         "desenlace": "extraido",
         "procesadoEl": "2026-11-23T09:28:05.459Z"
+      },
+      {
+        "articleId": "1e65klg",
+        "fingerprint": "1chybg",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "1ezylig",
@@ -10600,6 +12203,12 @@
         "procesadoEl": "2026-10-26T09:27:06.953Z"
       },
       {
+        "articleId": "1h7t38c",
+        "fingerprint": "z0cwe8",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "1hjzxwj",
         "fingerprint": "1dlvo36",
         "desenlace": "descartado-en-triaje",
@@ -10632,8 +12241,8 @@
       {
         "articleId": "1iejhmo",
         "fingerprint": "1qtmo7o",
-        "desenlace": "llm-no-disponible",
-        "procesadoEl": "2026-12-14T09:31:26.828Z"
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "1j0h5rc",
@@ -10762,10 +12371,22 @@
         "procesadoEl": "2026-12-14T09:31:26.828Z"
       },
       {
+        "articleId": "1oeyi9q",
+        "fingerprint": "1kihieg",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "1ota6hb",
         "fingerprint": "1cszl50",
         "desenlace": "extraido",
         "procesadoEl": "2026-10-12T08:31:15.395Z"
+      },
+      {
+        "articleId": "1oxkd5j",
+        "fingerprint": "16hyldw",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "1oxvb8w",
@@ -10978,6 +12599,12 @@
         "procesadoEl": "2026-10-26T09:27:06.953Z"
       },
       {
+        "articleId": "4g1djg",
+        "fingerprint": "dv57is",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "4gx8es",
         "fingerprint": "1n28ylo",
         "desenlace": "extraido",
@@ -10988,6 +12615,12 @@
         "fingerprint": "11tus0w",
         "desenlace": "llm-no-disponible",
         "procesadoEl": "2026-11-30T09:15:38.274Z"
+      },
+      {
+        "articleId": "57kz20",
+        "fingerprint": "1lw1ncl",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "57l8oi",
@@ -11032,6 +12665,12 @@
         "procesadoEl": "2026-12-07T09:27:28.352Z"
       },
       {
+        "articleId": "6ag2pr",
+        "fingerprint": "1fjk2rc",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "6b200c",
         "fingerprint": "1n0h4zc",
         "desenlace": "descartado-en-triaje",
@@ -11054,6 +12693,12 @@
         "fingerprint": "1ofwrd4",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-11-23T09:28:05.459Z"
+      },
+      {
+        "articleId": "7vbbng",
+        "fingerprint": "yrm130",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "7x2o0w",
@@ -11224,6 +12869,12 @@
         "procesadoEl": "2026-11-30T09:15:38.274Z"
       },
       {
+        "articleId": "f75wfc",
+        "fingerprint": "c5gw40",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "f9c0sf",
         "fingerprint": "xrrow0",
         "desenlace": "descartado-en-triaje",
@@ -11234,6 +12885,12 @@
         "fingerprint": "y9eusc",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-12-07T09:27:28.352Z"
+      },
+      {
+        "articleId": "ft98n4",
+        "fingerprint": "onouj0",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "g1o0wg",
@@ -11278,6 +12935,12 @@
         "procesadoEl": "2026-10-19T08:28:17.385Z"
       },
       {
+        "articleId": "hkkfo4",
+        "fingerprint": "1e3ee9w",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "iasru4",
         "fingerprint": "1ay8nz0",
         "desenlace": "extraido",
@@ -11300,6 +12963,12 @@
         "fingerprint": "18i7oa8",
         "desenlace": "sin-afirmaciones",
         "procesadoEl": "2026-11-16T09:28:33.155Z"
+      },
+      {
+        "articleId": "k53ccg",
+        "fingerprint": "tcsiys",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "kq3fan",
@@ -11342,6 +13011,18 @@
         "fingerprint": "py5smo",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-10-19T08:28:17.385Z"
+      },
+      {
+        "articleId": "lt87mc",
+        "fingerprint": "1onwm7k",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
+        "articleId": "lzxb43",
+        "fingerprint": "1pb50no",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "mdcrso",
@@ -11470,10 +13151,22 @@
         "procesadoEl": "2026-10-12T08:31:15.395Z"
       },
       {
+        "articleId": "rsptzo",
+        "fingerprint": "8f136g",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
         "articleId": "rubsig",
         "fingerprint": "1v2m3ps",
         "desenlace": "llm-no-disponible",
         "procesadoEl": "2026-11-30T09:15:38.274Z"
+      },
+      {
+        "articleId": "sux48w",
+        "fingerprint": "mriaz0",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "t0s9yz",
@@ -11498,6 +13191,18 @@
         "fingerprint": "1n9393k",
         "desenlace": "extraido",
         "procesadoEl": "2026-12-14T09:31:26.828Z"
+      },
+      {
+        "articleId": "tn8njk",
+        "fingerprint": "pyn9o0",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
+        "articleId": "trlphk",
+        "fingerprint": "10orqvk",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
         "articleId": "tv7wn4",
@@ -11624,6 +13329,12 @@
         "fingerprint": "1l29f9c",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-11-16T09:28:33.155Z"
+      },
+      {
+        "articleId": "zmwk88",
+        "fingerprint": "fdqd3o",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-21T09:32:37.914Z"
       }
     ]
   }
