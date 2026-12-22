@@ -133,6 +133,51 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     )
   })
 
+  /**
+   * Lo que se aprobó es lo que se publica. EL FALLO, visto el 2026-12-22: tras la
+   * aprobación, el workflow volvía a pedir el cuerpo del issue, y quien lo abrió
+   * podía cambiarlo entre medias; y lo cortaba con un `awk` que no leía lo mismo
+   * que GitHub pinta. Las reglas viven en un solo guion; aquí se fija que las
+   * cinco pasan por él, y `ingesta-flujos.test.js` ejecuta los pasos de cada una.
+   */
+  describe('las réplicas publican el texto aprobado', () => {
+    const replicas = todas.filter((w) => /npm run \S*reply --/.test(w.texto))
+    const guion = readFileSync('scripts/ingesta-replica.ts', 'utf8')
+
+    it('son cinco, y cada una lee la plantilla que enruta', () => {
+      expect(replicas.length).toBeGreaterThanOrEqual(5)
+      for (const { fichero, texto } of replicas) {
+        const [, plantilla] = texto.match(/run: npm run --silent ingesta:replica -- (\S+)$/m) ?? []
+        const p = plantillas().find((x) => x.fichero === `${plantilla}.yml`)
+        expect(p, `${fichero}: lee «${plantilla}»`).toBeTruthy()
+        for (const e of exigidas(texto)) expect(p.etiquetas, fichero).toContain(e)
+      }
+    })
+
+    it.each(replicas.map((w) => [w.fichero, w.texto]))(
+      '%s toma el cuerpo del evento, por el entorno, y no lo vuelve a pedir',
+      (_f, texto) => {
+        expect(texto).toMatch(/^ {10}BODY_EVENTO: \$\{\{ github\.event\.issue\.body \}\}$/m)
+        expect(texto.match(/github\.event\.issue\.body/g)).toHaveLength(1)
+        expect(texto).not.toMatch(/gh issue view|gh api [^\n]*issues/)
+        // Leer, y con ello negarse, va antes de la orden que escribe.
+        expect(texto.indexOf('ingesta:replica')).toBeLessThan(texto.search(/npm run \S*reply --/))
+        expect(texto).not.toMatch(/continue-on-error|if: always/)
+      },
+    )
+
+    it('y el guion llama a las dos comprobaciones antes de escribir la salida', () => {
+      const orden = [
+        'motivoParaNoFiarse(estado',
+        'leerReplica(foto',
+        'constancia(campos',
+        'appendFileSync(\n',
+      ].map((x) => guion.indexOf(x))
+      expect(Math.min(...orden)).toBeGreaterThan(0)
+      expect(orden).toEqual([...orden].sort((a, b) => a - b))
+    })
+  })
+
   it('ningún paso interpola el issue dentro de su guion', () => {
     for (const { fichero, texto } of todas)
       for (const [guion] of texto.matchAll(/^( +)run: \|\n(?:\1 +.*\n|\s*\n)+/gm))

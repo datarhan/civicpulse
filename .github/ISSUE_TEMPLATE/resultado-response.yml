@@ -85,8 +85,6 @@ body:
       description: Si ya nos la habías enviado por otra vía, el día en que llegó, AAAA-MM-DD. En blanco, el día en que abres este formulario.
       placeholder: '2026-12-22'
 
-  # El último a propósito: el workflow lee como réplica todo lo que sigue a este
-  # rótulo, hasta el final, y así ninguna línea del texto puede cortarla.
   - type: textarea
     id: quote
     attributes:

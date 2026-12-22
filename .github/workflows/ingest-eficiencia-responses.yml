@@ -72,45 +72,16 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # Las cinco ingestas de réplicas leen el issue con este guion: el texto que
+      # había al poner la etiqueta, y nada si se editó después o si GitHub no lo
+      # enseña como se lee. Deja en el issue lo que manda publicar.
       - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
-        run: |
-          set -euo pipefail
-          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body)
-
-          # Un opcional en blanco llega como «_No response_», que es lo que GitHub
-          # escribe en el cuerpo del issue, no lo que escribió quien envía: se descarta.
-          # tests/ingesta-sin-respuesta.test.js ejecuta esta función.
-          field() {
-            awk -v h="$1" 'BEGIN{cap=0} $0 == "### " h {cap=1; next} /^### /{cap=0} cap' <<< "$BODY" \
-              | sed '/^$/d' | awk '{$1=$1;print}' | sed '/^_No response_$/d' | head -n 60
-          }
-
-          FINDING_ID=$(field 'ID de la ficha' | head -n1)
-          RESPONDENTE=$(field 'Quién responde' | head -n1)
-          # Vacío también en los issues abiertos antes de que existiera el campo.
-          MINISTERIO=$(field 'Qué ministerio' | head -n1 | sed '/^no aplica$/d')
-          QUOTE=$(field 'Texto literal de la réplica (verbatim, ≥20 caracteres)' | tr '\n' ' ' | sed 's/  */ /g' | awk '{$1=$1;print}')
-          SOURCE_URL=$(field 'URL de la fuente (opcional)' | head -n1)
-
-          if [ -z "$FINDING_ID" ] || [ -z "$RESPONDENTE" ] || [ -z "$QUOTE" ]; then
-            echo "::error::Missing finding-id / respondente / quote"
-            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer los campos obligatorios (ID de la ficha, quién responde, texto). Revisa la plantilla y vuelve a enviar."
-            exit 1
-          fi
-
-          echo "finding_id=$FINDING_ID"   >> "$GITHUB_OUTPUT"
-          echo "respondente=$RESPONDENTE" >> "$GITHUB_OUTPUT"
-          echo "ministerio=$MINISTERIO"   >> "$GITHUB_OUTPUT"
-          {
-            echo "quote<<EOFQUOTE"
-            echo "$QUOTE"
-            echo "EOFQUOTE"
-          } >> "$GITHUB_OUTPUT"
-          echo "source_url=$SOURCE_URL"   >> "$GITHUB_OUTPUT"
+          BODY_EVENTO: ${{ github.event.issue.body }}
+        run: npm run --silent ingesta:replica -- eficiencia-finding-response
 
       - name: Apply via indicador-reply CLI
         env:

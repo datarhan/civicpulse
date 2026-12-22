@@ -14,9 +14,11 @@ import { ficheros, leer, sinComentarios, empujaAMain } from './setup/workflows.j
  * plazo llevaba `dueBy: "_No response_"` al validador. El derecho de réplica
  * fallaba justo en el caso más corriente.
  *
- * Se prueba el `field()` DE CADA WORKFLOW, sacado del YAML y ejecutado con bash
- * sobre un cuerpo de issue como el que escribe GitHub: una copia de la función
- * aquí sería otra lista a mano que se quedaría atrás.
+ * Desde el 22-12-2026 las cinco ingestas de réplicas leen el issue con
+ * `scripts/ingesta-replica.ts`, y ahí se prueba (`ingesta-replica.test.ts`,
+ * `ingesta-flujos.test.js`). La que conserva su `field()` en el YAML —la de votos
+ * de pleno— se prueba aquí, sacada del workflow y ejecutada con bash: una copia
+ * de la función sería otra lista a mano que se quedaría atrás.
  */
 
 const escuchaIssues = (texto) => /^ {2}issues:\s*$/m.test(texto)
@@ -54,10 +56,13 @@ describe('ingestas · un opcional en blanco llega vacío, no como «_No response
 
   const conField = ingestas.filter((w) => funcionField(w.texto))
 
-  it('y la mayoría leen el cuerpo con un `field()` que se puede ejecutar', () => {
-    // Que el extractor haya encontrado algo que probar: si todos cambiaran de
-    // forma, lo de abajo pasaría sin ejecutar nada.
-    expect(conField.length).toBeGreaterThanOrEqual(4)
+  it('cada una lee el cuerpo con su `field()` o con el guion común', () => {
+    expect(conField.length).toBeGreaterThan(0)
+    const guion = ingestas.filter((w) => /npm run --silent ingesta:replica --/.test(w.texto))
+    expect(guion.length).toBeGreaterThanOrEqual(5)
+    expect([...conField, ...guion].map((w) => w.fichero).sort()).toEqual(
+      ingestas.map((w) => w.fichero).sort(),
+    )
   })
 
   it.each(conField.map((w) => [w.fichero, w.texto]))(
@@ -69,13 +74,6 @@ describe('ingestas · un opcional en blanco llega vacío, no como «_No response
       expect(
         ejecutaField(definicion, 'Cita literal de la réplica (verbatim, ≥20 caracteres)'),
       ).toMatch(/Reafirmamos lo dicho/)
-    },
-  )
-
-  it.each(ingestas.filter((w) => !funcionField(w.texto)).map((w) => [w.fichero, w.texto]))(
-    '%s, que no usa `field()`, también descarta «_No response_»',
-    (_fichero, texto) => {
-      expect(sinComentarios(texto)).toMatch(/_No response_/)
     },
   )
 })

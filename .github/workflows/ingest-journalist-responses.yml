@@ -59,46 +59,16 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # Las cinco ingestas de réplicas leen el issue con este guion: el texto que
+      # había al poner la etiqueta, y nada si se editó después o si GitHub no lo
+      # enseña como se lee. Deja en el issue lo que manda publicar.
       - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
-        run: |
-          set -euo pipefail
-          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body)
-
-          # Un opcional en blanco llega como «_No response_», que es lo que GitHub
-          # escribe en el cuerpo del issue, no lo que escribió quien envía: se descarta.
-          # tests/ingesta-sin-respuesta.test.js ejecuta esta función.
-          field() {
-            awk -v h="$1" 'BEGIN{cap=0} $0 == "### " h {cap=1; next} /^### /{cap=0} cap' <<< "$BODY" \
-              | sed '/^$/d' | awk '{$1=$1;print}' | sed '/^_No response_$/d' | head -n 40
-          }
-
-          REPORT_ID=$(field 'ID del informe' | head -n1)
-          FROM=$(field 'Quién responde' | head -n1)
-          QUOTE=$(field 'Cita literal de la réplica (verbatim, ≥20 caracteres)' | tr '\n' ' ' | sed 's/  */ /g' | awk '{$1=$1;print}')
-          SOURCE_URL=$(field 'URL de la fuente (opcional)' | head -n1)
-          # Sólo con «aludido»: el nombre que se publica en «Réplica de …». La
-          # etiqueta se lee por su literal; está en journalist-report-response.yml.
-          NOMBRE=$(field 'Nombre que se publica (sólo si eliges «aludido»)' | head -n1)
-
-          if [ -z "$REPORT_ID" ] || [ -z "$FROM" ] || [ -z "$QUOTE" ]; then
-            echo "::error::Missing report-id / from / quote fields"
-            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer los campos obligatorios (ID, quién responde, cita). Revisa la plantilla y vuelve a enviar."
-            exit 1
-          fi
-
-          echo "report_id=$REPORT_ID" >> "$GITHUB_OUTPUT"
-          echo "from=$FROM"           >> "$GITHUB_OUTPUT"
-          {
-            echo "quote<<EOFQUOTE"
-            echo "$QUOTE"
-            echo "EOFQUOTE"
-          } >> "$GITHUB_OUTPUT"
-          echo "source_url=$SOURCE_URL" >> "$GITHUB_OUTPUT"
-          echo "nombre=$NOMBRE" >> "$GITHUB_OUTPUT"
+          BODY_EVENTO: ${{ github.event.issue.body }}
+        run: npm run --silent ingesta:replica -- journalist-report-response
 
       - name: Apply via journalist-reply CLI
         env:

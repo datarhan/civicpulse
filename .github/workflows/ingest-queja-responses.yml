@@ -60,56 +60,29 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # Las cinco ingestas de réplicas leen el issue con este guion: el texto que
+      # había al poner la etiqueta, y nada si se editó después o si GitHub no lo
+      # enseña como se lee. Deja en el issue lo que manda publicar.
       - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
-        run: |
-          set -euo pipefail
-          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body)
-          # The issue template uses these exact headings in the markdown body.
-          QID=$(awk '/^### ID de la queja$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          ROLE=$(awk '/^### Rol del firmante$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          FIRMANTE=$(awk '/^### Nombre del firmante$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          TEXT=$(awk 'BEGIN{cap=0} /^### Texto de la respuesta \(verbatim\)$/{cap=1; next} /^### /{cap=0} cap' <<< "$BODY" | sed '/^$/d' | sed 's/^```$//g')
-          URL=$(awk '/^### URL de fuente primaria \(opcional\)$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          # En blanco, GitHub escribe «_No response_» bajo el campo, y como URL el
-          # CLI rechazaba la respuesta entera. tests/ingesta-sin-respuesta.test.js.
-          if [ "$URL" = "_No response_" ]; then URL=""; fi
-
-          if [ -z "$QID" ] || [ -z "$ROLE" ] || [ -z "$FIRMANTE" ] || [ -z "$TEXT" ]; then
-            echo "::error::Missing required fields in issue body (Q-ID / role / firmante / text)."
-            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer todos los campos obligatorios. Revisa la plantilla y vuelve a enviar."
-            exit 1
-          fi
-          # Passes via env-ified stdout so shell quoting is safe.
-          printf '%s\0' "$QID" "$ROLE" "$FIRMANTE" "$TEXT" "$URL" > /tmp/fields
-          echo "qid=$QID" >> "$GITHUB_OUTPUT"
-          echo "firmante=$FIRMANTE" >> "$GITHUB_OUTPUT"
+          BODY_EVENTO: ${{ github.event.issue.body }}
+        run: npm run --silent ingesta:replica -- queja-response
 
       - name: Apply via curator CLI
         id: apply
         env:
+          QID: ${{ steps.parse.outputs.qid }}
+          ROLE: ${{ steps.parse.outputs.role }}
+          FIRMANTE: ${{ steps.parse.outputs.firmante }}
+          TEXT: ${{ steps.parse.outputs.text }}
+          URL: ${{ steps.parse.outputs.url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
         run: |
           set -euo pipefail
-          # Los campos van separados por NUL, uno por lectura. Aquí había
-          # `IFS=$'\0' read -rd '' QID ROLE FIRMANTE TEXT URL`, que no separa
-          # nada —bash no puede guardar un NUL en IFS— y leía sólo el primero:
-          # rol, firmante y texto llegaban vacíos y el CLI rechazaba toda
-          # respuesta (medido el 27-09-2026). tests/ingesta-queja-campos.test.js
-          # ejecuta este bloque.
-          # campos:inicio
-          CAMPOS=()
-          while IFS= read -r -d '' campo; do CAMPOS+=("$campo"); done < /tmp/fields
-          QID=${CAMPOS[0]:-}
-          ROLE=${CAMPOS[1]:-}
-          FIRMANTE=${CAMPOS[2]:-}
-          TEXT=${CAMPOS[3]:-}
-          URL=${CAMPOS[4]:-}
-          # campos:fin
           ARGS=("$QID" "$ROLE" "$FIRMANTE" "$TEXT")
           if [ -n "$URL" ]; then ARGS+=("$URL"); fi
           npm run queja-reply -- "${ARGS[@]}" || {

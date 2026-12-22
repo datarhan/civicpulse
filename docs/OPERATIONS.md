@@ -183,6 +183,17 @@ GitHub account could publish a text under a group's name. Before applying
 `publicar`, confirm the reply comes from who it claims (the group's or
 institution's email). `tests/ingesta-aprobacion.test.js` holds the rule.
 
+**What was approved is what publishes.** The five reply ingests read the issue
+through `scripts/ingesta-replica.ts`: the body as it was when `publicar` was
+applied, never a re-fetch. It refuses, and says why in the issue, when the body
+was edited after the label (or that cannot be established), when it holds
+anything GitHub does not show the reviewer (HTML, link definitions), and when a
+form heading is repeated or out of place. Before the CLI runs it posts the exact
+fields it read. To retry after a refusal, read the text again, then remove
+`publicar` and put it back; a manual run (`workflow_dispatch`) passes the same
+checks. An edit made **before** the label cannot be detected: read the text
+right before applying it. `ingest-pleno-votes.yml` does not use the script yet.
+
 Several templates share the `derecho-replica` label, so each ingest routes on
 the label that only its own template applies (`hallazgo`, `periodista`,
 `eficiencia`, `resultado`). GitHub applies a form's label only if it already

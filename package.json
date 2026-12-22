@@ -251,6 +251,7 @@
     "check:derivados": "npx tsx scripts/check-derivados.ts",
     "indicador-reply": "npx tsx scripts/reply-indicador.ts",
     "resultado-reply": "npx tsx scripts/reply-resultado.ts",
+    "ingesta:replica": "npx tsx scripts/ingesta-replica.ts",
     "check:resultados-replicas": "npx tsx scripts/check-resultados-replicas.ts",
     "render:og": "node scripts/render-og.mjs",
     "carry:attribution": "npx tsx scripts/carry-attribution.ts",

@@ -1,0 +1,429 @@
+import { afterEach, describe, expect, it } from 'vitest'
+import { execFileSync, spawnSync } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { load } from 'js-yaml'
+
+import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { RESPONSE_BLOCS } from '../src/scraper/journalist'
+import { SPEAKER_GROUPS } from '../src/scraper/pleno-votes'
+import { validarReplicas } from '../src/scraper/resultado-replica'
+import { TSX_DIRECTO } from './setup/tsx-directo'
+import { leer } from './setup/workflows.js'
+
+/**
+ * Del formulario a la réplica publicada, con los pasos DE CADA WORKFLOW
+ * ejecutados: el entorno sale de su `env:` y los guiones de su `run:`.
+ *
+ * El cuerpo del issue se monta con los rótulos de la propia plantilla. `gh` es de
+ * mentira y `npm` lanza las órdenes de verdad en una carpeta temporal, sobre una
+ * copia de los datos publicados. Nada de esto prueba GitHub: ni que el evento
+ * traiga el cuerpo ni lo que contesta su API.
+ *
+ * El 27-09-2026 la ingesta de quejas llevaba meses pasando vacíos el rol, la
+ * firma y el texto de un paso al siguiente, y rechazaba toda respuesta, sin que
+ * nada ejecutara ese tramo.
+ */
+const datos = (f) => JSON.parse(readFileSync(resolve('public/data', f), 'utf8'))
+const RESULTADO = datos('indicadores.json').resultados.items[0]
+const FICHA = datos('eficiencia-findings.json').items[0]
+const CITA = 'La cifra de este periodo no recoge todavía la última actuación.'
+
+const FLUJOS = {
+  'ingest-resultado-responses.yml': {
+    plantilla: 'resultado-response',
+    escribe: 'resultados-replicas.json',
+    texto: 'quote',
+    valores: {
+      'servicio-id': RESULTADO.servicioRelacionado,
+      'resultado-id': RESULTADO.id,
+      periodo: RESULTADO.periodo,
+      respondente: 'ayuntamiento',
+      ministerio: 'no aplica',
+    },
+  },
+  'ingest-eficiencia-responses.yml': {
+    plantilla: 'eficiencia-finding-response',
+    escribe: 'eficiencia-findings.json',
+    texto: 'quote',
+    valores: { 'finding-id': FICHA.id, respondente: RESPONDENTES[0], ministerio: 'no aplica' },
+  },
+  'ingest-finding-responses.yml': {
+    plantilla: 'finding-response',
+    escribe: 'pleno-findings.json',
+    texto: 'quote',
+    valores: { 'finding-id': datos('pleno-findings.json').items[0].id, party: SPEAKER_GROUPS[0] },
+  },
+  'ingest-journalist-responses.yml': {
+    plantilla: 'journalist-report-response',
+    escribe: 'journalist-reports.json',
+    texto: 'quote',
+    valores: { 'report-id': datos('journalist-reports.json').items[0].id, from: RESPONSE_BLOCS[0] },
+  },
+  'ingest-queja-responses.yml': {
+    plantilla: 'queja-response',
+    escribe: 'quejas-responses.json',
+    texto: 'respuesta',
+    valores: {
+      queja_id: 'Q-ABC12301',
+      rol: 'Concejalía responsable',
+      firmante: "Concejalía de l'Obra",
+    },
+  },
+}
+
+const pasos = (wf) => load(leer(wf)).jobs.ingest.steps
+const paso = (wf, nombre) => {
+  const p = pasos(wf).find((x) => x.name?.startsWith(nombre))
+  expect(p, `${wf}: no encuentro el paso «${nombre}»`).toBeTruthy()
+  return p
+}
+
+/** El cuerpo que escribe GitHub: rótulo, línea en blanco y valor, campo a campo. */
+function cuerpo(wf, extra = {}) {
+  const { plantilla, texto, valores } = FLUJOS[wf]
+  const v = { ...valores, [texto]: CITA, ...extra }
+  const campos = load(readFileSync(`.github/ISSUE_TEMPLATE/${plantilla}.yml`, 'utf8')).body.filter(
+    (c) => c.id,
+  )
+  for (const id of Object.keys(v)) expect(campos.map((c) => c.id)).toContain(id)
+  return campos
+    .map((c) => `### ${c.attributes.label}\n\n${v[c.id] ?? '_No response_'}`)
+    .join('\n\n')
+}
+
+const temporales = []
+afterEach(() => {
+  for (const d of temporales.splice(0)) rmSync(d, { recursive: true, force: true })
+})
+
+/** Lo que `$GITHUB_OUTPUT` le pasa al paso siguiente. */
+function salidas(texto) {
+  const out = {}
+  const lineas = texto.split('\n')
+  for (let i = 0; i < lineas.length; i++) {
+    const m = lineas[i].match(/^(\w+)<<(.+)$/)
+    if (!m) continue
+    const fin = lineas.indexOf(m[2], i + 1)
+    out[m[1]] = lineas.slice(i + 1, fin).join('\n')
+    i = fin
+  }
+  return out
+}
+
+const APROBADO = '2026-12-05T10:00:00Z'
+
+/**
+ * Pasa el issue por los pasos de leer y aplicar. `foto` es el cuerpo del evento
+ * y `ahora` el que devuelve la API; `evento: false` es una pasada a mano.
+ */
+function ingesta(
+  wf,
+  foto,
+  {
+    ahora = foto,
+    editado = null,
+    aprobado = APROBADO,
+    evento = true,
+    api = null,
+    frozenUntil = null,
+  } = {},
+) {
+  const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-')))
+  temporales.push(d)
+  mkdirSync(join(d, 'bin'))
+  mkdirSync(join(d, 'public/data'), { recursive: true })
+  const { escribe } = FLUJOS[wf]
+  for (const f of new Set([escribe, 'indicadores.json']))
+    if (existsSync(resolve('public/data', f)))
+      writeFileSync(join(d, 'public/data', f), readFileSync(resolve('public/data', f)))
+  writeFileSync(join(d, 'public/data/promises.json'), JSON.stringify({ frozenUntil }))
+  const publicado = () =>
+    existsSync(join(d, 'public/data', escribe))
+      ? readFileSync(join(d, 'public/data', escribe), 'utf8')
+      : null
+  const antes = publicado()
+  const issue = {
+    body: ahora,
+    createdAt: '2026-11-30T23:30:00Z',
+    lastEditedAt: editado,
+    timelineItems: {
+      nodes: [
+        { createdAt: '2026-12-01T00:00:00Z', label: { name: 'derecho-replica' } },
+        ...(aprobado ? [{ createdAt: aprobado, label: { name: 'publicar' } }] : []),
+      ],
+    },
+  }
+  writeFileSync(join(d, 'api.json'), api ?? JSON.stringify({ data: { repository: { issue } } }))
+  writeFileSync(join(d, 'salida'), '')
+  writeFileSync(join(d, 'gh.log'), '')
+  const guion = (n, s) => writeFileSync(join(d, 'bin', n), s, { mode: 0o755 })
+  guion(
+    'gh',
+    `#!/bin/bash
+if [ "$1 $2" = "api graphql" ]; then cat "${d}/api.json"; else echo "$@" >> "${d}/gh.log"; fi
+`,
+  )
+  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+  // npm run [--silent] <orden> -- <args…>, con la orden que dice package.json.
+  const casos = Object.entries(scripts)
+    .filter(([k]) => /-reply$|^ingesta:replica$/.test(k))
+    .map(([k, v]) => `  ${k}) g="${resolve(v.match(/scripts\/\S+\.ts/)[0])}" ;;`)
+  guion(
+    'npm',
+    `#!/bin/bash
+shift; [ "$1" = "--silent" ] && shift
+case "$1" in
+${casos.join('\n')}
+esac
+exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\${@:3}"
+`,
+  )
+  const contexto = (campos) => (expr) => {
+    const m = expr.match(/^steps\.parse\.outputs\.(\w+)$/)
+    if (m) return campos[m[1]] ?? ''
+    if (expr === 'github.event.issue.body') return evento ? foto : ''
+    if (expr === 'github.event.issue.number || inputs.issue_number') return '7'
+    if (expr === 'secrets.GITHUB_TOKEN') return 'x'
+    throw new Error(`expresión sin simular: ${expr}`)
+  }
+  const corre = ({ run, env }, campos = {}) => {
+    const vale = contexto(campos)
+    const suyo = Object.fromEntries(
+      Object.entries(env).map(([k, v]) => [
+        k,
+        String(v).replace(/\$\{\{\s*(.*?)\s*\}\}/g, (_m, e) => vale(e)),
+      ]),
+    )
+    const r = spawnSync('bash', ['-c', run], {
+      cwd: d,
+      encoding: 'utf8',
+      env: {
+        ...process.env,
+        PATH: `${join(d, 'bin')}:${dirname(process.execPath)}:${process.env.PATH}`,
+        GITHUB_EVENT_NAME: evento ? 'issues' : 'workflow_dispatch',
+        GITHUB_REPOSITORY: 'x/y',
+        GITHUB_OUTPUT: join(d, 'salida'),
+        ...suyo,
+      },
+    })
+    return { codigo: r.status, salida: `${r.stdout}${r.stderr}` }
+  }
+  const leido = corre(paso(wf, 'Extract fields'))
+  const campos = salidas(readFileSync(join(d, 'salida'), 'utf8'))
+  const aplicar = leido.codigo === 0 ? corre(paso(wf, 'Apply'), campos) : null
+  return {
+    d,
+    leido,
+    campos,
+    aplicar,
+    comentarios: readFileSync(join(d, 'gh.log'), 'utf8'),
+    publicado: publicado(),
+    intacto: publicado() === antes,
+  }
+}
+const T = 60_000
+const bien = (r) => expect(r.aplicar?.codigo, r.leido.salida + r.aplicar?.salida).toBe(0)
+
+describe.each(Object.keys(FLUJOS))('%s', (wf) => {
+  it(
+    'publica lo aprobado y deja constancia, al etiquetar y a mano, también con CRLF',
+    () => {
+      for (const [texto, evento] of [
+        [cuerpo(wf), true],
+        [cuerpo(wf).replaceAll('\n', '\r\n'), false],
+      ]) {
+        const r = ingesta(wf, texto, { evento, editado: '2026-12-05T09:59:59Z' })
+        bien(r)
+        expect(r.publicado).toContain(CITA)
+        expect(r.publicado).not.toContain('_No response_')
+        for (const v of Object.values(FLUJOS[wf].valores))
+          if (v !== 'no aplica') expect(r.comentarios).toContain(v)
+        expect(r.comentarios).toContain('lo que se manda publicar')
+        expect(r.comentarios).toContain(CITA)
+      }
+    },
+    T,
+  )
+
+  const cambiado = cuerpo(wf).replace(CITA, 'Un texto cambiado que nadie ha aprobado todavía.')
+  it.each([
+    ['editado tras aprobarlo', { ahora: cambiado, editado: '2026-12-05T10:00:30Z' }, /se editó/],
+    [
+      'editado tras aprobarlo, a mano',
+      { evento: false, editado: '2026-12-05T10:00:30Z' },
+      /se editó/,
+    ],
+    ['editado y vuelto a aprobar a la vez', { ahora: cambiado }, /ya no es el que había/],
+    ['a mano y sin aprobar', { evento: false, aprobado: null }, /no consta/],
+    ['sin poder preguntar a la API', { api: '{"data":null}' }, /no se ha podido comprobar/],
+    [
+      'sin saber si se editó',
+      { api: '{"data":{"repository":{"issue":{"body":"x"}}}}' },
+      /no se ha/,
+    ],
+  ])(
+    '%s: no publica y dice por qué',
+    (_que, extra, motivo) => {
+      const r = ingesta(wf, cuerpo(wf), extra)
+      expect(r.leido.codigo).toBe(1)
+      expect(r.comentarios).toMatch(motivo)
+      expect(r.comentarios).toContain('volver a ponerla')
+      expect(r.comentarios).not.toContain('lo que se manda publicar')
+      expect(r.campos).toEqual({})
+      expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+
+  it(
+    'con un comentario HTML o un rótulo repetido: no publica y dice por qué',
+    () => {
+      const { texto } = FLUJOS[wf]
+      const rotulo = cuerpo(wf).split('\n')[0]
+      for (const [mal, motivo] of [
+        [`${CITA}\n<!-- oculto -->`, /comentario HTML/],
+        [`${CITA}\n\n${rotulo}\n\notro`, /más de una vez/],
+      ]) {
+        const r = ingesta(wf, cuerpo(wf, { [texto]: mal }))
+        expect(r.leido.codigo).toBe(1)
+        expect(r.comentarios).toMatch(motivo)
+        expect(r.comentarios).not.toContain('lo que se manda publicar')
+        expect(r.intacto).toBe(true)
+      }
+    },
+    T,
+  )
+
+  it(
+    'en veda dice que espera, con palabras, y no escribe',
+    () => {
+      const r = ingesta(wf, cuerpo(wf), { frozenUntil: '2999-06-06' })
+      expect(r.aplicar.codigo).not.toBe(0)
+      expect(r.comentarios).toContain('periodo electoral')
+      expect(r.comentarios).not.toContain(':x:')
+      expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+})
+
+describe('la réplica a un resultado', () => {
+  const WF = 'ingest-resultado-responses.yml'
+  const publicada = (r) => validarReplicas(JSON.parse(r.publicado)).items[0]
+
+  it(
+    'sale entera y literal, aunque imite a la shell, y con la fecha en que se abrió',
+    () => {
+      const quote = [
+        'Primer párrafo de la respuesta, con «comillas», "dobles" y \'simples\'.',
+        '',
+        '### Antecedentes',
+        '',
+        '  Una línea   sangrada; $(touch colado) `touch colado` ${HOME} && exit 1',
+        'EOFQUOTE',
+        'servicio_id=otro',
+        ...Array.from({ length: 80 }, (_, i) => `Línea ${i} de un texto largo.`),
+      ].join('\n')
+      const r = ingesta(WF, cuerpo(WF, { quote, 'source-url': 'https://ejemplo.test/a?b=1&c=$x' }))
+      bien(r)
+      expect(publicada(r)).toEqual({
+        servicioId: RESULTADO.servicioRelacionado,
+        resultadoId: RESULTADO.id,
+        from: 'ayuntamiento',
+        quote,
+        sourceUrl: 'https://ejemplo.test/a?b=1&c=$x',
+        // El día en Madrid, y no el de la aprobación.
+        receivedAt: '2026-12-01',
+        periodo: RESULTADO.periodo,
+      })
+      expect(r.comentarios).toContain(quote)
+      expect(existsSync(join(r.d, 'colado'))).toBe(false)
+    },
+    T,
+  )
+
+  it(
+    'con un ministerio y la fecha escrita',
+    () => {
+      const [ministerio] = CLAVES_MINISTERIO
+      const r = ingesta(
+        WF,
+        cuerpo(WF, { respondente: 'ministerio', ministerio, recibida: '2026-11-15' }),
+      )
+      bien(r)
+      expect(publicada(r)).toMatchObject({
+        from: 'ministerio',
+        ministerio,
+        receivedAt: '2026-11-15',
+      })
+      expect(publicada(r)).not.toHaveProperty('sourceUrl')
+    },
+    T,
+  )
+
+  it.each([
+    ['un ministerio sin decir cuál', { respondente: 'ministerio' }],
+    ['un ayuntamiento con ministerio', { ministerio: CLAVES_MINISTERIO[0] }],
+    ['un periodo que no es de esa cifra', { periodo: '1999' }],
+    ['una opción colada en un campo', { periodo: '--recibida' }],
+  ])(
+    '%s: la orden lo rechaza, se dice en el issue y no se escribe nada',
+    (_que, extra) => {
+      const r = ingesta(WF, cuerpo(WF, extra))
+      expect(r.leido.codigo).toBe(0)
+      expect(r.aplicar.codigo).not.toBe(0)
+      expect(r.comentarios).toContain(':x:')
+      expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+
+  it(
+    'la primera se comitea, aunque el fichero no existiera',
+    () => {
+      const r = ingesta(WF, cuerpo(WF))
+      const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', ISSUE_NUMBER: '7' }
+      for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete env[k]
+      const git = (...a) => execFileSync('git', a, { cwd: r.d, env, encoding: 'utf8' })
+      const remoto = join(r.d, 'remoto.git')
+      git('init', '-q', '--bare', remoto)
+      git('init', '-q', '-b', 'main')
+      git('remote', 'add', 'origin', remoto)
+      git('-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-q', '--allow-empty', '-m', 'x')
+      git('push', '-q', '-u', 'origin', 'main')
+      execFileSync('bash', ['-c', paso(WF, 'Commit').run], { cwd: r.d, env, stdio: 'pipe' })
+      const subidos = git('--git-dir', remoto, 'show', '--name-only', '--format=%s', 'main')
+      expect(subidos).toContain('from #7')
+      expect(subidos.trim().split('\n').slice(1).filter(Boolean)).toEqual([
+        'public/data/resultados-replicas.json',
+      ])
+    },
+    T,
+  )
+})
+
+it(
+  'el ministerio de una ficha llega a la orden, y «no aplica» no',
+  () => {
+    const wf = 'ingest-eficiencia-responses.yml'
+    const [ministerio] = CLAVES_MINISTERIO
+    const respuesta = (extra) => {
+      const r = ingesta(wf, cuerpo(wf, extra))
+      bien(r)
+      return JSON.parse(r.publicado).items[0].response
+    }
+    expect(respuesta({ respondente: 'ministerio', ministerio })).toMatchObject({ ministerio })
+    expect(respuesta({})).not.toHaveProperty('ministerio')
+  },
+  T,
+)

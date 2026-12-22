@@ -12,7 +12,7 @@ name: Ingest resultado responses
 #
 # Todo dato del issue viaja por `env:` y se lee como variable de shell, nunca
 # interpolado en el `run:`: el cuerpo lo escribe cualquiera.
-# `tests/ingesta-resultado.test.js` ejecuta estos pasos.
+# `tests/ingesta-flujos.test.js` ejecuta estos pasos.
 
 on:
   issues:
@@ -65,64 +65,16 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # Las cinco ingestas de réplicas leen el issue con este guion: el texto que
+      # había al poner la etiqueta, y nada si se editó después o si GitHub no lo
+      # enseña como se lee. Deja en el issue lo que manda publicar.
       - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
-        run: |
-          set -euo pipefail
-          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body | tr -d '\r')
-          CREADO=$(gh issue view "$ISSUE_NUMBER" --json createdAt -q .createdAt)
-
-          # Un opcional en blanco llega como «_No response_», que es lo que GitHub
-          # escribe en el cuerpo del issue, no lo que escribió quien envía: se descarta.
-          # tests/ingesta-sin-respuesta.test.js ejecuta esta función.
-          field() {
-            awk -v h="$1" 'BEGIN{cap=0} $0 == "### " h {cap=1; next} /^### /{cap=0} cap' <<< "$BODY" \
-              | sed '/^$/d' | awk '{$1=$1;print}' | sed '/^_No response_$/d' | head -n 60
-          }
-
-          # Los campos cortos se leen sólo de lo que va ANTES del texto, y el texto es
-          # todo lo que va después: una línea suya que empiece por «### » no la corta
-          # ni se hace pasar por otro campo.
-          ROTULO='### Texto literal de la réplica (verbatim, ≥20 caracteres)'
-          QUOTE=$(awk -v h="$ROTULO" 'cap; $0 == h {cap=1}' <<< "$BODY" | sed '/./,$!d')
-          BODY=$(awk -v h="$ROTULO" '$0 == h {exit} {print}' <<< "$BODY")
-
-          SERVICIO_ID=$(field 'ID del servicio' | head -n1)
-          RESULTADO_ID=$(field 'ID del resultado' | head -n1)
-          PERIODO=$(field 'Periodo de la cifra que se contesta' | head -n1)
-          RESPONDENTE=$(field 'Quién responde' | head -n1)
-          MINISTERIO=$(field 'Qué ministerio' | head -n1 | sed '/^no aplica$/d')
-          SOURCE_URL=$(field 'URL de la fuente (opcional)' | head -n1)
-          RECIBIDA=$(field 'Fecha de la réplica (opcional)' | head -n1)
-          # En blanco, el día en que se abrió el issue, que es cuando llegó: sin decirlo,
-          # la orden pondría el día en que se aprueba.
-          if [ -z "$RECIBIDA" ]; then
-            RECIBIDA=$(node -p 'new Date(process.argv[1]).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" })' "$CREADO")
-          fi
-
-          if [ -z "$SERVICIO_ID" ] || [ -z "$RESULTADO_ID" ] || [ -z "$PERIODO" ] || [ -z "$RESPONDENTE" ] || [ -z "$QUOTE" ]; then
-            echo "::error::Missing servicio / resultado / periodo / respondente / quote"
-            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer los campos obligatorios (servicio, resultado, periodo, quién responde, texto). Revisa la plantilla y vuelve a enviar."
-            exit 1
-          fi
-
-          # Delimitador al azar: con uno fijo, una línea del texto podría cerrarlo.
-          FIN="FIN_$(node -p 'crypto.randomUUID()')"
-          {
-            echo "servicio_id=$SERVICIO_ID"
-            echo "resultado_id=$RESULTADO_ID"
-            echo "periodo=$PERIODO"
-            echo "respondente=$RESPONDENTE"
-            echo "ministerio=$MINISTERIO"
-            echo "source_url=$SOURCE_URL"
-            echo "recibida=$RECIBIDA"
-            echo "quote<<$FIN"
-            printf '%s\n' "$QUOTE"
-            echo "$FIN"
-          } >> "$GITHUB_OUTPUT"
+          BODY_EVENTO: ${{ github.event.issue.body }}
+        run: npm run --silent ingesta:replica -- resultado-response
 
       - name: Apply via resultado-reply CLI
         env:

@@ -258,9 +258,7 @@ describe('los workflows que publican réplicas', () => {
     const log = join(d, 'gh.log')
     writeFileSync(join(bin, 'npm'), `#!/bin/sh\nexit ${codigo}\n`, { mode: 0o755 })
     writeFileSync(join(bin, 'gh'), `#!/bin/sh\necho "$@" >> "${log}"\n`, { mode: 0o755 })
-    const campos = join(d, 'fields')
-    writeFileSync(campos, ['Q-ABC12301', 'Rol', 'Firma', CITA, url].map((c) => `${c}\0`).join(''))
-    const r = spawnSync('bash', ['-c', guion.replaceAll('/tmp/fields', campos)], {
+    const r = spawnSync('bash', ['-c', guion], {
       cwd: RAIZ,
       encoding: 'utf8',
       env: {
@@ -278,6 +276,11 @@ describe('los workflows que publican réplicas', () => {
         PERIODO: 'x',
         RECIBIDA: '2026-12-01',
         NOMBRE: '',
+        QID: 'Q-ABC12301',
+        ROLE: 'Rol',
+        FIRMANTE: 'Firma',
+        TEXT: CITA,
+        URL: url,
         QUOTE: CITA,
         SOURCE_URL: url,
       },
