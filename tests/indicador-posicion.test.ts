@@ -44,16 +44,17 @@ describe('cruzaMediana — una banda que toca el 50 no sostiene un lado', () => 
     expect(cruzaMediana({})).toBe(null)
   })
 
-  it('los seis que cruzan en el snapshot son exactamente estos', () => {
+  it('los siete que cruzan en el snapshot son exactamente estos', () => {
     const cruzan = indicadores.filter((i) => cruzaMediana(i.pares) === true).map((i) => i.id)
     expect(cruzan.sort()).toEqual(
       [
-        'a1532-150p-coste-unitario',
         'a163-coste-unitario',
         'a164-coste-unitario',
-        'a165-coste-unitario',
         'a342-340p-coste-unitario',
         'a3321-330p-coste-unitario',
+        'a4411-440p-coste-unitario',
+        'b132-130p-coste-unitario',
+        'b341-340p-coste-unitario',
       ].sort(),
     )
   })
@@ -100,12 +101,12 @@ describe('razonMediana — la columna × mediana', () => {
     expect(razonMediana({ valor: null } as Indicador)).toBe(null)
   })
 
-  it('colegios pagan ×3,01 la mediana en el snapshot publicado', () => {
+  it('colegios pagan ×3,25 la mediana en el snapshot publicado', () => {
     // Era ×3,09 hasta el 2026-10-19: Borriana declara 1 € de coste, una cifra
     // de relleno que ya no entra en el grupo, y la mediana sube de 32,51 a
-    // 33,31 €/m².
+    // 33,31 €/m². Con la entrega de 2025 pasa de ×3,01 a ×3,25.
     const colegios = indicadores.find((i) => i.id === 'b323-324-320p-coste-unitario')!
-    expect(razonMediana(colegios)).toBeCloseTo(3.01, 2)
+    expect(razonMediana(colegios)).toBeCloseTo(3.25, 2)
   })
 })
 
@@ -116,15 +117,17 @@ describe('particionPosiciones — el reparto que titula la página', () => {
     expect(p.situados).toBeGreaterThan(5)
   })
 
-  it('catorce comparables: seis no se distinguen, seis abajo, dos arriba', () => {
+  it('doce comparables: siete no se distinguen, tres abajo, dos arriba', () => {
     // Doce hasta el 2026-09-02. El agua (p20) y el alcantarillado (p23) entran
-    // por abajo al publicarse el cociente de las concesiones que declaran.
+    // por abajo al publicarse el cociente de las concesiones que declaran, y
+    // salen con la entrega de 2025, que vuelve a traer su coste a cero. También
+    // salen los parques, sin m²; el transporte entra al reunir quince pares.
     expect(p).toMatchObject({
-      situados: 14,
-      indistinguibles: 6,
-      abajo: 6,
+      situados: 12,
+      indistinguibles: 7,
+      abajo: 3,
       arriba: 2,
-      sinSituar: 1,
+      sinSituar: 0,
     })
   })
 

@@ -97,7 +97,16 @@ describe('scraper/indicador-lectura', () => {
   it('y la misma ficha, ya con cifra, dice de quién es ese dinero', () => {
     // La otra mitad: publicar el cociente de una concesión sin decir que sale
     // del recibo lo mete en el presupuesto municipal, que es de donde no sale.
-    const l = leerIndicador(byId('a161-coste-unitario'))
+    // La entrega de 2025 vuelve a traer el coste a cero: se construye con las
+    // cifras de la de 2024, la última que lo declaró.
+    const base = byId('a161-coste-unitario')
+    const l = leerIndicador({
+      ...base,
+      numerador: { ...base.numerador, valor: 1898034.08, estado: 'declarado', motivo: undefined },
+      valor: 1898034.08 / base.denominador.valor!,
+      pares: byId('a165-coste-unitario').pares,
+      comparable: true,
+    } as unknown as Indicador)
     expect(l.que).toMatch(/€ al año por cada m de red/)
     expect(l.que).toMatch(/no paga el presupuesto municipal sino el recibo/i)
     expect(l.donde).toMatch(/municipios valencianos de tamaño parecido/i)
@@ -146,10 +155,10 @@ describe('scraper/indicador-lectura', () => {
     const relativo = l.avisos.find((x) => /Medido contra sus pares/.test(x))
     expect(relativo, 'falta la lectura relativa en alumbrado').toBeDefined()
     expect(relativo).toMatch(/veces la mediana/)
-    // Lo que se movió es el COSTE declarado (36.298 € → 664.679 €) con los
+    // Lo que se movió es el COSTE declarado (36.298 € → 490.103 €) con los
     // puntos de luz subiendo: el divisor no explica el salto, así que la frase
     // dice qué se movió y no concluye «cuánto se declara» (2026-10-19).
-    expect(relativo).toMatch(/el coste declarado pasa de 36\.298\s€ a 664\.679\s€/)
+    expect(relativo).toMatch(/el coste declarado pasa de 36\.298\s€ a 490\.103\s€/)
     expect(relativo).not.toMatch(/cuánto se declara y no en cuánto cuesta/)
   })
 

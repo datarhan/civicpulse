@@ -78,19 +78,20 @@ describe('geometriaEje — el percentil ES la posición', () => {
    * módulo puro salen de la misma función. Si divergen, la fila diría una cosa
    * y la pastilla de al lado otra.
    */
-  it('el hueco concuerda con `cruzaMediana` en las catorce fichas comparables', () => {
+  it('el hueco concuerda con `cruzaMediana` en las doce fichas comparables', () => {
     // Catorce desde el 2026-09-02: el agua y el alcantarillado ganaron banda al
-    // dejar de rechazarse toda concesión. El recuento va fijo a propósito —una
+    // dejar de rechazarse toda concesión. Doce con la entrega de 2025: salen esos
+    // dos y los parques, y entra el transporte. El recuento va fijo a propósito —una
     // ficha que se cayera de la comparación pasaría inadvertida con un `>0`.
     const comparables = snap.indicadores.filter((i) => i.pares?.percentilBanda)
-    expect(comparables.length).toBe(14)
+    expect(comparables.length).toBe(12)
     let huecos = 0
     for (const i of comparables) {
       const g = geometriaEje({ percentil: i.pares.percentil, banda: i.pares.percentilBanda })
       expect(g.marcador.hueco, `${i.id}`).toBe(cruzaMediana(i.pares))
       if (g.marcador.hueco) huecos++
     }
-    expect(huecos).toBe(6)
+    expect(huecos).toBe(7)
   })
 })
 

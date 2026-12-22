@@ -96,11 +96,11 @@ describe('la frase que dice qué es el número', () => {
   it('nombra las dos cantidades, la glosa y el cociente', () => {
     // La ficha de policía local: la que el lector señaló por ilegible.
     const l = leerIndicador(byId('b132-130p-coste-unitario'))
-    expect(l.que).toContain('4.262.162')
-    expect(l.que).toContain('52 efectivos')
-    expect(l.que).toContain('81.965')
+    expect(l.que).toContain('4.210.769')
+    expect(l.que).toContain('61 efectivos')
+    expect(l.que).toContain('69.029')
     expect(l.que).toMatch(/plantilla|agentes|personal/i)
-    // Y dice que es un gasto ANUAL: sin eso, 81.965 € se lee como un sueldo.
+    // Y dice que es un gasto ANUAL: sin eso, 69.029 € se lee como un sueldo.
     expect(l.que).toMatch(/al año/)
   })
 

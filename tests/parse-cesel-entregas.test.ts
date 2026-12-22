@@ -52,7 +52,11 @@ describe('parseEntregasDisponibles', () => {
     // Se IMPORTA ENTREGAS, no se reescribe. Un test que copiase la tabla
     // seguiría verde con los adaptadores mirando otra cosa, que es exactamente
     // cómo se perdieron 298 contratos en este repositorio.
-    expect(parseEntregasDisponibles(fixture())).toEqual(ENTREGAS)
+    // La página guardada es del 2026-08-19 y acaba en 2024: se compara lo que
+    // ella ofrecía. Que el mapa esté al día contra el ministerio lo mira
+    // `check:cesel-entregas`, con red.
+    const hasta2024 = Object.fromEntries(Object.entries(ENTREGAS).filter(([, a]) => a <= 2024))
+    expect(parseEntregasDisponibles(fixture())).toEqual(hasta2024)
   })
 
   it('un documento sin desplegable devuelve vacío, no el mapa de casa', () => {

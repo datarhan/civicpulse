@@ -19,7 +19,8 @@ import { installFetchMock } from '../setup/mockFetch'
  * misma corrección que #148 hizo en /laboratorio/frontera.
  */
 const publicado = JSON.parse(readFileSync(resolve('public/data/indicadores.json'), 'utf8'))
-const RESIDUOS = 'a1621-coste-unitario'
+// Era la basura hasta la entrega de 2025, que trae otras toneladas.
+const LIMPIEZA = 'a163-coste-unitario'
 
 describe('CoberturaEficiencia — la nota de los denominadores congelados', () => {
   it('no le pone dirección al cociente', () => {
@@ -41,10 +42,10 @@ describe('CoberturaEficiencia — la nota de los denominadores congelados', () =
   })
 })
 
-/** La ficha de la basura, con la mitad congelada que se le pida. */
+/** La ficha de la limpieza, con la mitad congelada que se le pida. */
 function conMitad(num, den) {
   const snap = structuredClone(publicado)
-  const i = snap.indicadores.find((x) => x.id === RESIDUOS)
+  const i = snap.indicadores.find((x) => x.id === LIMPIEZA)
   i.declaracion.numerador = { ...i.declaracion.numerador, congelada: num, desde: num ? 2019 : null }
   i.declaracion.denominador = {
     ...i.declaracion.denominador,
@@ -57,7 +58,7 @@ function conMitad(num, den) {
 async function tarjetaDeclaracion(snap) {
   installFetchMock({ '/data/indicadores.json': snap })
   render(
-    <MemoryRouter initialEntries={[`/eficiencia/${RESIDUOS}`]}>
+    <MemoryRouter initialEntries={[`/eficiencia/${LIMPIEZA}`]}>
       <Routes>
         <Route path="/eficiencia/:id" element={<ServicioDetalle />} />
       </Routes>
@@ -69,8 +70,8 @@ async function tarjetaDeclaracion(snap) {
 
 describe('ServicioDetalle — «Sobre la declaración», según qué mitad se quedó parada', () => {
   it('con el denominador congelado dice que el cociente sigue al coste, sin dirección', async () => {
-    // Es el estado publicado de la basura: la premisa, medida.
-    const i = publicado.indicadores.find((x) => x.id === RESIDUOS)
+    // Es el estado publicado de la limpieza: la premisa, medida.
+    const i = publicado.indicadores.find((x) => x.id === LIMPIEZA)
     expect(i.declaracion.denominador.congelada).toBe(true)
     expect(i.declaracion.numerador.congelada).toBe(false)
     const texto = await tarjetaDeclaracion(publicado)

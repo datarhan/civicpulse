@@ -30,6 +30,11 @@ import { idDeParametro } from '../../src/scraper/ruta-de-servicio'
  * quedarse diciendo «· 0».
  */
 const publicado = JSON.parse(readFileSync(resolve('public/data/indicadores.json'), 'utf8'))
+// Con la entrega de 2025 el transporte llega a quince comparables y la clase se
+// queda vacía en lo publicado. El caso se construye quitándole los pares a esa
+// misma fila, para que la pastilla siga vigilada.
+const TRANSPORTE = 'a4411-440p-coste-unitario'
+const conHueco = publicado.indicadores.map((i) => (i.id === TRANSPORTE ? { ...i, pares: null } : i))
 
 // La página le pasa su formateador; aquí basta con que pinte una cifra.
 const formateaCon = (unidad) => (v) => `${v.toLocaleString('es-ES')} ${unidad}`
@@ -62,21 +67,17 @@ const filasPintadas = (container) =>
   )
 
 describe('/eficiencia · las pastillas de «Ver» reparten el libro publicado', () => {
-  it('premisa: hoy hay servicios con cociente y sin comparables, la clase que ninguna pastilla contaba', () => {
+  it('premisa: el libro que se pinta trae un servicio con cociente y sin comparables', () => {
     // Medida sobre los campos crudos del snapshot, no con las funciones de la
     // página: si la página y esta cuenta divergen, una de las dos se equivoca.
-    // Sin esta premisa, el día que el hueco se cierre las pruebas de abajo
-    // seguirían en verde sin haber mirado el caso que existen para mirar.
-    const sinComparables = publicado.indicadores.filter((i) => i.valor !== null && !i.pares)
-    expect(
-      sinComparables.length,
-      'ningún servicio con cociente se queda sin comparables: la pastilla ya no se pinta ' +
-        'y estas pruebas vigilan un caso que no existe — reléelas',
-    ).toBeGreaterThan(0)
+    // Sin esta premisa, las pruebas de abajo seguirían en verde sin haber
+    // mirado el caso que existen para mirar.
+    const sinComparables = conHueco.filter((i) => i.valor !== null && !i.pares)
+    expect(sinComparables.map((i) => i.id)).toContain(TRANSPORTE)
   })
 
   it('las cifras de las pastillas suman el total que dice la primera', () => {
-    const container = pintaLibro(publicado.indicadores)
+    const container = pintaLibro(conHueco)
     const { total, conCifra } = pastillas()
     expect(total).toEqual([`Los ${publicado.indicadores.length}`])
     expect(filasPintadas(container)).toHaveLength(publicado.indicadores.length)
@@ -85,10 +86,8 @@ describe('/eficiencia · las pastillas de «Ver» reparten el libro publicado', 
   })
 
   it('«Sin comparables suficientes» enseña exactamente las filas con cociente y sin comparables', () => {
-    const container = pintaLibro(publicado.indicadores)
-    const esperadas = publicado.indicadores
-      .filter((i) => i.valor !== null && !i.pares)
-      .map((i) => i.id)
+    const container = pintaLibro(conHueco)
+    const esperadas = conHueco.filter((i) => i.valor !== null && !i.pares).map((i) => i.id)
     fireEvent.click(screen.getByRole('button', { name: /^Sin comparables suficientes · \d+$/ }))
     expect(filasPintadas(container).sort()).toEqual([...esperadas].sort())
     // Y cada una lo dice en su celda, con las palabras de la fila.
@@ -102,8 +101,8 @@ describe('/eficiencia · las pastillas de «Ver» reparten el libro publicado', 
 
 /**
  * Las cuatro clases a la vez, con las cifras escritas a mano. El snapshot
- * publicado no trae ninguna fila sin cociente desde el 2026-09-02, así que por
- * sí solo no distingue una pastilla que cuente bien de una que se trague
+ * publicado no trae siempre una fila de cada una, así que por sí solo no
+ * distingue una pastilla que cuente bien de una que se trague
  * también las filas sin cociente.
  */
 describe('/eficiencia · una fila de cada clase', () => {
