@@ -555,7 +555,7 @@ export default function ServicioDetalle() {
             {competencia && (
               <div className="cp-card" data-tarjeta="">
                 <h2 className="mono" style={rotulo}>
-                  Quién responde de esta área
+                  {t('eficiencia.competencia.quien')}
                 </h2>
                 <CompetenciaDelegada
                   asignacion={competencia}

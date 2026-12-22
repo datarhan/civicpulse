@@ -240,6 +240,12 @@ export const CATALOGUE = {
       ': no dice que el coste ni el estado declarado sean de nadie.',
     'eficiencia.competencia.nota.costeYCalidad':
       ': no dice que el coste ni la calidad declarada del servicio sean de nadie.',
+    // El título del decreto, su boletín y las fechas en cifras son datos.
+    'eficiencia.competencia.decreto.republicado': 'Republicado del',
+    'eficiencia.competencia.decreto.enlace': 'decreto de delegación de áreas',
+    'eficiencia.competencia.decreto.fecha': ', de {fecha}',
+    'eficiencia.competencia.firmada': 'atribución firmada el {fecha}',
+    'eficiencia.competencia.quien': 'Quién responde de esta área',
     'eficiencia.empty': 'Todavía no hay indicadores calculados.',
     'eficiencia.subnav.aria': 'Secciones de la página',
     'eficiencia.subnav.lectura': 'Lectura',
@@ -4253,6 +4259,11 @@ export const CATALOGUE = {
       ": no diu que el cost ni l'estat declarat siguen de ningú.",
     'eficiencia.competencia.nota.costeYCalidad':
       ': no diu que el cost ni la qualitat declarada del servei siguen de ningú.',
+    'eficiencia.competencia.decreto.republicado': 'Republicat del',
+    'eficiencia.competencia.decreto.enlace': "decret de delegació d'àrees",
+    'eficiencia.competencia.decreto.fecha': ', de {fecha}',
+    'eficiencia.competencia.firmada': 'atribució signada el {fecha}',
+    'eficiencia.competencia.quien': "Qui respon d'esta àrea",
     'eficiencia.empty': 'Encara no hi ha indicadors calculats.',
     'eficiencia.subnav.aria': 'Seccions de la pàgina',
     'eficiencia.subnav.lectura': 'Lectura',

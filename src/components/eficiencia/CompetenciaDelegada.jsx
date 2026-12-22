@@ -30,6 +30,7 @@
  * Sin asignación no se pinta nada: un hueco es honesto, y el "no consta" vive
  * en el fichero, no aquí.
  */
+import { rellena } from '../../lib/formatters'
 import { useT } from '../../i18n'
 import { RetratoCargo } from './RetratoCargo'
 
@@ -164,26 +165,30 @@ export function CompetenciaDelegada({
               color: 'var(--ink50)',
             }}
           >
-            Republicado del{' '}
+            {t('eficiencia.competencia.decreto.republicado')}{' '}
             <a
               href={fuente.decreto.url}
               target="_blank"
               rel="noreferrer noopener"
               style={{ color: 'var(--civic)' }}
             >
-              decreto de delegación de áreas ↗
+              {t('eficiencia.competencia.decreto.enlace')} ↗
             </a>
             {fuente.decreto.expediente
               ? ` · ${fuente.decreto.expediente.split('·')[0].trim()}`
               : ''}
-            {fuente.decreto.fecha ? `, de ${fuente.decreto.fecha}` : ''}
+            {fuente.decreto.fecha
+              ? rellena(t('eficiencia.competencia.decreto.fecha'), { fecha: fuente.decreto.fecha })
+              : ''}
             {/* «firmado el 2026-08-23» iba pegado al anuncio del BOP de 2023, y
                 un decreto no se publica tres años antes de firmarse: la fecha
                 del decreto es `fuente.decreto.fecha` y ésta es la de QUIEN
                 curó la atribución. Dos fechas de dos cosas distintas puestas
                 seguidas, la segunda sin sujeto. Lo señaló la revisión lectora
                 del 2026-09-02. */}
-            {a.firmadoEl ? ` · atribución firmada el ${a.firmadoEl}` : ''}
+            {a.firmadoEl
+              ? ` · ${rellena(t('eficiencia.competencia.firmada'), { fecha: a.firmadoEl })}`
+              : ''}
           </p>
         )}
       </div>
