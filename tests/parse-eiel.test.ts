@@ -144,11 +144,19 @@ describe('parsePaginaEiel', () => {
   it.each([
     ['sólo cifras', '7500'],
     ['vacío', ''],
+    ['con el carácter de reemplazo', 'JARD\uFFFDN DE LA PE\uFFFDA'],
   ])('un nombre que no nombra (%s) es null, y la fila cuenta', (_n, nombre) => {
     const filas = parques(conFilas(crudo('PARQUE', 2025), primera, { nombre }))
     expect(filas[0].nombre).toBeNull()
     expect(filas).toHaveLength(129)
     expect(agregarEquipamiento(filas).nombresRetenidos).toBe(1)
+  })
+
+  it('un nombre legítimo con eñe y acentos sale intacto', () => {
+    const nombre = 'JARDÍN DE LA PEÑA'
+    const filas = parques(conFilas(crudo('PARQUE', 2025), primera, { nombre }))
+    expect(filas[0].nombre).toBe(nombre)
+    expect(agregarEquipamiento(filas).nombresRetenidos).toBe(0)
   })
 
   const roturas: [string, TablaEiel, (j: Crudo) => Crudo][] = [
@@ -185,14 +193,25 @@ describe('parsePaginaEiel', () => {
     ],
     ['una fila de otra fase', 'PARQUE', (j) => conFilas(j, primera, { fase: '2024' })],
     ['otro municipio', 'PARQUE', (j) => conFilas(j, primera, { mun: '215' })],
+    ['el 214 de otra provincia', 'PARQUE', (j) => conFilas(j, primera, { prov: '03' })],
     [
       'una longitud que no es número',
       'INFRAESTR_VIARIA',
       (j) => conFilas(j, primera, { longitud: null }),
     ],
+    [
+      'unas viviendas que no son número',
+      'INFRAESTR_VIARIA',
+      (j) => conFilas(j, primera, { viv_afecta: null }),
+    ],
+    [
+      'una superficie cubierta que no es número',
+      'PARQUE',
+      (j) => conFilas(j, primera, { s_cubi: null }),
+    ],
     ['una parcela que no es número', 'PARQUE', (j) => conFilas(j, primera, { s_sola: null })],
     [
-      'una superficie propia que no es número',
+      'una superficie al aire que no es número',
       'INSTAL_DEPORTIVA',
       (j) => conFilas(j, primera, { s_aire: null }),
     ],
@@ -203,7 +222,34 @@ describe('parsePaginaEiel', () => {
     ],
   ]
   it.each(roturas)('rompe la lectura: %s', (_n, tabla, romper) => {
-    expect(() => parsePaginaEiel(romper(crudo(tabla, 2025)), tabla, 2025)).toThrow(/\[eiel\]/)
+    expect(() => parsePaginaEiel(romper(crudo(tabla, 2025)), tabla, 2025)).toThrow(/^\[eiel\]/)
+  })
+
+  // Una página vacía DE VERDAD tiene su sobre entero (la de 2026). Lo que no lo
+  // tiene es una lectura fallida, y no puede salir como «sin datos».
+  const vacia = crudo('PARQUE', 2026)
+  const { content: _c, ...sinContent } = vacia
+  const { totalElements: _t, ...sinTotal } = vacia
+  const { last: _l, ...sinLast } = vacia
+  const malformadas: [string, unknown][] = [
+    ['null', null],
+    ['un objeto vacío', {}],
+    ['un cuerpo de error', { status: 500, error: 'Internal Server Error', path: '/eiel' }],
+    ['una lista suelta', []],
+    ['un texto', '<html>Mantenimiento</html>'],
+    ['un sobre vacío sin content', sinContent],
+    ['content null', { ...vacia, content: null }],
+    ['content que es un objeto', { ...vacia, content: {} }],
+    ['content que es un texto', { ...vacia, content: '' }],
+    ['una página vacía sin totalElements', sinTotal],
+    ['una página vacía con totalElements null', { ...vacia, totalElements: null }],
+    ['una página vacía con totalElements de texto', { ...vacia, totalElements: '0' }],
+    ['una página vacía sin last', sinLast],
+    ['una página vacía con last: false', { ...vacia, last: false }],
+    ['una fila que no es un objeto', { ...vacia, totalElements: 1, content: [null] }],
+  ]
+  it.each(malformadas)('una página malformada no es una fase vacía: %s', (_n, json) => {
+    expect(() => parsePaginaEiel(json, 'PARQUE', 2026)).toThrow(/^\[eiel\]/)
   })
 })
 
@@ -222,6 +268,15 @@ describe('los códigos del diccionario', () => {
     expect(titulares.size).toBe(2)
     for (const t of titulares) expect(TITULARES).toContain(t)
     expect(titulares).toContain(TITULAR_MUNICIPAL)
+  })
+
+  it('el dominio de titulares está entero: los diez códigos se leen', () => {
+    expect(TITULARES).toHaveLength(10)
+    expect(new Set(TITULARES).size).toBe(10)
+    for (const titular of TITULARES) {
+      const filas = parques(conFilas(crudo('PARQUE', 2025), primera, { titular }))
+      expect(filas[0].titular).toBe(titular)
+    }
   })
 
   it('las cuatro tablas admiten los tres grados y «en ejecución»; sólo el viario, NP', () => {
@@ -295,7 +350,7 @@ describe('agregarViario', () => {
   it('«otros viarios» (OT) se lee, pero no se agrega: lo decide una persona', () => {
     const filas = viario(conFilas(crudo('INFRAESTR_VIARIA', 2025), primera, { tipo_infr: 'OT' }))
     expect(filas).toHaveLength(50)
-    expect(() => agregarViario(filas)).toThrow(/\[eiel\].*tipo OT/)
+    expect(() => agregarViario(filas)).toThrow(/^\[eiel\].*tipo OT/)
   })
 })
 
@@ -368,6 +423,18 @@ describe('agregarEquipamiento', () => {
     expect(a.otrosTitulares).toBe(5)
   })
 
+  it('lo de otro titular se aparta primero: ni «en ejecución» ni nombre retenido', () => {
+    const ajena = (f: Fila) => f.titular !== TITULAR_MUNICIPAL
+    const base = agregarEquipamiento(deportivas(crudo('INSTAL_DEPORTIVA', 2025)))
+    const a = agregarEquipamiento(
+      deportivas(conFilas(crudo('INSTAL_DEPORTIVA', 2025), ajena, { estado: 'E', nombre: '' })),
+    )
+    expect(a.otrosTitulares).toBe(5)
+    expect(a.enEjecucion).toBe(0)
+    expect(a.nombresRetenidos).toBe(0)
+    expect(a).toEqual(base)
+  })
+
   it('una zona en ejecución sale de lo valorado y se cuenta aparte', () => {
     const a = agregarEquipamiento(
       parques(conFilas(crudo('PARQUE', 2025), primera, { estado: 'E' })),
@@ -413,13 +480,47 @@ describe('huellaDeFase', () => {
     expect(huella('PARQUE', 2023)).toBe(huella('PARQUE', 2024))
   })
 
-  it('cambiar sólo un nombre no la mueve; cambiar un estado o una superficie, sí', () => {
-    const con = (cambio: Fila) =>
-      huellaDeFase(parques(conFilas(crudo('PARQUE', 2025), primera, cambio)))
-    const base = huella('PARQUE', 2025)
-    expect(con({ nombre: 'OTRO NOMBRE' })).toBe(base)
-    expect(con({ estado: 'M' })).not.toBe(base)
-    expect(con({ s_sola: 29301 })).not.toBe(base)
-    expect(con({ s_aire: 29301 })).not.toBe(base)
+  it('cambiar sólo un nombre no la mueve', () => {
+    const j = conFilas(crudo('PARQUE', 2025), primera, { nombre: 'OTRO NOMBRE' })
+    expect(huellaDeFase(parques(j))).toBe(huella('PARQUE', 2025))
+  })
+
+  it('no depende del orden de las filas', () => {
+    for (const tabla of TABLAS_EIEL) {
+      const { filas } = pagina(tabla, 2025)
+      const alReves = [...filas].reverse()
+      expect(alReves).not.toEqual(filas)
+      expect(huellaDeFase(alReves)).toBe(huellaDeFase(filas))
+    }
+  })
+
+  // `viv_afecta` sólo vale en un tramo NP: por eso se cambia el primero de ellos.
+  const medidos: [TablaEiel, string, Fila, Fila?][] = [
+    ['INFRAESTR_VIARIA', 'tipo', { tipo_infr: 'TR' }],
+    ['INFRAESTR_VIARIA', 'estado', { estado: 'M' }],
+    ['INFRAESTR_VIARIA', 'metros', { longitud: 8477 }],
+    ['INFRAESTR_VIARIA', 'viviendas', { viv_afecta: 9999 }, { estado: 'NP' }],
+    ['PARQUE', 'titular', { titular: 'PV' }],
+    ['PARQUE', 'estado', { estado: 'M' }],
+    ['PARQUE', 'm2Propia, por lo cubierto', { s_cubi: 1 }],
+    ['PARQUE', 'm2Propia, por lo que está al aire', { s_aire: 29301 }],
+    ['PARQUE', 'm2Parcela', { s_sola: 29301 }],
+    ['INSTAL_DEPORTIVA', 'titular', { titular: 'PV' }],
+    ['INSTAL_DEPORTIVA', 'estado', { estado: 'M' }],
+    ['INSTAL_DEPORTIVA', 'm2Propia', { s_aire: 2555 }],
+    ['INSTAL_DEPORTIVA', 'm2Parcela', { s_sola: 4583 }],
+    ['ALUMBRADO', 'calidad', { calidad: 'M' }],
+    ['ALUMBRADO', 'puntos', { puntos_luz: 366 }],
+  ]
+  it.each(medidos)('cambia si cambia lo medido: %s, %s', (tabla, _campo, cambio, donde = {}) => {
+    const j = crudo(tabla, 2025)
+    const cual = j.content.findIndex((f) => Object.entries(donde).every(([k, v]) => f[k] === v))
+    expect(cual).toBeGreaterThanOrEqual(0)
+    const { filas } = parsePaginaEiel(
+      conFilas(j, (_f, i) => i === cual, cambio),
+      tabla,
+      2025,
+    )
+    expect(huellaDeFase(filas)).not.toBe(huella(tabla, 2025))
   })
 })
