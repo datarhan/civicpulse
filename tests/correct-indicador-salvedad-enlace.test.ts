@@ -39,8 +39,7 @@ const corrige = (field: string, nuevo: string) =>
       FICHA.id,
       '--field',
       field,
-      '--new',
-      nuevo,
+      ...(nuevo === '--refrescar' ? [nuevo] : ['--new', nuevo]),
       '--reason',
       MOTIVO,
       '--editor',
@@ -83,6 +82,22 @@ describe('correct-indicador: salvedades y enlaces', { timeout: 60_000 }, () => {
       lineaDeCita(FICHA.citas[0]),
       '(no había enlace)',
     ])
+  })
+
+  it('--refrescar trae las celdas con la cifra, no sólo el valor y el periodo', () => {
+    const panel = JSON.parse(readFileSync(join(RAIZ, 'public/data/indicadores.json'), 'utf8'))
+    const vivo = panel.municipales.find((m: { id: string }) => m.id === FICHA.indicadorId)
+    const vieja = structuredClone(JSON.parse(PUBLICADO))
+    const f = vieja.items.find((x: { id: string }) => x.id === FICHA.id)
+    f.medicion = { ...f.medicion, periodo: '1999-T1', valor: 1, fuentes: ['pmp:1999-T1:dias'] }
+    writeFileSync(join(dir, DESTINO), JSON.stringify(vieja))
+    writeFileSync(join(dir, 'public/data/indicadores.json'), JSON.stringify(panel))
+    const r = corrige('medicion', '--refrescar')
+    expect(r.status, r.stderr).toBe(0)
+    expect(leida().medicion).toMatchObject({
+      periodo: vivo.periodo,
+      fuentes: [vivo.numerador.fuente, vivo.denominador.fuente],
+    })
   })
 
   it.each([

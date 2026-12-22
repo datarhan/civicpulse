@@ -155,6 +155,10 @@ function main(): void {
           }
         : ficha!.medicion.pares
 
+    const fuentesVivas = [vivo?.numerador?.fuente, vivo?.denominador?.fuente].filter(
+      (x): x is string => typeof x === 'string',
+    )
+
     // Una línea, con el percentil: ver `lineaDeMedicion`.
     original = lineaDeMedicion(ficha!.medicion)
     corregido = lineaDeMedicion({
@@ -168,6 +172,10 @@ function main(): void {
       valor: cotejo.actual,
       periodo: cotejo.periodoActual ?? ficha!.medicion.periodo,
       ...(paresVivos ? { pares: paresVivos } : {}),
+      // Las celdas van con la cifra: la ficha del plazo de pago habría quedado
+      // con el valor de 2026-T3 y las fuentes de 2026-T1, y ninguna guarda mira
+      // las que no son `cesel:`.
+      ...(fuentesVivas.length ? { fuentes: fuentesVivas } : {}),
     }
     process.stdout.write(
       `[correct-indicador] el texto NO se ha tocado. Si el titular deja de ser cierto con ` +

@@ -5,7 +5,7 @@
  * publican con la misma norma.
  *
  *   Fuente : https://www.hacienda.gob.es/cdi/pmp/pmp-series-rd-1040-2017.xlsx
- *   Norma  : RD 1040/2017 · plazo legal 30 días (Ley 3/2004, LOEPSF art. 13.6)
+ *   Norma  : metodología del RD 1040/2017 · plazo legal 30 días (Ley 3/2004, art. 4)
  *
  * A diferencia de CESEL, aquí el ministerio SÍ publica la serie completa y a
  * todos los municipios en un único fichero, así que este es el único indicador
