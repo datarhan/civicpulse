@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import {
@@ -39,7 +39,8 @@ import {
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
 import { ANIO_BASE_MINIMO, cuestaConsigue, impreso } from '../src/scraper/cuesta-consigue'
-import { pedirEiel } from '../scripts/lib/eiel-fetch'
+import { conCausas, pedirEiel } from '../scripts/lib/eiel-fetch'
+import { SIN_LICENCIA, pasada } from '../scripts/lib/eiel-orden'
 import { TABLA_EIEL_DE_SERVICIO } from '../src/scraper/eiel-servicios'
 import { CAUSAL, validarResultados, type IndicadorResultado } from '../src/scraper/resultados'
 
@@ -1325,6 +1326,9 @@ describe('huellaDeSnapshot', () => {
   })
 })
 
+/** Lo que sigue al nombre de «MAS DE BALO 1» en cada línea. */
+const BALO = '(0005) · 60.305 m², parcela de 60.305 m²'
+
 describe('decidirEscritura', () => {
   const decidir = (a: Partial<Parameters<typeof decidirEscritura>[0]>) =>
     decidirEscritura({
@@ -1444,8 +1448,8 @@ describe('decidirEscritura', () => {
       alterada('PARQUE', (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }),
     )
     expect(decidir({ nuevo: nombre }).cambios).toEqual([
-      'PARQUE · declarados en mal estado: sale «MAS DE BALO 1» (0005)',
-      'PARQUE · declarados en mal estado: entra «X» (0005)',
+      `PARQUE · declarados en mal estado: sale «MAS DE BALO 1» ${BALO}`,
+      `PARQUE · declarados en mal estado: entra «X» ${BALO}`,
     ])
     const fuente = { ...SNAP, fuente: { ...SNAP.fuente, licencia: 'otra licencia' } }
     expect(decidir({ nuevo: fuente }).cambios).toEqual(['también cambia: fuente'])
@@ -1473,9 +1477,101 @@ describe('un cambio no tapa otro de la misma tabla', () => {
     )
     expect(cambios(SNAP, nuevo)).toEqual([
       'PARQUE · fase 2025: vuelve a entregarse con otras medidas',
-      'PARQUE · declarados en mal estado: sale «MAS DE BALO 1» (0005)',
-      'PARQUE · declarados en mal estado: entra «X» (0005)',
+      `PARQUE · declarados en mal estado: sale «MAS DE BALO 1» ${BALO}`,
+      `PARQUE · declarados en mal estado: entra «X» ${BALO}`,
     ])
+  })
+
+  /** Dos de la MISMA entidad y distinta superficie: con el nombre y la entidad no se nota. */
+  const pareja = () => {
+    const { filas } = SNAP.tablas.zonasVerdes.ultimo
+    const a = filas[0]
+    const b = filas.find((m) => m.entidad === a.entidad && m.m2Propia !== a.m2Propia)
+    expect(b).toBeDefined()
+    return [a, b]
+  }
+  /** La página con esos dos nombres cruzados y nada más. */
+  const cruzados = (j: Crudo) => {
+    const [a, b] = pareja().map((m) => m.nombre)
+    const fila = (n: string) => j.content.findIndex((f) => f.nombre === n)
+    const [ia, ib] = [fila(a), fila(b)]
+    expect(Math.min(ia, ib)).toBeGreaterThanOrEqual(0)
+    const conA = conFilas(j, (_f, i) => i === ia, { nombre: b })
+    return conPagina(
+      parsePaginaEiel(
+        conFilas(conA, (_f, i) => i === ib, { nombre: a }),
+        'PARQUE',
+        2025,
+      ),
+    )
+  }
+
+  it('dos nombres que se cruzan salen, con el sitio que deja y toma cada uno', () => {
+    const [a, b] = pareja()
+    const c = cambios(SNAP, cruzados(crudo('PARQUE', 2025)))
+    expect(c).toHaveLength(4)
+    for (const m of [a, b]) {
+      expect(c.filter((l) => l.includes(` sale «${m.nombre}» `))).toHaveLength(1)
+      expect(c.filter((l) => l.includes(` entra «${m.nombre}» `))).toHaveLength(1)
+    }
+  })
+
+  it('y salen también si la fase vuelve a entregarse', () => {
+    const j = conFilas(crudo('PARQUE', 2025), primera, { s_sola: 29301 })
+    const c = cambios(SNAP, cruzados(j))
+    expect(c[0]).toBe('PARQUE · fase 2025: vuelve a entregarse con otras medidas')
+    expect(c.filter((l) => / (sale|entra) «/.test(l))).toHaveLength(4)
+  })
+
+  it('cualquier hoja o lista del snapshot que cambie da al menos un cambio, y con nombre', () => {
+    type Ruta = (string | number)[]
+    const hojas: Ruta[] = []
+    const listas: Ruta[] = []
+    const recorrer = (x: unknown, ruta: Ruta): void => {
+      if (typeof x !== 'object' || x === null) return void hojas.push(ruta)
+      if (Array.isArray(x)) {
+        if (x.length > 1) listas.push(ruta)
+        x.forEach((v, i) => recorrer(v, [...ruta, i]))
+      } else Object.entries(x).forEach(([k, v]) => recorrer(v, [...ruta, k]))
+    }
+    const { generatedAt: _g, ...escrito } = SNAP
+    recorrer(escrito, [])
+    expect(hojas.length).toBeGreaterThan(200)
+    expect(listas.length).toBeGreaterThan(5)
+
+    const con = (ruta: Ruta, cambiar: (v: any) => unknown) => {
+      const s = deDisco(SNAP)
+      const padre = ruta.slice(0, -1).reduce<any>((o, k) => o[k], s)
+      padre[ruta.at(-1)] = cambiar(padre[ruta.at(-1)])
+      return s
+    }
+    const mudas: string[] = []
+    const probar = (ruta: Ruta, s: EielSnapshot) => {
+      const c = cambios(SNAP, s)
+      if (!c.length || c.some((l) => l.includes('no sabe nombrar'))) mudas.push(ruta.join('.'))
+    }
+    for (const r of hojas) {
+      probar(
+        r,
+        con(r, (v) => (typeof v === 'number' ? v + 1 : `${v}x`)),
+      )
+    }
+    for (const r of listas) {
+      probar(
+        r,
+        con(r, (v) => [...v].reverse()),
+      )
+      probar(
+        r,
+        con(r, (v) => v.slice(1)),
+      )
+    }
+    expect(mudas).toEqual([])
+  })
+
+  it('algo que esta versión no conoce tampoco sale mudo', () => {
+    const previo = { ...SNAP, otraClave: 1 } as EielSnapshot
+    expect(cambios(previo, SNAP)).toEqual(['cambia algo que este avance no sabe nombrar'])
   })
 
   it('una fase nueva y un nombre que se arregla en otra ya leída: salen los dos', () => {
@@ -1501,15 +1597,17 @@ describe('listaDeMalos', () => {
     const lista = listaDeMalos(SNAP)
     const { zonasVerdes, deportivas } = SNAP.tablas
     expect(lista).toHaveLength(zonasVerdes.ultimo.filas.length + deportivas.ultimo.filas.length)
-    expect(lista[0]).toBe('PARQUE · fase 2025: «MAS DE BALO 1» (0005) · 60.305 m²')
+    expect(lista[0]).toBe(`PARQUE · fase 2025: «MAS DE BALO 1» ${BALO}`)
     expect(lista).toContain(
-      'INSTAL_DEPORTIVA · fase 2025: «POLIDEPORTIVO MUNICIPAL» (0002) · 16.077 m²',
+      'INSTAL_DEPORTIVA · fase 2025: «POLIDEPORTIVO MUNICIPAL» (0002) · 16.077 m², parcela de 20.441 m²',
     )
   })
 
   it('un nombre retenido no se inventa', () => {
     const s = construir([alterada('PARQUE', primera, { nombre: '', estado: 'M' })])
-    expect(listaDeMalos(s)).toContain('PARQUE · fase 2025: [nombre ilegible] (0001) · 29.300 m²')
+    expect(listaDeMalos(s)).toContain(
+      'PARQUE · fase 2025: [nombre ilegible] (0001) · 29.300 m², parcela de 29.300 m²',
+    )
   })
 })
 
@@ -1568,6 +1666,79 @@ describe('pedirEiel', () => {
       `[eiel] PARQUE fase 2025: HTTP ${status}`,
     )
     await expect(pedirEiel('PARQUE', 2025, con200('{}'))).resolves.toBe('{}')
+  })
+})
+
+describe('pedirEiel: el estado y la causa', () => {
+  it('un estado que no es 200 se dice aunque el cuerpo no se pueda leer', async () => {
+    const text = vi.fn(async () => {
+      throw new Error('cuerpo roto')
+    })
+    const res = (async () => ({ status: 503, text })) as unknown as typeof fetch
+    await expect(pedirEiel('PARQUE', 2025, res)).rejects.toThrow(
+      '[eiel] PARQUE fase 2025: HTTP 503',
+    )
+    expect(text).not.toHaveBeenCalled()
+  })
+
+  it('conCausas baja hasta el motivo de la red, sin repetir lo ya dicho', async () => {
+    const dns = Object.assign(new Error('getaddrinfo ENOTFOUND ejemplo.test'), {
+      code: 'ENOTFOUND',
+    })
+    const cae = (async () => {
+      throw new TypeError('fetch failed', { cause: dns })
+    }) as typeof fetch
+    const err = await pedirEiel('PARQUE', 2024, cae).catch((e: unknown) => e)
+    expect(conCausas(err)).toBe(
+      '[eiel] PARQUE fase 2024: no se pudo leer la fuente (fetch failed) · ' +
+        'causa: getaddrinfo ENOTFOUND ejemplo.test',
+    )
+    // Node deja vacío el mensaje de un AggregateError: queda el código.
+    const varios = Object.assign(new AggregateError([]), { code: 'ECONNREFUSED' })
+    expect(conCausas(new Error('no hay red', { cause: varios }))).toBe(
+      'no hay red · causa: ECONNREFUSED',
+    )
+    expect(conCausas(new Error('a secas'))).toBe('a secas')
+    expect(conCausas('un texto')).toBe('un texto')
+  })
+})
+
+describe('pasada', () => {
+  const montar = (fuente: EielSnapshot['fuente'], confirmar: boolean) => {
+    const pasos = {
+      avanzar: vi.fn(async () => SNAP),
+      rehacer: vi.fn(async () => SNAP),
+      resolver: vi.fn(async () => {}),
+    }
+    return { pasos, correr: () => pasada({ fuente, confirmar, ...pasos }) }
+  }
+
+  it.each([false, true])(
+    'sin licencia no se lee nada, ni de la red ni de la caché (confirmar: %s)',
+    async (confirmar) => {
+      const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+      try {
+        const { pasos, correr } = montar({ ...SNAP.fuente, licenciaComprobada: null }, confirmar)
+        await correr()
+        for (const paso of Object.values(pasos)) expect(paso).not.toHaveBeenCalled()
+        expect(log.mock.calls).toEqual([[`[eiel] ${SIN_LICENCIA}`]])
+      } finally {
+        log.mockRestore()
+      }
+    },
+  )
+
+  it('con licencia, cada paso lee de lo suyo y sólo de lo suyo', async () => {
+    const avance = montar(SNAP.fuente, false)
+    await avance.correr()
+    expect(avance.pasos.avanzar).toHaveBeenCalledOnce()
+    expect(avance.pasos.rehacer).not.toHaveBeenCalled()
+    expect(avance.pasos.resolver).toHaveBeenCalledWith(SNAP)
+
+    const confirma = montar(SNAP.fuente, true)
+    await confirma.correr()
+    expect(confirma.pasos.rehacer).toHaveBeenCalledOnce()
+    expect(confirma.pasos.avanzar).not.toHaveBeenCalled()
   })
 })
 

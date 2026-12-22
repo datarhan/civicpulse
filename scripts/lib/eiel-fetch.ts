@@ -18,19 +18,31 @@ export async function pedirEiel(
 ): Promise<string> {
   const donde = `[eiel] ${tabla} fase ${fase}`
   let status: number
-  let cuerpo: string
   try {
     const res = await pedir(`${BASE}/${tabla}?operacion=I`, {
       headers: { 'User-Agent': UA, ineCode: '46', municipio: '214', fase: String(fase) },
       signal: AbortSignal.timeout(PLAZO_MS),
     })
     status = res.status
-    // Dentro del mismo `try`: el plazo también puede agotarse a mitad del cuerpo.
-    cuerpo = await res.text()
+    // El estado antes que el cuerpo: un 503 con el cuerpo roto sigue siendo un 503.
+    // Y el cuerpo dentro del `try`: el plazo también puede agotarse a la mitad.
+    if (status === 200) return await res.text()
   } catch (e) {
     const motivo = e instanceof Error ? e.message : String(e)
     throw new Error(`${donde}: no se pudo leer la fuente (${motivo})`, { cause: e })
   }
-  if (status !== 200) throw new Error(`${donde}: HTTP ${status}`)
-  return cuerpo
+  throw new Error(`${donde}: HTTP ${status}`)
+}
+
+/** El mensaje y sus causas: «fetch failed» guarda en la suya si fue el DNS o el plazo. */
+export function conCausas(err: unknown): string {
+  let dicho = err instanceof Error ? err.message : String(err)
+  let causa = err instanceof Error ? err.cause : undefined
+  for (let i = 0; causa !== undefined && causa !== null && i < 5; i++) {
+    const { message, code } = causa as { message?: string; code?: string }
+    const texto = message || code || String(causa)
+    if (!dicho.includes(texto)) dicho += ` · causa: ${texto}`
+    causa = (causa as { cause?: unknown }).cause
+  }
+  return dicho
 }

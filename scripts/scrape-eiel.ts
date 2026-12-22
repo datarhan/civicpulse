@@ -39,7 +39,6 @@ import {
   construirEiel,
   decidirEscritura,
   exigirAlgunDato,
-  faltaLaLicencia,
   huellaDeSnapshot,
   licenciaComprobada,
   listaDeMalos,
@@ -48,7 +47,8 @@ import {
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
 import { startRun, NO_LLM_STATS, type RunRecorder } from '../src/scraper/run-manifest'
-import { pedirEiel } from './lib/eiel-fetch'
+import { conCausas, pedirEiel } from './lib/eiel-fetch'
+import { SIN_LICENCIA, pasada } from './lib/eiel-orden'
 import { PROMESAS, vedaActiva } from './lib/veda'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -70,8 +70,7 @@ const FUENTE: EielSnapshot['fuente'] = {
 }
 
 const MOTIVO: Record<ReturnType<typeof decidirEscritura>['motivo'], string> = {
-  'sin-licencia':
-    'no se pregunta ni se escribe: falta comprobar la licencia y su atribución (la respuesta del ministerio)',
+  'sin-licencia': SIN_LICENCIA,
   veda: 'no se escribe: hay veda electoral y algo cambiaría',
   'sin-confirmar':
     'no se escribe todavía: si el avance es correcto, npm run scrape:eiel -- --confirmar',
@@ -148,13 +147,8 @@ async function rehacer(rec: RunRecorder): Promise<EielSnapshot> {
   })
 }
 
-async function pasada(rec: RunRecorder, confirmar: boolean): Promise<void> {
-  // Lo primero, antes de la red y de la caché: sin licencia no hay nada que leer.
-  if (faltaLaLicencia(FUENTE)) {
-    console.log(`[eiel] ${MOTIVO['sin-licencia']}`)
-    return
-  }
-  const nuevo = confirmar ? await rehacer(rec) : await avanzar(rec)
+/** Con lo ya leído: qué cambiaría y, si se confirma y se puede, escribirlo. */
+async function resolver(nuevo: EielSnapshot, confirmar: boolean): Promise<void> {
   // Un eiel.json que está y no se puede leer rompe aquí: no es una primera escritura.
   const previo: EielSnapshot | null = existsSync(OUT)
     ? JSON.parse(await readFile(OUT, 'utf8'))
@@ -211,7 +205,14 @@ async function main() {
   const confirmar = process.argv.includes('--confirmar')
   const rec = startRun('scrape-eiel', { mode: 'fetch', getStats: () => NO_LLM_STATS })
   try {
-    await pasada(rec, confirmar)
+    // `pasada` mira la licencia antes de llamar a ninguna de las tres.
+    await pasada({
+      fuente: FUENTE,
+      confirmar,
+      avanzar: () => avanzar(rec),
+      rehacer: () => rehacer(rec),
+      resolver: (nuevo) => resolver(nuevo, confirmar),
+    })
   } catch (err) {
     rec.finish({ exitCode: 1 })
     throw err
@@ -220,6 +221,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error(err instanceof Error ? err.message : err)
+  console.error(conCausas(err))
   process.exit(1)
 })

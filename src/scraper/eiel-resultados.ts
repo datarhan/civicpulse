@@ -539,32 +539,32 @@ export function huellaDeSnapshot({ generatedAt: _fecha, ...resto }: EielSnapshot
 }
 
 type Malo = AgregadoEquipamiento['malos'][number]
-const conNombre = (m: Malo) =>
-  `${m.nombre === null ? '[nombre ilegible]' : `«${m.nombre}»`} (${m.entidad})`
+/** La fila entera, no sólo el nombre: dos nombres que se cruzan son otra lista. */
+const filaEscrita = (m: Malo) =>
+  `${m.nombre === null ? '[nombre ilegible]' : `«${m.nombre}»`} (${m.entidad}) · ` +
+  `${fmt(m.m2Propia)} m², parcela de ${fmt(m.m2Parcela)} m²`
 
 /** Los sitios que la página listaría por su nombre, para que se lean antes de confirmar. */
 export function listaDeMalos(s: EielSnapshot): string[] {
   return (['PARQUE', 'INSTAL_DEPORTIVA'] as const).flatMap((tabla) => {
     const { ultimo } = s.tablas[CLAVE_DE_TABLA[tabla]] as TablaEquipamiento
-    return (ultimo?.filas ?? []).map(
-      (m) => `${tabla} · fase ${ultimo.fase}: ${conNombre(m)} · ${fmt(m.m2Propia)} m²`,
-    )
+    return (ultimo?.filas ?? []).map((m) => `${tabla} · fase ${ultimo.fase}: ${filaEscrita(m)}`)
   })
 }
 
 /** Lo que está en `xs` y no en `ys`, contando repetidos. */
-function menos(xs: string[], ys: string[]): string[] {
-  const quedan = [...ys]
+function menos<T>(xs: T[], ys: T[]): T[] {
+  const quedan = ys.map(canonico)
   return xs.filter((x) => {
-    const i = quedan.indexOf(x)
+    const i = quedan.indexOf(canonico(x))
     if (i >= 0) quedan.splice(i, 1)
     return i < 0
   })
 }
 
 /**
- * Lo que cambia en una tabla: las fases cuyas medidas se mueven, los nombres de
- * la lista y los ilegibles. `resto` dice si cambia algo más que esas líneas no
+ * Lo que cambia en una tabla: las fases cuyas medidas se mueven, las filas de la
+ * lista y los nombres ilegibles. `resto` dice si cambia algo más que esas líneas no
  * cuentan: una fase que vuelve a entregarse no puede tapar otro cambio.
  */
 function cambiosDeTabla(
@@ -597,22 +597,25 @@ function cambiosDeTabla(
     ]
   })
 
-  const nombres = (t: Leida) => (t.ultimo?.filas ?? []).map(conNombre)
+  const [malosAntes, malosAhora] = [antes, ahora].map((t) => t.ultimo?.filas ?? [])
   const lista = `${tabla} · declarados en mal estado:`
-  const deNombres = previo
+  const deLaLista = previo
     ? [
-        ...menos(nombres(antes), nombres(ahora)).map((n) => `${lista} sale ${n}`),
-        ...menos(nombres(ahora), nombres(antes)).map((n) => `${lista} entra ${n}`),
+        ...menos(malosAntes, malosAhora).map((m) => `${lista} sale ${filaEscrita(m)}`),
+        ...menos(malosAhora, malosAntes).map((m) => `${lista} entra ${filaEscrita(m)}`),
       ]
     : []
 
-  const ultimaMovida = [antes, ahora].some((t) => t.ultimo && movidas.includes(t.ultimo.fase))
+  // Con las mismas filas aún puede cambiar su orden, o la fase de la que se dice que son.
+  const faseDe = (t: Leida) => t.ultimo?.fase ?? null
+  const otraFase = movidas.includes(faseDe(antes)) || movidas.includes(faseDe(ahora))
   const sinContar = (t: Leida) =>
     canonico({
       porFase: t.porFase.filter((f) => !movidas.includes(f.fase)),
-      ultimo: ultimaMovida ? null : t.ultimo?.filas.map(({ nombre: _n, ...m }) => m),
+      fase: otraFase ? null : faseDe(t),
+      filas: deLaLista.length ? null : (t.ultimo?.filas ?? null),
     })
-  return { lineas: [...deFases, ...deNombres], resto: sinContar(antes) !== sinContar(ahora) }
+  return { lineas: [...deFases, ...deLaLista], resto: sinContar(antes) !== sinContar(ahora) }
 }
 
 function cambiosDeValores(previo: EielSnapshot | null, nuevo: EielSnapshot): string[] {
@@ -646,11 +649,16 @@ function cambiosEntre(previo: EielSnapshot | null, nuevo: EielSnapshot): string[
         ...porTabla.filter((t) => t.resto).map((t) => `tablas.${t.clave}`),
       ]
     : []
-  return [
+  const cambios = [
     ...porTabla.flatMap((t) => t.lineas),
     ...cambiosDeValores(previo, nuevo),
     ...(otros.length ? [`también cambia: ${otros.join(', ')}`] : []),
   ]
+  // Lo que garantiza que «ninguno» quiera decir ninguno, venga lo que venga en `previo`.
+  if (!cambios.length && previo && huellaDeSnapshot(previo) !== huellaDeSnapshot(nuevo)) {
+    return ['cambia algo que este avance no sabe nombrar']
+  }
+  return cambios
 }
 
 /** ¿Falta la licencia comprobada, o alguno de los dos textos que la acompañan? */
