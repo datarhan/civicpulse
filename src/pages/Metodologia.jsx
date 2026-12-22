@@ -3278,11 +3278,12 @@ function ContratoEditorial() {
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>La mitad de abajo de esa división casi nunca se vuelve a medir.</strong> Al
-          recorrer las diez entregas publicadas aparece que la mayoría de las unidades físicas
-          repiten exactamente el mismo valor entrega tras entrega, mientras que prácticamente ningún
-          coste se queda quieto. Riba-roja declara las mismas toneladas de residuos, los mismos
-          metros cuadrados de limpieza y los mismos puntos de luz desde 2018-2019, con el coste
-          actualizado cada año. Un cociente así{' '}
+          recorrer las entregas publicadas aparece que la mayoría de las unidades físicas repiten
+          exactamente el mismo valor entrega tras entrega, mientras que prácticamente ningún coste
+          se queda quieto. Riba-roja declaró las mismas toneladas de residuos y los mismos puntos de
+          luz de 2019 a 2024, con un coste distinto en cada entrega; en la de 2025 las dos
+          cantidades cambian, y los metros cuadrados de limpieza siguen siendo los de 2018. Un
+          cociente con la cantidad repetida{' '}
           {/* Decía «puede subir sin que el servicio haya cambiado»: una
               dirección que el dato no tiene —el €/t de la basura baja de 78,22
               a 66,94 con las mismas toneladas—. Verificación del barrido lector
@@ -3420,8 +3421,8 @@ function ContratoEditorial() {
           escalón, junto al coste y nunca divididos por él: es el bloque siguiente.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
-          <strong>Qué entregas hay, y por qué no están todas.</strong> El ministerio publica once
-          ejercicios (2014–2024) pero sólo vuelca uno entero en abierto. Los demás salen de su
+          <strong>Qué entregas hay, y por qué no están todas.</strong> El ministerio publica doce
+          ejercicios (2014–2025) pero sólo vuelca uno entero en abierto. Los demás salen de su
           aplicación de consulta, en un fichero por comunidad autónoma que hay que pedir desde un
           navegador. Cada tarjeta titula con la entrega <strong>más reciente</strong> de la que hay
           datos y se compara con los municipios de <strong>esa misma entrega</strong>: enfrentar la
@@ -3471,10 +3472,11 @@ function ContratoEditorial() {
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           Comparar entregas entre sí sirve además para detectar cuándo una viene mal. El alumbrado
           público pasa de 21,76 a 147,25 € por punto de luz entre 2021 y 2024, y el salto no está en
-          el denominador: el ayuntamiento declara los mismos 4.514 puntos de luz desde 2019 sin
-          volver a contarlos. Lo que se multiplica es el coste declarado — 98 mil euros en 2021, 664
-          mil en 2024. Lo llamativo no es la cifra de ahora, sino las de antes: entre 2014 y 2021 el
-          ayuntamiento declaró entre 1 y 22 € por punto de luz mientras la mediana de sus
+          el denominador: el ayuntamiento declaró los mismos 4.514 puntos de luz en todas las
+          entregas de 2019 a 2024. Lo que se multiplica es el coste declarado — 98 mil euros en
+          2021, 664 mil en 2024. En 2025 cambian las dos mitades: 490 mil euros entre 6.613 puntos,
+          74,11 € por punto. Lo llamativo no es la cifra de 2024, sino las de antes: entre 2014 y
+          2021 el ayuntamiento declaró entre 1 y 22 € por punto de luz mientras la mediana de sus
           comparables iba de 89 a 128, y la serie sólo entra en el rango de sus pares en 2023. Cuál
           de las dos mitades viene mal no lo decidimos nosotros; lo que se publica es que no
           coinciden. La salvedad automática que avisa cuando una cifra se aleja más del doble de la

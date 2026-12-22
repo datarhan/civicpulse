@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T20:30:26.592Z",
+  "generatedAt": "2026-12-22T20:35:24.338Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2025,
   "source": {
@@ -1392,9 +1392,9 @@
           "entregas": 9
         },
         "denominador": {
-          "congelada": true,
+          "congelada": false,
           "repeticionesFinales": 5,
-          "desde": 2019,
+          "desde": null,
           "entregas": 10
         },
         "paresCongelados": 45,
@@ -1402,8 +1402,7 @@
         "minEntregas": 4
       },
       "caveats": [
-        "Un metro cuadrado de césped y uno de zona pavimentada cuestan distinto de mantener; la fuente no los separa.",
-        "El ayuntamiento declara la misma cifra de superficie: suma en metros cuadrados de la superficie total (tanto la cubierta como al aire libre) desde 2019 —5 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 45 de los 56 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas hacen lo mismo con ella (regla 10)."
+        "Un metro cuadrado de césped y uno de zona pavimentada cuestan distinto de mantener; la fuente no los separa."
       ],
       "citas": [
         {
