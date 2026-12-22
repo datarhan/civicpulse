@@ -3697,14 +3697,14 @@ function ContratoEditorial() {
             </strong>{' '}
             El de las calles, las zonas verdes, las instalaciones deportivas y el alumbrado sale de
             la Encuesta de Infraestructura y Equipamientos Locales (EIEL). Es el grado —bueno,
-            regular o malo— que anotan quienes elaboran la encuesta con los criterios de su manual.
-            En el alumbrado, ese grado valora la calidad del servicio, que no es sólo el estado de
-            las farolas. La encuesta se entrega al ministerio por fases y no dice cuándo se anotó el
-            estado de cada sitio ni la causa de ningún cambio: una cifra distinta de una fase a otra
-            puede reflejar un cambio real o una revisión del inventario. El cambio se dice en puntos
-            porcentuales, desde la primera fase que toma la fila de /eficiencia, que se dice en
-            ella, y a partir de las cifras tal como se imprimen en la página; si sólo una fase trae
-            la cifra, no se dice ninguna dirección.
+            regular o malo— que anota la entidad que elabora la encuesta con los criterios de su
+            manual. En el alumbrado, ese grado valora la calidad del servicio, que no es sólo el
+            estado de las farolas. La encuesta se entrega al ministerio por fases y no dice cuándo
+            se anotó el estado de cada sitio ni la causa de ningún cambio: una cifra distinta de una
+            fase a otra puede reflejar un cambio real o una revisión del inventario. El cambio se
+            dice en puntos porcentuales, desde la primera fase que toma la fila de /eficiencia, que
+            se dice en ella, y a partir de las cifras tal como se imprimen en la página; si sólo una
+            fase trae la cifra, no se dice ninguna dirección.
           </p>
           <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
             <strong>Qué entra en cada porcentaje.</strong> Publicamos la parte declarada en mal
@@ -3725,8 +3725,9 @@ function ContratoEditorial() {
             comparan con los de otros municipios, no generan una ficha firmada y no se atribuyen a
             ninguna persona. Las páginas de los servicios de zonas verdes y de instalaciones
             deportivas listan por su nombre los sitios municipales que la última fase con datos
-            declara en mal estado. Si el Ayuntamiento o quienes elaboran la encuesta consideran que
-            una declaración no refleja el estado actual, pueden pedir la rectificación por el{' '}
+            declara en mal estado. Si el Ayuntamiento o la entidad que elabora la encuesta
+            consideran que una declaración no refleja el estado actual, pueden pedir la
+            rectificación por el{' '}
             <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
               cauce del aviso legal
             </a>

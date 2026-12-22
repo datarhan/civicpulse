@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { render, waitFor } from '@testing-library/react'
+import { cleanup, render, waitFor } from '@testing-library/react'
 
 import { LocaleProvider } from '../src/i18n'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
@@ -431,6 +431,80 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     expect(s.querySelector('[data-ccr="nota-grupo"]').textContent).toBe(
       'Esta cifra no se compara con otros municipios.',
     )
+  })
+
+  describe('la nota de «Responde» dice de qué no es nadie', () => {
+    const asignada = COMP.asignaciones.find((x) => IND.indicadores.some((i) => i.id === x.clave))
+    const HOY = {
+      literal:
+        'El cargo nombra este servicio con las palabras del propio ayuntamiento, así que la línea va tal cual. Sirve para saber a quién preguntar: no dice que la cifra sea de nadie.',
+      editorial:
+        'El salto del área al servicio lo damos nosotros, no el ayuntamiento con sus palabras. Sirve para saber a quién preguntar: no dice que la cifra sea de nadie.',
+    }
+    const CON_ESTADO = {
+      es: {
+        literal: HOY.literal.replace(
+          'la cifra sea de nadie',
+          'el coste ni el estado declarado sean de nadie',
+        ),
+        editorial: HOY.editorial.replace(
+          'la cifra sea de nadie',
+          'el coste ni el estado declarado sean de nadie',
+        ),
+      },
+      ca: {
+        literal:
+          "El càrrec nomena este servei amb les paraules del mateix ajuntament, així que la línia va tal qual. Servix per a saber a qui preguntar: no diu que el cost ni l'estat declarat siguen de ningú.",
+        editorial:
+          "El salt de l'àrea al servei el fem nosaltres, no l'ajuntament amb les seues paraules. Servix per a saber a qui preguntar: no diu que el cost ni l'estat declarat siguen de ningú.",
+      },
+    }
+    /** La nota de la fila de `servicioId`, con la confianza y los resultados que se den. */
+    const nota = (servicioId, confianza, items) => {
+      const { container } = pinta({
+        data: items ? { ...IND, resultados: { ...IND.resultados, items } } : IND,
+        competencias: confianza
+          ? {
+              ...COMP,
+              asignaciones: COMP.asignaciones.map((x) =>
+                x.clave === servicioId ? { ...x, confianza, razon: 'razón de prueba' } : x,
+              ),
+            }
+          : COMP,
+      })
+      const fila = container.querySelector(`[data-ccr-servicio="${servicioId}"]`)
+      const notas = [...fila.querySelectorAll('p')].filter((p) =>
+        /a (quién|qui) preguntar/.test(p.textContent),
+      )
+      expect(notas).toHaveLength(1)
+      return notas[0].textContent
+    }
+
+    it.each([
+      ['es', 'literal'],
+      ['es', 'editorial'],
+      ['ca', 'literal'],
+      ['ca', 'editorial'],
+    ])('con un estado declarado al lado, cubre el coste y el estado: %s, %s', (lang, confianza) => {
+      localStorage.setItem('cp:lang', lang)
+      const r = { ...porcentaje([2021, 0], [2025, 22]), servicioRelacionado: asignada.clave }
+      expect(nota(asignada.clave, confianza, [r])).toBe(CON_ESTADO[lang][confianza])
+    })
+
+    it.each(['es', 'ca'])('sin estado declarado, la de siempre: %s', (lang) => {
+      localStorage.setItem('cp:lang', lang)
+      const sinEscala = FILAS.filter((f) => f.resultado && !f.resultado.escala)
+      let medidas = 0
+      for (const { servicioId } of sinEscala) {
+        const a = COMP.asignaciones.find((x) => x.clave === servicioId)
+        if (!a) continue
+        expect(nota(servicioId, null, null)).toBe(HOY[a.confianza])
+        medidas++
+        cleanup()
+      }
+      // El agua y las bibliotecas traen resultado, y ninguno es un porcentaje declarado.
+      expect(medidas).toBeGreaterThan(1)
+    })
   })
 
   it('impreso y ultimoCambioImpreso', () => {

@@ -40,6 +40,14 @@ describe('/metodologia#estado-declarado', () => {
     expect(bloque.querySelector('a[href="/aviso-legal#rectificacion"]')).not.toBeNull()
   })
 
+  it('llama a quien elabora la encuesta igual que la línea de réplica de la ficha', () => {
+    const t = texto(pagina.querySelector('#estado-declarado'))
+    const NOMBRE = 'la entidad que elabora la encuesta'
+    expect(CATALOGUE.es['eficiencia.eiel.replica']).toContain(NOMBRE)
+    expect(t.split(NOMBRE)).toHaveLength(3)
+    expect(t).not.toContain('quienes elaboran')
+  })
+
   it('no habla de inspecciones ni copia ninguna cifra', () => {
     const t = texto(pagina.querySelector('#estado-declarado'))
     expect(t).not.toMatch(/inspecci/i)

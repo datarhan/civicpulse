@@ -229,11 +229,15 @@ interface Pieza {
   }
   /** Lo que se valora, para decir que falta. */
   loValorado: string
+  /** Lo que tiene una fase con grado y sin peso, con la unidad de la tabla. */
+  gradoSinPeso: string
   lecturas: {
     fase: number
     huella: string
     /** El peso del porcentaje. */
     peso: PorGrado
+    /** Cuántas filas de lo que se mide llevan grado, pesen o no. */
+    conGrado: number
   }[]
   /** De la última fase con datos. */
   absoluto: () => string
@@ -242,8 +246,8 @@ interface Pieza {
 }
 
 const total = (p: PorGrado) => GRADOS_VALORADOS.reduce((s, g) => s + p[g], 0)
-/** Una fase con datos y sin nada valorado no da ninguna cifra. */
-const conGrado = (l: Pieza['lecturas'][number]) => total(l.peso) > 0
+/** Una fase con datos y sin ningún peso con grado no da ninguna cifra. */
+const conPeso = (l: Pieza['lecturas'][number]) => total(l.peso) > 0
 const enLista = (xs: (string | number)[]) =>
   xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs.join('')
 /** Sólo las notas cuya condición se cumple. */
@@ -277,7 +281,8 @@ function piezaViario({ porFase }: EielSnapshot['tablas']['viario']): Pieza {
     decimales: 2,
     frases: DE_ESTADO,
     loValorado: 'metros de calle con grado',
-    lecturas: porFase.map((f) => ({ ...f, peso: f.metros })),
+    gradoSinPeso: 'calles o plazas con grado, pero sin metros anotados',
+    lecturas: porFase.map((f) => ({ ...f, peso: f.metros, conGrado: f.tramosConGrado })),
     absoluto: () => {
       const { sinPavimentar, travesias, enEjecucion } = ultima.aparte
       const aparte = siHay(
@@ -343,7 +348,8 @@ function piezaEquipamiento(
     decimales: 1,
     frases: DE_ESTADO,
     loValorado: 'superficie propia de titular municipal con grado',
-    lecturas: porFase.map((f) => ({ ...f, peso: f.m2Propia })),
+    gradoSinPeso: 'sitios con grado, pero sin superficie anotada',
+    lecturas: porFase.map((f) => ({ ...f, peso: f.m2Propia, conGrado: total(f.n) })),
     // La superficie primero: es la que da el porcentaje; el número solo daría otro.
     absoluto: () =>
       `${fmt(ultima.m2Propia.M)} m² de ${fmt(total(ultima.m2Propia))} m² valorados · ` +
@@ -384,7 +390,8 @@ function piezaAlumbrado({ porFase }: EielSnapshot['tablas']['alumbrado']): Pieza
     decimales: 1,
     frases: DE_CALIDAD,
     loValorado: 'puntos de luz con grado',
-    lecturas: porFase.map((f) => ({ ...f, peso: f.puntos })),
+    gradoSinPeso: 'tramos de alumbrado con grado, pero sin puntos de luz anotados',
+    lecturas: porFase.map((f) => ({ ...f, peso: f.puntos, conGrado: f.tramosConGrado })),
     absoluto: () => `${fmt(ultima.puntos.M)} de ${luces(total(ultima.puntos))}`,
     notas: () => {
       const { puntos, enEjecucion } = ultima
@@ -443,7 +450,7 @@ function comoSeLee(pieza: Pieza): string {
   // La escala entera, no los grados vistos: que no haya ningún «regular» también es un dato.
   const grados = GRADOS_VALORADOS.map((g) => frases.grado(ROTULO_ESTADO[g]))
   // Las que traen la cifra, que son las de la serie; las demás van en una nota.
-  const fases = lecturas.filter(conGrado).map((l) => l.fase)
+  const fases = lecturas.filter(conPeso).map((l) => l.fase)
   const leidas =
     fases.length > 1 ? `se leen las fases ${enLista(fases)}` : `se lee la fase ${fases[0]}`
   return (
@@ -475,27 +482,31 @@ function contexto(
 }
 
 /** Las notas que salen de comparar fases y de los nombres, iguales para todas las tablas. */
-function notasComunes({ lecturas, nombresRetenidos }: Pieza): string[] {
+function notasComunes({ lecturas, nombresRetenidos, gradoSinPeso }: Pieza): string[] {
   const repetidas = lecturas
-    .filter((l, i) => i > 0 && conGrado(l) && l.huella === lecturas[i - 1].huella)
+    .filter((l, i) => i > 0 && conPeso(l) && l.huella === lecturas[i - 1].huella)
     .map((l) => l.fase)
-  const sujeto =
-    repetidas.length === 1
-      ? `La fase ${repetidas[0]} trae`
-      : `Las fases ${enLista(repetidas)} traen`
+  /** «La fase 2024 tiene», «Las fases 2023 y 2024 tienen». */
+  const lasFases = (fases: number[], una: string, varias: string) =>
+    fases.length === 1 ? `La fase ${fases[0]} ${una}` : `Las fases ${enLista(fases)} ${varias}`
   const nombres = nombresRetenidos()
-  const sinGrado = lecturas.filter((l) => !conGrado(l)).map((l) => l.fase)
+  // Sin peso no hay porcentaje, pero no es lo mismo que no haya grado: se dice cuál.
+  const sinPeso = lecturas.filter((l) => !conPeso(l))
+  const sinGrado = sinPeso.filter((l) => l.conGrado === 0).map((l) => l.fase)
+  const soloGrado = sinPeso.filter((l) => l.conGrado > 0).map((l) => l.fase)
   return siHay(
     [
       sinGrado.length,
-      (sinGrado.length === 1
-        ? `La fase ${sinGrado[0]} tiene`
-        : `Las fases ${enLista(sinGrado)} tienen`) +
-        ' datos, pero ninguno con grado en lo que aquí se mide.',
+      `${lasFases(sinGrado, 'tiene', 'tienen')} datos, pero ninguno con grado en lo que aquí se mide.`,
+    ],
+    [
+      soloGrado.length,
+      `${lasFases(soloGrado, 'tiene', 'tienen')} ${gradoSinPeso}, y no ` +
+        `${soloGrado.length === 1 ? 'da' : 'dan'} un porcentaje.`,
     ],
     [
       repetidas.length,
-      `${sujeto}, en lo que aquí se mide, los mismos datos que la fase leída anterior.`,
+      `${lasFases(repetidas, 'trae', 'traen')}, en lo que aquí se mide, los mismos datos que la fase leída anterior.`,
     ],
     [
       nombres,
@@ -531,7 +542,7 @@ export function resultadosEiel(snap: EielSnapshot): {
     }
     // Una fase antigua sin nada valorado no es un 0 %: no es un punto.
     const serie = pieza.lecturas
-      .filter(conGrado)
+      .filter(conPeso)
       .map((l) => ({ anio: l.fase, valor: (100 * l.peso.M) / total(l.peso) }))
     const deCambio = contexto(serie, pieza)
 

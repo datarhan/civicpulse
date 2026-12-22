@@ -370,13 +370,19 @@ function Consigue({ resultado, t, mandatoDesde }) {
   )
 }
 
-function Responde({ asignacion, foto, fuente, frozen, promesas, desde, t }) {
+function Responde({ asignacion, foto, fuente, conEstado, frozen, promesas, desde, t }) {
   const { locale } = useLocale()
   return (
     <>
       <div className="cp-ccr-subrotulo">{t('eficiencia.ccr.responde.competencia')}</div>
       {asignacion ? (
-        <CompetenciaDelegada asignacion={asignacion} conFoto foto={foto} fuente={fuente} />
+        <CompetenciaDelegada
+          asignacion={asignacion}
+          conFoto
+          foto={foto}
+          fuente={fuente}
+          conEstado={conEstado}
+        />
       ) : frozen ? (
         <p className="cp-ccr-nota">{t('eficiencia.ccr.responde.loreg')}</p>
       ) : (
@@ -447,6 +453,7 @@ export function CuestaConsigueResponde({ data, competencias, porClave, nombresOn
             asignacion={porClave.get(f.servicioId)}
             foto={fotoDeCompetencia(porClave.get(f.servicioId), padron?.officials)}
             fuente={competencias?.fuente}
+            conEstado={!!f.resultado?.escala}
             frozen={!nombresOn}
             promesas={f.promesas.map((id) => porIdPromesa.get(id)).filter(Boolean)}
             desde={competencias?.mandato?.desde}

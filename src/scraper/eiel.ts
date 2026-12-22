@@ -288,6 +288,8 @@ const aCero = (): PorGrado => ({ B: 0, R: 0, M: 0 })
 export interface AgregadoViario {
   /** Calles y plazas con grado. */
   metros: PorGrado
+  /** Las filas que suman en `metros`: con 0 metros en todas siguen teniendo grado. */
+  tramosConGrado: number
   aparte: {
     sinPavimentar: { metros: number; viviendas: number }
     enEjecucion: { metros: number }
@@ -297,6 +299,7 @@ export interface AgregadoViario {
 
 export function agregarViario(filas: FilaViario[]): AgregadoViario {
   const metros = aCero()
+  let tramosConGrado = 0
   const sinPavimentar = { metros: 0, viviendas: 0 }
   const enEjecucion = { metros: 0 }
   const travesias = { metros: 0 }
@@ -313,9 +316,12 @@ export function agregarViario(filas: FilaViario[]): AgregadoViario {
       sinPavimentar.metros += f.metros
       sinPavimentar.viviendas += f.viviendas
     } else if (f.estado === 'E') enEjecucion.metros += f.metros
-    else metros[f.estado] += f.metros
+    else {
+      metros[f.estado] += f.metros
+      tramosConGrado += 1
+    }
   }
-  return { metros, aparte: { sinPavimentar, enEjecucion, travesias } }
+  return { metros, tramosConGrado, aparte: { sinPavimentar, enEjecucion, travesias } }
 }
 
 export interface AgregadoEquipamiento {
@@ -364,18 +370,24 @@ export function agregarEquipamiento(filas: FilaEquipamiento[]): AgregadoEquipami
 
 export interface AgregadoAlumbrado {
   puntos: PorGrado
+  /** Las filas que suman en `puntos`: con 0 puntos en todas siguen teniendo grado. */
+  tramosConGrado: number
   /** Puntos de luz en ejecución: no se valoran. */
   enEjecucion: number
 }
 
 export function agregarAlumbrado(filas: FilaAlumbrado[]): AgregadoAlumbrado {
   const puntos = aCero()
+  let tramosConGrado = 0
   let enEjecucion = 0
   for (const f of filas) {
     if (f.calidad === 'E') enEjecucion += f.puntos
-    else puntos[f.calidad] += f.puntos
+    else {
+      puntos[f.calidad] += f.puntos
+      tramosConGrado += 1
+    }
   }
-  return { puntos, enEjecucion }
+  return { puntos, tramosConGrado, enEjecucion }
 }
 
 /**

@@ -219,6 +219,14 @@ export const CATALOGUE = {
     'eficiencia.pares.atipico': 'fuera de un orden de magnitud',
     'eficiencia.competencia.eyebrow': 'Competencia delegada',
     'eficiencia.competencia.editorial': 'La atribución la hacemos nosotros — por qué',
+    'eficiencia.competencia.nota.editorial':
+      'El salto del área al servicio lo damos nosotros, no el ayuntamiento con sus palabras.',
+    'eficiencia.competencia.nota.literal':
+      'El cargo nombra este servicio con las palabras del propio ayuntamiento, así que la línea va tal cual.',
+    'eficiencia.competencia.nota.sirve': 'Sirve para saber',
+    'eficiencia.competencia.nota.aQuien': 'a quién preguntar',
+    'eficiencia.competencia.nota.costeYEstado':
+      ': no dice que el coste ni el estado declarado sean de nadie.',
     'eficiencia.empty': 'Todavía no hay indicadores calculados.',
     'eficiencia.subnav.aria': 'Secciones de la página',
     'eficiencia.subnav.lectura': 'Lectura',
@@ -4213,6 +4221,14 @@ export const CATALOGUE = {
     'eficiencia.pares.atipico': "fora d'un ordre de magnitud",
     'eficiencia.competencia.eyebrow': 'Competència delegada',
     'eficiencia.competencia.editorial': "L'atribució la fem nosaltres — per què",
+    'eficiencia.competencia.nota.editorial':
+      "El salt de l'àrea al servei el fem nosaltres, no l'ajuntament amb les seues paraules.",
+    'eficiencia.competencia.nota.literal':
+      'El càrrec nomena este servei amb les paraules del mateix ajuntament, així que la línia va tal qual.',
+    'eficiencia.competencia.nota.sirve': 'Servix per a saber',
+    'eficiencia.competencia.nota.aQuien': 'a qui preguntar',
+    'eficiencia.competencia.nota.costeYEstado':
+      ": no diu que el cost ni l'estat declarat siguen de ningú.",
     'eficiencia.empty': 'Encara no hi ha indicadors calculats.',
     'eficiencia.subnav.aria': 'Seccions de la pàgina',
     'eficiencia.subnav.lectura': 'Lectura',

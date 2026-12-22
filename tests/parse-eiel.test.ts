@@ -513,6 +513,7 @@ describe('agregarAlumbrado', () => {
   it('2025: 4.154 · 100 · 220 puntos de luz', () => {
     expect(agregarAlumbrado(alumbrado(crudo('ALUMBRADO', 2025)))).toEqual({
       puntos: { B: 4154, R: 100, M: 220 },
+      tramosConGrado: 28,
       enEjecucion: 0,
     })
   })
@@ -521,6 +522,7 @@ describe('agregarAlumbrado', () => {
     const j = conFilas(crudo('ALUMBRADO', 2025), primera, { calidad: 'E' })
     expect(agregarAlumbrado(alumbrado(j))).toEqual({
       puntos: { B: 4154 - 365, R: 100, M: 220 },
+      tramosConGrado: 27,
       enEjecucion: 365,
     })
   })
@@ -1271,6 +1273,57 @@ describe('resultadosEiel', () => {
     expect(con(dos, 'mismos datos')).toEqual([])
     expect(con(dos, /\b202[12]\b/)).toHaveLength(1)
     for (const r of R.items) expect(con(r, 'ninguno con grado')).toEqual([])
+  })
+
+  it.each([
+    ['PARQUE', { s_cubi: 0, s_aire: 0 }, 'sitios con grado, pero sin superficie anotada'],
+    ['INSTAL_DEPORTIVA', { s_cubi: 0, s_aire: 0 }, 'sitios con grado, pero sin superficie anotada'],
+    ['INFRAESTR_VIARIA', { longitud: 0 }, 'calles o plazas con grado, pero sin metros anotados'],
+    [
+      'ALUMBRADO',
+      { puntos_luz: 0 },
+      'tramos de alumbrado con grado, pero sin puntos de luz anotados',
+    ],
+  ] as const)('%s: con grado y sin peso no se dice que falte el grado', (tabla, aCero, que) => {
+    const sinPeso = (fase: number) => alterada(tabla, () => true, aCero, fase)
+    const una = unico([sinPeso(2024), pagina(tabla, 2025)])
+    expect(una.serie.map((p) => p.anio)).toEqual([2025])
+    expect(con(una, 'ninguno con grado')).toEqual([])
+    expect(con(una, 'no da un porcentaje')).toEqual([
+      `La fase 2024 tiene ${que}, y no da un porcentaje.`,
+    ])
+    const dos = unico([sinPeso(2023), sinPeso(2024), pagina(tabla, 2025)])
+    expect(con(dos, 'no dan un porcentaje')).toEqual([
+      `Las fases 2023 y 2024 tienen ${que}, y no dan un porcentaje.`,
+    ])
+    for (const r of R.items) expect(con(r, /no dan? un porcentaje/)).toEqual([])
+  })
+
+  it('una fase sin grado y otra con grado y sin peso: cada una, su frase', () => {
+    const r = unico([
+      alterada('PARQUE', () => true, { estado: 'E' }, 2023),
+      alterada('PARQUE', () => true, { s_cubi: 0, s_aire: 0 }, 2024),
+      pagina('PARQUE', 2025),
+    ])
+    expect(con(r, /\b202[34]\b/)).toEqual([
+      'La fase 2023 tiene datos, pero ninguno con grado en lo que aquí se mide.',
+      'La fase 2024 tiene sitios con grado, pero sin superficie anotada, y no da un porcentaje.',
+    ])
+  })
+
+  it('el grado de otro titular o de una travesía no es de lo que aquí se mide', () => {
+    const ajenas = unico([
+      alterada('PARQUE', () => true, { titular: 'PV' }, 2024),
+      pagina('PARQUE', 2025),
+    ])
+    const travesias = unico([
+      alterada('INFRAESTR_VIARIA', () => true, { tipo_infr: 'TR' }, 2024),
+      pagina('INFRAESTR_VIARIA', 2025),
+    ])
+    for (const r of [ajenas, travesias]) {
+      expect(con(r, 'ninguno con grado')).toHaveLength(1)
+      expect(con(r, 'no da un porcentaje')).toEqual([])
+    }
   })
 
   it('en cada resultado, comoSeLee nombra justo las fases de su serie', () => {

@@ -49,7 +49,17 @@ export function fotoDeCompetencia(asignacion, officials) {
   return (officials ?? []).find((o) => o.slug === asignacion.oficial)?.photoUrl ?? null
 }
 
-export function CompetenciaDelegada({ asignacion, conFoto = false, foto = null, fuente = null }) {
+/**
+ * `conEstado`: al lado hay, además del coste, un estado declarado. «La cifra» ya
+ * no dice cuál de las dos, así que la nota nombra las dos.
+ */
+export function CompetenciaDelegada({
+  asignacion,
+  conFoto = false,
+  foto = null,
+  fuente = null,
+  conEstado = false,
+}) {
   const t = useT()
   if (!asignacion) return null
   const a = asignacion
@@ -105,7 +115,16 @@ export function CompetenciaDelegada({ asignacion, conFoto = false, foto = null, 
             color: 'var(--ink50)',
           }}
         >
-          {esEditorial ? (
+          {conEstado ? (
+            <>
+              {esEditorial
+                ? t('eficiencia.competencia.nota.editorial')
+                : t('eficiencia.competencia.nota.literal')}{' '}
+              {t('eficiencia.competencia.nota.sirve')}{' '}
+              <strong>{t('eficiencia.competencia.nota.aQuien')}</strong>
+              {t('eficiencia.competencia.nota.costeYEstado')}
+            </>
+          ) : esEditorial ? (
             <>
               El salto del área al servicio lo damos nosotros, no el ayuntamiento con sus palabras.
               Sirve para saber <strong>a quién preguntar</strong>: no dice que la cifra sea de
