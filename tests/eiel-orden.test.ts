@@ -9,7 +9,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { NO_LLM_STATS, startRun } from '../src/scraper/run-manifest'
 import { TABLAS_EIEL } from '../src/scraper/eiel'
 import {
   IDS_EIEL,
@@ -19,10 +18,12 @@ import {
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
 import {
+  PENDIENTE,
   PERMISOS,
   SIN_CONSULTA,
   SIN_LICENCIA,
   correrEiel,
+  empezarPasada,
   type PermisosEiel,
 } from '../scripts/lib/eiel-orden'
 
@@ -60,11 +61,15 @@ const cache = () => join(dir, 'cache')
 const out = () => join(dir, 'eiel.json')
 const avance = () => join(cache(), 'avance.json')
 
-const correr = (confirmar: boolean, permisos: PermisosEiel) =>
-  correrEiel({
+const pendiente = () => join(cache(), 'recalculo-pendiente')
+
+/** Corre la orden y devuelve lo que diría su manifiesto, sin escribirlo. */
+const correr = async (confirmar: boolean, permisos: PermisosEiel) => {
+  const rec = empezarPasada(confirmar)
+  await correrEiel({
     confirmar,
     permisos,
-    rec: startRun('prueba', { getStats: () => NO_LLM_STATS }),
+    rec,
     entorno: {
       cache: cache(),
       out: out(),
@@ -74,6 +79,8 @@ const correr = (confirmar: boolean, permisos: PermisosEiel) =>
       recalcular,
     },
   })
+  return rec.finish({ write: false })
+}
 
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'eiel-'))
@@ -161,5 +168,120 @@ describe('correrEiel: el avance y su confirmación', () => {
     expect(existsSync(avance())).toBe(false)
     await expect(correr(true, LOS_DOS)).rejects.toThrow(/no hay ningún avance/)
     expect(existsSync(out())).toBe(false)
+  })
+})
+
+describe('el manifiesto dice qué pasada fue y por qué no escribió', () => {
+  /** Los motivos anotados; las otras claves de `outcome` son el estado de cada página. */
+  const motivos = (r: Awaited<ReturnType<typeof correr>>) =>
+    Object.keys(r.manifest.outcome).filter((k) => !['con-datos', 'sin-datos'].includes(k))
+
+  it('el modo es el del paso: confirmar no pregunta a nadie', () => {
+    const modo = (c: boolean) => empezarPasada(c).finish({ write: false }).manifest
+    expect(modo(false)).toMatchObject({ script: 'scrape-eiel', mode: 'fetch' })
+    expect(modo(true)).toMatchObject({ script: 'scrape-eiel', mode: 'confirmar' })
+  })
+
+  it('cada negativa deja su motivo, y ninguna pasada queda descuadrada', async () => {
+    const veda = (frozenUntil: string | null) =>
+      writeFileSync(join(dir, 'promises.json'), JSON.stringify({ frozenUntil }))
+    const pasadas: [string, Awaited<ReturnType<typeof correr>>][] = [
+      ['sin-consulta', await correr(false, SIN_PREGUNTAR)],
+      ['sin-licencia', await correr(true, SIN_PUBLICAR)],
+      ['sin-licencia', await correr(false, SIN_PUBLICAR)],
+      ['sin-confirmar', await correr(false, LOS_DOS)],
+    ]
+    veda('2999-01-01')
+    pasadas.push(['veda', await correr(true, LOS_DOS)])
+    veda(null)
+    pasadas.push(['confirmado', await correr(true, LOS_DOS)])
+    pasadas.push(['sin-cambios', await correr(false, LOS_DOS)])
+    for (const [motivo, r] of pasadas) {
+      expect(motivos(r)).toEqual([motivo])
+      expect(r.manifest.outcome[motivo]).toBe(1)
+      expect(r.findings, motivo).toEqual([])
+    }
+    // Las que se paran antes de leer no dicen haber leído nada.
+    expect(pasadas.map(([, r]) => r.manifest.attempted > 0)).toEqual([
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+    ])
+  })
+})
+
+describe('un recálculo que falla no se olvida', () => {
+  const falla = () => {
+    throw new Error('compute:indicadores salió con 1')
+  }
+
+  it('la marca está mientras se recalcula y se quita cuando termina', async () => {
+    recalcular.mockImplementation(() => expect(existsSync(pendiente())).toBe(true))
+    await correr(false, LOS_DOS)
+    expect(existsSync(pendiente())).toBe(false)
+    await correr(true, LOS_DOS)
+    expect(recalcular).toHaveBeenCalledOnce()
+    expect(existsSync(pendiente())).toBe(false)
+    expect(dicho).not.toContain(`[eiel] ${PENDIENTE}`)
+  })
+
+  it('el avance siguiente lo dice, y confirmar sin cambios lo repite', async () => {
+    await correr(false, LOS_DOS)
+    recalcular.mockImplementationOnce(falla)
+    await expect(correr(true, LOS_DOS)).rejects.toThrow(
+      /eiel\.json está escrito.*npm run scrape:eiel -- --confirmar/,
+    )
+    expect(existsSync(out())).toBe(true)
+    expect(existsSync(pendiente())).toBe(true)
+
+    dicho = []
+    const r = await correr(false, LOS_DOS)
+    expect(r.manifest.outcome['sin-cambios']).toBe(1)
+    expect(dicho[0]).toBe(`[eiel] ${PENDIENTE}`)
+    expect(dicho.at(-1)).toMatch(/nada cambia.*rehace indicadores\.json/)
+    expect(recalcular).toHaveBeenCalledOnce()
+
+    dicho = []
+    await correr(true, LOS_DOS)
+    expect(dicho[0]).toBe(`[eiel] ${PENDIENTE}`)
+    expect(recalcular).toHaveBeenCalledTimes(2)
+    expect(existsSync(pendiente())).toBe(false)
+
+    dicho = []
+    await correr(false, LOS_DOS)
+    expect(dicho).not.toContain(`[eiel] ${PENDIENTE}`)
+  })
+
+  it('se dice aunque la orden se pare por falta de permiso', async () => {
+    await correr(false, LOS_DOS)
+    recalcular.mockImplementationOnce(falla)
+    await expect(correr(true, LOS_DOS)).rejects.toThrow()
+    dicho = []
+    await correr(false, SIN_PREGUNTAR)
+    expect(dicho).toEqual([`[eiel] ${PENDIENTE}`, `[eiel] ${SIN_CONSULTA}`])
+  })
+})
+
+describe('el avance enseña por qué sale cada sitio de la lista', () => {
+  it('con las páginas recién leídas, no con lo que guarda eiel.json', async () => {
+    await correr(false, LOS_DOS)
+    await correr(true, LOS_DOS)
+    red.mockImplementation(async (url, init) => {
+      const texto = await (await deFixture(url, init)).text()
+      const j = JSON.parse(texto)
+      for (const f of j.content) if (f.nombre === 'MAS DE BALO 1') f.estado = 'B'
+      return new Response(JSON.stringify(j))
+    })
+    dicho = []
+    await correr(false, LOS_DOS)
+    const salen = dicho.filter((l) => l.includes(' sale '))
+    expect(salen).toHaveLength(1)
+    expect(salen[0]).toMatch(
+      /PARQUE · fase 2025, .* sale «MAS DE BALO 1» .*: ya no se declara en mal estado en esa fase: consta como «Bueno»$/,
+    )
   })
 })

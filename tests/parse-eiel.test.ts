@@ -248,6 +248,46 @@ describe('parsePaginaEiel', () => {
     expect(() => parsePaginaEiel(romper(crudo(tabla, 2025)), tabla, 2025)).toThrow(/^\[eiel\]/)
   })
 
+  it.each([['2025'], [2025]])('la fase de la fila puede ser texto o entero: %j', (fase) => {
+    const j = conFilas(crudo('PARQUE', 2025), () => true, { fase })
+    expect(parques(j)).toHaveLength(129)
+  })
+
+  it.each([[' 2025 '], ['2025.0'], ['2.025e3'], ['0x7e9'], [2025.5], [[2025]], [null], [true]])(
+    'una fase que no es un año de cuatro cifras rompe: %j',
+    (fase) => {
+      expect(() => parques(conFilas(crudo('PARQUE', 2025), primera, { fase }))).toThrow(
+        /^\[eiel\] PARQUE fase 2025, fila 1: fase «.*» no es un año de cuatro cifras$/,
+      )
+    },
+  )
+
+  it('la fase de otro año y la que falta no se dicen igual', () => {
+    const j = crudo('PARQUE', 2025)
+    expect(() => parques(conFilas(j, primera, { fase: '2024' }))).toThrow(
+      /fila 1: fase «"2024"»: es de otra fase$/,
+    )
+    const { fase: _f, ...sinFase } = j.content[0]
+    expect(() => parques({ ...j, content: [sinFase, ...j.content.slice(1)] })).toThrow(
+      /^\[eiel\] PARQUE fase 2025, fila 1: falta el campo fase$/,
+    )
+  })
+
+  it.each(['last', 'totalElements'])('una página con filas y sin %s rompe, y lo dice', (campo) => {
+    const j = crudo('PARQUE', 2025)
+    expect(j.content.length).toBeGreaterThan(0)
+    const { [campo]: _x, ...sin } = j
+    expect(() => parsePaginaEiel(sin, 'PARQUE', 2025)).toThrow(
+      new RegExp(`^\\[eiel\\] PARQUE fase 2025: falta el campo ${campo}$`),
+    )
+  })
+
+  it('con last a false sí se dice que no es la última página', () => {
+    expect(() => parques({ ...crudo('PARQUE', 2025), last: false })).toThrow(
+      /last «false»: no es la última página/,
+    )
+  })
+
   it.each(['mensajeError', 'errorRegistroId'])(
     'una fila sin la clave %s rompe: no se sabe si la fuente avisaba de un error',
     (clave) => {
@@ -1414,6 +1454,10 @@ describe('huellaDeSnapshot', () => {
 
 /** Lo que sigue al nombre de «MAS DE BALO 1» en cada línea. */
 const BALO = '(0005) · 60.305 m², parcela de 60.305 m²'
+const NO_APARECE = 'en esa fase ya no aparece ningún sitio con ese nombre en esa entidad'
+const NO_SE_SABE =
+  'esa fila ya no está en la lista; con lo leído no se sabe si cambió de grado o de medidas, ' +
+  'o si ya no aparece'
 
 describe('decidirEscritura', () => {
   const decidir = (a: Partial<Parameters<typeof decidirEscritura>[0]>) =>
@@ -1530,23 +1574,25 @@ describe('decidirEscritura', () => {
   })
 
   it('lo que cambia sin mover una medida también se dice: ningún cambio sale mudo', () => {
-    const nombre = conPagina(
-      alterada('PARQUE', (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }),
-    )
-    expect(decidir({ nuevo: nombre }).cambios).toEqual([
-      `PARQUE · declarados en mal estado: sale «MAS DE BALO 1» ${BALO}`,
-      `PARQUE · declarados en mal estado: entra «X» ${BALO}`,
+    const otra = alterada('PARQUE', (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' })
+    const nuevo = conPagina(otra)
+    expect(decidir({ nuevo, paginas: [otra] }).cambios).toEqual([
+      `PARQUE · fase 2025, declarados en mal estado: sale «MAS DE BALO 1» ${BALO}: ${NO_APARECE}`,
+      `PARQUE · fase 2025, declarados en mal estado: entra «X» ${BALO}`,
     ])
+    // Sin las páginas no se adivina por qué falta.
+    expect(decidir({ nuevo }).cambios[0]).toMatch(new RegExp(`: ${NO_SE_SABE}$`))
     const fuente = { ...SNAP, fuente: { ...SNAP.fuente, licencia: 'otra licencia' } }
     expect(decidir({ nuevo: fuente }).cambios).toEqual(['también cambia: fuente'])
   })
 })
 
 describe('un cambio no tapa otro de la misma tabla', () => {
-  const cambios = (previo: EielSnapshot, nuevo: EielSnapshot) =>
+  const cambios = (previo: EielSnapshot, nuevo: EielSnapshot, paginas: PaginaEiel[] = []) =>
     decidirEscritura({
       previo: deDisco(previo),
       nuevo,
+      paginas,
       licencia: LICENCIA,
       veda: false,
       confirmar: false,
@@ -1554,17 +1600,15 @@ describe('un cambio no tapa otro de la misma tabla', () => {
 
   it('una fase que vuelve a entregarse y, en ella, un nombre cambiado: salen los dos', () => {
     const j = conFilas(crudo('PARQUE', 2025), primera, { s_sola: 29301 })
-    const nuevo = conPagina(
-      parsePaginaEiel(
-        conFilas(j, (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }),
-        'PARQUE',
-        2025,
-      ),
+    const otra = parsePaginaEiel(
+      conFilas(j, (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }),
+      'PARQUE',
+      2025,
     )
-    expect(cambios(SNAP, nuevo)).toEqual([
+    expect(cambios(SNAP, conPagina(otra), [otra])).toEqual([
       'PARQUE · fase 2025: vuelve a entregarse con otras medidas',
-      `PARQUE · declarados en mal estado: sale «MAS DE BALO 1» ${BALO}`,
-      `PARQUE · declarados en mal estado: entra «X» ${BALO}`,
+      `PARQUE · fase 2025, declarados en mal estado: sale «MAS DE BALO 1» ${BALO}: ${NO_APARECE}`,
+      `PARQUE · fase 2025, declarados en mal estado: entra «X» ${BALO}`,
     ])
   })
 
@@ -1607,6 +1651,66 @@ describe('un cambio no tapa otro de la misma tabla', () => {
     const c = cambios(SNAP, cruzados(j))
     expect(c[0]).toBe('PARQUE · fase 2025: vuelve a entregarse con otras medidas')
     expect(c.filter((l) => / (sale|entra) «/.test(l))).toHaveLength(4)
+  })
+
+  describe('un sitio que sale de la lista: lo que dicen los datos, y nada más', () => {
+    const esBalo = (f: Fila) => f.nombre === 'MAS DE BALO 1'
+    const sale = (previo: EielSnapshot, paginas: PaginaEiel[]) =>
+      cambios(previo, construir(paginas), paginas).filter((c) => /^PARQUE .* sale /.test(c))
+    const linea = (que: string, fase = 2025) =>
+      `PARQUE · fase ${fase}, declarados en mal estado: sale «MAS DE BALO 1» ${BALO}${que}`
+
+    it.each([
+      [{ estado: 'B' }, 'ya no se declara en mal estado en esa fase: consta como «Bueno»'],
+      [{ estado: 'E' }, 'ya no se declara en mal estado en esa fase: consta como «En ejecución»'],
+      [{ titular: 'PV' }, 'en esa fase figura con otro titular y no se cuenta'],
+      [
+        { s_aire: 1 },
+        'sigue declarado en mal estado en esa fase, con otra superficie u otra parcela',
+      ],
+    ])('con %j', (cambio, que) => {
+      expect(sale(SNAP, [alterada('PARQUE', esBalo, cambio)])).toEqual([linea(`: ${que}`)])
+    })
+
+    it('si la última fase es otra, se dice de cuál venía', () => {
+      const nueva = alterada('PARQUE', esBalo, { estado: 'R' }, 2026)
+      expect(sale(SNAP, [pagina('PARQUE', 2025), nueva])).toEqual([
+        linea(
+          ' (estaba en la de la fase 2025): ' +
+            'ya no se declara en mal estado en esa fase: consta como «Regular»',
+          2026,
+        ),
+      ])
+    })
+
+    it('sin un nombre legible y único no se dice cuál de las cosas pasó', () => {
+      const { nombre: otro } = SNAP.tablas.zonasVerdes.ultimo.filas.find(
+        (m) => m.entidad === '0005' && m.nombre !== 'MAS DE BALO 1',
+      )
+      // Dos sitios con el mismo nombre en la misma entidad: cualquiera podría ser el que sale.
+      const dos = parsePaginaEiel(
+        conFilas(
+          conFilas(crudo('PARQUE', 2025), esBalo, { estado: 'B' }),
+          (f) => f.nombre === otro,
+          { nombre: 'MAS DE BALO 1' },
+        ),
+        'PARQUE',
+        2025,
+      )
+      expect(sale(SNAP, [dos])).toContain(linea(`: ${NO_SE_SABE}`))
+      const sinNombre = construir([alterada('PARQUE', esBalo, { nombre: '' })])
+      expect(sale(sinNombre, [alterada('PARQUE', esBalo, { estado: 'B' })])).toEqual([
+        `PARQUE · fase 2025, declarados en mal estado: sale [nombre ilegible] ${BALO}: ${NO_SE_SABE}`,
+      ])
+    })
+
+    it('si ninguna fase trae ya datos de la tabla, no se inventa una fase', () => {
+      const c = sale(SNAP, [pagina('PARQUE', 2026), pagina('ALUMBRADO', 2025)])
+      expect(c).toContain(
+        `PARQUE · declarados en mal estado: sale «MAS DE BALO 1» ${BALO} ` +
+          '(estaba en la de la fase 2025): ninguna fase leída trae ya datos de esta tabla',
+      )
+    })
   })
 
   it('cualquier hoja o lista del snapshot que cambie da al menos un cambio, y con nombre', () => {

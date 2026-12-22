@@ -24,6 +24,7 @@ import {
   GRADOS_VALORADOS,
   ROTULO_ESTADO,
   TABLAS_EIEL,
+  TITULAR_MUNICIPAL,
   agregarAlumbrado,
   agregarEquipamiento,
   agregarViario,
@@ -32,6 +33,7 @@ import {
   type AgregadoEquipamiento,
   type AgregadoViario,
   type FilaAlumbrado,
+  type FilaEquipamiento,
   type FilaViario,
   type PaginaEiel,
   type TablaEiel,
@@ -612,6 +614,35 @@ function menos<T>(xs: T[], ys: T[]): T[] {
 }
 
 /**
+ * Qué es ahora de un sitio que ya no está en la lista, según las filas de la fase
+ * nueva. La lista no guarda más clave que el nombre y la entidad: sin un nombre
+ * legible y único no se elige, se dice que no se sabe. Nunca por qué cambió.
+ */
+function queFueDe(m: Malo, antes: Malo[], filas: FilaEquipamiento[] | null): string {
+  const suyo = (f: { nombre: string | null }, entidad: string) =>
+    f.nombre === m.nombre && entidad === m.entidad
+  const ahora = (filas ?? []).filter((f) => suyo(f, f.ent))
+  if (filas && m.nombre !== null) {
+    if (ahora.length === 0) {
+      return 'en esa fase ya no aparece ningún sitio con ese nombre en esa entidad'
+    }
+    if (ahora.length === 1 && antes.filter((a) => suyo(a, a.entidad)).length === 1) {
+      const [f] = ahora
+      if (f.titular !== TITULAR_MUNICIPAL) {
+        return 'en esa fase figura con otro titular y no se cuenta'
+      }
+      return f.estado === 'M'
+        ? 'sigue declarado en mal estado en esa fase, con otra superficie u otra parcela'
+        : `ya no se declara en mal estado en esa fase: consta como «${ROTULO_ESTADO[f.estado]}»`
+    }
+  }
+  return (
+    'esa fila ya no está en la lista; con lo leído no se sabe si cambió de grado o de medidas, ' +
+    'o si ya no aparece'
+  )
+}
+
+/**
  * Lo que cambia en una tabla: las fases cuyas medidas se mueven, las filas de la
  * lista y los nombres ilegibles. `resto` dice si cambia algo más que esas líneas no
  * cuentan: una fase que vuelve a entregarse no puede tapar otro cambio.
@@ -620,6 +651,7 @@ function cambiosDeTabla(
   tabla: TablaEiel,
   previo: EielSnapshot | null,
   nuevo: EielSnapshot,
+  paginas: PaginaEiel[],
 ): { lineas: string[]; resto: boolean } {
   interface Leida {
     porFase: Fase<{ nombresRetenidos?: number }>[]
@@ -647,17 +679,27 @@ function cambiosDeTabla(
   })
 
   const [malosAntes, malosAhora] = [antes, ahora].map((t) => t.ultimo?.filas ?? [])
-  const lista = `${tabla} · declarados en mal estado:`
+  const faseDe = (t: Leida) => t.ultimo?.fase ?? null
+  const [faseAntes, fase] = [faseDe(antes), faseDe(ahora)]
+  const lista = `${tabla} · ${fase === null ? '' : `fase ${fase}, `}declarados en mal estado:`
+  const venia = fase === faseAntes ? '' : ` (estaba en la de la fase ${faseAntes})`
+  const pagina = paginas.find((p) => p.tabla === tabla && p.fase === fase)
+  const filas = pagina ? (pagina.filas as FilaEquipamiento[]) : null
+  const sale = (m: Malo) =>
+    fase === null
+      ? 'ninguna fase leída trae ya datos de esta tabla'
+      : queFueDe(m, malosAntes, filas)
   const deLaLista = previo
     ? [
-        ...menos(malosAntes, malosAhora).map((m) => `${lista} sale ${filaEscrita(m)}`),
+        ...menos(malosAntes, malosAhora).map(
+          (m) => `${lista} sale ${filaEscrita(m)}${venia}: ${sale(m)}`,
+        ),
         ...menos(malosAhora, malosAntes).map((m) => `${lista} entra ${filaEscrita(m)}`),
       ]
     : []
 
   // Con las mismas filas aún puede cambiar su orden, o la fase de la que se dice que son.
-  const faseDe = (t: Leida) => t.ultimo?.fase ?? null
-  const otraFase = movidas.includes(faseDe(antes)) || movidas.includes(faseDe(ahora))
+  const otraFase = movidas.includes(faseAntes) || movidas.includes(fase)
   const sinContar = (t: Leida) =>
     canonico({
       porFase: t.porFase.filter((f) => !movidas.includes(f.fase)),
@@ -685,10 +727,14 @@ function cambiosDeValores(previo: EielSnapshot | null, nuevo: EielSnapshot): str
  * cuenta (la fuente, una fase consultada y vacía) sale en la última: un avance
  * con cambios nunca los calla.
  */
-function cambiosEntre(previo: EielSnapshot | null, nuevo: EielSnapshot): string[] {
+function cambiosEntre(
+  previo: EielSnapshot | null,
+  nuevo: EielSnapshot,
+  paginas: PaginaEiel[],
+): string[] {
   const porTabla = TABLAS_EIEL.map((tabla) => ({
     clave: CLAVE_DE_TABLA[tabla],
-    ...cambiosDeTabla(tabla, previo, nuevo),
+    ...cambiosDeTabla(tabla, previo, nuevo, paginas),
   }))
   const otros = previo
     ? [
@@ -719,8 +765,8 @@ export function faltaLaLicencia(f: EielSnapshot['fuente']): boolean {
  * ¿Se escribe `eiel.json`? Las reglas van en este orden:
  *
  *  1. sin la licencia comprobada y sus textos, nunca;
- *  2. si nada cambia, confirmar sólo vuelve a fechar: las cifras son las mismas,
- *     y por eso vale también en veda;
+ *  2. si nada cambia, confirmar vuelve a fechar y repite el recálculo: las cifras
+ *     son las mismas, y por eso vale también en veda;
  *  3. en veda electoral, nada que cambie: ni una fase nueva, ni una que vuelve a
  *     entregarse, ni la primera escritura;
  *  4. lo demás, sólo si una persona confirma el avance que leyó.
@@ -729,6 +775,8 @@ export function decidirEscritura(a: {
   /** `null`: no hay `eiel.json`. Uno que no se puede leer no es `null`. */
   previo: EielSnapshot | null
   nuevo: EielSnapshot
+  /** Las páginas de `nuevo`, para decir qué es ahora de un sitio que sale de la lista. */
+  paginas?: PaginaEiel[]
   licencia: Comprobacion | null
   veda: boolean
   confirmar: boolean
@@ -737,8 +785,8 @@ export function decidirEscritura(a: {
   motivo: 'sin-licencia' | 'veda' | 'sin-confirmar' | 'sin-cambios' | 'confirmado'
   cambios: string[]
 } {
-  const { previo, nuevo, licencia, veda, confirmar } = a
-  const cambios = cambiosEntre(previo, nuevo)
+  const { previo, nuevo, paginas = [], licencia, veda, confirmar } = a
+  const cambios = cambiosEntre(previo, nuevo, paginas)
   if (faltaLaLicencia({ ...nuevo.fuente, licenciaComprobada: licencia })) {
     return { escribir: false, motivo: 'sin-licencia', cambios }
   }

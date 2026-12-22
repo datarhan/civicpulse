@@ -231,11 +231,24 @@ function contenidoCompleto(json: unknown, donde: string): unknown[] {
   if (!esObjeto(json)) falla(donde, `la respuesta ${visto(json)} no es una página`)
   const { content, last, totalElements } = json
   if (!Array.isArray(content)) falla(donde, `content ${visto(content)} no es una lista`)
+  // Que falte el campo no dice que falten filas: tampoco se sabe, y rompe igual.
+  if (last === undefined) falla(donde, 'falta el campo last')
   if (last !== true) falla(donde, `last ${visto(last)}: no es la última página, faltan filas`)
+  if (totalElements === undefined) falla(donde, 'falta el campo totalElements')
   if (totalElements !== content.length) {
     falla(donde, `totalElements ${visto(totalElements)} y ${content.length} filas`)
   }
   return content
+}
+
+/** El año de la fila: cuatro cifras, en texto o en número. Nada que haya que convertir. */
+function faseDeFila(v: unknown, donde: string): number {
+  if (v === undefined) falla(donde, 'falta el campo fase')
+  const cifras = typeof v === 'number' ? String(v) : v
+  if (typeof cifras !== 'string' || !/^\d{4}$/.test(cifras)) {
+    falla(donde, `fase ${visto(v)} no es un año de cuatro cifras`)
+  }
+  return Number(cifras)
 }
 
 /** La fila entera, sin error de la fuente, y del municipio y la fase que se pidieron. */
@@ -250,7 +263,9 @@ function filaPropia(fila: unknown, fase: number, donde: string): Objeto {
   if (fila.prov !== PROVINCIA || fila.mun !== MUNICIPIO) {
     falla(donde, `prov ${visto(fila.prov)}, mun ${visto(fila.mun)}: es de otro municipio`)
   }
-  if (Number(fila.fase) !== fase) falla(donde, `fase ${visto(fila.fase)}: es de otra fase`)
+  if (faseDeFila(fila.fase, donde) !== fase) {
+    falla(donde, `fase ${visto(fila.fase)}: es de otra fase`)
+  }
   return fila
 }
 

@@ -23,7 +23,9 @@
  *
  * Fallar antes que publicar a medias: una respuesta que no es 200, un plazo
  * agotado, una página que el parser no entiende o todas vacías salen con 1 y
- * `eiel.json` sigue como estaba.
+ * `eiel.json` sigue como estaba. Si lo que falla es `compute:indicadores`, con
+ * `eiel.json` ya escrito, queda una marca en `.cache/eiel/`: la pasada siguiente lo
+ * dice, y volver a confirmar lo repite.
  *
  * Cortés: User-Agent del proyecto, un GET por tabla y fase con pausa entre
  * ellos, y lo respondido se guarda en `.cache/eiel/`.
@@ -34,9 +36,8 @@
 import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { startRun, NO_LLM_STATS } from '../src/scraper/run-manifest'
 import { conCausas } from './lib/eiel-fetch'
-import { correrEiel } from './lib/eiel-orden'
+import { correrEiel, empezarPasada } from './lib/eiel-orden'
 import { PROMESAS } from './lib/veda'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -46,10 +47,11 @@ async function main() {
   // Un «--confirmr» no puede acabar lanzando el avance, que es el que pregunta fuera.
   const sobran = process.argv.slice(2).filter((a) => a !== '--confirmar')
   if (sobran.length) throw new Error(`[eiel] no entiendo «${sobran.join(' ')}»: sólo --confirmar`)
-  const rec = startRun('scrape-eiel', { mode: 'fetch', getStats: () => NO_LLM_STATS })
+  const confirmar = process.argv.includes('--confirmar')
+  const rec = empezarPasada(confirmar)
   try {
     await correrEiel({
-      confirmar: process.argv.includes('--confirmar'),
+      confirmar,
       rec,
       entorno: {
         cache: join(ROOT, '.cache/eiel'),

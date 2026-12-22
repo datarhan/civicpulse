@@ -35,7 +35,7 @@ import {
   type Comprobacion,
   type EielSnapshot,
 } from '../../src/scraper/eiel-resultados'
-import type { RunRecorder } from '../../src/scraper/run-manifest'
+import { NO_LLM_STATS, startRun, type RunRecorder } from '../../src/scraper/run-manifest'
 import { pedirEiel } from './eiel-fetch'
 import { vedaActiva } from './veda'
 
@@ -81,18 +81,36 @@ export const SIN_CONSULTA =
 export const SIN_LICENCIA =
   'no se escribe: falta comprobar la licencia y su atribución (la respuesta del ministerio)'
 
+/**
+ * No afirma que indicadores.json esté viejo: alguien pudo lanzar
+ * compute:indicadores a mano, y esta orden no se entera.
+ */
+export const PENDIENTE =
+  'eiel.json se escribió y no consta que compute:indicadores terminara después: ' +
+  'indicadores.json puede no llevar esas cifras. Lo rehace npm run scrape:eiel -- --confirmar'
+
 const MOTIVO: Record<ReturnType<typeof decidirEscritura>['motivo'], string> = {
   'sin-licencia': SIN_LICENCIA,
   veda: 'no se escribe: hay veda electoral y algo cambiaría',
   'sin-confirmar':
     'no se escribe todavía: si el avance es correcto, npm run scrape:eiel -- --confirmar',
-  'sin-cambios': 'nada cambia respecto a lo publicado; confirmar sólo vuelve a fechar',
+  'sin-cambios':
+    'nada cambia respecto a eiel.json; confirmar vuelve a fecharlo y rehace indicadores.json',
   confirmado: 'avance confirmado',
 }
 
 const rutaAvance = (e: EntornoEiel) => join(e.cache, 'avance.json')
+/** Está mientras se escribe y se recalcula: si algo falla en medio, se queda. */
+const rutaPendiente = (e: EntornoEiel) => join(e.cache, 'recalculo-pendiente')
 const enCache = (e: EntornoEiel, tabla: TablaEiel, fase: number) =>
   join(e.cache, `${tabla}-${fase}.json`)
+
+/** El manifiesto de la pasada. Confirmar lee la caché: no es un `fetch`. */
+export const empezarPasada = (confirmar: boolean): RunRecorder =>
+  startRun('scrape-eiel', {
+    mode: confirmar ? 'confirmar' : 'fetch',
+    getStats: () => NO_LLM_STATS,
+  })
 
 /** Un GET por página, con pausa entre ellos. Guarda la respuesta antes de que nadie la lea. */
 function lectorDeRed(e: EntornoEiel) {
@@ -134,6 +152,12 @@ async function leerPaginas(
   return paginas
 }
 
+/** Lo leído y lo sumado: las páginas dicen de cada sitio lo que el snapshot no guarda. */
+interface Leido {
+  nuevo: EielSnapshot
+  paginas: PaginaEiel[]
+}
+
 function construir(
   paginas: PaginaEiel[],
   fuente: EielSnapshot['fuente'],
@@ -145,32 +169,36 @@ function construir(
 }
 
 /** Primer paso: siempre pregunta a la fuente. */
-async function avanzar({ entorno: e, permisos, rec }: Pasada): Promise<EielSnapshot> {
+async function avanzar({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
   const consultadoEl = new Date().toISOString()
   await mkdir(e.cache, { recursive: true })
   // El avance de antes deja de valer en cuanto se empieza a pisar su caché.
   await rm(rutaAvance(e), { force: true })
   const paginas = await leerPaginas(consultadoEl, lectorDeRed(e), rec)
-  return construir(paginas, permisos.fuente, consultadoEl)
+  return { nuevo: construir(paginas, permisos.fuente, consultadoEl), paginas }
 }
 
 /** Segundo paso: rehace el avance de la caché, sin preguntar a nadie. */
-async function rehacer({ entorno: e, permisos, rec }: Pasada): Promise<EielSnapshot> {
+async function rehacer({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
   const ruta = rutaAvance(e)
   const avance: unknown = existsSync(ruta) ? JSON.parse(await readFile(ruta, 'utf8')) : null
   const deCache = (t: TablaEiel, f: number) => readFile(enCache(e, t, f), 'utf8')
-  return confirmarAvance({
+  let paginas: PaginaEiel[] = []
+  const nuevo = await confirmarAvance({
     avance,
     ahora: new Date(),
-    reconstruir: async (consultadoEl) =>
-      construir(await leerPaginas(consultadoEl, deCache, rec), permisos.fuente, consultadoEl),
+    reconstruir: async (consultadoEl) => {
+      paginas = await leerPaginas(consultadoEl, deCache, rec)
+      return construir(paginas, permisos.fuente, consultadoEl)
+    },
   })
+  return { nuevo, paginas }
 }
 
 /** Con lo ya leído: qué cambiaría y, si se confirma y se puede, escribirlo. */
 async function resolver(
-  nuevo: EielSnapshot,
-  { confirmar, permisos, entorno }: Pasada,
+  { nuevo, paginas }: Leido,
+  { confirmar, permisos, rec, entorno }: Pasada,
 ): Promise<void> {
   const { out } = entorno
   // Un eiel.json que está y no se puede leer rompe aquí: no es una primera escritura.
@@ -180,6 +208,7 @@ async function resolver(
   const { escribir, motivo, cambios } = decidirEscritura({
     previo,
     nuevo,
+    paginas,
     licencia: permisos.fuente.licenciaComprobada,
     veda: vedaActiva(entorno.promesas) !== null,
     confirmar,
@@ -209,9 +238,11 @@ async function resolver(
     }
     await writeFile(rutaAvance(entorno), JSON.stringify(avance, null, 2) + '\n')
   }
+  rec.record(motivo)
   console.log(`[eiel] ${MOTIVO[motivo]}`)
   if (!escribir) return
 
+  await writeFile(rutaPendiente(entorno), nuevo.generatedAt + '\n')
   await writeFile(out, JSON.stringify(nuevo, null, 2) + '\n')
   console.log(`[eiel] → ${out}`)
   try {
@@ -219,10 +250,11 @@ async function resolver(
   } catch (e) {
     throw new Error(
       '[eiel] eiel.json está escrito y compute:indicadores ha fallado: indicadores.json sigue ' +
-        'como estaba. Arréglalo y lanza npm run compute:indicadores',
+        'como estaba. Arréglalo y repite npm run scrape:eiel -- --confirmar',
       { cause: e },
     )
   }
+  await rm(rutaPendiente(entorno), { force: true })
 }
 
 /** El orden: primero el permiso del paso que toca y sólo después leer. */
@@ -230,7 +262,9 @@ export async function correrEiel(
   a: Omit<Pasada, 'permisos'> & { permisos?: PermisosEiel },
 ): Promise<void> {
   const p: Pasada = { ...a, permisos: a.permisos ?? PERMISOS }
+  if (existsSync(rutaPendiente(p.entorno))) console.log(`[eiel] ${PENDIENTE}`)
   if (p.confirmar ? faltaLaLicencia(p.permisos.fuente) : !p.permisos.consulta) {
+    p.rec.record(p.confirmar ? 'sin-licencia' : 'sin-consulta')
     console.log(`[eiel] ${p.confirmar ? SIN_LICENCIA : SIN_CONSULTA}`)
     return
   }
