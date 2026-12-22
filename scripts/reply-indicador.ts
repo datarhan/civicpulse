@@ -3,6 +3,7 @@
  * Derecho de réplica sobre una ficha de /eficiencia.
  *
  *   npm run indicador-reply -- <findingId> <respondente> "<cita literal>" [url]
+ *   … --ministerio <clave>   # obligatoria con «ministerio», y sólo con él
  *
  * `respondente` es institucional —ayuntamiento, intervencion, concesionario,
  * ministerio— y el validador rechaza cualquier otra cosa. Esta familia de
@@ -21,9 +22,13 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   validateEficienciaFindingsSnapshot,
+  CLAVES_MINISTERIO,
+  MINISTERIOS,
   RESPONDENTES,
+  type Ministerio,
   type Respondente,
 } from '../src/scraper/eficiencia-finding'
+import { falloDeMinisterio, leFaltaElMinisterio } from '../src/scraper/ministerios'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 import { pararReplicaEnVeda } from './lib/veda'
 
@@ -37,11 +42,15 @@ function fail(msg: string, code = 1): never {
 function main(): void {
   // Antes de leer nada: una opción que este CLI no conoce no se ignora
   // (src/scraper/opciones-cli.ts).
-  rechazarOpcionesDesconocidas('indicador-reply', {})
-  const [findingId, from, quote, sourceUrl] = process.argv.slice(2)
+  rechazarOpcionesDesconocidas('indicador-reply', { conValor: ['--ministerio'] })
+  const argv = process.argv.slice(2)
+  const i = argv.indexOf('--ministerio')
+  const ministerio = i < 0 ? undefined : argv.splice(i, 2)[1]
+  const [findingId, from, quote, sourceUrl] = argv
   if (!findingId || !from || !quote) {
     fail(
-      `usage: indicador-reply <findingId> <${RESPONDENTES.join('|')}> "<cita literal ≥20>" [url]`,
+      `usage: indicador-reply <findingId> <${RESPONDENTES.join('|')}> "<cita literal ≥20>" [url]\n` +
+        `  con «ministerio», cuál: --ministerio <${CLAVES_MINISTERIO.join('|')}>`,
       2,
     )
   }
@@ -53,11 +62,19 @@ function main(): void {
       2,
     )
   }
+  const fallo = falloDeMinisterio(from, ministerio)
+  if (fallo) fail(`--ministerio: ${fallo}`, 2)
   if (quote.trim().length < 20) fail('la cita debe ser literal y de al menos 20 caracteres', 2)
   pararReplicaEnVeda('indicador-reply')
   if (!existsSync(PUBLICADOS)) fail(`falta ${PUBLICADOS}`)
 
-  const snap = validateEficienciaFindingsSnapshot(readFileSync(PUBLICADOS, 'utf8'))
+  // La réplica que se sustituye, si es de un ministerio y no dice cuál, no deja
+  // validar el fichero: sin apartarla, esta orden no podría corregirla.
+  const crudo = JSON.parse(readFileSync(PUBLICADOS, 'utf8'))
+  for (const f of crudo.items ?? []) {
+    if (f?.id === findingId && leFaltaElMinisterio(f.response)) f.response = null
+  }
+  const snap = validateEficienciaFindingsSnapshot(JSON.stringify(crudo))
   const ficha = snap.items.find((f) => f.id === findingId)
   if (!ficha) {
     const retirada = (snap.retractions ?? []).some((r) => r.findingId === findingId)
@@ -70,6 +87,7 @@ function main(): void {
 
   ficha!.response = {
     from: from as Respondente,
+    ...(ministerio ? { ministerio: ministerio as Ministerio } : {}),
     quote: quote.trim(),
     ...(sourceUrl ? { sourceUrl } : {}),
     respondedAt: new Date().toISOString().slice(0, 10),
@@ -79,7 +97,9 @@ function main(): void {
     JSON.stringify({ ...snap, generatedAt: new Date().toISOString() }),
   )
   writeFileSync(PUBLICADOS, JSON.stringify(validado, null, 2) + '\n')
-  process.stdout.write(`[indicador-reply] réplica de ${from} publicada en «${findingId}»\n`)
+  process.stdout.write(
+    `[indicador-reply] réplica de ${ministerio ? MINISTERIOS[ministerio as Ministerio] : from} publicada en «${findingId}»\n`,
+  )
 }
 
 main()

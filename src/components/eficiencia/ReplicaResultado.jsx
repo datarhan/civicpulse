@@ -2,6 +2,7 @@ import { ExtLink } from '../Primitives'
 import { useResultadoReplicas } from '../../hooks/useResultadoReplicas'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
+import { institucionDeReplica } from './institucionDeReplica'
 
 /**
  * Lo que una institución contesta a un resultado, bajo la cifra que contesta.
@@ -39,7 +40,7 @@ export function ReplicaResultado({ servicioId, resultadoId }) {
         }}
       >
         {rellena(t('eficiencia.replica.rotulo'), {
-          institucion: t(`eficiencia.replica.de.${r.from}`),
+          institucion: institucionDeReplica(t, r),
         })}
       </div>
       {/* `pre-wrap`: los párrafos de la respuesta son suyos y se conservan. */}

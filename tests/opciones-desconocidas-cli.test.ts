@@ -49,7 +49,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { CURATED } from '../.claude/hooks/curated-paths.mjs'
-import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { ALLOWED_PARTIES } from '../src/scraper/promises'
 import { ALLOWED_MATERIAS, ALLOWED_SENTIDOS } from '../src/scraper/sindic'
 import { ALLOWED_CLAIM_TYPES } from '../src/scraper/pleno-claim'
@@ -423,7 +423,7 @@ const ABIERTOS: Caso[] = [
   {
     orden: 'indicador-reply',
     script: 'reply-indicador.ts',
-    argv: ['una-ficha', RESPONDENTES[0], CITA],
+    argv: ['una-ficha', 'ministerio', CITA, '--ministerio', CLAVES_MINISTERIO[0]],
     datos: ['eficiencia-findings.json'],
   },
   {

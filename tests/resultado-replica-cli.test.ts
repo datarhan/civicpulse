@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
 import { INJECTIONS } from '../scripts/check-guards'
-import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { CLAVES_MINISTERIO, MINISTERIOS, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { clasificarGuarda } from '../src/scraper/health-monitor'
 import { validarReplicas } from '../src/scraper/resultado-replica'
 import { TSX_DIRECTO } from './setup/tsx-directo'
@@ -120,6 +120,24 @@ describe('resultado-reply', () => {
     ['con una opción desconocida', [...ORDEN, '--dry-run'], 2, /--dry-run/],
     ['con un respondente de fuera', [ORDEN[0], ORDEN[1], 'alcaldia', CITA], 2, /instituciones/],
     ['con un enlace que no lo es', [...ORDEN, 'nota.pdf', ...PERIODO], 2, /http/],
+    [
+      'con un ministerio sin decir cuál',
+      [ORDEN[0], ORDEN[1], 'ministerio', CITA, ...PERIODO],
+      2,
+      new RegExp(`--ministerio.*${CLAVES_MINISTERIO.join(', ')}`),
+    ],
+    [
+      'con un ministerio de fuera de la lista',
+      [ORDEN[0], ORDEN[1], 'ministerio', CITA, ...PERIODO, '--ministerio', 'defensa'],
+      2,
+      /«defensa» no está/,
+    ],
+    [
+      'con --ministerio y otro respondente',
+      [...ORDEN, ...PERIODO, '--ministerio', CLAVES_MINISTERIO[0]],
+      2,
+      /sólo la réplica de un ministerio/,
+    ],
     ['sin --periodo', ORDEN, 2, new RegExp(`--periodo.*${RESULTADO.periodo}`)],
     ['con un periodo que no tiene', [...ORDEN, '--periodo', '1999'], 2, /1999/],
     ['con un servicio que no existe', ['no-existe', ...ORDEN.slice(1)], 1, /no-existe/],
@@ -132,6 +150,50 @@ describe('resultado-reply', () => {
       expect(r.salida).toMatch(motivo)
       expect(r.codigo).toBe(codigo)
       expect(readdirSync(join(d, 'public/data'))).not.toContain('resultados-replicas.json')
+    },
+    T,
+  )
+
+  it(
+    'la de un ministerio se publica con cuál, y corrige una que no lo decía',
+    () => {
+      const clave = CLAVES_MINISTERIO[2]
+      // A mano, sin su ministerio: no valida, y la orden que nombra el error la arregla.
+      const coja = JSON.stringify({
+        schemaVersion: 1,
+        updatedAt: '2026-12-01',
+        items: [
+          {
+            servicioId: ORDEN[0],
+            resultadoId: ORDEN[1],
+            from: 'ministerio',
+            quote: CITA,
+            receivedAt: '2026-12-01',
+          },
+        ],
+      })
+      const d = carpeta({ 'indicadores.json': PANEL, 'resultados-replicas.json': coja })
+      const antes = comprueba(d)
+      expect(antes.codigo).toBe(1)
+      expect(antes.salida).toContain(`npm run resultado-reply -- ${ORDEN[0]} ${ORDEN[1]}`)
+
+      const r = replica(
+        d,
+        ORDEN[0],
+        ORDEN[1],
+        'ministerio',
+        CITA,
+        ...PERIODO,
+        '--ministerio',
+        clave,
+      )
+      expect(r.salida).toContain(MINISTERIOS[clave])
+      expect(r.codigo).toBe(0)
+      expect(leer(d).items).toHaveLength(1)
+      expect(leer(d).items[0].ministerio).toBe(clave)
+      const despues = comprueba(d)
+      expect(despues.codigo).toBe(0)
+      expect(despues.salida).toContain(MINISTERIOS[clave])
     },
     T,
   )

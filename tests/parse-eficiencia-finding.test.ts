@@ -5,6 +5,7 @@ import {
   validateEficienciaFindingsSnapshot,
   cotejarMedicion,
   digestFinding,
+  CLAVES_MINISTERIO,
   RESPONDENTES,
   type EficienciaFinding,
 } from '../src/scraper/eficiencia-finding'
@@ -157,6 +158,29 @@ describe('scraper/eficiencia-finding — el esquema publicado', () => {
         ]),
       ),
     ).toThrow(/instituciones, no personas/)
+  })
+
+  it('la réplica de un ministerio dice cuál, y ninguna otra lo lleva', () => {
+    const con = (response: Record<string, unknown>) => () =>
+      validateEficienciaFindingsSnapshot(
+        snap([
+          ficha({
+            response: { quote: 'x'.repeat(30), respondedAt: '2026-08-20', ...response } as never,
+          }),
+        ]),
+      )
+    for (const ministerio of CLAVES_MINISTERIO)
+      expect(con({ from: 'ministerio', ministerio })().items[0].response!.ministerio).toBe(
+        ministerio,
+      )
+    for (const ministerio of [undefined, null, 'Ministerio de Hacienda', 'toString'])
+      expect(con({ from: 'ministerio', ministerio })).toThrow(
+        /dice cuál.*npm run indicador-reply -- ef-.*--ministerio <clave>/,
+      )
+    for (const from of RESPONDENTES.filter((r) => r !== 'ministerio'))
+      expect(con({ from, ministerio: CLAVES_MINISTERIO[0] })).toThrow(
+        /sólo la réplica de un ministerio/,
+      )
   })
 
   it('publicado y retirado no es un estado', () => {

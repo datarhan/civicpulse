@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 
 import {
   CAMPOS_PROHIBIDOS as PROHIBIDOS_FICHA,
+  CLAVES_MINISTERIO,
   RESPONDENTES,
 } from '../src/scraper/eficiencia-finding'
 import { CAMPOS_PROHIBIDOS as PROHIBIDOS_RESULTADO } from '../src/scraper/resultados'
@@ -35,6 +36,11 @@ const PANEL = {
     ],
   },
 }
+/** Un respondente con lo que su clase exige: el ministerio, cuál. */
+const quien = (from: string) => ({
+  from,
+  ...(from === 'ministerio' ? { ministerio: CLAVES_MINISTERIO[0] } : {}),
+})
 const item = (extra: Record<string, unknown> = {}) => ({
   servicioId: 'svc-agua',
   resultadoId: 'nitrato',
@@ -57,10 +63,12 @@ describe('validarReplicas', () => {
     const quote = `${CITA}\n\n${'Segundo párrafo de la respuesta. '.repeat(100)}fin`
     for (const from of RESPONDENTES) {
       const v = validarReplicas(
-        snap([item({ from, quote, sourceUrl: 'https://ejemplo.test/nota', periodo: '2025' })]),
+        snap([
+          item({ ...quien(from), quote, sourceUrl: 'https://ejemplo.test/nota', periodo: '2025' }),
+        ]),
       )
       expect(v.items).toEqual([
-        item({ from, quote, sourceUrl: 'https://ejemplo.test/nota', periodo: '2025' }),
+        item({ ...quien(from), quote, sourceUrl: 'https://ejemplo.test/nota', periodo: '2025' }),
       ])
     }
   })
@@ -118,6 +126,24 @@ describe('validarReplicas', () => {
     ['dos réplicas al mismo resultado', snap([item(), item({ from: RESPONDENTES[1] })]), /repetid/],
   ])('rechaza %s', (_que, raw, motivo) => {
     expect(() => validarReplicas(raw)).toThrow(motivo)
+  })
+
+  it('la de un ministerio dice cuál, de la lista cerrada, y ninguna otra lo lleva', () => {
+    for (const ministerio of CLAVES_MINISTERIO)
+      expect(
+        validarReplicas(snap([item({ from: 'ministerio', ministerio })])).items[0].ministerio,
+      ).toBe(ministerio)
+    // «toString» lo tiene cualquier objeto; el nombre oficial es texto libre.
+    for (const malo of [undefined, null, '', 'Ministerio de Hacienda', 'toString', 'defensa'])
+      expect(
+        () => validarReplicas(snap([item({ from: 'ministerio', ministerio: malo })])),
+        String(malo),
+      ).toThrow(/ministerio.*dice cuál.*npm run resultado-reply -- svc-agua nitrato/)
+    for (const from of RESPONDENTES.filter((r) => r !== 'ministerio'))
+      for (const ministerio of [CLAVES_MINISTERIO[0], null])
+        expect(() => validarReplicas(snap([item({ from, ministerio })])), from).toThrow(
+          /sólo la réplica de un ministerio/,
+        )
   })
 
   it('dos resultados del mismo servicio no son un duplicado', () => {
@@ -203,6 +229,9 @@ describe('incorporarReplica', () => {
 
   it.each([
     ['un respondente de fuera', { from: 'alcaldia' }, 2, /instituciones/],
+    ['un ministerio sin decir cuál', { from: 'ministerio' }, 2, /dice cuál.*hacienda/],
+    ['un ministerio de fuera', { from: 'ministerio', ministerio: 'x' }, 2, /«x» no está/],
+    ['un ayuntamiento con ministerio', { ministerio: 'sanidad' }, 2, /sólo la réplica/],
     ['una cita corta', { quote: `  ${'x'.repeat(MINIMO_CITA - 1)}  ` }, 2, /20 caracteres/],
     ['un enlace que no lo es', { sourceUrl: 'nota.pdf' }, 2, /http/],
     ['una fecha imposible', { receivedAt: '2027-02-30' }, 2, /fecha/],

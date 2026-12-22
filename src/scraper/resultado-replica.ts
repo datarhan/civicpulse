@@ -16,6 +16,7 @@
  *  · Responde una institución (`RESPONDENTES`), nunca una persona ni un grupo.
  *    Se rechazan los campos prohibidos de las dos familias vecinas y, además,
  *    cualquier clave que no sea del esquema: no hay dónde poner un juicio.
+ *  · La de un ministerio dice cuál (`MINISTERIOS`), y ninguna otra lo lleva.
  *  · La cita se publica íntegra. No hay tope de longitud.
  *  · Una réplica por resultado. La nueva sustituye a la anterior, como en
  *    `reply-indicador.ts`; el historial de git conserva todas.
@@ -38,6 +39,7 @@ import {
   RESPONDENTES,
   type Respondente,
 } from './eficiencia-finding'
+import { falloDeMinisterio, leFaltaElMinisterio, type Ministerio } from './ministerios'
 import { hoyEnMadrid } from './rendimiento-plenos'
 import { CAMPOS_PROHIBIDOS as PROHIBIDOS_RESULTADO } from './resultados'
 
@@ -50,6 +52,8 @@ export interface ReplicaResultado {
   /** El `id` del resultado dentro de ese servicio. */
   resultadoId: string
   from: Respondente
+  /** Cuál, cuando responde un ministerio; en las demás, ausente. */
+  ministerio?: Ministerio
   /** Literal y entera. */
   quote: string
   sourceUrl?: string
@@ -74,6 +78,7 @@ const CLAVES_REPLICA = [
   'servicioId',
   'resultadoId',
   'from',
+  'ministerio',
   'quote',
   'sourceUrl',
   'receivedAt',
@@ -117,12 +122,19 @@ function validarReplica(raw: unknown, i: number): ReplicaResultado {
   const donde = `items[${i}]`
   exige(esObjeto(raw), `${donde} no es un objeto`)
   clavesConocidas(raw, CLAVES_REPLICA, donde)
-  const { servicioId, resultadoId, from, quote, sourceUrl, receivedAt, periodo } = raw
+  const { servicioId, resultadoId, from, ministerio, quote, sourceUrl, receivedAt, periodo } = raw
   exige(esTexto(servicioId), `${donde}.servicioId es obligatorio`)
   exige(esTexto(resultadoId), `${donde}.resultadoId es obligatorio`)
   exige(
     esRespondente(from),
     `${donde}.from debe ser uno de ${RESPONDENTES.join(', ')}: instituciones, no personas`,
+  )
+  const fallo = falloDeMinisterio(from, ministerio)
+  exige(
+    !fallo,
+    `${donde}.ministerio: ${fallo}. Se corrige con npm run resultado-reply -- ` +
+      `${servicioId} ${resultadoId} ${from} "<cita>" [url] --periodo <p>` +
+      (from === 'ministerio' ? ' --ministerio <clave>' : ''),
   )
   exige(
     typeof quote === 'string' && quote.trim().length >= MINIMO_CITA,
@@ -135,6 +147,7 @@ function validarReplica(raw: unknown, i: number): ReplicaResultado {
     servicioId,
     resultadoId,
     from,
+    ...(ministerio !== undefined ? { ministerio: ministerio as Ministerio } : {}),
     quote,
     ...(esEnlace(sourceUrl) ? { sourceUrl } : {}),
     receivedAt,
@@ -199,10 +212,27 @@ export interface PeticionReplica {
   servicioId: string
   resultadoId: string
   from: string
+  ministerio?: string
   quote: string
   sourceUrl?: string
   receivedAt: string
   periodo?: string
+}
+
+/**
+ * El fichero sin la réplica que se va a sustituir, si es de un ministerio y no
+ * dice cuál. Con ella dentro no valida, y la orden que la arregla no podría ni
+ * leerlo. Cualquier otro defecto se queda: eso no lo arregla sustituirla.
+ */
+export function sinLaQueSeCorrige(raw: unknown, servicioId: string, resultadoId: string): unknown {
+  if (!esObjeto(raw) || !Array.isArray(raw.items)) return raw
+  return {
+    ...raw,
+    items: raw.items.filter(
+      (r) =>
+        !(leFaltaElMinisterio(r) && r.servicioId === servicioId && r.resultadoId === resultadoId),
+    ),
+  }
 }
 
 /** Una petición que no se publica. `codigo` 2: mal escrita; 1: no hay a qué contestar. */
@@ -225,7 +255,7 @@ export function incorporarReplica(
   peticion: PeticionReplica,
   ahora: Date,
 ): { snapshot: ReplicasSnapshot; replica: ReplicaResultado; sustituida: ReplicaResultado | null } {
-  const { servicioId, resultadoId, from, sourceUrl, receivedAt, periodo } = peticion
+  const { servicioId, resultadoId, from, ministerio, sourceUrl, receivedAt, periodo } = peticion
   const quote = peticion.quote.trim()
   if (!esRespondente(from)) {
     throw new ReplicaRechazada(
@@ -234,6 +264,8 @@ export function incorporarReplica(
         'Un resultado no nombra a personas ni a grupos, y tampoco les atribuye respuestas.',
     )
   }
+  const fallo = falloDeMinisterio(from, ministerio)
+  if (fallo) throw new ReplicaRechazada(2, `--ministerio: ${fallo}`)
   if (quote.length < MINIMO_CITA) {
     throw new ReplicaRechazada(
       2,
@@ -282,6 +314,7 @@ export function incorporarReplica(
     servicioId,
     resultadoId,
     from,
+    ...(ministerio !== undefined ? { ministerio: ministerio as Ministerio } : {}),
     quote,
     ...(sourceUrl !== undefined ? { sourceUrl } : {}),
     receivedAt,

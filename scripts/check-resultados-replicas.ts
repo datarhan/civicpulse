@@ -21,11 +21,17 @@
 import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { cotejarReplicas, validarReplicas } from '../src/scraper/resultado-replica'
+import { MINISTERIOS } from '../src/scraper/ministerios'
+import {
+  cotejarReplicas,
+  validarReplicas,
+  type ReplicaResultado,
+} from '../src/scraper/resultado-replica'
 import { leerJson } from './lib/snapshot-io'
 
 const REPLICAS = resolve('public/data/resultados-replicas.json')
 const PANEL = resolve('public/data/indicadores.json')
+const quien = (r: ReplicaResultado) => (r.ministerio ? MINISTERIOS[r.ministerio] : r.from)
 const di = (s: string) => process.stdout.write(`${s}\n`)
 
 function main(): void {
@@ -46,7 +52,7 @@ function main(): void {
   )
   for (const { replica: r, periodoActual, otroPeriodo } of vivas) {
     di(
-      `  · ${r.servicioId} / ${r.resultadoId} (${r.from})` +
+      `  · ${r.servicioId} / ${r.resultadoId} (${quien(r)})` +
         (otroPeriodo
           ? `: contestó a ${r.periodo} y la cifra publicada ya es ${periodoActual}`
           : ''),
@@ -54,7 +60,7 @@ function main(): void {
   }
   for (const r of huerfanas) {
     process.stderr.write(
-      `  ✗ ${r.servicioId} / ${r.resultadoId} (${r.from}): ese resultado o su servicio ya no está ` +
+      `  ✗ ${r.servicioId} / ${r.resultadoId} (${quien(r)}): ese resultado o su servicio ya no está ` +
         'en el panel y la réplica no se ve en ninguna página\n',
     )
   }

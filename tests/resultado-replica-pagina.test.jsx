@@ -8,7 +8,7 @@ import { fmtDateLong } from '../src/lib/formatters'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
 import { CuestaConsigueResponde } from '../src/components/eficiencia/CuestaConsigueResponde'
 import ServicioDetalle from '../src/pages/ServicioDetalle'
-import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { CLAVES_MINISTERIO, MINISTERIOS, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { validarReplicas } from '../src/scraper/resultado-replica'
 import { installFetchMock } from './setup/mockFetch'
 
@@ -37,12 +37,12 @@ const conReplicas = (...items) =>
 
 function fila(replicas) {
   const pedidas = installFetchMock(replicas ? { [RUTA]: replicas } : {})
-  const { container } = render(
+  const { container, unmount } = render(
     <LocaleProvider>
       <CuestaConsigueResponde data={IND} competencias={null} porClave={new Map()} nombresOn />
     </LocaleProvider>,
   )
-  return { container, pedidas }
+  return { container, pedidas, unmount }
 }
 function ficha(servicioId, replicas) {
   const pedidas = installFetchMock({
@@ -195,6 +195,20 @@ describe('los rótulos, en los dos idiomas', () => {
     expect(b.textContent).toContain('Xifra contestada: 2019')
     expect(b.textContent).toContain('Font de la rèplica')
     expect(b.querySelector('blockquote').textContent).toBe(`«${CITA}»`)
+  })
+
+  it.each(LOCALES)('la de un ministerio dice cuál, con su nombre oficial (%s)', async (l) => {
+    localStorage.setItem('cp:lang', l)
+    for (const clave of CLAVES_MINISTERIO) {
+      invalidateSnapshots()
+      const { container, unmount } = fila(
+        conReplicas(a(AGUA, { from: 'ministerio', ministerio: clave })),
+      )
+      await esperaBloques(container, 1)
+      const rotulo = l === 'ca' ? 'Rèplica' : 'Réplica'
+      expect(bloques(container)[0].textContent).toContain(`${rotulo} · ${MINISTERIOS[clave]}«`)
+      unmount()
+    }
   })
 
   it('cada respondente del enum tiene nombre en cada idioma', () => {

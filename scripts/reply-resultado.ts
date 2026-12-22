@@ -4,6 +4,7 @@
  *
  *   npm run resultado-reply -- <servicioId> <resultadoId> <respondente> "<cita literal>" [url] --periodo <p>
  *   … --recibida AAAA-MM-DD   # el día en que llegó; sin ella, hoy
+ *   … --ministerio <clave>    # obligatoria con «ministerio», y sólo con él
  *
  * `--periodo` es el de la cifra que la institución contestó, no el que el panel
  * enseñe hoy: es obligatorio, y sin él la orden dice los que hay.
@@ -18,14 +19,16 @@
  */
 import { existsSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { CLAVES_MINISTERIO, MINISTERIOS, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 import { hoyEnMadrid } from '../src/scraper/rendimiento-plenos'
 import {
   MINIMO_CITA,
   ReplicaRechazada,
   incorporarReplica,
+  sinLaQueSeCorrige,
   validarReplicas,
+  type ReplicaResultado,
 } from '../src/scraper/resultado-replica'
 import { leerJson } from './lib/snapshot-io'
 import { pararReplicaEnVeda } from './lib/veda'
@@ -38,8 +41,12 @@ function fail(msg: string, code = 1): never {
   process.exit(code)
 }
 
+const quien = (r: ReplicaResultado): string => (r.ministerio ? MINISTERIOS[r.ministerio] : r.from)
+
 function main(): void {
-  rechazarOpcionesDesconocidas('resultado-reply', { conValor: ['--periodo', '--recibida'] })
+  rechazarOpcionesDesconocidas('resultado-reply', {
+    conValor: ['--periodo', '--recibida', '--ministerio'],
+  })
   const argv = process.argv.slice(2)
   const saca = (nombre: string): string | undefined => {
     const i = argv.indexOf(nombre)
@@ -47,11 +54,13 @@ function main(): void {
   }
   const recibida = saca('--recibida')
   const periodo = saca('--periodo')
+  const ministerio = saca('--ministerio')
   const [servicioId, resultadoId, from, quote, sourceUrl, ...sobra] = argv
   if (!servicioId || !resultadoId || !from || !quote) {
     fail(
       `uso: resultado-reply <servicioId> <resultadoId> <${RESPONDENTES.join('|')}> ` +
-        `"<cita literal ≥${MINIMO_CITA}>" [url] --periodo <p> [--recibida AAAA-MM-DD]`,
+        `"<cita literal ≥${MINIMO_CITA}>" [url] --periodo <p> [--recibida AAAA-MM-DD]\n` +
+        `  con «ministerio», cuál: --ministerio <${CLAVES_MINISTERIO.join('|')}>`,
       2,
     )
   }
@@ -61,7 +70,9 @@ function main(): void {
   if (!existsSync(PANEL)) fail(`falta ${PANEL}`)
 
   const ahora = new Date()
-  const previo = existsSync(REPLICAS) ? validarReplicas(leerJson(REPLICAS)) : null
+  const previo = existsSync(REPLICAS)
+    ? validarReplicas(sinLaQueSeCorrige(leerJson(REPLICAS), servicioId, resultadoId))
+    : null
   const { snapshot, replica, sustituida } = incorporarReplica(
     previo,
     leerJson(PANEL),
@@ -69,6 +80,7 @@ function main(): void {
       servicioId,
       resultadoId,
       from,
+      ministerio,
       quote,
       sourceUrl: sourceUrl || undefined,
       receivedAt: recibida ?? hoyEnMadrid(ahora),
@@ -79,14 +91,14 @@ function main(): void {
   writeFileSync(REPLICAS, JSON.stringify(snapshot, null, 2) + '\n')
 
   process.stdout.write(
-    `[resultado-reply] réplica de ${replica.from} a «${replica.resultadoId}» ` +
+    `[resultado-reply] réplica de ${quien(replica)} a «${replica.resultadoId}» ` +
       `(${replica.servicioId}, cifra de ${replica.periodo}) escrita en ${REPLICAS}\n` +
       `  recibida: ${replica.receivedAt}` +
       `${recibida ? '' : ' (hoy; si llegó otro día, repite la orden con --recibida)'}\n` +
       `  fuente: ${replica.sourceUrl ?? 'sin enlace'}\n` +
       `  «${replica.quote}»\n` +
       (sustituida
-        ? `  sustituye a la de ${sustituida.from} recibida el ${sustituida.receivedAt}\n`
+        ? `  sustituye a la de ${quien(sustituida)} recibida el ${sustituida.receivedAt}\n`
         : ''),
   )
 }
