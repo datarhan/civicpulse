@@ -90,10 +90,20 @@ jobs:
           echo "rama=$rama" >> "$GITHUB_OUTPUT"
           # Una segunda PR idéntica cada lunes sería ruido, y peor: escondería
           # la primera, que es la que alguien tiene que revisar.
-          if gh pr list --head "$rama" --state open --json number -q '.[].number' | grep -q .; then
+          # Las dos consultas se capturan antes de decidir: «no lo he podido
+          # mirar» no es «no hay», y aquí costaría 45 MB o un aviso falso.
+          if ! prs=$(gh pr list --head "$rama" --state open --json number -q '.[].number'); then
+            echo "::error::No se pudo consultar si hay una PR abierta para $rama — no se sigue a ciegas."
+            exit 1
+          fi
+          if ! remota=$(git ls-remote --heads origin "refs/heads/$rama"); then
+            echo "::error::No se pudo consultar si la rama $rama existe — no se sigue a ciegas."
+            exit 1
+          fi
+          if [ -n "$prs" ]; then
             echo "ya=si" >> "$GITHUB_OUTPUT"
             echo "::notice::Ya hay una PR abierta en $rama — no se abre otra."
-          elif [ -n "$(git ls-remote --heads origin "refs/heads/$rama")" ]; then
+          elif [ -n "$remota" ]; then
             # La rama sin PR es una pasada anterior que empujó y no pudo abrirla.
             # El 2026-12-14 GitHub no dejó a Actions crear la PR; el lunes
             # siguiente se volvieron a bajar los 45 MB para morir en el push, que

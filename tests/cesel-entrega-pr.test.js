@@ -81,6 +81,17 @@ describe('cesel-entrega: ¿ya hay una PR abierta?', () => {
     expect(r.stdout).toContain('::error::')
     expect(r.stdout).toContain(ENLACE)
   })
+
+  it.each([
+    ['las PR', { gh: 'exit 1', git: 'echo "abc refs/heads/cesel-entrega-2025"' }],
+    ['la rama', { git: 'exit 128' }],
+  ])('si no se puede consultar %s, se para sin decir que no hay', (_que, falsos) => {
+    const r = correr(guion, falsos)
+    expect(r.status).toBe(1)
+    expect(r.salida).not.toMatch(/^ya=/m)
+    expect(r.stdout).toContain('::error::No se pudo consultar')
+    expect(r.stdout).not.toContain('no tiene PR')
+  })
 })
 
 describe('cesel-entrega: abrir la PR', () => {
