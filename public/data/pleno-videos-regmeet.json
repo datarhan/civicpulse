@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:05:38.287Z",
+  "generatedAt": "2026-12-22T08:17:07.116Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "description": "Vídeo que incrusta la página de cada sesión de pleno del Ayuntamiento de Riba-roja de Túria en regmeet.com (aytoribarroja): el `#videoId` que su reproductor de YouTube lee. Una fila por sesión leída, con el día en que se descargó su página; una sesión sin fila no se ha leído, que no es «sin vídeo». generatedAt es la descarga de la página más reciente, no la hora de la pasada. No alimenta la cola de transcripción."
@@ -25,7 +25,7 @@
       "lectura": "con-video",
       "ytId": "bwspq4CJRGA",
       "url": "https://www.youtube.com/watch?v=bwspq4CJRGA",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "51k7yx",
@@ -33,7 +33,7 @@
       "lectura": "con-video",
       "ytId": "xjTF1WQcvmI",
       "url": "https://www.youtube.com/watch?v=xjTF1WQcvmI",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "zrbgic",
@@ -41,7 +41,7 @@
       "lectura": "con-video",
       "ytId": "C7SSTb7q0ys",
       "url": "https://www.youtube.com/watch?v=C7SSTb7q0ys",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "1xmr0do",
@@ -49,7 +49,7 @@
       "lectura": "con-video",
       "ytId": "uogftiK6-fM",
       "url": "https://www.youtube.com/watch?v=uogftiK6-fM",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "15uvjew",
@@ -57,7 +57,7 @@
       "lectura": "con-video",
       "ytId": "nZK1v9ZnKDc",
       "url": "https://www.youtube.com/watch?v=nZK1v9ZnKDc",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "brxx5g",
@@ -65,7 +65,7 @@
       "lectura": "con-video",
       "ytId": "dTFyPL7FkVE",
       "url": "https://www.youtube.com/watch?v=dTFyPL7FkVE",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "1237hbp",
@@ -337,7 +337,7 @@
       "lectura": "con-video",
       "ytId": "zv4FtEbzAp0",
       "url": "https://www.youtube.com/watch?v=zv4FtEbzAp0",
-      "comprobadoEl": "2026-12-17"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "1wqaaog",
@@ -345,7 +345,7 @@
       "lectura": "con-video",
       "ytId": "VHeccyYH1NE",
       "url": "https://www.youtube.com/watch?v=VHeccyYH1NE",
-      "comprobadoEl": "2026-12-17"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "yhp4sc",
@@ -353,7 +353,7 @@
       "lectura": "con-video",
       "ytId": "OL3Ga_b9_XA",
       "url": "https://www.youtube.com/watch?v=OL3Ga_b9_XA",
-      "comprobadoEl": "2026-12-17"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "fkwdd8",
@@ -361,7 +361,7 @@
       "lectura": "con-video",
       "ytId": "uxDOEGowNeU",
       "url": "https://www.youtube.com/watch?v=uxDOEGowNeU",
-      "comprobadoEl": "2026-12-17"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "1080zow",
@@ -369,7 +369,7 @@
       "lectura": "con-video",
       "ytId": "sy1v_ic4i8k",
       "url": "https://www.youtube.com/watch?v=sy1v_ic4i8k",
-      "comprobadoEl": "2026-12-17"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "1rb2dsm",
@@ -377,7 +377,7 @@
       "lectura": "con-video",
       "ytId": "nDAjyDx6HlU",
       "url": "https://www.youtube.com/watch?v=nDAjyDx6HlU",
-      "comprobadoEl": "2026-12-17"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "umsqbk",
@@ -385,7 +385,7 @@
       "lectura": "con-video",
       "ytId": "hV-VURSC5y4",
       "url": "https://www.youtube.com/watch?v=hV-VURSC5y4",
-      "comprobadoEl": "2026-12-18"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "1ue92u4",
@@ -393,7 +393,7 @@
       "lectura": "con-video",
       "ytId": "3fR59mHGGmY",
       "url": "https://www.youtube.com/watch?v=3fR59mHGGmY",
-      "comprobadoEl": "2026-12-18"
+      "comprobadoEl": "2026-12-22"
     },
     {
       "plenoId": "1qisc4g",
