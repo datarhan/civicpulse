@@ -1026,6 +1026,22 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
     }
   })
 
+  it('cada ampliación de una reclamación lleva asiento y va después de reclamar y de la respuesta', () => {
+    for (const e of d.solicitudes.items.filter((x) => x.reclamada?.ampliacion)) {
+      const r = e.reclamada!
+      const a = r.ampliacion!
+      expect(a.registro.trim(), `${e.organismo}: ampliada sin asiento`).not.toBe('')
+      expect(a.registro, `${e.organismo}: el asiento es el de la reclamación`).not.toBe(r.registro)
+      expect(a.alcance.trim(), `${e.organismo}: ampliada sin decir por qué`).not.toBe('')
+      expect(a.fecha).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(a.fecha >= r.fecha, `${e.organismo}: ampliada antes de reclamar`).toBe(true)
+      expect(e.respuesta, `${e.organismo}: ampliada a una respuesta que no consta`).not.toBeNull()
+      expect(a.fecha >= e.respuesta!.fecha, `${e.organismo}: ampliada antes de la respuesta`).toBe(
+        true,
+      )
+    }
+  })
+
   it('cada suspensión dice hasta qué, va después del envío y consta dicha', () => {
     for (const e of d.solicitudes.items.filter((x) => x.suspendida)) {
       const s = e.suspendida!
@@ -1117,6 +1133,18 @@ it('mide algo: alguna instantánea publica una admisión a trámite', () => {
       ).solicitudes.items,
   ).filter((e) => e.reclamada?.admitida)
   expect(conAdmision.length).toBeGreaterThan(0)
+})
+
+it('mide algo: alguna instantánea publica una reclamación ampliada', () => {
+  const ampliadas = PIEZAS.flatMap(
+    (slug) =>
+      (
+        JSON.parse(readFileSync(`public/data/reportajes/${slug}.json`, 'utf8')) as {
+          solicitudes: { items: EnvioSolicitud[] }
+        }
+      ).solicitudes.items,
+  ).filter((e) => e.reclamada?.ampliacion)
+  expect(ampliadas.length).toBeGreaterThan(0)
 })
 
 it('mide algo: alguna instantánea publica una suspensión', () => {
@@ -1252,6 +1280,7 @@ describe('un apartado de solicitudes que se movió tras publicarse lo dice', () 
       e.ampliada?.fecha,
       e.reclamada?.fecha,
       e.reclamada?.admitida?.fecha,
+      e.reclamada?.ampliacion?.fecha,
       ...(e.incidencias ?? []).map((i) => i.fecha),
     ].filter((f): f is string => !!f)
 
@@ -1386,6 +1415,27 @@ describe('una reclamación ante el Consell se dice y no mueve el reloj', () => {
     expect(f).toMatch(
       /El 21 de diciembre de 2026 lo concedieron\. Antes, el 7 de diciembre de 2026, se había presentado una reclamación por falta de resolución ante el Consell de Transparència de la Comunitat Valenciana, con registro GVRTE\/2026\/5650630\. En un escrito del 17 de diciembre de 2026, el Consell de Transparència comunicó que la reclamación estaba admitida a trámite y en período de instrucción, con expediente GESOC\/RE\/2026\/1247\.$/,
     )
+  })
+
+  it('ampliada a la respuesta, dice que se pidió, cuándo, con qué asiento y por qué', () => {
+    const ampliada: EnvioSolicitud = {
+      ...resueltaTarde,
+      reclamada: {
+        ...resueltaTarde.reclamada!,
+        ampliacion: {
+          fecha: '2026-12-22',
+          registro: 'GVRTE/2026/5925924',
+          alcance: 'por lo que no facilita',
+        },
+      },
+    }
+    const f = fraseDeEnvio(ampliada, '2026-12-22')
+    expect(f).toBe(
+      `${fraseDeEnvio(resueltaTarde, '2026-12-22')} El 22 de diciembre de 2026, ` +
+        'con registro GVRTE/2026/5925924, se pidió ampliar esa reclamación a la resolución ' +
+        'del 21 de diciembre de 2026, por lo que no facilita.',
+    )
+    expect(estadoDeEnvio(ampliada, '2026-12-22')).toBe('respondida')
   })
 
   it('reclamada después de la respuesta, la frase sigue el orden y no dice «antes»', () => {

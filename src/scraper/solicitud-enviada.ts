@@ -280,6 +280,24 @@ export interface EnvioSolicitud {
       /** El número de expediente que abre el órgano: sin él no se comprueba. */
       expediente: string
     }
+    /**
+     * Resuelta la solicitud después de reclamar, se pidió que la reclamación
+     * alcance también a esa resolución. Lo estrenó la de Turisme Comunitat
+     * Valenciana el 22-12-2026: estimó la solicitud sin entregar las copias, y una
+     * reclamación por falta de resolución puede archivarse porque ya la hay.
+     *
+     * Es una petición nuestra: la frase dice «se pidió ampliar» y no «se amplió»,
+     * porque admitirla le toca al órgano y todavía no consta que lo haya hecho.
+     * No es la `ampliada` de arriba, que es la del plazo y mueve el reloj; ésta no.
+     */
+    ampliacion?: {
+      /** La fecha de presentación, la de su justificante. */
+      fecha: string
+      /** El asiento de la ampliación, distinto del de la reclamación. */
+      registro: string
+      /** Por qué se amplía, dicho para continuar la frase («por lo que no …»). */
+      alcance: string
+    }
   }
 }
 
@@ -446,6 +464,11 @@ export function fraseDeEnvio(e: EnvioSolicitud, hoy: string): string {
       ? ` En un escrito del ${enCastellano(r.admitida.fecha)}, el ${NOMBRE_CORTO[r.ante]} ` +
         `comunicó que la reclamación ${antes ? 'estaba' : 'está'} admitida a trámite y en período de instrucción, ` +
         `con expediente ${r.admitida.expediente}.`
+      : '') +
+    (r.ampliacion && e.respuesta
+      ? ` El ${enCastellano(r.ampliacion.fecha)}, con registro ${r.ampliacion.registro}, se pidió ` +
+        `ampliar esa reclamación a la resolución del ${enCastellano(e.respuesta.fecha)}, ` +
+        `${r.ampliacion.alcance}.`
       : '')
   )
 }
