@@ -49,19 +49,28 @@ interface TablaEquipamiento {
   ultimo: { fase: number; filas: AgregadoEquipamiento['malos'] } | null
 }
 
-/** Dónde se leyó la licencia, qué dice y cuándo se comprobó. */
-export interface LicenciaComprobada {
+/** Dónde se leyó, qué dice y cuándo se comprobó. */
+export interface Comprobacion {
   donde: string
   texto: string
   fecha: string
 }
 
 /**
- * `null` hasta que el ministerio conteste: su respuesta escrita es lo que la
- * rellena, junto con `atribucion` y `licencia` en `scripts/scrape-eiel.ts`.
- * Mientras sea `null`, `decidirEscritura` no deja escribir ningún snapshot.
+ * El permiso para PUBLICAR. `null` hasta que el ministerio diga las condiciones
+ * de reutilización: su respuesta la rellena, junto con `atribucion` y `licencia`
+ * en `scripts/lib/eiel-orden.ts`. Mientras sea `null`, `decidirEscritura` no deja
+ * escribir ningún snapshot.
  */
-export const licenciaComprobada: LicenciaComprobada | null = null
+export const licenciaComprobada: Comprobacion | null = null
+
+/**
+ * El permiso para PREGUNTAR. `null` hasta que el ministerio conteste a «¿admite
+ * el sitio que lo consulte un programa?». Es otra respuesta, no la de la licencia:
+ * puede dar una y callar, o negar, la otra. Mientras sea `null`, el avance
+ * (el único paso que sale a la red) se para antes de la primera petición.
+ */
+export const consultaAutomatizadaAdmitida: Comprobacion | null = null
 
 export interface EielSnapshot {
   generatedAt: string
@@ -71,7 +80,7 @@ export interface EielSnapshot {
     /** `null`: todavía no se sabe. Así no se escribe, y el validador no la publica. */
     atribucion: string | null
     licencia: string | null
-    licenciaComprobada: LicenciaComprobada | null
+    licenciaComprobada: Comprobacion | null
   }
   /** Una fase tiene datos si alguna tabla los trae. */
   fases: { fase: number; estado: PaginaEiel['estado'] }[]
@@ -202,8 +211,19 @@ interface Pieza {
   servicioRelacionado: string
   etiqueta: string
   decimales: number
-  /** Lo que la tabla valora; en el alumbrado, la calidad del servicio y no un estado. */
-  frases: { apertura: string; cambio: string; anotado: string; cierre: string }
+  /**
+   * Lo que la tabla valora. En el alumbrado es la calidad del servicio, que no es
+   * sólo el estado de las farolas: el deterioro de los elementos es uno de los
+   * criterios del manual (p. 97).
+   */
+  frases: {
+    apertura: string
+    cambio: string
+    anotado: string
+    cierre: string
+    /** El rótulo de la encuesta, concordado con lo que se valora. */
+    grado: (rotulo: string) => string
+  }
   /** Lo que se valora, para decir que falta. */
   loValorado: string
   lecturas: {
@@ -219,6 +239,8 @@ interface Pieza {
 }
 
 const total = (p: PorGrado) => GRADOS_VALORADOS.reduce((s, g) => s + p[g], 0)
+/** Una fase con datos y sin nada valorado no da ninguna cifra. */
+const conGrado = (l: Pieza['lecturas'][number]) => total(l.peso) > 0
 const enLista = (xs: (string | number)[]) =>
   xs.length > 1 ? `${xs.slice(0, -1).join(', ')} y ${xs.at(-1)}` : xs.join('')
 /** Sólo las notas cuya condición se cumple. */
@@ -228,6 +250,7 @@ const DE_ESTADO: Pieza['frases'] = {
   apertura: 'Es el estado que anotan',
   cambio: 'cambio de estado',
   anotado: 'el estado de cada sitio',
+  grado: (rotulo) => rotulo.toLowerCase(),
   cierre:
     'El estado no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
     'nunca dividido por él.',
@@ -236,6 +259,8 @@ const DE_CALIDAD: Pieza['frases'] = {
   apertura: 'Es la calidad del servicio que anotan',
   cambio: 'cambio de calidad',
   anotado: 'la de cada tramo',
+  // «La calidad», femenina: «Bueno» → «buena»; «Regular» no cambia.
+  grado: (rotulo) => rotulo.toLowerCase().replace(/o$/, 'a'),
   cierre:
     'Esa calidad no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
     'nunca dividida por él.',
@@ -366,7 +391,8 @@ function piezaAlumbrado({ porFase }: EielSnapshot['tablas']['alumbrado']): Pieza
           `${ROTULO_ESTADO.E}: ${luces(enEjecucion)}, ` +
             `${enEjecucion === 1 ? 'contado' : 'contados'} aparte.`,
         ],
-        // «Calidad de servicio» y no «estado»: es lo que esta tabla valora.
+        // Con la palabra de esta tabla: su grado es de calidad del servicio, que abarca
+        // más que el estado de las farolas (manual, p. 97).
         [
           puntos.R,
           `${puntos.R === 1 ? 'Declarado' : 'Declarados'} con calidad de servicio regular: ` +
@@ -412,8 +438,9 @@ const PIEZA: Record<TablaEiel, (t: EielSnapshot['tablas']) => Pieza> = {
 function comoSeLee(pieza: Pieza): string {
   const { lecturas, frases } = pieza
   // La escala entera, no los grados vistos: que no haya ningún «regular» también es un dato.
-  const grados = GRADOS_VALORADOS.map((g) => ROTULO_ESTADO[g].toLowerCase())
-  const fases = lecturas.map((l) => l.fase)
+  const grados = GRADOS_VALORADOS.map((g) => frases.grado(ROTULO_ESTADO[g]))
+  // Las que traen la cifra, que son las de la serie; las demás van en una nota.
+  const fases = lecturas.filter(conGrado).map((l) => l.fase)
   const leidas =
     fases.length > 1 ? `se leen las fases ${enLista(fases)}` : `se lee la fase ${fases[0]}`
   return (
@@ -447,14 +474,22 @@ function contexto(
 /** Las notas que salen de comparar fases y de los nombres, iguales para todas las tablas. */
 function notasComunes({ lecturas, nombresRetenidos }: Pieza): string[] {
   const repetidas = lecturas
-    .filter((l, i) => i > 0 && l.huella === lecturas[i - 1].huella)
+    .filter((l, i) => i > 0 && conGrado(l) && l.huella === lecturas[i - 1].huella)
     .map((l) => l.fase)
   const sujeto =
     repetidas.length === 1
       ? `La fase ${repetidas[0]} trae`
       : `Las fases ${enLista(repetidas)} traen`
   const nombres = nombresRetenidos()
+  const sinGrado = lecturas.filter((l) => !conGrado(l)).map((l) => l.fase)
   return siHay(
+    [
+      sinGrado.length,
+      (sinGrado.length === 1
+        ? `La fase ${sinGrado[0]} tiene`
+        : `Las fases ${enLista(sinGrado)} tienen`) +
+        ' datos, pero ninguno con grado en lo que aquí se mide.',
+    ],
     [
       repetidas.length,
       `${sujeto}, en lo que aquí se mide, los mismos datos que la fase leída anterior.`,
@@ -493,7 +528,7 @@ export function resultadosEiel(snap: EielSnapshot): {
     }
     // Una fase antigua sin nada valorado no es un 0 %: no es un punto.
     const serie = pieza.lecturas
-      .filter((l) => total(l.peso) > 0)
+      .filter(conGrado)
       .map((l) => ({ anio: l.fase, valor: (100 * l.peso.M) / total(l.peso) }))
     const deCambio = contexto(serie, pieza)
 
@@ -680,7 +715,7 @@ export function decidirEscritura(a: {
   /** `null`: no hay `eiel.json`. Uno que no se puede leer no es `null`. */
   previo: EielSnapshot | null
   nuevo: EielSnapshot
-  licencia: LicenciaComprobada | null
+  licencia: Comprobacion | null
   veda: boolean
   confirmar: boolean
 }): {

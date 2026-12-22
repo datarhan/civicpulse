@@ -67,7 +67,12 @@ describe('/metodologia#estado-declarado', () => {
     expect(texto(pagina.querySelector('#eficiencia'))).toContain(
       'ni tasa de reciclaje, ni estado del firme',
     )
-    expect(pagina.querySelector('#eficiencia a[href="#estado-declarado"]')).not.toBeNull()
+    const enlace = pagina.querySelector('#eficiencia a[href="#estado-declarado"]')
+    expect(enlace).not.toBeNull()
+    // La frase que lo enlaza dice de dónde sale el dato, no por qué está como está.
+    const frase = texto(enlace.closest('p')).match(/El estado declarado del firme.*$/)?.[0]
+    expect(frase).toContain('no de esa entrega')
+    expect(frase).not.toMatch(CAUSAL)
   })
 })
 

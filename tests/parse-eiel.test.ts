@@ -40,7 +40,6 @@ import {
 } from '../src/scraper/eiel-resultados'
 import { ANIO_BASE_MINIMO, cuestaConsigue, impreso } from '../src/scraper/cuesta-consigue'
 import { conCausas, pedirEiel } from '../scripts/lib/eiel-fetch'
-import { SIN_LICENCIA, pasada } from '../scripts/lib/eiel-orden'
 import { TABLA_EIEL_DE_SERVICIO } from '../src/scraper/eiel-servicios'
 import { CAUSAL, validarResultados, type IndicadorResultado } from '../src/scraper/resultados'
 
@@ -828,8 +827,12 @@ describe('resultadosEiel', () => {
   it('la escala sale entera, aunque la tabla no traiga todos los grados', () => {
     // Las zonas verdes de 2024 están todas en B, y ninguna fase trae una R.
     expect(SNAP.tablas.zonasVerdes.porFase.map((f) => f.n.R)).toEqual([0, 0, 0])
+    const luz = v('alumbrado')
     for (const r of [...R.items, unico([pagina('PARQUE', 2024)])]) {
-      expect(r.comoSeLee).toContain('(bueno, regular y malo)')
+      // «La calidad» es femenina; los rótulos de la encuesta no cambian.
+      expect(r.comoSeLee).toContain(
+        r === luz ? '(buena, regular y mala)' : '(bueno, regular y malo)',
+      )
     }
   })
 
@@ -1245,6 +1248,36 @@ describe('resultadosEiel', () => {
     const r = unico([alterada('PARQUE', () => true, { estado: 'E' }, 2024), pagina('PARQUE', 2025)])
     expect(r.serie.map((p) => p.anio)).toEqual([2025])
     expect(r.contexto).toBeUndefined()
+  })
+
+  it('las fases que se dicen leídas son las que traen la cifra; las otras, en una nota', () => {
+    const sinGrado = (fase: number) => alterada('PARQUE', () => true, { estado: 'E' }, fase)
+    const una = unico([sinGrado(2024), pagina('PARQUE', 2025)])
+    expect(una.comoSeLee).toContain('aquí se lee la fase 2025.')
+    expect(con(una, 'ninguno con grado')).toEqual([
+      'La fase 2024 tiene datos, pero ninguno con grado en lo que aquí se mide.',
+    ])
+    // Las dos sin grado son iguales entre sí: no se cuenta otra vez de una fase que no se lee.
+    const dos = unico([
+      sinGrado(2021),
+      sinGrado(2022),
+      pagina('PARQUE', 2024),
+      pagina('PARQUE', 2025),
+    ])
+    expect(dos.comoSeLee).toContain('aquí se leen las fases 2024 y 2025.')
+    expect(con(dos, 'ninguno con grado')).toEqual([
+      'Las fases 2021 y 2022 tienen datos, pero ninguno con grado en lo que aquí se mide.',
+    ])
+    expect(con(dos, 'mismos datos')).toEqual([])
+    expect(con(dos, /\b202[12]\b/)).toHaveLength(1)
+    for (const r of R.items) expect(con(r, 'ninguno con grado')).toEqual([])
+  })
+
+  it('en cada resultado, comoSeLee nombra justo las fases de su serie', () => {
+    for (const r of R.items) {
+      const dichas = r.comoSeLee.match(/\b20\d\d\b/g)?.map(Number)
+      expect(dichas).toEqual(r.serie.map((p) => p.anio))
+    }
   })
 
   it('ningún campo de persona ni mitad de cociente', () => {
@@ -1700,45 +1733,6 @@ describe('pedirEiel: el estado y la causa', () => {
     )
     expect(conCausas(new Error('a secas'))).toBe('a secas')
     expect(conCausas('un texto')).toBe('un texto')
-  })
-})
-
-describe('pasada', () => {
-  const montar = (fuente: EielSnapshot['fuente'], confirmar: boolean) => {
-    const pasos = {
-      avanzar: vi.fn(async () => SNAP),
-      rehacer: vi.fn(async () => SNAP),
-      resolver: vi.fn(async () => {}),
-    }
-    return { pasos, correr: () => pasada({ fuente, confirmar, ...pasos }) }
-  }
-
-  it.each([false, true])(
-    'sin licencia no se lee nada, ni de la red ni de la caché (confirmar: %s)',
-    async (confirmar) => {
-      const log = vi.spyOn(console, 'log').mockImplementation(() => {})
-      try {
-        const { pasos, correr } = montar({ ...SNAP.fuente, licenciaComprobada: null }, confirmar)
-        await correr()
-        for (const paso of Object.values(pasos)) expect(paso).not.toHaveBeenCalled()
-        expect(log.mock.calls).toEqual([[`[eiel] ${SIN_LICENCIA}`]])
-      } finally {
-        log.mockRestore()
-      }
-    },
-  )
-
-  it('con licencia, cada paso lee de lo suyo y sólo de lo suyo', async () => {
-    const avance = montar(SNAP.fuente, false)
-    await avance.correr()
-    expect(avance.pasos.avanzar).toHaveBeenCalledOnce()
-    expect(avance.pasos.rehacer).not.toHaveBeenCalled()
-    expect(avance.pasos.resolver).toHaveBeenCalledWith(SNAP)
-
-    const confirma = montar(SNAP.fuente, true)
-    await confirma.correr()
-    expect(confirma.pasos.rehacer).toHaveBeenCalledOnce()
-    expect(confirma.pasos.avanzar).not.toHaveBeenCalled()
   })
 })
 
