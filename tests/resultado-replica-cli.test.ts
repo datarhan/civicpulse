@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import {
   existsSync,
   mkdirSync,
@@ -14,7 +14,7 @@ import { afterEach, describe, expect, it } from 'vitest'
 
 import { INJECTIONS } from '../scripts/check-guards'
 import { CLAVES_MINISTERIO, MINISTERIOS, RESPONDENTES } from '../src/scraper/eficiencia-finding'
-import { clasificarGuarda } from '../src/scraper/health-monitor'
+import { MARCA_NADA_TODAVIA, clasificarGuarda } from '../src/scraper/health-monitor'
 import { validarReplicas } from '../src/scraper/resultado-replica'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 
@@ -256,19 +256,64 @@ describe('check:resultados-replicas', () => {
     ...extra,
   })
 
+  /** Una carpeta que es un repositorio con un commit, y su git sin la configuración ajena. */
+  function repositorio() {
+    const d = carpeta()
+    const env: NodeJS.ProcessEnv = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' }
+    for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete env[k]
+    const git = (...a: string[]) =>
+      execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], { cwd: d, env })
+    git('init', '-q')
+    git('commit', '-q', '--allow-empty', '-m', 'x')
+    return { d, git }
+  }
+
   it(
-    'sin fichero sale 0, lo dice, y el parte no lo cuenta como limpio',
+    'sin fichero, y sin haberlo tenido nunca: «sin réplicas todavía», ni limpia ni sin comprobar',
     () => {
-      const { codigo, salida } = comprueba(carpeta())
+      const { codigo, salida } = comprueba(repositorio().d)
       expect(codigo).toBe(0)
-      expect(salida).toContain('nada que comprobar')
-      expect(clasificarGuarda(codigo, salida).desenlace).toBe('sin-comprobar')
+      expect(salida).toContain(MARCA_NADA_TODAVIA)
+      expect(clasificarGuarda(codigo, salida).desenlace).toBe('nada-todavia')
     },
     T,
   )
 
   it(
-    'con el fichero vacío de réplicas, igual',
+    'sin fichero pero con git que lo conoce: rojo, se haya comiteado el borrado o no',
+    () => {
+      const { d, git } = repositorio()
+      writeFileSync(fichero(d), '{}')
+      git('add', '.')
+      git('commit', '-q', '-m', 'réplica')
+      rmSync(fichero(d))
+      const sinComitear = comprueba(d)
+      git('commit', '-q', '-a', '-m', 'borrada')
+      for (const { codigo, salida } of [sinComitear, comprueba(d)]) {
+        expect(salida).toContain('había réplicas publicadas')
+        expect(clasificarGuarda(codigo, salida).desenlace).toBe('fallo')
+      }
+    },
+    T,
+  )
+
+  it(
+    'sin fichero y sin historia de git que mirar: sin comprobar, no «todavía»',
+    () => {
+      const { d } = repositorio()
+      const somero = carpeta()
+      execFileSync('git', ['clone', '-q', '--depth', '1', `file://${d}`, join(somero, 'clon')])
+      for (const donde of [carpeta(), join(somero, 'clon')]) {
+        const { codigo, salida } = comprueba(donde)
+        expect(codigo).toBe(0)
+        expect(clasificarGuarda(codigo, salida).desenlace).toBe('sin-comprobar')
+      }
+    },
+    T,
+  )
+
+  it(
+    'con el fichero vacío de réplicas, sin comprobar',
     () => {
       const { codigo, salida } = comprueba(con([]))
       expect(codigo).toBe(0)

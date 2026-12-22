@@ -65,6 +65,11 @@ export interface Observations {
    * Las llena quien las ejecuta, con `clasificarGuarda` y `rachasSinComprobar`.
    */
   sinComprobar: { check: string; motivo: string; desde: Date }[]
+  /**
+   * Guardas a las que aún no les ha llegado nada que mirar: una nota, sin racha
+   * ni aviso. Opcional porque ops-alarm no corre ninguna que pueda decirlo.
+   */
+  nadaTodavia?: { check: string; motivo: string }[]
 }
 
 /** A nightly can fail once for a flaky upstream; three in a row is a pattern. */
@@ -318,11 +323,23 @@ export function pickCheckDiagnosis(output: string): string {
 export const MARCAS_SIN_COMPROBAR = ['SALTADO', 'NO COMPROBADO'] as const
 const MARCA_RE = new RegExp(`\\b(?:${MARCAS_SIN_COMPROBAR.join('|')})\\b`)
 
+/**
+ * La marca de lo que todavía no existe. No es «sin comprobar»: ahí había algo
+ * que medir y no se midió; aquí no hay nada, y esperar una semana no lo cambia.
+ * La primera réplica a un resultado puede tardar años, y un aviso semanal hasta
+ * entonces enseñaría a no leer los demás.
+ *
+ * Sólo puede decirla una guarda que haya descartado que lo suyo existiera y se
+ * haya perdido (`check:resultados-replicas` se lo pregunta a git).
+ */
+export const MARCA_NADA_TODAVIA = 'SIN RÉPLICAS TODAVÍA'
+
 /** Cómo acabó una guarda ya ejecutada, leído de su código de salida y de lo que imprimió. */
 export type DesenlaceDeGuarda =
   | { desenlace: 'limpia' }
   | { desenlace: 'fallo'; mensaje: string }
   | { desenlace: 'sin-comprobar'; motivo: string }
+  | { desenlace: 'nada-todavia'; motivo: string }
 
 /**
  * El renglón con el que la guarda dice que no midió, junto con lo que sangra
@@ -345,7 +362,8 @@ function renglonSinComprobar(salida: string): string | null {
 }
 
 /**
- * Lo que una guarda ya ejecutada deja dicho: limpia, fallo o sin comprobar.
+ * Lo que una guarda ya ejecutada deja dicho: limpia, fallo, sin comprobar o que
+ * aún no hay nada que mirar.
  *
  * Hasta el 06-10-2026 `monitor-health` leía cualquier salida 0 como limpia, y
  * las guardas que imprimen SALTADO o NO COMPROBADO —sin base en disco, sin
@@ -361,7 +379,11 @@ function renglonSinComprobar(salida: string): string | null {
 export function clasificarGuarda(codigo: number | null, salida: string): DesenlaceDeGuarda {
   if (codigo !== 0) return { desenlace: 'fallo', mensaje: pickCheckDiagnosis(salida) }
   const motivo = renglonSinComprobar(salida)
-  return motivo ? { desenlace: 'sin-comprobar', motivo } : { desenlace: 'limpia' }
+  if (motivo) return { desenlace: 'sin-comprobar', motivo }
+  const nada = salida.split('\n').find((l) => l.includes(MARCA_NADA_TODAVIA))
+  return nada
+    ? { desenlace: 'nada-todavia', motivo: nada.trim().slice(0, CHECK_DETAIL_MAX) }
+    : { desenlace: 'limpia' }
 }
 
 /**
@@ -446,6 +468,7 @@ export function tocaEnviar(
 export function formatAlerts(
   alerts: readonly Alert[],
   sinComprobar: Observations['sinComprobar'] = [],
+  nadaTodavia: NonNullable<Observations['nadaTodavia']> = [],
 ): string {
   if (alerts.length === 0) return ''
   const crit = alerts.filter((a) => a.severity === 'critical')
@@ -468,6 +491,10 @@ export function formatAlerts(
     )
     for (const s of pendientes) lines.push(`· ${s.check} — ${s.motivo}`)
   }
+  if (nadaTodavia.length > 0) {
+    lines.push('')
+    for (const s of nadaTodavia) lines.push(`${s.check} — ${s.motivo}`)
+  }
   return lines.join('\n')
 }
 
@@ -476,13 +503,17 @@ export function formatAlerts(
  * guardas midieron: con una sin comprobar al lado, era un visto bueno que nadie
  * había dado.
  */
-export function resumenIntegridad(o: Pick<Observations, 'integrity' | 'sinComprobar'>): string {
+export function resumenIntegridad(
+  o: Pick<Observations, 'integrity' | 'sinComprobar' | 'nadaTodavia'>,
+): string {
   const partes: string[] = []
   if (o.integrity.length > 0) partes.push(o.integrity.map((i) => i.check).join(', '))
   if (o.sinComprobar.length > 0) {
     partes.push(`sin comprobar: ${o.sinComprobar.map((s) => s.check).join(', ')}`)
   }
-  return partes.join(' · ') || 'sin fallos'
+  const resumen = partes.join(' · ') || 'sin fallos'
+  const nada = (o.nadaTodavia ?? []).map((s) => s.check)
+  return nada.length > 0 ? `${resumen} · nada que mirar todavía: ${nada.join(', ')}` : resumen
 }
 
 /** El cierre de un parte sin avisos: el ✓, sólo si todo midió. */
