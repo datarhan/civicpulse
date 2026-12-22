@@ -1,0 +1,266 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { readFileSync } from 'node:fs'
+import { render, waitFor } from '@testing-library/react'
+import { MemoryRouter, Route, Routes } from 'react-router-dom'
+
+import { LocaleProvider } from '../src/i18n'
+import { invalidateSnapshots } from '../src/lib/snapshot-store'
+import { DeclaradosMal } from '../src/components/eficiencia/DeclaradosMal'
+import ServicioDetalle from '../src/pages/ServicioDetalle'
+import { parsePaginaEiel } from '../src/scraper/eiel'
+import { construirEiel, resultadosEiel } from '../src/scraper/eiel-resultados'
+import { TABLA_EIEL_DE_SERVICIO, listaDeclarada } from '../src/scraper/eiel-servicios'
+import { installFetchMock } from './setup/mockFetch'
+
+/**
+ * La lista de los sitios que la encuesta declara en mal estado, al pie de la
+ * ficha. El snapshot se construye aquí con las páginas reales de los fixtures,
+ * nunca con un `eiel.json` publicado: la fase siguiente puede no declarar nada.
+ */
+const RUTA = '/data/eiel.json'
+const ZONAS = 'a171-170p-coste-unitario'
+const DEPORTES = 'a342-340p-coste-unitario'
+const CALLES = 'a1532-150p-coste-unitario'
+
+const pagina = (tabla, fase) =>
+  parsePaginaEiel(
+    JSON.parse(readFileSync(`tests/fixtures/eiel_${tabla}-${fase}_2026-12-22.json`, 'utf8')),
+    tabla,
+    fase,
+  )
+const FUENTE = {
+  nombre: 'EIEL (prueba)',
+  url: 'https://ejemplo.test/eiel',
+  atribucion: null,
+  licencia: null,
+  licenciaComprobada: null,
+}
+const construir = (paginas, fuente = FUENTE) =>
+  construirEiel(paginas, fuente, '2026-12-22T00:00:00Z')
+const PAGINAS = [
+  pagina('PARQUE', 2024),
+  pagina('PARQUE', 2025),
+  pagina('INSTAL_DEPORTIVA', 2024),
+  pagina('INSTAL_DEPORTIVA', 2025),
+  pagina('INFRAESTR_VIARIA', 2025),
+]
+const SNAP = construir(PAGINAS)
+const ITEMS = resultadosEiel(SNAP).items
+/** Como los filtra la ficha: sólo los del servicio. */
+const resultadosDe = (id, items = ITEMS) => items.filter((r) => r.servicioRelacionado === id)
+
+function pinta(servicioId, { snap = SNAP, resultados = resultadosDe(servicioId) } = {}) {
+  const pedidas = installFetchMock(snap ? { [RUTA]: snap } : {})
+  const { container } = render(
+    <LocaleProvider>
+      <DeclaradosMal servicioId={servicioId} resultados={resultados} />
+    </LocaleProvider>,
+  )
+  return { container, pedidas }
+}
+const bloque = (c) => c.querySelector('[data-declarados-mal]')
+const conBloque = async (...args) => {
+  const { container } = pinta(...args)
+  await waitFor(() => expect(bloque(container)).not.toBeNull())
+  return bloque(container)
+}
+/** Deja que la petición termine y el componente se vuelva a pintar. */
+const asentado = async (pedidas) => {
+  await waitFor(() => expect(pedidas).toHaveBeenCalledTimes(1))
+  await new Promise((r) => setTimeout(r, 20))
+}
+
+afterEach(() => {
+  localStorage.clear()
+  invalidateSnapshots()
+})
+
+describe('la lista de lo declarado en mal estado', () => {
+  it('las zonas verdes de los fixtures: una fila por sitio, con nombre, entidad y superficie propia', async () => {
+    const b = await conBloque(ZONAS)
+    const { filas } = SNAP.tablas.zonasVerdes.ultimo
+    const pintadas = [...b.querySelectorAll('li')]
+    expect(pintadas).toHaveLength(16)
+    filas.forEach((f, i) => {
+      expect(pintadas[i].textContent).toContain(f.nombre ?? 'Sin nombre legible en la fuente')
+      expect(pintadas[i].textContent).toContain(`entidad ${f.entidad}`)
+      const m2 = f.m2Propia.toLocaleString('es-ES', { useGrouping: 'always' })
+      expect(pintadas[i].querySelector('[data-superficie]').textContent).toBe(`${m2} m²`)
+      expect(pintadas[i].querySelector('[data-superficie]').className).toContain('mono')
+    })
+    expect(b.querySelector('h3').textContent).toBe('Lo que la encuesta declara en mal estado')
+    expect(b.textContent).toContain(
+      'La fase 2025 de la encuesta declara en mal estado estas zonas verdes de titular ' +
+        'municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
+    )
+  })
+
+  it('las deportivas llevan su palabra', async () => {
+    const b = await conBloque(DEPORTES)
+    expect(b.querySelectorAll('li')).toHaveLength(2)
+    expect(b.textContent).toContain('estas instalaciones deportivas de titular municipal')
+  })
+
+  it('la superficie es la propia, no la parcela', async () => {
+    const snap = structuredClone(SNAP)
+    snap.tablas.zonasVerdes.ultimo.filas = [
+      { nombre: 'Prueba', entidad: '0001', m2Propia: 5190, m2Parcela: 777777 },
+    ]
+    const b = await conBloque(ZONAS, { snap })
+    expect(b.textContent).toContain('5.190 m²')
+    expect(b.textContent).not.toContain('777')
+  })
+
+  it('un nombre retenido se dice, y su fila sigue', async () => {
+    const snap = structuredClone(SNAP)
+    snap.tablas.zonasVerdes.ultimo.filas[0].nombre = null
+    const b = await conBloque(ZONAS, { snap })
+    expect(b.querySelectorAll('li')).toHaveLength(16)
+    expect(b.querySelector('li').textContent).toContain('Sin nombre legible en la fuente')
+  })
+
+  it('sin ninguno en mal estado lo dice, sin anunciar una lista', async () => {
+    const snap = construir([pagina('PARQUE', 2024)])
+    expect(snap.tablas.zonasVerdes.ultimo.filas).toEqual([])
+    const b = await conBloque(ZONAS, {
+      snap,
+      resultados: resultadosDe(ZONAS, resultadosEiel(snap).items),
+    })
+    expect(b.textContent).toContain('La fase 2024 no declara ninguna en mal estado.')
+    expect(b.textContent).not.toContain('declara en mal estado estas')
+    expect(b.querySelector('ul')).toBeNull()
+  })
+
+  it('la réplica enlaza la rectificación, y la fuente sólo lleva lo que se sabe', async () => {
+    const b = await conBloque(ZONAS)
+    expect(b.querySelector('a[href="/aviso-legal#rectificacion"]')).not.toBeNull()
+    const fuente = b.querySelector('[data-fuente]')
+    expect(fuente.textContent).toBe('EIEL (prueba) ↗')
+    expect(fuente.querySelector('a').getAttribute('href')).toBe(FUENTE.url)
+  })
+
+  it('cuando haya atribución y licencia, se pintan delante', async () => {
+    const snap = construir(PAGINAS, { ...FUENTE, atribucion: 'Atribución', licencia: 'Licencia' })
+    const b = await conBloque(ZONAS, { snap })
+    expect(b.querySelector('[data-fuente]').textContent).toBe(
+      'Atribución · Licencia · EIEL (prueba) ↗',
+    )
+  })
+
+  it('en valenciano, el marco se traduce y los nombres no', async () => {
+    localStorage.setItem('cp:lang', 'ca')
+    const b = await conBloque(ZONAS)
+    expect(b.textContent).toContain("El que l'enquesta declara en mal estat")
+    expect(b.textContent).toContain('entitat ')
+    expect(b.textContent).not.toContain('entidad ')
+    expect(b.textContent).toContain(
+      SNAP.tablas.zonasVerdes.ultimo.filas.find((f) => f.nombre).nombre,
+    )
+  })
+})
+
+describe('nunca sin el resultado de su fase', () => {
+  it('sin resultado de la encuesta no pinta nada, ni pide el fichero', async () => {
+    const sinEscala = [{ id: 'otro', servicioRelacionado: ZONAS, periodo: 'fase 2025' }]
+    const ajeno = resultadosDe(DEPORTES)
+    expect(ajeno).toHaveLength(1)
+    for (const resultados of [[], undefined, sinEscala, ajeno]) {
+      const { container, pedidas } = pinta(ZONAS, { resultados: resultados ?? [] })
+      await new Promise((r) => setTimeout(r, 20))
+      expect(container.innerHTML).toBe('')
+      expect(pedidas).not.toHaveBeenCalled()
+    }
+  })
+
+  it('un servicio sin lista (las calles) no pinta nada, ni pide el fichero', async () => {
+    expect(resultadosDe(CALLES)).toHaveLength(1)
+    const { container, pedidas } = pinta(CALLES)
+    await new Promise((r) => setTimeout(r, 20))
+    expect(container.innerHTML).toBe('')
+    expect(pedidas).not.toHaveBeenCalled()
+  })
+
+  it('con el resultado de otra fase no pinta nada', async () => {
+    const resultados = resultadosDe(ZONAS).map((r) => ({ ...r, periodo: 'fase 2024' }))
+    const { container, pedidas } = pinta(ZONAS, { resultados })
+    await asentado(pedidas)
+    expect(container.innerHTML).toBe('')
+  })
+
+  it.each([
+    ['404', () => new Response('not found', { status: 404 })],
+    ['500', () => new Response('error', { status: 500 })],
+    ['HTML en vez de JSON', () => new Response('<!doctype html><html></html>', { status: 200 })],
+    ['un JSON null', () => Response.json(null)],
+    ['sin la tabla', () => Response.json({ ...SNAP, tablas: { viario: SNAP.tablas.viario } })],
+    [
+      'la tabla sin última fase',
+      () => Response.json({ ...SNAP, tablas: { zonasVerdes: { porFase: [], ultimo: null } } }),
+    ],
+  ])('si el fichero falla (%s) no pinta nada ni rompe', async (_caso, respuesta) => {
+    const errores = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const pedidas = vi.fn(async () => respuesta())
+    globalThis.fetch = pedidas
+    const { container } = render(
+      <LocaleProvider>
+        <DeclaradosMal servicioId={ZONAS} resultados={resultadosDe(ZONAS)} />
+      </LocaleProvider>,
+    )
+    await asentado(pedidas)
+    expect(container.innerHTML).toBe('')
+    expect(errores).not.toHaveBeenCalled()
+    errores.mockRestore()
+  })
+
+  it('listaDeclarada es la misma regla para la página y para quien la elige', () => {
+    expect(Object.keys(TABLA_EIEL_DE_SERVICIO).sort()).toEqual([ZONAS, DEPORTES].sort())
+    expect(listaDeclarada(ZONAS, ITEMS, SNAP)).toMatchObject({ clave: 'zonasVerdes', fase: 2025 })
+    expect(listaDeclarada(CALLES, ITEMS, SNAP)).toBeNull()
+    expect(listaDeclarada(ZONAS, resultadosDe(DEPORTES), SNAP)).toBeNull()
+    expect(listaDeclarada(ZONAS, ITEMS, null)).toBeNull()
+  })
+
+  it('no nombra a nadie: no importa competencias ni cargos', () => {
+    const codigo = readFileSync('src/components/eficiencia/DeclaradosMal.jsx', 'utf8')
+    expect(codigo).toContain('useEiel')
+    expect(codigo).not.toMatch(/useCompetencias|useOfficials|CompetenciaDelegada/)
+  })
+})
+
+describe('en la ficha del servicio', () => {
+  const IND = JSON.parse(readFileSync('public/data/indicadores.json', 'utf8'))
+  const ficha = (id, items) => {
+    const pedidas = installFetchMock({
+      '/data/indicadores.json': { ...IND, resultados: { items, ausencias: [] } },
+      [RUTA]: SNAP,
+    })
+    const { container } = render(
+      <LocaleProvider>
+        <MemoryRouter initialEntries={[`/eficiencia/${id}`]}>
+          <Routes>
+            <Route path="/eficiencia/:id" element={<ServicioDetalle />} />
+          </Routes>
+        </MemoryRouter>
+      </LocaleProvider>,
+    )
+    return { container, pedidas }
+  }
+
+  it('la lista va detrás de su resultado', async () => {
+    const { container } = ficha(ZONAS, ITEMS)
+    await waitFor(() => expect(bloque(container)).not.toBeNull())
+    const resultado = container.querySelector(`#r-${ZONAS}`)
+    expect(
+      resultado.compareDocumentPosition(bloque(container)) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
+  it('sin resultado de la encuesta, la ficha está entera y no pide eiel.json', async () => {
+    const { container, pedidas } = ficha(ZONAS, [])
+    await waitFor(() => expect(container.querySelector('h1')).not.toBeNull())
+    await new Promise((r) => setTimeout(r, 20))
+    expect(bloque(container)).toBeNull()
+    expect(pedidas.mock.calls.length).toBeGreaterThan(0)
+    expect(pedidas.mock.calls.map(([u]) => String(u))).not.toContain(RUTA)
+  })
+})

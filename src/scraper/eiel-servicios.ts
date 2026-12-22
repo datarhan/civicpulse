@@ -9,3 +9,58 @@ export const TABLA_EIEL_DE_SERVICIO = {
   'a171-170p-coste-unitario': 'zonasVerdes',
   'a342-340p-coste-unitario': 'deportivas',
 } as const
+
+type ClaveDeLista = (typeof TABLA_EIEL_DE_SERVICIO)[keyof typeof TABLA_EIEL_DE_SERVICIO]
+
+/** Lo que aquí se lee de un resultado de `indicadores.json`. */
+interface ResultadoDeEncuesta {
+  servicioRelacionado?: string | null
+  escala?: string
+  periodo?: string
+}
+
+interface SitioDeclarado {
+  nombre: string | null
+  entidad: string
+  m2Propia: number
+}
+
+/** Lo que aquí se lee de `eiel.json`; todo opcional, porque puede no estar. */
+interface SnapshotConListas {
+  tablas?: Partial<
+    Record<ClaveDeLista, { ultimo?: { fase: number; filas: SitioDeclarado[] } | null }>
+  > | null
+}
+
+const claveDe = (servicioId: string): ClaveDeLista | undefined =>
+  (TABLA_EIEL_DE_SERVICIO as Record<string, ClaveDeLista>)[servicioId]
+
+const esDeLaEncuesta = (r: ResultadoDeEncuesta, servicioId: string) =>
+  r.servicioRelacionado === servicioId && !!r.escala
+
+/** ¿Merece la pena pedir `eiel.json`? Sólo si el servicio tiene lista y resultado. */
+export function puedeTenerLista(
+  servicioId: string,
+  resultados: readonly ResultadoDeEncuesta[],
+): boolean {
+  return !!claveDe(servicioId) && resultados.some((r) => esDeLaEncuesta(r, servicioId))
+}
+
+/**
+ * La lista que la ficha pinta, o null. Nunca sin el resultado de la MISMA fase,
+ * que es quien lleva cómo se lee la cifra y sus salvedades. La usa también quien
+ * elige la ficha de la revisión lectora, para no elegir una que no la pinta.
+ */
+export function listaDeclarada(
+  servicioId: string,
+  resultados: readonly ResultadoDeEncuesta[],
+  eiel: SnapshotConListas | null | undefined,
+): { clave: ClaveDeLista; fase: number; filas: SitioDeclarado[] } | null {
+  const clave = claveDe(servicioId)
+  const ultimo = clave && eiel?.tablas?.[clave]?.ultimo
+  if (!ultimo || !Array.isArray(ultimo.filas)) return null
+  const conSuFase = resultados.some(
+    (r) => esDeLaEncuesta(r, servicioId) && r.periodo === `fase ${ultimo.fase}`,
+  )
+  return conSuFase ? { clave, fase: ultimo.fase, filas: ultimo.filas } : null
+}

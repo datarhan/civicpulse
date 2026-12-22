@@ -119,6 +119,16 @@ export const CATALOGUE = {
     'opinion.comoSeHace': 'cómo se escribe una opinión aquí',
     // «Cuesta · Consigue · Responde» (components/eficiencia/CuestaConsigueResponde.jsx):
     // palabras de DIRECCIÓN, nunca de valor. «Sube» no es «peor».
+    'eficiencia.eiel.titulo': 'Lo que la encuesta declara en mal estado',
+    'eficiencia.eiel.intro':
+      'La fase {fase} de la encuesta declara en mal estado estas {cosa} de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
+    'eficiencia.eiel.ninguna': 'La fase {fase} no declara ninguna en mal estado.',
+    'eficiencia.eiel.sinNombre': 'Sin nombre legible en la fuente',
+    'eficiencia.eiel.entidad': 'entidad',
+    'eficiencia.eiel.cosa.zonasVerdes': 'zonas verdes',
+    'eficiencia.eiel.cosa.deportivas': 'instalaciones deportivas',
+    'eficiencia.eiel.replica':
+      'Si el Ayuntamiento o la entidad que elabora la encuesta consideran que una declaración no refleja el estado actual, pueden pedir la rectificación por el cauce del aviso legal.',
     'eficiencia.ccr.eyebrow': 'Cuesta · consigue · responde',
     'eficiencia.ccr.titulo': 'Lo que cuesta, lo que se consigue y quién responde',
     'eficiencia.ccr.intro':
@@ -4098,6 +4108,16 @@ export const CATALOGUE = {
       "i assumeix la responsabilitat editorial del que s'hi publica.",
     'avisoLegal.enBreve.quien.enlace': 'Identitat ↓',
     'opinion.comoSeHace': 'com s’escriu una opinió ací',
+    'eficiencia.eiel.titulo': "El que l'enquesta declara en mal estat",
+    'eficiencia.eiel.intro':
+      "La fase {fase} de l'enquesta declara en mal estat estes {cosa} de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
+    'eficiencia.eiel.ninguna': 'La fase {fase} no en declara cap en mal estat.',
+    'eficiencia.eiel.sinNombre': 'Sense nom llegible a la font',
+    'eficiencia.eiel.entidad': 'entitat',
+    'eficiencia.eiel.cosa.zonasVerdes': 'zones verdes',
+    'eficiencia.eiel.cosa.deportivas': 'instal·lacions esportives',
+    'eficiencia.eiel.replica':
+      "Si l'Ajuntament o l'entitat que elabora l'enquesta consideren que una declaració no reflectix l'estat actual, poden demanar la rectificació pel canal de l'avís legal.",
     'eficiencia.ccr.eyebrow': 'Costa · aconseguix · respon',
     'eficiencia.ccr.titulo': "El que costa, el que s'aconseguix i qui respon",
     'eficiencia.ccr.intro':

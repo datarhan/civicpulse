@@ -9,6 +9,7 @@ import { DeclaracionEntregas } from '../components/eficiencia/DeclaracionEntrega
 import { SerieServicio, enTerminosReales } from '../components/eficiencia/SerieServicio'
 import { Lectura } from '../components/eficiencia/Lectura'
 import { Resultado } from '../components/eficiencia/Resultado'
+import { DeclaradosMal } from '../components/eficiencia/DeclaradosMal'
 import { Concesion } from '../components/eficiencia/Concesion'
 import {
   CompetenciaDelegada,
@@ -584,6 +585,7 @@ export default function ServicioDetalle() {
       {resultados.map((r, k) => (
         <Resultado key={r.id} resultado={r} id={k === 0 ? `r-${i.id}` : `r-${r.id}`} />
       ))}
+      <DeclaradosMal servicioId={i.id} resultados={resultados} />
     </div>
   )
 }

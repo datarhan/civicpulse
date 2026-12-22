@@ -109,6 +109,9 @@
       "/eficiencia",
       "/gestion"
     ],
+    "eiel.json": [
+      "/eficiencia/:id"
+    ],
     "elections.json": [
       "/cargos/:slug",
       "/datos"

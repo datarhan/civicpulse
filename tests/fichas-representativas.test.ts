@@ -163,6 +163,37 @@ describe('las reglas de elección, con datos a mano', () => {
     expect(f.id).toBe('basuras')
   })
 
+  it('/eficiencia/:id: con resultado antes que sin él, y con la lista declarada antes que las dos', () => {
+    const ZONAS = 'a171-170p-coste-unitario'
+    const resultado = (servicioRelacionado: string) => ({
+      servicioRelacionado,
+      escala: 'porcentaje',
+      periodo: 'fase 2025',
+    })
+    const elegida = (servicios: string[], conResultado: string[], filas: unknown[] | null) =>
+      fichaDe(
+        '/eficiencia/:id',
+        datos({
+          'indicadores.json': {
+            // El primero llena más plantilla que los demás: sin el criterio, ganaría.
+            indicadores: servicios.map((id, i) => ({ id, pares: i === 0 })),
+            resultados: { items: conResultado.map(resultado) },
+          },
+          ...(filas && {
+            'eiel.json': { tablas: { zonasVerdes: { ultimo: { fase: 2025, filas } } } },
+          }),
+        }),
+      ).id
+    expect(elegida(['a', 'b'], ['b'], null)).toBe('b')
+    const tres = ['a', 'a0', ZONAS]
+    expect(elegida(tres, ['a0', ZONAS], [{ nombre: 'x' }])).toBe(ZONAS)
+    // Con la lista vacía, o sin el fichero, puntúa como cualquier otra con resultado.
+    expect(elegida(tres, ['a0', ZONAS], [])).toBe('a0')
+    expect(elegida(tres, ['a0', ZONAS], null)).toBe('a0')
+    // Sin su resultado la página no pinta la lista: no cuenta.
+    expect(elegida(tres, ['a0'], [{ nombre: 'x' }])).toBe('a0')
+  })
+
   it('/laboratorio/agentes/:assignmentId: el informe con su registro de correcciones', () => {
     const f = fichaDe(
       '/laboratorio/agentes/:assignmentId',
