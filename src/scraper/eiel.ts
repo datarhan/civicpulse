@@ -181,13 +181,19 @@ function nombreLegible(fila: Objeto, donde: string): string | null {
 }
 
 function leerViario(f: Objeto, donde: string): FilaViario {
+  const estado = codigo(f, 'estado', ESTADOS_VIARIO, donde)
+  const viviendas = peso(f, 'viv_afecta', donde)
+  // La suma sólo mira las viviendas de los tramos NP: en otro se perderían sin aviso.
+  if (viviendas > 0 && estado !== 'NP') {
+    falla(donde, `viv_afecta ${viviendas} en un tramo ${estado}: sólo cabe en los NP`)
+  }
   return {
     ent: texto(f, 'ent', donde),
     nucleo: texto(f, 'nucleo', donde),
     tipo: codigo(f, 'tipo_infr', TIPOS_VIARIO, donde),
-    estado: codigo(f, 'estado', ESTADOS_VIARIO, donde),
+    estado,
     metros: peso(f, 'longitud', donde),
-    viviendas: peso(f, 'viv_afecta', donde),
+    viviendas,
   }
 }
 
@@ -237,6 +243,8 @@ function filaPropia(fila: unknown, fase: number, donde: string): Objeto {
   if (!esObjeto(fila)) falla(donde, `${visto(fila)} no es una fila`)
   if (fila.truncado !== false) falla(donde, `truncado ${visto(fila.truncado)}`)
   for (const campo of ['mensajeError', 'errorRegistroId']) {
+    // Sin la clave no se sabe si hubo error: callar no es decir que no.
+    if (!(campo in fila)) falla(donde, `falta la clave ${campo}`)
     if (fila[campo] != null) falla(donde, `${campo} ${visto(fila[campo])}`)
   }
   if (fila.prov !== PROVINCIA || fila.mun !== MUNICIPIO) {
@@ -246,12 +254,29 @@ function filaPropia(fila: unknown, fase: number, donde: string): Objeto {
   return fila
 }
 
+/** Un equipamiento es `ent + poblamiento + orden`: repetido, contaría dos veces. */
+function sinRepetidas(filas: FilaEiel[], donde: string): void {
+  const vistas = new Map<string, number>()
+  filas.forEach((f, i) => {
+    if (!('orden' in f)) return
+    const clave = [f.ent, f.poblamiento, f.orden].join(' · ')
+    if (vistas.has(clave)) {
+      falla(
+        `${donde}, fila ${i + 1}`,
+        `clave ${clave} repetida (ya en la fila ${vistas.get(clave)})`,
+      )
+    }
+    vistas.set(clave, i + 1)
+  })
+}
+
 export function parsePaginaEiel(json: unknown, tabla: TablaEiel, fase: number): PaginaEiel {
   const donde = `${tabla} fase ${fase}`
   const filas = contenidoCompleto(json, donde).map((cruda, i) => {
     const dondeFila = `${donde}, fila ${i + 1}`
     return LECTOR[tabla](filaPropia(cruda, fase, dondeFila), dondeFila)
   })
+  sinRepetidas(filas, donde)
   return { tabla, fase, estado: filas.length ? 'con-datos' : 'sin-datos', filas }
 }
 

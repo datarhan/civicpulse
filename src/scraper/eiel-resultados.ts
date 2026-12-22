@@ -1,6 +1,7 @@
 /**
  * De las páginas leídas de la EIEL (`eiel.ts`) al snapshot, y del snapshot a los
- * resultados que van junto a sus tarjetas de coste de `/eficiencia`.
+ * resultados que van junto a sus tarjetas de coste de `/eficiencia`. Al final,
+ * cuándo se escribe el snapshot (`decidirEscritura`) y qué pasa a indicadores.json.
  *
  * Tres reglas que explican la forma:
  *
@@ -34,6 +35,7 @@ import {
   type PaginaEiel,
   type TablaEiel,
 } from './eiel'
+import { sha256Short } from './hash'
 import type { IndicadorResultado } from './resultados'
 
 // ── El snapshot ──────────────────────────────────────────────────────────────
@@ -46,14 +48,29 @@ interface TablaEquipamiento {
   ultimo: { fase: number; filas: AgregadoEquipamiento['malos'] } | null
 }
 
+/** Dónde se leyó la licencia, qué dice y cuándo se comprobó. */
+export interface LicenciaComprobada {
+  donde: string
+  texto: string
+  fecha: string
+}
+
+/**
+ * `null` hasta que el ministerio conteste: su respuesta escrita es lo que la
+ * rellena, junto con `atribucion` y `licencia` en `scripts/scrape-eiel.ts`.
+ * Mientras sea `null`, `decidirEscritura` no deja escribir ningún snapshot.
+ */
+export const licenciaComprobada: LicenciaComprobada | null = null
+
 export interface EielSnapshot {
   generatedAt: string
   fuente: {
     nombre: string
     url: string
-    atribucion: string
-    licencia: string
-    licenciaComprobada: { donde: string; texto: string; fecha: string }
+    /** `null`: todavía no se sabe. Así no se escribe, y el validador no la publica. */
+    atribucion: string | null
+    licencia: string | null
+    licenciaComprobada: LicenciaComprobada | null
   }
   /** Una fase tiene datos si alguna tabla los trae. */
   fases: { fase: number; estado: PaginaEiel['estado'] }[]
@@ -494,9 +511,208 @@ export function resultadosEiel(snap: EielSnapshot): {
       fuente: {
         nombre: snap.fuente.nombre,
         url: snap.fuente.url,
-        atribucion: `${snap.fuente.atribucion} · ${snap.fuente.licencia}`,
+        // Sin ellas queda vacía, y el validador rechaza el resultado.
+        atribucion: [snap.fuente.atribucion, snap.fuente.licencia].filter(Boolean).join(' · '),
       },
     })
   }
   return { items, omitidas }
+}
+
+// ── La orden en dos pasos: leer el avance y confirmarlo ──────────────────────
+
+/** JSON con las claves en orden: dos objetos iguales dan el mismo texto. */
+const canonico = (x: unknown): string =>
+  JSON.stringify(x, (_k, v) =>
+    typeof v === 'object' && v !== null && !Array.isArray(v)
+      ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1)))
+      : v,
+  )
+
+/** La huella de lo que se publicaría: todo el snapshot menos `generatedAt`. */
+export function huellaDeSnapshot({ generatedAt: _fecha, ...resto }: EielSnapshot): string {
+  return sha256Short(canonico(resto))
+}
+
+/** Qué fases de una tabla se mueven, comparando las huellas de lo medido. */
+function cambiosDeFases(tabla: TablaEiel, previo: EielSnapshot | null, nuevo: EielSnapshot) {
+  const huellas = (s: EielSnapshot | null) => {
+    const porFase: Fase<unknown>[] = s?.tablas[CLAVE_DE_TABLA[tabla]].porFase ?? []
+    return new Map(porFase.map((f) => [f.fase, f.huella] as const))
+  }
+  const [antes, ahora] = [huellas(previo), huellas(nuevo)]
+  return [...new Set([...antes.keys(), ...ahora.keys()])]
+    .sort((a, b) => a - b)
+    .filter((fase) => antes.get(fase) !== ahora.get(fase))
+    .map((fase) => {
+      const que = !antes.has(fase)
+        ? 'nueva'
+        : !ahora.has(fase)
+          ? 'tenía datos y ahora no'
+          : 'vuelve a entregarse con otras medidas'
+      return `${tabla} · fase ${fase}: ${que}`
+    })
+}
+
+function cambiosDeValores(previo: EielSnapshot | null, nuevo: EielSnapshot): string[] {
+  const valores = (s: EielSnapshot | null) =>
+    new Map((s ? resultadosEiel(s).items : []).map((r) => [r.id, r.valor]))
+  const [antes, ahora] = [valores(previo), valores(nuevo)]
+  const cifra = (n: number | undefined) =>
+    n === undefined
+      ? 'sin resultado'
+      : `${n.toLocaleString('es-ES', { maximumFractionDigits: 4 })} %`
+  return IDS_EIEL.filter((id) => antes.get(id) !== ahora.get(id)).map(
+    (id) => `${id}: ${cifra(antes.get(id))} → ${cifra(ahora.get(id))}`,
+  )
+}
+
+/**
+ * Lo que cambiaría en el sitio, una línea por cambio. Lo que cambia sin mover
+ * una medida (un nombre, la fuente, una fase consultada y vacía) sale en la
+ * última: un avance con cambios nunca los calla.
+ */
+function cambiosEntre(previo: EielSnapshot | null, nuevo: EielSnapshot): string[] {
+  const porTabla = TABLAS_EIEL.map((tabla) => ({
+    clave: CLAVE_DE_TABLA[tabla],
+    lineas: cambiosDeFases(tabla, previo, nuevo),
+  }))
+  const otros = previo
+    ? [
+        ...(['fuente', 'fases', 'stats'] as const).filter(
+          (k) => canonico(previo[k]) !== canonico(nuevo[k]),
+        ),
+        ...porTabla
+          .filter(
+            ({ clave, lineas }) =>
+              !lineas.length && canonico(previo.tablas[clave]) !== canonico(nuevo.tablas[clave]),
+          )
+          .map(({ clave }) => `tablas.${clave}`),
+      ]
+    : []
+  return [
+    ...porTabla.flatMap((t) => t.lineas),
+    ...cambiosDeValores(previo, nuevo),
+    ...(otros.length ? [`también cambia: ${otros.join(', ')}`] : []),
+  ]
+}
+
+/**
+ * ¿Se escribe `eiel.json`? Las reglas van en este orden:
+ *
+ *  1. sin la licencia comprobada y sus textos, nunca;
+ *  2. si nada cambia, confirmar sólo vuelve a fechar: las cifras son las mismas,
+ *     y por eso vale también en veda;
+ *  3. en veda electoral, nada que cambie: ni una fase nueva, ni una que vuelve a
+ *     entregarse, ni la primera escritura;
+ *  4. lo demás, sólo si una persona confirma el avance que leyó.
+ */
+export function decidirEscritura(a: {
+  /** `null`: no hay `eiel.json`. Uno que no se puede leer no es `null`. */
+  previo: EielSnapshot | null
+  nuevo: EielSnapshot
+  licencia: LicenciaComprobada | null
+  veda: boolean
+  confirmar: boolean
+}): {
+  escribir: boolean
+  motivo: 'sin-licencia' | 'veda' | 'sin-confirmar' | 'sin-cambios' | 'confirmado'
+  cambios: string[]
+} {
+  const { previo, nuevo, licencia, veda, confirmar } = a
+  const cambios = cambiosEntre(previo, nuevo)
+  if (!licencia || !nuevo.fuente.atribucion || !nuevo.fuente.licencia) {
+    return { escribir: false, motivo: 'sin-licencia', cambios }
+  }
+  if (previo && huellaDeSnapshot(previo) === huellaDeSnapshot(nuevo)) {
+    return { escribir: confirmar, motivo: 'sin-cambios', cambios }
+  }
+  if (veda) return { escribir: false, motivo: 'veda', cambios }
+  if (!confirmar) return { escribir: false, motivo: 'sin-confirmar', cambios }
+  return { escribir: true, motivo: 'confirmado', cambios }
+}
+
+/** Páginas vacías en todas las fases son una sesión rota, no una encuesta sin nada. */
+export function exigirAlgunDato(snap: EielSnapshot): void {
+  if (!snap.stats.fasesConDatos.length) {
+    throw new Error('[eiel] ninguna fase de ninguna tabla trae datos: la lectura no vale')
+  }
+}
+
+/** Lo que el primer paso deja escrito para que el segundo sólo pueda confirmar eso. */
+export interface AvanceEiel {
+  huella: string
+  consultadoEl: string
+}
+export const HORAS_DE_AVANCE = 24
+
+/**
+ * El snapshot del avance, rehecho de la caché. Lanza si no hay avance, si ha
+ * caducado o si lo rehecho no es lo que se leyó en el primer paso.
+ */
+export async function confirmarAvance(a: {
+  /** Lo leído de `avance.json`, sin validar; `null` si no está. */
+  avance: unknown
+  ahora: Date
+  reconstruir: (consultadoEl: string) => EielSnapshot | Promise<EielSnapshot>
+}): Promise<EielSnapshot> {
+  const negar = (motivo: string): never => {
+    throw new Error(`[eiel] no se confirma: ${motivo}. Primero, el avance: npm run scrape:eiel`)
+  }
+  if (a.avance === null) negar('no hay ningún avance que confirmar')
+  const { huella, consultadoEl } = a.avance as Partial<AvanceEiel>
+  const leido = typeof consultadoEl === 'string' ? Date.parse(consultadoEl) : NaN
+  if (typeof huella !== 'string' || Number.isNaN(leido)) negar('avance.json no es un avance')
+  const horas = (a.ahora.getTime() - leido) / 3_600_000
+  if (horas < 0 || horas >= HORAS_DE_AVANCE) {
+    negar(`el avance es del ${consultadoEl} y sólo vale ${HORAS_DE_AVANCE} horas`)
+  }
+  const snap = await a.reconstruir(consultadoEl)
+  if (huellaDeSnapshot(snap) !== huella) negar('lo guardado en la caché ya no es ese avance')
+  return snap
+}
+
+// ── Hacia indicadores.json ───────────────────────────────────────────────────
+
+/**
+ * Los resultados que `compute-indicadores.ts` publica. Los ficheros llegan como
+ * funciones para no abrir el que no toca, y lo que ellas lancen sube tal cual:
+ * un fichero que está y no se puede leer no es «sin resultado».
+ *
+ * En veda electoral no se recalcula nada: se arrastra, letra por letra, lo que
+ * ya estaba publicado. La pasada nocturna no mueve estas cifras ni su prosa.
+ */
+export function eielParaIndicadores(a: {
+  /** La fecha de fin de la veda (`vedaActiva()`), o `null` si no la hay. */
+  veda: string | null
+  /** `eiel.json`; `null` sólo si el fichero no existe. */
+  snapshot: () => EielSnapshot | null
+  /** El `indicadores.json` que hay en disco. */
+  indicadores: () => unknown
+}): { items: IndicadorResultado[]; avisos: string[] } {
+  if (a.veda !== null) {
+    const enDisco = a.indicadores() as { resultados?: { items?: IndicadorResultado[] } } | null
+    const publicados = enDisco?.resultados?.items
+    if (!Array.isArray(publicados)) {
+      throw new Error(
+        '[eiel] hay veda y el indicadores.json en disco no trae resultados.items: ' +
+          'no se sabe qué conservar',
+      )
+    }
+    const items = publicados.filter((i) => IDS_EIEL.includes(i.id))
+    return {
+      items,
+      avisos: [
+        `EIEL: veda electoral hasta ${a.veda} — no se recalcula; ` +
+          `se conservan los resultados ya publicados (${items.length})`,
+      ],
+    }
+  }
+  const snap = a.snapshot()
+  if (snap === null) return { items: [], avisos: ['sin resultado de EIEL — no hay eiel.json'] }
+  const { items, omitidas } = resultadosEiel(snap)
+  return {
+    items,
+    avisos: omitidas.map((o) => `EIEL: sin resultado de ${o.tabla} — ${o.motivo}`),
+  }
 }

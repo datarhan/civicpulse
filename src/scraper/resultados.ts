@@ -192,6 +192,11 @@ export function validarResultados(bloque: unknown): ResultadosBloque {
     ) {
       throw new Error(`[resultados] «${i.id}» con absoluto vacío o de más de 120 caracteres`)
     }
+    if (i.absoluto !== undefined && CAUSAL.test(i.absoluto.normalize('NFC'))) {
+      throw new Error(
+        `[resultados] «${i.id}» con un absoluto que afirma una causa: es una cuenta, no una explicación`,
+      )
+    }
     if (i.contexto !== undefined) {
       if (i.escala === undefined) {
         throw new Error(`[resultados] «${i.id}» con contexto y sin escala`)

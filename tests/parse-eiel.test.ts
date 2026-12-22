@@ -22,9 +22,16 @@ import {
 } from '../src/scraper/eiel'
 import {
   CLAVE_DE_TABLA,
+  HORAS_DE_AVANCE,
   IDS_EIEL,
   TABLAS_CON_RESULTADO,
+  confirmarAvance,
   construirEiel,
+  decidirEscritura,
+  eielParaIndicadores,
+  exigirAlgunDato,
+  huellaDeSnapshot,
+  licenciaComprobada,
   resultadosEiel,
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
@@ -235,6 +242,46 @@ describe('parsePaginaEiel', () => {
   it.each(roturas)('rompe la lectura: %s', (_n, tabla, romper) => {
     expect(() => parsePaginaEiel(romper(crudo(tabla, 2025)), tabla, 2025)).toThrow(/^\[eiel\]/)
   })
+
+  it.each(['mensajeError', 'errorRegistroId'])(
+    'una fila sin la clave %s rompe: no se sabe si la fuente avisaba de un error',
+    (clave) => {
+      const j = crudo('PARQUE', 2025)
+      expect(j.content[0]).toHaveProperty(clave, null)
+      const content = j.content.map((f, i) =>
+        i === 0 ? Object.fromEntries(Object.entries(f).filter(([k]) => k !== clave)) : f,
+      )
+      expect(() => parsePaginaEiel({ ...j, content }, 'PARQUE', 2025)).toThrow(
+        new RegExp(`^\\[eiel\\] PARQUE fase 2025, fila 1: .*${clave}`),
+      )
+    },
+  )
+
+  it.each([
+    ['PARQUE', 'orden_parq'],
+    ['INSTAL_DEPORTIVA', 'orden_instal'],
+  ] as const)('%s: dos filas con la misma clave rompen, no se suman las dos', (tabla, campo) => {
+    const j = crudo(tabla, 2025)
+    const { ent, poblamiento, [campo]: orden } = j.content[0]
+    const repetida = conFilas(j, (_f, i) => i === 1, { ent, poblamiento, [campo]: orden })
+    expect(() => parsePaginaEiel(repetida, tabla, 2025)).toThrow(/^\[eiel\].*fila 2.*repetida/)
+  })
+
+  it('el mismo orden en otra entidad o en otro poblamiento es otra instalación', () => {
+    const j = crudo('PARQUE', 2025)
+    const filas = parques(j)
+    expect(new Set(filas.map((f) => f.orden)).size).toBeLessThan(filas.length)
+  })
+
+  it.each(ESTADOS_POR_TABLA.INFRAESTR_VIARIA.filter((e) => e !== 'NP'))(
+    'viviendas sin acceso pavimentado en un tramo %s rompen: sólo caben en NP',
+    (estado) => {
+      const j = conFilas(crudo('INFRAESTR_VIARIA', 2025), primera, { estado, viv_afecta: 3 })
+      expect(() => viario(j)).toThrow(/^\[eiel\].*viv_afecta/)
+      expect(() => viario(conFilas(j, primera, { viv_afecta: 0 }))).not.toThrow()
+      expect(() => viario(conFilas(j, primera, { estado: 'NP' }))).not.toThrow()
+    },
+  )
 
   // Una página vacía DE VERDAD tiene su sobre entero (la de 2026). Lo que no lo
   // tiene es una lectura fallida, y no puede salir como «sin datos».
@@ -683,6 +730,13 @@ describe('resultadosEiel', () => {
         atribucion: 'Ministerio de prueba · licencia de prueba',
       })
     }
+  })
+
+  it('sin atribución ni licencia, el validador no deja publicar', () => {
+    const fuente = { ...FUENTE_DE_PRUEBA, atribucion: null, licencia: null }
+    const { items } = resultadosEiel({ ...SNAP, fuente })
+    expect(items).toHaveLength(R.items.length)
+    expect(() => validarResultados({ items, ausencias: [] })).toThrow(/atribución/)
   })
 
   it('los valores de 2025', () => {
@@ -1136,5 +1190,285 @@ describe('resultadosEiel', () => {
       expect(SNAP.tablas[clave]).toHaveProperty('ultimo')
       expect(clavePorServicio[servicio]).toBe(clave)
     }
+  })
+})
+
+// ── La orden en dos pasos ────────────────────────────────────────────────────
+
+/** El mismo snapshot después de pasar por el disco, con otra fecha si se pide. */
+const deDisco = (s: EielSnapshot, generatedAt = s.generatedAt): EielSnapshot =>
+  JSON.parse(JSON.stringify({ ...s, generatedAt }))
+/** Las mismas páginas con una sustituida: la fase vuelve a entregarse. */
+const conPagina = (nueva: PaginaEiel) =>
+  construir(PAGINAS.map((p) => (p.tabla === nueva.tabla && p.fase === nueva.fase ? nueva : p)))
+const LICENCIA = FUENTE_DE_PRUEBA.licenciaComprobada
+
+describe('huellaDeSnapshot', () => {
+  it('no mira la fecha ni el paso por el disco, y sí todo lo demás', () => {
+    const base = huellaDeSnapshot(SNAP)
+    expect(huellaDeSnapshot(deDisco(SNAP, '2027-06-01T00:00:00Z'))).toBe(base)
+    // El orden de las claves no es contenido.
+    const alReves = Object.fromEntries(Object.entries(SNAP).reverse()) as unknown as EielSnapshot
+    expect(Object.keys(alReves)).not.toEqual(Object.keys(SNAP))
+    expect(huellaDeSnapshot(alReves)).toBe(base)
+    expect(huellaDeSnapshot({ ...SNAP, fuente: { ...SNAP.fuente, licencia: 'otra' } })).not.toBe(
+      base,
+    )
+  })
+
+  it('un nombre cambiado también cuenta: se publica', () => {
+    const otro = conPagina(alterada('PARQUE', (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }))
+    expect(otro.tablas.zonasVerdes.porFase).toEqual(SNAP.tablas.zonasVerdes.porFase)
+    expect(huellaDeSnapshot(otro)).not.toBe(huellaDeSnapshot(SNAP))
+  })
+})
+
+describe('decidirEscritura', () => {
+  const decidir = (a: Partial<Parameters<typeof decidirEscritura>[0]>) =>
+    decidirEscritura({
+      previo: deDisco(SNAP),
+      nuevo: SNAP,
+      licencia: LICENCIA,
+      veda: false,
+      confirmar: true,
+      ...a,
+    })
+  /** 2025 es la última fase; 2024, una cerrada. */
+  const ULTIMA = conPagina(alterada('PARQUE', primera, { estado: 'M' }))
+  const CERRADA = conPagina(comoFase(pagina('PARQUE', 2025), 2024))
+
+  it('la licencia aún no se ha comprobado: la rellena la respuesta del ministerio', () => {
+    expect(licenciaComprobada).toBeNull()
+  })
+
+  it('sin licencia no se escribe nunca, y es lo primero que se mira', () => {
+    for (const previo of [null, deDisco(SNAP), deDisco(CERRADA)]) {
+      for (const veda of [true, false]) {
+        for (const confirmar of [true, false]) {
+          expect(decidir({ previo, veda, confirmar, licencia: null })).toMatchObject({
+            escribir: false,
+            motivo: 'sin-licencia',
+          })
+        }
+      }
+    }
+    // Los cambios se dicen igual: el avance sirve para leerlos.
+    expect(decidir({ licencia: null, nuevo: ULTIMA }).cambios).not.toEqual([])
+  })
+
+  it.each(['atribucion', 'licencia'] as const)(
+    'con la licencia comprobada pero sin el texto de «%s», tampoco',
+    (campo) => {
+      const nuevo = { ...SNAP, fuente: { ...SNAP.fuente, [campo]: null } }
+      expect(decidir({ previo: null, nuevo })).toMatchObject({
+        escribir: false,
+        motivo: 'sin-licencia',
+      })
+    },
+  )
+
+  it('lo mismo con otra fecha es sin-cambios: sólo se vuelve a fechar si se confirma', () => {
+    const previo = deDisco(SNAP, '2026-01-01T00:00:00Z')
+    const sinCambios = { motivo: 'sin-cambios', cambios: [] }
+    expect(decidir({ previo })).toEqual({ escribir: true, ...sinCambios })
+    expect(decidir({ previo, confirmar: false })).toEqual({ escribir: false, ...sinCambios })
+    // En veda también: las cifras son las mismas.
+    expect(decidir({ previo, veda: true })).toEqual({ escribir: true, ...sinCambios })
+  })
+
+  it.each([
+    ['una fase cerrada que vuelve a entregarse', deDisco(SNAP), CERRADA],
+    ['la última fase, que vuelve a entregarse', deDisco(SNAP), ULTIMA],
+    ['una fase nueva', deDisco(construir(PAGINAS.filter((p) => p.fase < 2025))), SNAP],
+    ['la primera escritura', null, SNAP],
+  ])('en veda no se escribe: %s', (_n, previo, nuevo) => {
+    const d = decidir({ previo, nuevo, veda: true })
+    expect(d).toMatchObject({ escribir: false, motivo: 'veda' })
+    expect(d.cambios).not.toEqual([])
+  })
+
+  it('con cambios y sin confirmar, no se escribe; confirmado, sí', () => {
+    expect(decidir({ nuevo: ULTIMA, confirmar: false })).toMatchObject({
+      escribir: false,
+      motivo: 'sin-confirmar',
+    })
+    expect(decidir({ nuevo: ULTIMA })).toMatchObject({ escribir: true, motivo: 'confirmado' })
+    expect(decidir({ previo: null })).toMatchObject({ escribir: true, motivo: 'confirmado' })
+  })
+
+  it('una fase que vuelve a entregarse sale con su tabla y su fase, y sólo ella', () => {
+    const { cambios } = decidir({ nuevo: CERRADA })
+    expect(cambios.filter((c) => c.includes('fase'))).toEqual([
+      'PARQUE · fase 2024: vuelve a entregarse con otras medidas',
+    ])
+  })
+
+  it('una fase nueva y una que se queda sin datos se dicen, cada una como lo que es', () => {
+    const sin2025 = construir(PAGINAS.filter((p) => !(p.tabla === 'ALUMBRADO' && p.fase === 2025)))
+    expect(decidir({ previo: deDisco(sin2025) }).cambios).toContain('ALUMBRADO · fase 2025: nueva')
+    expect(decidir({ nuevo: sin2025 }).cambios).toContain(
+      'ALUMBRADO · fase 2025: tenía datos y ahora no',
+    )
+  })
+
+  it('un valor que cambia sale con las dos cifras; los demás no salen', () => {
+    const antes = construir(
+      PAGINAS.filter((p) => !(p.tabla === 'INFRAESTR_VIARIA' && p.fase > 2024)),
+    )
+    const { cambios } = decidir({ previo: deDisco(antes) })
+    const valores = cambios.filter((c) => IDS_EIEL.some((id) => c.startsWith(id)))
+    expect(valores).toEqual([`${v('viario').id}: 0,3319 % → 2,6977 %`])
+  })
+
+  it('un resultado que aparece o desaparece no se lee como un cero', () => {
+    const sinLuz = construir(PAGINAS.filter((p) => p.tabla !== 'ALUMBRADO'))
+    const { id } = v('alumbrado')
+    expect(decidir({ previo: deDisco(sinLuz) }).cambios).toContain(
+      `${id}: sin resultado → 4,9173 %`,
+    )
+    expect(decidir({ nuevo: sinLuz }).cambios).toContain(`${id}: 4,9173 % → sin resultado`)
+  })
+
+  it('lo que cambia sin mover una medida también se dice: ningún cambio sale mudo', () => {
+    const nombre = conPagina(
+      alterada('PARQUE', (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }),
+    )
+    expect(decidir({ nuevo: nombre }).cambios).toEqual(['también cambia: tablas.zonasVerdes'])
+    const fuente = { ...SNAP, fuente: { ...SNAP.fuente, licencia: 'otra licencia' } }
+    expect(decidir({ nuevo: fuente }).cambios).toEqual(['también cambia: fuente'])
+  })
+})
+
+describe('confirmarAvance', () => {
+  const EL = '2026-12-22T10:00:00.000Z'
+  const alCabo = (horas: number) => new Date(Date.parse(EL) + horas * 3_600_000)
+  const avance = { huella: huellaDeSnapshot(SNAP), consultadoEl: EL }
+  const confirmar = (a: unknown, ahora = alCabo(1), s = SNAP) =>
+    confirmarAvance({ avance: a, ahora, reconstruir: (generatedAt) => ({ ...s, generatedAt }) })
+
+  it('el mismo avance se confirma, con la fecha en que se consultó', async () => {
+    const s = await confirmar(avance)
+    expect(s.generatedAt).toBe(EL)
+    expect(huellaDeSnapshot(s)).toBe(avance.huella)
+  })
+
+  it.each([
+    ['no hay avance', null],
+    ['no es un avance', 'hola'],
+    ['le falta la huella', { consultadoEl: EL }],
+    ['le falta la fecha', { huella: avance.huella }],
+    ['la fecha no es una fecha', { ...avance, consultadoEl: 'ayer' }],
+  ])('se niega sin reconstruir nada: %s', async (_n, a) => {
+    await expect(
+      confirmarAvance({
+        avance: a,
+        ahora: alCabo(1),
+        reconstruir: () => {
+          throw new Error('no debía leer la caché')
+        },
+      }),
+    ).rejects.toThrow(/^\[eiel\] no se confirma: .*avance/)
+  })
+
+  it('caduca a las 24 horas, y uno del futuro tampoco vale', async () => {
+    expect(HORAS_DE_AVANCE).toBe(24)
+    await expect(confirmar(avance, alCabo(23.9))).resolves.toBeDefined()
+    await expect(confirmar(avance, alCabo(24))).rejects.toThrow(/^\[eiel\].*avance/)
+    await expect(confirmar(avance, alCabo(-1))).rejects.toThrow(/^\[eiel\].*avance/)
+  })
+
+  it('si lo guardado ya no es lo que se leyó, se niega', async () => {
+    const otro = conPagina(alterada('PARQUE', primera, { estado: 'M' }))
+    await expect(confirmar(avance, alCabo(1), otro)).rejects.toThrow(/^\[eiel\].*avance/)
+  })
+})
+
+describe('exigirAlgunDato', () => {
+  it('todo vacío es una lectura rota, no una encuesta sin nada', () => {
+    expect(() => exigirAlgunDato(construir([pagina('PARQUE', 2026)]))).toThrow(/^\[eiel\]/)
+    expect(() => exigirAlgunDato(construir([]))).toThrow(/^\[eiel\]/)
+    expect(() => exigirAlgunDato(SNAP)).not.toThrow()
+  })
+})
+
+describe('eielParaIndicadores', () => {
+  const nunca = (que: string) => () => {
+    throw new Error(`no debía leer ${que}`)
+  }
+  const ajeno = { id: 'otro-resultado', valor: 1 }
+  const viejos = R.items.map((r) => ({ ...r, valor: 1.5, comoSeLee: 'la prosa de antes' }))
+  const enDisco = { resultados: { items: [ajeno, ...viejos], ausencias: [] } }
+
+  it('sin fichero no hay resultado, y se dice', () => {
+    const e = eielParaIndicadores({
+      veda: null,
+      snapshot: () => null,
+      indicadores: nunca('indicadores.json'),
+    })
+    expect(e.items).toEqual([])
+    expect(e.avisos).toEqual(['sin resultado de EIEL — no hay eiel.json'])
+  })
+
+  it('con fichero, los resultados del snapshot y el aviso de cada tabla omitida', () => {
+    const leer = (s: EielSnapshot) =>
+      eielParaIndicadores({
+        veda: null,
+        snapshot: () => s,
+        indicadores: nunca('indicadores.json'),
+      })
+    expect(leer(SNAP)).toEqual({ items: R.items, avisos: [] })
+    const { avisos } = leer(construir(PAGINAS.filter((p) => p.tabla !== 'ALUMBRADO')))
+    expect(avisos).toHaveLength(1)
+    expect(avisos[0]).toMatch(/ALUMBRADO.*ninguna fase leída trae datos/)
+  })
+
+  it('un fichero que está y no se puede leer no es «sin resultado»: rompe', () => {
+    const roto = () => JSON.parse('{')
+    expect(() =>
+      eielParaIndicadores({ veda: null, snapshot: roto, indicadores: () => enDisco }),
+    ).toThrow()
+    expect(() =>
+      eielParaIndicadores({
+        veda: null,
+        snapshot: () => ({}) as EielSnapshot,
+        indicadores: () => enDisco,
+      }),
+    ).toThrow()
+  })
+
+  it('en veda se conserva lo publicado, letra por letra, sin mirar eiel.json', () => {
+    const e = eielParaIndicadores({
+      veda: '2027-05-24',
+      snapshot: nunca('eiel.json'),
+      indicadores: () => enDisco,
+    })
+    expect(e.items).toEqual(viejos)
+    expect(JSON.stringify(e.items)).toBe(JSON.stringify(viejos))
+    expect(e.avisos).toHaveLength(1)
+    expect(e.avisos[0]).toMatch(/veda.*2027-05-24/)
+  })
+
+  it('en veda, lo que no estaba publicado no aparece', () => {
+    const e = eielParaIndicadores({
+      veda: '2027-05-24',
+      snapshot: nunca('eiel.json'),
+      indicadores: () => ({ resultados: { items: [ajeno], ausencias: [] } }),
+    })
+    expect(e.items).toEqual([])
+    expect(e.avisos).toHaveLength(1)
+  })
+
+  it.each([
+    ['null', null],
+    ['sin resultados', {}],
+    ['items que no es una lista', { resultados: { items: {} } }],
+  ])('en veda, un indicadores.json que no se entiende rompe: %s', (_n, j) => {
+    expect(() =>
+      eielParaIndicadores({
+        veda: '2027-05-24',
+        snapshot: nunca('eiel.json'),
+        indicadores: () => j,
+      }),
+    ).toThrow(/^\[eiel\].*indicadores\.json/)
   })
 })

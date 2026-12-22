@@ -466,6 +466,14 @@ describe('resultados: absoluto, escala, contexto', () => {
     expect(v({ absoluto: 'x'.repeat(120) })).not.toThrow()
   })
 
+  it.each(['debido a la dana', 'por culpa del temporal', 'a raíz de las obras'.normalize('NFD')])(
+    'la cuenta tampoco afirma una causa: «%s» no pasa',
+    (giro) => {
+      expect(v({ absoluto: `16 de 129 zonas verdes, ${giro}` })).toThrow(/absoluto.*causa:/)
+      expect(v({ absoluto: '16 de 129 zonas verdes' })).not.toThrow()
+    },
+  )
+
   it('el contexto exige escala, dice algo y nunca explica', () => {
     expect(v({ escala: 'porcentaje', valor: 5, contexto: 'corto' })).toThrow(/contexto/)
     expect(v({ contexto: CONTEXTO })).toThrow(/contexto/)
