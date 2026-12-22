@@ -4,12 +4,7 @@ import { useOfficials } from '../../hooks/useOfficials'
 import { usePromises } from '../../hooks/usePromises'
 import { estadoLlano } from '../../lib/estado-llano'
 import { useRevelado } from '../../hooks/useRevelado'
-import {
-  ANIO_BASE_MINIMO,
-  direccion,
-  filasCuestaConsigue,
-  impreso,
-} from '../../scraper/cuesta-consigue'
+import { direccion, filasCuestaConsigue, impreso } from '../../scraper/cuesta-consigue'
 import { rutaDeServicio } from '../../scraper/ruta-de-servicio'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
@@ -308,7 +303,10 @@ function Consigue({ resultado, t, mandatoDesde }) {
           }),
         }[dir]
       : r.escala
-        ? rellena(t('eficiencia.ccr.resultado.unaFase'), { fase: r.anio, desde: ANIO_BASE_MINIMO })
+        ? // «No hay otra» sólo si es verdad: puede haberla antes de la base de la fila.
+          r.unica
+          ? rellena(t('eficiencia.ccr.resultado.unaFase'), { fase: r.anio })
+          : rellena(t('eficiencia.ccr.resultado.soloFase'), { fase: r.anio })
         : rellena(t('eficiencia.ccr.resultado.unAnio'), { periodo: r.periodo })
   return (
     <>

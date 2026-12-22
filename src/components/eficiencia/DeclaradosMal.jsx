@@ -22,7 +22,7 @@ const estiloNota = {
  * El fichero sólo se pide si el servicio tiene lista y resultado publicado; por
  * eso son dos componentes, que un hook no puede ir detrás de un `if`.
  *
- * @param {{ servicioId: string, resultados: any[] }} props
+ * @param {{ servicioId: string, resultados?: any[] | null }} props
  */
 export function DeclaradosMal({ servicioId, resultados }) {
   if (!puedeTenerLista(servicioId, resultados)) return null
@@ -35,10 +35,14 @@ function Lista({ servicioId, resultados }) {
   const lista = loading || error ? null : listaDeclarada(servicioId, resultados, data)
   if (!lista) return null
   const { clave, fase, filas } = lista
-  const cosas = {
+  const una = {
+    zonasVerdes: t('eficiencia.eiel.cosa.zonasVerdes.una'),
+    deportivas: t('eficiencia.eiel.cosa.deportivas.una'),
+  }[clave]
+  const varias = {
     zonasVerdes: t('eficiencia.eiel.cosa.zonasVerdes'),
     deportivas: t('eficiencia.eiel.cosa.deportivas'),
-  }
+  }[clave]
   // Atribución y licencia pueden no saberse todavía: lo que falta no se pinta.
   const fuente = data.fuente ?? {}
   const creditos = [fuente.atribucion, fuente.licencia].filter(Boolean)
@@ -56,11 +60,13 @@ function Lista({ servicioId, resultados }) {
         {t('eficiencia.eiel.titulo')}
       </h3>
       {filas.length === 0 ? (
-        <p style={estiloNota}>{rellena(t('eficiencia.eiel.ninguna'), { fase })}</p>
+        <p style={estiloNota}>{rellena(t('eficiencia.eiel.ninguna'), { fase, cosa: una })}</p>
       ) : (
         <>
           <p style={estiloNota}>
-            {rellena(t('eficiencia.eiel.intro'), { fase, cosa: cosas[clave] })}
+            {filas.length === 1
+              ? rellena(t('eficiencia.eiel.intro.una'), { fase, cosa: una })
+              : rellena(t('eficiencia.eiel.intro'), { fase, cosa: varias })}
           </p>
           <ul style={{ listStyle: 'none', margin: '10px 0 0', padding: 0 }}>
             {filas.map((f, i) => (

@@ -136,6 +136,8 @@ export interface CuestaConsigue {
     periodo: string
     /** El año (o la fase) de `valor`. */
     anio: number
+    /** Ninguna otra fase trae esta cifra, tampoco antes de la base de la fila. */
+    unica: boolean
     valor: number
     /** Indexada sólo con dos años o más; un año suelto no tiene dirección. */
     nuestro: SerieIndexada | null
@@ -303,6 +305,7 @@ export function cuestaConsigue(
         unidad: resultado.unidad,
         periodo: resultado.periodo,
         anio: ultimo.anio,
+        unica: serie.length === 1,
         valor: ultimo.valor,
         nuestro: baseRes !== null && !escala ? indexar(serie, baseRes) : null,
         puntos: escala ? enPuntos(serie, decimales) : null,

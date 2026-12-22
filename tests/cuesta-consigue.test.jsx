@@ -346,18 +346,33 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     const r = porcentaje([2021, 5], [2024, 10], [2025, 5])
     expect(cuestaConsigue(SERVICIO, r).resultado.puntos.lectura).toBe('vuelve')
     expect(frase(consigue(r))).toBe(
-      'La fase 2025 da la misma cifra que la fase 2021, con cambios en las fases intermedias.',
+      'La fase 2025 da la misma cifra que la fase 2021, con otras cifras entre medias.',
     )
   })
 
-  it('un solo punto en la ventana no tiene dirección, y dice su fase, no «un año»', () => {
-    // Con una fase anterior a 2021 también: la frase no puede decir «sólo hay una».
-    for (const r of [porcentaje([2025, 22]), porcentaje([2019, 5], [2025, 22])]) {
-      expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
-      expect(frase(consigue(r))).toBe(
-        'La cifra es de la fase 2025. Sin otra fase desde 2021 no hay dirección.',
-      )
-    }
+  it('una sola fase con la cifra: se dice que no hay otra', () => {
+    const r = porcentaje([2025, 22])
+    expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
+    expect(frase(consigue(r))).toBe(
+      'La cifra es de la fase 2025: no hay otra con la que compararla.',
+    )
+  })
+
+  it('una sola desde 2021, con otra anterior: no se niega la anterior', () => {
+    const r = porcentaje([2019, 5], [2025, 22])
+    expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
+    expect(frase(consigue(r))).toBe('La cifra es de la fase 2025.')
+  })
+
+  it('en valenciano, la vuelta y la fase única', () => {
+    localStorage.setItem('cp:lang', 'ca')
+    expect(frase(consigue(porcentaje([2021, 5], [2024, 10], [2025, 5])))).toBe(
+      'La fase 2025 dona la mateixa xifra que la fase 2021, amb altres xifres entremig.',
+    )
+    expect(frase(consigue(porcentaje([2025, 22])))).toBe(
+      "La xifra és de la fase 2025: no n'hi ha cap altra amb què comparar-la.",
+    )
+    expect(frase(consigue(porcentaje([2019, 5], [2025, 22])))).toBe('La xifra és de la fase 2025.')
   })
 
   it('la cuenta y el contexto se pintan en la fila; la cifra, con sus decimales («22,0 %»)', () => {

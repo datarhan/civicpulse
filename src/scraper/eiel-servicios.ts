@@ -41,9 +41,9 @@ const esDeLaEncuesta = (r: ResultadoDeEncuesta, servicioId: string) =>
 /** ¿Merece la pena pedir `eiel.json`? Sólo si el servicio tiene lista y resultado. */
 export function puedeTenerLista(
   servicioId: string,
-  resultados: readonly ResultadoDeEncuesta[],
+  resultados: readonly ResultadoDeEncuesta[] | null | undefined,
 ): boolean {
-  return !!claveDe(servicioId) && resultados.some((r) => esDeLaEncuesta(r, servicioId))
+  return !!claveDe(servicioId) && !!resultados?.some((r) => esDeLaEncuesta(r, servicioId))
 }
 
 /**

@@ -117,18 +117,23 @@ export const CATALOGUE = {
     'avisoLegal.enBreve.quien.despues': 'y asume la responsabilidad editorial de lo publicado.',
     'avisoLegal.enBreve.quien.enlace': 'Identidad ↓',
     'opinion.comoSeHace': 'cómo se escribe una opinión aquí',
-    // «Cuesta · Consigue · Responde» (components/eficiencia/CuestaConsigueResponde.jsx):
-    // palabras de DIRECCIÓN, nunca de valor. «Sube» no es «peor».
+    // Lista de sitios declarados en mal estado (components/eficiencia/DeclaradosMal.jsx).
     'eficiencia.eiel.titulo': 'Lo que la encuesta declara en mal estado',
     'eficiencia.eiel.intro':
       'La fase {fase} de la encuesta declara en mal estado estas {cosa} de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
-    'eficiencia.eiel.ninguna': 'La fase {fase} no declara ninguna en mal estado.',
+    'eficiencia.eiel.intro.una':
+      'La fase {fase} de la encuesta declara en mal estado esta {cosa} de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
+    'eficiencia.eiel.ninguna': 'La fase {fase} no declara ninguna {cosa} en mal estado.',
     'eficiencia.eiel.sinNombre': 'Sin nombre legible en la fuente',
     'eficiencia.eiel.entidad': 'entidad',
+    'eficiencia.eiel.cosa.zonasVerdes.una': 'zona verde',
     'eficiencia.eiel.cosa.zonasVerdes': 'zonas verdes',
+    'eficiencia.eiel.cosa.deportivas.una': 'instalación deportiva',
     'eficiencia.eiel.cosa.deportivas': 'instalaciones deportivas',
     'eficiencia.eiel.replica':
       'Si el Ayuntamiento o la entidad que elabora la encuesta consideran que una declaración no refleja el estado actual, pueden pedir la rectificación por el cauce del aviso legal.',
+    // «Cuesta · Consigue · Responde» (components/eficiencia/CuestaConsigueResponde.jsx):
+    // palabras de DIRECCIÓN, nunca de valor. «Sube» no es «peor».
     'eficiencia.ccr.eyebrow': 'Cuesta · consigue · responde',
     'eficiencia.ccr.titulo': 'Lo que cuesta, lo que se consigue y quién responde',
     'eficiencia.ccr.intro':
@@ -170,9 +175,10 @@ export const CATALOGUE = {
     'eficiencia.ccr.resultado.puntos.igual':
       'De la fase {base} a la fase {fin}, la cifra se mantiene.',
     'eficiencia.ccr.resultado.puntos.vuelve':
-      'La fase {fin} da la misma cifra que la fase {base}, con cambios en las fases intermedias.',
+      'La fase {fin} da la misma cifra que la fase {base}, con otras cifras entre medias.',
     'eficiencia.ccr.resultado.unaFase':
-      'La cifra es de la fase {fase}. Sin otra fase desde {desde} no hay dirección.',
+      'La cifra es de la fase {fase}: no hay otra con la que compararla.',
+    'eficiencia.ccr.resultado.soloFase': 'La cifra es de la fase {fase}.',
     'eficiencia.ccr.resultado.unAnio':
       'Sólo hay un año publicado ({periodo}): sin serie no hay dirección.',
     'eficiencia.ccr.resultado.pares':
@@ -4111,10 +4117,14 @@ export const CATALOGUE = {
     'eficiencia.eiel.titulo': "El que l'enquesta declara en mal estat",
     'eficiencia.eiel.intro':
       "La fase {fase} de l'enquesta declara en mal estat estes {cosa} de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
-    'eficiencia.eiel.ninguna': 'La fase {fase} no en declara cap en mal estat.',
+    'eficiencia.eiel.intro.una':
+      "La fase {fase} de l'enquesta declara en mal estat esta {cosa} de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
+    'eficiencia.eiel.ninguna': 'La fase {fase} no declara cap {cosa} en mal estat.',
     'eficiencia.eiel.sinNombre': 'Sense nom llegible a la font',
     'eficiencia.eiel.entidad': 'entitat',
+    'eficiencia.eiel.cosa.zonasVerdes.una': 'zona verda',
     'eficiencia.eiel.cosa.zonasVerdes': 'zones verdes',
+    'eficiencia.eiel.cosa.deportivas.una': 'instal·lació esportiva',
     'eficiencia.eiel.cosa.deportivas': 'instal·lacions esportives',
     'eficiencia.eiel.replica':
       "Si l'Ajuntament o l'entitat que elabora l'enquesta consideren que una declaració no reflectix l'estat actual, poden demanar la rectificació pel canal de l'avís legal.",
@@ -4158,9 +4168,10 @@ export const CATALOGUE = {
     'eficiencia.ccr.resultado.puntos.igual':
       'De la fase {base} a la fase {fin}, la xifra es manté.',
     'eficiencia.ccr.resultado.puntos.vuelve':
-      'La fase {fin} dona la mateixa xifra que la fase {base}, amb canvis en les fases intermèdies.',
+      'La fase {fin} dona la mateixa xifra que la fase {base}, amb altres xifres entremig.',
     'eficiencia.ccr.resultado.unaFase':
-      'La xifra és de la fase {fase}. Sense una altra fase des de {desde} no hi ha direcció.',
+      "La xifra és de la fase {fase}: no n'hi ha cap altra amb què comparar-la.",
+    'eficiencia.ccr.resultado.soloFase': 'La xifra és de la fase {fase}.',
     'eficiencia.ccr.resultado.unAnio':
       'Només hi ha un any publicat ({periodo}): sense sèrie no hi ha direcció.',
     'eficiencia.ccr.resultado.pares':

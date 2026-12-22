@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 
-import { LocaleProvider } from '../src/i18n'
+import { CATALOGUE, LOCALES, LocaleProvider } from '../src/i18n'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
 import { DeclaradosMal } from '../src/components/eficiencia/DeclaradosMal'
 import ServicioDetalle from '../src/pages/ServicioDetalle'
@@ -49,7 +49,10 @@ const ITEMS = resultadosEiel(SNAP).items
 /** Como los filtra la ficha: sólo los del servicio. */
 const resultadosDe = (id, items = ITEMS) => items.filter((r) => r.servicioRelacionado === id)
 
-function pinta(servicioId, { snap = SNAP, resultados = resultadosDe(servicioId) } = {}) {
+function pinta(servicioId, opciones = {}) {
+  const { snap = SNAP } = opciones
+  // `undefined` a propósito no es «el de por defecto»: hay una prueba que lo pasa.
+  const resultados = 'resultados' in opciones ? opciones.resultados : resultadosDe(servicioId)
   const pedidas = installFetchMock(snap ? { [RUTA]: snap } : {})
   const { container } = render(
     <LocaleProvider>
@@ -126,7 +129,7 @@ describe('la lista de lo declarado en mal estado', () => {
       snap,
       resultados: resultadosDe(ZONAS, resultadosEiel(snap).items),
     })
-    expect(b.textContent).toContain('La fase 2024 no declara ninguna en mal estado.')
+    expect(b.textContent).toContain('La fase 2024 no declara ninguna zona verde en mal estado.')
     expect(b.textContent).not.toContain('declara en mal estado estas')
     expect(b.querySelector('ul')).toBeNull()
   })
@@ -159,13 +162,91 @@ describe('la lista de lo declarado en mal estado', () => {
   })
 })
 
+describe('las frases concuerdan, en los dos idiomas', () => {
+  const REPLICA = {
+    es: 'Si el Ayuntamiento o la entidad que elabora la encuesta consideran que una declaración no refleja el estado actual, pueden pedir la rectificación por el cauce del aviso legal.',
+    ca: "Si l'Ajuntament o l'entitat que elabora l'enquesta consideren que una declaració no reflectix l'estat actual, poden demanar la rectificació pel canal de l'avís legal.",
+  }
+  const FIN = {
+    es: ' de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
+    ca: " de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
+  }
+  const INICIO = {
+    es: 'La fase 2025 de la encuesta declara en mal estado ',
+    ca: "La fase 2025 de l'enquesta declara en mal estat ",
+  }
+  it.each([
+    [
+      'es',
+      ZONAS,
+      'zonasVerdes',
+      'estas zonas verdes',
+      'esta zona verde',
+      'La fase 2025 no declara ninguna zona verde en mal estado.',
+    ],
+    [
+      'es',
+      DEPORTES,
+      'deportivas',
+      'estas instalaciones deportivas',
+      'esta instalación deportiva',
+      'La fase 2025 no declara ninguna instalación deportiva en mal estado.',
+    ],
+    [
+      'ca',
+      ZONAS,
+      'zonasVerdes',
+      'estes zones verdes',
+      'esta zona verda',
+      'La fase 2025 no declara cap zona verda en mal estat.',
+    ],
+    [
+      'ca',
+      DEPORTES,
+      'deportivas',
+      'estes instal·lacions esportives',
+      'esta instal·lació esportiva',
+      'La fase 2025 no declara cap instal·lació esportiva en mal estat.',
+    ],
+  ])('%s · %s: varias, una y ninguna', async (idioma, servicio, clave, varias, una, ninguna) => {
+    localStorage.setItem('cp:lang', idioma)
+    const primerParrafo = async (n) => {
+      const snap = structuredClone(SNAP)
+      const { ultimo } = snap.tablas[clave]
+      ultimo.filas = ultimo.filas.slice(0, n)
+      expect(ultimo.filas).toHaveLength(n)
+      invalidateSnapshots()
+      const b = await conBloque(servicio, { snap })
+      expect(b.querySelectorAll('li')).toHaveLength(n)
+      expect(b.querySelector('a[href="/aviso-legal#rectificacion"]').textContent).toBe(
+        REPLICA[idioma],
+      )
+      return b.querySelector('p').textContent
+    }
+    expect(await primerParrafo(2)).toBe(INICIO[idioma] + varias + FIN[idioma])
+    expect(await primerParrafo(1)).toBe(INICIO[idioma] + una + FIN[idioma])
+    expect(await primerParrafo(0)).toBe(ninguna)
+  })
+
+  it('ninguna frase habla de inspección: el manual dice que los datos se toman en campo', () => {
+    for (const idioma of LOCALES) {
+      const frases = Object.entries(CATALOGUE[idioma]).filter(([k]) =>
+        /^eficiencia\.(eiel|ccr\.resultado)\./.test(k),
+      )
+      for (const familia of ['eficiencia.eiel.', 'eficiencia.ccr.resultado.'])
+        expect(frases.some(([k]) => k.startsWith(familia))).toBe(true)
+      for (const [k, v] of frases) expect(v, `${idioma} · ${k}`).not.toMatch(/inspecci/i)
+    }
+  })
+})
+
 describe('nunca sin el resultado de su fase', () => {
   it('sin resultado de la encuesta no pinta nada, ni pide el fichero', async () => {
     const sinEscala = [{ id: 'otro', servicioRelacionado: ZONAS, periodo: 'fase 2025' }]
     const ajeno = resultadosDe(DEPORTES)
     expect(ajeno).toHaveLength(1)
     for (const resultados of [[], undefined, sinEscala, ajeno]) {
-      const { container, pedidas } = pinta(ZONAS, { resultados: resultados ?? [] })
+      const { container, pedidas } = pinta(ZONAS, { resultados })
       await new Promise((r) => setTimeout(r, 20))
       expect(container.innerHTML).toBe('')
       expect(pedidas).not.toHaveBeenCalled()
