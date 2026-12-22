@@ -707,8 +707,8 @@ describe('resultadosEiel', () => {
   it('la cuenta va al lado del porcentaje, y lo sin pavimentar con ella', () => {
     expect(R.items.map((r) => r.absoluto)).toEqual([
       '3.110 m de 115.284 m valorados · aparte, 7.753 m sin pavimentar y 1.177 m de travesías',
-      '16 de 129 zonas verdes',
-      '2 de 16 instalaciones de titular municipal',
+      '165.411 m² de 742.169 m² valorados · 16 de 129 zonas verdes',
+      '20.877 m² de 124.902 m² valorados · 2 de 16 instalaciones de titular municipal',
       '220 de 4.474 puntos de luz',
     ])
   })
@@ -814,9 +814,93 @@ describe('resultadosEiel', () => {
     const plana = [pagina('PARQUE', 2025), comoFase(pagina('PARQUE', 2025), 2026)]
     expect(unico(plana).contexto).toBeUndefined()
     expect(unico([pagina('PARQUE', 2025)]).contexto).toBeUndefined()
-    // De 0,329 a 0,332: por debajo de 0,05 puntos no es un cambio.
+    // De 0,329 a 0,332: con dos decimales, los dos se imprimen «0,33».
     const calles = [pagina('INFRAESTR_VIARIA', 2021), pagina('INFRAESTR_VIARIA', 2024)]
     expect(unico(calles).contexto).toBeUndefined()
+  })
+
+  /** Una fase de alumbrado de 10.000 puntos: `malos` = 494 es un 4,94 %. */
+  const luces = (fase: number, malos: number): PaginaEiel => ({
+    tabla: 'ALUMBRADO',
+    fase,
+    estado: 'con-datos',
+    filas: [
+      { ent: '0001', nucleo: '01', calidad: 'B', puntos: 10000 - malos },
+      { ent: '0001', nucleo: '02', calidad: 'M', puntos: malos },
+    ],
+  })
+
+  it('un cambio pequeño después de uno grande es el último, si se imprime', () => {
+    const base = pagina('INFRAESTR_VIARIA', 2025)
+    const filas = base.filas as FilaViario[]
+    const cual = filas.findIndex((f) => f.estado === 'M')
+    expect(cual).toBeGreaterThanOrEqual(0)
+    const r = unico([
+      pagina('INFRAESTR_VIARIA', 2024),
+      base,
+      {
+        ...base,
+        fase: 2026,
+        filas: filas.map((f, i) => (i === cual ? { ...f, metros: f.metros + 40 } : f)),
+      },
+    ])
+    expect(r.serie.map((p) => p.valor.toFixed(2))).toEqual(['0.33', '2.70', '2.73'])
+    expect(r.contexto).toMatch(/aparece en la fase 2026\./)
+  })
+
+  it('el cambio es el que se imprime con los decimales del resultado', () => {
+    // 4,94 → 4,98 se lee 4,9 → 5,0; de 4,86 a 4,94 se lee 4,9 las dos veces.
+    expect(unico([luces(2024, 494), luces(2025, 498)]).contexto).toMatch(/fase 2025\./)
+    expect(unico([luces(2024, 486), luces(2025, 494)]).contexto).toBeUndefined()
+  })
+
+  it('el alumbrado habla de calidad de principio a fin, y las otras tres de estado', () => {
+    const luz = v('alumbrado')
+    expect(luz.comoSeLee).toContain(
+      'Esa calidad no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
+        'nunca dividida por él.',
+    )
+    expect(luz.contexto).toContain('la causa de ningún cambio de calidad ni la fecha')
+    expect([luz.etiqueta, luz.comoSeLee, luz.contexto, ...luz.caveats].join(' ')).not.toMatch(
+      /estado/i,
+    )
+    const otras = R.items.filter((r) => r !== luz)
+    expect(otras).toHaveLength(3)
+    for (const r of otras) {
+      expect(r.comoSeLee).toContain('El estado no depende sólo de lo que gasta el ayuntamiento')
+      expect(r.contexto).toContain('ningún cambio de estado ni la fecha')
+    }
+  })
+
+  it('con una sola, la cuenta va en singular', () => {
+    const sola = (tabla: TablaEiel) => {
+      const p = pagina(tabla, 2025)
+      const mala = (p.filas as FilaEquipamiento[]).filter((f) => f.estado === 'M').slice(0, 1)
+      expect(mala).toHaveLength(1)
+      return unico([{ ...p, filas: mala }]).absoluto
+    }
+    expect(sola('PARQUE')).toMatch(/ · 1 de 1 zona verde$/)
+    expect(sola('INSTAL_DEPORTIVA')).toMatch(/ · 1 de 1 instalación de titular municipal$/)
+  })
+
+  it('la cuenta más larga cabe en el límite del validador', () => {
+    // Con los tres «aparte» y con superficies cien veces mayores.
+    const items = [
+      unico([alterada('INFRAESTR_VIARIA', primera, { estado: 'E' })]),
+      ...(['PARQUE', 'INSTAL_DEPORTIVA'] as const).map((t) => {
+        const p = pagina(t, 2025)
+        const filas = (p.filas as FilaEquipamiento[]).map((f) => ({
+          ...f,
+          m2Propia: f.m2Propia * 100,
+        }))
+        return unico([{ ...p, filas }])
+      }),
+    ]
+    expect(items[0].absoluto).toContain('en ejecución')
+    expect(items[1].absoluto).toContain('74.216.900 m²')
+    expect(() => validarResultados({ items, ausencias: [] })).not.toThrow()
+    const pasada = { ...items[0], absoluto: 'x'.repeat(121) }
+    expect(() => validarResultados({ items: [pasada], ausencias: [] })).toThrow(/absoluto/)
   })
 
   it('las notas de cada resultado, enteras y en orden', () => {
@@ -827,13 +911,13 @@ describe('resultadosEiel', () => {
     ])
     expect(v('zonas-verdes').caveats).toEqual([
       'El porcentaje pesa por la superficie propia de cada sitio (cubierta más al aire libre), ' +
-        'no por su parcela; por número son 16 de 129.',
+        'no por su parcela.',
       'La fase 2024 trae, en lo que aquí se mide, los mismos datos que la fase leída anterior.',
     ])
     expect(v('deportivas').caveats).toEqual([
-      '5 figuran con otro titular en la encuesta y no se cuentan.',
+      '5 instalaciones figuran con otro titular en la encuesta y no se cuentan.',
       'El porcentaje pesa por la superficie propia de cada sitio (cubierta más al aire libre), ' +
-        'no por su parcela; por número son 2 de 16.',
+        'no por su parcela.',
       'La encuesta incluye entre las instalaciones deportivas las de los centros docentes ' +
         'públicos que pueden usarse fuera del horario lectivo.',
     ])
@@ -882,7 +966,7 @@ describe('resultadosEiel', () => {
   it('los de otro titular se dicen sólo si los hay', () => {
     const una = unico([alterada('PARQUE', primera, { titular: 'PV' })])
     expect(con(una, 'otro titular')).toEqual([
-      '1 figura con otro titular en la encuesta y no se cuenta.',
+      '1 zona verde figura con otro titular en la encuesta y no se cuenta.',
     ])
     const todas = unico([alterada('INSTAL_DEPORTIVA', () => true, { titular: 'MU' })])
     expect(con(todas, 'otro titular')).toEqual([])
@@ -920,11 +1004,11 @@ describe('resultadosEiel', () => {
     // 2023 trae uno roto y 2025 ninguno.
     expect(con(v('zonas-verdes'), 'ilegible')).toEqual([])
     expect(con(unico([pagina('PARQUE', 2023)]), 'ilegible')).toEqual([
-      '1 nombre no se publica porque llega ilegible; su fila sí cuenta.',
+      '1 nombre no se publica porque llega ilegible; su fila se cuenta igual.',
     ])
     const dos = unico([alterada('PARQUE', (_f, i) => i < 2, { nombre: '' })])
     expect(con(dos, 'ilegibles')).toEqual([
-      '2 nombres no se publican porque llegan ilegibles; sus filas sí cuentan.',
+      '2 nombres no se publican porque llegan ilegibles; sus filas se cuentan igual.',
     ])
   })
 

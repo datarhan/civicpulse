@@ -1,6 +1,6 @@
 /**
  * De las páginas leídas de la EIEL (`eiel.ts`) al snapshot, y del snapshot a los
- * resultados que van junto a cuatro tarjetas de coste de `/eficiencia`.
+ * resultados que van junto a sus tarjetas de coste de `/eficiencia`.
  *
  * Tres reglas que explican la forma:
  *
@@ -177,9 +177,6 @@ const ID_DE_TABLA: Record<TablaEiel, string> = {
 }
 export const IDS_EIEL: readonly string[] = TABLAS_EIEL.map((t) => ID_DE_TABLA[t])
 
-/** Un cambio menor (en puntos) no se cuenta como cambio de la cifra. */
-const CAMBIO_MINIMO = 0.05
-
 type PorGrado = AgregadoViario['metros']
 
 /** Lo que cada tabla pone de su parte; lo común se escribe una vez, abajo. */
@@ -187,7 +184,8 @@ interface Pieza {
   servicioRelacionado: string
   etiqueta: string
   decimales: number
-  apertura: string
+  /** Lo que la tabla valora; en el alumbrado, la calidad del servicio y no un estado. */
+  frases: { apertura: string; cambio: string; cierre: string }
   /** Lo que se valora, para decir que falta. */
   loValorado: string
   lecturas: {
@@ -210,8 +208,20 @@ const enLista = (xs: (string | number)[]) =>
 /** Sólo las notas cuya condición se cumple. */
 const siHay = (...notas: [number, string][]) => notas.filter(([n]) => n > 0).map(([, t]) => t)
 
-const ES_ESTADO = 'Es el estado que anotan'
-const ES_CALIDAD = 'Es la calidad del servicio que anotan'
+const DE_ESTADO: Pieza['frases'] = {
+  apertura: 'Es el estado que anotan',
+  cambio: 'cambio de estado',
+  cierre:
+    'El estado no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
+    'nunca dividido por él.',
+}
+const DE_CALIDAD: Pieza['frases'] = {
+  apertura: 'Es la calidad del servicio que anotan',
+  cambio: 'cambio de calidad',
+  cierre:
+    'Esa calidad no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
+    'nunca dividida por él.',
+}
 
 function piezaViario({ porFase }: EielSnapshot['tablas']['viario']): Pieza {
   const ultima = porFase.at(-1)
@@ -219,7 +229,7 @@ function piezaViario({ porFase }: EielSnapshot['tablas']['viario']): Pieza {
     servicioRelacionado: 'a1532-150p-coste-unitario',
     etiqueta: 'Longitud de calles declarada en mal estado',
     decimales: 2,
-    apertura: ES_ESTADO,
+    frases: DE_ESTADO,
     loValorado: 'metros de calle con grado',
     lecturas: porFase.map((f) => ({ ...f, peso: f.metros, presencia: f.metros })),
     absoluto: () => {
@@ -261,10 +271,10 @@ function piezaEquipamiento(
   textos: {
     servicioRelacionado: string
     etiqueta: string
-    /** «16 de 129 …». */
-    conjunto: string
     uno: string
     varios: string
+    /** Lo que sigue al nombre en la cuenta, si algo le falta por decir. */
+    calificador?: string
     notaPropia?: string
   },
 ): Pieza {
@@ -274,10 +284,13 @@ function piezaEquipamiento(
     servicioRelacionado: textos.servicioRelacionado,
     etiqueta: textos.etiqueta,
     decimales: 1,
-    apertura: ES_ESTADO,
+    frases: DE_ESTADO,
     loValorado: 'superficie propia de titular municipal con grado',
     lecturas: porFase.map((f) => ({ ...f, peso: f.m2Propia, presencia: f.n })),
-    absoluto: () => `${fmt(ultima.n.M)} de ${fmt(total(ultima.n))} ${textos.conjunto}`,
+    // La superficie primero: es la que da el porcentaje; el número solo daría otro.
+    absoluto: () =>
+      `${fmt(ultima.m2Propia.M)} m² de ${fmt(total(ultima.m2Propia))} m² valorados · ` +
+      `${fmt(ultima.n.M)} de ${cuantas(total(ultima.n))}${textos.calificador ?? ''}`,
     notas: () => {
       const { n, enEjecucion, otrosTitulares } = ultima
       return [
@@ -290,13 +303,14 @@ function piezaEquipamiento(
           [n.R, `Declaradas en estado regular: ${cuantas(n.R)}.`],
           [
             otrosTitulares,
-            otrosTitulares === 1
-              ? '1 figura con otro titular en la encuesta y no se cuenta.'
-              : `${fmt(otrosTitulares)} figuran con otro titular en la encuesta y no se cuentan.`,
+            `${cuantas(otrosTitulares)} ` +
+              (otrosTitulares === 1
+                ? 'figura con otro titular en la encuesta y no se cuenta.'
+                : 'figuran con otro titular en la encuesta y no se cuentan.'),
           ],
         ),
         'El porcentaje pesa por la superficie propia de cada sitio (cubierta más al aire libre), ' +
-          `no por su parcela; por número son ${fmt(n.M)} de ${fmt(total(n))}.`,
+          'no por su parcela.',
         ...(textos.notaPropia ? [textos.notaPropia] : []),
       ]
     },
@@ -311,7 +325,7 @@ function piezaAlumbrado({ porFase }: EielSnapshot['tablas']['alumbrado']): Pieza
     servicioRelacionado: 'a165-coste-unitario',
     etiqueta: 'Puntos de luz con calidad de servicio declarada mala',
     decimales: 1,
-    apertura: ES_CALIDAD,
+    frases: DE_CALIDAD,
     loValorado: 'puntos de luz con grado',
     lecturas: porFase.map((f) => ({ ...f, peso: f.puntos, presencia: f.puntos })),
     absoluto: () => `${fmt(ultima.puntos.M)} de ${luces(total(ultima.puntos))}`,
@@ -337,7 +351,6 @@ const PIEZA: Record<TablaEiel, (t: EielSnapshot['tablas']) => Pieza> = {
     piezaEquipamiento(t.zonasVerdes, {
       servicioRelacionado: 'a171-170p-coste-unitario',
       etiqueta: 'Superficie de zonas verdes municipales declarada en mal estado',
-      conjunto: 'zonas verdes',
       uno: 'zona verde',
       varios: 'zonas verdes',
     }),
@@ -346,9 +359,9 @@ const PIEZA: Record<TablaEiel, (t: EielSnapshot['tablas']) => Pieza> = {
       servicioRelacionado: 'a342-340p-coste-unitario',
       etiqueta:
         'Superficie de instalaciones deportivas de titular municipal declarada en mal estado',
-      conjunto: 'instalaciones de titular municipal',
       uno: 'instalación',
       varios: 'instalaciones',
+      calificador: ' de titular municipal',
       // Regla del manual (pp. 100–101), no un recuento.
       notaPropia:
         'La encuesta incluye entre las instalaciones deportivas las de los centros docentes ' +
@@ -373,7 +386,7 @@ function fechaLarga(iso: string): string {
 }
 
 function comoSeLee(pieza: Pieza, mandatoDesde: string): string {
-  const { lecturas, apertura } = pieza
+  const { lecturas, frases } = pieza
   const grados = GRADOS_VALORADOS.filter((g) => lecturas.some((l) => l.presencia[g] > 0)).map((g) =>
     ROTULO_ESTADO[g].toLowerCase(),
   )
@@ -382,11 +395,10 @@ function comoSeLee(pieza: Pieza, mandatoDesde: string): string {
     fases.length > 1 ? `se leen las fases ${enLista(fases)}` : `se lee la fase ${fases[0]}`
   const constituida = fechaLarga(mandatoDesde)
   return (
-    `${apertura} quienes elaboran la Encuesta de Infraestructura y Equipamientos Locales ` +
+    `${frases.apertura} quienes elaboran la Encuesta de Infraestructura y Equipamientos Locales ` +
     `(${enLista(grados)}), con los criterios de su manual: no es una medición ni una auditoría, ` +
     'y el dato no trae la fecha de la visita. La encuesta se entrega al ministerio por fases; ' +
-    `aquí ${leidas}. El estado no depende sólo de lo que gasta el ayuntamiento: se publica junto ` +
-    'al coste, nunca dividido por él.' +
+    `aquí ${leidas}. ${frases.cierre}` +
     // El hecho, sin asignar ninguna fase a nadie: una fase no es un año natural.
     (fases[0] < Number(mandatoDesde.slice(0, 4))
       ? ` La corporación actual se constituyó el ${constituida}.`
@@ -394,14 +406,25 @@ function comoSeLee(pieza: Pieza, mandatoDesde: string): string {
   )
 }
 
-function contexto(serie: IndicadorResultado['serie']): string | undefined {
-  const cambio = serie.findLast(
-    (p, i) => i > 0 && Math.abs(p.valor - serie[i - 1].valor) >= CAMBIO_MINIMO,
-  )
+/**
+ * La fase del último cambio que el lector puede ver: hay cambio si las dos cifras
+ * se IMPRIMEN distintas. Mismo formato que la página, no `toFixed`: los empates
+ * no redondean igual.
+ */
+function contexto(
+  serie: IndicadorResultado['serie'],
+  { decimales, frases }: Pieza,
+): string | undefined {
+  const impreso = (n: number) =>
+    n.toLocaleString('es-ES', {
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales,
+    })
+  const cambio = serie.findLast((p, i) => i > 0 && impreso(p.valor) !== impreso(serie[i - 1].valor))
   if (!cambio) return undefined
   return (
     `El último cambio de esta cifra aparece en la fase ${cambio.anio}. La encuesta no dice la ` +
-    'causa de ningún cambio de estado ni la fecha en que se revisó cada sitio: puede reflejar un ' +
+    `causa de ningún ${frases.cambio} ni la fecha en que se revisó cada sitio: puede reflejar un ` +
     'cambio real o una revisión del inventario.'
   )
 }
@@ -424,8 +447,8 @@ function notasComunes({ lecturas, nombresRetenidos }: Pieza): string[] {
     [
       nombres,
       nombres === 1
-        ? '1 nombre no se publica porque llega ilegible; su fila sí cuenta.'
-        : `${fmt(nombres)} nombres no se publican porque llegan ilegibles; sus filas sí cuentan.`,
+        ? '1 nombre no se publica porque llega ilegible; su fila se cuenta igual.'
+        : `${fmt(nombres)} nombres no se publican porque llegan ilegibles; sus filas se cuentan igual.`,
     ],
   )
 }
@@ -457,7 +480,7 @@ export function resultadosEiel(
     const serie = pieza.lecturas
       .filter((l) => total(l.peso) > 0)
       .map((l) => ({ anio: l.fase, valor: (100 * l.peso.M) / total(l.peso) }))
-    const deCambio = contexto(serie)
+    const deCambio = contexto(serie, pieza)
 
     items.push({
       id: ID_DE_TABLA[tabla],
