@@ -82,8 +82,16 @@ function FiguraIndice({
   const der = 64
   const x = (a) => izq + ((a - x0) / Math.max(1, x1 - x0)) * (W - izq - der)
   const y = (v) => 8 + (1 - (v - (yMin - pad)) / (yMax + pad - (yMin - pad))) * (H - 24)
+  // La línea se corta en un año sin dato (2020, que el ayuntamiento no rindió):
+  // unir los extremos dibujaría un valor que nadie ha publicado. Un punto que
+  // se queda solo entre dos cortes no tiene línea, y lleva su marca.
+  const sigue = (a, b) => a && b && b.anio - a.anio === 1
   const camino = (s) =>
-    s.puntos.map((p, i) => `${i ? 'L' : 'M'}${x(p.anio)},${y(p.indice)}`).join(' ')
+    s.puntos
+      .map((p, i) => `${sigue(s.puntos[i - 1], p) ? 'L' : 'M'}${x(p.anio)},${y(p.indice)}`)
+      .join(' ')
+  const sueltos = (s) =>
+    s.puntos.filter((p, i) => !sigue(s.puntos[i - 1], p) && !sigue(p, s.puntos[i + 1]))
   const xm = mandatoDesde != null && mandatoDesde > x0 && mandatoDesde < x1 ? x(mandatoDesde) : null
   const fin = (s) => s.puntos[s.puntos.length - 1]
   // Una serie que se para antes del final del eje lleva su año en la etiqueta:
@@ -118,6 +126,14 @@ function FiguraIndice({
             strokeDasharray="4 3"
           />
         )}
+        {grupo &&
+          sueltos(grupo).map((p) => (
+            <circle key={p.anio} cx={x(p.anio)} cy={y(p.indice)} r="2" fill="var(--ink50)" />
+          ))}
+        {nuestra &&
+          sueltos(nuestra).map((p) => (
+            <circle key={p.anio} cx={x(p.anio)} cy={y(p.indice)} r="3" fill="var(--civic)" />
+          ))}
         {nuestra && (
           <path
             d={camino(nuestra)}

@@ -54,6 +54,10 @@ crime grows»). The design has to get this one right.
 | Known penal infractions ‰ inhabitants (Interior)                      | 54,5     | 58,6     | +7 % (63,6 in 2025: +17 % on 2021)    |
 | Same, position in its group (45 towns > 20.000 inhabitants)           | —        | —        | p87 in 2025; group median 46,3 ‰      |
 
+> **Corrected 2026-12-22.** The 54,5 ‰ was 2019's count published as 2021's; 2021
+> is 50,0 ‰, and the group is 48 towns. The police row now starts in 2019, for
+> cost and for infractions alike, because 2021 is a low year in both series.
+
 What it supports, plainly:
 
 - Riba-roja pays far more per declared officer than it did, and far more than

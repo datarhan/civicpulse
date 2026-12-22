@@ -6,6 +6,7 @@ import { LocaleProvider } from '../src/i18n'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
 import {
   ANIO_BASE_MINIMO,
+  ANIO_BASE_POR_SERVICIO,
   PROMESAS_POR_SERVICIO,
   cuestaConsigue,
   direccion,
@@ -39,17 +40,62 @@ describe('la derivación', () => {
     expect(FILAS.slice(new Set(conResultado).size).every((f) => !f.resultado)).toBe(true)
   })
 
-  it('el índice sale de valorReal y medianaParesReal, desde el primer año ≥ 2021', () => {
+  it('el índice sale de valorReal y medianaParesReal, desde el año base de cada servicio', () => {
     for (const f of FILAS) {
       if (!f.coste) continue
       const ind = IND.indicadores.find((i) => i.id === f.servicioId)
       const validos = ind.serie.filter((p) => p.estado === 'declarado' && !p.atipico && p.valorReal)
-      const base = Math.min(...validos.map((p) => p.anio).filter((a) => a >= ANIO_BASE_MINIMO))
+      const base =
+        ANIO_BASE_POR_SERVICIO[f.servicioId] ??
+        Math.min(...validos.map((p) => p.anio).filter((a) => a >= ANIO_BASE_MINIMO))
       expect(f.coste.nuestro.base).toBe(base)
       const enBase = validos.find((p) => p.anio === base).valorReal
       const ultimo = validos.find((p) => p.anio === f.coste.nuestro.ultimo).valorReal
       expect(f.coste.nuestro.cambio).toBeCloseTo((ultimo / enBase - 1) * 100, 6)
     }
+  })
+
+  it('en policía, el coste, su grupo y las infracciones parten del MISMO año, 2019', () => {
+    const f = FILAS.find((x) => x.servicioId === 'b132-130p-coste-unitario')
+    expect(f.coste.nuestro.base).toBe(2019)
+    expect(f.coste.grupo.base).toBe(2019)
+    expect(f.resultado.id).toBe('crimen-infracciones-por-mil')
+    expect(f.resultado.nuestro.base).toBe(2019)
+    const serie = IND.resultados.items.find((i) => i.id === f.resultado.id).serie
+    const valor = (anio) => serie.find((x) => x.anio === anio).valor
+    expect(f.resultado.nuestro.cambio).toBeCloseTo(
+      (valor(f.resultado.nuestro.ultimo) / valor(2019) - 1) * 100,
+      6,
+    )
+    // Los servicios sin excepción siguen sin partir de antes de 2021.
+    for (const otra of FILAS.filter((x) => !ANIO_BASE_POR_SERVICIO[x.servicioId])) {
+      for (const s of [otra.coste?.nuestro, otra.resultado?.nuestro].filter(Boolean))
+        expect(s.base, otra.servicioId).toBeGreaterThanOrEqual(ANIO_BASE_MINIMO)
+    }
+  })
+
+  it('si a una de las dos series le falta el año propio, ninguna lo usa', () => {
+    // Una desde 2019 y la otra desde 2021 pondría dos subidas incomparables juntas.
+    const f = cuestaConsigue(
+      {
+        id: 'b132-130p-coste-unitario',
+        serie: [2019, 2021, 2024].map((anio, i) => ({
+          anio,
+          estado: 'declarado',
+          valorReal: 100 + i,
+        })),
+      },
+      {
+        id: 'r',
+        servicioRelacionado: 'b132-130p-coste-unitario',
+        etiqueta: 'e',
+        unidad: '‰',
+        periodo: '2024',
+        serie: [2020, 2021, 2024].map((anio, i) => ({ anio, valor: 50 + i })),
+      },
+    )
+    expect(f.coste.nuestro.base).toBe(2021)
+    expect(f.resultado.nuestro.base).toBe(2021)
   })
 
   it('el denominador congelado se dice, con su año', () => {
