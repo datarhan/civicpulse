@@ -89,9 +89,23 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
 /** Los saltos de línea que manda el navegador (CRLF), como los demás. */
 export const normaliza = (cuerpo: string) => cuerpo.replace(/\r\n?/g, '\n').trim()
 
-/** La línea sin lo que la mete en una cita o en una lista, a cualquier profundidad. */
-const sinContenedor = (linea: string) =>
-  linea.replace(/^(?:[ \t]|>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t]))+/, '')
+/** Lo que mete una línea en una cita o en una lista, a cualquier profundidad. */
+const CONTENEDOR = /^(?:[ \t]|>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t]))+/
+const sinContenedor = (linea: string) => linea.replace(CONTENEDOR, '')
+
+/**
+ * ¿Puede ser código por su sangría? Cuatro espacios seguidos, o un tabulador, en
+ * cualquier punto antes del texto. También es así una lista anidada a cuatro
+ * espacios, que no es código: en la duda, no pasa.
+ */
+const sangradaComoCodigo = (linea: string) =>
+  linea.trim() !== '' && / {4}|\t/.test(linea.match(CONTENEDOR)?.[0] ?? '')
+
+/**
+ * ¿Subraya esta línea a la de encima? Se mira sin quitar marcas de lista: «- » es
+ * a la vez un punto de lista vacío y un subrayado, y bajo un párrafo es lo segundo.
+ */
+const SUBRAYADO = /^[\s>]*(?:-+|=+)[ \t]*$/
 
 /**
  * Lo que un texto corriente no necesita y GitHub puede no enseñar, o enseñar de
@@ -109,6 +123,8 @@ const EN_EL_TEXTO: readonly [RegExp, string][] = [
   [/\][([]/, 'un enlace o una imagen con formato («[x](…)»)'],
   [/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i, 'un carácter escrito como código («&…;»)'],
   [/\$[^$]*\$/, 'una fórmula («$…$»)'],
+  // Empuja el resto de la línea fuera de lo que se ve.
+  [/[^\S\n]{8,}/, 'muchos espacios seguidos'],
   [
     /(?!\n|\t|\u{FE0F})[\p{Default_Ignorable_Code_Point}\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Co}\u{2800}]/u,
     'un carácter invisible',
@@ -116,7 +132,8 @@ const EN_EL_TEXTO: readonly [RegExp, string][] = [
 ]
 /** Lo mismo, línea a línea y ya fuera de citas y listas. */
 const EN_LA_LINEA: readonly [RegExp, string][] = [
-  [/^(?:`{3,}(?!`)|~{3,}(?!~))\s*\S/, 'un bloque de código con nombre («```x»)'],
+  // Una línea larga de código no se parte: su final queda fuera de la vista.
+  [/^(?:`{3}|~{3})/, 'un bloque de código («```»)'],
   // Las celdas que sobran en una fila no se pintan.
   [/^(?=.*-)(?=.*[|:])[\s|:-]+$/, 'una tabla'],
 ]
@@ -125,11 +142,14 @@ const EN_LA_LINEA: readonly [RegExp, string][] = [
 function loQueNoSeVe(texto: string): string | null {
   for (const [patron, que] of EN_EL_TEXTO) if (patron.test(texto)) return que
   let anterior = ''
-  for (const linea of texto.split('\n').map(sinContenedor)) {
+  for (const cruda of texto.split('\n')) {
+    const linea = sinContenedor(cruda)
     for (const [patron, que] of EN_LA_LINEA) if (patron.test(linea)) return que
+    if (sangradaComoCodigo(cruda)) return 'una línea sangrada con cuatro espacios o un tabulador'
     // Con «---» o «===» debajo, un párrafo entero se pinta como título.
-    if (anterior.trim() && /^(?:-+|=+)\s*$/.test(linea)) return 'un título subrayado'
-    anterior = linea
+    if (/[^\s>]/.test(anterior) && (SUBRAYADO.test(cruda) || /^(?:-+|=+)\s*$/.test(linea)))
+      return 'un título subrayado'
+    anterior = cruda
   }
   return null
 }
