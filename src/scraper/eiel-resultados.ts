@@ -65,10 +65,13 @@ export interface Comprobacion {
 export const licenciaComprobada: Comprobacion | null = null
 
 /**
- * El permiso para PREGUNTAR. `null` hasta que el ministerio conteste a «¿admite
- * el sitio que lo consulte un programa?». Es otra respuesta, no la de la licencia:
- * puede dar una y callar, o negar, la otra. Mientras sea `null`, el avance
- * (el único paso que sale a la red) se para antes de la primera petición.
+ * El permiso para PREGUNTAR. `null` hasta que el ministerio diga que SÍ admite
+ * que un programa consulte el sitio. Aquí sólo cabe ese sí, con dónde y cuándo
+ * lo dijo: una negativa o un silencio se quedan en `null`, nunca se apuntan como
+ * «respuesta», porque el paso sólo mira que no sea `null`. Es otra respuesta, no
+ * la de la licencia: puede dar una y callar, o negar, la otra. Mientras sea
+ * `null`, el avance (el único paso que sale a la red) se para antes de la
+ * primera petición.
  */
 export const consultaAutomatizadaAdmitida: Comprobacion | null = null
 
