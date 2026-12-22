@@ -115,28 +115,14 @@ export function CompetenciaDelegada({
             color: 'var(--ink50)',
           }}
         >
-          {conEstado ? (
-            <>
-              {esEditorial
-                ? t('eficiencia.competencia.nota.editorial')
-                : t('eficiencia.competencia.nota.literal')}{' '}
-              {t('eficiencia.competencia.nota.sirve')}{' '}
-              <strong>{t('eficiencia.competencia.nota.aQuien')}</strong>
-              {t('eficiencia.competencia.nota.costeYEstado')}
-            </>
-          ) : esEditorial ? (
-            <>
-              El salto del área al servicio lo damos nosotros, no el ayuntamiento con sus palabras.
-              Sirve para saber <strong>a quién preguntar</strong>: no dice que la cifra sea de
-              nadie.
-            </>
-          ) : (
-            <>
-              El cargo nombra este servicio con las palabras del propio ayuntamiento, así que la
-              línea va tal cual. Sirve para saber <strong>a quién preguntar</strong>: no dice que la
-              cifra sea de nadie.
-            </>
-          )}
+          {esEditorial
+            ? t('eficiencia.competencia.nota.editorial')
+            : t('eficiencia.competencia.nota.literal')}{' '}
+          {t('eficiencia.competencia.nota.sirve')}{' '}
+          <strong>{t('eficiencia.competencia.nota.aQuien')}</strong>
+          {conEstado
+            ? t('eficiencia.competencia.nota.costeYEstado')
+            : t('eficiencia.competencia.nota.cifra')}
         </p>
 
         {esEditorial && a.razon && (

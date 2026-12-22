@@ -561,6 +561,7 @@ export default function ServicioDetalle() {
                   conFoto
                   foto={foto}
                   fuente={competencias?.fuente}
+                  conEstado={resultados.some((r) => r.escala)}
                 />
               </div>
             )}

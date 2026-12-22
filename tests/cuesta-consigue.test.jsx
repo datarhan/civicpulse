@@ -459,6 +459,14 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
           "El salt de l'àrea al servei el fem nosaltres, no l'ajuntament amb les seues paraules. Servix per a saber a qui preguntar: no diu que el cost ni l'estat declarat siguen de ningú.",
       },
     }
+    const HOY_CA = Object.fromEntries(
+      Object.entries(CON_ESTADO.ca).map(([confianza, frase]) => [
+        confianza,
+        frase.replace("el cost ni l'estat declarat siguen de ningú", 'la xifra siga de ningú'),
+      ]),
+    )
+    /** Con su marca: `a quién preguntar` va en negrita en todas. */
+    const conNegrita = (frase) => frase.replace(/a (quién|qui) preguntar/, '<strong>$&</strong>')
     /** La nota de la fila de `servicioId`, con la confianza y los resultados que se den. */
     const nota = (servicioId, confianza, items) => {
       const { container } = pinta({
@@ -477,7 +485,7 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
         /a (quién|qui) preguntar/.test(p.textContent),
       )
       expect(notas).toHaveLength(1)
-      return notas[0].textContent
+      return notas[0].innerHTML
     }
 
     it.each([
@@ -488,18 +496,26 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     ])('con un estado declarado al lado, cubre el coste y el estado: %s, %s', (lang, confianza) => {
       localStorage.setItem('cp:lang', lang)
       const r = { ...porcentaje([2021, 0], [2025, 22]), servicioRelacionado: asignada.clave }
-      expect(nota(asignada.clave, confianza, [r])).toBe(CON_ESTADO[lang][confianza])
+      expect(nota(asignada.clave, confianza, [r])).toBe(conNegrita(CON_ESTADO[lang][confianza]))
     })
 
-    it.each(['es', 'ca'])('sin estado declarado, la de siempre: %s', (lang) => {
+    it.each([
+      ['es', HOY],
+      ['ca', HOY_CA],
+    ])('sin estado declarado, sólo la cifra: %s', (lang, frases) => {
       localStorage.setItem('cp:lang', lang)
       const sinEscala = FILAS.filter((f) => f.resultado && !f.resultado.escala)
       let medidas = 0
       for (const { servicioId } of sinEscala) {
         const a = COMP.asignaciones.find((x) => x.clave === servicioId)
         if (!a) continue
-        expect(nota(servicioId, null, null)).toBe(HOY[a.confianza])
+        expect(nota(servicioId, null, null)).toBe(conNegrita(frases[a.confianza]))
         medidas++
+        cleanup()
+      }
+      // Las dos clases de atribución, no sólo la que hoy tengan las filas con resultado.
+      for (const confianza of ['literal', 'editorial']) {
+        expect(nota(asignada.clave, confianza, [])).toBe(conNegrita(frases[confianza]))
         cleanup()
       }
       // El agua y las bibliotecas traen resultado, y ninguno es un porcentaje declarado.

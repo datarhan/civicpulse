@@ -256,7 +256,7 @@ const enLista = (xs: (string | number)[]) =>
 const siHay = (...notas: [number, string][]) => notas.filter(([n]) => n > 0).map(([, t]) => t)
 
 const DE_ESTADO: Pieza['frases'] = {
-  apertura: 'Es el estado que anotan',
+  apertura: 'Es el estado',
   cambio: 'cambio de estado',
   anotado: 'el estado de cada sitio',
   grado: (rotulo) => rotulo.toLowerCase(),
@@ -265,7 +265,7 @@ const DE_ESTADO: Pieza['frases'] = {
     'nunca dividido por él.',
 }
 const DE_CALIDAD: Pieza['frases'] = {
-  apertura: 'Es la calidad del servicio que anotan',
+  apertura: 'Es la calidad del servicio',
   cambio: 'cambio de calidad',
   anotado: 'la de cada tramo',
   // «La calidad», femenina: «Bueno» → «buena»; «Regular» no cambia.
@@ -350,7 +350,7 @@ function piezaEquipamiento(
     decimales: 1,
     frases: DE_ESTADO,
     loValorado: 'superficie propia de titular municipal con grado',
-    gradoSinPeso: 'sitios con grado, pero sin superficie anotada',
+    gradoSinPeso: 'sitios con grado, pero sin superficie propia anotada',
     lecturas: porFase.map((f) => ({ ...f, peso: f.m2Propia, conGrado: total(f.n) })),
     // La superficie primero: es la que da el porcentaje; el número solo daría otro.
     absoluto: () =>
@@ -456,7 +456,7 @@ function comoSeLee(pieza: Pieza): string {
   const leidas =
     fases.length > 1 ? `se leen las fases ${enLista(fases)}` : `se lee la fase ${fases[0]}`
   return (
-    `${frases.apertura} quienes elaboran la Encuesta de Infraestructura y Equipamientos Locales ` +
+    `${frases.apertura} que anota la entidad que elabora la Encuesta de Infraestructura y Equipamientos Locales ` +
     `(${enLista(grados)}), con los criterios de su manual: no es una medición ni una auditoría, ` +
     'y el dato no trae la fecha en que se anotó. La encuesta se entrega al ministerio por fases; ' +
     // Sin la fecha de constitución de la corporación: junto a una cifra de estado

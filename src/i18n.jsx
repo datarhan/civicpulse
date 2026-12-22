@@ -225,6 +225,7 @@ export const CATALOGUE = {
       'El cargo nombra este servicio con las palabras del propio ayuntamiento, así que la línea va tal cual.',
     'eficiencia.competencia.nota.sirve': 'Sirve para saber',
     'eficiencia.competencia.nota.aQuien': 'a quién preguntar',
+    'eficiencia.competencia.nota.cifra': ': no dice que la cifra sea de nadie.',
     'eficiencia.competencia.nota.costeYEstado':
       ': no dice que el coste ni el estado declarado sean de nadie.',
     'eficiencia.empty': 'Todavía no hay indicadores calculados.',
@@ -4227,6 +4228,7 @@ export const CATALOGUE = {
       'El càrrec nomena este servei amb les paraules del mateix ajuntament, així que la línia va tal qual.',
     'eficiencia.competencia.nota.sirve': 'Servix per a saber',
     'eficiencia.competencia.nota.aQuien': 'a qui preguntar',
+    'eficiencia.competencia.nota.cifra': ': no diu que la xifra siga de ningú.',
     'eficiencia.competencia.nota.costeYEstado':
       ": no diu que el cost ni l'estat declarat siguen de ningú.",
     'eficiencia.empty': 'Encara no hi ha indicadors calculats.',

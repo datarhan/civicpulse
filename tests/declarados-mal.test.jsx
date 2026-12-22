@@ -312,10 +312,11 @@ describe('nunca sin el resultado de su fase', () => {
 
 describe('en la ficha del servicio', () => {
   const IND = JSON.parse(readFileSync('public/data/indicadores.json', 'utf8'))
-  const ficha = (id, items) => {
+  const ficha = (id, items, ademas = {}) => {
     const pedidas = installFetchMock({
       '/data/indicadores.json': { ...IND, resultados: { items, ausencias: [] } },
       [RUTA]: SNAP,
+      ...ademas,
     })
     const { container } = render(
       <LocaleProvider>
@@ -336,6 +337,31 @@ describe('en la ficha del servicio', () => {
     expect(
       resultado.compareDocumentPosition(bloque(container)) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy()
+  })
+
+  it.each([
+    ['es', 'con estado', ': no dice que el coste ni el estado declarado sean de nadie.'],
+    ['es', 'sin estado', ': no dice que la cifra sea de nadie.'],
+    ['ca', 'con estado', ": no diu que el cost ni l'estat declarat siguen de ningú."],
+    ['ca', 'sin estado', ': no diu que la xifra siga de ningú.'],
+  ])('la nota de quién responde, %s y %s al lado', async (lang, caso, fin) => {
+    localStorage.setItem('cp:lang', lang)
+    const [conEscala] = resultadosDe(ZONAS)
+    expect(conEscala.escala).toBe('porcentaje')
+    const { escala: _e, ...sinEscala } = conEscala
+    const COMP = JSON.parse(readFileSync('public/data/competencias.json', 'utf8'))
+    expect(COMP.asignaciones.some((a) => a.clave === ZONAS)).toBe(true)
+    const { container } = ficha(ZONAS, [caso === 'con estado' ? conEscala : sinEscala], {
+      '/data/competencias.json': COMP,
+      // Sin veda: con ella no hay nombre ni nota.
+      '/data/promises.json': { frozenUntil: null, items: [] },
+    })
+    const notas = () =>
+      [...container.querySelectorAll('p')].filter((p) =>
+        /a (quién|qui) preguntar/.test(p.textContent),
+      )
+    await waitFor(() => expect(notas()).toHaveLength(1))
+    expect(notas()[0].textContent.endsWith(fin)).toBe(true)
   })
 
   it('sin resultado de la encuesta, la ficha está entera y no pide eiel.json', async () => {

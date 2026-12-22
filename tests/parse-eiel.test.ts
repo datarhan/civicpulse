@@ -846,7 +846,7 @@ describe('resultadosEiel', () => {
     for (const r of R.items) {
       expect(r.etiqueta).toMatch(/declarad[oa]s?/)
       expect(r.comoSeLee).toMatch(
-        /^(Es el estado que anotan|Es la calidad del servicio que anotan) quienes elaboran/,
+        /^(Es el estado|Es la calidad del servicio) que anota la entidad que elabora la Encuesta de /,
       )
       expect(r.comoSeLee).toContain('no es una medición ni una auditoría')
       expect(r.comoSeLee).not.toMatch(/inspecci[oó]n/i)
@@ -857,7 +857,7 @@ describe('resultadosEiel', () => {
 
   it('comoSeLee entero: la escala y las fases', () => {
     expect(v('viario').comoSeLee).toBe(
-      'Es el estado que anotan quienes elaboran la Encuesta de Infraestructura y Equipamientos ' +
+      'Es el estado que anota la entidad que elabora la Encuesta de Infraestructura y Equipamientos ' +
         'Locales (bueno, regular y malo), con los criterios de su manual: no es una medición ni ' +
         'una auditoría, y el dato no trae la fecha en que se anotó. La encuesta se entrega al ' +
         'ministerio por fases; aquí se leen las fases 2021, 2024 y 2025. El estado no depende ' +
@@ -1316,8 +1316,12 @@ describe('resultadosEiel', () => {
   })
 
   it.each([
-    ['PARQUE', { s_cubi: 0, s_aire: 0 }, 'sitios con grado, pero sin superficie anotada'],
-    ['INSTAL_DEPORTIVA', { s_cubi: 0, s_aire: 0 }, 'sitios con grado, pero sin superficie anotada'],
+    ['PARQUE', { s_cubi: 0, s_aire: 0 }, 'sitios con grado, pero sin superficie propia anotada'],
+    [
+      'INSTAL_DEPORTIVA',
+      { s_cubi: 0, s_aire: 0 },
+      'sitios con grado, pero sin superficie propia anotada',
+    ],
     ['INFRAESTR_VIARIA', { longitud: 0 }, 'calles o plazas con grado, pero sin metros anotados'],
     [
       'ALUMBRADO',
@@ -1347,7 +1351,7 @@ describe('resultadosEiel', () => {
     ])
     expect(con(r, /\b202[34]\b/)).toEqual([
       'La fase 2023 tiene datos, pero ninguno con grado en lo que aquí se mide.',
-      'La fase 2024 tiene sitios con grado, pero sin superficie anotada, y no da un porcentaje.',
+      'La fase 2024 tiene sitios con grado, pero sin superficie propia anotada, y no da un porcentaje.',
     ])
   })
 
