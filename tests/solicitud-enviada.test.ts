@@ -998,8 +998,12 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
       expect(r.registro.trim(), `${e.organismo}: reclamada sin asiento`).not.toBe('')
       expect(ORGANOS_RECLAMACION as readonly string[]).toContain(r.ante)
       expect(r.fecha).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      // Como estaba la fila ese día: una respuesta posterior no la da por resuelta
+      // entonces, o la prueba dejaría de mirar el plazo de las que contestan tarde.
+      const aquelDia: EnvioSolicitud =
+        e.respuesta && e.respuesta.fecha > r.fecha ? { ...e, respuesta: null } : e
       expect(
-        estadoDeEnvio(e, r.fecha),
+        estadoDeEnvio(aquelDia, r.fecha),
         `${e.organismo} · ${e.enviadaEl}: reclamada el ${r.fecha} con el plazo aún corriendo`,
       ).not.toBe('en-plazo')
     }
@@ -1367,6 +1371,31 @@ describe('una reclamación ante el Consell se dice y no mueve el reloj', () => {
   it('admitida, el estado y la pastilla no cambian: sigue sin resolverse', () => {
     expect(estadoDeEnvio(admitida, '2026-12-18')).toBe('vencida-sin-respuesta')
     expect(etiquetaDeEnvio(admitida, '2026-12-18')).toBe(etiquetaDeEnvio(reclamada, '2026-12-18'))
+  })
+
+  // Resuelta DESPUÉS de reclamar (Turisme CV, 21-12-2026): la frase da primero la
+  // respuesta, y sin «antes» se leería que se reclamó contra ella.
+  const resueltaTarde: EnvioSolicitud = {
+    ...admitida,
+    respuesta: { fecha: '2026-12-21', sentido: 'concedido' },
+  }
+
+  it('resuelta después de reclamar, dice que la reclamación fue antes y por qué', () => {
+    const f = fraseDeEnvio(resueltaTarde, '2026-12-22')
+    expect(estadoDeEnvio(resueltaTarde, '2026-12-22')).toBe('respondida')
+    expect(f).toMatch(
+      /El 21 de diciembre de 2026 lo concedieron\. Antes, el 7 de diciembre de 2026, se había presentado una reclamación por falta de resolución ante el Consell de Transparència de la Comunitat Valenciana, con registro GVRTE\/2026\/5650630\. En un escrito del 17 de diciembre de 2026, el Consell de Transparència comunicó que la reclamación estaba admitida a trámite y en período de instrucción, con expediente GESOC\/RE\/2026\/1247\.$/,
+    )
+  })
+
+  it('reclamada después de la respuesta, la frase sigue el orden y no dice «antes»', () => {
+    const contra: EnvioSolicitud = {
+      ...reclamada,
+      respuesta: { fecha: '2026-11-25', sentido: 'denegado' },
+    }
+    const f = fraseDeEnvio(contra, '2026-12-08')
+    expect(f).toMatch(/lo denegaron\. El 7 de diciembre de 2026 se presentó una reclamación ante/)
+    expect(f).not.toMatch(/Antes|falta de resolución/)
   })
 })
 

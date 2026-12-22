@@ -432,13 +432,19 @@ export function fraseDeEnvio(e: EnvioSolicitud, hoy: string): string {
   const frase = fraseDelPlazo(e, hoy)
   if (!e.reclamada) return frase
   const r = e.reclamada
+  // Resuelta DESPUÉS de reclamar: la frase del plazo ya ha dicho la respuesta, y
+  // sin «antes» se leería que se reclamó contra ella. Lo que se reclamaba era que
+  // no hubiera resolución, porque ese día no la había.
+  const antes = !!e.respuesta && r.fecha < e.respuesta.fecha
   return (
-    `${frase} El ${enCastellano(r.fecha)} se presentó una reclamación ante el ` +
+    (antes
+      ? `${frase} Antes, el ${enCastellano(r.fecha)}, se había presentado una reclamación por falta de resolución ante el `
+      : `${frase} El ${enCastellano(r.fecha)} se presentó una reclamación ante el `) +
     `${ORGANO_ETIQUETA[r.ante]}, con registro ${r.registro}` +
     (r.alcance ? `, ${r.alcance}.` : '.') +
     (r.admitida
       ? ` En un escrito del ${enCastellano(r.admitida.fecha)}, el ${NOMBRE_CORTO[r.ante]} ` +
-        'comunicó que la reclamación está admitida a trámite y en período de instrucción, ' +
+        `comunicó que la reclamación ${antes ? 'estaba' : 'está'} admitida a trámite y en período de instrucción, ` +
         `con expediente ${r.admitida.expediente}.`
       : '')
   )
