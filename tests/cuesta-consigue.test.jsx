@@ -455,7 +455,7 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
       },
       ca: {
         literal:
-          "El càrrec nomena este servei amb les paraules del mateix ajuntament, així que la línia va tal qual. Servix per a saber a qui preguntar: no diu que el cost ni l'estat declarat siguen de ningú.",
+          "El càrrec esmenta este servei amb les paraules del mateix ajuntament, així que la línia va tal qual. Servix per a saber a qui preguntar: no diu que el cost ni l'estat declarat siguen de ningú.",
         editorial:
           "El salt de l'àrea al servei el fem nosaltres, no l'ajuntament amb les seues paraules. Servix per a saber a qui preguntar: no diu que el cost ni l'estat declarat siguen de ningú.",
       },
@@ -490,13 +490,37 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     }
 
     it.each([
+      ['es', 'el coste ni la calidad declarada del servicio sean de nadie'],
+      ['ca', 'el cost ni la qualitat declarada del servei siguen de ningú'],
+    ])('con una calidad declarada al lado, no la llama estado: %s', (lang, fin) => {
+      localStorage.setItem('cp:lang', lang)
+      const r = {
+        ...porcentaje([2021, 0], [2025, 22]),
+        declara: 'calidad',
+        servicioRelacionado: asignada.clave,
+      }
+      const dicha = nota(asignada.clave, 'literal', [r])
+      expect(dicha.endsWith(`${fin}.`)).toBe(true)
+      expect(dicha).not.toMatch(/estado declarado|estat declarat/)
+    })
+
+    it('un porcentaje que no declara nada no es un estado declarado: sólo la cifra', () => {
+      const r = { ...porcentaje([2021, 0], [2025, 22]), servicioRelacionado: asignada.clave }
+      expect(nota(asignada.clave, 'literal', [r])).toBe(conNegrita(HOY.literal))
+    })
+
+    it.each([
       ['es', 'literal'],
       ['es', 'editorial'],
       ['ca', 'literal'],
       ['ca', 'editorial'],
     ])('con un estado declarado al lado, cubre el coste y el estado: %s, %s', (lang, confianza) => {
       localStorage.setItem('cp:lang', lang)
-      const r = { ...porcentaje([2021, 0], [2025, 22]), servicioRelacionado: asignada.clave }
+      const r = {
+        ...porcentaje([2021, 0], [2025, 22]),
+        declara: 'estado',
+        servicioRelacionado: asignada.clave,
+      }
       expect(nota(asignada.clave, confianza, [r])).toBe(conNegrita(CON_ESTADO[lang][confianza]))
     })
 

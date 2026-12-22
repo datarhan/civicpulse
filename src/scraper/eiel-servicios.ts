@@ -15,7 +15,7 @@ type ClaveDeLista = (typeof TABLA_EIEL_DE_SERVICIO)[keyof typeof TABLA_EIEL_DE_S
 /** Lo que aquí se lee de un resultado de `indicadores.json`. */
 interface ResultadoDeEncuesta {
   servicioRelacionado?: string | null
-  escala?: string
+  declara?: string
   periodo?: string
 }
 
@@ -36,7 +36,7 @@ const claveDe = (servicioId: string): ClaveDeLista | undefined =>
   (TABLA_EIEL_DE_SERVICIO as Record<string, ClaveDeLista>)[servicioId]
 
 const esDeLaEncuesta = (r: ResultadoDeEncuesta, servicioId: string) =>
-  r.servicioRelacionado === servicioId && !!r.escala
+  r.servicioRelacionado === servicioId && !!r.declara
 
 /** ¿Merece la pena pedir `eiel.json`? Sólo si el servicio tiene lista y resultado. */
 export function puedeTenerLista(

@@ -11,6 +11,7 @@ import {
   filasCuestaConsigue,
   impreso,
 } from '../../scraper/cuesta-consigue'
+import { queDeclaran } from '../../scraper/resultados'
 import { rutaDeServicio } from '../../scraper/ruta-de-servicio'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
@@ -372,7 +373,7 @@ function Consigue({ servicioId, resultado, t, mandatoDesde }) {
   )
 }
 
-function Responde({ asignacion, foto, fuente, conEstado, frozen, promesas, desde, t }) {
+function Responde({ asignacion, foto, fuente, declara, frozen, promesas, desde, t }) {
   const { locale } = useLocale()
   return (
     <>
@@ -383,7 +384,7 @@ function Responde({ asignacion, foto, fuente, conEstado, frozen, promesas, desde
           conFoto
           foto={foto}
           fuente={fuente}
-          conEstado={conEstado}
+          declara={declara}
         />
       ) : frozen ? (
         <p className="cp-ccr-nota">{t('eficiencia.ccr.responde.loreg')}</p>
@@ -460,7 +461,7 @@ export function CuestaConsigueResponde({ data, competencias, porClave, nombresOn
             asignacion={porClave.get(f.servicioId)}
             foto={fotoDeCompetencia(porClave.get(f.servicioId), padron?.officials)}
             fuente={competencias?.fuente}
-            conEstado={!!f.resultado?.escala}
+            declara={queDeclaran([f.resultado])}
             frozen={!nombresOn}
             promesas={f.promesas.map((id) => porIdPromesa.get(id)).filter(Boolean)}
             desde={competencias?.mandato?.desde}

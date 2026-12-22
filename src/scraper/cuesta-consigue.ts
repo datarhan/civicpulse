@@ -45,6 +45,8 @@
  * bibliotecas). Ninguna de las ausencias se rellena aquí.
  */
 
+import type { Declarado } from './resultados'
+
 /** Primer año que puede ser base. Ver «Por qué desde 2021» arriba. */
 export const ANIO_BASE_MINIMO = 2021
 
@@ -88,6 +90,8 @@ export interface ResultadoCC {
   decimales?: number
   /** Valor y serie van de 0 a 100: la evolución se dice en puntos, no en índice. */
   escala?: 'porcentaje'
+  /** La cifra cuenta grados que declara una encuesta: de estado o de calidad. */
+  declara?: Declarado
   /** La cuenta que acompaña a la cifra, ya en texto. */
   absoluto?: string
   /** En qué fase aparece el último cambio; nunca por qué. */
@@ -144,6 +148,7 @@ export interface CuestaConsigue {
     /** Sólo con `escala: 'porcentaje'` (y entonces `nuestro` y `grupo` son null). */
     puntos: CambioEnPuntos | null
     escala: 'porcentaje' | null
+    declara: Declarado | null
     /**
      * La mediana del grupo indexada sobre la MISMA base, cuando la fuente da su
      * serie (`paresSerie`, panel fijo). Sin ella, del grupo sólo hay el último
@@ -310,6 +315,7 @@ export function cuestaConsigue(
         nuestro: baseRes !== null && !escala ? indexar(serie, baseRes) : null,
         puntos: escala ? enPuntos(serie, decimales) : null,
         escala,
+        declara: resultado.declara ?? null,
         grupo:
           baseRes !== null && !escala && resultado.paresSerie?.length
             ? indexar(

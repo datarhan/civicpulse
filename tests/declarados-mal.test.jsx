@@ -341,17 +341,32 @@ describe('en la ficha del servicio', () => {
 
   it.each([
     ['es', 'con estado', ': no dice que el coste ni el estado declarado sean de nadie.'],
+    [
+      'es',
+      'con calidad',
+      ': no dice que el coste ni la calidad declarada del servicio sean de nadie.',
+    ],
+    [
+      'ca',
+      'con calidad',
+      ': no diu que el cost ni la qualitat declarada del servei siguen de ningú.',
+    ],
     ['es', 'sin estado', ': no dice que la cifra sea de nadie.'],
     ['ca', 'con estado', ": no diu que el cost ni l'estat declarat siguen de ningú."],
     ['ca', 'sin estado', ': no diu que la xifra siga de ningú.'],
   ])('la nota de quién responde, %s y %s al lado', async (lang, caso, fin) => {
     localStorage.setItem('cp:lang', lang)
-    const [conEscala] = resultadosDe(ZONAS)
-    expect(conEscala.escala).toBe('porcentaje')
-    const { escala: _e, ...sinEscala } = conEscala
+    const [conEstado] = resultadosDe(ZONAS)
+    expect(conEstado.declara).toBe('estado')
+    const { declara: _d, ...sinEstado } = conEstado
+    const RESULTADO = {
+      'con estado': conEstado,
+      'con calidad': { ...conEstado, declara: 'calidad' },
+      'sin estado': sinEstado,
+    }
     const COMP = JSON.parse(readFileSync('public/data/competencias.json', 'utf8'))
     expect(COMP.asignaciones.some((a) => a.clave === ZONAS)).toBe(true)
-    const { container } = ficha(ZONAS, [caso === 'con estado' ? conEscala : sinEscala], {
+    const { container } = ficha(ZONAS, [RESULTADO[caso]], {
       '/data/competencias.json': COMP,
       // Sin veda: con ella no hay nombre ni nota.
       '/data/promises.json': { frozenUntil: null, items: [] },

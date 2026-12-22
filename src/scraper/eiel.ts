@@ -349,7 +349,17 @@ export interface AgregadoEquipamiento {
   /** Filas municipales cuyo nombre llega ilegible; cuentan en todo lo demás. */
   nombresRetenidos: number
   /** Las municipales en `M`, de mayor a menor superficie propia. `entidad` es el código. */
-  malos: { nombre: string | null; entidad: string; m2Propia: number; m2Parcela: number }[]
+  malos: {
+    nombre: string | null
+    entidad: string
+    m2Propia: number
+    m2Parcela: number
+    /**
+     * ¿Es el único sitio con ese nombre en su entidad, entre TODAS las filas de la
+     * página? La lista sólo guarda los `M`, y sin esto un tocayo en `B` no se ve.
+     */
+    nombreUnico: boolean
+  }[]
 }
 
 export function agregarEquipamiento(filas: FilaEquipamiento[]): AgregadoEquipamiento {
@@ -368,6 +378,8 @@ export function agregarEquipamiento(filas: FilaEquipamiento[]): AgregadoEquipami
         entidad: ent,
         m2Propia,
         m2Parcela,
+        nombreUnico:
+          nombre !== null && filas.filter((f) => f.ent === ent && f.nombre === nombre).length === 1,
       }))
       .sort((x, y) => y.m2Propia - x.m2Propia),
   }

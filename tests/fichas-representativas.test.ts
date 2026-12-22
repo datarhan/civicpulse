@@ -167,7 +167,7 @@ describe('las reglas de elección, con datos a mano', () => {
     const ZONAS = 'a171-170p-coste-unitario'
     const resultado = (servicioRelacionado: string) => ({
       servicioRelacionado,
-      escala: 'porcentaje',
+      declara: 'estado',
       periodo: 'fase 2025',
     })
     const elegida = (servicios: string[], conResultado: string[], filas: unknown[] | null) =>

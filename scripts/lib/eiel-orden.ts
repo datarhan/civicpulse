@@ -82,12 +82,14 @@ export const SIN_LICENCIA =
   'no se escribe: falta comprobar la licencia y su atribución (la respuesta del ministerio)'
 
 /**
- * No afirma que indicadores.json esté viejo: alguien pudo lanzar
+ * La marca se pone antes de escribir eiel.json, así que no dice que se escribiera:
+ * pudo fallar eso mismo. Ni que indicadores.json esté viejo: alguien pudo lanzar
  * compute:indicadores a mano, y esta orden no se entera.
  */
 export const PENDIENTE =
-  'eiel.json se escribió y no consta que compute:indicadores terminara después: ' +
-  'indicadores.json puede no llevar esas cifras. Lo rehace npm run scrape:eiel -- --confirmar'
+  'una confirmación anterior no terminó: no consta que eiel.json se llegara a escribir ni que ' +
+  'compute:indicadores corriera después, e indicadores.json puede no llevar esas cifras. Lo ' +
+  'rehace npm run scrape:eiel -- --confirmar; en periodo electoral, cuando la veda termine'
 
 const MOTIVO: Record<ReturnType<typeof decidirEscritura>['motivo'], string> = {
   'sin-licencia': SIN_LICENCIA,

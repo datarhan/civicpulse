@@ -50,15 +50,20 @@ export function fotoDeCompetencia(asignacion, officials) {
 }
 
 /**
- * `conEstado`: al lado hay, además del coste, un estado declarado. «La cifra» ya
- * no dice cuál de las dos, así que la nota nombra las dos.
+ * `declara` (`queDeclaran`): al lado hay, además del coste, un estado o una calidad
+ * declarados. «La cifra» ya no dice cuál de las dos, así que la nota nombra las dos.
  */
+const NOTA_DE_QUE = {
+  estado: 'eficiencia.competencia.nota.costeYEstado',
+  calidad: 'eficiencia.competencia.nota.costeYCalidad',
+}
+
 export function CompetenciaDelegada({
   asignacion,
   conFoto = false,
   foto = null,
   fuente = null,
-  conEstado = false,
+  declara = null,
 }) {
   const t = useT()
   if (!asignacion) return null
@@ -120,9 +125,7 @@ export function CompetenciaDelegada({
             : t('eficiencia.competencia.nota.literal')}{' '}
           {t('eficiencia.competencia.nota.sirve')}{' '}
           <strong>{t('eficiencia.competencia.nota.aQuien')}</strong>
-          {conEstado
-            ? t('eficiencia.competencia.nota.costeYEstado')
-            : t('eficiencia.competencia.nota.cifra')}
+          {t(NOTA_DE_QUE[declara] ?? 'eficiencia.competencia.nota.cifra')}
         </p>
 
         {esEditorial && a.razon && (

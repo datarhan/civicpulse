@@ -39,7 +39,7 @@ import {
   type TablaEiel,
 } from './eiel'
 import { sha256Short } from './hash'
-import { validarResultados, type IndicadorResultado } from './resultados'
+import { validarResultados, type Declarado, type IndicadorResultado } from './resultados'
 
 // ── El snapshot ──────────────────────────────────────────────────────────────
 
@@ -222,6 +222,7 @@ interface Pieza {
    * criterios del manual (p. 97).
    */
   frases: {
+    declara: Declarado
     apertura: string
     cambio: string
     anotado: string
@@ -256,6 +257,7 @@ const enLista = (xs: (string | number)[]) =>
 const siHay = (...notas: [number, string][]) => notas.filter(([n]) => n > 0).map(([, t]) => t)
 
 const DE_ESTADO: Pieza['frases'] = {
+  declara: 'estado',
   apertura: 'Es el estado',
   cambio: 'cambio de estado',
   anotado: 'el estado de cada sitio',
@@ -265,6 +267,7 @@ const DE_ESTADO: Pieza['frases'] = {
     'nunca dividido por él.',
 }
 const DE_CALIDAD: Pieza['frases'] = {
+  declara: 'calidad',
   apertura: 'Es la calidad del servicio',
   cambio: 'cambio de calidad',
   anotado: 'la de cada tramo',
@@ -519,10 +522,33 @@ function notasComunes({ lecturas, nombresRetenidos, gradoSinPeso }: Pieza): stri
   )
 }
 
+/**
+ * Un `eiel.json` escrito antes de que existieran `tramosConGrado` o `nombreUnico`
+ * no trae con qué decir por qué una fase no da porcentaje, ni si un nombre se
+ * repite. Sin esto pasaría en silencio y sin la salvedad.
+ */
+function exigirEsquemaActual({ tablas }: EielSnapshot): void {
+  const falta = (clave: string, campo: string): never => {
+    throw new Error(
+      `[eiel] tablas.${clave} viene sin «${campo}»: eiel.json es de un esquema anterior. ` +
+        'Hay que quitarlo y volver a hacer el avance (npm run scrape:eiel)',
+    )
+  }
+  for (const clave of ['viario', 'alumbrado'] as const) {
+    if (!tablas[clave].porFase.every((f) => Number.isInteger(f.tramosConGrado)))
+      falta(clave, 'tramosConGrado')
+  }
+  for (const clave of ['zonasVerdes', 'deportivas'] as const) {
+    if (!(tablas[clave].ultimo?.filas ?? []).every((m) => typeof m.nombreUnico === 'boolean'))
+      falta(clave, 'nombreUnico')
+  }
+}
+
 export function resultadosEiel(snap: EielSnapshot): {
   items: IndicadorResultado[]
   omitidas: { tabla: TablaEiel; motivo: string }[]
 } {
+  exigirEsquemaActual(snap)
   const items: IndicadorResultado[] = []
   const omitidas: { tabla: TablaEiel; motivo: string }[] = []
 
@@ -556,6 +582,7 @@ export function resultadosEiel(snap: EielSnapshot): {
       unidad: '%',
       decimales: pieza.decimales,
       escala: 'porcentaje',
+      declara: pieza.frases.declara,
       absoluto: pieza.absoluto(),
       periodo: `fase ${ultima.fase}`,
       serie,
@@ -603,11 +630,15 @@ export function listaDeMalos(s: EielSnapshot): string[] {
   })
 }
 
-/** Lo que está en `xs` y no en `ys`, contando repetidos. */
-function menos<T>(xs: T[], ys: T[]): T[] {
-  const quedan = ys.map(canonico)
+/**
+ * Lo que está en `xs` y no en `ys`, contando repetidos. Que un nombre deje de ser
+ * único no saca a nadie de la lista: eso no se mira.
+ */
+function menos(xs: Malo[], ys: Malo[]): Malo[] {
+  const clave = ({ nombreUnico: _u, ...fila }: Malo) => canonico(fila)
+  const quedan = ys.map(clave)
   return xs.filter((x) => {
-    const i = quedan.indexOf(canonico(x))
+    const i = quedan.indexOf(clave(x))
     if (i >= 0) quedan.splice(i, 1)
     return i < 0
   })
@@ -615,26 +646,26 @@ function menos<T>(xs: T[], ys: T[]): T[] {
 
 /**
  * Qué es ahora de un sitio que ya no está en la lista, según las filas de la fase
- * nueva. La lista no guarda más clave que el nombre y la entidad: sin un nombre
- * legible y único no se elige, se dice que no se sabe. Nunca por qué cambió.
+ * nueva. La lista no guarda más clave que el nombre y la entidad, así que sólo se
+ * dice si ese nombre es único en su entidad entre TODAS las filas de las dos
+ * páginas: la de antes ya no está, y por eso su fila lo trae apuntado
+ * (`nombreUnico`). Con un tocayo se diría de un sitio lo que es del otro. Nunca
+ * por qué cambió.
  */
-function queFueDe(m: Malo, antes: Malo[], filas: FilaEquipamiento[] | null): string {
-  const suyo = (f: { nombre: string | null }, entidad: string) =>
-    f.nombre === m.nombre && entidad === m.entidad
-  const ahora = (filas ?? []).filter((f) => suyo(f, f.ent))
+function queFueDe(m: Malo, filas: FilaEquipamiento[] | null): string {
   if (filas && m.nombre !== null) {
-    if (ahora.length === 0) {
-      return 'en esa fase ya no aparece ningún sitio con ese nombre en esa entidad'
+    const ahora = filas.filter((f) => f.nombre === m.nombre && f.ent === m.entidad)
+    if (!m.nombreUnico || ahora.length > 1) {
+      return 'no se puede saber qué fue de él: su nombre no es único'
     }
-    if (ahora.length === 1 && antes.filter((a) => suyo(a, a.entidad)).length === 1) {
-      const [f] = ahora
-      if (f.titular !== TITULAR_MUNICIPAL) {
-        return 'en esa fase figura con otro titular y no se cuenta'
-      }
-      return f.estado === 'M'
-        ? 'sigue declarado en mal estado en esa fase, con otra superficie u otra parcela'
-        : `ya no se declara en mal estado en esa fase: consta como «${ROTULO_ESTADO[f.estado]}»`
+    const [f] = ahora
+    if (!f) return 'en esa fase ya no aparece ningún sitio con ese nombre en esa entidad'
+    if (f.titular !== TITULAR_MUNICIPAL) {
+      return 'en esa fase figura con otro titular y no se cuenta'
     }
+    return f.estado === 'M'
+      ? 'sigue declarado en mal estado en esa fase, con otra superficie u otra parcela'
+      : `ya no se declara en mal estado en esa fase: consta como «${ROTULO_ESTADO[f.estado]}»`
   }
   return (
     'esa fila ya no está en la lista; con lo leído no se sabe si cambió de grado o de medidas, ' +
@@ -686,9 +717,7 @@ function cambiosDeTabla(
   const pagina = paginas.find((p) => p.tabla === tabla && p.fase === fase)
   const filas = pagina ? (pagina.filas as FilaEquipamiento[]) : null
   const sale = (m: Malo) =>
-    fase === null
-      ? 'ninguna fase leída trae ya datos de esta tabla'
-      : queFueDe(m, malosAntes, filas)
+    fase === null ? 'ninguna fase leída trae ya datos de esta tabla' : queFueDe(m, filas)
   const deLaLista = previo
     ? [
         ...menos(malosAntes, malosAhora).map(

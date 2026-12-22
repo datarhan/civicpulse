@@ -21,6 +21,7 @@ import {
   SALVEDAD_DENOMINADOR_CONGELADO,
   paresDeclaracionCongelada,
 } from '../scraper/indicador-lectura'
+import { queDeclaran } from '../scraper/resultados'
 import { idDeParametro } from '../scraper/ruta-de-servicio'
 import { useIndicadores } from '../hooks/useIndicadores'
 import { useCompetencias, indexarCompetencias, useNombresVisibles } from '../hooks/useCompetencias'
@@ -561,7 +562,7 @@ export default function ServicioDetalle() {
                   conFoto
                   foto={foto}
                   fuente={competencias?.fuente}
-                  conEstado={resultados.some((r) => r.escala)}
+                  declara={queDeclaran(resultados)}
                 />
               </div>
             )}

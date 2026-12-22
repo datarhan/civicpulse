@@ -40,6 +40,21 @@ export const CAMPOS_PROHIBIDOS = [
 
 export const ESCALAS = ['porcentaje'] as const
 
+/** Lo que una encuesta declara de un servicio, cuando la cifra sale de ese grado. */
+export const DECLARADOS = ['estado', 'calidad'] as const
+export type Declarado = (typeof DECLARADOS)[number]
+
+/**
+ * Qué declaran estos resultados, o null. Es lo que decide si la nota de «Responde»
+ * habla de un estado o de una calidad declarados. No se deduce de `escala`, que
+ * sólo dice que la cifra es un porcentaje: el siguiente puede no declarar nada.
+ */
+export function queDeclaran(
+  resultados: readonly ({ declara?: Declarado | null } | null | undefined)[],
+): Declarado | null {
+  return resultados.find((r) => r?.declara)?.declara ?? null
+}
+
 /** Palabras que convierten un contexto en una explicación. */
 export const CAUSAL =
   /\b(porque|debido al?|a causa del?|a raíz del?|como consecuencia del?|se deben? al?|provocad[oa]s?|causad[oa]s?|por culpa del?|gracias al?)\b/i
@@ -90,6 +105,11 @@ export interface IndicadorResultado {
   absoluto?: string
   /** `porcentaje`: valor y serie van de 0 a 100 y su evolución se dice en puntos, no en índice. */
   escala?: (typeof ESCALAS)[number]
+  /**
+   * Lo pone quien construye el resultado si la cifra cuenta grados que declara una
+   * encuesta. Exige `escala`.
+   */
+  declara?: Declarado
   /**
    * En qué fase aparece el último cambio. Nunca una explicación: el validador
    * rechaza las palabras causales.
@@ -184,6 +204,16 @@ export function validarResultados(bloque: unknown): ResultadosBloque {
         if (n < 0 || n > 100) {
           throw new Error(`[resultados] «${i.id}» con un porcentaje fuera de 0–100: ${n}`)
         }
+      }
+    }
+    if (i.declara !== undefined) {
+      if (!DECLARADOS.includes(i.declara)) {
+        throw new Error(
+          `[resultados] «${i.id}» con un «declara» desconocido: «${String(i.declara)}»`,
+        )
+      }
+      if (i.escala === undefined) {
+        throw new Error(`[resultados] «${i.id}» con «declara» y sin escala`)
       }
     }
     if (

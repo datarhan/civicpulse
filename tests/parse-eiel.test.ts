@@ -41,7 +41,12 @@ import {
 import { ANIO_BASE_MINIMO, cuestaConsigue, impreso } from '../src/scraper/cuesta-consigue'
 import { conCausas, pedirEiel } from '../scripts/lib/eiel-fetch'
 import { TABLA_EIEL_DE_SERVICIO } from '../src/scraper/eiel-servicios'
-import { CAUSAL, validarResultados, type IndicadorResultado } from '../src/scraper/resultados'
+import {
+  CAUSAL,
+  DECLARADOS,
+  validarResultados,
+  type IndicadorResultado,
+} from '../src/scraper/resultados'
 
 /**
  * Doce páginas REALES de la Encuesta de Infraestructura y Equipamientos Locales
@@ -478,13 +483,20 @@ describe('agregarEquipamiento', () => {
       entidad: '0005',
       m2Propia: 60305,
       m2Parcela: 60305,
+      nombreUnico: true,
     })
     expect(malos.at(-1)).toEqual({
       nombre: 'ROTONDA LOS NARANJOS 2',
       entidad: '0003',
       m2Propia: 657,
       m2Parcela: 657,
+      nombreUnico: true,
     })
+    // Hay otra «PARC VENTAS DEL POYO 4» en la 0003, declarada en B: no está en la
+    // lista, y el nombre deja de bastar para saber cuál es cuál.
+    expect(malos.filter((m) => !m.nombreUnico).map((m) => [m.nombre, m.entidad])).toEqual([
+      ['PARC VENTAS DEL POYO 4', '0003'],
+    ])
     const areas = malos.map((m) => m.m2Propia)
     expect(areas).toEqual([...areas].sort((x, y) => y - x))
   })
@@ -505,8 +517,20 @@ describe('agregarEquipamiento', () => {
     expect(suma(a.m2Propia)).toBe(124902)
     // 827 cubiertos + 15.250 al aire: la superficie propia suma las dos.
     expect(a.malos).toEqual([
-      { nombre: 'POLIDEPORTIVO MUNICIPAL', entidad: '0002', m2Propia: 16077, m2Parcela: 20441 },
-      { nombre: 'PABELLON CUBIERTO MUNICIPAL', entidad: '0002', m2Propia: 4800, m2Parcela: 4856 },
+      {
+        nombre: 'POLIDEPORTIVO MUNICIPAL',
+        entidad: '0002',
+        m2Propia: 16077,
+        m2Parcela: 20441,
+        nombreUnico: true,
+      },
+      {
+        nombre: 'PABELLON CUBIERTO MUNICIPAL',
+        entidad: '0002',
+        m2Propia: 4800,
+        m2Parcela: 4856,
+        nombreUnico: true,
+      },
     ])
   })
 
@@ -777,6 +801,35 @@ describe('resultadosEiel', () => {
         atribucion: 'Ministerio de prueba · licencia de prueba',
       })
     }
+  })
+
+  it('cada uno dice qué declara: el alumbrado, la calidad; los demás, el estado', () => {
+    expect(R.items.map((r) => [r.servicioRelacionado, r.declara])).toEqual([
+      ['a1532-150p-coste-unitario', 'estado'],
+      ['a171-170p-coste-unitario', 'estado'],
+      ['a342-340p-coste-unitario', 'estado'],
+      ['a165-coste-unitario', 'calidad'],
+    ])
+    expect([...new Set(R.items.map((r) => r.declara))].sort()).toEqual([...DECLARADOS].sort())
+    const con = (cambio: object) => () =>
+      validarResultados({ items: [{ ...R.items[0], ...cambio }], ausencias: [] })
+    expect(con({ declara: 'limpieza' })).toThrow(/declara.*limpieza/)
+    expect(con({ escala: undefined, contexto: undefined })).toThrow(/declara.*sin escala/)
+  })
+
+  it.each([
+    ['viario', { tramosConGrado: undefined }],
+    ['alumbrado', { tramosConGrado: undefined }],
+  ] as const)('un eiel.json de antes de tramosConGrado se rechaza: %s', (clave, cambio) => {
+    const viejo = JSON.parse(JSON.stringify(SNAP)) as EielSnapshot
+    Object.assign(viejo.tablas[clave].porFase[0], cambio)
+    expect(() => resultadosEiel(viejo)).toThrow(new RegExp(`${clave}.*esquema anterior`))
+  })
+
+  it('y uno cuya lista no dice si cada nombre es único, también', () => {
+    const viejo = JSON.parse(JSON.stringify(SNAP)) as EielSnapshot
+    delete (viejo.tablas.zonasVerdes.ultimo.filas[0] as { nombreUnico?: boolean }).nombreUnico
+    expect(() => resultadosEiel(viejo)).toThrow(/zonasVerdes.*esquema anterior/)
   })
 
   it('sin atribución ni licencia, el validador no deja publicar', () => {
@@ -1355,6 +1408,20 @@ describe('resultadosEiel', () => {
     ])
   })
 
+  it('una fase con filas de las dos clases: hay grado, y sin peso no da porcentaje', () => {
+    // La primera, con grado y sin superficie; las demás, en ejecución, sin grado.
+    const j = conFilas(crudo('PARQUE', 2025), (_f, i) => i > 0, { estado: 'E' })
+    const mezcla = {
+      ...parsePaginaEiel(conFilas(j, primera, { s_cubi: 0, s_aire: 0 }), 'PARQUE', 2025),
+      fase: 2024,
+    }
+    const r = unico([mezcla, pagina('PARQUE', 2025)])
+    expect(r.serie.map((p) => p.anio)).toEqual([2025])
+    expect(con(r, /\b2024\b/)).toEqual([
+      'La fase 2024 tiene sitios con grado, pero sin superficie propia anotada, y no da un porcentaje.',
+    ])
+  })
+
   it('el grado de otro titular o de una travesía no es de lo que aquí se mide', () => {
     const ajenas = unico([
       alterada('PARQUE', () => true, { titular: 'PV' }, 2024),
@@ -1462,6 +1529,7 @@ const NO_APARECE = 'en esa fase ya no aparece ningún sitio con ese nombre en es
 const NO_SE_SABE =
   'esa fila ya no está en la lista; con lo leído no se sabe si cambió de grado o de medidas, ' +
   'o si ya no aparece'
+const NO_ES_UNICO = 'no se puede saber qué fue de él: su nombre no es único'
 
 describe('decidirEscritura', () => {
   const decidir = (a: Partial<Parameters<typeof decidirEscritura>[0]>) =>
@@ -1701,11 +1769,56 @@ describe('un cambio no tapa otro de la misma tabla', () => {
         'PARQUE',
         2025,
       )
-      expect(sale(SNAP, [dos])).toContain(linea(`: ${NO_SE_SABE}`))
+      expect(sale(SNAP, [dos])).toContain(linea(`: ${NO_ES_UNICO}`))
       const sinNombre = construir([alterada('PARQUE', esBalo, { nombre: '' })])
       expect(sale(sinNombre, [alterada('PARQUE', esBalo, { estado: 'B' })])).toEqual([
         `PARQUE · fase 2025, declarados en mal estado: sale [nombre ilegible] ${BALO}: ${NO_SE_SABE}`,
       ])
+    })
+
+    describe('un tocayo que no estaba en la lista', () => {
+      // «PARC VENTAS DEL POYO 4» son dos sitios de la 0003 en la página real: uno en M
+      // (8.961 m²) y otro en B (3.352 m²).
+      const POYO = 'PARC VENTAS DEL POYO 4'
+      const enM = (f: Fila) => f.nombre === POYO && f.estado === 'M'
+      const sinLaM = (fase = 2025): PaginaEiel => {
+        const j = crudo('PARQUE', 2025)
+        const content = j.content.filter((f) => !enM(f))
+        expect(content).toHaveLength(j.content.length - 1)
+        return {
+          ...parsePaginaEiel({ ...j, content, totalElements: content.length }, 'PARQUE', 2025),
+          fase,
+        }
+      }
+      const delPoyo = (previo: EielSnapshot, paginas: PaginaEiel[]) => {
+        const lineas = sale(previo, paginas).filter((l) => l.includes(POYO))
+        expect(lineas).toHaveLength(1)
+        return lineas[0]
+      }
+
+      it.each([
+        ['la misma fase, vuelta a entregar', [sinLaM()]],
+        ['una fase nueva', [pagina('PARQUE', 2025), sinLaM(2026)]],
+      ])('si el que estaba en M desaparece, no se le da el grado del otro: %s', (_q, paginas) => {
+        const l = delPoyo(SNAP, paginas)
+        expect(l.endsWith(`: ${NO_ES_UNICO}`)).toBe(true)
+        expect(l).not.toContain('Bueno')
+      })
+
+      it('ni se dice que siga con otra superficie si el que queda en M es el otro', () => {
+        const otro = parsePaginaEiel(
+          conFilas(crudo('PARQUE', 2025), enM, { nombre: 'OTRO NOMBRE' }),
+          'PARQUE',
+          2025,
+        )
+        const pag = {
+          ...otro,
+          filas: (otro.filas as FilaEquipamiento[]).map((f) =>
+            f.nombre === POYO ? { ...f, estado: 'M' as const } : f,
+          ),
+        } as PaginaEiel
+        expect(delPoyo(SNAP, [pag]).endsWith(`: ${NO_ES_UNICO}`)).toBe(true)
+      })
     })
 
     it('si ninguna fase trae ya datos de la tabla, no se inventa una fase', () => {
@@ -1747,7 +1860,7 @@ describe('un cambio no tapa otro de la misma tabla', () => {
     for (const r of hojas) {
       probar(
         r,
-        con(r, (v) => (typeof v === 'number' ? v + 1 : `${v}x`)),
+        con(r, (v) => (typeof v === 'number' ? v + 1 : typeof v === 'boolean' ? !v : `${v}x`)),
       )
     }
     for (const r of listas) {

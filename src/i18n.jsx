@@ -238,6 +238,8 @@ export const CATALOGUE = {
     'eficiencia.competencia.nota.cifra': ': no dice que la cifra sea de nadie.',
     'eficiencia.competencia.nota.costeYEstado':
       ': no dice que el coste ni el estado declarado sean de nadie.',
+    'eficiencia.competencia.nota.costeYCalidad':
+      ': no dice que el coste ni la calidad declarada del servicio sean de nadie.',
     'eficiencia.empty': 'Todavía no hay indicadores calculados.',
     'eficiencia.subnav.aria': 'Secciones de la página',
     'eficiencia.subnav.lectura': 'Lectura',
@@ -4214,7 +4216,7 @@ export const CATALOGUE = {
       'La línia grisa és la mediana dels mateixos {n} municipis semblants tots els anys: els que tenen dada en cada un.',
     'eficiencia.ccr.responde.competencia': 'Competència delegada',
     'eficiencia.ccr.responde.loreg': 'Els noms no es publiquen durant el període electoral.',
-    'eficiencia.ccr.responde.sinAsignar': 'Cap delegació nomena este servei.',
+    'eficiencia.ccr.responde.sinAsignar': 'Cap delegació esmenta este servei.',
     'eficiencia.ccr.responde.antes':
       'Abans del {desde}, quan va començar este mandat, no nomenem ningú: encara no hem incorporat el decret de delegació del mandat anterior.',
     'eficiencia.ccr.responde.promesas': 'El que va prometre el govern municipal',
@@ -4243,12 +4245,14 @@ export const CATALOGUE = {
     'eficiencia.competencia.nota.editorial':
       "El salt de l'àrea al servei el fem nosaltres, no l'ajuntament amb les seues paraules.",
     'eficiencia.competencia.nota.literal':
-      'El càrrec nomena este servei amb les paraules del mateix ajuntament, així que la línia va tal qual.',
+      'El càrrec esmenta este servei amb les paraules del mateix ajuntament, així que la línia va tal qual.',
     'eficiencia.competencia.nota.sirve': 'Servix per a saber',
     'eficiencia.competencia.nota.aQuien': 'a qui preguntar',
     'eficiencia.competencia.nota.cifra': ': no diu que la xifra siga de ningú.',
     'eficiencia.competencia.nota.costeYEstado':
       ": no diu que el cost ni l'estat declarat siguen de ningú.",
+    'eficiencia.competencia.nota.costeYCalidad':
+      ': no diu que el cost ni la qualitat declarada del servei siguen de ningú.',
     'eficiencia.empty': 'Encara no hi ha indicadors calculats.',
     'eficiencia.subnav.aria': 'Seccions de la pàgina',
     'eficiencia.subnav.lectura': 'Lectura',

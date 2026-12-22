@@ -256,6 +256,35 @@ describe('un recálculo que falla no se olvida', () => {
     expect(dicho).not.toContain(`[eiel] ${PENDIENTE}`)
   })
 
+  it('no afirma que eiel.json se escribiera, ni que en veda baste con confirmar', async () => {
+    // Falla la propia escritura: `out` es una carpeta que aún no existe.
+    await correr(false, LOS_DOS)
+    rmSync(out(), { force: true })
+    const rec = empezarPasada(true)
+    await expect(
+      correrEiel({
+        confirmar: true,
+        permisos: LOS_DOS,
+        rec,
+        entorno: {
+          cache: cache(),
+          out: join(dir, 'no-existe', 'eiel.json'),
+          promesas: join(dir, 'promises.json'),
+          pausaMs: 0,
+          pedir: red as unknown as typeof fetch,
+          recalcular,
+        },
+      }),
+    ).rejects.toThrow(/ENOENT/)
+    expect(existsSync(pendiente())).toBe(true)
+    expect(existsSync(out())).toBe(false)
+    dicho = []
+    await correr(false, LOS_DOS)
+    expect(dicho[0]).toBe(`[eiel] ${PENDIENTE}`)
+    expect(PENDIENTE).not.toMatch(/eiel\.json se escribió/)
+    expect(PENDIENTE).toMatch(/--confirmar.*cuando la veda termine/)
+  })
+
   it('se dice aunque la orden se pare por falta de permiso', async () => {
     await correr(false, LOS_DOS)
     recalcular.mockImplementationOnce(falla)
