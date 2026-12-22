@@ -33,7 +33,7 @@ function ficha(over: Partial<EficienciaFinding> = {}): EficienciaFinding {
     titulo: 'El plazo de pago a proveedores dobla el límite legal',
     cuerpo:
       'El periodo medio de pago del ayuntamiento a sus proveedores se sitúa en 62,68 días en el ' +
-      'primer trimestre de 2026, frente a los 30 días que fija el Real Decreto 1040/2017. La cifra ' +
+      'primer trimestre de 2026, frente a los 30 días que fija la Ley 3/2004. La cifra ' +
       'la publica el propio Ministerio de Hacienda a partir de la remisión del ayuntamiento.',
     motivos: ['umbral-legal', 'posicion-alta'],
     fiabilidad: 'alta',

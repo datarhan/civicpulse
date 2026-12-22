@@ -79,8 +79,29 @@ export interface MedicionCongelada {
   fuentes: string[]
 }
 
+/**
+ * Qué puede corregir una fila: los tres campos de texto y, por su posición, una
+ * salvedad (`caveat.1`) o un enlace (`cita.1`). Los dos últimos existen desde
+ * el 22-12-2026: la ficha del plazo de pago llevaba una salvedad que torcía la
+ * ley y un enlace a la norma que abría una convocatoria de Navàs, y no había
+ * forma de corregirlos dejando constancia.
+ */
+export type CampoCorregible =
+  'titulo' | 'cuerpo' | 'medicion' | `caveat.${number}` | `cita.${number}`
+export const CAMPO_CORREGIBLE = /^(?:titulo|cuerpo|medicion|(?:caveat|cita)\.(?:0|[1-9]\d*))$/
+
+/** Un enlace en una línea, como lo guarda la bitácora: etiqueta y dirección. */
+export const lineaDeCita = (c: { url: string; etiqueta: string }): string =>
+  `${c.etiqueta} · ${c.url}`
+
+/** La inversa de `lineaDeCita`; `null` si no es «etiqueta · https://…». */
+export function leerLineaDeCita(linea: string): { url: string; etiqueta: string } | null {
+  const m = /^(\S.*?) · (https?:\/\/\S+)$/.exec(linea.trim())
+  return m ? { etiqueta: m[1], url: m[2] } : null
+}
+
 export interface EficienciaFindingCorrection {
-  field: 'titulo' | 'cuerpo' | 'medicion'
+  field: CampoCorregible
   original: string
   corrected: string
   /** Explicación en lenguaje llano, ≥20 caracteres. */
@@ -351,8 +372,8 @@ function validarFinding(f: unknown, idx: number): EficienciaFinding {
       must(typeof c === 'object' && c !== null, `items[${idx}].corrections[${ci}] must be object`)
       const co = c as Record<string, unknown>
       must(
-        co.field === 'titulo' || co.field === 'cuerpo' || co.field === 'medicion',
-        `items[${idx}].corrections[${ci}].field must be titulo|cuerpo|medicion`,
+        typeof co.field === 'string' && CAMPO_CORREGIBLE.test(co.field),
+        `items[${idx}].corrections[${ci}].field must be titulo|cuerpo|medicion|caveat.<n>|cita.<n>`,
       )
       for (const k of ['original', 'corrected', 'editor'] as const) {
         must(

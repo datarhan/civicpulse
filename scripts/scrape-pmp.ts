@@ -5,7 +5,7 @@
  * publican con la misma norma.
  *
  *   Fuente : https://www.hacienda.gob.es/cdi/pmp/pmp-series-rd-1040-2017.xlsx
- *   Norma  : RD 1040/2017 · plazo legal 30 días (Ley 3/2004, LOEPSF art. 13.6)
+ *   Norma  : metodología del RD 1040/2017 · plazo legal 30 días (Ley 3/2004, art. 4)
  *
  * A diferencia de CESEL, aquí el ministerio SÍ publica la serie completa y a
  * todos los municipios en un único fichero, así que este es el único indicador
@@ -28,6 +28,7 @@ import {
   PLAZO_LEGAL_DIAS,
   type PmpDistribucion,
 } from '../src/scraper/pmp'
+import { NORMA_METODOLOGIA_PMP } from '../src/scraper/normas-pago'
 import { startRun, NO_LLM_STATS } from '../src/scraper/run-manifest'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -37,7 +38,6 @@ const CACHE = join(ROOT, '.cache/pmp/pmp-series.xlsx')
 
 const UA = 'CivicPulse/1.0 (monitor cívico Riba-roja; +https://github.com/datarhan/civicpulse)'
 const URL = 'https://www.hacienda.gob.es/cdi/pmp/pmp-series-rd-1040-2017.xlsx'
-const NORMA = 'https://www.boe.es/buscar/act.php?id=BOE-A-2017-15446'
 const INE = '46214'
 
 async function existe(p: string) {
@@ -87,7 +87,7 @@ async function main() {
   const ultimo = serie[serie.length - 1]
   const snapshot = {
     generatedAt: new Date().toISOString(),
-    source: { serie: URL, norma: NORMA, hoja: 'Tabla 6.3' },
+    source: { serie: URL, norma: NORMA_METODOLOGIA_PMP, hoja: 'Tabla 6.3' },
     plazoLegalDias: PLAZO_LEGAL_DIAS,
     municipio: { ine: INE, nombre: mio.nombre },
     ultimo,

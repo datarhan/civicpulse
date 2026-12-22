@@ -23,6 +23,7 @@
  */
 import { resolverCoste, resolverUnidad, type Magnitud } from './indicadores'
 import type { CesteRow } from './coste-efectivo'
+import { NORMA_PLAZO_PAGO } from './normas-pago'
 import { SERVICIOS } from './indicador-registry'
 import { medirDeclaracionCongelada, MIN_ENTREGAS_CONGELADA } from './declaracion-congelada'
 import { capituloDominante, type CapituloEjecucion } from './presupuesto-lectura'
@@ -286,7 +287,7 @@ export function construirIndicadoresMunicipales(input: FriccionInput): Indicador
       referencia: {
         valor: limite,
         etiqueta: `${limite} días, plazo legal`,
-        fuente: pmp.source?.norma ?? 'https://www.boe.es/buscar/act.php?id=BOE-A-2017-15446',
+        fuente: NORMA_PLAZO_PAGO,
       },
       serie: (pmp.serie ?? []).map((p) => ({ periodo: p.periodo, valor: p.dias })),
       pares:
@@ -303,7 +304,7 @@ export function construirIndicadoresMunicipales(input: FriccionInput): Indicador
           : undefined,
       caveats: [
         'Riba-roja reporta por trimestres, no por meses: es lo que corresponde a los municipios fuera del modelo de cesión.',
-        'El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a publicar un plan de tesorería.',
+        'El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a detallar en su plan de tesorería cuánto dedicará cada mes a pagar a proveedores y con qué medidas volverá al plazo (Ley Orgánica 2/2012, art. 13.6).',
       ],
       citas: [
         {
