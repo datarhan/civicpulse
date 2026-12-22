@@ -42,7 +42,7 @@ export const ESCALAS = ['porcentaje'] as const
 
 /** Palabras que convierten un contexto en una explicación. */
 export const CAUSAL =
-  /\b(porque|debido a|a causa de|a raíz de|provocad[oa]s?|causad[oa]s?|por culpa de|gracias a)\b/i
+  /\b(porque|debido al?|a causa del?|a raíz del?|como consecuencia del?|se deben? al?|provocad[oa]s?|causad[oa]s?|por culpa del?|gracias al?)\b/i
 
 export interface PuntoResultado {
   /** Año natural (los acumulados trimestrales NO entran: sólo años completos). */
@@ -199,7 +199,7 @@ export function validarResultados(bloque: unknown): ResultadosBloque {
       if (typeof i.contexto !== 'string' || i.contexto.trim().length < 40) {
         throw new Error(`[resultados] «${i.id}» con un contexto de menos de 40 caracteres`)
       }
-      if (CAUSAL.test(i.contexto)) {
+      if (CAUSAL.test(i.contexto.normalize('NFC'))) {
         throw new Error(
           `[resultados] «${i.id}» con un contexto que afirma una causa: dice en qué fase ` +
             `aparece el cambio, nunca por qué`,

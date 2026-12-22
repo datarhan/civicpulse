@@ -478,6 +478,59 @@ describe('resultados: absoluto, escala, contexto', () => {
     ).toThrow(/causa/)
   })
 
+  const conContexto = (contexto: string) => v({ escala: 'porcentaje', contexto })
+
+  it.each([
+    'porque',
+    'debido a',
+    'debido a la',
+    'debido al',
+    'a causa de',
+    'a causa del',
+    'a raíz de',
+    'a raíz del',
+    'como consecuencia de',
+    'como consecuencia del',
+    'se debe a',
+    'se debe al',
+    'se deben a',
+    'se deben al',
+    'provocado',
+    'provocada',
+    'provocados',
+    'provocadas',
+    'causado',
+    'causada',
+    'causados',
+    'causadas',
+    'por culpa de',
+    'por culpa del',
+    'gracias a',
+    'gracias al',
+  ])('un contexto con «%s» afirma una causa y no pasa', (giro) => {
+    expect(conContexto(`El último cambio aparece en la fase 2025 ${giro} temporal.`)).toThrow(
+      /causa:/,
+    )
+  })
+
+  it('la tilde descompuesta (NFD) no esconde «a raíz de»', () => {
+    const nfd = 'El último cambio aparece en la fase 2025 a raíz de obras.'.normalize('NFD')
+    expect(nfd).not.toContain('raíz')
+    expect(conContexto(nfd)).toThrow(/causa:/)
+  })
+
+  it.each([
+    'El último cambio de esta cifra aparece en la fase 2025. La encuesta no dice la causa de ningún cambio de estado ni la fecha en que se revisó cada sitio: puede reflejar un cambio real o una revisión del inventario.',
+    'La fase 2025 se publicó tras la de 2024 y está ordenada por municipio.',
+  ])('un contexto que no explica nada pasa: %s', (contexto) => {
+    expect(conContexto(contexto)).not.toThrow()
+  })
+
+  it('el contexto empieza a valer en 40 caracteres', () => {
+    expect(conContexto('c'.repeat(39))).toThrow(/contexto/)
+    expect(conContexto('c'.repeat(40))).not.toThrow()
+  })
+
   it('un cero es un valor, también en la serie; y las mitades de cociente siguen prohibidas', () => {
     expect(
       v({
