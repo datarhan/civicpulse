@@ -132,6 +132,7 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.grupo': 'Mediana de municipios parecidos',
     'eficiencia.ccr.rotulo.mandato': 'Mandato actual',
     'eficiencia.ccr.rotulo.base': 'Índice: {base} = 100',
+    'eficiencia.ccr.rotulo.sinDato': 'Sin dato',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el coste por unidad sube un {pct} % en euros constantes.',
     'eficiencia.ccr.coste.baja':
@@ -4100,6 +4101,7 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.grupo': 'Mediana de municipis semblants',
     'eficiencia.ccr.rotulo.mandato': 'Mandat actual',
     'eficiencia.ccr.rotulo.base': 'Índex: {base} = 100',
+    'eficiencia.ccr.rotulo.sinDato': 'Sense dada',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el cost per unitat puja un {pct} % en euros constants.',
     'eficiencia.ccr.coste.baja':

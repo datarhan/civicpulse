@@ -57,11 +57,13 @@ function FiguraIndice({
   rotuloGrupo,
   rotuloMandato,
   rotuloBase,
+  rotuloSinDato,
 }) {
   const { ref, marcas } = useRevelado({ umbral: 0.3 })
   const series = [nuestra, grupo].filter(Boolean)
   const anios = series.flatMap((s) => s.puntos.map((p) => p.anio))
   const valores = series.flatMap((s) => s.puntos.map((p) => p.indice)).concat(100)
+  const fin = (s) => s.puntos[s.puntos.length - 1]
   const x0 = Math.min(...anios)
   const x1 = Math.max(...anios)
   // Un tramo mínimo de 20 puntos de índice. Sin él, la escala se ajustaba al
@@ -90,10 +92,12 @@ function FiguraIndice({
     s.puntos
       .map((p, i) => `${sigue(s.puntos[i - 1], p) ? 'L' : 'M'}${x(p.anio)},${y(p.indice)}`)
       .join(' ')
+  const tiene = new Set((nuestra ?? grupo).puntos.map((p) => p.anio))
+  const sinDato = []
+  for (let a = x0 + 1; a < fin(nuestra ?? grupo).anio; a++) if (!tiene.has(a)) sinDato.push(a)
   const sueltos = (s) =>
     s.puntos.filter((p, i) => !sigue(s.puntos[i - 1], p) && !sigue(p, s.puntos[i + 1]))
   const xm = mandatoDesde != null && mandatoDesde > x0 && mandatoDesde < x1 ? x(mandatoDesde) : null
-  const fin = (s) => s.puntos[s.puntos.length - 1]
   // Una serie que se para antes del final del eje lleva su año en la etiqueta:
   // pegada al borde derecho, «+67 %» se leía como del último año del eje.
   const cambio = (s) =>
@@ -164,6 +168,11 @@ function FiguraIndice({
       </svg>
       <figcaption className="cp-ccr-leyenda">
         <span>{rotuloBase}</span>
+        {sinDato.length > 0 && (
+          <span>
+            {rotuloSinDato}: {sinDato.join(', ')}
+          </span>
+        )}
         <span>
           <span
             className="cp-ccr-muestra"
@@ -235,6 +244,7 @@ function Cuesta({ coste, t, mandatoDesde }) {
         rotuloNuestra={t('eficiencia.ccr.rotulo.nuestro')}
         rotuloGrupo={t('eficiencia.ccr.rotulo.grupo')}
         rotuloMandato={t('eficiencia.ccr.rotulo.mandato')}
+        rotuloSinDato={t('eficiencia.ccr.rotulo.sinDato')}
         rotuloBase={rellena(t('eficiencia.ccr.rotulo.base'), { base: nuestro.base })}
       />
       <p className="cp-ccr-frase" data-ccr="coste">
@@ -308,6 +318,7 @@ function Consigue({ resultado, t, mandatoDesde }) {
           rotuloNuestra={t('eficiencia.ccr.rotulo.nuestro')}
           rotuloGrupo={grupo ? t('eficiencia.ccr.rotulo.grupo') : ''}
           rotuloMandato={t('eficiencia.ccr.rotulo.mandato')}
+          rotuloSinDato={t('eficiencia.ccr.rotulo.sinDato')}
           rotuloBase={rellena(t('eficiencia.ccr.rotulo.base'), { base: r.nuestro.base })}
         />
       )}

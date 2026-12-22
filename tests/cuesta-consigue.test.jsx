@@ -217,6 +217,22 @@ describe('lo que lee el vecino', () => {
     expect(container.querySelectorAll('[data-ccr="sin-promesa"]')).toHaveLength(sin.length)
   })
 
+  it('la línea no cruza un año sin dato: se corta, y la leyenda dice cuál falta', () => {
+    const { container } = pinta()
+    const figura = [...container.querySelectorAll('figure')].find((f) =>
+      f.textContent.includes('Sin dato: 2020'),
+    )
+    expect(figura, 'ninguna figura dice que falta 2020').toBeTruthy()
+    // 2019 queda solo: un tramo más en la línea y un punto por serie.
+    expect(figura.querySelector('path.cp-traza').getAttribute('d').match(/M/g)).toHaveLength(2)
+    expect(figura.querySelectorAll('circle')).toHaveLength(2)
+    // Las infracciones sí tienen 2020, y su línea va entera.
+    const crimen = [...container.querySelectorAll('figure')].find(
+      (f) => /2019 = 100/.test(f.textContent) && !/Sin dato/.test(f.textContent),
+    )
+    expect(crimen.querySelector('path.cp-traza').getAttribute('d').match(/M/g)).toHaveLength(1)
+  })
+
   it('la frase no-causal del resultado va en el cuerpo', () => {
     const { container } = pinta()
     // El bloque lleva UN resultado por tarjeta, el primero (la biblioteca tiene
