@@ -293,7 +293,7 @@ export interface BibliotecasSnapshot {
 const SERVICIO_BIBLIOTECA = 'a3321-330p-coste-unitario'
 // Con el punto de millar SIEMPRE: es-ES no agrupa por debajo de 10.000 y
 // escribía «5190» al lado de «22.761».
-const fmt = (n: number, d = 0) => {
+export const fmt = (n: number, d = 0) => {
   const [ent, dec] = n.toFixed(d).split('.')
   return ent.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (dec ? `,${dec}` : '')
 }

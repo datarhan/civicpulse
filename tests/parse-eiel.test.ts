@@ -17,8 +17,19 @@ import {
   type FilaAlumbrado,
   type FilaEquipamiento,
   type FilaViario,
+  type PaginaEiel,
   type TablaEiel,
 } from '../src/scraper/eiel'
+import {
+  CLAVE_DE_TABLA,
+  IDS_EIEL,
+  TABLAS_CON_RESULTADO,
+  construirEiel,
+  resultadosEiel,
+  type EielSnapshot,
+} from '../src/scraper/eiel-resultados'
+import { TABLA_EIEL_DE_SERVICIO } from '../src/scraper/eiel-servicios'
+import { CAUSAL, validarResultados, type IndicadorResultado } from '../src/scraper/resultados'
 
 /**
  * Doce páginas REALES de la Encuesta de Infraestructura y Equipamientos Locales
@@ -522,5 +533,475 @@ describe('huellaDeFase', () => {
       2025,
     )
     expect(huellaDeFase(filas)).not.toBe(huella(tabla, 2025))
+  })
+})
+
+// ── Del snapshot a los resultados ────────────────────────────────────────────
+
+const FUENTE_DE_PRUEBA: EielSnapshot['fuente'] = {
+  nombre: 'EIEL (prueba)',
+  url: 'https://ejemplo.test/eiel',
+  atribucion: 'Ministerio de prueba',
+  licencia: 'licencia de prueba',
+  licenciaComprobada: { donde: 'prueba', texto: 'texto de prueba', fecha: '2026-12-22' },
+}
+const FASES_DE_PRUEBA: Record<TablaEiel, number[]> = {
+  INFRAESTR_VIARIA: [2021, 2024, 2025],
+  PARQUE: [2023, 2024, 2025, 2026],
+  INSTAL_DEPORTIVA: [2024, 2025],
+  ALUMBRADO: [2019, 2021, 2025],
+}
+const PAGINAS = TABLAS_EIEL.flatMap((t) => FASES_DE_PRUEBA[t].map((f) => pagina(t, f)))
+const MANDATO = { mandatoDesde: '2023-06-17' }
+
+const construir = (paginas: PaginaEiel[]) =>
+  construirEiel(paginas, FUENTE_DE_PRUEBA, '2026-12-22T00:00:00Z')
+const resultados = (paginas: PaginaEiel[], opts = MANDATO) =>
+  resultadosEiel(construir(paginas), opts)
+/** El único resultado de unas páginas de una sola tabla. */
+const unico = (paginas: PaginaEiel[], opts = MANDATO): IndicadorResultado => {
+  const { items } = resultados(paginas, opts)
+  expect(items).toHaveLength(1)
+  return items[0]
+}
+/** Una página de 2025 con unos campos cambiados, leída como otra fase si se pide. */
+const alterada = (
+  tabla: TablaEiel,
+  cumple: (f: Fila, i: number) => boolean,
+  cambio: Fila,
+  fase = 2025,
+): PaginaEiel => ({
+  ...parsePaginaEiel(conFilas(crudo(tabla, 2025), cumple, cambio), tabla, 2025),
+  fase,
+})
+const comoFase = (p: PaginaEiel, fase: number): PaginaEiel => ({ ...p, fase })
+const con = (r: IndicadorResultado, trozo: string | RegExp) =>
+  r.caveats.filter((c) => (typeof trozo === 'string' ? c.includes(trozo) : trozo.test(c)))
+
+const SNAP = construir(PAGINAS)
+const R = resultadosEiel(SNAP, MANDATO)
+const v = (prefijo: string): IndicadorResultado => {
+  const hallados = R.items.filter((r) => r.id.startsWith(prefijo))
+  expect(hallados).toHaveLength(1)
+  return hallados[0]
+}
+
+describe('construirEiel', () => {
+  it('porFase sólo trae fases con datos, en orden, y la vacía consta como sin datos', () => {
+    expect(PAGINAS).toHaveLength(12)
+    for (const t of TABLAS_EIEL) {
+      expect(SNAP.tablas[CLAVE_DE_TABLA[t]].porFase.map((p) => p.fase)).toEqual(
+        FASES_DE_PRUEBA[t].filter((f) => f !== 2026),
+      )
+    }
+    expect(SNAP.fases).toEqual([
+      { fase: 2019, estado: 'con-datos' },
+      { fase: 2021, estado: 'con-datos' },
+      { fase: 2023, estado: 'con-datos' },
+      { fase: 2024, estado: 'con-datos' },
+      { fase: 2025, estado: 'con-datos' },
+      { fase: 2026, estado: 'sin-datos' },
+    ])
+    expect(SNAP.stats).toEqual({
+      fasesConDatos: [2019, 2021, 2023, 2024, 2025],
+      fasesSinDatos: [2026],
+      fasesParciales: [],
+      paginas: 12,
+      filas: { INFRAESTR_VIARIA: 144, PARQUE: 387, INSTAL_DEPORTIVA: 42, ALUMBRADO: 78 },
+    })
+  })
+
+  it('el orden en que llegan las páginas no cambia nada', () => {
+    expect(construir([...PAGINAS].reverse())).toEqual(SNAP)
+  })
+
+  it('cada fase lleva su agregado y su huella, y la lista de malos va una sola vez', () => {
+    const filas = parques(crudo('PARQUE', 2025))
+    const { malos, ...agregado } = agregarEquipamiento(filas)
+    expect(SNAP.tablas.zonasVerdes.porFase.at(-1)).toEqual({
+      fase: 2025,
+      huella: huellaDeFase(filas),
+      ...agregado,
+    })
+    expect(malos).toHaveLength(16)
+    expect(SNAP.tablas.zonasVerdes.ultimo).toEqual({ fase: 2025, filas: malos })
+    expect(SNAP.tablas.deportivas.ultimo?.filas).toHaveLength(2)
+  })
+
+  it('una tabla sin ninguna fase con datos no tiene última: null, no una lista vacía', () => {
+    const s = construir([pagina('PARQUE', 2026)])
+    expect(s.tablas.zonasVerdes).toEqual({ porFase: [], ultimo: null })
+    expect(construir([pagina('INSTAL_DEPORTIVA', 2024)]).tablas.deportivas.ultimo).toEqual({
+      fase: 2024,
+      filas: [],
+    })
+  })
+
+  it('una fase con una tabla llena y otra vacía es parcial, y no rompe', () => {
+    const s = construir([
+      comoFase(pagina('ALUMBRADO', 2025), 2026),
+      pagina('PARQUE', 2026),
+      pagina('PARQUE', 2025),
+    ])
+    expect(s.stats.fasesParciales).toEqual([2026])
+    expect(s.fases).toEqual([
+      { fase: 2025, estado: 'con-datos' },
+      { fase: 2026, estado: 'con-datos' },
+    ])
+    expect(s.stats.fasesSinDatos).toEqual([])
+  })
+
+  it('la misma tabla y fase dos veces rompe: no se elige una', () => {
+    expect(() => construir([pagina('PARQUE', 2025), pagina('PARQUE', 2025)])).toThrow(
+      /^\[eiel\].*PARQUE.*2025/,
+    )
+  })
+
+  it('un viario de tipo OT rompe, y el mensaje dice la fase', () => {
+    expect(() =>
+      construir([alterada('INFRAESTR_VIARIA', primera, { tipo_infr: 'OT' }, 2026)]),
+    ).toThrow(/^\[eiel\] fase 2026.*tipo OT/)
+  })
+})
+
+describe('resultadosEiel', () => {
+  it('un resultado por tabla leída, junto a su tarjeta, y pasan el validador', () => {
+    expect(IDS_EIEL).toHaveLength(TABLAS_EIEL.length)
+    expect(R.items.map((r) => r.id)).toEqual(
+      IDS_EIEL.filter((_id, i) => TABLAS_CON_RESULTADO.includes(TABLAS_EIEL[i])),
+    )
+    expect(R.items.length).toBeGreaterThan(0)
+    expect(R.omitidas).toEqual([])
+    expect(() => validarResultados({ items: R.items, ausencias: [] })).not.toThrow()
+    for (const r of R.items) {
+      expect(r.escala).toBe('porcentaje')
+      expect(r.unidad).toBe('%')
+      expect(r.pares).toBeNull()
+      expect(r.periodo).toBe('fase 2025')
+      expect(r.valor).toBe(r.serie.at(-1)?.valor)
+      expect(r.fuente).toEqual({
+        nombre: 'EIEL (prueba)',
+        url: 'https://ejemplo.test/eiel',
+        atribucion: 'Ministerio de prueba · licencia de prueba',
+      })
+    }
+  })
+
+  it('los valores de 2025', () => {
+    expect(v('viario').valor).toBeCloseTo(2.6977, 3)
+    expect(v('zonas-verdes').valor).toBeCloseTo(22.2875, 2)
+    expect(v('deportivas').valor).toBeCloseTo(16.7147, 2)
+    expect(v('alumbrado').valor).toBeCloseTo(4.917, 2)
+    expect(R.items.map((r) => r.decimales)).toEqual([2, 1, 1, 1])
+  })
+
+  it('las etiquetas; la del alumbrado es de calidad del servicio', () => {
+    expect(R.items.map((r) => r.etiqueta)).toEqual([
+      'Longitud de calles declarada en mal estado',
+      'Superficie de zonas verdes municipales declarada en mal estado',
+      'Superficie de instalaciones deportivas de titular municipal declarada en mal estado',
+      'Puntos de luz con calidad de servicio declarada mala',
+    ])
+  })
+
+  it('la cuenta va al lado del porcentaje, y lo sin pavimentar con ella', () => {
+    expect(R.items.map((r) => r.absoluto)).toEqual([
+      '3.110 m de 115.284 m valorados · aparte, 7.753 m sin pavimentar y 1.177 m de travesías',
+      '16 de 129 zonas verdes',
+      '2 de 16 instalaciones de titular municipal',
+      '220 de 4.474 puntos de luz',
+    ])
+  })
+
+  it('cada parte de «aparte» aparece sólo si tiene metros', () => {
+    const calles = (p: PaginaEiel) => unico([p]).absoluto
+    const np = (f: Fila) => f.estado === 'NP'
+    const tr = (f: Fila) => f.tipo_infr === 'TR'
+    const sin = (cumple: (f: Fila) => boolean) =>
+      conFilas(crudo('INFRAESTR_VIARIA', 2025), cumple, { longitud: 0 })
+    const leida = (j: Crudo) => parsePaginaEiel(j, 'INFRAESTR_VIARIA', 2025)
+    expect(calles(leida(sin(np)))).toBe(
+      '3.110 m de 115.284 m valorados · aparte, 1.177 m de travesías',
+    )
+    expect(calles(leida(sin(tr)))).toBe(
+      '3.110 m de 115.284 m valorados · aparte, 7.753 m sin pavimentar',
+    )
+    expect(calles(leida(sin((f) => np(f) || tr(f))))).toBe('3.110 m de 115.284 m valorados')
+    // La primera fila son 8.476 m en B.
+    expect(calles(alterada('INFRAESTR_VIARIA', primera, { estado: 'E' }))).toBe(
+      '3.110 m de 106.808 m valorados · aparte, 7.753 m sin pavimentar, ' +
+        '1.177 m de travesías y 8.476 m en ejecución',
+    )
+  })
+
+  it('una fase sin datos no es un punto de la serie', () => {
+    expect(v('zonas-verdes').serie).toEqual([
+      { anio: 2023, valor: 0 },
+      { anio: 2024, valor: 0 },
+      { anio: 2025, valor: v('zonas-verdes').valor },
+    ])
+  })
+
+  it('«declarad», siempre, y la frase dice quién anota sin llamarlo inspección', () => {
+    for (const r of R.items) {
+      expect(r.etiqueta).toMatch(/declarad[oa]s?/)
+      expect(r.comoSeLee).toMatch(
+        /^(Es el estado que anotan|Es la calidad del servicio que anotan) quienes elaboran/,
+      )
+      expect(r.comoSeLee).toContain('no es una medición ni una auditoría')
+      expect(r.comoSeLee).not.toMatch(/inspecci[oó]n/i)
+    }
+    expect(v('alumbrado').comoSeLee).toMatch(/^Es la calidad del servicio/)
+    expect(v('viario').comoSeLee).toMatch(/^Es el estado/)
+  })
+
+  it('comoSeLee entero: los grados que la serie muestra, las fases y la corporación', () => {
+    expect(v('viario').comoSeLee).toBe(
+      'Es el estado que anotan quienes elaboran la Encuesta de Infraestructura y Equipamientos ' +
+        'Locales (bueno, regular y malo), con los criterios de su manual: no es una medición ni ' +
+        'una auditoría, y el dato no trae la fecha de la visita. La encuesta se entrega al ' +
+        'ministerio por fases; aquí se leen las fases 2021, 2024 y 2025. El estado no depende ' +
+        'sólo de lo que gasta el ayuntamiento: se publica junto al coste, nunca dividido por él. ' +
+        'La corporación actual se constituyó el 17 de junio de 2023.',
+    )
+    expect(v('zonas-verdes').comoSeLee).toContain('(bueno y malo)')
+    expect(unico([pagina('PARQUE', 2024)]).comoSeLee).toMatch(
+      /\(bueno\).*aquí se lee la fase 2024\./,
+    )
+  })
+
+  it('un grado cuenta aunque sólo aparezca en una fase antigua', () => {
+    const r = unico([alterada('PARQUE', primera, { estado: 'R' }, 2022), pagina('PARQUE', 2024)])
+    expect(r.comoSeLee).toContain('(bueno, regular y malo)')
+  })
+
+  it('la frase de la corporación sólo si la serie empieza antes', () => {
+    const frase = 'La corporación actual se constituyó'
+    expect(v('alumbrado').comoSeLee).toContain(frase)
+    // Zonas verdes empieza en 2023, el año del mandato: no es anterior.
+    expect(v('zonas-verdes').comoSeLee).not.toContain(frase)
+    for (const r of resultados(PAGINAS, { mandatoDesde: '2015-06-13' }).items) {
+      expect(r.comoSeLee).not.toContain(frase)
+    }
+    expect(() => resultados(PAGINAS, { mandatoDesde: 'junio de 2023' })).toThrow(/mandatoDesde/)
+    expect(() => resultados(PAGINAS, { mandatoDesde: '2023-02-31' })).toThrow(/mandatoDesde/)
+  })
+
+  it('el contexto dice la fase del último cambio y ninguna causa', () => {
+    expect(v('zonas-verdes').contexto).toBe(
+      'El último cambio de esta cifra aparece en la fase 2025. La encuesta no dice la causa de ' +
+        'ningún cambio de estado ni la fecha en que se revisó cada sitio: puede reflejar un ' +
+        'cambio real o una revisión del inventario.',
+    )
+    for (const r of R.items) {
+      expect(r.contexto).toMatch(/fase 2025/)
+      expect(r.contexto).not.toMatch(CAUSAL)
+      expect(r.comoSeLee).not.toMatch(CAUSAL)
+    }
+  })
+
+  it('el contexto no depende de que la fase del cambio sea la última', () => {
+    const r = unico([
+      pagina('PARQUE', 2024),
+      pagina('PARQUE', 2025),
+      comoFase(pagina('PARQUE', 2025), 2026),
+    ])
+    expect(r.periodo).toBe('fase 2026')
+    expect(r.contexto).toMatch(/aparece en la fase 2025\./)
+  })
+
+  it('sin cambio no hay contexto', () => {
+    const plana = [pagina('PARQUE', 2025), comoFase(pagina('PARQUE', 2025), 2026)]
+    expect(unico(plana).contexto).toBeUndefined()
+    expect(unico([pagina('PARQUE', 2025)]).contexto).toBeUndefined()
+    // De 0,329 a 0,332: por debajo de 0,05 puntos no es un cambio.
+    const calles = [pagina('INFRAESTR_VIARIA', 2021), pagina('INFRAESTR_VIARIA', 2024)]
+    expect(unico(calles).contexto).toBeUndefined()
+  })
+
+  it('las notas de cada resultado, enteras y en orden', () => {
+    expect(v('viario').caveats).toEqual([
+      'No pavimentado: 7.753 m, con 291 viviendas sin acceso pavimentado. No entran en el porcentaje.',
+      'Travesías (tramos urbanos de carretera): 1.177 m, contadas aparte.',
+      'Declarados en estado regular: 14.452 m.',
+    ])
+    expect(v('zonas-verdes').caveats).toEqual([
+      'El porcentaje pesa por la superficie propia de cada sitio (cubierta más al aire libre), ' +
+        'no por su parcela; por número son 16 de 129.',
+      'La fase 2024 trae, en lo que aquí se mide, los mismos datos que la fase leída anterior.',
+    ])
+    expect(v('deportivas').caveats).toEqual([
+      '5 figuran con otro titular en la encuesta y no se cuentan.',
+      'El porcentaje pesa por la superficie propia de cada sitio (cubierta más al aire libre), ' +
+        'no por su parcela; por número son 2 de 16.',
+      'La encuesta incluye entre las instalaciones deportivas las de los centros docentes ' +
+        'públicos que pueden usarse fuera del horario lectivo.',
+    ])
+    expect(v('alumbrado').caveats).toEqual([
+      'Declarados con calidad de servicio regular: 100 puntos de luz.',
+      'La fase 2021 trae, en lo que aquí se mide, los mismos datos que la fase leída anterior.',
+    ])
+  })
+
+  it('las notas del viario desaparecen con su condición', () => {
+    const j = conFilas(
+      crudo('INFRAESTR_VIARIA', 2025),
+      (f) => f.estado === 'NP' || f.estado === 'R' || f.tipo_infr === 'TR',
+      { longitud: 0 },
+    )
+    expect(unico([parsePaginaEiel(j, 'INFRAESTR_VIARIA', 2025)]).caveats).toEqual([])
+    const obra = unico([alterada('INFRAESTR_VIARIA', primera, { estado: 'E' })])
+    expect(con(obra, 'En ejecución')).toEqual(['En ejecución: 8.476 m, contados aparte.'])
+    expect(con(v('viario'), 'En ejecución')).toEqual([])
+  })
+
+  it('en ejecución, con su unidad, en las otras tres tablas y sólo si hay', () => {
+    const nota = (t: TablaEiel, campo: string, cumple: (f: Fila, i: number) => boolean = primera) =>
+      con(unico([alterada(t, cumple, { [campo]: 'E' })]), 'En ejecución')
+    expect(nota('PARQUE', 'estado')).toEqual(['En ejecución: 1 zona verde, contada aparte.'])
+    expect(nota('PARQUE', 'estado', (_f, i) => i < 2)).toEqual([
+      'En ejecución: 2 zonas verdes, contadas aparte.',
+    ])
+    expect(nota('INSTAL_DEPORTIVA', 'estado')).toEqual([
+      'En ejecución: 1 instalación, contada aparte.',
+    ])
+    expect(nota('ALUMBRADO', 'calidad')).toEqual([
+      'En ejecución: 365 puntos de luz, contados aparte.',
+    ])
+    for (const r of R.items) expect(con(r, 'En ejecución')).toEqual([])
+  })
+
+  it('el estado regular se dice en las zonas verdes cuando lo hay', () => {
+    const r = unico([alterada('PARQUE', (_f, i) => i < 2, { estado: 'R' })])
+    expect(con(r, 'regular')).toEqual(['Declaradas en estado regular: 2 zonas verdes.'])
+    expect(con(v('zonas-verdes'), 'regular')).toEqual([])
+    const sinR = unico([alterada('ALUMBRADO', (f) => f.calidad === 'R', { calidad: 'B' })])
+    expect(con(sinR, 'regular')).toEqual([])
+  })
+
+  it('los de otro titular se dicen sólo si los hay', () => {
+    const una = unico([alterada('PARQUE', primera, { titular: 'PV' })])
+    expect(con(una, 'otro titular')).toEqual([
+      '1 figura con otro titular en la encuesta y no se cuenta.',
+    ])
+    const todas = unico([alterada('INSTAL_DEPORTIVA', () => true, { titular: 'MU' })])
+    expect(con(todas, 'otro titular')).toEqual([])
+    expect(con(v('zonas-verdes'), 'otro titular')).toEqual([])
+  })
+
+  it('la nota de los centros docentes es sólo de las deportivas', () => {
+    expect(R.items.filter((r) => con(r, 'centros docentes').length).map((r) => r.id)).toEqual([
+      v('deportivas').id,
+    ])
+  })
+
+  it('fases que miden lo mismo se dicen, y sólo contra la anterior leída', () => {
+    const iguales = /mismos datos que la fase leída anterior/
+    expect(con(v('viario'), iguales)).toEqual([])
+    expect(con(v('deportivas'), iguales)).toEqual([])
+    const dos = unico([
+      ...PAGINAS.filter((p) => p.tabla === 'PARQUE' && p.fase < 2026),
+      comoFase(pagina('PARQUE', 2025), 2026),
+    ])
+    expect(con(dos, iguales)).toEqual([
+      'Las fases 2024 y 2026 traen, en lo que aquí se mide, los mismos datos que la fase leída ' +
+        'anterior.',
+    ])
+    // Vuelve a lo de 2024, pero la anterior leída es 2025: no se dice.
+    const vuelve = unico([
+      pagina('PARQUE', 2024),
+      pagina('PARQUE', 2025),
+      comoFase(pagina('PARQUE', 2024), 2026),
+    ])
+    expect(con(vuelve, iguales)).toEqual([])
+  })
+
+  it('los nombres retenidos se dicen sólo si son de la última fase', () => {
+    // 2023 trae uno roto y 2025 ninguno.
+    expect(con(v('zonas-verdes'), 'ilegible')).toEqual([])
+    expect(con(unico([pagina('PARQUE', 2023)]), 'ilegible')).toEqual([
+      '1 nombre no se publica porque llega ilegible; su fila sí cuenta.',
+    ])
+    const dos = unico([alterada('PARQUE', (_f, i) => i < 2, { nombre: '' })])
+    expect(con(dos, 'ilegibles')).toEqual([
+      '2 nombres no se publican porque llegan ilegibles; sus filas sí cuentan.',
+    ])
+  })
+
+  it('sin peso valorado no hay resultado, y se dice cuál falta y por qué', () => {
+    const ajenas = alterada('INSTAL_DEPORTIVA', () => true, { titular: 'PV' })
+    const r = resultados([...PAGINAS.filter((p) => p.tabla !== 'INSTAL_DEPORTIVA'), ajenas])
+    expect(r.items.map((i) => i.id)).toEqual(IDS_EIEL.filter((id) => !id.startsWith('deportivas')))
+    expect(r.omitidas).toEqual([
+      {
+        tabla: 'INSTAL_DEPORTIVA',
+        motivo: 'la fase 2025 no trae superficie propia de titular municipal con grado',
+      },
+    ])
+  })
+
+  it('una tabla sin ninguna fase con datos se omite, y se dice', () => {
+    const r = resultados([pagina('ALUMBRADO', 2025), pagina('PARQUE', 2026)])
+    expect(r.items.map((i) => i.servicioRelacionado)).toEqual(['a165-coste-unitario'])
+    expect(r.omitidas.map((o) => o.tabla)).toEqual([
+      'INFRAESTR_VIARIA',
+      'PARQUE',
+      'INSTAL_DEPORTIVA',
+    ])
+    for (const o of r.omitidas) expect(o.motivo).toBe('ninguna fase leída trae datos')
+  })
+
+  it('una fase antigua sin nada valorado no es un 0 en la serie', () => {
+    const r = unico([alterada('PARQUE', () => true, { estado: 'E' }, 2024), pagina('PARQUE', 2025)])
+    expect(r.serie.map((p) => p.anio)).toEqual([2025])
+    expect(r.contexto).toBeUndefined()
+  })
+
+  it('ningún campo de persona ni mitad de cociente', () => {
+    const claves = new Set<string>()
+    const recorrer = (x: unknown): void => {
+      if (typeof x !== 'object' || x === null) return
+      if (!Array.isArray(x)) Object.keys(x).forEach((k) => claves.add(k))
+      Object.values(x).forEach(recorrer)
+    }
+    recorrer(SNAP)
+    recorrer(R)
+    expect(claves).toContain('m2Propia')
+    expect(claves).toContain('comoSeLee')
+    const vetada =
+      /persona|concejal|alcald|cargo|speaker|curator|quote|pleno|severity|numerador|denominador/i
+    expect([...claves].filter((k) => vetada.test(k))).toEqual([])
+  })
+
+  it('ninguna frase valora ni atribuye las travesías a nadie', () => {
+    for (const r of R.items) {
+      const prosa = [r.etiqueta, r.absoluto, r.comoSeLee, r.contexto, ...r.caveats].join(' ')
+      expect(prosa).not.toMatch(/mejor|peor|empeora|abandon|deterior|descuid/i)
+    }
+    const travesias = v('viario').caveats.filter((c) => /traves/i.test(c))
+    expect(travesias).toHaveLength(1)
+    expect(travesias[0]).not.toMatch(/municipal|titular|propiedad|ayuntamiento|Generalitat|Estado/)
+  })
+
+  it('TABLA_EIEL_DE_SERVICIO apunta a tablas del snapshot y a tarjetas que existen', () => {
+    const { indicadores } = JSON.parse(
+      readFileSync(join(__dirname, '..', 'public', 'data', 'indicadores.json'), 'utf8'),
+    ) as { indicadores: { id: string }[] }
+    const tarjetas = indicadores.map((i) => i.id)
+    expect(tarjetas.length).toBeGreaterThan(0)
+    for (const r of R.items) expect(tarjetas).toContain(r.servicioRelacionado)
+
+    const clavePorServicio = Object.fromEntries(
+      R.items.map((r) => [
+        r.servicioRelacionado,
+        CLAVE_DE_TABLA[TABLAS_EIEL[IDS_EIEL.indexOf(r.id)]],
+      ]),
+    )
+    const pares = Object.entries(TABLA_EIEL_DE_SERVICIO)
+    expect(pares.length).toBeGreaterThan(0)
+    for (const [servicio, clave] of pares) {
+      expect(SNAP.tablas[clave]).toHaveProperty('ultimo')
+      expect(clavePorServicio[servicio]).toBe(clave)
+    }
   })
 })
