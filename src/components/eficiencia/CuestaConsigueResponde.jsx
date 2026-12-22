@@ -92,9 +92,13 @@ function FiguraIndice({
     s.puntos
       .map((p, i) => `${sigue(s.puntos[i - 1], p) ? 'L' : 'M'}${x(p.anio)},${y(p.indice)}`)
       .join(' ')
-  const tiene = new Set((nuestra ?? grupo).puntos.map((p) => p.anio))
-  const sinDato = []
-  for (let a = x0 + 1; a < fin(nuestra ?? grupo).anio; a++) if (!tiene.has(a)) sinDato.push(a)
+  // Los huecos de cualquiera de las dos líneas, entre su primer año y su último.
+  const huecos = (s) =>
+    s.puntos.flatMap((p, i) => {
+      const sig = s.puntos[i + 1]
+      return sig ? Array.from({ length: sig.anio - p.anio - 1 }, (_, k) => p.anio + 1 + k) : []
+    })
+  const sinDato = [...new Set(series.flatMap(huecos))].sort((a, b) => a - b)
   const sueltos = (s) =>
     s.puntos.filter((p, i) => !sigue(s.puntos[i - 1], p) && !sigue(p, s.puntos[i + 1]))
   const xm = mandatoDesde != null && mandatoDesde > x0 && mandatoDesde < x1 ? x(mandatoDesde) : null

@@ -3856,7 +3856,8 @@ function ContratoEditorial() {
           </li>
           <li>
             <strong>En periodo electoral</strong> no se publica ninguna opinión que nombre a una
-            persona, y las publicadas que nombran a alguien dejan de mostrarse (
+            persona, y las publicadas que nombran a alguien dejan de mostrarse. Tampoco se muestran
+            los motivos de las retiradas, porque son texto libre y pueden nombrar a alguien (
             <a href="/aviso-legal#opinion" style={{ color: 'var(--civic)' }}>
               aviso legal
             </a>
