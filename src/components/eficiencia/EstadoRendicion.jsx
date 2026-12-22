@@ -92,7 +92,7 @@ export function RespuestaCorta({ data }) {
       {todas
         ? `las ${r.conRatio.length} divisiones se hacen`
         : `${r.congelados.length} de las ${r.conRatio.length} divisiones se hacen`}{' '}
-      entre una cantidad que nadie vuelve a medir, así que{' '}
+      entre una cantidad que se repite de una entrega a otra, así que{' '}
       <strong>
         {todas
           ? 'ninguna serie de esta página se puede leer como gestión.'

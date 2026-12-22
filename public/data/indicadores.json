@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:14:30.600Z",
+  "generatedAt": "2026-12-22T22:25:11.969Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2025,
   "source": {
@@ -1149,13 +1149,13 @@
           "desde": 2018,
           "entregas": 9
         },
-        "paresCongelados": 36,
+        "paresCongelados": 34,
         "paresMedibles": 52,
         "minEntregas": 4
       },
       "caveats": [
         "La superficie es la declarada con servicio, no la superficie total del municipio.",
-        "El ayuntamiento declara la misma cifra de superficie en metros cuadrados con servicio de limpieza desde 2018 —7 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 36 de los 52 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 31 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de superficie en metros cuadrados con servicio de limpieza desde 2018 —7 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 34 de los 52 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 31 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "citas": [
         {
@@ -1397,7 +1397,7 @@
           "desde": null,
           "entregas": 10
         },
-        "paresCongelados": 45,
+        "paresCongelados": 42,
         "paresMedibles": 56,
         "minEntregas": 4
       },
@@ -1998,7 +1998,7 @@
           "desde": 2019,
           "entregas": 11
         },
-        "paresCongelados": 38,
+        "paresCongelados": 36,
         "paresMedibles": 57,
         "minEntregas": 4
       },
@@ -2006,7 +2006,7 @@
         "La fuente suma en un solo metro cuadrado el pabellón cubierto, la piscina y el campo al aire libre, que no cuestan lo mismo de mantener.",
         "El ministerio declara el mismo coste bajo dos programas (a342/340P y b342/340P); aquí se cuenta una sola vez.",
         "Prestan el servicio del mismo modo y rellenan la casilla, pero quedan fuera del grupo de comparación: 1 declara como coste una cifra de relleno (0,01 € o 1 €). El percentil se calcula contra los 39 que declaran un coste y una unidad utilizables de este modo.",
-        "El ayuntamiento declara la misma cifra de superficie: suma de superficies de todas las instalaciones desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 38 de los 57 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 39 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de superficie: suma de superficies de todas las instalaciones desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 36 de los 57 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 39 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "citas": [
         {
@@ -2634,7 +2634,7 @@
           "desde": null,
           "entregas": 10
         },
-        "paresCongelados": 30,
+        "paresCongelados": 27,
         "paresMedibles": 54,
         "minEntregas": 4
       },
@@ -3318,14 +3318,14 @@
           "desde": 2019,
           "entregas": 11
         },
-        "paresCongelados": 38,
+        "paresCongelados": 36,
         "paresMedibles": 58,
         "minEntregas": 4
       },
       "caveats": [
         "Es el gasto de un ejercicio sobre todo el pavimento existente, no el coste de asfaltar un metro nuevo.",
         "Esta cifra queda muy por debajo de la mediana de sus pares (×0,3). Una diferencia así suele venir de que cada ayuntamiento declara «Superficie de los tramos pavimentados (metros cuadrados)» a su manera, no de que el servicio se gestione mejor o peor. El coste y la unidad son los que publica el ministerio; lo que conviene tomar con pinzas es la comparación (regla 8 de la metodología).",
-        "El ayuntamiento declara la misma cifra de superficie de los tramos pavimentados (metros cuadrados) desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 38 de los 58 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 48 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de superficie de los tramos pavimentados (metros cuadrados) desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 36 de los 58 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 48 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "citas": [
         {
@@ -4023,13 +4023,13 @@
           "desde": 2019,
           "entregas": 10
         },
-        "paresCongelados": 14,
+        "paresCongelados": 11,
         "paresMedibles": 58,
         "minEntregas": 4
       },
       "caveats": [
         "El préstamo es sólo uno de los usos de una biblioteca: no cuenta consultas en sala, actividades ni uso de los equipos.",
-        "El ayuntamiento declara la misma cifra de nº préstamos por fondo biblitotecario desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 14 de los 58 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 52 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de nº préstamos por fondo biblitotecario desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 11 de los 58 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 52 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "citas": [
         {
@@ -4713,7 +4713,7 @@
           "desde": null,
           "entregas": 11
         },
-        "paresCongelados": 33,
+        "paresCongelados": 32,
         "paresMedibles": 58,
         "minEntregas": 4
       },
@@ -5371,12 +5371,12 @@
           "desde": 2019,
           "entregas": 11
         },
-        "paresCongelados": 44,
+        "paresCongelados": 43,
         "paresMedibles": 55,
         "minEntregas": 4
       },
       "caveats": [
-        "El ayuntamiento declara la misma cifra de superficie total del cementerio: metros cuadrados desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 44 de los 55 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 46 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de superficie total del cementerio: metros cuadrados desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 43 de los 55 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 46 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "citas": [
         {
@@ -6059,14 +6059,14 @@
           "desde": 2019,
           "entregas": 10
         },
-        "paresCongelados": 42,
+        "paresCongelados": 41,
         "paresMedibles": 58,
         "minEntregas": 4
       },
       "caveats": [
         "La superficie urbanizada es el territorio que hay que planificar, no un producto del servicio.",
         "Esta cifra queda muy por debajo de la mediana de sus pares (×0,2). Una diferencia así suele venir de que cada ayuntamiento declara «Superficie urbanizada (kilómetros cuadrados)» a su manera, no de que el servicio se gestione mejor o peor. El coste y la unidad son los que publica el ministerio; lo que conviene tomar con pinzas es la comparación (regla 8 de la metodología).",
-        "El ayuntamiento declara la misma cifra de superficie urbanizada (kilómetros cuadrados) desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 42 de los 58 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 50 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de superficie urbanizada (kilómetros cuadrados) desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 41 de los 58 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 50 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "citas": [
         {
@@ -6684,14 +6684,14 @@
           "desde": 2019,
           "entregas": 11
         },
-        "paresCongelados": 36,
+        "paresCongelados": 31,
         "paresMedibles": 55,
         "minEntregas": 4
       },
       "caveats": [
         "El ayuntamiento mantiene los edificios; la enseñanza es competencia autonómica, así que esto no mide resultados educativos.",
         "Esta cifra queda muy por encima de la mediana de sus pares (×3,3). Una diferencia así suele venir de que cada ayuntamiento declara «Superficie en metros cuadrados de los edificios» a su manera, no de que el servicio se gestione mejor o peor. El coste y la unidad son los que publica el ministerio; lo que conviene tomar con pinzas es la comparación (regla 8 de la metodología).",
-        "El ayuntamiento declara la misma cifra de superficie en metros cuadrados de los edificios desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 36 de los 55 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 42 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de superficie en metros cuadrados de los edificios desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 31 de los 55 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 42 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "citas": [
         {
@@ -7383,7 +7383,7 @@
           "desde": null,
           "entregas": 10
         },
-        "paresCongelados": 14,
+        "paresCongelados": 13,
         "paresMedibles": 57,
         "minEntregas": 4
       },
@@ -7775,13 +7775,13 @@
           "desde": 2019,
           "entregas": 10
         },
-        "paresCongelados": 17,
+        "paresCongelados": 16,
         "paresMedibles": 25,
         "minEntregas": 4
       },
       "caveats": [
         "Al dividir las dos casillas de 2015, 2016, 2017, 2018 sale una cifra inverosímil: se aparta más de 20 veces de lo que da la misma división en los municipios comparables ese mismo año. Las casillas son las que publica el ministerio y se enseñan; el cociente no se puede leer como coste (regla 9).",
-        "El ayuntamiento declara la misma cifra de nº total de kms de calzada de la red en trayecto de ida desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque nadie ha vuelto a medir el denominador. No es una rareza local: 17 de los 25 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 15 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
+        "El ayuntamiento declara la misma cifra de nº total de kms de calzada de la red en trayecto de ida desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 16 de los 25 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 15 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
       "avisoDeclaracion": "El divisor es la longitud de la red, no cuánta gente la usa: la fuente tiene una casilla de viajeros y este ayuntamiento la declara a cero, mientras 22 de sus comparables sí la rellenan.",
       "citas": [
@@ -8006,7 +8006,7 @@
           "desde": null,
           "entregas": 11
         },
-        "paresCongelados": 18,
+        "paresCongelados": 17,
         "paresMedibles": 55,
         "minEntregas": 4
       },
@@ -8242,7 +8242,7 @@
           "desde": null,
           "entregas": 11
         },
-        "paresCongelados": 24,
+        "paresCongelados": 22,
         "paresMedibles": 56,
         "minEntregas": 4
       },

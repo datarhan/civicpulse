@@ -261,6 +261,16 @@ function Cuesta({ coste, basePropia, t, mandatoDesde }) {
       <p className="cp-ccr-frase" data-ccr="coste">
         {frase} {fraseGrupo}
       </p>
+      {coste.cantidad && (
+        <p className="cp-ccr-nota" data-ccr-cantidad="">
+          {rellena(t('eficiencia.ccr.coste.cantidad'), {
+            a: coste.cantidad.base.toLocaleString('es-ES', { useGrouping: 'always' }),
+            b: coste.cantidad.ultima.toLocaleString('es-ES', { useGrouping: 'always' }),
+            base: nuestro.base,
+            fin: nuestro.ultimo,
+          })}
+        </p>
+      )}
       <p className="cp-ccr-nota">{t('eficiencia.ccr.coste.precio')}</p>
       {basePropia != null && (
         <p className="cp-ccr-nota">

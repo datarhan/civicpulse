@@ -146,6 +146,8 @@ export const CATALOGUE = {
     'eficiencia.ccr.grupo.baja': 'En los municipios parecidos, de {base} a {fin}, baja un {pct} %.',
     'eficiencia.ccr.grupo.igual': 'En los municipios parecidos, de {base} a {fin}, se mantiene.',
     'eficiencia.ccr.coste.sinSerie': 'No hay serie de coste suficiente desde 2021.',
+    'eficiencia.ccr.coste.cantidad':
+      'También cambió la cantidad entre la que se divide: el Ayuntamiento declaró {a} en {base} y {b} en {fin}.',
     'eficiencia.ccr.coste.precio':
       'Es un precio, no un rendimiento: que suba no dice si el servicio es mejor o peor.',
     'eficiencia.ccr.coste.congelado':
@@ -4118,6 +4120,8 @@ export const CATALOGUE = {
     'eficiencia.ccr.grupo.baja': 'En els municipis semblants, de {base} a {fin}, baixa un {pct} %.',
     'eficiencia.ccr.grupo.igual': 'En els municipis semblants, de {base} a {fin}, es manté.',
     'eficiencia.ccr.coste.sinSerie': 'No hi ha prou sèrie de cost des de 2021.',
+    'eficiencia.ccr.coste.cantidad':
+      "També va canviar la quantitat entre la qual es dividix: l'Ajuntament va declarar {a} en {base} i {b} en {fin}.",
     'eficiencia.ccr.coste.precio':
       'És un preu, no un rendiment: que puge no diu si el servei és millor o pitjor.',
     'eficiencia.ccr.coste.congelado':

@@ -128,6 +128,24 @@ describe('analizarServicio: la escalera declarada', () => {
     expect(a.modelo!.n).toBe(51)
   })
 
+  it('una fila de relleno —0,01 € o 1 €— no es un segundo coste', () => {
+    // Los parques de Riba-roja en 2025: una fila de 0,01 € y otra con el coste.
+    for (const relleno of [0.01, 1]) {
+      const { filas, poblaciones } = muestraRuidosa(50)
+      poblaciones.set(INE_PROPIO, 25000)
+      filas.push(fila(INE_PROPIO, 'a1621', relleno))
+      filas.push(fila(INE_PROPIO, 'a1621', Math.exp(2) * 25000 ** 0.9))
+      const a = analizarServicio('a1621', { filas, poblaciones })
+      expect(a.propia).not.toBeNull()
+      expect(a.modelo!.n).toBe(51)
+    }
+    // Dos costes de verdad siguen siendo dos costes.
+    const { filas, poblaciones } = muestraRuidosa(50)
+    poblaciones.set(INE_PROPIO, 25000)
+    filas.push(fila(INE_PROPIO, 'a1621', 50000), fila(INE_PROPIO, 'a1621', 60000))
+    expect(analizarServicio('a1621', { filas, poblaciones }).propia).toBeNull()
+  })
+
   it('marca fuera de lo esperado un coste inflado de verdad', () => {
     const { filas, poblaciones } = muestraRuidosa(50)
     poblaciones.set(INE_PROPIO, 25000)
@@ -188,7 +206,7 @@ describe('analizarServicio: la escalera declarada', () => {
     // (×ATIPICO_FACTOR sobre la mediana), normalizada por habitante.
     const { filas, poblaciones } = muestraRuidosa(50)
     poblaciones.set('77777', 20000)
-    filas.push(fila('77777', 'a1621', 1)) // 1 € para 20.000 habitantes
+    filas.push(fila('77777', 'a1621', 5)) // 5 € para 20.000 habitantes; 1 € ya es relleno
     const a = analizarServicio('a1621', { filas, poblaciones })
     expect(a.modelo!.n).toBe(50)
     expect(a.cobertura.excluidas['cifra-inverosimil']).toBe(1)

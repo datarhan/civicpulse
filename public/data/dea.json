@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:08:04.664Z",
+  "generatedAt": "2026-12-22T22:25:17.438Z",
   "fuente": {
     "snapshot": "coste-efectivo.json",
     "entrega": 2025,
@@ -19,7 +19,7 @@
     "minEntregas": 4,
     "entregas": 11,
     "unidadSeries": 280,
-    "unidadCongeladas": 171,
+    "unidadCongeladas": 163,
     "costeSeries": 266,
     "costeCongeladas": 0,
     "propias": [
@@ -34,7 +34,8 @@
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a1621",
@@ -47,7 +48,8 @@
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a163",
@@ -60,7 +62,8 @@
         "repeticionesFinales": 7,
         "congeladaDesde": 2018,
         "desde": 2016,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a163",
@@ -73,7 +76,8 @@
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a165",
@@ -86,7 +90,8 @@
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a165",
@@ -99,20 +104,22 @@
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a171/170P",
         "label": "Parques y jardines",
         "unidad": "€/m²",
         "magnitud": "unidad",
-        "congelada": true,
+        "congelada": false,
         "entregas": 10,
         "valor": 740046,
         "repeticionesFinales": 5,
-        "congeladaDesde": 2019,
+        "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2024,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a171/170P",
@@ -125,7 +132,8 @@
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2016,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a164",
@@ -138,7 +146,8 @@
         "repeticionesFinales": 6,
         "congeladaDesde": 2019,
         "desde": 2014,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a164",
@@ -151,7 +160,8 @@
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2025
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       }
     ]
   },
@@ -437,9 +447,9 @@
       },
       "propia": {
         "theta": 0.34661356602154425,
-        "thetaCorregido": 0.28349826934359595,
-        "sesgo": 0.0631152966779483,
-        "errorEstandar": 0.05744109160750577,
+        "thetaCorregido": 0.283498269343596,
+        "sesgo": 0.06311529667794824,
+        "errorEstandar": 0.05744109160750584,
         "ic": {
           "inferior": 0.14679598758383636,
           "superior": 0.3438325934399932,
@@ -447,7 +457,7 @@
           "truncadoInferior": false,
           "truncadoSuperior": false
         },
-        "razonSesgo": 1.0987830299120063,
+        "razonSesgo": 1.0987830299120038,
         "correccionRecomendada": true,
         "intervaloAcotaPorAbajo": true,
         "thetaCrs": 0.22059898611068784,
@@ -596,7 +606,7 @@
           "n": 24,
           "estado": "publicada",
           "theta": 0.42648676586998324,
-          "thetaCorregido": 0.3317791972487233,
+          "thetaCorregido": 0.3317791972487234,
           "eficientes": 7
         },
         {
@@ -604,7 +614,7 @@
           "n": 27,
           "estado": "publicada",
           "theta": 0.34661356602154425,
-          "thetaCorregido": 0.28349826934359595,
+          "thetaCorregido": 0.283498269343596,
           "eficientes": 2
         }
       ],

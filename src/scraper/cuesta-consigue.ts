@@ -114,6 +114,8 @@ export interface CuestaConsigue {
     grupo: SerieIndexada | null
     congelado: boolean
     congeladoDesde: number | null
+    /** La cantidad que divide, si no es la misma en el año base y en el último. */
+    cantidad: { base: number; ultima: number } | null
   } | null
   resultado: {
     id: string
@@ -137,6 +139,21 @@ export interface CuestaConsigue {
     comoSeLee: string | null
   } | null
   promesas: readonly string[]
+}
+
+/**
+ * Un coste por unidad baja también cuando sube la unidad: la policía pasa de 52 a
+ * 61 efectivos declarados en 2025. Sin las dos cantidades al lado, el porcentaje
+ * se lee como si sólo se hubiera movido el dinero.
+ */
+function cantidadQueCambia(
+  puntos: readonly { anio: number; denominador?: number | null }[],
+  s: SerieIndexada,
+): { base: number; ultima: number } | null {
+  const en = (anio: number) => puntos.find((p) => p.anio === anio)?.denominador
+  const base = en(s.base)
+  const ultima = en(s.ultimo)
+  return num(base) && num(ultima) && base !== ultima ? { base, ultima } : null
 }
 
 /** Primer año ≥ mínimo con valor; null sin ninguno. */
@@ -198,6 +215,7 @@ export function cuestaConsigue(
         grupo,
         congelado: !!den?.congelada,
         congeladoDesde: den?.congelada && num(den.desde) ? den.desde : null,
+        cantidad: cantidadQueCambia(validos, nuestro),
       }
   }
 

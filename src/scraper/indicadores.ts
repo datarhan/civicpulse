@@ -828,20 +828,15 @@ function medirDeclaracion(
     desde: null,
     entregas: 0,
   }
-  // Repetida HOY: el tramo tiene que llegar a la última entrega del servicio. La
-  // serie salta las casillas a cero, así que los parques —740.046 m² hasta 2024
-  // y 0 en 2025— seguían saliendo como «declara la misma cifra desde 2019».
-  const ultima = Math.max(...propias.filter((f) => f.programa === programa).map((f) => f.anio))
-  const traducir = (s?: (typeof mia.series)[number]): DeclaracionMagnitud => {
-    if (!s) return vacia
-    const vigente = s.congelada && s.hasta === ultima
-    return {
-      congelada: vigente,
-      repeticionesFinales: s.repeticionesFinales,
-      desde: vigente ? s.congeladaDesde : null,
-      entregas: s.entregas,
-    }
-  }
+  const traducir = (s?: (typeof mia.series)[number]): DeclaracionMagnitud =>
+    s
+      ? {
+          congelada: s.congelada,
+          repeticionesFinales: s.repeticionesFinales,
+          desde: s.congeladaDesde,
+          entregas: s.entregas,
+        }
+      : vacia
 
   // Los comparables, medidos con la MISMA función. Un segundo criterio aquí
   // dejaría la salvedad diciendo «la mitad de la banda hace lo mismo» con una

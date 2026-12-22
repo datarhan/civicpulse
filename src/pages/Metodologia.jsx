@@ -3292,12 +3292,12 @@ function ContratoEditorial() {
           <em>puede moverse sin que el servicio haya cambiado</em> —sigue al coste, sube y baja con
           él—, y su serie no se puede leer como gestión: mide el precio, no el rendimiento. El libro
           de servicios lo dice una vez sobre la tabla —cuántas filas dividen entre una cantidad que
-          nadie vuelve a medir— y cada fila lleva el año desde el que su cifra no se mueve; cuántos
-          municipios comparables hacen lo mismo va en la ficha del servicio, porque no es una rareza
-          local. Toda esa salvedad se deriva del dato: si el ayuntamiento vuelve a medir, desaparece
-          sola, y si dos filas se quedaron paradas por motivos distintos la frase baja otra vez a
-          cada una. <code>check:indicadores</code> falla si el aviso y el dato dejan de ir juntos,
-          en cualquiera de las dos direcciones. La medición completa está en{' '}
+          se repite— y cada fila lleva el año desde el que su cifra no se mueve; cuántos municipios
+          comparables hacen lo mismo va en la ficha del servicio, porque no es una rareza local.
+          Toda esa salvedad se deriva del dato: si el ayuntamiento vuelve a medir, desaparece sola,
+          y si dos filas se quedaron paradas por motivos distintos la frase baja otra vez a cada
+          una. <code>check:indicadores</code> falla si el aviso y el dato dejan de ir juntos, en
+          cualquiera de las dos direcciones. La medición completa está en{' '}
           <a href="/laboratorio/frontera" style={{ color: 'var(--civic)' }}>
             /laboratorio/frontera
           </a>
@@ -3460,14 +3460,14 @@ function ContratoEditorial() {
           coste unitario de 2014 y otro de 2024 no son la misma unidad de cuenta, así que la serie
           se deflacta con el índice de precios de consumo del INE y se rotula con el año base. Sin
           eso, un servicio que costara exactamente lo mismo en términos reales aparecía subiendo:
-          pavimentación de vías públicas se leía como un 29 % más cara y en euros constantes sube un
-          5 %. La comparación con otros municipios se queda <em>sin deflactar</em> y a propósito,
-          porque enfrenta un año contra ese mismo año: corregirla movería todas las cifras por el
-          mismo factor sin cambiar ninguna posición, y sólo conseguiría que lo publicado dejara de
-          coincidir con la celda del ministerio que cita. El índice de manual para gasto público
-          sería el deflactor implícito del PIB; se usa el IPC porque la API abierta del INE no sirve
-          aquél como serie anual, y la diferencia entre ambos no cambia ninguna de las lecturas de
-          esta página.
+          pavimentación de vías públicas se leía, de 2014 a 2024, como un 29 % más cara y en euros
+          constantes subía un 5 %. La comparación con otros municipios se queda{' '}
+          <em>sin deflactar</em> y a propósito, porque enfrenta un año contra ese mismo año:
+          corregirla movería todas las cifras por el mismo factor sin cambiar ninguna posición, y
+          sólo conseguiría que lo publicado dejara de coincidir con la celda del ministerio que
+          cita. El índice de manual para gasto público sería el deflactor implícito del PIB; se usa
+          el IPC porque la API abierta del INE no sirve aquél como serie anual, y la diferencia
+          entre ambos no cambia ninguna de las lecturas de esta página.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           Comparar entregas entre sí sirve además para detectar cuándo una viene mal. El alumbrado
@@ -3929,11 +3929,12 @@ function ContratoEditorial() {
           recorte como si fuera el dato.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
-          <strong>Lo más útil del experimento no es una puntuación.</strong> Al recorrer las diez
+          <strong>Lo más útil del experimento no es una puntuación.</strong> Al recorrer las
           entregas del coste efectivo aparece que la mayoría de las series de unidad física repiten
           exactamente el mismo valor entrega tras entrega, mientras que prácticamente ninguna serie
-          de coste se queda quieta. Los cinco denominadores de Riba-roja llevan desde 2018 o 2019
-          sin cambiar.{' '}
+          de coste se queda quieta. Los cinco denominadores de Riba-roja se repitieron desde 2018 o
+          2019 hasta la entrega de 2024; en la de 2025 dos cambian, dos siguen iguales y el de los
+          parques viene a cero.{' '}
           {/* Decía «Eso invalida cualquier lectura temporal de un coste
               unitario: … el cociente sólo puede subir». Falso: con el
               denominador congelado el cociente sigue al coste, que también

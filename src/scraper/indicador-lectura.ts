@@ -126,7 +126,7 @@ export function lecturaVisible(lectura: Lectura, ya: YaEnPantalla): LecturaVisib
  */
 export const SALVEDAD_DENOMINADOR_CONGELADO =
   'El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque ' +
-  'nadie ha vuelto a medir el denominador.'
+  'la cantidad entre la que se divide se repite de una entrega a otra.'
 
 /**
  * El «X de Y» de la declaración congelada, con su grupo dicho en palabras.

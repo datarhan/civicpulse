@@ -129,15 +129,24 @@ export function DeclaracionCongelada({ declaracion }) {
                   <tr key={p.programa} style={{ borderTop: '1px solid var(--border2)' }}>
                     <td style={{ padding: '6px 8px 6px 0' }}>{p.label ?? p.programa}</td>
                     <td className="mono" style={{ padding: '6px 8px', textAlign: 'right' }}>
-                      {p.valor === null ? '—' : p.valor.toLocaleString('es-ES')}
+                      {p.valor === null || p.hasta < p.ultimaEntrega
+                        ? '—'
+                        : p.valor.toLocaleString('es-ES')}
                     </td>
                     <td className="mono" style={{ padding: '6px 8px', textAlign: 'right' }}>
                       {p.congeladaDesde ?? '—'}
                     </td>
                     <td style={{ padding: '6px 0' }}>
-                      <Pill tone={p.congelada ? 'warn' : 'ok'}>
-                        {p.congelada ? `${p.repeticionesFinales} entregas iguales` : 'se actualiza'}
-                      </Pill>
+                      {/* Una casilla a cero en la última entrega no es «se actualiza». */}
+                      {p.hasta < p.ultimaEntrega ? (
+                        <Pill tone="ghost">sin cifra en {p.ultimaEntrega}</Pill>
+                      ) : (
+                        <Pill tone={p.congelada ? 'warn' : 'ok'}>
+                          {p.congelada
+                            ? `${p.repeticionesFinales} entregas iguales`
+                            : 'se actualiza'}
+                        </Pill>
+                      )}
                     </td>
                   </tr>
                 ))}

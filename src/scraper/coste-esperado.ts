@@ -27,7 +27,15 @@
  */
 import type { CesteRow } from './coste-efectivo'
 import { INE_PROPIO } from './dea-especificacion'
-import { ATIPICO_FACTOR } from './indicadores'
+import { ATIPICO_FACTOR, COSTES_SIMBOLICOS } from './indicadores'
+
+/**
+ * La fila trae un coste de verdad. Los 0,01 € y 1 € son relleno, no un coste ni
+ * un rival de uno (`COSTES_SIMBOLICOS`): con ellos dentro, los parques de 2025
+ * —una fila de 0,01 € y otra con el coste— pasaban por «más de un coste».
+ */
+const traeCoste = (f: CesteRow): boolean =>
+  typeof f.costeTotal === 'number' && f.costeTotal > 0 && !COSTES_SIMBOLICOS.includes(f.costeTotal)
 
 export { INE_PROPIO }
 
@@ -270,7 +278,7 @@ export function analizarServicio(programa: string, ctx: ContextoEsperado): Anali
     // programas en dos mitades por municipio —una con el coste, otra con las
     // unidades físicas— y esa pareja no es un duplicado: duplicado es que el
     // ministerio publique MÁS DE UN COSTE para el mismo servicio (regla 1).
-    const conCoste = lista.filter((f) => typeof f.costeTotal === 'number' && f.costeTotal > 0)
+    const conCoste = lista.filter(traeCoste)
     if (conCoste.length > 1) {
       // Elegir uno sería un volado disfrazado de dato; fuera el municipio.
       excluir('filas-duplicadas')
@@ -346,9 +354,7 @@ export function analizarServicio(programa: string, ctx: ContextoEsperado): Anali
   const propioIncluido = candidatos.find((p) => p.ine === INE_PROPIO)
   if (!propioIncluido) {
     const filasPropias = porIne.get(INE_PROPIO) ?? []
-    const costesPropios = filasPropias.filter(
-      (f) => typeof f.costeTotal === 'number' && f.costeTotal > 0,
-    )
+    const costesPropios = filasPropias.filter(traeCoste)
     const cortadoPorCordura = incluidos.some((p) => p.ine === INE_PROPIO)
     let motivo: string
     if (cortadoPorCordura) {

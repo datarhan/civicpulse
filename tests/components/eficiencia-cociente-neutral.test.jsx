@@ -83,12 +83,12 @@ describe('ServicioDetalle — «Sobre la declaración», según qué mitad se qu
   it('con el coste congelado no dice que nadie volvió a medir el denominador', async () => {
     const texto = await tarjetaDeclaracion(conMitad(true, false))
     expect(texto).toMatch(/coste sin actualizar desde 2019/)
-    expect(texto).not.toMatch(/nadie ha vuelto a medir el denominador/)
+    expect(texto).not.toContain(SALVEDAD_DENOMINADOR_CONGELADO)
   })
 
   it('con las dos congeladas tampoco: el cociente no se mueve, es viejo', async () => {
     const texto = await tarjetaDeclaracion(conMitad(true, true))
     expect(texto).toMatch(/ni coste ni cantidad se remiden desde 2019/)
-    expect(texto).not.toMatch(/nadie ha vuelto a medir el denominador/)
+    expect(texto).not.toContain(SALVEDAD_DENOMINADOR_CONGELADO)
   })
 })

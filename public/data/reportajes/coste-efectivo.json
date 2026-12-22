@@ -63,6 +63,10 @@
       {
         "fecha": "2026-12-12",
         "texto": "**Se ha completado qué hizo el Ministerio de Hacienda cuando faltó la entrega de 2020.** La sección 05 decía que, si hubo un requerimiento al Ayuntamiento y qué se contestó, no constaba en ninguna fuente publicada. El ministerio ha contado su parte en su resolución del 10 de diciembre de 2026 a una solicitud de acceso de esta pieza: el 5 de noviembre de 2021 envió un correo al Ayuntamiento y reabrió la aplicación hasta el 10 de noviembre, el Ayuntamiento no presentó la entrega en ese plazo, y el ministerio publicó el incumplimiento sin adoptar las medidas automáticas de corrección. Si el Ayuntamiento contestó a ese correo, o si remitió la entrega más tarde, la resolución no lo dice. La sección lo recoge ahora, y la 08 resume la resolución entera. Ninguna cifra cambia, ni que la entrega de 2020 no se presentó."
+      },
+      {
+        "fecha": "2026-12-22",
+        "texto": "**El ministerio ha publicado la entrega de 2025.** Las cifras y los recuentos de esta pieza llegan hasta la de 2024 y no se han rehecho. En la de 2025 el Ayuntamiento vuelve a declarar cero como coste del agua y del alcantarillado, con el servicio concedido, como en las entregas de 2018 a 2023. El texto decía que la de 2024 era «la más reciente»; ahora dice que lo era al publicarse la pieza. Las cifras de 2025 están en /eficiencia."
       }
     ]
   },
@@ -242,7 +246,7 @@
         "motivo": "concesión · serie partida"
       }
     ],
-    "porQue": "Cuando un servicio está concedido y el concesionario cobra directamente del recibo, la Orden HAP/2075/2014 dice qué hay que declarar como coste efectivo: «el coste efectivo vendrá determinado por los ingresos derivados de las tarifas que aquellos abonen» (artículo 6). Riba-roja declara la concesión en las diez entregas, pero cifra sólo en cinco: 1.898.034,08 € para el agua y 514.318,78 € para el alcantarillado en la de 2024, la más reciente, con importes del mismo orden en 2014, 2015, 2016 y 2017, y cero en las de 2018, 2019, 2021, 2022 y 2023. Con el mismo modo de gestión en todas, la concesión no explica por qué unas entregas traen cifra y otras no. El panel divide las que traen cifra y deja en blanco las que traen cero, porque dividir un cero publicaría que el agua sale gratis. Si se declaró como manda la Orden, la cifra de los años con dato es lo recaudado por tarifas en todo el municipio; lo que no da es cuánto paga cada casa por metro cúbico, que es lo que cuenta el apartado de la tarifa, más arriba."
+    "porQue": "Cuando un servicio está concedido y el concesionario cobra directamente del recibo, la Orden HAP/2075/2014 dice qué hay que declarar como coste efectivo: «el coste efectivo vendrá determinado por los ingresos derivados de las tarifas que aquellos abonen» (artículo 6). Riba-roja declara la concesión en las diez entregas, pero cifra sólo en cinco: 1.898.034,08 € para el agua y 514.318,78 € para el alcantarillado en la de 2024, la más reciente al publicarse esta pieza, con importes del mismo orden en 2014, 2015, 2016 y 2017, y cero en las de 2018, 2019, 2021, 2022 y 2023. Con el mismo modo de gestión en todas, la concesión no explica por qué unas entregas traen cifra y otras no. El panel divide las que traen cifra y deja en blanco las que traen cero, porque dividir un cero publicaría que el agua sale gratis. Si se declaró como manda la Orden, la cifra de los años con dato es lo recaudado por tarifas en todo el municipio; lo que no da es cuánto paga cada casa por metro cúbico, que es lo que cuenta el apartado de la tarifa, más arriba."
   },
   "dinero": {
     "nota": "Recuento propio sobre los contratos adjudicados que publica el portal de contratación del ayuntamiento, 2017-2026.",

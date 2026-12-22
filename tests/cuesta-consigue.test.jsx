@@ -98,6 +98,20 @@ describe('la derivación', () => {
     expect(f.resultado.nuestro.base).toBe(2021)
   })
 
+  it('si la cantidad que divide cambia entre los dos años, la fila da las dos', () => {
+    let con = 0
+    for (const f of FILAS.filter((x) => x.coste)) {
+      const serie = IND.indicadores.find((i) => i.id === f.servicioId).serie
+      const en = (anio) => serie.find((p) => p.anio === anio).denominador
+      const [base, ultima] = [en(f.coste.nuestro.base), en(f.coste.nuestro.ultimo)]
+      expect(f.coste.cantidad, f.servicioId).toEqual(base === ultima ? null : { base, ultima })
+      if (f.coste.cantidad) con++
+    }
+    // Las dos ramas ocurren en el snapshot: si no, esto no probaría nada.
+    expect(con).toBeGreaterThan(0)
+    expect(con).toBeLessThan(FILAS.length)
+  })
+
   it('el denominador congelado se dice, con su año', () => {
     for (const f of FILAS) {
       const den = IND.indicadores.find((i) => i.id === f.servicioId).declaracion?.denominador

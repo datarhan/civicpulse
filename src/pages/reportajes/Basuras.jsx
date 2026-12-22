@@ -617,11 +617,12 @@ export default function Basuras() {
           construye una tabla, y por eso aquí no hay ninguna.
         </p>
         <p>
-          Riba-roja tiene su propio problema con el denominador: lleva declarando las mismas{' '}
+          Riba-roja tiene su propio problema con el denominador: declaró las mismas{' '}
           <span className="mono">{num(ce.toneladasCongeladas, 2)}</span> toneladas y los mismos{' '}
           <span className="mono">{ce.contenedoresCongelados}</span> contenedores en las cinco
-          entregas publicadas desde 2019. Cualquier serie de coste por tonelada suya mide inflación,
-          no eficiencia.
+          entregas publicadas de 2019 a 2024. En la de 2025 las toneladas cambian, a 9.451,20, y los
+          contenedores no. Una serie de coste por tonelada de esos cinco años sigue al coste
+          declarado: no mide eficiencia.
         </p>
         <p>
           Lo que sí se puede leer es el coste total declarado, y ahí hay una cifra que merece
