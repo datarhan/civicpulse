@@ -7,8 +7,8 @@
  *            /sec/jaxiPx/files/_px/es/csv/DatosBalanceAnt/l0/{ID}.csv
  *   Población: INE, Cifras oficiales de población (DPOP), tablas 2856/2865/2903
  *
- * Serie anual = balances T4 (acumulado enero–diciembre) desde 2021; el balance
- * de cada año trae también el anterior, así que 2020 sale del de 2021. La tasa
+ * Serie anual = balances T4 (acumulado enero–diciembre) desde 2021; cada balance
+ * trae también otros años: 2020 sale del de 2021 y 2019 del de 2022. La tasa
  * por mil usa la población DEL MISMO AÑO — una tasa de 2021 con padrón de 2025
  * arrastraría el crecimiento del pueblo dentro del crimen.
  *
@@ -28,6 +28,9 @@ import {
   parseBalanceMunicipal,
   unirBalances,
   normalizaNombre,
+  clavesNombre,
+  indicePorNombre,
+  respuestaDelPortal,
   type MunicipioCrimen,
 } from '../src/scraper/criminalidad'
 import { startRun, NO_LLM_STATS } from '../src/scraper/run-manifest'
@@ -59,13 +62,22 @@ async function existe(p: string) {
   }
 }
 
+/** El portal dice que ese fichero no existe todavía. */
+class NoPublicado extends Error {}
+
 async function traer(url: string, cachePath: string, refetch: boolean): Promise<string> {
   if (!refetch && (await existe(cachePath))) return readFile(cachePath, 'utf8')
   const res = await fetch(url, {
     headers: { 'User-Agent': UA },
     signal: AbortSignal.timeout(120_000),
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
+  const respuesta = respuestaDelPortal({
+    status: res.status,
+    url: res.url,
+    contentType: res.headers.get('content-type'),
+  })
+  if (respuesta === 'no-publicado') throw new NoPublicado(url)
+  if (respuesta === 'fallo') throw new Error(`HTTP ${res.status} sin fichero: ${url}`)
   // El servidor declara ISO-8859-15 pero los bytes son UTF-8 con BOM: se lee
   // el buffer y se decodifica como UTF-8, que es lo que de verdad hay.
   const texto = Buffer.from(await res.arrayBuffer()).toString('utf8')
@@ -80,13 +92,17 @@ interface SerieIne {
   Data?: { Anyo?: number; Valor?: number }[]
 }
 
-/** Población por municipio (nombre normalizado → año → habitantes). */
+/**
+ * Población por municipio desde 2019, el primer año de la serie. Se pide por fecha
+ * y no «los últimos N»: con N fijo, el año más viejo se queda sin tasa al publicarse
+ * uno nuevo. Clave: nombre normalizado → año → habitantes.
+ */
 async function poblaciones(refetch: boolean): Promise<Map<string, Record<number, number>>> {
-  const porNombre = new Map<string, Record<number, number>>()
+  const entradas: { nombre: string; valor: Record<number, number> }[] = []
   for (const tabla of TABLAS_POBLACION) {
     const texto = await traer(
-      `https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/${tabla}?nult=8`,
-      join(CACHE, `dpop-${tabla}.json`),
+      `https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/${tabla}?date=20190101:`,
+      join(CACHE, `dpop-${tabla}-desde2019.json`),
       refetch,
     )
     const series = JSON.parse(texto) as SerieIne[]
@@ -96,14 +112,14 @@ async function poblaciones(refetch: boolean): Promise<Map<string, Record<number,
       const nombre = s.Nombre ?? ''
       if (!/\. Total\. Total habitantes/.test(nombre)) continue
       const municipio = nombre.split('.')[0].trim()
-      const registro = porNombre.get(normalizaNombre(municipio)) ?? {}
+      const registro: Record<number, number> = {}
       for (const d of s.Data ?? []) {
         if (typeof d.Anyo === 'number' && typeof d.Valor === 'number') registro[d.Anyo] = d.Valor
       }
-      porNombre.set(normalizaNombre(municipio), registro)
+      entradas.push({ nombre: municipio, valor: registro })
     }
   }
-  return porNombre
+  return indicePorNombre(entradas)
 }
 
 function percentil(ordenada: number[], p: number): number {
@@ -121,7 +137,7 @@ async function main() {
   const ahora = new Date().getFullYear()
   const balances: { anioActual: number; filas: MunicipioCrimen[] }[] = []
   // El balance T4 de un año se publica ya entrado el siguiente: se intenta
-  // hasta ahora−1 y un 404 del último no es fallo, es calendario.
+  // hasta ahora−1 y que el último no exista no es fallo, es calendario.
   for (let anio = PRIMER_ANIO; anio < ahora; anio++) {
     rec.attempt()
     try {
@@ -134,7 +150,8 @@ async function main() {
       rec.judge()
       console.log(`[criminalidad] balance ${anio}T4: ${balances.at(-1)!.filas.length} municipios`)
     } catch (e) {
-      if (anio === ahora - 1) {
+      // Sólo «no existe»: un balance que llega y no se entiende es un fallo.
+      if (anio === ahora - 1 && e instanceof NoPublicado) {
         rec.skip('t4-aun-no-publicado')
         console.warn(`[criminalidad] balance ${anio}T4 aún no publicado (${String(e)})`)
       } else {
@@ -163,8 +180,9 @@ async function main() {
 
   const tasa = (m: MunicipioCrimen, nombre: string, anio: number): number | null => {
     const total = m.totales[anio]
-    const habitantes =
-      pob.get(normalizaNombre(m.nombre))?.[anio] ?? pob.get(normalizaNombre(nombre))?.[anio]
+    const habitantes = [...clavesNombre(m.nombre), ...clavesNombre(nombre)]
+      .map((clave) => pob.get(clave)?.[anio])
+      .find((h) => h)
     if (typeof total !== 'number' || !habitantes) return null
     return (1000 * total) / habitantes
   }

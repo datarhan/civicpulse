@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T20:35:24.338Z",
+  "generatedAt": "2026-12-22T22:14:30.600Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2025,
   "source": {
@@ -8775,12 +8775,16 @@
         "periodo": "2025",
         "serie": [
           {
+            "anio": 2019,
+            "valor": 55.8300395256917
+          },
+          {
             "anio": 2020,
             "valor": 45.69219278590572
           },
           {
             "anio": 2021,
-            "valor": 54.519935084872145
+            "valor": 50.0460546515198
           },
           {
             "anio": 2022,
@@ -8801,16 +8805,16 @@
         ],
         "pares": {
           "conjunto": "cv-15k-40k · >20.000 hab",
-          "n": 45,
-          "percentil": 87,
-          "p25": 40.811658606718076,
-          "mediana": 46.31586754181036,
-          "p75": 57.68373401008265
+          "n": 48,
+          "percentil": 88,
+          "p25": 41.055733124562025,
+          "mediana": 46.85137851896326,
+          "p75": 58.08569335280659
         },
         "comoSeLee": "Hechos conocidos por TODOS los cuerpos —Policía Nacional, Guardia Civil y policía local— agregados por el Ministerio del Interior. No es un producto del servicio municipal, no depende de su coste y no se puede leer contra la tarjeta de al lado: se publica junto a ella, nunca dividido por ella.",
         "caveats": [
           "Son hechos CONOCIDOS (denunciados o registrados), no hechos ocurridos: un cambio en la denuncia mueve la cifra sin que cambie la calle.",
-          "La banda de comparación es propia y menor que la de coste: sólo los municipios de la banda que superan 20.000 habitantes publican en el portal (n=45)."
+          "La banda de comparación es propia y menor que la de coste: sólo los municipios de la banda que superan 20.000 habitantes publican en el portal (n=48)."
         ],
         "fuente": {
           "nombre": "Portal Estadístico de Criminalidad · Ministerio del Interior",

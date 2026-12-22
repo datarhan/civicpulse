@@ -25,10 +25,16 @@
  * de la pandemia en la serie de infracciones (empezar ahí exageraría cualquier
  * subida). Si un servicio no tiene 2021, la base es su primer año posterior.
  *
+ * La policía local es la excepción y parte de 2019 (`ANIO_BASE_POR_SERVICIO`):
+ * en sus dos series 2021 también es un año bajo —las infracciones por habitante
+ * siguen por debajo de 2019, y el coste por efectivo también—, así que empezar
+ * ahí infla las dos subidas. Las dos se mueven juntas o ninguna: una desde 2019
+ * y la otra desde 2021 haría parecer mayor la que parte del año bajo.
+ *
  * ## Qué NO dice
  *
  * Con el denominador congelado (el caso de casi todo el panel), el coste por
- * unidad sigue al coste total: «sube un 50 % por efectivo» puede ser más
+ * unidad sigue al coste total: «sube por efectivo» puede ser más
  * efectivos o mejores sueldos, y la fila tiene que decirlo. El resultado no es
  * producto del servicio municipal (las infracciones las registran todos los
  * cuerpos). Y la serie de pares del resultado no existe todavía: sólo su último
@@ -38,6 +44,11 @@
 
 /** Primer año que puede ser base. Ver «Por qué desde 2021» arriba. */
 export const ANIO_BASE_MINIMO = 2021
+
+/** Servicios con un año base propio. Ver «Por qué desde 2021» arriba. */
+export const ANIO_BASE_POR_SERVICIO: Readonly<Record<string, number>> = {
+  'b132-130p-coste-unitario': 2019,
+}
 
 /**
  * Promesas del gobierno municipal que hablan de cada servicio, por id de
@@ -96,6 +107,8 @@ export interface SerieIndexada {
 
 export interface CuestaConsigue {
   servicioId: string
+  /** El año base propio, si la fila lo usa; la página dice por qué. */
+  basePropia: number | null
   coste: {
     nuestro: SerieIndexada
     grupo: SerieIndexada | null
@@ -157,7 +170,15 @@ export function cuestaConsigue(
   const validos = (indicador.serie ?? []).filter(
     (p) => p.estado === 'declarado' && !p.atipico && num(p.valorReal),
   )
-  const base = anioBase(validos.map((p) => p.anio))
+  const serieRes = (resultado?.serie ?? []).filter((p) => num(p.valor))
+  // El año propio vale sólo si lo tienen todas las series de la fila.
+  const propio = ANIO_BASE_POR_SERVICIO[indicador.id]
+  const basePropia =
+    propio !== undefined &&
+    [validos, serieRes].every((s) => !s.length || s.some((p) => p.anio === propio))
+      ? propio
+      : null
+  const base = basePropia ?? anioBase(validos.map((p) => p.anio))
   let coste: CuestaConsigue['coste'] = null
   if (base !== null) {
     const nuestro = indexar(
@@ -182,8 +203,8 @@ export function cuestaConsigue(
 
   let res: CuestaConsigue['resultado'] = null
   if (resultado) {
-    const serie = (resultado.serie ?? []).filter((p) => num(p.valor))
-    const baseRes = anioBase(serie.map((p) => p.anio))
+    const serie = serieRes
+    const baseRes = basePropia ?? anioBase(serie.map((p) => p.anio))
     const ultimo = serie.slice().sort((a, b) => b.anio - a.anio)[0]
     if (ultimo)
       res = {
@@ -210,6 +231,7 @@ export function cuestaConsigue(
 
   return {
     servicioId: indicador.id,
+    basePropia,
     coste,
     resultado: res,
     promesas: PROMESAS_POR_SERVICIO[indicador.id] ?? [],
