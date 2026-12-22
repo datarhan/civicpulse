@@ -69,7 +69,7 @@ export function DeclaracionCongelada({ declaracion }) {
         De las <span className="mono">{unidadSeries}</span> series de unidad física con al menos{' '}
         <span className="mono">{minEntregas}</span> entregas,{' '}
         <strong className="mono">{unidadCongeladas}</strong> ({pctUnidad} %) repiten exactamente el
-        mismo valor entrega tras entrega hasta hoy. De las{' '}
+        mismo valor entrega tras entrega hasta la última que presentó cada municipio. De las{' '}
         <span className="mono">{costeSeries}</span> series de coste, sólo{' '}
         <strong className="mono">{costeCongeladas}</strong> ({pctCoste} %). El dinero se actualiza
         en <span className="mono">{100 - pctCoste}</span> de cada 100 series; las toneladas, los
@@ -131,7 +131,7 @@ export function DeclaracionCongelada({ declaracion }) {
                     <td className="mono" style={{ padding: '6px 8px', textAlign: 'right' }}>
                       {p.valor === null || p.hasta < p.ultimaEntrega
                         ? '—'
-                        : p.valor.toLocaleString('es-ES')}
+                        : p.valor.toLocaleString('es-ES', { useGrouping: 'always' })}
                     </td>
                     <td className="mono" style={{ padding: '6px 8px', textAlign: 'right' }}>
                       {p.congeladaDesde ?? '—'}
@@ -163,7 +163,8 @@ export function DeclaracionCongelada({ declaracion }) {
           >
             Medido sobre {entregas} entregas del coste efectivo de los servicios. Una serie cuenta
             como sin cambiar cuando sus últimas {minEntregas} entregas o más traen el mismo valor
-            hasta el cuarto decimal.
+            hasta el cuarto decimal y llegan a la última que presentó el municipio: una casilla a
+            cero en ella corta la repetición.
           </p>
         </div>
       )}

@@ -189,6 +189,21 @@ describe('lo que lee el vecino', () => {
       expect(f).not.toMatch(/\b(mejor|peor|bien|mal|eficiente|ineficiente)\b/i)
   })
 
+  it('la fila dice las dos cantidades cuando el divisor cambia, y calla cuando no', () => {
+    const { container } = pinta()
+    const es = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' })
+    for (const f of FILAS.filter((x) => x.coste)) {
+      const fila = container.querySelector(`[data-ccr-servicio="${f.servicioId}"]`)
+      const nota = fila.querySelector('[data-ccr-cantidad]')
+      if (!f.coste.cantidad) expect(nota, f.servicioId).toBeNull()
+      else {
+        const { base, ultima } = f.coste.cantidad
+        expect(nota.textContent).toContain(`${es(base)} en ${f.coste.nuestro.base}`)
+        expect(nota.textContent).toContain(`${es(ultima)} en ${f.coste.nuestro.ultimo}`)
+      }
+    }
+  })
+
   it('el nombre sólo va en «Responde», nunca junto a la cifra de coste', async () => {
     const { container } = pinta()
     const nombres = COMP.asignaciones
