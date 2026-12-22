@@ -296,6 +296,9 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
     'check:cadence',
     'check:indicadores',
     'check:eficiencia-findings',
+    // Una réplica institucional que se queda sin su cifra no se pinta en ninguna
+    // página. Sin ninguna publicada dice NO COMPROBADO, que aquí no es un verde.
+    'check:resultados-replicas',
     'check:dea',
     'check:coste-esperado',
     // Por el mismo motivo que las cuatro de arriba: la nocturna la ejecutaba y

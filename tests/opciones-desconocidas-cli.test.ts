@@ -429,7 +429,7 @@ const ABIERTOS: Caso[] = [
   {
     orden: 'resultado-reply',
     script: 'reply-resultado.ts',
-    argv: ['un-servicio', 'un-resultado', RESPONDENTES[0], CITA],
+    argv: ['un-servicio', 'un-resultado', RESPONDENTES[0], CITA, '--periodo', '2025'],
     datos: ['indicadores.json', 'resultados-replicas.json'],
   },
   {

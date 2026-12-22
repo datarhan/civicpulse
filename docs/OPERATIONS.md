@@ -753,6 +753,7 @@ All report-only inside `scrape:all`; run any of them directly.
 | `check:surfaces`                  | public pages nobody has read lately, or a reader-review flag left standing   |
 | `check:indicadores`               | a `/eficiencia` figure that no longer resolves to its source cell            |
 | `check:eficiencia-findings`       | a signed ficha asserting a figure its source has since revised               |
+| `check:resultados-replicas`       | an institution's published reply whose figure is no longer on the page       |
 | `check:dea`                       | a frontier score that no longer reproduces, or names a third party           |
 | `check:competencias`              | a nightly `officials.json` moving the name printed beside a published figure |
 | `check:sparse`                    | a working tree pruned by a foreign `sparse-checkout` (also in pre-commit)    |

@@ -547,6 +547,12 @@ if ! npm run check:eficiencia-findings; then
   echo "[scrape-all] FAILED: check:eficiencia-findings — ficha firmada que su fuente ya no sostiene"
   failures+=("check:eficiencia-findings")
 fi
+# Una réplica se une a su cifra por id: si el resultado o su servicio dejan de
+# publicarse, la respuesta de la institución desaparece de la página sin avisar.
+if ! npm run check:resultados-replicas; then
+  echo "[scrape-all] FAILED: check:resultados-replicas — réplica publicada que ya no tiene cifra donde verse"
+  failures+=("check:resultados-replicas")
+fi
 # La opinión del editor cita hechos del mismo panel: si una entrega nueva los
 # cambia, la opinión firmada pasa a afirmar algo que su fuente ya no dice.
 if ! npm run check:opiniones; then

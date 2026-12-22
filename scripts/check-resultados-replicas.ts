@@ -10,17 +10,19 @@
  *
  *   con su resultado   la cifra sigue publicada. Si ya es de otro periodo que el
  *                      que contestó, se avisa: la página dice cuál era → sale 0
- *   sin resultado      no hay cifra bajo la que pintarla → sale 1
+ *   sin resultado      no hay cifra bajo la que pintarla, porque falta el resultado
+ *                      o su servicio → sale 1
  *   sin fichero        nadie ha replicado todavía. No es un visto bueno: lleva la
  *                      marca NO COMPROBADO que lee el parte → sale 0
  *
  * Un fichero que no valida, o un panel del que no se lee ningún resultado, salen
  * 1 con su propio motivo: no son «sin resultado».
  */
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 import { cotejarReplicas, validarReplicas } from '../src/scraper/resultado-replica'
+import { leerJson } from './lib/snapshot-io'
 
 const REPLICAS = resolve('public/data/resultados-replicas.json')
 const PANEL = resolve('public/data/indicadores.json')
@@ -32,12 +34,12 @@ function main(): void {
     di('[check-replicas] NO COMPROBADO: no hay resultados-replicas.json, nada que comprobar')
     return
   }
-  const snap = validarReplicas(JSON.parse(readFileSync(REPLICAS, 'utf8')))
+  const snap = validarReplicas(leerJson(REPLICAS))
   if (snap.items.length === 0) {
     di('[check-replicas] NO COMPROBADO: el fichero no trae ninguna réplica, nada que comprobar')
     return
   }
-  const { vivas, huerfanas } = cotejarReplicas(snap, JSON.parse(readFileSync(PANEL, 'utf8')))
+  const { vivas, huerfanas } = cotejarReplicas(snap, leerJson(PANEL))
   di(
     `[check-replicas] ${snap.items.length} réplica(s): ${vivas.length} con su resultado, ` +
       `${huerfanas.length} sin resultado`,
@@ -52,8 +54,8 @@ function main(): void {
   }
   for (const r of huerfanas) {
     process.stderr.write(
-      `  ✗ ${r.servicioId} / ${r.resultadoId} (${r.from}): ese resultado ya no está en el ` +
-        'panel y la réplica no se ve en ninguna página\n',
+      `  ✗ ${r.servicioId} / ${r.resultadoId} (${r.from}): ese resultado o su servicio ya no está ` +
+        'en el panel y la réplica no se ve en ninguna página\n',
     )
   }
   if (huerfanas.length > 0) process.exit(1)

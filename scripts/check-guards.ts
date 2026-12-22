@@ -139,8 +139,6 @@ interface GuardRow {
 const MANUAL_ONLY: Record<string, string> = {
   'check:contract-drift':
     'necesita un modelo y CI no lo tiene — en un cron nocturno informaría de una salud que nunca midió',
-  'check:resultados-replicas':
-    'aún no hay ninguna réplica que comprobar: se enchufa a la nocturna con la primera, y entonces esta fila se va',
 }
 
 /**
@@ -591,6 +589,27 @@ export const INJECTIONS: Array<{
       i.numerador.valor *= 10
       return JSON.stringify(d, null, 2) + '\n'
     },
+  },
+  {
+    guard: 'check:resultados-replicas',
+    // Mientras nadie haya replicado el fichero no existe, y el arnés dice que no
+    // la ha probado; la prueba tests/resultado-replica-cli.test.ts sí la ejecuta.
+    file: 'public/data/resultados-replicas.json',
+    describe: 'una réplica cuyo resultado ya no está en el panel',
+    corrupt: (s) => {
+      const d = JSON.parse(s)
+      d.items = [
+        {
+          servicioId: 'servicio-inyectado',
+          resultadoId: 'resultado-inyectado',
+          from: 'ayuntamiento',
+          quote: 'Réplica inyectada por check:guards: no la escribió nadie.',
+          receivedAt: '2026-01-01',
+        },
+      ]
+      return JSON.stringify(d, null, 2) + '\n'
+    },
+    espera: /1 sin resultado/,
   },
   {
     guard: 'check:eficiencia-findings',

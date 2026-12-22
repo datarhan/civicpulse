@@ -8,7 +8,7 @@
  *
  * Qué identifica a un resultado: su `id` («agua-nitrato-red-principal»), que el
  * código escribe a mano y no cambia de una noche a otra. Si alguien lo cambia, o
- * el resultado deja de publicarse, la réplica se queda sin cifra a la que
+ * el resultado o su servicio dejan de publicarse, la réplica se queda sin cifra a la que
  * contestar: la página no la pinta y `check:resultados-replicas` sale 1.
  *
  * Reglas encodadas:
@@ -38,6 +38,7 @@ import {
   RESPONDENTES,
   type Respondente,
 } from './eficiencia-finding'
+import { hoyEnMadrid } from './rendimiento-plenos'
 import { CAMPOS_PROHIBIDOS as PROHIBIDOS_RESULTADO } from './resultados'
 
 export const VERSION_REPLICAS = 1
@@ -55,9 +56,9 @@ export interface ReplicaResultado {
   /** El día en que llegó la réplica, AAAA-MM-DD. */
   receivedAt: string
   /**
-   * El periodo de la cifra publicada cuando entró la réplica («2025», «fase
-   * 2025»). El resultado avanza de periodo solo; sin esto, una respuesta a la
-   * cifra de un año se leería como respuesta a la del siguiente.
+   * El periodo de la cifra que la institución contestó. Lo dice quien publica la
+   * réplica y no se deduce del panel: entre que llega y se publica, la cifra
+   * puede haber avanzado de periodo, y la réplica quedaría puesta a otra.
    */
   periodo?: string
 }
@@ -171,6 +172,7 @@ interface ResultadoDelPanel {
   id: string
   servicioRelacionado: string | null
   periodo: string
+  serie?: { anio: number }[]
 }
 
 /**
@@ -200,6 +202,7 @@ export interface PeticionReplica {
   quote: string
   sourceUrl?: string
   receivedAt: string
+  periodo?: string
 }
 
 /** Una petición que no se publica. `codigo` 2: mal escrita; 1: no hay a qué contestar. */
@@ -222,7 +225,7 @@ export function incorporarReplica(
   peticion: PeticionReplica,
   ahora: Date,
 ): { snapshot: ReplicasSnapshot; replica: ReplicaResultado; sustituida: ReplicaResultado | null } {
-  const { servicioId, resultadoId, from, sourceUrl, receivedAt } = peticion
+  const { servicioId, resultadoId, from, sourceUrl, receivedAt, periodo } = peticion
   const quote = peticion.quote.trim()
   if (!esRespondente(from)) {
     throw new ReplicaRechazada(
@@ -243,7 +246,7 @@ export function incorporarReplica(
   if (!esDia(receivedAt)) {
     throw new ReplicaRechazada(2, `«${receivedAt}» no es una fecha AAAA-MM-DD`)
   }
-  if (receivedAt > ahora.toISOString().slice(0, 10)) {
+  if (receivedAt > hoyEnMadrid(ahora)) {
     throw new ReplicaRechazada(2, `la fecha de recepción ${receivedAt} es futura`)
   }
 
@@ -264,6 +267,16 @@ export function incorporarReplica(
         : `«${resultadoId}» no es un resultado de «${servicioId}». Tiene: ${suyos.map((r) => r.id).join(', ')}`,
     )
   }
+  const periodos = [
+    ...new Set([...(resultado.serie ?? []).map((p) => String(p.anio)), resultado.periodo]),
+  ].sort()
+  if (!periodo || !periodos.includes(periodo)) {
+    throw new ReplicaRechazada(
+      2,
+      `${periodo ? `«${periodo}» no es un periodo de «${resultadoId}»` : 'falta el periodo de la cifra que se contesta'}: ` +
+        `--periodo admite ${periodos.join(', ')}`,
+    )
+  }
 
   const replica: ReplicaResultado = {
     servicioId,
@@ -272,7 +285,7 @@ export function incorporarReplica(
     quote,
     ...(sourceUrl !== undefined ? { sourceUrl } : {}),
     receivedAt,
-    periodo: resultado.periodo,
+    periodo,
   }
   const anteriores = previo?.items ?? []
   const snapshot = validarReplicas({
@@ -295,13 +308,17 @@ export function cotejarReplicas(
   snap: ReplicasSnapshot,
   panel: unknown,
 ): { vivas: ReplicaViva[]; huerfanas: ReplicaResultado[] } {
-  const { resultados } = leerPanel(panel)
+  const { servicios, resultados } = leerPanel(panel)
   const vivas: ReplicaViva[] = []
   const huerfanas: ReplicaResultado[] = []
   for (const replica of snap.items) {
-    const r = resultados.find(
-      (x) => x.id === replica.resultadoId && x.servicioRelacionado === replica.servicioId,
-    )
+    // Con el servicio fuera del panel, el resultado sigue en el fichero pero no
+    // hay fila ni ficha donde pintarlo.
+    const r =
+      servicios.includes(replica.servicioId) &&
+      resultados.find(
+        (x) => x.id === replica.resultadoId && x.servicioRelacionado === replica.servicioId,
+      )
     if (!r) huerfanas.push(replica)
     else
       vivas.push({

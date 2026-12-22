@@ -13,9 +13,10 @@ const LOADING_STATE = Object.freeze({ loading: true, error: null, data: null })
  *
  * @param {string} path
  * @param {any} [fallback]
+ * @param {{ htmlEsAusente?: boolean }} [opciones]  see `ensureSnapshot`
  * @returns {{ loading: boolean, error: Error|null, data: any }}
  */
-export function useSnapshot(path, fallback = null) {
+export function useSnapshot(path, fallback = null, { htmlEsAusente = false } = {}) {
   const fallbackRef = useRef(fallback)
   fallbackRef.current = fallback
   const subscribe = useCallback((cb) => subscribeSnapshot(path, cb), [path])
@@ -24,8 +25,8 @@ export function useSnapshot(path, fallback = null) {
   useEffect(() => {
     // Once per mount: starts the first load, and retries when the cached
     // entry is an error (ensureSnapshot refetches on 'error' status).
-    ensureSnapshot(path)
-  }, [path])
+    ensureSnapshot(path, { htmlEsAusente })
+  }, [path, htmlEsAusente])
   return useMemo(() => {
     if (!entry || entry.status === 'loading') return LOADING_STATE
     if (entry.status === 'ready') return { loading: false, error: null, data: entry.data }

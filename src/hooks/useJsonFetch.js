@@ -18,8 +18,9 @@ import { useSnapshot } from './useSnapshot'
  *
  * @param {string} path  absolute public path, e.g. '/data/padron.json'
  * @param {any} [fallback]  value to resolve to on a 404 (default: null → 404 errors)
+ * @param {{ htmlEsAusente?: boolean }} [opciones]  for a snapshot that may not exist: see `ensureSnapshot`
  * @returns {{ loading: boolean, error: Error|null, data: any }}
  */
-export function useJsonFetch(path, fallback = null) {
-  return useSnapshot(path, fallback)
+export function useJsonFetch(path, fallback = null, opciones = undefined) {
+  return useSnapshot(path, fallback, opciones)
 }

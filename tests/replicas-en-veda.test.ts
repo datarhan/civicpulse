@@ -91,7 +91,14 @@ const TABLA: Record<string, Caso> = {
   'resultado-reply': {
     escribe: 'resultados-replicas.json',
     lee: ['indicadores.json'],
-    argv: [RESULTADO.servicioRelacionado, RESULTADO.id, RESPONDENTES[0], CITA],
+    argv: [
+      RESULTADO.servicioRelacionado,
+      RESULTADO.id,
+      RESPONDENTES[0],
+      CITA,
+      '--periodo',
+      RESULTADO.periodo,
+    ],
   },
 }
 

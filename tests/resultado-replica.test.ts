@@ -24,9 +24,14 @@ const PANEL = {
   indicadores: [{ id: 'svc-agua' }, { id: 'svc-biblio' }, { id: 'svc-calles' }],
   resultados: {
     items: [
-      { id: 'nitrato', servicioRelacionado: 'svc-agua', periodo: '2025' },
-      { id: 'prestatarios', servicioRelacionado: 'svc-biblio', periodo: '2024' },
-      { id: 'visitas', servicioRelacionado: 'svc-biblio', periodo: '2024' },
+      {
+        id: 'nitrato',
+        servicioRelacionado: 'svc-agua',
+        periodo: '2025',
+        serie: [{ anio: 2023 }, { anio: 2025 }],
+      },
+      { id: 'prestatarios', servicioRelacionado: 'svc-biblio', periodo: '2024', serie: [] },
+      { id: 'visitas', servicioRelacionado: 'svc-biblio', periodo: '2024', serie: [] },
     ],
   },
 }
@@ -131,6 +136,7 @@ describe('incorporarReplica', () => {
     from: RESPONDENTES[0],
     quote: CITA,
     receivedAt: '2027-01-10',
+    periodo: '2025',
     ...extra,
   })
   const codigoDe = (f: () => unknown) => {
@@ -143,10 +149,33 @@ describe('incorporarReplica', () => {
     return null
   }
 
-  it('sin fichero previo crea el snapshot, y congela el periodo de la cifra', () => {
+  it('sin fichero previo crea el snapshot, con el periodo que contesta', () => {
     const { snapshot, sustituida } = incorporarReplica(null, PANEL, peticion(), AHORA)
     expect(sustituida).toBeNull()
     expect(snapshot).toEqual(snap([item({ periodo: '2025' })]))
+  })
+
+  it('el periodo es el que contestó la institución, no el de hoy en el panel', () => {
+    const { replica } = incorporarReplica(null, PANEL, peticion({ periodo: '2023' }), AHORA)
+    expect(replica.periodo).toBe('2023')
+  })
+
+  it('sin periodo, o con uno que el resultado no tiene, se niega y dice los que hay', () => {
+    for (const periodo of [undefined, '', '2024']) {
+      const r = codigoDe(() => incorporarReplica(null, PANEL, peticion({ periodo }), AHORA))
+      expect(r?.codigo).toBe(2)
+      expect(r?.mensaje).toContain('--periodo')
+      expect(r?.mensaje).toContain('2023, 2025')
+    }
+  })
+
+  it('«hoy» es el día de aquí, no el de UTC', () => {
+    // Las 23:30 UTC del 10 de enero ya son el 11 en Madrid.
+    const noche = new Date('2027-01-10T23:30:00.000Z')
+    const recibida = (receivedAt: string) => () =>
+      incorporarReplica(null, PANEL, peticion({ receivedAt }), noche)
+    expect(recibida('2027-01-11')).not.toThrow()
+    expect(codigoDe(recibida('2027-01-12'))?.mensaje).toMatch(/futur/)
   })
 
   it('una nueva sustituye a la del mismo resultado y deja las demás', () => {
@@ -213,6 +242,13 @@ describe('cotejarReplicas', () => {
       ['visitas', '2024', true],
     ])
     expect(huerfanas.map((h) => h.resultadoId)).toEqual(['retirado', 'prestatarios'])
+  })
+
+  it('un resultado cuyo servicio ya no está en el panel tampoco se pinta: es huérfana', () => {
+    const panel = { ...PANEL, indicadores: PANEL.indicadores.filter((i) => i.id !== 'svc-agua') }
+    const { vivas, huerfanas } = cotejarReplicas(validarReplicas(snap()), panel)
+    expect(vivas).toEqual([])
+    expect(huerfanas).toHaveLength(1)
   })
 
   it('sin panel legible no hay cotejo: lanza', () => {

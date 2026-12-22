@@ -154,6 +154,34 @@ describe('sin réplicas que enseñar', () => {
   })
 })
 
+describe('el fichero que falta se pide una vez por sesión', () => {
+  const fila2 = () =>
+    render(
+      <LocaleProvider>
+        <CuestaConsigueResponde data={IND} competencias={null} porClave={new Map()} nombresOn />
+      </LocaleProvider>,
+    )
+  const veces = (pedidas) => pedidas.mock.calls.filter(([u]) => String(u) === RUTA).length
+
+  it.each([
+    ['con un 404', () => new Response('no', { status: 404 }), 1],
+    // El alojamiento sirve la página del sitio para una ruta que no existe.
+    ['con el HTML del sitio', () => new Response('<!doctype html>', { status: 200 }), 1],
+    // Una avería no es «no hay fichero»: al volver se intenta otra vez.
+    ['pero un 500 se reintenta', () => new Response('no', { status: 500 }), 2],
+  ])('%s', async (_que, respuesta, esperadas) => {
+    const pedidas = vi.fn(async () => respuesta())
+    globalThis.fetch = pedidas
+    const una = fila2()
+    await pidioReplicas(pedidas)
+    await reposo()
+    una.unmount()
+    fila2()
+    await reposo()
+    expect(veces(pedidas)).toBe(esperadas)
+  })
+})
+
 describe('los rótulos, en los dos idiomas', () => {
   it('en valenciano se traduce el marco y nunca la cita', async () => {
     localStorage.setItem('cp:lang', 'ca')

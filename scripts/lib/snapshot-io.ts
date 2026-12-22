@@ -44,3 +44,12 @@ export function writeJsonFile(path: string, data: unknown): void {
 export function rewriteJsonIfPresent(path: string, data: unknown): void {
   if (existsSync(path)) writeJsonFile(path, data)
 }
+
+/** Lee un JSON. Si no se deja leer, el error dice qué fichero es. */
+export function leerJson(ruta: string): unknown {
+  try {
+    return JSON.parse(readFileSync(ruta, 'utf8'))
+  } catch (err) {
+    throw new Error(`no se pudo leer el JSON de ${ruta}: ${(err as Error).message}`)
+  }
+}

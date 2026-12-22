@@ -12,6 +12,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
+import { INJECTIONS } from '../scripts/check-guards'
 import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { clasificarGuarda } from '../src/scraper/health-monitor'
 import { validarReplicas } from '../src/scraper/resultado-replica'
@@ -25,11 +26,19 @@ import { TSX_DIRECTO } from './setup/tsx-directo'
 const PANEL = readFileSync(resolve('public/data/indicadores.json'), 'utf8')
 const RESULTADO = (
   JSON.parse(PANEL) as {
-    resultados: { items: { id: string; servicioRelacionado: string; periodo: string }[] }
+    resultados: {
+      items: {
+        id: string
+        servicioRelacionado: string
+        periodo: string
+        serie: { anio: number }[]
+      }[]
+    }
   }
 ).resultados.items[0]
 const CITA = 'La cifra de este periodo no recoge todavía la última actuación.'
 const ORDEN = [RESULTADO.servicioRelacionado, RESULTADO.id, RESPONDENTES[0], CITA]
+const PERIODO = ['--periodo', RESULTADO.periodo]
 const T = 60_000
 
 const temporales: string[] = []
@@ -63,7 +72,17 @@ describe('resultado-reply', () => {
     'crea el fichero, dice lo que escribió y la siguiente sustituye',
     () => {
       const d = carpeta()
-      const uno = replica(d, ...ORDEN, 'https://ejemplo.test/nota', '--recibida', '2026-12-01')
+      const antiguo = String(RESULTADO.serie[0].anio)
+      expect(antiguo).not.toBe(RESULTADO.periodo)
+      const uno = replica(
+        d,
+        ...ORDEN,
+        'https://ejemplo.test/nota',
+        '--recibida',
+        '2026-12-01',
+        '--periodo',
+        antiguo,
+      )
       expect(uno.salida).toContain(RESULTADO.id)
       expect(uno.salida).toContain(CITA)
       expect(uno.salida).toContain('2026-12-01')
@@ -76,12 +95,12 @@ describe('resultado-reply', () => {
           quote: CITA,
           sourceUrl: 'https://ejemplo.test/nota',
           receivedAt: '2026-12-01',
-          periodo: RESULTADO.periodo,
+          periodo: antiguo,
         },
       ])
 
       const otra = `${CITA} Segunda versión.`
-      const dos = replica(d, ...ORDEN.slice(0, 3), otra)
+      const dos = replica(d, ...ORDEN.slice(0, 3), otra, ...PERIODO)
       expect(dos.codigo).toBe(0)
       expect(dos.salida).toContain('sustituye')
       const items = leer(d).items
@@ -100,7 +119,9 @@ describe('resultado-reply', () => {
     ['con una cita sin comillas', [...ORDEN.slice(0, 3), ...CITA.split(' ')], 2, /comillas/],
     ['con una opción desconocida', [...ORDEN, '--dry-run'], 2, /--dry-run/],
     ['con un respondente de fuera', [ORDEN[0], ORDEN[1], 'alcaldia', CITA], 2, /instituciones/],
-    ['con un enlace que no lo es', [...ORDEN, 'nota.pdf'], 2, /http/],
+    ['con un enlace que no lo es', [...ORDEN, 'nota.pdf', ...PERIODO], 2, /http/],
+    ['sin --periodo', ORDEN, 2, new RegExp(`--periodo.*${RESULTADO.periodo}`)],
+    ['con un periodo que no tiene', [...ORDEN, '--periodo', '1999'], 2, /1999/],
     ['con un servicio que no existe', ['no-existe', ...ORDEN.slice(1)], 1, /no-existe/],
     ['con un resultado que no existe', [ORDEN[0], 'no-existe', ...ORDEN.slice(2)], 1, /no-existe/],
   ])(
@@ -124,6 +145,19 @@ describe('resultado-reply', () => {
       expect(r.codigo).toBe(1)
       expect(r.salida).toContain('items[0]')
       expect(readFileSync(fichero(d), 'utf8')).toBe(roto)
+    },
+    T,
+  )
+
+  it.each(['indicadores.json', 'resultados-replicas.json'])(
+    'con %s roto, dice cuál es y no escribe',
+    (roto) => {
+      const d = carpeta({ 'indicadores.json': PANEL, [roto]: '{ roto' })
+      const r = replica(d, ...ORDEN, ...PERIODO)
+      expect(r.codigo).toBe(1)
+      expect(r.salida).toContain(roto)
+      expect(r.salida).toContain('JSON')
+      expect(existsSync(fichero(d))).toBe(roto === 'resultados-replicas.json')
     },
     T,
   )
@@ -211,7 +245,7 @@ describe('check:resultados-replicas', () => {
     [
       'un JSON roto',
       () => carpeta({ 'indicadores.json': PANEL, 'resultados-replicas.json': '{' }),
-      /JSON/,
+      /resultados-replicas\.json.*JSON/,
     ],
   ])(
     '%s sale 1',
@@ -222,6 +256,28 @@ describe('check:resultados-replicas', () => {
     },
     T,
   )
+
+  it(
+    'la inyección de check:guards la hace saltar, y sin ella estaba en verde',
+    () => {
+      const inj = INJECTIONS.find((i) => i.guard === 'check:resultados-replicas')!
+      const d = con([item()])
+      expect(comprueba(d).codigo).toBe(0)
+      const ruta = join(d, inj.file)
+      writeFileSync(ruta, inj.corrupt(readFileSync(ruta, 'utf8')))
+      const { codigo, salida } = comprueba(d)
+      expect(codigo).toBe(1)
+      expect(salida).toContain('1 sin resultado')
+    },
+    T,
+  )
+
+  it('corre en la nocturna y en el parte de salud', () => {
+    for (const f of ['scripts/scrape-all.sh', 'scripts/monitor-health.ts'])
+      expect(readFileSync(resolve(f), 'utf8'), f).toMatch(
+        /^\s*(if ! npm run |')check:resultados-replicas/m,
+      )
+  })
 
   it(
     'una opción desconocida se rechaza',

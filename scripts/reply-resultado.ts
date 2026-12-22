@@ -2,8 +2,11 @@
 /**
  * Derecho de réplica sobre un resultado de /eficiencia («Consigue»).
  *
- *   npm run resultado-reply -- <servicioId> <resultadoId> <respondente> "<cita literal>" [url]
+ *   npm run resultado-reply -- <servicioId> <resultadoId> <respondente> "<cita literal>" [url] --periodo <p>
  *   … --recibida AAAA-MM-DD   # el día en que llegó; sin ella, hoy
+ *
+ * `--periodo` es el de la cifra que la institución contestó, no el que el panel
+ * enseñe hoy: es obligatorio, y sin él la orden dice los que hay.
  *
  * Los dos ids son los de `indicadores.json`: el del servicio está en la dirección
  * de su ficha, y con uno que no existe la orden dice los que hay. `respondente` es
@@ -13,16 +16,18 @@
  * del mismo resultado; el historial de git conserva todas. Las reglas, y por qué
  * vive en un fichero aparte, en src/scraper/resultado-replica.ts.
  */
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { hoyEnMadrid } from '../src/scraper/rendimiento-plenos'
 import {
   MINIMO_CITA,
   ReplicaRechazada,
   incorporarReplica,
   validarReplicas,
 } from '../src/scraper/resultado-replica'
+import { leerJson } from './lib/snapshot-io'
 import { pararReplicaEnVeda } from './lib/veda'
 
 const REPLICAS = resolve('public/data/resultados-replicas.json')
@@ -34,15 +39,19 @@ function fail(msg: string, code = 1): never {
 }
 
 function main(): void {
-  rechazarOpcionesDesconocidas('resultado-reply', { conValor: ['--recibida'] })
+  rechazarOpcionesDesconocidas('resultado-reply', { conValor: ['--periodo', '--recibida'] })
   const argv = process.argv.slice(2)
-  const ix = argv.indexOf('--recibida')
-  const recibida = ix < 0 ? undefined : argv.splice(ix, 2)[1]
+  const saca = (nombre: string): string | undefined => {
+    const i = argv.indexOf(nombre)
+    return i < 0 ? undefined : argv.splice(i, 2)[1]
+  }
+  const recibida = saca('--recibida')
+  const periodo = saca('--periodo')
   const [servicioId, resultadoId, from, quote, sourceUrl, ...sobra] = argv
   if (!servicioId || !resultadoId || !from || !quote) {
     fail(
       `uso: resultado-reply <servicioId> <resultadoId> <${RESPONDENTES.join('|')}> ` +
-        `"<cita literal ≥${MINIMO_CITA}>" [url] [--recibida AAAA-MM-DD]`,
+        `"<cita literal ≥${MINIMO_CITA}>" [url] --periodo <p> [--recibida AAAA-MM-DD]`,
       2,
     )
   }
@@ -52,19 +61,18 @@ function main(): void {
   if (!existsSync(PANEL)) fail(`falta ${PANEL}`)
 
   const ahora = new Date()
-  const previo = existsSync(REPLICAS)
-    ? validarReplicas(JSON.parse(readFileSync(REPLICAS, 'utf8')))
-    : null
+  const previo = existsSync(REPLICAS) ? validarReplicas(leerJson(REPLICAS)) : null
   const { snapshot, replica, sustituida } = incorporarReplica(
     previo,
-    JSON.parse(readFileSync(PANEL, 'utf8')),
+    leerJson(PANEL),
     {
       servicioId,
       resultadoId,
       from,
       quote,
       sourceUrl: sourceUrl || undefined,
-      receivedAt: recibida ?? ahora.toISOString().slice(0, 10),
+      receivedAt: recibida ?? hoyEnMadrid(ahora),
+      periodo,
     },
     ahora,
   )

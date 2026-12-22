@@ -419,6 +419,7 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
       contexto: 'El cambio aparece en la fase 2025.',
       fuente: { atribucion: 'Fuente', nombre: 'fuente', url: 'https://example.org' },
     }
+    installFetchMock({})
     const texto = render(<Resultado resultado={r} />).container.textContent
     expect(texto).toContain('22,0 %')
     expect(texto).toContain('16 de 129 zonas verdes')

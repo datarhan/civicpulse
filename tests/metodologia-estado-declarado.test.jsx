@@ -16,6 +16,7 @@ import { cleanup, render } from '@testing-library/react'
 import Metodologia from '../src/pages/Metodologia'
 import { CATALOGUE } from '../src/i18n'
 import { CAUSAL } from '../src/scraper/resultados'
+import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
 
 const realFetch = globalThis.fetch
 let pagina
@@ -54,6 +55,21 @@ describe('/metodologia#estado-declarado', () => {
       'un mantenedor publica su réplica íntegra, con sus propias palabras, junto a la cifra que contesta',
     )
     expect(t).toContain('sus réplicas son institucionales')
+  })
+
+  it('promete la réplica a quien la orden admite, y a nadie más', () => {
+    // Un nombre por valor del enum: uno nuevo sin su nombre rompe la prueba.
+    const NOMBRE = {
+      ayuntamiento: 'el Ayuntamiento',
+      intervencion: 'su Intervención',
+      concesionario: 'una concesionaria',
+      ministerio: 'un ministerio',
+    }
+    expect(Object.keys(NOMBRE).sort()).toEqual([...RESPONDENTES].sort())
+    const frase = texto(pagina.querySelector('#estado-declarado')).match(
+      /Si ([^.]*) contesta a un resultado/,
+    )?.[1]
+    expect(frase?.split(/, | o /)).toEqual(RESPONDENTES.map((r) => NOMBRE[r]))
   })
 
   it('no habla de inspecciones ni copia ninguna cifra', () => {
