@@ -82,13 +82,17 @@ interface SerieIne {
   Data?: { Anyo?: number; Valor?: number }[]
 }
 
-/** Población por municipio (nombre normalizado → año → habitantes). */
+/**
+ * Población por municipio desde 2019, el primer año de la serie. Se pide por fecha
+ * y no «los últimos N»: con N fijo, el año más viejo se queda sin tasa al publicarse
+ * uno nuevo. Clave: nombre normalizado → año → habitantes.
+ */
 async function poblaciones(refetch: boolean): Promise<Map<string, Record<number, number>>> {
   const entradas: { nombre: string; valor: Record<number, number> }[] = []
   for (const tabla of TABLAS_POBLACION) {
     const texto = await traer(
-      `https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/${tabla}?nult=8`,
-      join(CACHE, `dpop-${tabla}.json`),
+      `https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/${tabla}?date=20190101:`,
+      join(CACHE, `dpop-${tabla}-desde2019.json`),
       refetch,
     )
     const series = JSON.parse(texto) as SerieIne[]

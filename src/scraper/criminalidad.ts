@@ -62,13 +62,22 @@ function numero(celda: string | undefined): number | null {
  * El año de cada columna, leído de la cabecera («Enero-diciembre 2021»). Las de
  * variación no casan. El guion se repite en algún fichero («enero--diciembre
  * 2023»), y exigir «diciembre» deja fuera los periodos que no son un año entero.
+ * Si la línea trae algún año y además un rótulo que no se entiende, lanza: una
+ * columna que se cae en silencio es un año que falta sin que nadie lo sepa.
  */
 function aniosDeCabecera(linea: string): Map<number, number> {
   const out = new Map<number, number>()
+  const sinEntender: string[] = []
   linea.split('\t').forEach((celda, i) => {
-    const m = /^enero-+diciembre\s+(\d{4})$/i.exec(celda.trim())
+    const rotulo = celda.trim()
+    const m = /^enero-+diciembre\s+(\d{4})$/i.exec(rotulo)
     if (m) out.set(i, Number(m[1]))
+    else if (rotulo && !/^variaci[oó]n\b/i.test(rotulo)) sinEntender.push(rotulo)
   })
+  if (out.size && sinEntender.length)
+    throw new Error(
+      `[criminalidad] columna sin entender en la cabecera: ${sinEntender.join(' · ')}`,
+    )
   return out
 }
 
@@ -185,24 +194,31 @@ export function clavesNombre(nombre: string): string[] {
 }
 
 /**
- * Índice por nombre con esas claves. El nombre entero manda siempre; una mitad
- * que comparten dos entradas no casa con ninguna. No es teórico: las tablas del
- * INE traen la provincia «Alicante/Alacant» junto a la ciudad «Alacant/Alicante»,
- * y elegir daría a la ciudad los habitantes de la provincia. Más vale un
- * municipio de menos, que el snapshot cuenta, que una tasa ajena.
+ * Índice por nombre con esas claves. El nombre entero manda sobre las mitades;
+ * una mitad que comparten dos entradas no casa con ninguna, y dos entradas con
+ * las mismas mitades en otro orden no casan ni por el nombre entero. No es
+ * teórico: el INE trae la provincia «Alicante/Alacant» junto a la ciudad
+ * «Alacant/Alicante», y el portal llama a la ciudad como el INE a la provincia.
+ * Más vale un municipio de menos, que el snapshot cuenta, que una tasa ajena.
  */
 export function indicePorNombre<T>(entradas: { nombre: string; valor: T }[]): Map<string, T> {
   const enteros = new Map<string, T>()
   const mitades = new Map<string, T | null>()
+  const porMitades = new Map<string, string[]>()
   for (const { nombre, valor } of entradas) {
     const entero = normalizaNombre(nombre)
     if (enteros.has(entero)) throw new Error(`[criminalidad] «${nombre}» está dos veces`)
     enteros.set(entero, valor)
+    const juntas = clavesNombre(nombre).slice(1).sort().join('|')
+    if (juntas) porMitades.set(juntas, [...(porMitades.get(juntas) ?? []), entero])
     for (const clave of clavesNombre(nombre)) {
       if (clave !== entero) mitades.set(clave, mitades.has(clave) ? null : valor)
     }
   }
   const out = new Map(enteros)
+  for (const repetidas of porMitades.values()) {
+    if (repetidas.length > 1) for (const clave of repetidas) out.delete(clave)
+  }
   for (const [clave, valor] of mitades) {
     if (valor !== null && !out.has(clave)) out.set(clave, valor)
   }

@@ -106,6 +106,8 @@ describe('scraper/criminalidad', () => {
     const sinCabecera = f22.replace(/Enero-diciembre \d{4}/g, 'Periodo')
     expect(() => parseBalanceMunicipal(sinCabecera, { anioActual: 2022 })).toThrow(/cabecera/)
     expect(() => parseBalanceMunicipal(f24, { anioActual: 2025 })).toThrow(/2025/)
+    const unaDistinta = f22.replace('Enero-diciembre 2019', 'Enero - diciembre 2019')
+    expect(() => parseBalanceMunicipal(unaDistinta, { anioActual: 2022 })).toThrow(/sin entender/)
   })
 
   it('un nombre doble casa aunque la otra fuente lo escriba al revés o a medias', () => {
@@ -131,7 +133,9 @@ describe('scraper/criminalidad', () => {
       { nombre: 'Montcada/Moncada', valor: 'moncada' },
     ])
     expect(indice.get('alacant')).toBeUndefined()
-    expect(indice.get('alacantalicante')).toBe('ciudad')
+    // El portal llama «Alicante/Alacant» a la ciudad: el nombre entero tampoco vale.
+    expect(indice.get('alicantealacant')).toBeUndefined()
+    expect(indice.get('alacantalicante')).toBeUndefined()
     expect(indice.get('valencia')).toBe('ciudad')
     expect(indice.get('moncada')).toBe('moncada')
   })
