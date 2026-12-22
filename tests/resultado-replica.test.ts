@@ -47,6 +47,7 @@ const item = (extra: Record<string, unknown> = {}) => ({
   from: RESPONDENTES[0],
   quote: CITA,
   receivedAt: '2027-01-10',
+  periodo: '2025',
   ...extra,
 })
 const snap = (items: unknown[] = [item()], extra: Record<string, unknown> = {}) => ({
@@ -79,7 +80,7 @@ describe('validarReplicas', () => {
 
   it('los campos opcionales, si faltan, no aparecen', () => {
     expect(Object.keys(validarReplicas(snap()).items[0]).sort()).toEqual(
-      ['from', 'quote', 'receivedAt', 'resultadoId', 'servicioId'].sort(),
+      ['from', 'periodo', 'quote', 'receivedAt', 'resultadoId', 'servicioId'].sort(),
     )
   })
 
@@ -122,6 +123,7 @@ describe('validarReplicas', () => {
     ['sin fecha', snap([sin(item(), 'receivedAt')]), /receivedAt/],
     ['fecha con hora', snap([item({ receivedAt: '2027-01-10T10:00:00Z' })]), /receivedAt/],
     ['un día que no existe', snap([item({ receivedAt: '2027-02-30' })]), /receivedAt/],
+    ['sin periodo', snap([sin(item(), 'periodo')]), /periodo.*obligatorio/],
     ['periodo vacío', snap([item({ periodo: '' })]), /periodo/],
     ['dos réplicas al mismo resultado', snap([item(), item({ from: RESPONDENTES[1] })]), /repetid/],
   ])('rechaza %s', (_que, raw, motivo) => {

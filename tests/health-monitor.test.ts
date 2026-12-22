@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import {
   evaluateHealth,
@@ -485,17 +486,18 @@ describe('lo que todavía no existe no es un salto', () => {
     expect(MARCAS_SIN_COMPROBAR.some((m) => MARCA_NADA_TODAVIA.includes(m))).toBe(false)
   })
 
-  it('no avisa nunca, y el parte lo enseña como nota', () => {
+  it('no avisa nunca: sale en el resumen del día y no en un parte con avisos', () => {
     const o = obs({ nadaTodavia: [nota] })
     expect(evaluateHealth(o)).toEqual([])
     expect(resumenIntegridad(o)).toBe('sin fallos · nada que mirar todavía: check:x')
     expect(lineaSinAvisos(o.sinComprobar)).toContain('✓')
 
     const avisos = evaluateHealth(obs({ integrity: [{ check: 'check:json', message: 'roto' }] }))
-    const texto = formatAlerts(avisos, [], [nota])
-    expect(texto).toContain(salida)
-    expect(texto).not.toMatch(/sin comprobar/i)
-    expect(texto).toContain('1 aviso(s)')
+    expect(avisos).toHaveLength(1)
+    // La orden no le pasa las notas al parte.
+    expect(readFileSync('scripts/monitor-health.ts', 'utf8')).toContain(
+      'formatAlerts(alerts, observations.sinComprobar)}',
+    )
   })
 })
 

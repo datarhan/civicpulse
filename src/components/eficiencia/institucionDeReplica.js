@@ -13,7 +13,10 @@ import { MINISTERIOS } from '../../scraper/ministerios'
  */
 export function institucionDeReplica(t, { from, ministerio }) {
   return (
-    (from === 'ministerio' && ministerio && MINISTERIOS[ministerio]) ||
+    (from === 'ministerio' &&
+      ministerio &&
+      Object.hasOwn(MINISTERIOS, ministerio) &&
+      MINISTERIOS[ministerio]) ||
     t(`eficiencia.replica.de.${from}`)
   )
 }

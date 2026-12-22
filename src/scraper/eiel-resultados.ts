@@ -531,7 +531,8 @@ function exigirEsquemaActual({ tablas }: EielSnapshot): void {
   const falta = (clave: string, campo: string): never => {
     throw new Error(
       `[eiel] tablas.${clave} viene sin «${campo}»: eiel.json es de un esquema anterior. ` +
-        'Hay que quitarlo y volver a hacer el avance (npm run scrape:eiel)',
+        'Hay que volver a hacer el avance (npm run scrape:eiel) y, leído, confirmarlo ' +
+        '(npm run scrape:eiel -- --confirmar), que lo escribe entero. No hay que borrarlo',
     )
   }
   for (const clave of ['viario', 'alumbrado'] as const) {

@@ -253,6 +253,7 @@ describe('check:resultados-replicas', () => {
     from: RESPONDENTES[0],
     quote: CITA,
     receivedAt: '2026-12-01',
+    periodo: RESULTADO.periodo,
     ...extra,
   })
 

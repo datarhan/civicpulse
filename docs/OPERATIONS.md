@@ -183,7 +183,7 @@ GitHub account could publish a text under a group's name. Before applying
 `publicar`, confirm the reply comes from who it claims (the group's or
 institution's email). `tests/ingesta-aprobacion.test.js` holds the rule.
 
-**What was approved is what publishes.** The five reply ingests read the issue
+**What was approved is what publishes.** The reply ingests read the issue
 through `scripts/ingesta-replica.ts`: the body as it was when `publicar` was
 applied, never a re-fetch. It refuses, and says why in the issue, when the body
 was edited after the label (or that cannot be established), when it holds
@@ -894,7 +894,8 @@ integrity alert, even when the output also says SALTADO; **clean**, exit 0;
 **«sin comprobar»**, exit 0 with the guard saying in its own words that it
 measured nothing, or nothing of one part: «SALTADO» or «NO COMPROBADO»; or
 **«nada todavía»**, exit 0 with «SIN RÉPLICAS TODAVÍA», when what it guards has
-never existed. That last one is a plain note, with no streak and no warning, and
+never existed. That last one is a plain note in the day's summary
+(`monitor:health --explain`), never in an alert, with no streak, and
 only `check:resultados-replicas` prints it, after asking git that the file is not
 a lost one: tracked or in the history but absent from disk is red. Until
 2026-10-06 the digest knew only the first two. `runCheck` read any exit 0 as

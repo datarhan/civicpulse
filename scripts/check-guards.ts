@@ -605,6 +605,7 @@ export const INJECTIONS: Array<{
           from: 'ayuntamiento',
           quote: 'Réplica inyectada por check:guards: no la escribió nadie.',
           receivedAt: '2026-01-01',
+          periodo: '2025',
         },
       ]
       return JSON.stringify(d, null, 2) + '\n'

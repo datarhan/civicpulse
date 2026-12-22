@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { cleanup, render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 
-import { LocaleProvider } from '../src/i18n'
+import { CATALOGUE, LocaleProvider } from '../src/i18n'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
 import { fmtDateLong } from '../src/lib/formatters'
 import { indexarCompetencias } from '../src/hooks/useCompetencias'
@@ -302,4 +302,11 @@ describe('en valenciano no queda nada nuestro en castellano', () => {
   it('en veda tampoco se nombra a nadie en valenciano', async () => {
     expect((await ESTADOS['en veda']('ca')).textContent).not.toContain(DATOS.nombre)
   })
+})
+
+it('en valenciano, a una persona no se la «nomena»: se da su nombre', () => {
+  const suyas = Object.entries(CATALOGUE.ca).filter(([k]) => k.startsWith('eficiencia.ccr.'))
+  expect(suyas.length).toBeGreaterThan(20)
+  for (const [k, v] of suyas) expect(v, k).not.toMatch(/\bnomen/i)
+  expect(CATALOGUE.ca['eficiencia.ccr.responde.antes']).toContain('no donem el nom de ningú')
 })

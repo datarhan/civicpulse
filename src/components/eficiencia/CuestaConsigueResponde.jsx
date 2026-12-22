@@ -368,7 +368,7 @@ function Consigue({ servicioId, resultado, t, mandatoDesde }) {
       {/* La frase no-causal, en el cuerpo: sin ella, un coste que sube al lado
           de un resultado que sube se lee como causa. */}
       {r.comoSeLee && <p className="cp-ccr-salvedad">{r.comoSeLee}</p>}
-      <ReplicaResultado servicioId={servicioId} resultadoId={r.id} />
+      <ReplicaResultado servicioId={servicioId} resultadoId={r.id} plegable />
     </>
   )
 }

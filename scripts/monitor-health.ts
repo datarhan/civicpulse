@@ -606,7 +606,7 @@ async function main() {
   // El renglón de rendimiento viaja al final del parte, pero fuera de la huella:
   // los días sin hallazgo cambian cada día, y meterlo reenviaría a diario un
   // parte que no ha cambiado (paso 0.3).
-  const text = `${formatAlerts(alerts, observations.sinComprobar, observations.nadaTodavia)}\n\n<i>${escaparHtml(rendimiento)}</i>`
+  const text = `${formatAlerts(alerts, observations.sinComprobar)}\n\n<i>${escaparHtml(rendimiento)}</i>`
   process.stdout.write(`\n${text.replace(/<[^>]+>/g, '')}\n\n`)
 
   if (dryRun) {

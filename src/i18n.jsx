@@ -139,6 +139,8 @@ export const CATALOGUE = {
     'eficiencia.replica.recibida': 'Recibida el {fecha}',
     'eficiencia.replica.periodo': 'Cifra contestada: {periodo}',
     'eficiencia.replica.fuente': 'Fuente de la réplica',
+    'eficiencia.replica.entera': 'Leer la réplica entera',
+    'eficiencia.replica.plegar': 'Plegar la réplica',
     'eficiencia.replica.de.ayuntamiento': 'Ayuntamiento',
     'eficiencia.replica.de.intervencion': 'Intervención municipal',
     'eficiencia.replica.de.concesionario': 'Empresa concesionaria',
@@ -4162,6 +4164,8 @@ export const CATALOGUE = {
     'eficiencia.replica.recibida': 'Rebuda el {fecha}',
     'eficiencia.replica.periodo': 'Xifra contestada: {periodo}',
     'eficiencia.replica.fuente': 'Font de la rèplica',
+    'eficiencia.replica.entera': 'Llegir la rèplica sencera',
+    'eficiencia.replica.plegar': 'Plegar la rèplica',
     'eficiencia.replica.de.ayuntamiento': 'Ajuntament',
     'eficiencia.replica.de.intervencion': 'Intervenció municipal',
     'eficiencia.replica.de.concesionario': 'Empresa concessionària',
@@ -4224,7 +4228,7 @@ export const CATALOGUE = {
     'eficiencia.ccr.responde.loreg': 'Els noms no es publiquen durant el període electoral.',
     'eficiencia.ccr.responde.sinAsignar': 'Cap delegació esmenta este servei.',
     'eficiencia.ccr.responde.antes':
-      'Abans del {desde}, quan va començar este mandat, no nomenem ningú: encara no hem incorporat el decret de delegació del mandat anterior.',
+      'Abans del {desde}, quan va començar este mandat, no donem el nom de ningú: encara no hem incorporat el decret de delegació del mandat anterior.',
     'eficiencia.ccr.responde.promesas': 'El que va prometre el govern municipal',
     'eficiencia.ccr.responde.sinPromesa': 'No consta cap promesa sobre este servei a /promesas.',
     'eficiencia.intro':

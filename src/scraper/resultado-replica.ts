@@ -64,7 +64,7 @@ export interface ReplicaResultado {
    * réplica y no se deduce del panel: entre que llega y se publica, la cifra
    * puede haber avanzado de periodo, y la réplica quedaría puesta a otra.
    */
-  periodo?: string
+  periodo: string
 }
 
 export interface ReplicasSnapshot {
@@ -143,7 +143,7 @@ function validarReplica(raw: unknown, i: number): ReplicaResultado {
   )
   exige(sourceUrl === undefined || esEnlace(sourceUrl), `${donde}.sourceUrl debe ser http(s)`)
   exige(esDia(receivedAt), `${donde}.receivedAt debe ser un día, AAAA-MM-DD`)
-  exige(periodo === undefined || esTexto(periodo), `${donde}.periodo no puede ir vacío`)
+  exige(esTexto(periodo), `${donde}.periodo es obligatorio: el de la cifra que se contesta`)
   return {
     servicioId,
     resultadoId,
@@ -152,7 +152,7 @@ function validarReplica(raw: unknown, i: number): ReplicaResultado {
     quote,
     ...(esEnlace(sourceUrl) ? { sourceUrl } : {}),
     receivedAt,
-    ...(esTexto(periodo) ? { periodo } : {}),
+    periodo,
   }
 }
 
@@ -358,7 +358,7 @@ export function cotejarReplicas(
       vivas.push({
         replica,
         periodoActual: r.periodo,
-        otroPeriodo: replica.periodo !== undefined && replica.periodo !== r.periodo,
+        otroPeriodo: replica.periodo !== r.periodo,
       })
   }
   return { vivas, huerfanas }

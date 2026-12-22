@@ -468,7 +468,6 @@ export function tocaEnviar(
 export function formatAlerts(
   alerts: readonly Alert[],
   sinComprobar: Observations['sinComprobar'] = [],
-  nadaTodavia: NonNullable<Observations['nadaTodavia']> = [],
 ): string {
   if (alerts.length === 0) return ''
   const crit = alerts.filter((a) => a.severity === 'critical')
@@ -490,10 +489,6 @@ export function formatAlerts(
         `${RACHA_SIN_COMPROBAR_DIAS} días seguidos`,
     )
     for (const s of pendientes) lines.push(`· ${s.check} — ${s.motivo}`)
-  }
-  if (nadaTodavia.length > 0) {
-    lines.push('')
-    for (const s of nadaTodavia) lines.push(`${s.check} — ${s.motivo}`)
   }
   return lines.join('\n')
 }

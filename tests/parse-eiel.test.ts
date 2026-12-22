@@ -830,6 +830,8 @@ describe('resultadosEiel', () => {
     const viejo = JSON.parse(JSON.stringify(SNAP)) as EielSnapshot
     delete (viejo.tablas.zonasVerdes.ultimo.filas[0] as { nombreUnico?: boolean }).nombreUnico
     expect(() => resultadosEiel(viejo)).toThrow(/zonasVerdes.*esquema anterior/)
+    // El avance y su confirmación lo reescriben: nadie tiene que borrarlo a mano.
+    expect(() => resultadosEiel(viejo)).toThrow(/scrape:eiel -- --confirmar.*No hay que borrarlo/)
   })
 
   it('sin atribución ni licencia, el validador no deja publicar', () => {

@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { render, waitFor } from '@testing-library/react'
+import { fireEvent, render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 
 import { CATALOGUE, LOCALES, LocaleProvider } from '../src/i18n'
 import { fmtDateLong } from '../src/lib/formatters'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
 import { CuestaConsigueResponde } from '../src/components/eficiencia/CuestaConsigueResponde'
+import { institucionDeReplica } from '../src/components/eficiencia/institucionDeReplica'
 import ServicioDetalle from '../src/pages/ServicioDetalle'
 import { CLAVES_MINISTERIO, MINISTERIOS, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { validarReplicas } from '../src/scraper/resultado-replica'
@@ -30,6 +31,7 @@ const a = (r, extra = {}) => ({
   from: RESPONDENTES[0],
   quote: CITA,
   receivedAt: '2026-12-10',
+  periodo: r.periodo,
   ...extra,
 })
 const conReplicas = (...items) =>
@@ -87,11 +89,10 @@ describe('la réplica en la fila de /eficiencia', () => {
     expect(b.querySelector('a').getAttribute('href')).toBe(url)
   })
 
-  it('sin enlace ni periodo, no pinta ni uno ni otro', async () => {
+  it('sin enlace, no pinta ninguno', async () => {
     const { container } = fila(conReplicas(a(AGUA)))
     await esperaBloques(container, 1)
     expect(bloques(container)[0].querySelector('a')).toBeNull()
-    expect(bloques(container)[0].textContent).not.toContain('Cifra contestada')
   })
 
   it('la de un resultado que ya no existe no se pinta en ninguna fila', async () => {
@@ -104,6 +105,53 @@ describe('la réplica en la fila de /eficiencia', () => {
       ),
     )
     await esperaBloques(container, 1)
+  })
+})
+
+describe('una réplica larga', () => {
+  // happy-dom no maqueta: la altura se simula. Que se corte de verdad, en el navegador.
+  const mide = (alto) => {
+    vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(alto)
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(100)
+  }
+  const boton = (c) => bloques(c)[0].querySelector('button')
+
+  it.each(LOCALES)('en la fila se pliega, y un botón la abre donde está (%s)', async (l) => {
+    localStorage.setItem('cp:lang', l)
+    mide(400)
+    const { container } = fila(conReplicas(a(AGUA)))
+    await waitFor(() => expect(boton(container)).not.toBeNull())
+    const cita = bloques(container)[0].querySelector('blockquote')
+    expect(cita.dataset.plegada).toBe('')
+    // Plegada, el texto sigue entero en la página.
+    expect(cita.textContent).toBe(`«${CITA}»`)
+    expect(boton(container).textContent).toBe(CATALOGUE[l]['eficiencia.replica.entera'])
+    expect(boton(container).getAttribute('aria-expanded')).toBe('false')
+    expect(boton(container).getAttribute('aria-controls')).toBe(cita.id)
+
+    fireEvent.click(boton(container))
+    expect(cita.dataset.plegada).toBeUndefined()
+    expect(boton(container).getAttribute('aria-expanded')).toBe('true')
+    expect(boton(container).textContent).toBe(CATALOGUE[l]['eficiencia.replica.plegar'])
+    fireEvent.click(boton(container))
+    expect(cita.dataset.plegada).toBe('')
+  })
+
+  it('si cabe, no hay botón', async () => {
+    mide(100)
+    const { container } = fila(conReplicas(a(AGUA)))
+    await esperaBloques(container, 1)
+    await reposo()
+    expect(boton(container)).toBeNull()
+  })
+
+  it('en la ficha del servicio va entera, sin botón', async () => {
+    mide(400)
+    const { container } = ficha(AGUA.servicioRelacionado, conReplicas(a(AGUA)))
+    await esperaBloques(container, 1)
+    await reposo()
+    expect(boton(container)).toBeNull()
+    expect(bloques(container)[0].querySelector('blockquote').dataset.plegada).toBeUndefined()
   })
 })
 
@@ -209,6 +257,14 @@ describe('los rótulos, en los dos idiomas', () => {
       expect(bloques(container)[0].textContent).toContain(`${rotulo} · ${MINISTERIOS[clave]}«`)
       unmount()
     }
+  })
+
+  it('una clave que no es de la lista no se busca en lo que hereda todo objeto', () => {
+    const t = (k) => CATALOGUE.es[k]
+    for (const ministerio of ['toString', 'constructor', 'defensa'])
+      expect(institucionDeReplica(t, { from: 'ministerio', ministerio })).toBe(
+        CATALOGUE.es['eficiencia.replica.de.ministerio'],
+      )
   })
 
   it('cada respondente del enum tiene nombre en cada idioma', () => {

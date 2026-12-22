@@ -2194,6 +2194,44 @@ body.cp-kiosk .cp-live-container {
   color: var(--civic);
 }
 
+/* La réplica a un resultado (components/eficiencia/ReplicaResultado.jsx).
+   `pre-wrap`: los párrafos de la respuesta son suyos y se conservan. */
+.cp-replica-cita {
+  margin: 4px 0 0;
+  font-size: var(--fs-aux);
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Impresa va entera: en el papel no hay botón que la abra. */
+@media screen {
+  .cp-replica-cita[data-plegada] {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 8;
+    line-clamp: 8;
+    overflow: hidden;
+  }
+}
+.cp-replica-boton {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--civic);
+  font: inherit;
+  font-size: var(--fs-aux);
+  font-weight: 600;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media print {
+  .cp-replica-boton {
+    display: none;
+  }
+}
+
 /* /presupuesto — lámina 5b: del crédito inicial a lo ejecutado.
 
    Las rejillas van aquí y no en el `style` del JSX por la razón de siempre en
