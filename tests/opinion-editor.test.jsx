@@ -299,6 +299,28 @@ describe('lo que lee el vecino', () => {
     expect(pinta(conNombre(), false).textContent).toBe('')
   })
 
+  it('una opinión retirada deja su fecha y su motivo en la página, también sin otras', () => {
+    const conRetirada = (nombresOn) =>
+      render(
+        <LocaleProvider>
+          <OpinionEditor
+            opiniones={{
+              items: [],
+              retiradas: [{ id: 'x', fecha: '2026-12-22', motivo: 'Motivo de prueba publicado.' }],
+            }}
+            panel="coste-efectivo"
+            nombresOn={nombresOn}
+            data={IND}
+          />
+        </LocaleProvider>,
+      ).container
+    const texto = conRetirada(true).textContent
+    expect(texto).toMatch(/Opinión retirada el 22 de diciembre de 2026/)
+    expect(texto).toContain('Motivo de prueba publicado.')
+    // El motivo es texto libre y puede nombrar a alguien: en la ventana LOREG, no.
+    expect(conRetirada(false).textContent).toBe('')
+  })
+
   it('el registro de correcciones cuenta en castellano, no con un plural de máquina', () => {
     // Decía «Corregida 1 vez/veces» bajo la opinión de la policía (26-10-2026).
     const una = {

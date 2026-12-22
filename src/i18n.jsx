@@ -95,6 +95,7 @@ export const CATALOGUE = {
     'opinion.correcciones': 'Corregida {n} veces · ver qué cambió',
     'opinion.correcciones.una': 'Corregida una vez · ver qué cambió',
     'opinion.antes': 'Antes decía:',
+    'opinion.retirada': 'Opinión retirada el {fecha} · ver por qué',
     'opinion.replicaVia': 'Derecho de réplica:',
     'opinion.avisoLegal': 'aviso legal',
     // El recuadro de arriba de /aviso-legal (plan de las dos lecturas, 4a.9):
@@ -4070,6 +4071,7 @@ export const CATALOGUE = {
     'opinion.correcciones': 'Corregida {n} vegades · vore què va canviar',
     'opinion.correcciones.una': 'Corregida una vegada · vore què va canviar',
     'opinion.antes': 'Abans deia:',
+    'opinion.retirada': 'Opinió retirada el {fecha} · vore per què',
     'opinion.replicaVia': 'Dret de rèplica:',
     'opinion.avisoLegal': 'avís legal',
     'avisoLegal.enBreve.titulo': 'En breu',
