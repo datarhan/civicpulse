@@ -11,11 +11,13 @@ import {
 // Rebanadas reales de los ficheros Jaxi del Portal Estadístico de Criminalidad
 // (balance T4 = año natural completo), una por cada era del esquema:
 //   2024 — las filas de municipio llevan código INE («46214 Riba-roja de Túria»)
+//   2022 — el único con TRES años en cabecera (2019, 2021, 2022).
 //   2021 — sólo nombre («-Municipio de Riba-roja de Túria»), árbol de
 //          categorías distinto y SIN el desglose convencional/ciber.
 // Cabecera y filas verbatim; una comunidad autónoma entera (Andalucía) dentro
 // para que el filtrado municipal tenga algo que filtrar.
 const f24 = readFileSync(join(__dirname, 'fixtures', 'crimen_municipal_2024T4_slice.csv'), 'utf8')
+const f22 = readFileSync(join(__dirname, 'fixtures', 'crimen_municipal_2022T4_slice.csv'), 'utf8')
 const f21 = readFileSync(join(__dirname, 'fixtures', 'crimen_municipal_2021T4_slice.csv'), 'utf8')
 
 describe('scraper/criminalidad', () => {
@@ -80,5 +82,27 @@ describe('scraper/criminalidad', () => {
     const rr = filas24.find((m) => m.ine === '46214')!
     expect(Number.isInteger(rr.totales[2024])).toBe(true)
     expect(rr.totales[2024]).toBeGreaterThan(1000)
+  })
+
+  it('cada cifra va al año que dice su cabecera, no a su posición', () => {
+    // El balance de 2022 compara con 2019 y con 2021. Leído por posición, el
+    // 1.243 de 2019 se publicó como 2021 hasta el 22-12-2026.
+    const rr = parseBalanceMunicipal(f22, { anioActual: 2022 }).find((m) =>
+      /Riba-roja/.test(m.nombre),
+    )!
+    expect(rr.totales).toEqual({ 2019: 1243, 2021: 1141, 2022: 1365 })
+  })
+
+  it('dos balances que traen el mismo año coinciden en él', () => {
+    const f22rr = parseBalanceMunicipal(f22, { anioActual: 2022 })
+    const de21 = filas21.find((m) => /Riba-roja/.test(m.nombre))!.totales[2021]
+    const de22 = f22rr.find((m) => /Riba-roja/.test(m.nombre))!.totales[2021]
+    expect(de22).toBe(de21)
+  })
+
+  it('sin años en la cabecera, o sin el año pedido, no adivina: falla', () => {
+    const sinCabecera = f22.replace(/Enero-diciembre \d{4}/g, 'Periodo')
+    expect(() => parseBalanceMunicipal(sinCabecera, { anioActual: 2022 })).toThrow(/cabecera/)
+    expect(() => parseBalanceMunicipal(f24, { anioActual: 2025 })).toThrow(/2025/)
   })
 })
