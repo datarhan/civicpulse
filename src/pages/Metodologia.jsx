@@ -3674,8 +3674,9 @@ function ContratoEditorial() {
           ponemos nosotros, serie trimestral desde 2018, y una comparación respaldada por una fuente
           que aplica la misma norma a todos. Riba-roja reporta por trimestres, como corresponde a
           los municipios fuera del modelo de cesión; sus columnas mensuales vienen vacías y se dejan
-          vacías. Superar el plazo no es una sanción automática: obliga a la entidad a publicar un
-          plan de tesorería.
+          vacías. Superar el plazo no es una sanción automática: obliga a la entidad a detallar en
+          su plan de tesorería cuánto dedicará cada mes a pagar a proveedores y con qué medidas
+          volverá al plazo (Ley Orgánica 2/2012, art. 13.6).
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El gasto por habitante es una entrada, no una nota.</strong> El presupuesto de

@@ -2,7 +2,7 @@
 /**
  * Corregir una ficha ya publicada de /eficiencia, dejando constancia.
  *
- *   npm run correct-indicador -- <findingId> --field titulo|cuerpo|medicion \
+ *   npm run correct-indicador -- <findingId> --field titulo|cuerpo|caveat.<n>|cita.<n> \
  *     --new "<texto>" --reason "<motivo ≥20>" --editor "<nombre>"
  *   npm run correct-indicador -- <findingId> --field medicion --refrescar \
  *     --reason "…" --editor "…"
@@ -19,6 +19,10 @@
  * leer el panel vivo y congela el valor de ahora, dejando en el registro cuál
  * era antes.
  *
+ * `caveat.<n>` y `cita.<n>` corrigen una salvedad o un enlace por su posición,
+ * contando desde 0. El enlace se escribe como `<etiqueta> · <https://…>`, y con
+ * la primera posición libre se añade uno que faltaba.
+ *
  * Lo que NO hace `--refrescar`: tocar el texto. Si la cifra cambió lo bastante
  * como para que el titular deje de ser cierto, eso es una corrección de
  * `titulo` —o una retirada—, y decidirlo es de quien firma.
@@ -34,12 +38,18 @@ import {
   validateEficienciaFindingsSnapshot,
   cotejarMedicion,
   lineaDeMedicion,
+  lineaDeCita,
+  leerLineaDeCita,
+  CAMPO_CORREGIBLE,
+  type CampoCorregible,
 } from '../src/scraper/eficiencia-finding'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 
 const PUBLICADOS = resolve('public/data/eficiencia-findings.json')
 const PANEL = resolve('public/data/indicadores.json')
 const argv = process.argv.slice(2)
+/** Lo que la bitácora dice que había donde no había enlace. */
+const ENLACE_AUSENTE = '(no había enlace)'
 const VALUE_FLAGS = new Set(['--field', '--new', '--reason', '--editor'])
 
 const flag = (f: string) => {
@@ -78,13 +88,13 @@ function main(): void {
 
   if (!findingId || !field || !reason || !editor) {
     fail(
-      'usage: correct-indicador <findingId> --field titulo|cuerpo|medicion ' +
+      'usage: correct-indicador <findingId> --field titulo|cuerpo|medicion|caveat.N|cita.N ' +
         '(--new "<texto>" | --refrescar) --reason "<motivo ≥20>" --editor "<nombre>"',
       2,
     )
   }
-  if (!['titulo', 'cuerpo', 'medicion'].includes(field)) {
-    fail(`--field debe ser titulo, cuerpo o medicion (recibido «${field}»)`, 2)
+  if (!CAMPO_CORREGIBLE.test(field)) {
+    fail(`--field debe ser titulo, cuerpo, medicion, caveat.N o cita.N (recibido «${field}»)`, 2)
   }
   if (reason.length < 20) fail('--reason debe explicar la corrección (≥20 caracteres)', 2)
   // Antes de leer nada: el hueco no firma una corrección publicada. Sólo el
@@ -163,6 +173,30 @@ function main(): void {
       `[correct-indicador] el texto NO se ha tocado. Si el titular deja de ser cierto con ` +
         `${corregido}, corrígelo aparte o retira la ficha.\n`,
     )
+  } else if (field.startsWith('caveat.')) {
+    const n = Number(field.slice('caveat.'.length))
+    if (n >= ficha!.caveats.length) {
+      fail(
+        `la ficha tiene ${ficha!.caveats.length} salvedad(es), contando desde 0: no hay ${field}`,
+      )
+    }
+    original = ficha!.caveats[n]
+    corregido = nuevo!.trim()
+    if (original === corregido) fail('el texto nuevo es idéntico al publicado — no hay corrección')
+    ficha!.caveats[n] = corregido
+  } else if (field.startsWith('cita.')) {
+    const n = Number(field.slice('cita.'.length))
+    if (n > ficha!.citas.length) {
+      fail(
+        `la ficha tiene ${ficha!.citas.length} enlace(s), contando desde 0: ${field} dejaría un hueco`,
+      )
+    }
+    const cita = leerLineaDeCita(nuevo!)
+    if (!cita) fail('un enlace se escribe «<etiqueta> · <https://…>»', 2)
+    original = n < ficha!.citas.length ? lineaDeCita(ficha!.citas[n]) : ENLACE_AUSENTE
+    corregido = lineaDeCita(cita!)
+    if (original === corregido) fail('el enlace nuevo es idéntico al publicado — no hay corrección')
+    ficha!.citas[n] = cita!
   } else {
     const key = field as 'titulo' | 'cuerpo'
     original = ficha![key]
@@ -174,7 +208,7 @@ function main(): void {
   ficha!.corrections = [
     ...(ficha!.corrections ?? []),
     {
-      field: field as 'titulo' | 'cuerpo' | 'medicion',
+      field: field as CampoCorregible,
       original,
       corrected: corregido,
       reason,

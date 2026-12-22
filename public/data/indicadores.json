@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T17:13:08.651Z",
+  "generatedAt": "2026-12-22T19:40:03.025Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2024,
   "source": {
@@ -8450,7 +8450,7 @@
       "referencia": {
         "valor": 30,
         "etiqueta": "30 días, plazo legal",
-        "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-15446"
+        "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-21830#a4"
       },
       "serie": [
         {
@@ -8601,7 +8601,7 @@
       },
       "caveats": [
         "Riba-roja reporta por trimestres, no por meses: es lo que corresponde a los municipios fuera del modelo de cesión.",
-        "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a publicar un plan de tesorería."
+        "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a detallar en su plan de tesorería cuánto dedicará cada mes a pagar a proveedores y con qué medidas volverá al plazo (Ley Orgánica 2/2012, art. 13.6)."
       ],
       "citas": [
         {
