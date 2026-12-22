@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "generatedAt": "2026-12-22T19:41:37.320Z",
+  "generatedAt": "2026-10-19T20:13:52.687Z",
   "legalNotice": "Cada ficha parte de cifras oficiales publicadas por el Ministerio de Hacienda en cumplimiento del artículo 116 ter de la LRSAL y del Real Decreto 1040/2017. Describe un servicio municipal, nunca a una persona. El ayuntamiento, la intervención, el concesionario o el ministerio pueden ejercer derecho de réplica literal y su respuesta se publica junto a la ficha.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new?template=eficiencia-finding-response.yml",
   "methodologyUrl": "/metodologia#eficiencia",
@@ -10,8 +10,8 @@
       "candidatoId": "cand-periodo-medio-pago-v1-2026-08-12",
       "indicadorId": "periodo-medio-pago",
       "familia": "municipal",
-      "titulo": "El plazo de pago a proveedores acumula trece trimestres seguidos por encima del límite legal, hasta septiembre de 2026",
-      "cuerpo": "El Ministerio de Hacienda sitúa el periodo medio de pago a proveedores del Ayuntamiento de Riba-roja de Túria en 53,01 días en el tercer trimestre de 2026, frente a los 30 días de la normativa sobre morosidad. Es el decimotercer trimestre consecutivo por encima de ese plazo, desde el tercero de 2023. De los treinta y cuatro trimestres publicados entre el segundo de 2018 y el tercero de 2026, once quedaron dentro del límite.\n\nLa comparación sale de los datos que publica el propio ministerio, calculados con la misma metodología para todos: en ese trimestre hay 6.343 municipios que, como Riba-roja, informan por trimestres. La mediana está en 12,12 días y tres de cada cuatro pagan en 23,51 días o menos, es decir, dentro del plazo. Riba-roja queda en el percentil 93: unos 93 de cada 100 pagan en su mismo plazo o antes.\n\nLa cifra ha bajado desde el máximo de 104,73 días del segundo trimestre de 2024 hasta los 53,01 del tercero de 2026, en torno a la mitad, y eso forma parte del hallazgo tanto como lo anterior. La bajada no ha sido continua: de los 61,23 días del último trimestre de 2024 volvió a subir hasta 77,89 en el segundo de 2025, y bajó en cada uno de los cinco trimestres siguientes, hasta el tercero de 2026.\n\nSuperar los 30 días no acarrea una sanción automática. La Ley Orgánica 2/2012, en su artículo 13.6, obliga a todas las administraciones a disponer de un plan de tesorería. A la que supera el plazo le exige, además, incluir en la siguiente actualización de ese plan cuánto dinero dedicará cada mes al pago a proveedores y con qué medidas volverá a cumplirlo. Este hallazgo no ha consultado el plan de tesorería del ayuntamiento y no dice nada sobre su contenido. Tampoco afirma ninguna causa ni atribuye la cifra a ningún cargo: describe lo que el ayuntamiento remite al ministerio y lo que el ministerio publica.",
+      "titulo": "El plazo de pago a proveedores lleva once trimestres seguidos por encima del límite legal",
+      "cuerpo": "El Ministerio de Hacienda sitúa el periodo medio de pago a proveedores del Ayuntamiento de Riba-roja de Túria en 62,68 días en el primer trimestre de 2026, frente a los 30 días que fija el Real Decreto 1040/2017. Es el undécimo trimestre consecutivo por encima de ese plazo: la serie no baja de 30 días desde el tercer trimestre de 2023, y de los treinta y dos trimestres publicados desde 2018 sólo once quedaron dentro del límite.\n\nLa comparación la hace el propio ministerio, que aplica la misma metodología a 6.013 municipios: la mediana está en 15,47 días y tres de cada cuatro ayuntamientos pagan en 27,14 días o menos, es decir, dentro del plazo. Riba-roja queda en el percentil 94.\n\nLa cifra viene bajando desde el máximo de 104,73 días del segundo trimestre de 2024, y eso forma parte del hallazgo tanto como lo anterior: son once trimestres seguidos fuera del plazo y, a la vez, una mejora sostenida que ha recortado el retraso casi a la mitad en dos años.\n\nSuperar los 30 días no acarrea una sanción automática. Lo que la norma establece es que la entidad debe publicar un plan de tesorería. Este hallazgo no afirma ninguna causa ni atribuye la cifra a ningún cargo: describe lo que el ayuntamiento remite al ministerio y lo que el ministerio publica.",
       "motivos": [
         "umbral-legal",
         "posicion-alta"
@@ -19,8 +19,8 @@
       "fiabilidad": "alta",
       "medicion": {
         "indicadorId": "periodo-medio-pago",
-        "periodo": "2026-T3",
-        "valor": 53.01,
+        "periodo": "2026-T1",
+        "valor": 62.68,
         "unidad": "días",
         "referencia": {
           "valor": 30,
@@ -28,9 +28,9 @@
         },
         "pares": {
           "conjunto": "municipios que publican PMP con la misma norma",
-          "n": 6343,
-          "percentil": 93,
-          "mediana": 12.12
+          "n": 6013,
+          "percentil": 94,
+          "mediana": 15.47
         },
         "fuentes": [
           "pmp:2026-T1:dias",
@@ -39,7 +39,7 @@
       },
       "caveats": [
         "Riba-roja reporta por trimestres, no por meses: es lo que corresponde a los municipios fuera del modelo de cesión.",
-        "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a detallar en su plan de tesorería cuánto dedicará cada mes a pagar a proveedores y con qué medidas volverá al plazo (Ley Orgánica 2/2012, art. 13.6)."
+        "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a publicar un plan de tesorería."
       ],
       "citas": [
         {
@@ -47,79 +47,14 @@
           "etiqueta": "Ministerio de Hacienda · series PMP"
         },
         {
-          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-15364",
-          "etiqueta": "Real Decreto 1040/2017: metodología del periodo medio de pago"
-        },
-        {
-          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-21830#a4",
-          "etiqueta": "Ley 3/2004, art. 4: plazo de 30 días"
-        },
-        {
-          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2012-5730#a13",
-          "etiqueta": "Ley Orgánica 2/2012, art. 13.6: plan de tesorería"
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-15446",
+          "etiqueta": "Norma: 30 días, plazo legal"
         }
       ],
       "curatorName": "civicpulse-curator",
       "publishedAt": "2026-08-12",
       "response": null,
-      "corrections": [
-        {
-          "field": "medicion",
-          "original": "62.68 días (2026-T1) · mediana de 6013: 15.47 · percentil 94",
-          "corrected": "53.01 días (2026-T3) · mediana de 6343: 12.12 · percentil 93",
-          "reason": "El ministerio ha publicado dos trimestres más: la medición pasa del primer al tercer trimestre de 2026.",
-          "editor": "Sergei Lutchenko",
-          "correctedAt": "2026-12-22"
-        },
-        {
-          "field": "titulo",
-          "original": "El plazo de pago a proveedores lleva once trimestres seguidos por encima del límite legal",
-          "corrected": "El plazo de pago a proveedores acumula trece trimestres seguidos por encima del límite legal, hasta septiembre de 2026",
-          "reason": "Con los dos trimestres publicados después son trece seguidos, no once, y el título dice ahora hasta cuándo cuenta.",
-          "editor": "Sergei Lutchenko",
-          "correctedAt": "2026-12-22"
-        },
-        {
-          "field": "cuerpo",
-          "original": "El Ministerio de Hacienda sitúa el periodo medio de pago a proveedores del Ayuntamiento de Riba-roja de Túria en 62,68 días en el primer trimestre de 2026, frente a los 30 días que fija el Real Decreto 1040/2017. Es el undécimo trimestre consecutivo por encima de ese plazo: la serie no baja de 30 días desde el tercer trimestre de 2023, y de los treinta y dos trimestres publicados desde 2018 sólo once quedaron dentro del límite.\n\nLa comparación la hace el propio ministerio, que aplica la misma metodología a 6.013 municipios: la mediana está en 15,47 días y tres de cada cuatro ayuntamientos pagan en 27,14 días o menos, es decir, dentro del plazo. Riba-roja queda en el percentil 94.\n\nLa cifra viene bajando desde el máximo de 104,73 días del segundo trimestre de 2024, y eso forma parte del hallazgo tanto como lo anterior: son once trimestres seguidos fuera del plazo y, a la vez, una mejora sostenida que ha recortado el retraso casi a la mitad en dos años.\n\nSuperar los 30 días no acarrea una sanción automática. Lo que la norma establece es que la entidad debe publicar un plan de tesorería. Este hallazgo no afirma ninguna causa ni atribuye la cifra a ningún cargo: describe lo que el ayuntamiento remite al ministerio y lo que el ministerio publica.",
-          "corrected": "El Ministerio de Hacienda sitúa el periodo medio de pago a proveedores del Ayuntamiento de Riba-roja de Túria en 53,01 días en el tercer trimestre de 2026, frente a los 30 días de la normativa sobre morosidad. Es el decimotercer trimestre consecutivo por encima de ese plazo, desde el tercero de 2023. De los treinta y cuatro trimestres publicados entre el segundo de 2018 y el tercero de 2026, once quedaron dentro del límite.\n\nLa comparación sale de los datos que publica el propio ministerio, calculados con la misma metodología para todos: en ese trimestre hay 6.343 municipios que, como Riba-roja, informan por trimestres. La mediana está en 12,12 días y tres de cada cuatro pagan en 23,51 días o menos, es decir, dentro del plazo. Riba-roja queda en el percentil 93: unos 93 de cada 100 pagan en su mismo plazo o antes.\n\nLa cifra ha bajado desde el máximo de 104,73 días del segundo trimestre de 2024 hasta los 53,01 del tercero de 2026, en torno a la mitad, y eso forma parte del hallazgo tanto como lo anterior. La bajada no ha sido continua: de los 61,23 días del último trimestre de 2024 volvió a subir hasta 77,89 en el segundo de 2025, y bajó en cada uno de los cinco trimestres siguientes, hasta el tercero de 2026.\n\nSuperar los 30 días no acarrea una sanción automática. La Ley Orgánica 2/2012, en su artículo 13.6, obliga a todas las administraciones a disponer de un plan de tesorería. A la que supera el plazo le exige, además, incluir en la siguiente actualización de ese plan cuánto dinero dedicará cada mes al pago a proveedores y con qué medidas volverá a cumplirlo. Este hallazgo no ha consultado el plan de tesorería del ayuntamiento y no dice nada sobre su contenido. Tampoco afirma ninguna causa ni atribuye la cifra a ningún cargo: describe lo que el ayuntamiento remite al ministerio y lo que el ministerio publica.",
-          "reason": "Las cifras pasan al tercer trimestre de 2026. Además, el texto decía que la mejora fue sostenida, y en la primera mitad de 2025 el plazo volvió a subir; que la comparación la hace el ministerio, cuando la mediana y el percentil los calculamos nosotros con sus datos; y que superar el plazo obliga a publicar un plan de tesorería, cuando la ley exige ese plan a todas las administraciones y, a la que supera el plazo, incluir en él importes y medidas.",
-          "editor": "Sergei Lutchenko",
-          "correctedAt": "2026-12-22"
-        },
-        {
-          "field": "caveat.1",
-          "original": "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a publicar un plan de tesorería.",
-          "corrected": "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a detallar en su plan de tesorería cuánto dedicará cada mes a pagar a proveedores y con qué medidas volverá al plazo (Ley Orgánica 2/2012, art. 13.6).",
-          "reason": "La ley no obliga a publicar un plan de tesorería por superar el plazo: ese plan es obligatorio siempre, y lo que añade son los importes y las medidas.",
-          "editor": "Sergei Lutchenko",
-          "correctedAt": "2026-12-22"
-        },
-        {
-          "field": "cita.1",
-          "original": "Norma: 30 días, plazo legal · https://www.boe.es/buscar/act.php?id=BOE-A-2017-15446",
-          "corrected": "Real Decreto 1040/2017: metodología del periodo medio de pago · https://www.boe.es/buscar/act.php?id=BOE-A-2017-15364",
-          "reason": "El enlace abría una convocatoria de plazas del Ayuntamiento de Navàs, no el decreto. Éste da la metodología, no el plazo.",
-          "editor": "Sergei Lutchenko",
-          "correctedAt": "2026-12-22"
-        },
-        {
-          "field": "cita.2",
-          "original": "(no había enlace)",
-          "corrected": "Ley 3/2004, art. 4: plazo de 30 días · https://www.boe.es/buscar/act.php?id=BOE-A-2004-21830#a4",
-          "reason": "Faltaba el enlace a la norma que fija el plazo de 30 días.",
-          "editor": "Sergei Lutchenko",
-          "correctedAt": "2026-12-22"
-        },
-        {
-          "field": "cita.3",
-          "original": "(no había enlace)",
-          "corrected": "Ley Orgánica 2/2012, art. 13.6: plan de tesorería · https://www.boe.es/buscar/act.php?id=BOE-A-2012-5730#a13",
-          "reason": "Faltaba el enlace a la norma que se cita sobre el plan de tesorería.",
-          "editor": "Sergei Lutchenko",
-          "correctedAt": "2026-12-22"
-        }
-      ]
+      "corrections": []
     },
     {
       "id": "ef-2026-08-12-denominadores-sin-remedir",
