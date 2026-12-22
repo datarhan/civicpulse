@@ -427,6 +427,12 @@ const ABIERTOS: Caso[] = [
     datos: ['eficiencia-findings.json'],
   },
   {
+    orden: 'resultado-reply',
+    script: 'reply-resultado.ts',
+    argv: ['un-servicio', 'un-resultado', RESPONDENTES[0], CITA],
+    datos: ['indicadores.json', 'resultados-replicas.json'],
+  },
+  {
     orden: 'repoint-finding-claims',
     script: 'repoint-finding-claims.ts',
     argv: ['un-hallazgo', '--apply'],

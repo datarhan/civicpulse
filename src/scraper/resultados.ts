@@ -26,7 +26,7 @@
  */
 
 /** Claves que delatan una fila copiada de la familia equivocada. */
-const CAMPOS_PROHIBIDOS = [
+export const CAMPOS_PROHIBIDOS = [
   'individualSpeaker',
   'speakerGroup',
   'quotes',

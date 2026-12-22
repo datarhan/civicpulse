@@ -250,6 +250,8 @@
     "video:decidir": "npx tsx scripts/decidir-video-pleno.ts",
     "check:derivados": "npx tsx scripts/check-derivados.ts",
     "indicador-reply": "npx tsx scripts/reply-indicador.ts",
+    "resultado-reply": "npx tsx scripts/reply-resultado.ts",
+    "check:resultados-replicas": "npx tsx scripts/check-resultados-replicas.ts",
     "render:og": "node scripts/render-og.mjs",
     "carry:attribution": "npx tsx scripts/carry-attribution.ts",
     "reunir:atribucion": "npx tsx scripts/reunir-atribucion.ts",

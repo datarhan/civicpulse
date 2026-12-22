@@ -1,0 +1,229 @@
+import { spawnSync } from 'node:child_process'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { afterEach, describe, expect, it } from 'vitest'
+
+import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { clasificarGuarda } from '../src/scraper/health-monitor'
+import { validarReplicas } from '../src/scraper/resultado-replica'
+import { TSX_DIRECTO } from './setup/tsx-directo'
+
+/**
+ * `resultado-reply` y `check:resultados-replicas`, lanzados de verdad sobre una
+ * carpeta temporal con una copia del panel PUBLICADO. Ninguna prueba toca el
+ * `public/data/` del repositorio.
+ */
+const PANEL = readFileSync(resolve('public/data/indicadores.json'), 'utf8')
+const RESULTADO = (
+  JSON.parse(PANEL) as {
+    resultados: { items: { id: string; servicioRelacionado: string; periodo: string }[] }
+  }
+).resultados.items[0]
+const CITA = 'La cifra de este periodo no recoge todavía la última actuación.'
+const ORDEN = [RESULTADO.servicioRelacionado, RESULTADO.id, RESPONDENTES[0], CITA]
+const T = 60_000
+
+const temporales: string[] = []
+afterEach(() => {
+  for (const d of temporales.splice(0)) rmSync(d, { recursive: true, force: true })
+})
+
+function carpeta(ficheros: Record<string, string> = { 'indicadores.json': PANEL }) {
+  const d = mkdtempSync(join(tmpdir(), 'resultado-replica-'))
+  temporales.push(d)
+  mkdirSync(join(d, 'public/data'), { recursive: true })
+  for (const [n, v] of Object.entries(ficheros)) writeFileSync(join(d, 'public/data', n), v)
+  return d
+}
+const fichero = (d: string) => join(d, 'public/data/resultados-replicas.json')
+const leer = (d: string) => validarReplicas(JSON.parse(readFileSync(fichero(d), 'utf8')))
+function lanza(guion: string, cwd: string, argv: string[] = []) {
+  const r = spawnSync(process.execPath, [...TSX_DIRECTO, resolve('scripts', guion), ...argv], {
+    cwd,
+    encoding: 'utf8',
+  })
+  return { codigo: r.status, salida: `${r.stdout}${r.stderr}` }
+}
+const replica = (d: string, ...argv: string[]) => lanza('reply-resultado.ts', d, argv)
+const comprueba = (d: string, ...argv: string[]) => lanza('check-resultados-replicas.ts', d, argv)
+
+describe('resultado-reply', () => {
+  it(
+    'crea el fichero, dice lo que escribió y la siguiente sustituye',
+    () => {
+      const d = carpeta()
+      const uno = replica(d, ...ORDEN, 'https://ejemplo.test/nota', '--recibida', '2026-12-01')
+      expect(uno.salida).toContain(RESULTADO.id)
+      expect(uno.salida).toContain(CITA)
+      expect(uno.salida).toContain('2026-12-01')
+      expect(uno.codigo).toBe(0)
+      expect(leer(d).items).toEqual([
+        {
+          servicioId: RESULTADO.servicioRelacionado,
+          resultadoId: RESULTADO.id,
+          from: RESPONDENTES[0],
+          quote: CITA,
+          sourceUrl: 'https://ejemplo.test/nota',
+          receivedAt: '2026-12-01',
+          periodo: RESULTADO.periodo,
+        },
+      ])
+
+      const otra = `${CITA} Segunda versión.`
+      const dos = replica(d, ...ORDEN.slice(0, 3), otra)
+      expect(dos.codigo).toBe(0)
+      expect(dos.salida).toContain('sustituye')
+      const items = leer(d).items
+      expect(items).toHaveLength(1)
+      expect(items[0].quote).toBe(otra)
+      // Sin --recibida es hoy, y la salida lo avisa.
+      expect(dos.salida).toContain('--recibida')
+      expect(comprueba(d).codigo).toBe(0)
+    },
+    T,
+  )
+
+  it.each([
+    ['sin argumentos', [], 2, /[Uu]so/],
+    ['sin cita', ORDEN.slice(0, 3), 2, /[Uu]so/],
+    ['con una cita sin comillas', [...ORDEN.slice(0, 3), ...CITA.split(' ')], 2, /comillas/],
+    ['con una opción desconocida', [...ORDEN, '--dry-run'], 2, /--dry-run/],
+    ['con un respondente de fuera', [ORDEN[0], ORDEN[1], 'alcaldia', CITA], 2, /instituciones/],
+    ['con un enlace que no lo es', [...ORDEN, 'nota.pdf'], 2, /http/],
+    ['con un servicio que no existe', ['no-existe', ...ORDEN.slice(1)], 1, /no-existe/],
+    ['con un resultado que no existe', [ORDEN[0], 'no-existe', ...ORDEN.slice(2)], 1, /no-existe/],
+  ])(
+    '%s no escribe nada',
+    (_que, argv, codigo, motivo) => {
+      const d = carpeta()
+      const r = replica(d, ...argv)
+      expect(r.salida).toMatch(motivo)
+      expect(r.codigo).toBe(codigo)
+      expect(readdirSync(join(d, 'public/data'))).toEqual(['indicadores.json'])
+    },
+    T,
+  )
+
+  it(
+    'con el fichero que ya había mal formado se niega y no lo pisa',
+    () => {
+      const roto = JSON.stringify({ schemaVersion: 1, updatedAt: '2026-12-01', items: [{}] })
+      const d = carpeta({ 'indicadores.json': PANEL, 'resultados-replicas.json': roto })
+      expect(replica(d, ...ORDEN).codigo).toBe(1)
+      expect(readFileSync(fichero(d), 'utf8')).toBe(roto)
+    },
+    T,
+  )
+
+  it(
+    'sin panel se niega',
+    () => {
+      const d = carpeta({})
+      const r = replica(d, ...ORDEN)
+      expect(r.codigo).toBe(1)
+      expect(r.salida).toContain('indicadores.json')
+      expect(existsSync(fichero(d))).toBe(false)
+    },
+    T,
+  )
+})
+
+describe('check:resultados-replicas', () => {
+  const con = (items: unknown[], panel = PANEL) =>
+    carpeta({
+      'indicadores.json': panel,
+      'resultados-replicas.json': JSON.stringify({
+        schemaVersion: 1,
+        updatedAt: '2026-12-01T00:00:00.000Z',
+        items,
+      }),
+    })
+  const item = (extra = {}) => ({
+    servicioId: RESULTADO.servicioRelacionado,
+    resultadoId: RESULTADO.id,
+    from: RESPONDENTES[0],
+    quote: CITA,
+    receivedAt: '2026-12-01',
+    ...extra,
+  })
+
+  it(
+    'sin fichero sale 0, lo dice, y el parte no lo cuenta como limpio',
+    () => {
+      const { codigo, salida } = comprueba(carpeta())
+      expect(codigo).toBe(0)
+      expect(salida).toContain('nada que comprobar')
+      expect(clasificarGuarda(codigo, salida).desenlace).toBe('sin-comprobar')
+    },
+    T,
+  )
+
+  it(
+    'con el fichero vacío de réplicas, igual',
+    () => {
+      const { codigo, salida } = comprueba(con([]))
+      expect(codigo).toBe(0)
+      expect(clasificarGuarda(codigo, salida).desenlace).toBe('sin-comprobar')
+    },
+    T,
+  )
+
+  it(
+    'una que casa y una huérfana se dicen por separado, y sale 1',
+    () => {
+      const { codigo, salida } = comprueba(con([item(), item({ resultadoId: 'ya-no-existe' })]))
+      expect(codigo).toBe(1)
+      expect(salida).toContain('1 con su resultado')
+      expect(salida).toContain('1 sin resultado')
+      expect(salida).toContain('ya-no-existe')
+    },
+    T,
+  )
+
+  it(
+    'todas casan: sale 0; con la cifra ya en otro periodo, lo avisa',
+    () => {
+      const { codigo, salida } = comprueba(con([item({ periodo: '1999' })]))
+      expect(codigo).toBe(0)
+      expect(clasificarGuarda(codigo, salida).desenlace).toBe('limpia')
+      expect(salida).toContain('1999')
+      expect(salida).toContain(RESULTADO.periodo)
+    },
+    T,
+  )
+
+  it.each([
+    ['un fichero que no valida', () => con([item({ from: 'alcaldia' })]), /from/],
+    ['un panel sin resultados que cotejar', () => con([item()], '{}'), /no pude leer/],
+    [
+      'un JSON roto',
+      () => carpeta({ 'indicadores.json': PANEL, 'resultados-replicas.json': '{' }),
+      /JSON/,
+    ],
+  ])(
+    '%s sale 1',
+    (_que, monta, motivo) => {
+      const { codigo, salida } = comprueba(monta())
+      expect(codigo).toBe(1)
+      expect(salida).toMatch(motivo)
+    },
+    T,
+  )
+
+  it(
+    'una opción desconocida se rechaza',
+    () => {
+      expect(comprueba(carpeta(), '--jsn').codigo).toBe(2)
+    },
+    T,
+  )
+})

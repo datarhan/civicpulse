@@ -139,6 +139,8 @@ interface GuardRow {
 const MANUAL_ONLY: Record<string, string> = {
   'check:contract-drift':
     'necesita un modelo y CI no lo tiene — en un cron nocturno informaría de una salud que nunca midió',
+  'check:resultados-replicas':
+    'aún no hay ninguna réplica que comprobar: se enchufa a la nocturna con la primera, y entonces esta fila se va',
 }
 
 /**

@@ -156,7 +156,7 @@ function must(cond: unknown, msg: string): asserts cond {
  * servicios; si alguien necesita atribuir una cifra a quien la decidió, ése es
  * otro hallazgo y va por el flujo de plenos, con su cita literal detrás.
  */
-const CAMPOS_PROHIBIDOS = [
+export const CAMPOS_PROHIBIDOS = [
   'individualSpeaker',
   'speakerGroup',
   'quotes',
