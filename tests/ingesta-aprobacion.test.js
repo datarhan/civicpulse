@@ -142,13 +142,13 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
    * cinco pasan por él, y `ingesta-flujos.test.js` ejecuta los pasos de cada una.
    */
   describe('las réplicas publican el texto aprobado', () => {
-    const replicas = todas.filter((w) => /npm run \S*reply --/.test(w.texto))
+    const replicas = todas.filter((w) => /npm run --silent \S*reply --/.test(w.texto))
     const guion = readFileSync('scripts/ingesta-replica.ts', 'utf8')
 
     it('son cinco, y cada una lee la plantilla que enruta', () => {
       expect(replicas.length).toBeGreaterThanOrEqual(5)
       for (const { fichero, texto } of replicas) {
-        const [, plantilla] = texto.match(/run: npm run --silent ingesta:replica -- (\S+)$/m) ?? []
+        const [, plantilla] = texto.match(/^ +npm run --silent ingesta:replica -- (\S+) /m) ?? []
         const p = plantillas().find((x) => x.fichero === `${plantilla}.yml`)
         expect(p, `${fichero}: lee «${plantilla}»`).toBeTruthy()
         for (const e of exigidas(texto)) expect(p.etiquetas, fichero).toContain(e)
@@ -162,7 +162,9 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
         expect(texto.match(/github\.event\.issue\.body/g)).toHaveLength(1)
         expect(texto).not.toMatch(/gh issue view|gh api [^\n]*issues/)
         // Leer, y con ello negarse, va antes de la orden que escribe.
-        expect(texto.indexOf('ingesta:replica')).toBeLessThan(texto.search(/npm run \S*reply --/))
+        expect(texto.indexOf('ingesta:replica')).toBeLessThan(
+          texto.search(/npm run --silent \S*reply --/),
+        )
         expect(texto).not.toMatch(/continue-on-error|if: always/)
       },
     )
@@ -208,17 +210,24 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     expect(ajenos).not.toContain('ingesta-replicas')
   })
 
-  it('lo que imprime la orden no puede dar órdenes a Actions', () => {
-    for (const { fichero, texto } of todas.filter((w) => /ingesta:replica/.test(w.texto))) {
-      const [calla, orden, habla] = [
-        'echo "::stop-commands::${MARCA}"',
-        texto.match(/npm run \S*reply --/)[0],
-        'echo "::${MARCA}::"',
-      ].map((x) => texto.indexOf(x))
-      expect(calla, fichero).toBeGreaterThan(0)
-      expect(orden, fichero).toBeGreaterThan(calla)
-      expect(habla, fichero).toBeGreaterThan(orden)
-      expect(texto, fichero).toContain('randomUUID()')
+  it('lo que imprimen los pasos que leen el texto no puede dar órdenes a Actions', () => {
+    for (const { fichero } of todas.filter((w) => /ingesta:replica/.test(w.texto))) {
+      const pasos = load(leer(fichero)).jobs.ingest.steps.filter((s) =>
+        /npm run .*(ingesta:replica|-reply) --/.test(s.run ?? ''),
+      )
+      expect(pasos, fichero).toHaveLength(2)
+      for (const { run } of pasos) {
+        const [calla, orden, habla] = [
+          'echo "::stop-commands::${MARCA}"',
+          // `--silent`: sin él, npm repite la orden con el texto como argumento.
+          'npm run --silent ',
+          'echo "::${MARCA}::"',
+        ].map((x) => run.indexOf(x))
+        expect(calla, fichero).toBeGreaterThan(0)
+        expect(orden, fichero).toBeGreaterThan(calla)
+        expect(habla, fichero).toBeGreaterThan(orden)
+        expect(run, fichero).toContain('randomUUID()')
+      }
     }
   })
 

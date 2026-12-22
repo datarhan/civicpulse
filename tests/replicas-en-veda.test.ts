@@ -36,6 +36,7 @@ import {
   ORDENES_DE_REPLICA,
   diaDeReplica,
   enlaceDeFuente,
+  enLinea,
   renglones,
 } from '../scripts/lib/ordenes-replica'
 import { SALIDA_VEDA } from '../scripts/lib/veda'
@@ -245,9 +246,10 @@ describe('lo que leen igual todas', () => {
       expect(() => enlaceDeFuente(malo), malo).toThrow(/no es un enlace/)
   })
 
-  it('ninguna línea de un texto ajeno empieza donde Actions lee órdenes', () => {
+  it('ningún texto ajeno deja en la salida una orden de Actions', () => {
     for (const salto of ['\n', '\r', '\r\n', '\u2028'])
-      expect(renglones(`a${salto}::error::x`)).toBe('a\n    ::error::x')
+      expect(renglones(`a${salto}::error::x ##[error]y`)).toBe('| a\n| : :error: :x ## [error]y')
+    expect(enLinea('a\n::error::x\u2029##[error]y')).toBe('a : :error: :x ## [error]y')
   })
 })
 
@@ -272,9 +274,9 @@ describe.each(Object.entries(TABLA))('%s', (orden, caso) => {
   )
 
   it(
-    'una cita con órdenes para Actions no deja ninguna línea que empiece por «::»',
+    'una cita con órdenes para Actions no deja ninguna en la salida',
     () => {
-      const hostil = `${CITA}\n::error file=x::falso\r::warning::falso\n::stop-commands::x`
+      const hostil = `${CITA}\n::error file=x::falso\r  ::warning::falso\n##[error]falso\u2028::stop-commands::x`
       for (const cita of [hostil, '::error::corta']) {
         const d = monta(caso, null)
         writeFileSync(join(d, 'texto.txt'), cita)
@@ -283,7 +285,7 @@ describe.each(Object.entries(TABLA))('%s', (orden, caso) => {
           d,
           caso.argv.map((a) => (a === CITA ? cita : a)),
         )
-        expect(salida).not.toMatch(/(^|[\n\r])::/)
+        expect(salida).not.toMatch(/::|##\[/)
       }
     },
     T,
@@ -350,7 +352,7 @@ describe('los workflows que publican réplicas', () => {
     const texto = leer(f)
     return [...texto.matchAll(/^( +)run: \|\n((?:\1 +.*\n|\s*\n)+)/gm)]
       .map((m) => ({ fichero: f, guion: m[2] }))
-      .filter((p) => /npm run \S*reply --/.test(p.guion))
+      .filter((p) => /npm run --silent \S*reply --/.test(p.guion))
   })
 
   it('encuentra los cinco', () => {

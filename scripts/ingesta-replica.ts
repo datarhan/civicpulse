@@ -12,7 +12,7 @@
  * Lee del entorno GITHUB_EVENT_NAME, GITHUB_REPOSITORY, GITHUB_OUTPUT,
  * ISSUE_NUMBER, GH_TOKEN (para `gh`) y BODY_EVENTO, el cuerpo que trae el evento.
  */
-import { execFileSync } from 'node:child_process'
+import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { appendFileSync } from 'node:fs'
 
@@ -47,20 +47,32 @@ function entorno(nombre: string): string {
   if (!v) throw new Error(`falta ${nombre} en el entorno`)
   return v
 }
-const gh = (...args: string[]) =>
-  execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
-const comenta = (numero: string, texto: string) => gh('issue', 'comment', numero, '--body', texto)
+/**
+ * `gh`, sin que nada de lo que lee o escribe llegue a la consola: el error de
+ * `execFileSync` trae la orden entera, y la salida de Actions se obedece.
+ */
+function gh(args: string[], input?: string): string {
+  const r = spawnSync('gh', args, { input, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 })
+  if (r.status !== 0)
+    throw new Error(`gh ${args[0]} ${args[1]} ha salido con ${r.status ?? 'una señal'}`)
+  return r.stdout
+}
+const comenta = (numero: string, texto: string) =>
+  gh(['issue', 'comment', numero, '--body-file', '-'], texto)
 
 function consulta(numero: string): EstadoDelIssue & { abierto: string } {
   const [owner, repo] = entorno('GITHUB_REPOSITORY').split('/')
-  const r = JSON.parse(
-    gh(
-      'api',
-      'graphql',
-      ...['-f', `query=${CONSULTA}`, '-f', `owner=${owner}`, '-f', `repo=${repo}`],
-      ...['-F', `numero=${numero}`],
-    ),
-  )
+  const respuesta = gh([
+    ...['api', 'graphql', '-f', `query=${CONSULTA}`],
+    ...['-f', `owner=${owner}`, '-f', `repo=${repo}`, '-F', `numero=${numero}`],
+  ])
+  let r: any
+  try {
+    r = JSON.parse(respuesta)
+  } catch {
+    // El mensaje de JSON.parse cita un trozo de lo que leyó.
+    throw new Error('la API no ha devuelto JSON')
+  }
   const issue = r?.data?.repository?.issue
   // `lastEditedAt` null es «nunca editado»; ausente es que no lo sabemos.
   if (typeof issue?.body !== 'string' || issue.lastEditedAt === undefined)
@@ -161,7 +173,7 @@ function main(): void {
 try {
   main()
 } catch (e) {
-  // Si falla `gh`, el mensaje trae la orden entera, con el texto de la réplica.
-  console.error(`::error::${renglones((e as Error).message)}`)
+  // Sin `::error::`: el workflow calla las órdenes en este paso y lo dice él.
+  console.error(`[ingesta-replica]\n${renglones((e as Error).message)}`)
   process.exit(1)
 }

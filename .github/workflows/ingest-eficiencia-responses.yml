@@ -90,7 +90,17 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           BODY_EVENTO: ${{ github.event.issue.body }}
-        run: npm run --silent ingesta:replica -- eficiencia-finding-response
+        run: |
+          set -euo pipefail
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          npm run --silent ingesta:replica -- eficiencia-finding-response || CODIGO=$?
+          echo "::${MARCA}::"
+          if [ "$CODIGO" -ne 0 ]; then
+            echo "::error::no se ha publicado: el motivo está en el issue #${ISSUE_NUMBER} y arriba"
+            exit 1
+          fi
 
       - name: Apply via indicador-reply CLI
         env:
@@ -111,7 +121,7 @@ jobs:
           MARCA="fin-$(node -p 'crypto.randomUUID()')"
           echo "::stop-commands::${MARCA}"
           CODIGO=0
-          npm run indicador-reply -- "${ARGS[@]}" || CODIGO=$?
+          npm run --silent indicador-reply -- "${ARGS[@]}" || CODIGO=$?
           echo "::${MARCA}::"
           if [ "$CODIGO" -ne 0 ]; then
             # 3 es SALIDA_VEDA (scripts/lib/veda.ts): no es un rechazo, espera.

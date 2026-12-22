@@ -68,12 +68,21 @@ export function pararReplicaEnVeda(orden: OrdenDeReplica, ruta?: string): void {
 }
 
 /**
- * Un texto ajeno para la salida: sus líneas van sangradas. Actions lee como
- * orden suya cualquier línea que empiece por «::», y la réplica la escribe quien
- * quiere: `::error::…` se leería como un error nuestro.
+ * Un texto ajeno, para la salida. Actions obedece `::orden::` al empezar una
+ * línea, aunque vaya sangrada, y `##[orden]` en cualquier punto de ella; la
+ * réplica la escribe quien quiere. Cada línea va tras una barra y las dos marcas
+ * salen partidas.
  */
 export const renglones = (texto: string): string =>
-  texto.split(/\r\n|[\r\n\u2028\u2029]/).join('\n    ')
+  texto
+    .split(/\r\n|[\r\n\v\f\u0085\u2028\u2029]/)
+    .map((l) => `| ${sinMarcas(l)}`)
+    .join('\n')
+const sinMarcas = (l: string) => l.replace(/:(?=:)/g, ': ').replace(/##(?=\[)/g, '## ')
+
+/** Lo mismo para un valor dentro de una frase nuestra: en una sola línea. */
+export const enLinea = (texto: string): string =>
+  sinMarcas(texto.replace(/[\r\n\v\f\u0085\u2028\u2029]+/g, ' '))
 
 /** Un argumento que no es lo que va en su sitio. */
 export class ArgumentoMalo extends Error {}
@@ -99,7 +108,7 @@ export function sinSobras(sobra: string[]): void {
     throw new ArgumentoMalo('sobran argumentos: el texto va entero entre comillas')
 }
 
-/** Ejecuta la orden; lo que lance se dice sangrado: 2 si es un argumento, 1 si no. */
+/** Ejecuta la orden; lo que lance va por `renglones`: 2 si es un argumento, 1 si no. */
 export async function ejecutar(
   orden: OrdenDeReplica,
   main: () => void | Promise<void>,

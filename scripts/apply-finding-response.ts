@@ -19,7 +19,7 @@ import {
   ejecutar,
   enlaceDeFuente,
   pararReplicaEnVeda,
-  renglones,
+  enLinea,
   sinSobras,
 } from './lib/ordenes-replica'
 
@@ -44,7 +44,7 @@ function main() {
   if (!findingId || !party || !quote) usage()
   if (!ALLOWED_PARTIES.has(party)) {
     process.stderr.write(
-      `unknown party "${renglones(party)}" — allowed: ${[...ALLOWED_PARTIES].join(', ')}\n`,
+      `unknown party "${enLinea(party)}" — allowed: ${[...ALLOWED_PARTIES].join(', ')}\n`,
     )
     process.exit(2)
   }
@@ -65,7 +65,7 @@ function main() {
   const snapshot = validateFindingsSnapshot(readFileSync(FINDINGS, 'utf8'))
   const idx = snapshot.items.findIndex((f) => f.id === findingId)
   if (idx < 0) {
-    process.stderr.write(`finding ${renglones(findingId)} not found\n`)
+    process.stderr.write(`finding ${enLinea(findingId)} not found\n`)
     process.exit(1)
   }
 

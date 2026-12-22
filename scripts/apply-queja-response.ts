@@ -23,7 +23,7 @@ import {
   ejecutar,
   enlaceDeFuente,
   pararReplicaEnVeda,
-  renglones,
+  enLinea,
   sinSobras,
 } from './lib/ordenes-replica'
 
@@ -89,7 +89,7 @@ function main() {
 
   const id = rawId.toUpperCase().trim()
   if (!/^Q-[0-9A-Z]{4,}$/.test(id)) {
-    console.error(`Invalid queja id: ${renglones(rawId)}`)
+    console.error(`Invalid queja id: ${enLinea(rawId)}`)
     process.exit(2)
   }
   if (role.trim().length < 3) {
@@ -132,7 +132,7 @@ function main() {
   const serialized = JSON.stringify(snap, null, 2) + '\n'
   validateQuejaResponsesSnapshot(serialized)
   writeFileSync(path, serialized)
-  console.log(`[queja-reply] applied ${newId} → ${id} (${renglones(firmante)})`)
+  console.log(`[queja-reply] applied ${newId} → ${id} (${enLinea(firmante)})`)
 }
 
 void ejecutar('queja-reply', main)

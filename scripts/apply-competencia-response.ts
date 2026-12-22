@@ -26,7 +26,7 @@ import {
   ejecutar,
   enlaceDeFuente,
   pararReplicaEnVeda,
-  renglones,
+  enLinea,
 } from './lib/ordenes-replica'
 
 const MAPA = resolve('public/data/competencias.json')
@@ -65,7 +65,7 @@ function main(): void {
   const conocido = snapshot.asignaciones.some((a) => a.oficial === oficial)
   if (!conocido) {
     process.stderr.write(
-      `[competencia-reply] «${renglones(oficial)}» no aparece en ninguna asignación: no hay nada que replicar\n`,
+      `[competencia-reply] «${enLinea(oficial)}» no aparece en ninguna asignación: no hay nada que replicar\n`,
     )
     process.exit(1)
   }

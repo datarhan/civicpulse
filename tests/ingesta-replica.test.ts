@@ -161,6 +161,17 @@ describe('leerReplica', () => {
     ['espacio de ancho cero que tapa una etiqueta', '<\u200Bdetails>'],
     ['unión de ancho cero', 'a\u200Db'],
     ['cambio de dirección', 'a\u202Eb'],
+    ['espacio de ancho cero', 'a\u200Bb'],
+    ['guion opcional', 'a\u00ADb'],
+    ['salto de página', 'a\fb'],
+    ['separador de línea', 'a\u2028b'],
+    ['separador de párrafo', 'a\u2029b'],
+    ...['\u200B', '\u00AD'].flatMap((c) =>
+      ['---', '===', '3. b'].map((l) => [
+        `una línea que parece en blanco (${c.codePointAt(0)!.toString(16)}) antes de «${l}»`,
+        `2. a\n${c}\n${l}`,
+      ]),
+    ),
     ['guion opcional que tapa un título', '\u00AD### Quién responde'],
     ['relleno hangul', 'a\u3164b'],
     ['etiquetas de Unicode', 'a\u{E0041}b'],
@@ -214,16 +225,14 @@ describe('leerReplica', () => {
     for (const otro of NOMBRES) expect(() => leeTexto(otro, bueno), otro).not.toThrow()
   })
 
-  it('los restos invisibles de un PDF se quitan, y sale lo que enseña la constancia', () => {
+  it('un carácter que no se ve se rechaza diciendo cuál, y no se quita', () => {
     const f = 'resultado-response'
-    const sucio = 'La actua\u00ADción aca\u200Bbó.\fSegunda página.'
-    const limpio = 'La actuación acabó. Segunda página.'
-    const campos = leerReplica(cuerpo(f, { [texto(f).rotulo]: sucio }), f)
-    expect(campos.quote).toBe(limpio)
-    expect(constancia(campos, f)).toContain(limpio)
-    // Quitarlos no convierte en rótulo una línea que GitHub no pinta como título.
-    const falso = cuerpo(f).replace('### Qué ministerio', '###\u200B Qué ministerio')
-    expect(() => leerReplica(falso, f)).toThrow(/empieza por «#»/)
+    for (const [c, codigo] of [
+      ['\u00AD', 'U+00AD'],
+      ['\u200B', 'U+200B'],
+      ['\f', 'U+000C'],
+    ])
+      expect(() => leeTexto(f, `La actua${c}ción acabó.`)).toThrow(`(${codigo})`)
   })
 
   it('al rechazar dice qué línea es, y no la mete en el mensaje', () => {

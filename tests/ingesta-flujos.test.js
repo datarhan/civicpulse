@@ -141,6 +141,7 @@ function ingesta(
     evento = true,
     api = null,
     frozenUntil = null,
+    ghRoto = false,
   } = {},
 ) {
   const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-')))
@@ -183,7 +184,10 @@ function ingesta(
   guion(
     'gh',
     `#!/bin/bash
-if [ "$1 $2" = "api graphql" ]; then cat "${d}/api.json"; else echo "$@" >> "${d}/gh.log"; fi
+if [ "$1 $2" = "api graphql" ]; then cat "${d}/api.json"; else
+  echo "$@" >> "${d}/gh.log"
+  case "$*" in *"--body-file -"*) ${ghRoto ? 'cat >&2; exit 4' : `cat >> "${d}/gh.log"`} ;; esac
+fi
 `,
   )
   const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -344,6 +348,34 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         { ...aviso, viewerDidAuthor: true, body: `${MARCA_CAMBIO}\n\nVuelve a enviarlo.` },
       ])
         expect(con(falso).intacto).toBe(true)
+    },
+    T,
+  )
+
+  it(
+    'el texto no llega a la consola al leerlo, tampoco si `gh` falla y lo repite',
+    () => {
+      const { texto } = FLUJOS[wf]
+      const hostil = `${CITA}\n::error file=x::falso\nx ##[error]falso`
+      const separador = `${CITA}\u2028::error::falso\u2029##[error]falso`
+      for (const [mal, extra] of [
+        [hostil, {}],
+        [hostil, { ghRoto: true }],
+        [separador, {}],
+        [CITA, { api: `${hostil}{` }],
+      ]) {
+        const { leido } = ingesta(wf, cuerpo(wf, { [texto]: mal }), extra)
+        expect(leido.salida).not.toContain('falso')
+        expect(leido.salida).not.toContain(CITA)
+        const [, marca] = leido.salida.match(/^::stop-commands::(\S+)$/m)
+        const ordenes = leido.salida.split('\n').filter((l) => /::|##\[/.test(l))
+        expect(ordenes.slice(0, 2)).toEqual([`::stop-commands::${marca}`, `::${marca}::`])
+        if (extra.ghRoto) expect(leido.salida).toContain('| gh issue comment ha salido con 4')
+        expect(ordenes.slice(2).every((l) => l.startsWith('::error::no se ha publicado'))).toBe(
+          true,
+        )
+        expect(leido.codigo).toBe(mal === hostil && !extra.ghRoto ? 0 : 1)
+      }
     },
     T,
   )

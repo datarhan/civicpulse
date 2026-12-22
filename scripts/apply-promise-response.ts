@@ -28,7 +28,7 @@ import {
   ejecutar,
   enlaceDeFuente,
   pararReplicaEnVeda,
-  renglones,
+  enLinea,
   sinSobras,
 } from './lib/ordenes-replica'
 
@@ -62,7 +62,7 @@ async function main() {
   if (!promiseId || !partyRaw || !quoteRaw) usage()
   if (!(ALLOWED_PARTIES as readonly string[]).includes(partyRaw)) {
     console.error(
-      `[reply] party must be one of: ${ALLOWED_PARTIES.join(', ')} (got "${renglones(partyRaw)}")`,
+      `[reply] party must be one of: ${ALLOWED_PARTIES.join(', ')} (got "${enLinea(partyRaw)}")`,
     )
     process.exit(2)
   }
@@ -88,7 +88,7 @@ async function main() {
   const items = (snap.items as Array<Record<string, unknown>>) || []
   const target = items.find((p) => p.id === promiseId)
   if (!target) {
-    console.error(`[reply] promise id "${renglones(promiseId)}" not found`)
+    console.error(`[reply] promise id "${enLinea(promiseId)}" not found`)
     process.exit(1)
   }
 

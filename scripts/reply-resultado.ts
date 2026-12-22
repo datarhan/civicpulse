@@ -96,7 +96,7 @@ function main(): void {
       `  recibida: ${replica.receivedAt}` +
       `${recibida ? '' : ' (hoy; si llegó otro día, repite la orden con --recibida)'}\n` +
       `  fuente: ${replica.sourceUrl ?? 'sin enlace'}\n` +
-      `    «${renglones(replica.quote)}»\n` +
+      `${renglones(`«${replica.quote}»`)}\n` +
       (sustituida
         ? `  sustituye a la de ${quien(sustituida)} recibida el ${sustituida.receivedAt}\n`
         : ''),

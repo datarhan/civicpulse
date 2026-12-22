@@ -30,6 +30,7 @@ import {
   ejecutar,
   enlaceDeFuente,
   pararReplicaEnVeda,
+  enLinea,
   renglones,
   sinSobras,
 } from './lib/ordenes-replica'
@@ -129,7 +130,7 @@ function main(): void {
   const snap = validateReportsSnapshot(readFileSync(REPORTS, 'utf8'))
   const idx = snap.items.findIndex((r) => r.id === opts.reportId)
   if (idx < 0) {
-    process.stderr.write(`[journalist-reply] report ${opts.reportId} not found\n`)
+    process.stderr.write(`[journalist-reply] report ${enLinea(opts.reportId)} not found\n`)
     process.exit(1)
   }
   const response: JournalistReportResponse = {

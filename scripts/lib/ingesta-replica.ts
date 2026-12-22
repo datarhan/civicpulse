@@ -107,13 +107,6 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
 /** Los saltos de línea que manda el navegador (CRLF), como los demás. */
 export const normaliza = (cuerpo: string) => cuerpo.replace(/\r\n?/g, '\n').trim()
 
-/**
- * Lo que un PDF mete al copiar y no se ve: guiones opcionales y espacios de ancho
- * cero, que se quitan, y saltos de página, que quedan en un espacio. Se quitan
- * antes de comprobar nada, y la constancia enseña el texto ya sin ellos.
- */
-const sinRestosDePdf = (texto: string) => texto.replace(/[\u00AD\u200B]/g, '').replace(/\f/g, ' ')
-
 /** Lo que mete una línea en una cita o en una lista, a cualquier profundidad. */
 const CONTENEDOR = /^(?:[ \t]|>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t]))+/
 const sinContenedor = (linea: string) => linea.replace(CONTENEDOR, '')
@@ -157,7 +150,7 @@ const EN_EL_TEXTO: readonly [RegExp, string][] = [
   [/[^\S\n]{8,}/, 'muchos espacios seguidos'],
   [
     /(?!\n|\t|\u{FE0F})[\p{Default_Ignorable_Code_Point}\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Co}\u{2800}]/u,
-    'un carácter invisible',
+    'un carácter que no se ve, de los que deja copiar de un PDF',
   ],
 ]
 /** Lo mismo, línea a línea y ya fuera de citas y listas. */
@@ -211,10 +204,18 @@ const rechaza = (que: string, lineas: string[], i: number): never => {
 
 /** Lanza por lo que puede ir en varias líneas. */
 function exigirTexto(lineas: string[]): void {
+  // Nada se quita antes de mirar: una línea con sólo un espacio de ancho cero no
+  // es para GitHub una línea en blanco, y sin él la comprobación vería otra cosa.
   const texto = lineas.join('\n')
   for (const [patron, que] of EN_EL_TEXTO) {
     const m = patron.exec(texto)
-    if (m) rechaza(que, lineas, texto.slice(0, m.index).split('\n').length - 1)
+    if (!m) continue
+    // El que no se ve hay que decirlo: en la línea citada no se encuentra.
+    const cual =
+      [...m[0]].length === 1
+        ? ` (U+${m[0].codePointAt(0)!.toString(16).toUpperCase().padStart(4, '0')})`
+        : ''
+    rechaza(`${que}${cual}`, lineas, texto.slice(0, m.index).split('\n').length - 1)
   }
 }
 
@@ -256,13 +257,11 @@ export function leerReplica(cuerpo: string, plantilla: string): Record<string, s
   if (!Object.hasOwn(FORMULARIOS, plantilla))
     throw new Error(`formulario desconocido: ${plantilla}`)
   const campos = FORMULARIOS[plantilla]
-  const crudas = normaliza(cuerpo).split('\n')
-  const lineas = crudas.map(sinRestosDePdf)
+  const lineas = normaliza(cuerpo).split('\n')
   exigirTexto(lineas)
   const donde = campos.map(() => -1)
   let ultimo = -1
-  // Los rótulos, en crudo: quitar un carácter invisible no puede crear uno.
-  crudas.forEach((texto, i) => {
+  lineas.forEach((texto, i) => {
     const c = campos.findIndex(({ rotulo }) => texto === `### ${rotulo}`)
     if (c < 0) return
     const linea = { numero: i + 1, texto }
