@@ -37,6 +37,20 @@ body:
     validations:
       required: true
 
+  - type: dropdown
+    id: ministerio
+    attributes:
+      label: Qué ministerio
+      description: Sólo si responde un ministerio. En los demás casos, «no aplica».
+      options:
+        - no aplica
+        - hacienda
+        - interior
+        - sanidad
+        - cultura
+    validations:
+      required: true
+
   - type: input
     id: responder-name
     attributes:

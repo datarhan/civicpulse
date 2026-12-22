@@ -1,0 +1,180 @@
+name: Ingest resultado responses
+
+# Derecho de réplica sobre un resultado de /eficiencia («Consigue»): issue → CLI
+# con validador delante → commit en el historial público.
+#
+# La puerta es la de `ingest-eficiencia-responses.yml`, línea por línea: publica
+# la etiqueta `publicar`, que ninguna plantilla pone, y se comprueba el permiso
+# de quien la aplica (`tests/ingesta-aprobacion.test.js`). Cada ingesta se enruta
+# por la etiqueta propia de SU plantilla, ésta por `resultado`: con la de las
+# fichas, las dos correrían sobre el mismo issue y una comentaría un error sobre
+# la réplica válida de la otra.
+#
+# Todo dato del issue viaja por `env:` y se lee como variable de shell, nunca
+# interpolado en el `run:`: el cuerpo lo escribe cualquiera.
+# `tests/ingesta-resultado.test.js` ejecuta estos pasos.
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Issue number to re-process
+        required: true
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'publicar' &&
+        contains(github.event.issue.labels.*.name, 'derecho-replica') &&
+        contains(github.event.issue.labels.*.name, 'resultado'))
+    steps:
+      # Publica sólo quien mantiene el repositorio. La etiqueta `publicar` no la
+      # pone ninguna plantilla y aplicarla exige permiso de triaje o más, pero eso
+      # es configuración de GitHub y no de este fichero: se comprueba aquí, antes
+      # de tocar nada. Si falla, el workflow sale en ROJO —y el bot de Fly avisa
+      # de los workflows fallidos—, porque alguien sin permiso intentó publicar.
+      - name: Sólo publica un mantenedor
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          QUIEN: ${{ github.event.sender.login || github.actor }}
+        run: |
+          set -euo pipefail
+          PERMISO=$(gh api "repos/${REPO}/collaborators/${QUIEN}/permission" --jq .permission 2>/dev/null || echo none)
+          case "$PERMISO" in
+            admin|maintain|write) echo "✓ ${QUIEN} (${PERMISO}) aprueba la publicación" ;;
+            *) echo "::error::${QUIEN} (${PERMISO}) no puede aprobar una publicación"; exit 1 ;;
+          esac
+
+      - uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - run: npm ci --no-audit --no-fund
+
+      - name: Extract fields from issue body
+        id: parse
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          set -euo pipefail
+          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body | tr -d '\r')
+          CREADO=$(gh issue view "$ISSUE_NUMBER" --json createdAt -q .createdAt)
+
+          # Un opcional en blanco llega como «_No response_», que es lo que GitHub
+          # escribe en el cuerpo del issue, no lo que escribió quien envía: se descarta.
+          # tests/ingesta-sin-respuesta.test.js ejecuta esta función.
+          field() {
+            awk -v h="$1" 'BEGIN{cap=0} $0 == "### " h {cap=1; next} /^### /{cap=0} cap' <<< "$BODY" \
+              | sed '/^$/d' | awk '{$1=$1;print}' | sed '/^_No response_$/d' | head -n 60
+          }
+
+          # Los campos cortos se leen sólo de lo que va ANTES del texto, y el texto es
+          # todo lo que va después: una línea suya que empiece por «### » no la corta
+          # ni se hace pasar por otro campo.
+          ROTULO='### Texto literal de la réplica (verbatim, ≥20 caracteres)'
+          QUOTE=$(awk -v h="$ROTULO" 'cap; $0 == h {cap=1}' <<< "$BODY" | sed '/./,$!d')
+          BODY=$(awk -v h="$ROTULO" '$0 == h {exit} {print}' <<< "$BODY")
+
+          SERVICIO_ID=$(field 'ID del servicio' | head -n1)
+          RESULTADO_ID=$(field 'ID del resultado' | head -n1)
+          PERIODO=$(field 'Periodo de la cifra que se contesta' | head -n1)
+          RESPONDENTE=$(field 'Quién responde' | head -n1)
+          MINISTERIO=$(field 'Qué ministerio' | head -n1 | sed '/^no aplica$/d')
+          SOURCE_URL=$(field 'URL de la fuente (opcional)' | head -n1)
+          RECIBIDA=$(field 'Fecha de la réplica (opcional)' | head -n1)
+          # En blanco, el día en que se abrió el issue, que es cuando llegó: sin decirlo,
+          # la orden pondría el día en que se aprueba.
+          if [ -z "$RECIBIDA" ]; then
+            RECIBIDA=$(node -p 'new Date(process.argv[1]).toLocaleDateString("sv-SE", { timeZone: "Europe/Madrid" })' "$CREADO")
+          fi
+
+          if [ -z "$SERVICIO_ID" ] || [ -z "$RESULTADO_ID" ] || [ -z "$PERIODO" ] || [ -z "$RESPONDENTE" ] || [ -z "$QUOTE" ]; then
+            echo "::error::Missing servicio / resultado / periodo / respondente / quote"
+            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer los campos obligatorios (servicio, resultado, periodo, quién responde, texto). Revisa la plantilla y vuelve a enviar."
+            exit 1
+          fi
+
+          # Delimitador al azar: con uno fijo, una línea del texto podría cerrarlo.
+          FIN="FIN_$(node -p 'crypto.randomUUID()')"
+          {
+            echo "servicio_id=$SERVICIO_ID"
+            echo "resultado_id=$RESULTADO_ID"
+            echo "periodo=$PERIODO"
+            echo "respondente=$RESPONDENTE"
+            echo "ministerio=$MINISTERIO"
+            echo "source_url=$SOURCE_URL"
+            echo "recibida=$RECIBIDA"
+            echo "quote<<$FIN"
+            printf '%s\n' "$QUOTE"
+            echo "$FIN"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Apply via resultado-reply CLI
+        env:
+          SERVICIO_ID: ${{ steps.parse.outputs.servicio_id }}
+          RESULTADO_ID: ${{ steps.parse.outputs.resultado_id }}
+          PERIODO: ${{ steps.parse.outputs.periodo }}
+          RESPONDENTE: ${{ steps.parse.outputs.respondente }}
+          MINISTERIO: ${{ steps.parse.outputs.ministerio }}
+          QUOTE: ${{ steps.parse.outputs.quote }}
+          SOURCE_URL: ${{ steps.parse.outputs.source_url }}
+          RECIBIDA: ${{ steps.parse.outputs.recibida }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          set -euo pipefail
+          ARGS=("$SERVICIO_ID" "$RESULTADO_ID" "$RESPONDENTE" "$QUOTE")
+          if [ -n "$SOURCE_URL" ]; then ARGS+=("$SOURCE_URL"); fi
+          ARGS+=(--periodo "$PERIODO" --recibida "$RECIBIDA")
+          if [ -n "$MINISTERIO" ]; then ARGS+=(--ministerio "$MINISTERIO"); fi
+          npm run resultado-reply -- "${ARGS[@]}" || {
+            # 3 es SALIDA_VEDA (scripts/lib/veda.ts): no es un rechazo, espera.
+            if [ $? -eq 3 ]; then
+              gh issue comment "$ISSUE_NUMBER" --body "Estamos en periodo electoral (LOREG art. 50) y hasta que termine no publicamos ninguna réplica. La tuya queda guardada en este issue, que sigue abierto, y no hace falta que la envíes otra vez. Cuando termine el periodo, quien mantiene el sitio la publica volviendo a poner la etiqueta «publicar»."
+            else
+              gh issue comment "$ISSUE_NUMBER" --body ":x: El validador rechazó la réplica. Comprueba que el texto tenga ≥20 caracteres, que los ID del servicio y del resultado sean correctos, que el periodo sea uno de los publicados para esa cifra y que, si responde un ministerio —y sólo entonces—, diga cuál."
+            fi
+            exit 1
+          }
+
+      - name: Commit + push if diff
+        run: |
+          set -euo pipefail
+          # Se estampa antes de comparar: el fichero no existe hasta la primera
+          # réplica, y un `git diff` a secas no ve un fichero nuevo.
+          git add public/data/resultados-replicas.json
+          if git diff --cached --quiet -- public/data/resultados-replicas.json; then
+            echo "No diff to commit."
+            exit 0
+          fi
+          git config user.name  "civicpulse-bot"
+          git config user.email "bot@civicpulse"
+          git commit -m "feat(eficiencia): ingest réplica a un resultado from #${ISSUE_NUMBER}"
+          git push
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+
+      - name: Close the issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          SERVICIO_ID: ${{ steps.parse.outputs.servicio_id }}
+          RESULTADO_ID: ${{ steps.parse.outputs.resultado_id }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Réplica publicada bajo el resultado \`${RESULTADO_ID}\`. Visible en https://www.civicpulse.es/eficiencia/${SERVICIO_ID}"
+          gh issue close "$ISSUE_NUMBER" --reason completed

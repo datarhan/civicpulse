@@ -44,6 +44,7 @@ on:
       - 'Ingest journalist-report responses'
       - 'Ingest pleno votes'
       - 'Ingest queja responses'
+      - 'Ingest resultado responses'
       - 'Pull quejas.json from bot'
     types: [completed]
     branches: [main]

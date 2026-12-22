@@ -240,12 +240,13 @@ describe('los workflows que publican réplicas', () => {
       .filter((p) => /npm run \S*reply --/.test(p.guion))
   })
 
-  it('encuentra los cuatro', () => {
+  it('encuentra los cinco', () => {
     expect(pasos.map((p: { fichero: string }) => p.fichero).sort()).toEqual([
       'ingest-eficiencia-responses.yml',
       'ingest-finding-responses.yml',
       'ingest-journalist-responses.yml',
       'ingest-queja-responses.yml',
+      'ingest-resultado-responses.yml',
     ])
   })
 
@@ -271,6 +272,11 @@ describe('los workflows que publican réplicas', () => {
         PARTY: 'x',
         FROM: 'x',
         RESPONDENTE: 'x',
+        MINISTERIO: '',
+        SERVICIO_ID: 'x',
+        RESULTADO_ID: 'x',
+        PERIODO: 'x',
+        RECIBIDA: '2026-12-01',
         NOMBRE: '',
         QUOTE: CITA,
         SOURCE_URL: url,
@@ -282,7 +288,7 @@ describe('los workflows que publican réplicas', () => {
   describe.each(pasos.map((p: { fichero: string; guion: string }) => [p.fichero, p.guion]))(
     '%s',
     (_fichero, guion) => {
-      // Con enlace y sin él: dos de los cuatro llaman a la orden en dos ramas.
+      // Con enlace y sin él: dos de los cinco llaman a la orden en dos ramas.
       it.each(['https://ejemplo.test/nota', ''])('enlace «%s»', (url) => {
         const veda = ejecuta(guion, SALIDA_VEDA, url)
         expect(veda.comentarios).toContain('issue comment 7')

@@ -230,8 +230,8 @@ export default function AvisoLegal() {
           Una réplica no se publica al enviarla: antes comprobamos que viene de quien la firma,
           escribiendo, si hace falta, al correo institucional del grupo, del cargo o de la
           institución. Después la publicamos íntegra y literal junto a lo que responde. La réplica a
-          un resultado de <code>/eficiencia</code> aparece bajo esa cifra, en la ficha del servicio
-          y en la fila de la página que la muestre.
+          un resultado de <code>/eficiencia</code> tiene su propio formulario y aparece bajo esa
+          cifra, en la ficha del servicio y en la fila de la página que la muestre.
         </p>
         <ul>
           <li>Revisión en 24 h hábiles (L-V).</li>

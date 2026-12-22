@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { SPEAKER_GROUPS } from '../src/scraper/pleno-votes'
 import { ALLOWED_PARTIES } from '../src/scraper/promises'
-import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { RESPONSE_BLOCS } from '../src/scraper/journalist'
 
 /**
@@ -43,6 +43,14 @@ const CASOS = [
   ['promise-response.yml', 'party', 'reply', ALLOWED_PARTIES],
   ['journalist-report-response.yml', 'from', 'journalist-reply', RESPONSE_BLOCS],
   ['eficiencia-finding-response.yml', 'respondente', 'indicador-reply', RESPONDENTES],
+  ['resultado-response.yml', 'respondente', 'resultado-reply', RESPONDENTES],
+  // «no aplica» no llega a la orden: el workflow lo lee como vacío.
+  ...['eficiencia-finding-response.yml', 'resultado-response.yml'].map((f) => [
+    f,
+    'ministerio',
+    '--ministerio',
+    ['no aplica', ...CLAVES_MINISTERIO],
+  ]),
 ]
 
 describe('plantillas de réplica · el desplegable es el enum del CLI', () => {

@@ -45,14 +45,24 @@ const tiposDeIssue = (texto) => {
 /** El `if:` de trabajo (cuatro espacios), hasta `steps:`. */
 const ifDeTrabajo = (texto) => (texto.match(/^ {4}if:([\s\S]*?)^ {4}steps:/m) ?? [])[1] ?? ''
 
-/** Las etiquetas que pone cada plantilla de issue. */
-const etiquetasDePlantillas = () =>
+/** Las plantillas de issue, con las etiquetas que pone cada una. */
+const plantillas = () =>
   readdirSync(PLANTILLAS)
     .filter((f) => /\.ya?ml$/.test(f))
-    .flatMap((f) => {
+    .map((f) => {
       const m = readFileSync(join(PLANTILLAS, f), 'utf8').match(/^labels:\s*\[([^\]]*)\]/m)
-      return m ? m[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')) : []
+      const etiquetas = m ? m[1].split(',').map((s) => s.trim().replace(/^['"]|['"]$/g, '')) : []
+      return { fichero: f, etiquetas }
     })
+const etiquetasDePlantillas = () => plantillas().flatMap((p) => p.etiquetas)
+
+/** Las etiquetas que el trabajo exige en el issue, además de la aprobación. */
+const exigidas = (texto) =>
+  [
+    ...ifDeTrabajo(texto).matchAll(
+      /contains\(github\.event\.issue\.labels\.\*\.name, '([^']+)'\)/g,
+    ),
+  ].map((m) => m[1])
 
 describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
   const todas = ingestas()
@@ -91,6 +101,42 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
 
   it(`ninguna plantilla pone «${APROBACION}»: aprobar no puede ser parte de pedir`, () => {
     expect(etiquetasDePlantillas()).not.toContain(APROBACION)
+  })
+
+  // Dos ingestas sobre el mismo issue: una publica y la otra comenta un error
+  // sobre una réplica válida.
+  it('cada plantilla la atiende una ingesta como mucho, y la de resultados la suya', () => {
+    const atienden = Object.fromEntries(
+      plantillas().map((p) => [
+        p.fichero,
+        todas
+          .filter((w) => exigidas(w.texto).length > 0)
+          .filter((w) => exigidas(w.texto).every((e) => p.etiquetas.includes(e)))
+          .map((w) => w.fichero),
+      ]),
+    )
+    expect(Object.entries(atienden).filter(([, ws]) => ws.length > 1)).toEqual([])
+    expect(atienden['resultado-response.yml']).toEqual(['ingest-resultado-responses.yml'])
+    expect(atienden['eficiencia-finding-response.yml']).toEqual(['ingest-eficiencia-responses.yml'])
+  })
+
+  it('la de resultados tiene la misma puerta que la de las fichas, letra por letra', () => {
+    // Del disparador al primer paso que lee el issue; sólo cambia su etiqueta.
+    const puerta = (f) => {
+      const t = leer(f)
+      return t.slice(t.indexOf('\non:\n'), t.indexOf('- name: Extract fields'))
+    }
+    const ficha = puerta('ingest-eficiencia-responses.yml')
+    expect(ficha).toContain('Sólo publica un mantenedor')
+    expect(puerta('ingest-resultado-responses.yml')).toBe(
+      ficha.replace("labels.*.name, 'eficiencia')", "labels.*.name, 'resultado')"),
+    )
+  })
+
+  it('ningún paso interpola el issue dentro de su guion', () => {
+    for (const { fichero, texto } of todas)
+      for (const [guion] of texto.matchAll(/^( +)run: \|\n(?:\1 +.*\n|\s*\n)+/gm))
+        expect(guion, fichero).not.toMatch(/\$\{\{\s*(github\.event\.issue\.(body|title)|steps\.)/)
   })
 
   it('los comentarios del bot enlazan al dominio del sitio, no a un alias de Vercel', () => {

@@ -91,6 +91,8 @@ jobs:
 
           FINDING_ID=$(field 'ID de la ficha' | head -n1)
           RESPONDENTE=$(field 'Quién responde' | head -n1)
+          # Vacío también en los issues abiertos antes de que existiera el campo.
+          MINISTERIO=$(field 'Qué ministerio' | head -n1 | sed '/^no aplica$/d')
           QUOTE=$(field 'Texto literal de la réplica (verbatim, ≥20 caracteres)' | tr '\n' ' ' | sed 's/  */ /g' | awk '{$1=$1;print}')
           SOURCE_URL=$(field 'URL de la fuente (opcional)' | head -n1)
 
@@ -102,6 +104,7 @@ jobs:
 
           echo "finding_id=$FINDING_ID"   >> "$GITHUB_OUTPUT"
           echo "respondente=$RESPONDENTE" >> "$GITHUB_OUTPUT"
+          echo "ministerio=$MINISTERIO"   >> "$GITHUB_OUTPUT"
           {
             echo "quote<<EOFQUOTE"
             echo "$QUOTE"
@@ -113,6 +116,7 @@ jobs:
         env:
           FINDING_ID: ${{ steps.parse.outputs.finding_id }}
           RESPONDENTE: ${{ steps.parse.outputs.respondente }}
+          MINISTERIO: ${{ steps.parse.outputs.ministerio }}
           QUOTE: ${{ steps.parse.outputs.quote }}
           SOURCE_URL: ${{ steps.parse.outputs.source_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -121,12 +125,13 @@ jobs:
           set -euo pipefail
           ARGS=("$FINDING_ID" "$RESPONDENTE" "$QUOTE")
           if [ -n "$SOURCE_URL" ]; then ARGS+=("$SOURCE_URL"); fi
+          if [ -n "$MINISTERIO" ]; then ARGS+=(--ministerio "$MINISTERIO"); fi
           npm run indicador-reply -- "${ARGS[@]}" || {
             # 3 es SALIDA_VEDA (scripts/lib/veda.ts): no es un rechazo, espera.
             if [ $? -eq 3 ]; then
               gh issue comment "$ISSUE_NUMBER" --body "Estamos en periodo electoral (LOREG art. 50) y hasta que termine no publicamos ninguna réplica. La tuya queda guardada en este issue, que sigue abierto, y no hace falta que la envíes otra vez. Cuando termine el periodo, quien mantiene el sitio la publica volviendo a poner la etiqueta «publicar»."
             else
-              gh issue comment "$ISSUE_NUMBER" --body ":x: El validador rechazó la réplica. Comprueba que el texto tenga ≥20 caracteres, que el ID de la ficha sea correcto y que la ficha siga publicada."
+              gh issue comment "$ISSUE_NUMBER" --body ":x: El validador rechazó la réplica. Comprueba que el texto tenga ≥20 caracteres, que el ID de la ficha sea correcto, que la ficha siga publicada y que, si responde un ministerio —y sólo entonces—, diga cuál."
             fi
             exit 1
           }
