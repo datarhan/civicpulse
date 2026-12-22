@@ -27,8 +27,8 @@
  * prueba compara con él). Hasta entonces, una réplica suya no se puede publicar
  * por esta vía, y no se cuela bajo el nombre de otra institución.
  *
- * La veda electoral no la detiene, igual que a `indicador-reply` y a las demás
- * órdenes de réplica: la lanza una persona, y no mueve ninguna cifra.
+ * En veda electoral no se publica: `resultado-reply` se niega, como las demás
+ * órdenes de réplica (`pararReplicaEnVeda`, scripts/lib/veda.ts).
  *
  * Módulo puro: sin red, sin ficheros y sin reloj. Importa `eficiencia-finding`,
  * que usa node:crypto: el navegador no debe importarlo.

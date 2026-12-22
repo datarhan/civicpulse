@@ -23,6 +23,7 @@ import {
   incorporarReplica,
   validarReplicas,
 } from '../src/scraper/resultado-replica'
+import { pararReplicaEnVeda } from './lib/veda'
 
 const REPLICAS = resolve('public/data/resultados-replicas.json')
 const PANEL = resolve('public/data/indicadores.json')
@@ -47,6 +48,7 @@ function main(): void {
   }
   // Una cita sin comillas llega partida: se publicaría su primera palabra.
   if (sobra.length > 0) fail('sobran argumentos: la cita va entera entre comillas', 2)
+  pararReplicaEnVeda('resultado-reply')
   if (!existsSync(PANEL)) fail(`falta ${PANEL}`)
 
   const ahora = new Date()

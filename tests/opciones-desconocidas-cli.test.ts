@@ -633,13 +633,14 @@ function montar(caso: Caso): string {
 
 /**
  * La ruta del script que se lanza: el del repositorio o, si lee sus datos desde
- * su carpeta, una copia bajo `dir` con `src/` enlazado.
+ * su carpeta, una copia bajo `dir` con `src/` y `scripts/lib/` enlazados.
  */
 function rutaDelScript(caso: Caso, dir: string): string {
   if (!caso.copia) return join(RAIZ, 'scripts', caso.script)
   mkdirSync(join(dir, 'scripts'))
   copyFileSync(join(RAIZ, 'scripts', caso.script), join(dir, 'scripts', caso.script))
   symlinkSync(join(RAIZ, 'src'), join(dir, 'src'), 'dir')
+  symlinkSync(join(RAIZ, 'scripts/lib'), join(dir, 'scripts/lib'), 'dir')
   copyFileSync(join(RAIZ, 'package.json'), join(dir, 'package.json'))
   return join(dir, 'scripts', caso.script)
 }
@@ -682,10 +683,12 @@ function huella(dir: string): Record<string, string> {
 }
 
 function limpiar(dir: string): void {
-  try {
-    if (lstatSync(join(dir, 'src')).isSymbolicLink()) unlinkSync(join(dir, 'src'))
-  } catch {
-    // No había enlace.
+  for (const enlace of ['src', 'scripts/lib']) {
+    try {
+      if (lstatSync(join(dir, enlace)).isSymbolicLink()) unlinkSync(join(dir, enlace))
+    } catch {
+      // No había enlace.
+    }
   }
   rmSync(dir, { recursive: true, force: true })
 }

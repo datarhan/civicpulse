@@ -14,6 +14,7 @@ import { resolve } from 'node:path'
 import { validateFindingsSnapshot } from '../src/scraper/pleno-finding'
 import { SPEAKER_GROUPS, type SpeakerGroup } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { pararReplicaEnVeda } from './lib/veda'
 
 const FINDINGS = resolve('public/data/pleno-findings.json')
 // Imported, not restated. The hand-copied version of this set had drifted:
@@ -42,6 +43,7 @@ function main() {
     process.stderr.write('quote must be ≥20 chars verbatim\n')
     process.exit(2)
   }
+  pararReplicaEnVeda('finding-reply')
   if (!existsSync(FINDINGS)) {
     process.stderr.write(`${FINDINGS} not found\n`)
     process.exit(1)

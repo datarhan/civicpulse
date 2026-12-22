@@ -1,7 +1,7 @@
 /**
  * ¿Hay veda electoral (LOREG) ahora mismo? Lo pregunta cada script que escribe
  * a qué grupo municipal se atribuye una cita (`speakerGroup`) o el mapa de
- * voces del que sale.
+ * voces del que sale y, desde el 22-12-2026, cada orden que publica una réplica.
  *
  * Hasta el 22-11-2026 sólo `relabel-attribution.ts`, `extract-speaker-map-texto.ts`
  * y el auto-curador (con su copia local) miraban `frozenUntil`. El mapa de voces
@@ -37,7 +37,7 @@ export function vedaActiva(ruta: string = resolve(PROMESAS), ahora = new Date())
   } catch (err) {
     throw new Error(
       `no se pudo leer ${ruta} para saber si hay veda electoral (${(err as Error).message}); ` +
-        'sin saberlo no se escribe ninguna atribución',
+        'sin saberlo no se escribe nada',
     )
   }
   const frozenUntil = crudo?.frozenUntil ?? null
@@ -49,4 +49,34 @@ export function vedaActiva(ruta: string = resolve(PROMESAS), ahora = new Date())
   )
     return String(frozenUntil)
   return isFrozen({ frozenUntil }, ahora) ? frozenUntil : null
+}
+
+/** Con lo que sale una orden que se niega por la veda; las demás negativas usan 1 y 2. */
+export const SALIDA_VEDA = 3
+
+/**
+ * Para una orden de réplica si hay veda electoral. /aviso-legal dice que todo el
+ * proceso se detiene durante el periodo electoral, y hasta el 22-12-2026 ninguna
+ * de estas órdenes lo miraba. Se llama después de mirar los argumentos y antes
+ * de leer el fichero que se va a escribir.
+ *
+ * Los workflows `ingest-*` distinguen `SALIDA_VEDA` para decirle a quien envió la
+ * réplica que espera al fin del periodo, y no que la rechazó el validador
+ * (`tests/replicas-en-veda.test.ts` ejecuta los dos lados).
+ */
+export function pararReplicaEnVeda(orden: string, ruta?: string): void {
+  let hasta: string | null
+  try {
+    hasta = vedaActiva(ruta)
+  } catch (err) {
+    process.stderr.write(`[${orden}] ${(err as Error).message}\n`)
+    process.exit(1)
+  }
+  if (!hasta) return
+  process.stderr.write(
+    `[${orden}] periodo electoral (LOREG) hasta ${hasta}: no se publica ninguna réplica. ` +
+      'Ésta se conserva donde llegó y se puede publicar cuando termine, repitiendo la orden. ' +
+      'No se ha escrito nada.\n',
+  )
+  process.exit(SALIDA_VEDA)
 }

@@ -41,6 +41,8 @@ function carpeta(ficheros: Record<string, string> = { 'indicadores.json': PANEL 
   const d = mkdtempSync(join(tmpdir(), 'resultado-replica-'))
   temporales.push(d)
   mkdirSync(join(d, 'public/data'), { recursive: true })
+  // La orden mira antes si hay veda; aquí no la hay (tests/replicas-en-veda.test.ts).
+  writeFileSync(join(d, 'public/data/promises.json'), '{ "frozenUntil": null }')
   for (const [n, v] of Object.entries(ficheros)) writeFileSync(join(d, 'public/data', n), v)
   return d
 }
@@ -108,7 +110,7 @@ describe('resultado-reply', () => {
       const r = replica(d, ...argv)
       expect(r.salida).toMatch(motivo)
       expect(r.codigo).toBe(codigo)
-      expect(readdirSync(join(d, 'public/data'))).toEqual(['indicadores.json'])
+      expect(readdirSync(join(d, 'public/data'))).not.toContain('resultados-replicas.json')
     },
     T,
   )
@@ -118,7 +120,9 @@ describe('resultado-reply', () => {
     () => {
       const roto = JSON.stringify({ schemaVersion: 1, updatedAt: '2026-12-01', items: [{}] })
       const d = carpeta({ 'indicadores.json': PANEL, 'resultados-replicas.json': roto })
-      expect(replica(d, ...ORDEN).codigo).toBe(1)
+      const r = replica(d, ...ORDEN)
+      expect(r.codigo).toBe(1)
+      expect(r.salida).toContain('items[0]')
       expect(readFileSync(fichero(d), 'utf8')).toBe(roto)
     },
     T,

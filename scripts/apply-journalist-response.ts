@@ -23,6 +23,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { rewriteJsonIfPresent, writeSnapshot } from './lib/snapshot-io'
+import { pararReplicaEnVeda } from './lib/veda'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
@@ -113,6 +114,7 @@ function main(): void {
     process.stderr.write(`[journalist-reply] ${(err as Error).message}\n`)
     process.exit(2)
   }
+  pararReplicaEnVeda('journalist-reply')
   if (!existsSync(REPORTS)) {
     process.stderr.write(`[journalist-reply] ${REPORTS} missing\n`)
     process.exit(1)

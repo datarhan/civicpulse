@@ -32,6 +32,7 @@ import {
 } from '../src/scraper/opinion-editor'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 import { nombresVisibles } from '../src/scraper/competencias'
+import { pararReplicaEnVeda } from './lib/veda'
 
 const FICHERO = resolve('public/data/opiniones-editor.json')
 const COMPETENCIAS = resolve('public/data/competencias.json')
@@ -115,6 +116,7 @@ function main(): void {
         const textoDe = opcion('--texto-de')
         if (!id || !autor || !textoDe)
           falla('uso: replica <id> --autor "<quien>" --texto-de <fichero> [--url <url>]', 2)
+        pararReplicaEnVeda('opinion replica')
         // Íntegra y verbatim: se lee de un fichero para que nadie la teclee
         // resumida en la línea de órdenes.
         const texto = readFileSync(resolve(textoDe), 'utf8').trim()

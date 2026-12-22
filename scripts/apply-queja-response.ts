@@ -19,6 +19,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { pararReplicaEnVeda } from './lib/veda'
 
 interface QuejaResponseItem {
   id: string
@@ -106,6 +107,7 @@ function main() {
     process.exit(2)
   }
 
+  pararReplicaEnVeda('queja-reply')
   const path = resolve(process.cwd(), 'public/data/quejas-responses.json')
   const snap = validateQuejaResponsesSnapshot(readFileSync(path, 'utf8'))
 

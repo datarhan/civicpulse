@@ -25,6 +25,7 @@ import {
   type Respondente,
 } from '../src/scraper/eficiencia-finding'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { pararReplicaEnVeda } from './lib/veda'
 
 const PUBLICADOS = resolve('public/data/eficiencia-findings.json')
 
@@ -53,6 +54,7 @@ function main(): void {
     )
   }
   if (quote.trim().length < 20) fail('la cita debe ser literal y de al menos 20 caracteres', 2)
+  pararReplicaEnVeda('indicador-reply')
   if (!existsSync(PUBLICADOS)) fail(`falta ${PUBLICADOS}`)
 
   const snap = validateEficienciaFindingsSnapshot(readFileSync(PUBLICADOS, 'utf8'))

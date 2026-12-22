@@ -22,6 +22,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { validatePromisesSnapshot, ALLOWED_PARTIES, type Party } from '../src/scraper/promises'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { pararReplicaEnVeda } from './lib/veda'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -67,6 +68,7 @@ async function main() {
       ? respondedAtRaw
       : new Date().toISOString().slice(0, 10)
 
+  pararReplicaEnVeda('reply', PROMISES)
   const raw = await readFile(PROMISES, 'utf8')
   // Validate the file as-is — never write on top of a broken snapshot.
   validatePromisesSnapshot(raw)

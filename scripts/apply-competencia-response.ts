@@ -21,6 +21,7 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { validarCompetencias, type Replica } from '../src/scraper/competencias'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { pararReplicaEnVeda } from './lib/veda'
 
 const MAPA = resolve('public/data/competencias.json')
 
@@ -51,6 +52,7 @@ function main(): void {
     process.exit(1)
   }
 
+  pararReplicaEnVeda('competencia-reply')
   const snapshot = validarCompetencias(JSON.parse(readFileSync(MAPA, 'utf8')))
   const conocido = snapshot.asignaciones.some((a) => a.oficial === oficial)
   if (!conocido) {

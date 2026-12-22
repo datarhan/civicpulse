@@ -471,6 +471,10 @@ export default function AvisoLegal() {
           <li>
             Las solicitudes de rectificación siguen atendiéndose en el mismo plazo de 24/72 h.
           </li>
+          <li>
+            Ninguna réplica se publica hasta que termina el periodo. Se puede enviar igual, por las
+            mismas vías, y queda guardada hasta entonces.
+          </li>
         </ul>
       </Card>
 
