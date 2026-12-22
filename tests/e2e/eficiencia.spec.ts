@@ -10,7 +10,7 @@ import {
   fraseParticion,
 } from '../../src/scraper/indicador-areas'
 import { rutaDeServicio } from '../../src/scraper/ruta-de-servicio'
-import type { Indicador } from '../../src/scraper/indicadores'
+import { construirIndicadores, type Indicador } from '../../src/scraper/indicadores'
 import type { IndicadorMunicipal } from '../../src/scraper/indicadores-friccion'
 import { collectErrors, appErrors } from './_console'
 
@@ -21,16 +21,6 @@ type MunicipalLike = Pick<IndicadorMunicipal, 'id' | 'panel' | 'valor' | 'etique
 // docs/DATA_INTEGRITY.md, and these numbers move with every entrega.
 const SNAP = JSON.parse(readFileSync('public/data/indicadores.json', 'utf8'))
 const CON_RATIO = SNAP.indicadores.filter((i: { valor: number | null }) => i.valor !== null)
-// Una concesión que PUBLICA cociente. Se seleccionaba por
-// `numerador.motivo === 'concesion'`, que era el conjunto de las bloqueadas
-// mientras toda concesión lo estaba; desde el 2026-09-02 ese conjunto está
-// vacío en el panel publicado y el `filter` devolvía [] — un
-// `expect(...).toBeGreaterThan(0)` que falla, con suerte, en vez de un test
-// que se salta.
-const CONCESION = SNAP.indicadores.filter(
-  (i: { modoGestion: string; valor: number | null }) =>
-    i.modoGestion === 'concesion' && i.valor !== null,
-)
 // La página ordena las tarjetas por coste descendente, así que «la primera
 // tarjeta con pares» NO es la primera del array. Buscarla por orden de array
 // pasaba por casualidad mientras las dos coincidían, y dejó de pasar en cuanto
@@ -80,6 +70,27 @@ const AJENAS = FICHAS.items.filter(
  * el primer render, y un `waitForSelector` a secas pasaría sin que la pestaña
  * se hubiera abierto — que es la puerta hueca de siempre.
  */
+/** Una ficha construida con las filas del ministerio cortadas en la entrega de 2024. */
+function fichaDe2024(id: string) {
+  const ce = JSON.parse(readFileSync('public/data/coste-efectivo.json', 'utf8'))
+  const corta = <T extends { filas: { anio: number }[] }>(x: T): T => ({
+    ...x,
+    filas: x.filas.filter((f) => f.anio <= 2024),
+  })
+  const origenes = Object.fromEntries(
+    [...new Set<number>(ce.municipio.filas.map((f: { anio: number }) => f.anio))].map((a) => [
+      a,
+      { documento: 'informe-ccaa' as const, url: 'https://www.hacienda.gob.es/', ccaa: 17 },
+    ]),
+  )
+  const { indicadores } = construirIndicadores({
+    municipio: corta(ce.municipio),
+    pares: corta(ce.pares),
+    origenes,
+  })
+  return indicadores.find((i) => i.id === id)!
+}
+
 async function abrir(page: import('@playwright/test').Page, seccion: string) {
   await page.goto(`/eficiencia#${seccion}`, { waitUntil: 'domcontentloaded' })
   await expect(page.locator(`#${seccion}`)).toBeVisible({ timeout: 8000 })
@@ -567,9 +578,24 @@ test.describe('Eficiencia (/eficiencia)', () => {
     // el agua y eso es un coste. Lo que esta prueba vigila es la condición que
     // hace publicable ese cociente: que la fila diga de quién es el dinero y
     // que la comparación sea sólo contra otras concesiones.
+    //
+    // La entrega de 2025 vuelve a traer ese coste a cero y ninguna concesión
+    // publica cociente. El caso se sirve con la ficha del agua que sale de las
+    // mismas filas cortadas en 2024, la última entrega que lo declaró.
+    const c = fichaDe2024('a161-coste-unitario')
+    expect(c.valor, 'el agua de 2024 no trae cociente').toBeGreaterThan(0)
+    expect(c.modoGestion).toBe('concesion')
+    await page.route('**/data/indicadores.json*', (r) =>
+      r.fulfill({
+        json: {
+          ...SNAP,
+          indicadores: SNAP.indicadores.map((i: { id: string }) => (i.id === c.id ? c : i)),
+        },
+      }),
+    )
+    // El `beforeEach` ya cargó la página con el snapshot publicado.
+    await page.reload({ waitUntil: 'domcontentloaded' })
     await abrir(page, 'sec-servicios')
-    expect(CONCESION.length).toBeGreaterThan(0)
-    const c = CONCESION[0]
 
     const fila = page.locator(`.cp-libro tbody tr:has(a[href="${rutaDeServicio(c.id)}"])`)
     await expect(fila).toBeVisible({ timeout: 8000 })
