@@ -19,9 +19,12 @@
  *
  * Los periodos son ACUMULADOS (T4 = enero–diciembre), así que la serie anual
  * sale de los balances T4 y de nada más; publicar un T2 como si fuera medio
- * año comparable sería falso (cada fichero trae además el MISMO periodo del
- * año anterior — el balance de 2021 regala 2020). Dos roturas de esquema que
- * este parser absorbe y sus fixtures fijan:
+ * año comparable sería falso. Cada fichero trae además el mismo periodo de otros
+ * años, y CUÁLES lo dice su cabecera: el de 2021 trae 2020, y el de 2022 trae
+ * 2019 y 2021. Por eso el año se lee de la cabecera y nunca de la posición:
+ * hasta el 22-12-2026 la primera columna se tomaba por «el año anterior», y el
+ * total de 2019 se publicó como 2021. Dos roturas de esquema más que este
+ * parser absorbe y sus fixtures fijan:
  *
  *   · 2023→2024 las filas de municipio ganan el código INE; antes sólo nombre.
  *   · 2021→2022 el árbol gana el desglose convencional/ciber y el TOTAL cambia
@@ -56,9 +59,24 @@ function numero(celda: string | undefined): number | null {
 }
 
 /**
+ * El año de cada columna, leído de la cabecera («Enero-diciembre 2021»). Las de
+ * variación no casan. El guion se repite en algún fichero («enero--diciembre
+ * 2023»), y exigir «diciembre» deja fuera los periodos que no son un año entero.
+ */
+function aniosDeCabecera(linea: string): Map<number, number> {
+  const out = new Map<number, number>()
+  linea.split('\t').forEach((celda, i) => {
+    const m = /^enero-+diciembre\s+(\d{4})$/i.exec(celda.trim())
+    if (m) out.set(i, Number(m[1]))
+  })
+  return out
+}
+
+/**
  * Lee un balance municipal (CSV Jaxi, tabulado, UTF-8 pese a la cabecera HTTP
  * que declara ISO). Devuelve un municipio por bloque de geografía municipal;
- * las comunidades y provincias del mismo fichero no pasan.
+ * las comunidades y provincias del mismo fichero no pasan. Lanza si la cabecera
+ * no dice los años o no trae el pedido: una cifra sin año no se publica.
  */
 export function parseBalanceMunicipal(
   texto: string,
@@ -68,9 +86,13 @@ export function parseBalanceMunicipal(
   // en un diff y dispara no-irregular-whitespace.
   const lineas = texto.replace(/^\uFEFF/, '').split('\n')
   const anioActual = opts.anioActual
-  const anioAnterior = anioActual - 1
 
   const etiquetaTotal = anioActual >= 2022 ? TOTAL_2022_EN_ADELANTE : TOTAL_2021
+
+  const columnas = lineas.map(aniosDeCabecera).find((c) => c.size > 0)
+  if (!columnas) throw new Error('[criminalidad] la cabecera no dice de qué años es el balance')
+  if (![...columnas.values()].includes(anioActual))
+    throw new Error(`[criminalidad] el balance no trae el año ${anioActual}`)
 
   const out: MunicipioCrimen[] = []
   let actual: MunicipioCrimen | null = null
@@ -100,10 +122,10 @@ export function parseBalanceMunicipal(
     const celdas = linea.split('\t')
     const categoria = celdas[0]?.trim()
     if (categoria !== etiquetaTotal) continue
-    const anterior = numero(celdas[1])
-    const presente = numero(celdas[2])
-    if (anterior !== null) actual.totales[anioAnterior] = anterior
-    if (presente !== null) actual.totales[anioActual] = presente
+    for (const [i, anio] of columnas) {
+      const total = numero(celdas[i])
+      if (total !== null) actual.totales[anio] = total
+    }
   }
   return out
 }

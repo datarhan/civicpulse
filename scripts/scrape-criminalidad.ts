@@ -7,8 +7,8 @@
  *            /sec/jaxiPx/files/_px/es/csv/DatosBalanceAnt/l0/{ID}.csv
  *   Población: INE, Cifras oficiales de población (DPOP), tablas 2856/2865/2903
  *
- * Serie anual = balances T4 (acumulado enero–diciembre) desde 2021; el balance
- * de cada año trae también el anterior, así que 2020 sale del de 2021. La tasa
+ * Serie anual = balances T4 (acumulado enero–diciembre) desde 2021; cada balance
+ * trae también otros años: 2020 sale del de 2021 y 2019 del de 2022. La tasa
  * por mil usa la población DEL MISMO AÑO — una tasa de 2021 con padrón de 2025
  * arrastraría el crecimiento del pueblo dentro del crimen.
  *
