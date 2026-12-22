@@ -2,8 +2,9 @@
  * Encuesta de Infraestructura y Equipamientos Locales (EIEL) — el estado que la
  * encuesta DECLARA para las calles, las zonas verdes, las instalaciones
  * deportivas y el alumbrado de Riba-roja (46/214). La publica el ministerio por
- * fases, y cada fase es la encuesta entera. El grado es el que figura en la
- * encuesta: la página no trae la fecha en que se revisó cada sitio.
+ * fases; sus requisitos de entrega de la fase 2026 piden la base entera («se
+ * remitirá la base de datos total»). El grado es el que figura en la encuesta:
+ * la página no trae la fecha en que se revisó cada sitio.
  *
  * La fuente responde JSON, una página por tabla y fase; el CLI
  * (`scripts/scrape-eiel.ts`) hace los GET y este módulo sólo la lee y la suma.
@@ -32,7 +33,7 @@
  *
  * Y lo que el contrato (`tests/parse-eiel.test.ts`) fija de la lectura:
  *
- *   · una fase sin publicar responde 200 con `content: []`: es «sin-datos»,
+ *   · una fase sin filas responde 200 con `content: []`: es «sin-datos»,
  *     nunca cero, y sólo si el sobre de la página llega entero;
  *   · se exige la página completa: lo que no se entiende rompe la lectura;
  *   · un nombre no es una clave. Si llega roto se retiene (`null`) y su fila

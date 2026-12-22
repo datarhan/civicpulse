@@ -697,7 +697,7 @@ describe('resultadosEiel', () => {
 
   it('las etiquetas; la del alumbrado es de calidad del servicio', () => {
     expect(R.items.map((r) => r.etiqueta)).toEqual([
-      'Longitud de calles declarada en mal estado',
+      'Longitud de calles y plazas declarada en mal estado',
       'Superficie de zonas verdes municipales declarada en mal estado',
       'Superficie de instalaciones deportivas de titular municipal declarada en mal estado',
       'Puntos de luz con calidad de servicio declarada mala',
@@ -755,24 +755,33 @@ describe('resultadosEiel', () => {
     expect(v('viario').comoSeLee).toMatch(/^Es el estado/)
   })
 
-  it('comoSeLee entero: los grados que la serie muestra, las fases y la corporación', () => {
+  it('comoSeLee entero: la escala, las fases y la corporación', () => {
     expect(v('viario').comoSeLee).toBe(
       'Es el estado que anotan quienes elaboran la Encuesta de Infraestructura y Equipamientos ' +
         'Locales (bueno, regular y malo), con los criterios de su manual: no es una medición ni ' +
-        'una auditoría, y el dato no trae la fecha de la visita. La encuesta se entrega al ' +
+        'una auditoría, y el dato no trae fecha de ninguna visita. La encuesta se entrega al ' +
         'ministerio por fases; aquí se leen las fases 2021, 2024 y 2025. El estado no depende ' +
         'sólo de lo que gasta el ayuntamiento: se publica junto al coste, nunca dividido por él. ' +
         'La corporación actual se constituyó el 17 de junio de 2023.',
     )
-    expect(v('zonas-verdes').comoSeLee).toContain('(bueno y malo)')
-    expect(unico([pagina('PARQUE', 2024)]).comoSeLee).toMatch(
-      /\(bueno\).*aquí se lee la fase 2024\./,
-    )
+    expect(unico([pagina('PARQUE', 2024)]).comoSeLee).toContain('aquí se lee la fase 2024.')
   })
 
-  it('un grado cuenta aunque sólo aparezca en una fase antigua', () => {
-    const r = unico([alterada('PARQUE', primera, { estado: 'R' }, 2022), pagina('PARQUE', 2024)])
-    expect(r.comoSeLee).toContain('(bueno, regular y malo)')
+  it('la escala sale entera, aunque la tabla no traiga todos los grados', () => {
+    // Las zonas verdes de 2024 están todas en B, y ninguna fase trae una R.
+    expect(SNAP.tablas.zonasVerdes.porFase.map((f) => f.n.R)).toEqual([0, 0, 0])
+    for (const r of [...R.items, unico([pagina('PARQUE', 2024)])]) {
+      expect(r.comoSeLee).toContain('(bueno, regular y malo)')
+    }
+  })
+
+  it('ninguna frase da por hecha una visita ni una fecha de revisión', () => {
+    for (const r of R.items) {
+      const prosa = [r.etiqueta, r.absoluto, r.comoSeLee, r.contexto, ...r.caveats].join(' ')
+      expect(prosa).not.toMatch(/la visita|fecha en que se revisó/)
+      expect(r.comoSeLee).toContain('el dato no trae fecha de ninguna visita')
+      expect(r.contexto).toContain('ni cuándo se revisó cada sitio')
+    }
   })
 
   it('la frase de la corporación sólo si la serie empieza antes', () => {
@@ -790,8 +799,8 @@ describe('resultadosEiel', () => {
   it('el contexto dice la fase del último cambio y ninguna causa', () => {
     expect(v('zonas-verdes').contexto).toBe(
       'El último cambio de esta cifra aparece en la fase 2025. La encuesta no dice la causa de ' +
-        'ningún cambio de estado ni la fecha en que se revisó cada sitio: puede reflejar un ' +
-        'cambio real o una revisión del inventario.',
+        'ningún cambio de estado ni cuándo se revisó cada sitio: puede reflejar un cambio real o ' +
+        'una revisión del inventario.',
     )
     for (const r of R.items) {
       expect(r.contexto).toMatch(/fase 2025/)
@@ -860,7 +869,7 @@ describe('resultadosEiel', () => {
       'Esa calidad no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
         'nunca dividida por él.',
     )
-    expect(luz.contexto).toContain('la causa de ningún cambio de calidad ni la fecha')
+    expect(luz.contexto).toContain('la causa de ningún cambio de calidad ni cuándo')
     expect([luz.etiqueta, luz.comoSeLee, luz.contexto, ...luz.caveats].join(' ')).not.toMatch(
       /estado/i,
     )
@@ -868,7 +877,7 @@ describe('resultadosEiel', () => {
     expect(otras).toHaveLength(3)
     for (const r of otras) {
       expect(r.comoSeLee).toContain('El estado no depende sólo de lo que gasta el ayuntamiento')
-      expect(r.contexto).toContain('ningún cambio de estado ni la fecha')
+      expect(r.contexto).toContain('ningún cambio de estado ni cuándo')
     }
   })
 
@@ -903,8 +912,15 @@ describe('resultadosEiel', () => {
     expect(() => validarResultados({ items: [pasada], ausencias: [] })).toThrow(/absoluto/)
   })
 
+  const PLAZAS =
+    'Las plazas entran con la longitud que les da la encuesta, no con la de un eje de calle.'
+  const TABLA_DE_PARQUES =
+    'La tabla de la encuesta se titula «Parques, jardines y áreas naturales»; aquí se cuentan ' +
+    'todas sus filas, sin quitar ninguna.'
+
   it('las notas de cada resultado, enteras y en orden', () => {
     expect(v('viario').caveats).toEqual([
+      PLAZAS,
       'No pavimentado: 7.753 m, con 291 viviendas sin acceso pavimentado. No entran en el porcentaje.',
       'Travesías (tramos urbanos de carretera): 1.177 m, contadas aparte.',
       'Declarados en estado regular: 14.452 m.',
@@ -912,6 +928,7 @@ describe('resultadosEiel', () => {
     expect(v('zonas-verdes').caveats).toEqual([
       'El porcentaje pesa por la superficie propia de cada sitio (cubierta más al aire libre), ' +
         'no por su parcela.',
+      TABLA_DE_PARQUES,
       'La fase 2024 trae, en lo que aquí se mide, los mismos datos que la fase leída anterior.',
     ])
     expect(v('deportivas').caveats).toEqual([
@@ -927,13 +944,24 @@ describe('resultadosEiel', () => {
     ])
   })
 
-  it('las notas del viario desaparecen con su condición', () => {
+  it('qué tabla se lee se dice siempre, sin ninguna cuenta y sólo donde toca', () => {
+    for (const [prefijo, nota, tabla] of [
+      ['viario', PLAZAS, 'INFRAESTR_VIARIA'],
+      ['zonas-verdes', TABLA_DE_PARQUES, 'PARQUE'],
+    ] as const) {
+      expect(nota).not.toMatch(/\d/)
+      expect(R.items.filter((r) => r.caveats.includes(nota))).toEqual([v(prefijo)])
+      expect(unico([pagina(tabla, 2024)]).caveats).toContain(nota)
+    }
+  })
+
+  it('las demás notas del viario desaparecen con su condición', () => {
     const j = conFilas(
       crudo('INFRAESTR_VIARIA', 2025),
       (f) => f.estado === 'NP' || f.estado === 'R' || f.tipo_infr === 'TR',
       { longitud: 0 },
     )
-    expect(unico([parsePaginaEiel(j, 'INFRAESTR_VIARIA', 2025)]).caveats).toEqual([])
+    expect(unico([parsePaginaEiel(j, 'INFRAESTR_VIARIA', 2025)]).caveats).toEqual([PLAZAS])
     const obra = unico([alterada('INFRAESTR_VIARIA', primera, { estado: 'E' })])
     expect(con(obra, 'En ejecución')).toEqual(['En ejecución: 8.476 m, contados aparte.'])
     expect(con(v('viario'), 'En ejecución')).toEqual([])

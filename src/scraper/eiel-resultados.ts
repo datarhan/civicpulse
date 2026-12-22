@@ -193,8 +193,6 @@ interface Pieza {
     huella: string
     /** El peso del porcentaje. */
     peso: PorGrado
-    /** Lo que decide si un grado sale en la serie. */
-    presencia: PorGrado
   }[]
   /** De la última fase con datos. */
   absoluto: () => string
@@ -227,11 +225,11 @@ function piezaViario({ porFase }: EielSnapshot['tablas']['viario']): Pieza {
   const ultima = porFase.at(-1)
   return {
     servicioRelacionado: 'a1532-150p-coste-unitario',
-    etiqueta: 'Longitud de calles declarada en mal estado',
+    etiqueta: 'Longitud de calles y plazas declarada en mal estado',
     decimales: 2,
     frases: DE_ESTADO,
     loValorado: 'metros de calle con grado',
-    lecturas: porFase.map((f) => ({ ...f, peso: f.metros, presencia: f.metros })),
+    lecturas: porFase.map((f) => ({ ...f, peso: f.metros })),
     absoluto: () => {
       const { sinPavimentar, travesias, enEjecucion } = ultima.aparte
       const aparte = siHay(
@@ -247,20 +245,27 @@ function piezaViario({ porFase }: EielSnapshot['tablas']['viario']): Pieza {
     notas: () => {
       const { sinPavimentar, travesias, enEjecucion } = ultima.aparte
       const viviendas = sinPavimentar.viviendas === 1 ? 'vivienda' : 'viviendas'
-      return siHay(
-        [
-          sinPavimentar.metros,
-          `${ROTULO_ESTADO.NP}: ${fmt(sinPavimentar.metros)} m, con ` +
-            `${fmt(sinPavimentar.viviendas)} ${viviendas} sin acceso pavimentado. ` +
-            'No entran en el porcentaje.',
-        ],
-        [
-          travesias.metros,
-          `Travesías (tramos urbanos de carretera): ${fmt(travesias.metros)} m, contadas aparte.`,
-        ],
-        [enEjecucion.metros, `${ROTULO_ESTADO.E}: ${fmt(enEjecucion.metros)} m, contados aparte.`],
-        [ultima.metros.R, `Declarados en estado regular: ${fmt(ultima.metros.R)} m.`],
-      )
+      return [
+        // El diccionario (p. 69) y el manual (p. 25) no las miden igual: no se dice cómo.
+        'Las plazas entran con la longitud que les da la encuesta, no con la de un eje de calle.',
+        ...siHay(
+          [
+            sinPavimentar.metros,
+            `${ROTULO_ESTADO.NP}: ${fmt(sinPavimentar.metros)} m, con ` +
+              `${fmt(sinPavimentar.viviendas)} ${viviendas} sin acceso pavimentado. ` +
+              'No entran en el porcentaje.',
+          ],
+          [
+            travesias.metros,
+            `Travesías (tramos urbanos de carretera): ${fmt(travesias.metros)} m, contadas aparte.`,
+          ],
+          [
+            enEjecucion.metros,
+            `${ROTULO_ESTADO.E}: ${fmt(enEjecucion.metros)} m, contados aparte.`,
+          ],
+          [ultima.metros.R, `Declarados en estado regular: ${fmt(ultima.metros.R)} m.`],
+        ),
+      ]
     },
     nombresRetenidos: () => 0,
   }
@@ -286,7 +291,7 @@ function piezaEquipamiento(
     decimales: 1,
     frases: DE_ESTADO,
     loValorado: 'superficie propia de titular municipal con grado',
-    lecturas: porFase.map((f) => ({ ...f, peso: f.m2Propia, presencia: f.n })),
+    lecturas: porFase.map((f) => ({ ...f, peso: f.m2Propia })),
     // La superficie primero: es la que da el porcentaje; el número solo daría otro.
     absoluto: () =>
       `${fmt(ultima.m2Propia.M)} m² de ${fmt(total(ultima.m2Propia))} m² valorados · ` +
@@ -327,7 +332,7 @@ function piezaAlumbrado({ porFase }: EielSnapshot['tablas']['alumbrado']): Pieza
     decimales: 1,
     frases: DE_CALIDAD,
     loValorado: 'puntos de luz con grado',
-    lecturas: porFase.map((f) => ({ ...f, peso: f.puntos, presencia: f.puntos })),
+    lecturas: porFase.map((f) => ({ ...f, peso: f.puntos })),
     absoluto: () => `${fmt(ultima.puntos.M)} de ${luces(total(ultima.puntos))}`,
     notas: () => {
       const { puntos, enEjecucion } = ultima
@@ -353,6 +358,10 @@ const PIEZA: Record<TablaEiel, (t: EielSnapshot['tablas']) => Pieza> = {
       etiqueta: 'Superficie de zonas verdes municipales declarada en mal estado',
       uno: 'zona verde',
       varios: 'zonas verdes',
+      // El título del cuadro 53 (manual, p. 109), que abarca más que «zona verde».
+      notaPropia:
+        'La tabla de la encuesta se titula «Parques, jardines y áreas naturales»; aquí se cuentan ' +
+        'todas sus filas, sin quitar ninguna.',
     }),
   INSTAL_DEPORTIVA: (t) =>
     piezaEquipamiento(t.deportivas, {
@@ -387,9 +396,8 @@ function fechaLarga(iso: string): string {
 
 function comoSeLee(pieza: Pieza, mandatoDesde: string): string {
   const { lecturas, frases } = pieza
-  const grados = GRADOS_VALORADOS.filter((g) => lecturas.some((l) => l.presencia[g] > 0)).map((g) =>
-    ROTULO_ESTADO[g].toLowerCase(),
-  )
+  // La escala entera, no los grados vistos: que no haya ningún «regular» también es un dato.
+  const grados = GRADOS_VALORADOS.map((g) => ROTULO_ESTADO[g].toLowerCase())
   const fases = lecturas.map((l) => l.fase)
   const leidas =
     fases.length > 1 ? `se leen las fases ${enLista(fases)}` : `se lee la fase ${fases[0]}`
@@ -397,7 +405,7 @@ function comoSeLee(pieza: Pieza, mandatoDesde: string): string {
   return (
     `${frases.apertura} quienes elaboran la Encuesta de Infraestructura y Equipamientos Locales ` +
     `(${enLista(grados)}), con los criterios de su manual: no es una medición ni una auditoría, ` +
-    'y el dato no trae la fecha de la visita. La encuesta se entrega al ministerio por fases; ' +
+    'y el dato no trae fecha de ninguna visita. La encuesta se entrega al ministerio por fases; ' +
     `aquí ${leidas}. ${frases.cierre}` +
     // El hecho, sin asignar ninguna fase a nadie: una fase no es un año natural.
     (fases[0] < Number(mandatoDesde.slice(0, 4))
@@ -424,7 +432,7 @@ function contexto(
   if (!cambio) return undefined
   return (
     `El último cambio de esta cifra aparece en la fase ${cambio.anio}. La encuesta no dice la ` +
-    `causa de ningún ${frases.cambio} ni la fecha en que se revisó cada sitio: puede reflejar un ` +
+    `causa de ningún ${frases.cambio} ni cuándo se revisó cada sitio: puede reflejar un ` +
     'cambio real o una revisión del inventario.'
   )
 }

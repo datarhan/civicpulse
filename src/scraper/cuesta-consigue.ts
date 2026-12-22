@@ -29,8 +29,8 @@
  * se dice en puntos. Muchos de esos años valen 0 %, y sobre una base cero no
  * hay índice posible: la serie perdería su dirección y la fila diría «sólo hay
  * un año publicado», que es falso. Y donde la base es pequeña el índice existe
- * pero engaña: de 0,33 % a 2,67 % «sube un 709 %», cuando lo que ha cambiado
- * son 2,3 puntos de cada cien. La regla del año base es la misma, con el cero
+ * pero engaña: un cambio de pocos puntos de cada cien se leería como una subida
+ * de varias veces la base. La regla del año base es la misma, con el cero
  * incluido; el grupo tampoco se indexa.
  *
  * ## Qué NO dice
