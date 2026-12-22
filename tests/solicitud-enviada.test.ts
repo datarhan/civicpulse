@@ -1035,7 +1035,12 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
       expect(a.alcance.trim(), `${e.organismo}: ampliada sin decir por qué`).not.toBe('')
       expect(a.fecha).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(a.fecha >= r.fecha, `${e.organismo}: ampliada antes de reclamar`).toBe(true)
-      expect(e.respuesta, `${e.organismo}: ampliada a una respuesta que no consta`).not.toBeNull()
+      // El guion pone el punto final y sigue la frase: ni punto ni mayúscula.
+      expect(a.alcance, `${e.organismo}: el motivo no continúa la frase`).toMatch(
+        /^\p{Ll}.*[^.\s]$/u,
+      )
+      expect(e.respuesta, `${e.organismo}: ampliada a una respuesta que no consta`).toBeTruthy()
+      expect(r.fecha < e.respuesta!.fecha, `${e.organismo}: ya se reclamó contra ella`).toBe(true)
       expect(a.fecha >= e.respuesta!.fecha, `${e.organismo}: ampliada antes de la respuesta`).toBe(
         true,
       )
@@ -1425,7 +1430,7 @@ describe('una reclamación ante el Consell se dice y no mueve el reloj', () => {
         ampliacion: {
           fecha: '2026-12-22',
           registro: 'GVRTE/2026/5925924',
-          alcance: 'por lo que no facilita',
+          alcance: 'que estima la solicitud sin entregar las copias',
         },
       },
     }
@@ -1433,9 +1438,14 @@ describe('una reclamación ante el Consell se dice y no mueve el reloj', () => {
     expect(f).toBe(
       `${fraseDeEnvio(resueltaTarde, '2026-12-22')} El 22 de diciembre de 2026, ` +
         'con registro GVRTE/2026/5925924, se pidió ampliar esa reclamación a la resolución ' +
-        'del 21 de diciembre de 2026, por lo que no facilita.',
+        'del 21 de diciembre de 2026, que estima la solicitud sin entregar las copias.',
     )
     expect(estadoDeEnvio(ampliada, '2026-12-22')).toBe('respondida')
+
+    // Sin respuesta, o reclamada ya contra ella, no hay a qué ampliarla.
+    for (const respuesta of [null, { fecha: '2026-11-25', sentido: 'denegado' as const }]) {
+      expect(fraseDeEnvio({ ...ampliada, respuesta }, '2026-12-22')).not.toMatch(/ampliar/)
+    }
   })
 
   it('reclamada después de la respuesta, la frase sigue el orden y no dice «antes»', () => {

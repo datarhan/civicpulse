@@ -283,11 +283,13 @@ export interface EnvioSolicitud {
     /**
      * Resuelta la solicitud después de reclamar, se pidió que la reclamación
      * alcance también a esa resolución. Lo estrenó la de Turisme Comunitat
-     * Valenciana el 22-12-2026: estimó la solicitud sin entregar las copias, y una
-     * reclamación por falta de resolución puede archivarse porque ya la hay.
+     * Valenciana el 22-12-2026: Turisme estimó la solicitud sin entregar las copias,
+     * y una reclamación por falta de resolución puede archivarse porque ya la hay.
      *
      * Es una petición nuestra: la frase dice «se pidió ampliar» y no «se amplió»,
-     * porque admitirla le toca al órgano y todavía no consta que lo haya hecho.
+     * porque admitirla le toca al órgano. Sólo cabe si la respuesta llegó después de
+     * reclamar: si no, la reclamación ya era contra ella y la frase no la dice (la
+     * prueba de las instantáneas rechaza esa fila).
      * No es la `ampliada` de arriba, que es la del plazo y mueve el reloj; ésta no.
      */
     ampliacion?: {
@@ -295,7 +297,11 @@ export interface EnvioSolicitud {
       fecha: string
       /** El asiento de la ampliación, distinto del de la reclamación. */
       registro: string
-      /** Por qué se amplía, dicho para continuar la frase («por lo que no …»). */
+      /**
+       * Por qué se amplía, dicho de la resolución y para continuar la frase
+       * («…, que estima la solicitud sin …»). No «por lo que no …»: tras la coma
+       * se lee como «por tanto».
+       */
       alcance: string
     }
   }
@@ -465,7 +471,7 @@ export function fraseDeEnvio(e: EnvioSolicitud, hoy: string): string {
         `comunicó que la reclamación ${antes ? 'estaba' : 'está'} admitida a trámite y en período de instrucción, ` +
         `con expediente ${r.admitida.expediente}.`
       : '') +
-    (r.ampliacion && e.respuesta
+    (r.ampliacion && e.respuesta && antes
       ? ` El ${enCastellano(r.ampliacion.fecha)}, con registro ${r.ampliacion.registro}, se pidió ` +
         `ampliar esa reclamación a la resolución del ${enCastellano(e.respuesta.fecha)}, ` +
         `${r.ampliacion.alcance}.`
