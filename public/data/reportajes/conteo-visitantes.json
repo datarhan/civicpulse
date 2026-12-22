@@ -32,6 +32,10 @@
       {
         "fecha": "2026-10-18",
         "texto": "**Se ha retirado de la solicitud enviada por correo el 9 de septiembre a Turisme Comunitat Valenciana una frase que daba su plazo por abierto.** Al contar que el 21 de septiembre Turisme contestó que por correo no podía atender esa solicitud, añadíamos «así que el mes del artículo 20 sigue corriendo». Era cierto ese día, pero era una frase escrita a mano sobre un plazo, y no cambia con él: contado desde el envío, ese mes terminó el 13 de octubre sin resolución, y desde entonces la misma fila decía, justo encima, que había terminado. Ahora dice que esa contestación no detiene el mes del artículo 20; en qué punto está el plazo lo dice sólo la frase que se calcula con la fecha del día en que se lee. La solicitud que se le presentó después por registro, el 21 de septiembre, sigue como estaba. Ninguna cifra cambia."
+      },
+      {
+        "fecha": "2026-12-22",
+        "texto": "**Las dos filas de Turisme Comunitat Valenciana contestadas el 25 de noviembre dicen ahora «estimaron la solicitud», no «lo concedieron».** Es lo que acuerda la resolución de ese día (expediente GVAGIP/2026/774), una sola para las dos: estima la solicitud presentada por registro, a la que la Generalitat había incorporado el texto del correo. «Lo concedieron» se podía leer como que Turisme había entregado los documentos pedidos. No acompañó ninguno: contestó por escrito y, del plan de medidas antifraude municipal, dio el enlace, como ya contaba el resumen de la fila presentada por registro. Ninguna cifra cambia, ni lo que se cuenta de esa resolución."
       }
     ]
   },
@@ -319,7 +323,7 @@
         "pide": "El mismo escrito, como gestora del Plan Territorial de Sostenibilidad Turística en Destino de la Comunitat Valenciana — Programa 2022, en el que se integra el plan de Riba-roja.",
         "respuesta": {
           "fecha": "2026-11-25",
-          "sentido": "concedido",
+          "sentido": "estimado",
           "resumen": "Turisme Comunitat Valenciana no la resolvió por separado: la Generalitat incorporó el texto de este correo a la solicitud presentada por registro el 21 de septiembre (expediente GVAGIP/2026/774), y la resolución de esa solicitud, que se cuenta en su fila, contesta a los dos."
         },
         "incidencias": [
@@ -338,7 +342,7 @@
         "pide": "El mismo escrito del 9 de septiembre, presentado por el trámite que Turisme Comunitat Valenciana indicó al contestar que por correo no podía atenderlo. Añade una pregunta que no existía entonces: si la ampliación del plazo del plan hasta agosto de 2026 —que la Secretaría de Estado de Turismo confirmó el 16 de septiembre— se tramitó a través de Turisme Comunitat Valenciana, copia de la solicitud y de la resolución.",
         "respuesta": {
           "fecha": "2026-11-25",
-          "sentido": "concedido",
+          "sentido": "estimado",
           "resumen": "La resolvió la presidenta de Turisme Comunitat Valenciana, y se notificó el 26 de noviembre (expediente GVAGIP/2026/774). La resolución estima la solicitud —a la que la Generalitat incorporó también el texto del correo del 9 de septiembre— pero no acompaña ningún documento: contesta por escrito a cada punto. Lo que afirma, a la fecha de la resolución: que la justificación final de la ayuda no se había verificado ni aprobado todavía, porque el plazo para que el Ayuntamiento presentara esa documentación seguía abierto hasta el 30 de noviembre de 2026, y que por eso no había aún una lista de comprobación cumplimentada ni una certificación que la declare aprobada; que las memorias publicadas en la Plataforma de Contratación son documentos del Ayuntamiento anteriores a los contratos, no la justificación de la ayuda, y que una referencia errónea o procedente de otra actuación en ellas «no supone, por sí misma», que Turisme la haya validado, porque la correspondencia entre lo aprobado, lo ejecutado y lo justificado se comprueba al justificar; que, para el seguimiento del Plan de Recuperación, el Ayuntamiento aportó en el sistema CoFFEE un acta de recepción de suministros firmada el 3 de julio de 2026 para el expediente 98/2025 y un acta de finalización de servicios firmada el 19 de junio de 2026 para el 100/2025; que el hito nº 220 se eliminó con la adenda al Plan de Recuperación que aprobó el Consejo ECOFIN el 20 de enero de 2026, y que el nº 221 no fija un porcentaje para cada plan; que, según la información de seguimiento a agosto de 2026, el plan de Riba-roja había ejecutado el 94,8 % del presupuesto otorgado y el 100 % de las actuaciones previstas; y que el Ayuntamiento pidió ampliar el plazo de ejecución por la DANA y la Secretaría de Estado de Turismo lo estimó. Para los entregables exigidos en los contratos, la solicitud de ampliación y su resolución, y el resto de la documentación antifraude, remite al Ayuntamiento y a esa Secretaría de Estado; del plan antifraude municipal da el enlace a la web del Ayuntamiento. Se resolvió después del mes que la ley da para resolver, contado desde cualquiera de las fechas que constan en esta fila."
         },
         "incidencias": [

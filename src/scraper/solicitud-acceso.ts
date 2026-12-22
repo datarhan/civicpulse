@@ -93,10 +93,19 @@ export const ESTADO_SOLICITUD_TONO: Record<EstadoSolicitud, string> = {
  * de la Ley 19/2013 aplaza el acceso hasta que la concesión sea firme. Con
  * `concedido` la página diría «lo concedieron» sin un solo documento entregado.
  * Cuando lleguen, la fila pasa a `concedido`.
+ *
+ * `estimado` entró el 2026-12-22: Turisme Comunitat Valenciana acordó «Estimar la
+ * solicitud» en dos resoluciones y no acompañó ningún documento. «Lo concedieron»
+ * se leía como que había dado lo pedido. La frase dice lo que la resolución
+ * acuerda, y qué entregó o dejó sin contestar lo cuenta el `resumen` de la fila.
+ * Por eso la de Hacienda (10-12-2026) sigue en `concedido`: «resuelve CONCEDER el
+ * acceso». Y `concedido-diferido` conserva su verbo porque es el del art. 22.2, y
+ * la frase ya dice que la entrega está aplazada.
  */
 export const SENTIDOS_RESPUESTA = [
   'concedido',
   'concedido-diferido',
+  'estimado',
   'parcial',
   'denegado',
   'no-les-corresponde',
@@ -118,6 +127,7 @@ export const QUE_HICIERON: Record<SentidoRespuesta, string> = {
   concedido: 'lo concedieron',
   'concedido-diferido':
     'lo concedieron, con la entrega aplazada hasta que la concesión sea firme porque un tercero se opuso',
+  estimado: 'estimaron la solicitud',
   parcial: 'lo concedieron en parte',
   denegado: 'lo denegaron',
   'no-les-corresponde': 'contestaron que no les corresponde',

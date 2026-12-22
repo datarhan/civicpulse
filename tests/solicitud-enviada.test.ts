@@ -827,6 +827,32 @@ describe('concedido con la entrega aplazada', () => {
   })
 })
 
+/**
+ * Estimar no es entregar.
+ *
+ * Las dos resoluciones de Turisme Comunitat Valenciana (25-11 y 21-12-2026)
+ * acuerdan «Estimar la solicitud» y no acompañan ningún documento. Con
+ * `concedido` la página decía «lo concedieron», que se lee como que dieron lo
+ * pedido. El sentido propio dice lo que la resolución acuerda.
+ */
+describe('estimada sin acompañar documentos', () => {
+  const estimada: EnvioSolicitud = {
+    organismo: 'Turisme Comunitat Valenciana',
+    calendario: 'generalitat-en-valencia',
+    enviadaEl: '2026-10-12',
+    via: 'el registro electrónico de la Generalitat',
+    registro: 'GVRTE/2026/4658748',
+    respuesta: { fecha: '2026-12-21', sentido: 'estimado' },
+  }
+
+  it('respondida, y dice que la estimaron, no que lo concedieron', () => {
+    expect(estadoDeEnvio(estimada, '2026-12-22')).toBe('respondida')
+    const f = fraseDeEnvio(estimada, '2026-12-22')
+    expect(f).toContain('El 21 de diciembre de 2026 estimaron la solicitud.')
+    expect(f).not.toMatch(/conced/)
+  })
+})
+
 // Desde el 18-09-2026 son DOS las piezas que publican solicitudes con reloj
 // (el conteo y el coste efectivo), y las dos usan este módulo. La prueba recorre
 // las instantáneas en vez de fijar una: la siguiente pieza que publique un
@@ -837,6 +863,14 @@ describe('concedido con la entrega aplazada', () => {
 // ninguna de estas comprobaciones las miró. Ahora sale del directorio: toda
 // instantánea con un bloque `solicitudes` es una pieza que lo publica.
 const DIR_REPORTAJES = 'public/data/reportajes'
+
+/**
+ * El resumen de una fila que dice que la resolución estima («desestima», no). La
+ * fila del correo del 9-9 a Turisme no lo dice —remite a la otra—, y a ésa esta
+ * guarda no la alcanza.
+ */
+const DICE_QUE_ESTIMA =
+  /(?<!\p{L})(estim(a|ó|an|aron|ar) la solicitud|(resolución|es) estimatoria)(?!\p{L})/iu
 const PIEZAS = readdirSync(DIR_REPORTAJES)
   .filter((f) => f.endsWith('.json'))
   .filter((f) => {
@@ -1026,6 +1060,15 @@ describe.each(PIEZAS)('instantánea publicada · %s', (slug) => {
     }
   })
 
+  it('una resolución que estima sin acompañar documentos no se publica como «lo concedieron»', () => {
+    for (const e of d.solicitudes.items.filter((x) => x.respuesta?.sentido === 'concedido')) {
+      expect(
+        e.respuesta!.resumen ?? '',
+        `${e.organismo} (${e.registro ?? e.enviadaEl}): su resumen dice que estima la solicitud`,
+      ).not.toMatch(DICE_QUE_ESTIMA)
+    }
+  })
+
   it('cada ampliación de una reclamación lleva asiento y va después de reclamar y de la respuesta', () => {
     for (const e of d.solicitudes.items.filter((x) => x.reclamada?.ampliacion)) {
       const r = e.reclamada!
@@ -1138,6 +1181,18 @@ it('mide algo: alguna instantánea publica una admisión a trámite', () => {
       ).solicitudes.items,
   ).filter((e) => e.reclamada?.admitida)
   expect(conAdmision.length).toBeGreaterThan(0)
+})
+
+it('mide algo: alguna instantánea publica una solicitud estimada, y su resumen lo dice', () => {
+  const estimadas = PIEZAS.flatMap(
+    (slug) =>
+      (
+        JSON.parse(readFileSync(`public/data/reportajes/${slug}.json`, 'utf8')) as {
+          solicitudes: { items: EnvioSolicitud[] }
+        }
+      ).solicitudes.items,
+  ).filter((e) => e.respuesta?.sentido === 'estimado')
+  expect(estimadas.some((e) => DICE_QUE_ESTIMA.test(e.respuesta!.resumen ?? ''))).toBe(true)
 })
 
 it('mide algo: alguna instantánea publica una reclamación ampliada', () => {
@@ -1411,14 +1466,14 @@ describe('una reclamación ante el Consell se dice y no mueve el reloj', () => {
   // respuesta, y sin «antes» se leería que se reclamó contra ella.
   const resueltaTarde: EnvioSolicitud = {
     ...admitida,
-    respuesta: { fecha: '2026-12-21', sentido: 'concedido' },
+    respuesta: { fecha: '2026-12-21', sentido: 'estimado' },
   }
 
   it('resuelta después de reclamar, dice que la reclamación fue antes y por qué', () => {
     const f = fraseDeEnvio(resueltaTarde, '2026-12-22')
     expect(estadoDeEnvio(resueltaTarde, '2026-12-22')).toBe('respondida')
     expect(f).toMatch(
-      /El 21 de diciembre de 2026 lo concedieron\. Antes, el 7 de diciembre de 2026, se había presentado una reclamación por falta de resolución ante el Consell de Transparència de la Comunitat Valenciana, con registro GVRTE\/2026\/5650630\. En un escrito del 17 de diciembre de 2026, el Consell de Transparència comunicó que la reclamación estaba admitida a trámite y en período de instrucción, con expediente GESOC\/RE\/2026\/1247\.$/,
+      /El 21 de diciembre de 2026 estimaron la solicitud\. Antes, el 7 de diciembre de 2026, se había presentado una reclamación por falta de resolución ante el Consell de Transparència de la Comunitat Valenciana, con registro GVRTE\/2026\/5650630\. En un escrito del 17 de diciembre de 2026, el Consell de Transparència comunicó que la reclamación estaba admitida a trámite y en período de instrucción, con expediente GESOC\/RE\/2026\/1247\.$/,
     )
   })
 
