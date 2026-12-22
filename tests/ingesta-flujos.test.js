@@ -325,6 +325,44 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
   )
 
   it(
+    'al volver a lanzar una pasada vieja, con main ya en veda: no publica',
+    () => {
+      const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-main-')))
+      temporales.push(d)
+      const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' }
+      for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete env[k]
+      const git = (donde, ...a) =>
+        execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], {
+          cwd: join(d, donde),
+          env,
+          encoding: 'utf8',
+          stdio: 'pipe',
+        }).trim()
+      git('.', 'init', '-q', '-b', 'main', 'remoto')
+      const commit = (frozenUntil) => {
+        writeFileSync(join(d, 'remoto/promises.json'), JSON.stringify({ frozenUntil }))
+        git('remoto', 'add', 'promises.json')
+        git('remoto', 'commit', '-q', '-m', 'x')
+        return git('remoto', 'rev-parse', 'HEAD')
+      }
+      const delEvento = commit(null)
+      commit('2999-06-06')
+      // Lo que baja `actions/checkout`: su `ref`, y sin él el commit del evento.
+      const { ref } = pasos(wf).find((p) => p.uses?.startsWith('actions/checkout')).with
+      const rama = ref?.replace('${{ github.event.repository.default_branch }}', 'main')
+      git('.', 'clone', '-q', 'remoto', 'pasada')
+      git('pasada', 'checkout', '-q', rama ?? delEvento)
+      const { frozenUntil } = JSON.parse(readFileSync(join(d, 'pasada/promises.json'), 'utf8'))
+
+      const r = ingesta(wf, cuerpo(wf), { frozenUntil })
+      expect(r.aplicar.codigo).not.toBe(0)
+      expect(r.comentarios).toContain('periodo electoral')
+      expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+
+  it(
     'editado entre dos aprobaciones: avisa una vez, y la siguiente etiqueta publica',
     () => {
       const editado = '2026-12-05T11:00:00Z'

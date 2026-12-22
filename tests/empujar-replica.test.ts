@@ -1,8 +1,11 @@
 import { execFileSync, spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
+
+import { PROMESAS, SALIDA_VEDA } from '../scripts/lib/veda'
+import { TSX_DIRECTO } from './setup/tsx-directo'
 
 /** `scripts/empujar-replica.sh` con git de verdad: un remoto y dos clones, sin red. */
 const GUION = resolve('scripts/empujar-replica.sh')
@@ -27,6 +30,7 @@ function monta() {
   const git = (donde: string, ...a: string[]) =>
     execFileSync('git', a, { cwd: join(d, donde), env, encoding: 'utf8', stdio: 'pipe' }).trim()
   const comitea = (donde: string, fichero: string, texto: string) => {
+    mkdirSync(dirname(join(d, donde, fichero)), { recursive: true })
     writeFileSync(join(d, donde, fichero), texto)
     git(donde, 'add', fichero)
     git(donde, 'commit', '-q', '-m', `${donde}: ${fichero}`)
@@ -35,6 +39,7 @@ function monta() {
   git('.', 'clone', '-q', 'remoto.git', 'otro')
   git('otro', 'checkout', '-q', '-B', 'main')
   comitea('otro', 'replicas.json', 'inicio\n')
+  comitea('otro', PROMESAS, JSON.stringify({ frozenUntil: null }))
   git('otro', 'push', '-q', 'origin', 'main')
   git('.', 'clone', '-q', 'remoto.git', 'ingesta')
   comitea('ingesta', 'replicas.json', 'la réplica\n')
@@ -42,11 +47,23 @@ function monta() {
   mkdirSync(join(d, 'bin'))
   const log = join(d, 'gh.log')
   writeFileSync(join(d, 'bin/gh'), `#!/bin/sh\necho "$@" >> "${log}"\n`, { mode: 0o755 })
-  const empuja = () => {
+  // `npx tsx <guion> …`, con el tsx de aquí.
+  writeFileSync(
+    join(d, 'bin/npx'),
+    `#!/bin/sh\nshift\nexec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$@"\n`,
+    { mode: 0o755 },
+  )
+  const empuja = (extra: NodeJS.ProcessEnv = {}) => {
     const r = spawnSync('bash', [GUION], {
       cwd: join(d, 'ingesta'),
       encoding: 'utf8',
-      env: { ...env, PATH: `${join(d, 'bin')}:${env.PATH}`, ISSUE_NUMBER: '7', ESPERA: '0' },
+      env: {
+        ...env,
+        PATH: `${join(d, 'bin')}:${env.PATH}`,
+        ISSUE_NUMBER: '7',
+        ESPERA: '0',
+        ...extra,
+      },
     })
     return {
       codigo: r.status,
@@ -78,6 +95,36 @@ describe('empujar-replica.sh', () => {
     expect(m.publicado('replicas.json')).toBe('la réplica')
     expect(m.publicado('nocturna.json')).toBe('datos')
     expect(r.comentarios).toBe('')
+  })
+
+  it.each([
+    ['empieza la veda', JSON.stringify({ frozenUntil: '2999-06-06' }), SALIDA_VEDA],
+    ['no se puede saber si la hay', '{', 1],
+  ])('si mientras tanto %s, no empuja y lo dice', (_que, promesas, codigo) => {
+    const m = monta()
+    m.comitea('otro', PROMESAS, promesas)
+    m.git('otro', 'push', '-q', 'origin', 'main')
+    const antes = m.git('remoto.git', 'rev-parse', 'main')
+    // La copia de trabajo no cuenta: cuenta lo que hay en main.
+    writeFileSync(join(m.d, 'ingesta/otro.txt'), 'sin comitear')
+    const r = m.empuja()
+    expect(r.codigo, r.salida).toBe(codigo)
+    expect(m.git('remoto.git', 'rev-parse', 'main')).toBe(antes)
+    expect(r.comentarios.match(/No se ha publicado/g)).toHaveLength(1)
+    expect(r.comentarios).toContain('issue comment 7')
+    expect(r.comentarios.includes('Acaba de empezar el periodo electoral')).toBe(
+      codigo === SALIDA_VEDA,
+    )
+    expect(r.comentarios).toMatch(/le(er|erla) otra vez/)
+  })
+
+  it('empuja la rama que tiene puesta, y no la del evento', () => {
+    const m = monta()
+    m.git('ingesta', 'branch', 'de-otro-sitio')
+    const r = m.empuja({ GITHUB_REF_NAME: 'de-otro-sitio' })
+    expect(r.codigo, r.salida).toBe(0)
+    expect(m.publicado('replicas.json')).toBe('la réplica')
+    expect(m.git('remoto.git', 'branch', '--list', 'de-otro-sitio')).toBe('')
   })
 
   it('si choca, no fuerza nada: sale con 1 y lo dice en el issue', () => {

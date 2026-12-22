@@ -199,12 +199,13 @@ made after it is: the next run only comments that the text has changed, and the
 label applied after that comment publishes. `ingest-pleno-votes.yml` does not
 use the script yet.
 
-**One reply at a time.** The reply ingests share the concurrency group
-`ingesta-replicas`, which is theirs alone. GitHub keeps a single run waiting in
-a group: a third one cancels the second, which then publishes nothing and says
-nothing in its issue, so after labelling several at once check that each issue
-was closed. If `main` moves meanwhile, `scripts/empujar-replica.sh` rebases and
-retries; if it still cannot push, it comments that nothing was published.
+**One queue per issue.** Replies on different issues run independently; two runs
+on the same issue wait for each other. Each run checks out today's default
+branch, not the event's commit, so re-running an old one reads the current
+freeze. If `main` moves meanwhile, `scripts/empujar-replica.sh` rebases, checks
+the freeze again and retries. Two replies that touch the same file within a
+minute can conflict: the loser is refused with a «No se ha publicado» comment on
+its own issue, and publishes when it is read again and re-labelled.
 
 Several templates share the `derecho-replica` label, so each ingest routes on
 the label that only its own template applies (`hallazgo`, `periodista`,

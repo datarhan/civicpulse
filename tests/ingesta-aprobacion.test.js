@@ -189,7 +189,7 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
         expect(run, fichero).not.toMatch(/\$\{\{/)
   })
 
-  it('las réplicas van de una en una, en una fila que no es de nadie más', () => {
+  it('cada réplica tiene su cola: ninguna cancela a la de otro issue', () => {
     const grupo = (doc) => [doc.concurrency, ...Object.values(doc.jobs).map((j) => j.concurrency)]
     const deReplicas = todas.filter((w) => /ingesta:replica/.test(w.texto)).map((w) => w.fichero)
     for (const f of deReplicas) {
@@ -197,7 +197,8 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       // En el trabajo: arriba, las pasadas que el `if` salta cancelarían la que espera.
       expect(doc.concurrency, f).toBeUndefined()
       expect(doc.jobs.ingest.concurrency, f).toEqual({
-        group: 'ingesta-replicas',
+        group:
+          'ingesta-${{ github.workflow }}-${{ github.event.issue.number || inputs.issue_number }}',
         'cancel-in-progress': false,
       })
       expect(sinComentarios(leer(f)), f).toMatch(EMPUJA_REPLICA)
@@ -207,7 +208,24 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       .flatMap((f) => grupo(load(leer(f))).filter(Boolean))
       .map((c) => c.group ?? c)
     expect(ajenos).toContain('scrape')
-    expect(ajenos).not.toContain('ingesta-replicas')
+    expect(ajenos.filter((g) => g.startsWith('ingesta-'))).toEqual([])
+    // El nombre del workflow va en el grupo: tiene que haberlo, y no repetirse.
+    const nombres = deReplicas.map((f) => load(leer(f)).name)
+    expect(nombres.every(Boolean)).toBe(true)
+    expect(new Set(nombres).size).toBe(deReplicas.length)
+  })
+
+  // Sin `ref`, volver a lanzar una pasada lee la veda del commit de aquel día.
+  it('cada réplica se aplica sobre la rama por defecto de hoy, no sobre la del evento', () => {
+    const replicas = todas.filter((w) => /ingesta:replica/.test(w.texto))
+    expect(replicas).toHaveLength(5)
+    for (const { fichero } of replicas) {
+      const bajan = load(leer(fichero)).jobs.ingest.steps.filter((s) =>
+        s.uses?.startsWith('actions/checkout@'),
+      )
+      expect(bajan, fichero).toHaveLength(1)
+      expect(bajan[0].with.ref, fichero).toBe('${{ github.event.repository.default_branch }}')
+    }
   })
 
   it('lo que imprimen los pasos que leen el texto no puede dar órdenes a Actions', () => {

@@ -6,11 +6,17 @@
 # Si `main` se ha movido —la nocturna, una tarea local, otra réplica—, rebasa y
 # vuelve a probar, hasta cinco veces. No fuerza nada: si choca o no llega, lo dice
 # en el issue y sale con 1, para que el paso siguiente no lo cierre diciendo
-# «Réplica publicada». Hasta el 23-12-2026 un empujón rechazado perdía la réplica
+# «Réplica publicada». Tras cada rebase mira otra vez la veda: si `main` ha entrado
+# en ella, no empuja y sale con 3 (SALIDA_VEDA). Hasta el 23-12-2026 un empujón rechazado perdía la réplica
 # sin decírselo a nadie. Lo ejecuta `tests/empujar-replica.test.ts`.
 set -euo pipefail
 
-RAMA="${GITHUB_REF_NAME:-$(git branch --show-current)}"
+# La rama puesta, que es la que baja el checkout, y no la del evento.
+RAMA="$(git branch --show-current)"
+[ -n "$RAMA" ] || { echo "::error::no hay ninguna rama puesta"; exit 1; }
+AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROMESAS="$(mktemp)"
+trap 'rm -f "$PROMESAS"' EXIT
 MOTIVO='el sitio se está actualizando y no ha dejado sitio en cinco intentos'
 for INTENTO in 1 2 3 4 5; do
   if git push origin "HEAD:refs/heads/${RAMA}"; then exit 0; fi
@@ -21,6 +27,18 @@ for INTENTO in 1 2 3 4 5; do
     git rebase --abort || true
     MOTIVO='otro cambio publicado mientras tanto toca el mismo fichero'
     break
+  else
+    # Lo comiteado en `main`, no la copia de trabajo.
+    git show FETCH_HEAD:public/data/promises.json > "$PROMESAS" || true
+    VEDA=0
+    npx tsx "$AQUI/parar-en-veda.ts" "$PROMESAS" || VEDA=$?
+    if [ "$VEDA" -eq 3 ]; then
+      gh issue comment "$ISSUE_NUMBER" --body "No se ha publicado. Acaba de empezar el periodo electoral (LOREG art. 50) y hasta que termine no publicamos ninguna réplica. La tuya queda guardada en este issue, que sigue abierto, y no hace falta que la envíes otra vez. Cuando termine, quien mantiene el sitio tiene que leer otra vez la réplica entera antes de volver a poner la etiqueta «publicar»."
+      exit 3
+    elif [ "$VEDA" -ne 0 ]; then
+      MOTIVO='no se ha podido comprobar si hay periodo electoral'
+      break
+    fi
   fi
   sleep $((INTENTO * ${ESPERA:-3}))
 done

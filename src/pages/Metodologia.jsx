@@ -558,8 +558,8 @@ function ContratoEditorial() {
               civicpulse_es@proton.me
             </a>
             . Una réplica no se publica al enviarla: un mantenedor comprueba antes que viene de
-            quien la firma. Plazo de revisión: 24 h hábiles (L-V). Plazo de resolución: 72 h. Son
-            los mismos plazos que fija{' '}
+            quien la firma. Plazo de revisión: 24 h hábiles (L-V). Plazo de resolución: 72 h; en
+            periodo electoral, las réplicas esperan a que termine. Son los mismos plazos que fija{' '}
             <a href="/aviso-legal" style={{ color: 'var(--civic)' }}>
               /aviso-legal
             </a>
