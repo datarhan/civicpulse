@@ -36,7 +36,7 @@ import {
   type TablaEiel,
 } from './eiel'
 import { sha256Short } from './hash'
-import type { IndicadorResultado } from './resultados'
+import { validarResultados, type IndicadorResultado } from './resultados'
 
 // ── El snapshot ──────────────────────────────────────────────────────────────
 
@@ -534,24 +534,81 @@ export function huellaDeSnapshot({ generatedAt: _fecha, ...resto }: EielSnapshot
   return sha256Short(canonico(resto))
 }
 
-/** Qué fases de una tabla se mueven, comparando las huellas de lo medido. */
-function cambiosDeFases(tabla: TablaEiel, previo: EielSnapshot | null, nuevo: EielSnapshot) {
-  const huellas = (s: EielSnapshot | null) => {
-    const porFase: Fase<unknown>[] = s?.tablas[CLAVE_DE_TABLA[tabla]].porFase ?? []
-    return new Map(porFase.map((f) => [f.fase, f.huella] as const))
+type Malo = AgregadoEquipamiento['malos'][number]
+const conNombre = (m: Malo) =>
+  `${m.nombre === null ? '[nombre ilegible]' : `«${m.nombre}»`} (${m.entidad})`
+
+/** Los sitios que la página listaría por su nombre, para que se lean antes de confirmar. */
+export function listaDeMalos(s: EielSnapshot): string[] {
+  return (['PARQUE', 'INSTAL_DEPORTIVA'] as const).flatMap((tabla) => {
+    const { ultimo } = s.tablas[CLAVE_DE_TABLA[tabla]] as TablaEquipamiento
+    return (ultimo?.filas ?? []).map(
+      (m) => `${tabla} · fase ${ultimo.fase}: ${conNombre(m)} · ${fmt(m.m2Propia)} m²`,
+    )
+  })
+}
+
+/** Lo que está en `xs` y no en `ys`, contando repetidos. */
+function menos(xs: string[], ys: string[]): string[] {
+  const quedan = [...ys]
+  return xs.filter((x) => {
+    const i = quedan.indexOf(x)
+    if (i >= 0) quedan.splice(i, 1)
+    return i < 0
+  })
+}
+
+/**
+ * Lo que cambia en una tabla: las fases cuyas medidas se mueven, los nombres de
+ * la lista y los ilegibles. `resto` dice si cambia algo más que esas líneas no
+ * cuentan: una fase que vuelve a entregarse no puede tapar otro cambio.
+ */
+function cambiosDeTabla(
+  tabla: TablaEiel,
+  previo: EielSnapshot | null,
+  nuevo: EielSnapshot,
+): { lineas: string[]; resto: boolean } {
+  interface Leida {
+    porFase: Fase<{ nombresRetenidos?: number }>[]
+    ultimo?: TablaEquipamiento['ultimo']
   }
-  const [antes, ahora] = [huellas(previo), huellas(nuevo)]
-  return [...new Set([...antes.keys(), ...ahora.keys()])]
+  const vacia: Leida = { porFase: [] }
+  const antes: Leida = previo?.tablas[CLAVE_DE_TABLA[tabla]] ?? vacia
+  const ahora: Leida = nuevo.tablas[CLAVE_DE_TABLA[tabla]]
+  const de = (t: Leida, fase: number) => t.porFase.find((f) => f.fase === fase)
+
+  const movidas = [...new Set([...antes.porFase, ...ahora.porFase].map((f) => f.fase))]
     .sort((a, b) => a - b)
-    .filter((fase) => antes.get(fase) !== ahora.get(fase))
-    .map((fase) => {
-      const que = !antes.has(fase)
-        ? 'nueva'
-        : !ahora.has(fase)
-          ? 'tenía datos y ahora no'
-          : 'vuelve a entregarse con otras medidas'
-      return `${tabla} · fase ${fase}: ${que}`
+    .filter((fase) => de(antes, fase)?.huella !== de(ahora, fase)?.huella)
+  const deFases = movidas.flatMap((fase) => {
+    const [a, b] = [de(antes, fase), de(ahora, fase)]
+    const donde = `${tabla} · fase ${fase}:`
+    if (!a) return [`${donde} nueva`]
+    if (!b) return [`${donde} tenía datos y ahora no`]
+    return [
+      `${donde} vuelve a entregarse con otras medidas`,
+      ...(a.nombresRetenidos === b.nombresRetenidos
+        ? []
+        : [`${donde} nombres ilegibles, ${a.nombresRetenidos} → ${b.nombresRetenidos}`]),
+    ]
+  })
+
+  const nombres = (t: Leida) => (t.ultimo?.filas ?? []).map(conNombre)
+  const lista = `${tabla} · declarados en mal estado:`
+  const deNombres = previo
+    ? [
+        ...menos(nombres(antes), nombres(ahora)).map((n) => `${lista} sale ${n}`),
+        ...menos(nombres(ahora), nombres(antes)).map((n) => `${lista} entra ${n}`),
+      ]
+    : []
+
+  const ultimaMovida = [antes, ahora].some((t) => t.ultimo && movidas.includes(t.ultimo.fase))
+  const sinContar = (t: Leida) =>
+    canonico({
+      porFase: t.porFase.filter((f) => !movidas.includes(f.fase)),
+      ultimo: ultimaMovida ? null : t.ultimo?.filas.map(({ nombre: _n, ...m }) => m),
     })
+  return { lineas: [...deFases, ...deNombres], resto: sinContar(antes) !== sinContar(ahora) }
 }
 
 function cambiosDeValores(previo: EielSnapshot | null, nuevo: EielSnapshot): string[] {
@@ -568,26 +625,21 @@ function cambiosDeValores(previo: EielSnapshot | null, nuevo: EielSnapshot): str
 }
 
 /**
- * Lo que cambiaría en el sitio, una línea por cambio. Lo que cambia sin mover
- * una medida (un nombre, la fuente, una fase consultada y vacía) sale en la
- * última: un avance con cambios nunca los calla.
+ * Lo que cambiaría en el sitio, una línea por cambio. Lo que ninguna otra línea
+ * cuenta (la fuente, una fase consultada y vacía) sale en la última: un avance
+ * con cambios nunca los calla.
  */
 function cambiosEntre(previo: EielSnapshot | null, nuevo: EielSnapshot): string[] {
   const porTabla = TABLAS_EIEL.map((tabla) => ({
     clave: CLAVE_DE_TABLA[tabla],
-    lineas: cambiosDeFases(tabla, previo, nuevo),
+    ...cambiosDeTabla(tabla, previo, nuevo),
   }))
   const otros = previo
     ? [
         ...(['fuente', 'fases', 'stats'] as const).filter(
           (k) => canonico(previo[k]) !== canonico(nuevo[k]),
         ),
-        ...porTabla
-          .filter(
-            ({ clave, lineas }) =>
-              !lineas.length && canonico(previo.tablas[clave]) !== canonico(nuevo.tablas[clave]),
-          )
-          .map(({ clave }) => `tablas.${clave}`),
+        ...porTabla.filter((t) => t.resto).map((t) => `tablas.${t.clave}`),
       ]
     : []
   return [
@@ -595,6 +647,11 @@ function cambiosEntre(previo: EielSnapshot | null, nuevo: EielSnapshot): string[
     ...cambiosDeValores(previo, nuevo),
     ...(otros.length ? [`también cambia: ${otros.join(', ')}`] : []),
   ]
+}
+
+/** ¿Falta la licencia comprobada, o alguno de los dos textos que la acompañan? */
+export function faltaLaLicencia(f: EielSnapshot['fuente']): boolean {
+  return !f.licenciaComprobada || !f.atribucion || !f.licencia
 }
 
 /**
@@ -621,7 +678,7 @@ export function decidirEscritura(a: {
 } {
   const { previo, nuevo, licencia, veda, confirmar } = a
   const cambios = cambiosEntre(previo, nuevo)
-  if (!licencia || !nuevo.fuente.atribucion || !nuevo.fuente.licencia) {
+  if (faltaLaLicencia({ ...nuevo.fuente, licenciaComprobada: licencia })) {
     return { escribir: false, motivo: 'sin-licencia', cambios }
   }
   if (previo && huellaDeSnapshot(previo) === huellaDeSnapshot(nuevo)) {
@@ -675,44 +732,76 @@ export async function confirmarAvance(a: {
 // ── Hacia indicadores.json ───────────────────────────────────────────────────
 
 /**
+ * Los resultados, ya pasados por el validador que usa `compute:indicadores`. Los
+ * dos pasos de la orden la llaman: lo que no se podría publicar no llega ni a avance.
+ */
+export function resultadosPublicables(snap: EielSnapshot): ReturnType<typeof resultadosEiel> {
+  const r = resultadosEiel(snap)
+  validarResultados({ items: r.items, ausencias: [] })
+  return r
+}
+
+/** Los resultados de la EIEL que ya están publicados, tal cual. */
+function publicadosEn(indicadores: unknown): IndicadorResultado[] {
+  const items = (indicadores as { resultados?: { items?: IndicadorResultado[] } } | null)
+    ?.resultados?.items
+  if (!Array.isArray(items)) {
+    throw new Error(
+      '[eiel] el indicadores.json en disco no trae resultados.items: no se sabe qué hay publicado',
+    )
+  }
+  return items.filter((i) => IDS_EIEL.includes(i.id))
+}
+
+/**
  * Los resultados que `compute-indicadores.ts` publica. Los ficheros llegan como
  * funciones para no abrir el que no toca, y lo que ellas lancen sube tal cual:
  * un fichero que está y no se puede leer no es «sin resultado».
  *
  * En veda electoral no se recalcula nada: se arrastra, letra por letra, lo que
  * ya estaba publicado. La pasada nocturna no mueve estas cifras ni su prosa.
+ *
+ * Por la veda sólo se pregunta si hay algo de la EIEL que decidir. Preguntar
+ * falla cerrado si `promises.json` no se lee, y una pasada sin nada de la EIEL no
+ * tiene por qué caer por eso.
  */
 export function eielParaIndicadores(a: {
-  /** La fecha de fin de la veda (`vedaActiva()`), o `null` si no la hay. */
-  veda: string | null
-  /** `eiel.json`; `null` sólo si el fichero no existe. */
-  snapshot: () => EielSnapshot | null
-  /** El `indicadores.json` que hay en disco. */
+  /** ¿Existe `eiel.json`? */
+  hayFichero: boolean
+  snapshot: () => EielSnapshot
+  /** El `indicadores.json` que hay en disco; `null` sólo si no existe. */
   indicadores: () => unknown
+  /** `vedaActiva()`: la fecha de fin de la veda, o `null` si no la hay. */
+  veda: () => string | null
 }): { items: IndicadorResultado[]; avisos: string[] } {
-  if (a.veda !== null) {
-    const enDisco = a.indicadores() as { resultados?: { items?: IndicadorResultado[] } } | null
-    const publicados = enDisco?.resultados?.items
-    if (!Array.isArray(publicados)) {
-      throw new Error(
-        '[eiel] hay veda y el indicadores.json en disco no trae resultados.items: ' +
-          'no se sabe qué conservar',
-      )
-    }
-    const items = publicados.filter((i) => IDS_EIEL.includes(i.id))
+  const sinResultado = { items: [], avisos: ['sin resultado de EIEL — no hay eiel.json'] }
+  if (!a.hayFichero && nadaPublicado(a.indicadores)) return sinResultado
+
+  const veda = a.veda()
+  if (veda !== null) {
+    const items = publicadosEn(a.indicadores())
     return {
       items,
       avisos: [
-        `EIEL: veda electoral hasta ${a.veda} — no se recalcula; ` +
+        `EIEL: veda electoral hasta ${veda} — no se recalcula; ` +
           `se conservan los resultados ya publicados (${items.length})`,
       ],
     }
   }
-  const snap = a.snapshot()
-  if (snap === null) return { items: [], avisos: ['sin resultado de EIEL — no hay eiel.json'] }
-  const { items, omitidas } = resultadosEiel(snap)
+  if (!a.hayFichero) return sinResultado
+  const { items, omitidas } = resultadosEiel(a.snapshot())
   return {
     items,
     avisos: omitidas.map((o) => `EIEL: sin resultado de ${o.tabla} — ${o.motivo}`),
+  }
+}
+
+/** Sólo si se sabe: un fichero ilegible no dice que no hubiera nada, y manda la veda. */
+function nadaPublicado(indicadores: () => unknown): boolean {
+  try {
+    const enDisco = indicadores()
+    return enDisco === null || publicadosEn(enDisco).length === 0
+  } catch {
+    return false
   }
 }

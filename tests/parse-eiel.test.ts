@@ -30,11 +30,15 @@ import {
   decidirEscritura,
   eielParaIndicadores,
   exigirAlgunDato,
+  faltaLaLicencia,
   huellaDeSnapshot,
   licenciaComprobada,
+  listaDeMalos,
   resultadosEiel,
+  resultadosPublicables,
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
+import { pedirEiel } from '../scripts/lib/eiel-fetch'
 import { TABLA_EIEL_DE_SERVICIO } from '../src/scraper/eiel-servicios'
 import { CAUSAL, validarResultados, type IndicadorResultado } from '../src/scraper/resultados'
 
@@ -1267,6 +1271,14 @@ describe('decidirEscritura', () => {
     },
   )
 
+  it('la misma regla para la orden entera, antes de preguntar a nadie', () => {
+    const { fuente } = SNAP
+    expect(faltaLaLicencia(fuente)).toBe(false)
+    expect(faltaLaLicencia({ ...fuente, licenciaComprobada: null })).toBe(true)
+    expect(faltaLaLicencia({ ...fuente, atribucion: null })).toBe(true)
+    expect(faltaLaLicencia({ ...fuente, licencia: null })).toBe(true)
+  })
+
   it('lo mismo con otra fecha es sin-cambios: sólo se vuelve a fechar si se confirma', () => {
     const previo = deDisco(SNAP, '2026-01-01T00:00:00Z')
     const sinCambios = { motivo: 'sin-cambios', cambios: [] }
@@ -1333,9 +1345,131 @@ describe('decidirEscritura', () => {
     const nombre = conPagina(
       alterada('PARQUE', (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }),
     )
-    expect(decidir({ nuevo: nombre }).cambios).toEqual(['también cambia: tablas.zonasVerdes'])
+    expect(decidir({ nuevo: nombre }).cambios).toEqual([
+      'PARQUE · declarados en mal estado: sale «MAS DE BALO 1» (0005)',
+      'PARQUE · declarados en mal estado: entra «X» (0005)',
+    ])
     const fuente = { ...SNAP, fuente: { ...SNAP.fuente, licencia: 'otra licencia' } }
     expect(decidir({ nuevo: fuente }).cambios).toEqual(['también cambia: fuente'])
+  })
+})
+
+describe('un cambio no tapa otro de la misma tabla', () => {
+  const cambios = (previo: EielSnapshot, nuevo: EielSnapshot) =>
+    decidirEscritura({
+      previo: deDisco(previo),
+      nuevo,
+      licencia: LICENCIA,
+      veda: false,
+      confirmar: false,
+    }).cambios
+
+  it('una fase que vuelve a entregarse y, en ella, un nombre cambiado: salen los dos', () => {
+    const j = conFilas(crudo('PARQUE', 2025), primera, { s_sola: 29301 })
+    const nuevo = conPagina(
+      parsePaginaEiel(
+        conFilas(j, (f) => f.nombre === 'MAS DE BALO 1', { nombre: 'X' }),
+        'PARQUE',
+        2025,
+      ),
+    )
+    expect(cambios(SNAP, nuevo)).toEqual([
+      'PARQUE · fase 2025: vuelve a entregarse con otras medidas',
+      'PARQUE · declarados en mal estado: sale «MAS DE BALO 1» (0005)',
+      'PARQUE · declarados en mal estado: entra «X» (0005)',
+    ])
+  })
+
+  it('una fase nueva y un nombre que se arregla en otra ya leída: salen los dos', () => {
+    // 2023 trae un nombre roto; que la fuente lo corrija no mueve ninguna medida.
+    const sin2025 = construir(PAGINAS.filter((p) => !(p.tabla === 'PARQUE' && p.fase === 2025)))
+    const nuevo = conPagina(comoFase(pagina('PARQUE', 2024), 2023))
+    const c = cambios(sin2025, nuevo)
+    expect(c).toContain('PARQUE · fase 2025: nueva')
+    expect(c.at(-1)).toMatch(/^también cambia: .*tablas\.zonasVerdes/)
+  })
+
+  it('una fase que vuelve a entregarse con un nombre ilegible lo dice', () => {
+    const nuevo = conPagina(alterada('PARQUE', primera, { nombre: '', s_sola: 29301 }))
+    expect(cambios(SNAP, nuevo)).toEqual([
+      'PARQUE · fase 2025: vuelve a entregarse con otras medidas',
+      'PARQUE · fase 2025: nombres ilegibles, 0 → 1',
+    ])
+  })
+})
+
+describe('listaDeMalos', () => {
+  it('los nombres de la última fase, como los escribe la fuente', () => {
+    const lista = listaDeMalos(SNAP)
+    const { zonasVerdes, deportivas } = SNAP.tablas
+    expect(lista).toHaveLength(zonasVerdes.ultimo.filas.length + deportivas.ultimo.filas.length)
+    expect(lista[0]).toBe('PARQUE · fase 2025: «MAS DE BALO 1» (0005) · 60.305 m²')
+    expect(lista).toContain(
+      'INSTAL_DEPORTIVA · fase 2025: «POLIDEPORTIVO MUNICIPAL» (0002) · 16.077 m²',
+    )
+  })
+
+  it('un nombre retenido no se inventa', () => {
+    const s = construir([alterada('PARQUE', primera, { nombre: '', estado: 'M' })])
+    expect(listaDeMalos(s)).toContain('PARQUE · fase 2025: [nombre ilegible] (0001) · 29.300 m²')
+  })
+})
+
+describe('resultadosPublicables', () => {
+  it('con la licencia puesta, lo mismo que resultadosEiel', () => {
+    expect(resultadosPublicables(SNAP)).toEqual(R)
+  })
+
+  it('lo que el validador rechaza no pasa del avance', () => {
+    const fuente = { ...SNAP.fuente, url: '' }
+    expect(() => resultadosPublicables({ ...SNAP, fuente })).toThrow(/^\[resultados\]/)
+  })
+})
+
+describe('pedirEiel', () => {
+  /** Nunca sale a la red: `pedirEiel` exige que le den con qué pedir. */
+  const con200 = (cuerpo: string, status = 200) =>
+    (async () => new Response(cuerpo, { status })) as typeof fetch
+
+  it('devuelve el cuerpo tal cual y pide la tabla y la fase que se le dicen', async () => {
+    const vistas: [string, RequestInit][] = []
+    const espia = (async (url: string, init: RequestInit) => {
+      vistas.push([url, init])
+      return new Response('{"a":1}')
+    }) as unknown as typeof fetch
+    expect(await pedirEiel('PARQUE', 2025, espia)).toBe('{"a":1}')
+    expect(vistas).toHaveLength(1)
+    expect(vistas[0][0]).toMatch(/\/PARQUE\?operacion=I$/)
+    expect(vistas[0][1].headers).toMatchObject({ ineCode: '46', municipio: '214', fase: '2025' })
+  })
+
+  it('un fallo de red o un plazo agotado dice qué se pedía, y conserva la causa', async () => {
+    const causa = new TypeError('fetch failed')
+    const cae = (async () => {
+      throw causa
+    }) as typeof fetch
+    await expect(pedirEiel('PARQUE', 2024, cae)).rejects.toMatchObject({
+      message: '[eiel] PARQUE fase 2024: no se pudo leer la fuente (fetch failed)',
+      cause: causa,
+    })
+    // El plazo también puede agotarse a mitad del cuerpo.
+    const aMedias = (async () => ({
+      status: 200,
+      text: async () => {
+        throw new DOMException('timeout', 'TimeoutError')
+      },
+    })) as unknown as typeof fetch
+    await expect(pedirEiel('ALUMBRADO', 2021, aMedias)).rejects.toThrow(
+      /^\[eiel\] ALUMBRADO fase 2021: .*timeout/,
+    )
+  })
+
+  it.each([404, 429, 500, 204])('un %i no es una página', async (status) => {
+    const res = (async () => ({ status, text: async () => '{}' })) as unknown as typeof fetch
+    await expect(pedirEiel('PARQUE', 2025, res)).rejects.toThrow(
+      `[eiel] PARQUE fase 2025: HTTP ${status}`,
+    )
+    await expect(pedirEiel('PARQUE', 2025, con200('{}'))).resolves.toBe('{}')
   })
 })
 
@@ -1397,51 +1531,63 @@ describe('eielParaIndicadores', () => {
   }
   const ajeno = { id: 'otro-resultado', valor: 1 }
   const viejos = R.items.map((r) => ({ ...r, valor: 1.5, comoSeLee: 'la prosa de antes' }))
-  const enDisco = { resultados: { items: [ajeno, ...viejos], ausencias: [] } }
+  const bloque = (items: unknown) => ({ resultados: { items, ausencias: [] } })
+  const enDisco = bloque([ajeno, ...viejos])
+  const VEDA = '2027-05-24'
+  const SIN_FICHERO = 'sin resultado de EIEL — no hay eiel.json'
 
-  it('sin fichero no hay resultado, y se dice', () => {
-    const e = eielParaIndicadores({
-      veda: null,
-      snapshot: () => null,
+  const resolver = (a: Partial<Parameters<typeof eielParaIndicadores>[0]>) =>
+    eielParaIndicadores({
+      hayFichero: true,
+      snapshot: nunca('eiel.json'),
       indicadores: nunca('indicadores.json'),
+      veda: () => null,
+      ...a,
     })
-    expect(e.items).toEqual([])
-    expect(e.avisos).toEqual(['sin resultado de EIEL — no hay eiel.json'])
+
+  it.each([
+    ['indicadores.json no trae ninguno', bloque([ajeno])],
+    ['no hay indicadores.json', null],
+  ])('sin eiel.json ni nada publicado, no se pregunta por la veda: %s', (_n, j) => {
+    expect(
+      resolver({ hayFichero: false, indicadores: () => j, veda: nunca('promises.json') }),
+    ).toEqual({ items: [], avisos: [SIN_FICHERO] })
+  })
+
+  it('sin eiel.json pero con resultados publicados, sí: en veda se conservan', () => {
+    const a = { hayFichero: false, indicadores: () => enDisco }
+    expect(resolver({ ...a, veda: () => VEDA }).items).toEqual(viejos)
+    expect(resolver(a)).toEqual({ items: [], avisos: [SIN_FICHERO] })
+    expect(() => resolver({ ...a, veda: nunca('promises.json') })).toThrow(/promises\.json/)
+  })
+
+  it('sin eiel.json, un indicadores.json ilegible sólo rompe si hay veda', () => {
+    const a = { hayFichero: false, indicadores: () => JSON.parse('{') }
+    expect(resolver(a)).toEqual({ items: [], avisos: [SIN_FICHERO] })
+    expect(() => resolver({ ...a, veda: () => VEDA })).toThrow()
   })
 
   it('con fichero, los resultados del snapshot y el aviso de cada tabla omitida', () => {
-    const leer = (s: EielSnapshot) =>
-      eielParaIndicadores({
-        veda: null,
-        snapshot: () => s,
-        indicadores: nunca('indicadores.json'),
-      })
-    expect(leer(SNAP)).toEqual({ items: R.items, avisos: [] })
-    const { avisos } = leer(construir(PAGINAS.filter((p) => p.tabla !== 'ALUMBRADO')))
+    expect(resolver({ snapshot: () => SNAP })).toEqual({ items: R.items, avisos: [] })
+    const sinLuz = construir(PAGINAS.filter((p) => p.tabla !== 'ALUMBRADO'))
+    const { avisos } = resolver({ snapshot: () => sinLuz })
     expect(avisos).toHaveLength(1)
     expect(avisos[0]).toMatch(/ALUMBRADO.*ninguna fase leída trae datos/)
   })
 
+  it('con fichero, si no se sabe si hay veda, rompe', () => {
+    expect(() => resolver({ snapshot: () => SNAP, veda: nunca('promises.json') })).toThrow(
+      /promises\.json/,
+    )
+  })
+
   it('un fichero que está y no se puede leer no es «sin resultado»: rompe', () => {
-    const roto = () => JSON.parse('{')
-    expect(() =>
-      eielParaIndicadores({ veda: null, snapshot: roto, indicadores: () => enDisco }),
-    ).toThrow()
-    expect(() =>
-      eielParaIndicadores({
-        veda: null,
-        snapshot: () => ({}) as EielSnapshot,
-        indicadores: () => enDisco,
-      }),
-    ).toThrow()
+    expect(() => resolver({ snapshot: () => JSON.parse('{') })).toThrow()
+    expect(() => resolver({ snapshot: () => ({}) as EielSnapshot })).toThrow()
   })
 
   it('en veda se conserva lo publicado, letra por letra, sin mirar eiel.json', () => {
-    const e = eielParaIndicadores({
-      veda: '2027-05-24',
-      snapshot: nunca('eiel.json'),
-      indicadores: () => enDisco,
-    })
+    const e = resolver({ veda: () => VEDA, indicadores: () => enDisco })
     expect(e.items).toEqual(viejos)
     expect(JSON.stringify(e.items)).toBe(JSON.stringify(viejos))
     expect(e.avisos).toHaveLength(1)
@@ -1449,11 +1595,7 @@ describe('eielParaIndicadores', () => {
   })
 
   it('en veda, lo que no estaba publicado no aparece', () => {
-    const e = eielParaIndicadores({
-      veda: '2027-05-24',
-      snapshot: nunca('eiel.json'),
-      indicadores: () => ({ resultados: { items: [ajeno], ausencias: [] } }),
-    })
+    const e = resolver({ veda: () => VEDA, indicadores: () => bloque([ajeno]) })
     expect(e.items).toEqual([])
     expect(e.avisos).toHaveLength(1)
   })
@@ -1461,14 +1603,10 @@ describe('eielParaIndicadores', () => {
   it.each([
     ['null', null],
     ['sin resultados', {}],
-    ['items que no es una lista', { resultados: { items: {} } }],
+    ['items que no es una lista', bloque({})],
   ])('en veda, un indicadores.json que no se entiende rompe: %s', (_n, j) => {
-    expect(() =>
-      eielParaIndicadores({
-        veda: '2027-05-24',
-        snapshot: nunca('eiel.json'),
-        indicadores: () => j,
-      }),
-    ).toThrow(/^\[eiel\].*indicadores\.json/)
+    expect(() => resolver({ veda: () => VEDA, indicadores: () => j })).toThrow(
+      /^\[eiel\].*indicadores\.json/,
+    )
   })
 })

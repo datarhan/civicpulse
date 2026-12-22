@@ -192,12 +192,14 @@ async function main() {
   }
   // Sin `catch`, al revés que los de arriba: un eiel.json que está y no se puede
   // leer tumba la pasada y deja el indicadores.json de antes. Sólo que no haya
-  // fichero es «sin resultado». En veda se arrastra lo publicado sin recalcular.
+  // fichero es «sin resultado». En veda se arrastra lo publicado sin recalcular, y
+  // por la veda sólo se pregunta si hay algo de la EIEL que decidir.
   const leerSync = (ruta: string) => JSON.parse(readFileSync(ruta, 'utf8'))
   const eiel = eielParaIndicadores({
-    veda: vedaActiva(join(ROOT, PROMESAS)),
-    snapshot: () => (existsSync(EIEL) ? leerSync(EIEL) : null),
-    indicadores: () => leerSync(OUT),
+    hayFichero: existsSync(EIEL),
+    snapshot: () => leerSync(EIEL),
+    indicadores: () => (existsSync(OUT) ? leerSync(OUT) : null),
+    veda: () => vedaActiva(join(ROOT, PROMESAS)),
   })
   for (const aviso of eiel.avisos) console.warn(`[indicadores] ${aviso}`)
   resultados.items.push(...eiel.items)

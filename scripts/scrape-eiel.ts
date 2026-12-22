@@ -16,9 +16,10 @@
  * cuándo no lo decide `decidirEscritura` (`src/scraper/eiel-resultados.ts`); en
  * veda electoral, nada que cambie.
  *
- * **Hoy no puede escribir.** La licencia espera la respuesta del ministerio
- * (`licenciaComprobada` es `null`), y tampoco se sabe si el sitio admite que lo
- * lea un programa: hasta que conteste, el avance no se lanza.
+ * **Hoy no hace nada, ni pregunta.** La licencia espera la respuesta del
+ * ministerio (`licenciaComprobada` es `null`), y tampoco se sabe si el sitio
+ * admite que lo lea un programa: hasta entonces los dos pasos dicen el motivo y
+ * salen con 0 antes de cualquier petición.
  *
  * Fallar antes que publicar a medias: una respuesta que no es 200, un plazo
  * agotado, una página que el parser no entiende o todas vacías salen con 1 y
@@ -38,14 +39,16 @@ import {
   construirEiel,
   decidirEscritura,
   exigirAlgunDato,
+  faltaLaLicencia,
   huellaDeSnapshot,
   licenciaComprobada,
-  resultadosEiel,
+  listaDeMalos,
+  resultadosPublicables,
   type AvanceEiel,
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
-import { validarResultados } from '../src/scraper/resultados'
 import { startRun, NO_LLM_STATS, type RunRecorder } from '../src/scraper/run-manifest'
+import { pedirEiel } from './lib/eiel-fetch'
 import { PROMESAS, vedaActiva } from './lib/veda'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -54,10 +57,7 @@ const CACHE = join(ROOT, '.cache/eiel')
 const AVANCE = join(CACHE, 'avance.json')
 const OUT = join(ROOT, 'public/data/eiel.json')
 
-const UA = 'CivicPulse/1.0 (monitor cívico Riba-roja; +https://github.com/datarhan/civicpulse)'
-const BASE = 'https://eiel.mpt.es/api/prc/encuesta/v1'
 const PAUSA_MS = 3000
-const PLAZO_MS = 120_000
 const PRIMERA_FASE = 2016
 
 /** `atribucion` y `licencia` las escribe la respuesta del ministerio, como `licenciaComprobada`. */
@@ -71,7 +71,7 @@ const FUENTE: EielSnapshot['fuente'] = {
 
 const MOTIVO: Record<ReturnType<typeof decidirEscritura>['motivo'], string> = {
   'sin-licencia':
-    'no se escribe: falta comprobar la licencia y su atribución (la respuesta del ministerio)',
+    'no se pregunta ni se escribe: falta comprobar la licencia y su atribución (la respuesta del ministerio)',
   veda: 'no se escribe: hay veda electoral y algo cambiaría',
   'sin-confirmar':
     'no se escribe todavía: si el avance es correcto, npm run scrape:eiel -- --confirmar',
@@ -82,17 +82,12 @@ const MOTIVO: Record<ReturnType<typeof decidirEscritura>['motivo'], string> = {
 const enCache = (tabla: TablaEiel, fase: number) => join(CACHE, `${tabla}-${fase}.json`)
 
 let ultimaPeticion = 0
-/** Un GET a la fuente. Guarda la respuesta tal cual antes de que nadie la lea. */
+/** Un GET a la fuente, con su pausa. Guarda la respuesta tal cual antes de que nadie la lea. */
 async function pedir(tabla: TablaEiel, fase: number): Promise<string> {
   const espera = ultimaPeticion + PAUSA_MS - Date.now()
   if (espera > 0) await new Promise((r) => setTimeout(r, espera))
   ultimaPeticion = Date.now()
-  const res = await fetch(`${BASE}/${tabla}?operacion=I`, {
-    headers: { 'User-Agent': UA, ineCode: '46', municipio: '214', fase: String(fase) },
-    signal: AbortSignal.timeout(PLAZO_MS),
-  })
-  if (res.status !== 200) throw new Error(`[eiel] HTTP ${res.status} en ${tabla} fase ${fase}`)
-  const cuerpo = await res.text()
+  const cuerpo = await pedirEiel(tabla, fase, fetch)
   await writeFile(enCache(tabla, fase), cuerpo)
   return cuerpo
 }
@@ -154,6 +149,11 @@ async function rehacer(rec: RunRecorder): Promise<EielSnapshot> {
 }
 
 async function pasada(rec: RunRecorder, confirmar: boolean): Promise<void> {
+  // Lo primero, antes de la red y de la caché: sin licencia no hay nada que leer.
+  if (faltaLaLicencia(FUENTE)) {
+    console.log(`[eiel] ${MOTIVO['sin-licencia']}`)
+    return
+  }
   const nuevo = confirmar ? await rehacer(rec) : await avanzar(rec)
   // Un eiel.json que está y no se puede leer rompe aquí: no es una primera escritura.
   const previo: EielSnapshot | null = existsSync(OUT)
@@ -166,9 +166,13 @@ async function pasada(rec: RunRecorder, confirmar: boolean): Promise<void> {
     veda: vedaActiva(join(ROOT, PROMESAS)) !== null,
     confirmar,
   })
-  const { items, omitidas } = resultadosEiel(nuevo)
+  // Con el validador de compute:indicadores: un avance que no se podría publicar cae aquí.
+  const { items, omitidas } = resultadosPublicables(nuevo)
 
   for (const i of items) console.log(`[eiel] ${i.id} (${i.periodo}): ${i.absoluto}`)
+  const malos = listaDeMalos(nuevo)
+  console.log(`[eiel] saldrían por su nombre: ${malos.length || 'ninguno'}`)
+  for (const m of malos) console.log(`  ${m}`)
   console.log(`[eiel] cambios: ${cambios.length || 'ninguno'}`)
   for (const c of cambios) console.log(`  ${c}`)
   for (const o of omitidas) console.log(`[eiel] sin resultado de ${o.tabla}: ${o.motivo}`)
@@ -187,8 +191,6 @@ async function pasada(rec: RunRecorder, confirmar: boolean): Promise<void> {
   console.log(`[eiel] ${MOTIVO[motivo]}`)
   if (!escribir) return
 
-  // Antes de escribir: lo que compute:indicadores rechazaría no llega a public/.
-  validarResultados({ items, ausencias: [] })
   await writeFile(OUT, JSON.stringify(nuevo, null, 2) + '\n')
   console.log(`[eiel] → ${OUT}`)
   try {
