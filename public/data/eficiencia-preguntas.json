@@ -17,7 +17,7 @@
             },
             {
               "q": "¿Va a comunicarse la entrega de 2020 fuera de plazo, y qué control interno debía haber detectado que faltaba?",
-              "base": "En la última entrega publicada por el ministerio, la de 2024, el hueco de 2020 seguía ahí a la fecha de cierre del reportaje.",
+              "base": "El hueco de 2020 seguía ahí con la entrega de 2024, la última publicada al cierre del reportaje.",
               "href": "/reportajes/coste-efectivo"
             }
           ]
@@ -27,14 +27,14 @@
           "destinatario": "Al Ayuntamiento, como entidad que rinde la entrega",
           "items": [
             {
-              "q": "¿Cuándo se midieron por última vez las 11.059,41 toneladas de residuos, los 700.000 metros cuadrados con servicio de limpieza y los 4.514 puntos de luz entre los que se divide el gasto de cada entrega?",
-              "base": "Las tres cantidades se repiten sin variar un decimal desde 2018 o 2019, según el servicio, mientras el coste de arriba se actualiza cada año.",
+              "q": "¿Cuándo se midieron por última vez los 700.000 metros cuadrados con servicio de limpieza, y cómo se obtuvieron las 9.451,2 toneladas de residuos y los 6.613 puntos de luz que trae la entrega de 2025?",
+              "base": "Los metros cuadrados se repiten desde la entrega de 2018. Las toneladas (11.059,41) y los puntos de luz (4.514) se repitieron de la de 2019 a la de 2024 y cambian en la de 2025.",
               "href": "/eficiencia#sec-declaracion"
             },
             {
               "q": "¿Existe un procedimiento para remedir las magnitudes físicas que se declaran al ministerio — y si existe, con qué periodicidad se aplica?",
-              "base": "Entre los 50 municipios comparables de los que se puede medir lo mismo, la mediana repite el 63,1 % de sus denominadores entrega tras entrega; Riba-roja repite el 100 %.",
-              "href": "/reportajes/coste-efectivo"
+              "base": "En la entrega de 2025, la mediana de los 55 municipios comparables repite el 53,3 % de sus cantidades y Riba-roja, el 66,7 %. En la de 2024 eran el 57,7 %, entre 52 municipios, y el 86,7 %.",
+              "href": "/eficiencia#hallazgos"
             },
             {
               "q": "Cuando una cantidad se declara idéntica a la del año anterior, ¿qué respalda esa declaración: una comprobación de ese ejercicio o la copia del formulario previo?",
