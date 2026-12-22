@@ -759,7 +759,7 @@ describe('resultadosEiel', () => {
     expect(v('viario').comoSeLee).toBe(
       'Es el estado que anotan quienes elaboran la Encuesta de Infraestructura y Equipamientos ' +
         'Locales (bueno, regular y malo), con los criterios de su manual: no es una medición ni ' +
-        'una auditoría, y el dato no trae fecha de ninguna visita. La encuesta se entrega al ' +
+        'una auditoría, y el dato no trae la fecha en que se anotó. La encuesta se entrega al ' +
         'ministerio por fases; aquí se leen las fases 2021, 2024 y 2025. El estado no depende ' +
         'sólo de lo que gasta el ayuntamiento: se publica junto al coste, nunca dividido por él. ' +
         'La corporación actual se constituyó el 17 de junio de 2023.',
@@ -778,9 +778,9 @@ describe('resultadosEiel', () => {
   it('ninguna frase da por hecha una visita ni una fecha de revisión', () => {
     for (const r of R.items) {
       const prosa = [r.etiqueta, r.absoluto, r.comoSeLee, r.contexto, ...r.caveats].join(' ')
-      expect(prosa).not.toMatch(/la visita|fecha en que se revisó/)
-      expect(r.comoSeLee).toContain('el dato no trae fecha de ninguna visita')
-      expect(r.contexto).toContain('ni cuándo se revisó cada sitio')
+      expect(prosa).not.toMatch(/visita|se revisó/i)
+      expect(r.comoSeLee).toContain('el dato no trae la fecha en que se anotó.')
+      expect(r.contexto).toContain('ni cuándo se anotó')
     }
   })
 
@@ -799,8 +799,8 @@ describe('resultadosEiel', () => {
   it('el contexto dice la fase del último cambio y ninguna causa', () => {
     expect(v('zonas-verdes').contexto).toBe(
       'El último cambio de esta cifra aparece en la fase 2025. La encuesta no dice la causa de ' +
-        'ningún cambio de estado ni cuándo se revisó cada sitio: puede reflejar un cambio real o ' +
-        'una revisión del inventario.',
+        'ningún cambio de estado ni cuándo se anotó el estado de cada sitio: puede reflejar un ' +
+        'cambio real o una revisión del inventario.',
     )
     for (const r of R.items) {
       expect(r.contexto).toMatch(/fase 2025/)
@@ -869,7 +869,11 @@ describe('resultadosEiel', () => {
       'Esa calidad no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
         'nunca dividida por él.',
     )
-    expect(luz.contexto).toContain('la causa de ningún cambio de calidad ni cuándo')
+    expect(luz.contexto).toBe(
+      'El último cambio de esta cifra aparece en la fase 2025. La encuesta no dice la causa de ' +
+        'ningún cambio de calidad ni cuándo se anotó la de cada tramo: puede reflejar un cambio ' +
+        'real o una revisión del inventario.',
+    )
     expect([luz.etiqueta, luz.comoSeLee, luz.contexto, ...luz.caveats].join(' ')).not.toMatch(
       /estado/i,
     )
@@ -877,7 +881,9 @@ describe('resultadosEiel', () => {
     expect(otras).toHaveLength(3)
     for (const r of otras) {
       expect(r.comoSeLee).toContain('El estado no depende sólo de lo que gasta el ayuntamiento')
-      expect(r.contexto).toContain('ningún cambio de estado ni cuándo')
+      expect(r.contexto).toContain(
+        'ningún cambio de estado ni cuándo se anotó el estado de cada sitio',
+      )
     }
   })
 
@@ -915,8 +921,8 @@ describe('resultadosEiel', () => {
   const PLAZAS =
     'Las plazas entran con la longitud que les da la encuesta, no con la de un eje de calle.'
   const TABLA_DE_PARQUES =
-    'La tabla de la encuesta se titula «Parques, jardines y áreas naturales»; aquí se cuentan ' +
-    'todas sus filas, sin quitar ninguna.'
+    'La tabla de la encuesta se titula «Parques, jardines y áreas naturales»; aquí no se quita ' +
+    'ninguna fila por el tipo de espacio.'
 
   it('las notas de cada resultado, enteras y en orden', () => {
     expect(v('viario').caveats).toEqual([
@@ -953,6 +959,25 @@ describe('resultadosEiel', () => {
       expect(R.items.filter((r) => r.caveats.includes(nota))).toEqual([v(prefijo)])
       expect(unico([pagina(tabla, 2024)]).caveats).toContain(nota)
     }
+  })
+
+  it('con filas apartadas, las notas de las zonas verdes no se contradicen', () => {
+    const p = pagina('PARQUE', 2025)
+    const filas = (p.filas as FilaEquipamiento[]).map((f, i): FilaEquipamiento => {
+      if (i === 0) return { ...f, titular: 'PV' }
+      return i === 1 ? { ...f, estado: 'E' } : f
+    })
+    const r = unico([{ ...p, filas }])
+    expect(r.caveats).toEqual([
+      'En ejecución: 1 zona verde, contada aparte.',
+      '1 zona verde figura con otro titular en la encuesta y no se cuenta.',
+      'El porcentaje pesa por la superficie propia de cada sitio (cubierta más al aire libre), ' +
+        'no por su parcela.',
+      TABLA_DE_PARQUES,
+    ])
+    // Dos filas apartadas: ninguna frase puede prometer que se cuentan todas.
+    expect(r.absoluto).toMatch(/ de 127 zonas verdes$/)
+    expect([r.comoSeLee, ...r.caveats].join(' ')).not.toMatch(/todas sus filas|sin quitar/)
   })
 
   it('las demás notas del viario desaparecen con su condición', () => {

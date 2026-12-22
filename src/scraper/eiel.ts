@@ -4,7 +4,7 @@
  * deportivas y el alumbrado de Riba-roja (46/214). La publica el ministerio por
  * fases; sus requisitos de entrega de la fase 2026 piden la base entera («se
  * remitirá la base de datos total»). El grado es el que figura en la encuesta:
- * la página no trae la fecha en que se revisó cada sitio.
+ * la página no dice cuándo se anotó.
  *
  * La fuente responde JSON, una página por tabla y fase; el CLI
  * (`scripts/scrape-eiel.ts`) hace los GET y este módulo sólo la lee y la suma.

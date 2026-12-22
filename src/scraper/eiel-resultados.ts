@@ -185,7 +185,7 @@ interface Pieza {
   etiqueta: string
   decimales: number
   /** Lo que la tabla valora; en el alumbrado, la calidad del servicio y no un estado. */
-  frases: { apertura: string; cambio: string; cierre: string }
+  frases: { apertura: string; cambio: string; anotado: string; cierre: string }
   /** Lo que se valora, para decir que falta. */
   loValorado: string
   lecturas: {
@@ -209,6 +209,7 @@ const siHay = (...notas: [number, string][]) => notas.filter(([n]) => n > 0).map
 const DE_ESTADO: Pieza['frases'] = {
   apertura: 'Es el estado que anotan',
   cambio: 'cambio de estado',
+  anotado: 'el estado de cada sitio',
   cierre:
     'El estado no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
     'nunca dividido por él.',
@@ -216,6 +217,7 @@ const DE_ESTADO: Pieza['frases'] = {
 const DE_CALIDAD: Pieza['frases'] = {
   apertura: 'Es la calidad del servicio que anotan',
   cambio: 'cambio de calidad',
+  anotado: 'la de cada tramo',
   cierre:
     'Esa calidad no depende sólo de lo que gasta el ayuntamiento: se publica junto al coste, ' +
     'nunca dividida por él.',
@@ -360,8 +362,8 @@ const PIEZA: Record<TablaEiel, (t: EielSnapshot['tablas']) => Pieza> = {
       varios: 'zonas verdes',
       // El título del cuadro 53 (manual, p. 109), que abarca más que «zona verde».
       notaPropia:
-        'La tabla de la encuesta se titula «Parques, jardines y áreas naturales»; aquí se cuentan ' +
-        'todas sus filas, sin quitar ninguna.',
+        'La tabla de la encuesta se titula «Parques, jardines y áreas naturales»; aquí no se quita ' +
+        'ninguna fila por el tipo de espacio.',
     }),
   INSTAL_DEPORTIVA: (t) =>
     piezaEquipamiento(t.deportivas, {
@@ -405,7 +407,7 @@ function comoSeLee(pieza: Pieza, mandatoDesde: string): string {
   return (
     `${frases.apertura} quienes elaboran la Encuesta de Infraestructura y Equipamientos Locales ` +
     `(${enLista(grados)}), con los criterios de su manual: no es una medición ni una auditoría, ` +
-    'y el dato no trae fecha de ninguna visita. La encuesta se entrega al ministerio por fases; ' +
+    'y el dato no trae la fecha en que se anotó. La encuesta se entrega al ministerio por fases; ' +
     `aquí ${leidas}. ${frases.cierre}` +
     // El hecho, sin asignar ninguna fase a nadie: una fase no es un año natural.
     (fases[0] < Number(mandatoDesde.slice(0, 4))
@@ -432,7 +434,7 @@ function contexto(
   if (!cambio) return undefined
   return (
     `El último cambio de esta cifra aparece en la fase ${cambio.anio}. La encuesta no dice la ` +
-    `causa de ningún ${frases.cambio} ni cuándo se revisó cada sitio: puede reflejar un ` +
+    `causa de ningún ${frases.cambio} ni cuándo se anotó ${frases.anotado}: puede reflejar un ` +
     'cambio real o una revisión del inventario.'
   )
 }
