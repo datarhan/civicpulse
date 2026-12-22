@@ -20,7 +20,7 @@ import {
   serieParametro,
   tipoDeLeyenda,
 } from '../src/scraper/sinac'
-import { validarResultados } from '../src/scraper/resultados'
+import { ESCALAS, validarResultados } from '../src/scraper/resultados'
 import { OTRAS_LECTURAS_AGUA, cotejarLectura } from '../src/scraper/otras-lecturas-agua'
 
 /**
@@ -427,5 +427,67 @@ describe('releerArchivados: el archivo no arrastra la lectura vieja', () => {
     expect(a.calificacionTexto).toBe(FRASE_CONSEJERIA)
     expect(a.calificacion).toBe('gestionada-consejeria')
     expect(b).toBe(sano)
+  })
+})
+
+describe('resultados: absoluto, escala, contexto', () => {
+  /** Lo mínimo que el validador acepta hoy: sin serie, sin pares y sin campos nuevos. */
+  const B = {
+    id: 'prueba',
+    etiqueta: 'Un resultado de prueba',
+    valor: 5,
+    periodo: '2025',
+    comoSeLee: 'No mide el servicio municipal: es lo que declara la fuente citada.',
+    fuente: { url: 'https://example.org', atribucion: 'Fuente de prueba' },
+  }
+  const v = (extra: Record<string, unknown>) => () =>
+    validarResultados({ items: [{ ...B, ...extra }], ausencias: [] })
+  const CONTEXTO = 'c'.repeat(40)
+
+  it('la base es válida: lo que falle después falla por el campo nuevo', () => {
+    expect(v({})).not.toThrow()
+  })
+
+  it('la escala es una de las declaradas, y un porcentaje va de 0 a 100', () => {
+    for (const escala of ESCALAS) expect(v({ escala })).not.toThrow()
+    expect(v({ escala: 'indice' })).toThrow(/escala/)
+    expect(v({ escala: 'porcentaje', valor: 101 })).toThrow(/0.*100/)
+    expect(v({ escala: 'porcentaje', valor: 5, serie: [{ anio: 2021, valor: -1 }] })).toThrow(
+      /0.*100/,
+    )
+    // Sin escala, una cifra por encima de 100 sigue siendo legítima.
+    expect(v({ valor: 101 })).not.toThrow()
+  })
+
+  it('la cuenta que acompaña no puede ir vacía ni ser un párrafo', () => {
+    expect(v({ absoluto: '' })).toThrow(/absoluto/)
+    expect(v({ absoluto: '   ' })).toThrow(/absoluto/)
+    expect(v({ absoluto: 'x'.repeat(121) })).toThrow(/absoluto/)
+    expect(v({ absoluto: 'x'.repeat(120) })).not.toThrow()
+  })
+
+  it('el contexto exige escala, dice algo y nunca explica', () => {
+    expect(v({ escala: 'porcentaje', valor: 5, contexto: 'corto' })).toThrow(/contexto/)
+    expect(v({ contexto: CONTEXTO })).toThrow(/contexto/)
+    expect(
+      v({
+        escala: 'porcentaje',
+        valor: 5,
+        contexto: 'El cambio aparece en la fase 2025 debido a la dana.',
+      }),
+    ).toThrow(/causa/)
+  })
+
+  it('un cero es un valor, también en la serie; y las mitades de cociente siguen prohibidas', () => {
+    expect(
+      v({
+        escala: 'porcentaje',
+        valor: 0,
+        serie: [{ anio: 2021, valor: 0 }],
+        absoluto: '0 de 129',
+        contexto: CONTEXTO,
+      }),
+    ).not.toThrow()
+    expect(v({ numerador: 1 })).toThrow(/numerador/)
   })
 })
