@@ -358,10 +358,20 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     )
   })
 
-  it('una sola desde 2021, con otra anterior: no se niega la anterior', () => {
+  it('una sola desde la base, con otra anterior: no se niega la anterior y se dice la ventana', () => {
     const r = porcentaje([2019, 5], [2025, 22])
     expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
-    expect(frase(consigue(r))).toBe('La cifra es de la fase 2025.')
+    expect(frase(consigue(r))).toBe(
+      `La cifra es de la fase 2025; esta fila sólo compara fases desde ${ANIO_BASE_MINIMO}.`,
+    )
+  })
+
+  it('ninguna desde la base y varias antes: la misma frase, con la última fase', () => {
+    const r = porcentaje([2018, 5], [2019, 9])
+    expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
+    expect(frase(consigue(r))).toBe(
+      `La cifra es de la fase 2019; esta fila sólo compara fases desde ${ANIO_BASE_MINIMO}.`,
+    )
   })
 
   it('en valenciano, la vuelta y la fase única', () => {
@@ -372,7 +382,17 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     expect(frase(consigue(porcentaje([2025, 22])))).toBe(
       "La xifra és de la fase 2025: no n'hi ha cap altra amb què comparar-la.",
     )
-    expect(frase(consigue(porcentaje([2019, 5], [2025, 22])))).toBe('La xifra és de la fase 2025.')
+    expect(frase(consigue(porcentaje([2019, 5], [2025, 22])))).toBe(
+      `La xifra és de la fase 2025; esta fila només compara fases des de ${ANIO_BASE_MINIMO}.`,
+    )
+  })
+
+  it('en valenciano, sin banda: «Esta xifra»', () => {
+    localStorage.setItem('cp:lang', 'ca')
+    const s = consigue({ ...porcentaje([2021, 5], [2025, 22]), pares: null })
+    expect(s.querySelector('[data-ccr="nota-grupo"]').textContent).toBe(
+      'Esta xifra no es compara amb altres municipis.',
+    )
   })
 
   it('la cuenta y el contexto se pintan en la fila; la cifra, con sus decimales («22,0 %»)', () => {

@@ -715,15 +715,19 @@ function ContratoEditorial() {
           {/* `decidirEscritura` y `eielParaIndicadores` (src/scraper/eiel-resultados.ts). No dice
               «en veda no escribe nada»: confirmar un avance sin cambios vuelve a fechar el fichero. */}
           <p>
-            <strong>Entre esas cifras, las de la EIEL no se renuevan solas.</strong> El{' '}
+            <strong>
+              Entre esas cifras, las de la encuesta de infraestructuras (EIEL) no se renuevan solas.
+            </strong>{' '}
+            El{' '}
             <a href="#estado-declarado" style={{ color: 'var(--civic)' }}>
               estado declarado
             </a>{' '}
             de calles, zonas verdes, instalaciones deportivas y alumbrado lo actualiza una persona
-            en dos pasos: el primero lee la fuente y enseña qué cambiaría, sin publicar nada; el
-            segundo sólo puede confirmar ese mismo avance. En veda electoral, la orden no escribe
-            nada que cambie lo publicado, tampoco una primera publicación, y el recálculo nocturno
-            deja esas cifras como estaban.
+            en dos pasos: el primero lee la fuente y enseña una vista previa de lo que cambiaría,
+            sin publicar nada; el segundo sólo puede confirmar esa misma vista previa. En veda
+            electoral, el programa no escribe nada que cambie esas cifras ni las listas de sitios
+            que las acompañan, tampoco una primera publicación, y el recálculo nocturno deja esas
+            cifras como estaban.
           </p>
           <p style={{ marginBottom: 0 }}>
             La suspensión electoral (LOREG art. 50) prevalece sobre todo lo anterior: con{' '}
@@ -3694,16 +3698,17 @@ function ContratoEditorial() {
             El de las calles, las zonas verdes, las instalaciones deportivas y el alumbrado sale de
             la Encuesta de Infraestructura y Equipamientos Locales (EIEL). Es el grado —bueno,
             regular o malo— que anotan quienes elaboran la encuesta con los criterios de su manual.
-            En el alumbrado, ese grado valora la calidad del servicio, no el estado de las farolas.
-            La encuesta se entrega al ministerio por fases y no dice cuándo se anotó el estado de
-            cada sitio ni la causa de ningún cambio: una cifra distinta de una fase a otra puede
-            reflejar un cambio real o una revisión del inventario. El cambio se dice en puntos
-            porcentuales, a partir de las cifras tal como se imprimen en la página; si sólo una fase
-            trae la cifra, no se dice ninguna dirección.
+            En el alumbrado, ese grado valora la calidad del servicio, que no es sólo el estado de
+            las farolas. La encuesta se entrega al ministerio por fases y no dice cuándo se anotó el
+            estado de cada sitio ni la causa de ningún cambio: una cifra distinta de una fase a otra
+            puede reflejar un cambio real o una revisión del inventario. El cambio se dice en puntos
+            porcentuales, desde la primera fase que toma la fila de /eficiencia, que se dice en
+            ella, y a partir de las cifras tal como se imprimen en la página; si sólo una fase trae
+            la cifra, no se dice ninguna dirección.
           </p>
           <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
             <strong>Qué entra en cada porcentaje.</strong> Publicamos la parte declarada en mal
-            estado —en el alumbrado, con mala calidad de servicio— de todo lo que tiene grado. Las
+            estado —en el alumbrado, con mala calidad de servicio— de lo que entra en la cuenta. Las
             calles pesan por metros, y las plazas entran con la longitud que les da la encuesta; el
             alumbrado, por puntos de luz. Las travesías (tramos urbanos de carretera), los tramos
             sin pavimentar y lo que está en ejecución se cuentan aparte, fuera del porcentaje; la
@@ -3718,12 +3723,10 @@ function ContratoEditorial() {
           <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
             <strong>Qué no se hace con esos grados.</strong> No se dividen por el coste, no se
             comparan con los de otros municipios, no generan una ficha firmada y no se atribuyen a
-            ninguna persona. El nombre de quien tiene la competencia delegada, donde aparece, dice a
-            quién preguntar, no de quién es el grado. Las páginas de los servicios de zonas verdes y
-            de instalaciones deportivas listan por su nombre los sitios municipales que la última
-            fase con datos declara en mal estado. Si el Ayuntamiento o quienes elaboran la encuesta
-            consideran que una declaración no refleja el estado actual, pueden pedir la
-            rectificación por el{' '}
+            ninguna persona. Las páginas de los servicios de zonas verdes y de instalaciones
+            deportivas listan por su nombre los sitios municipales que la última fase con datos
+            declara en mal estado. Si el Ayuntamiento o quienes elaboran la encuesta consideran que
+            una declaración no refleja el estado actual, pueden pedir la rectificación por el{' '}
             <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
               cauce del aviso legal
             </a>

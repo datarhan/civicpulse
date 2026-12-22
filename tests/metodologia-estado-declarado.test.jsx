@@ -14,6 +14,8 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 
 import Metodologia from '../src/pages/Metodologia'
+import { CATALOGUE } from '../src/i18n'
+import { CAUSAL } from '../src/scraper/resultados'
 
 const realFetch = globalThis.fetch
 let pagina
@@ -44,6 +46,23 @@ describe('/metodologia#estado-declarado', () => {
     expect(t).not.toMatch(/\d/)
   })
 
+  it('no opone la calidad del alumbrado a las farolas: el manual cuenta su deterioro', () => {
+    const t = texto(pagina.querySelector('#estado-declarado'))
+    expect(t).not.toContain('no el estado de las farolas')
+    expect(t).toContain('que no es sólo el estado de las farolas')
+  })
+
+  it('no explica ningún cambio, y dice desde qué fase se cuenta', () => {
+    const t = texto(pagina.querySelector('#estado-declarado'))
+    expect(t).not.toMatch(CAUSAL)
+    expect(t).toContain('desde la primera fase que toma la fila')
+  })
+
+  it('la frase corta del apartado no niega las notas de la encuesta, sólo las nuestras', () => {
+    expect(CATALOGUE.es['metodologia.frase.eficiencia']).toContain('ninguna nota nuestra')
+    expect(CATALOGUE.ca['metodologia.frase.eficiencia']).toContain('cap nota nostra')
+  })
+
   it('la frase sobre la entrega del ministerio se queda y enlaza el bloque', () => {
     expect(texto(pagina.querySelector('#eficiencia'))).toContain(
       'ni tasa de reciclaje, ni estado del firme',
@@ -60,8 +79,21 @@ describe('/metodologia#politica-automatizacion', () => {
     const t = texto(enlace.closest('p'))
     expect(t).toContain('EIEL')
     expect(t).toContain('una persona')
-    expect(t).toContain('sólo puede confirmar ese mismo avance')
-    expect(t).toContain('veda electoral')
+    expect(t).toContain('encuesta de infraestructuras (EIEL)')
+    expect(t).toContain('sólo puede confirmar esa misma vista previa')
+    expect(t).not.toMatch(CAUSAL)
     expect(t).not.toMatch(/\d/)
+  })
+
+  it('en veda promete lo que el código cumple, ni más ni menos', () => {
+    // «No escribe nada» a secas es falso: confirmar sin cambios vuelve a fechar.
+    const t = texto(
+      pagina.querySelector('#politica-automatizacion a[href="#estado-declarado"]').closest('p'),
+    )
+    expect(t).toContain('En veda electoral, el programa no escribe nada que cambie esas cifras')
+    expect(t).toContain(
+      'ni las listas de sitios que las acompañan, tampoco una primera publicación',
+    )
+    expect(t).toContain('el recálculo nocturno deja esas cifras como estaban')
   })
 })

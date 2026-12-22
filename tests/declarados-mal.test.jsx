@@ -129,7 +129,9 @@ describe('la lista de lo declarado en mal estado', () => {
       snap,
       resultados: resultadosDe(ZONAS, resultadosEiel(snap).items),
     })
-    expect(b.textContent).toContain('La fase 2024 no declara ninguna zona verde en mal estado.')
+    expect(b.textContent).toContain(
+      'La fase 2024 no declara ninguna zona verde de titular municipal en mal estado.',
+    )
     expect(b.textContent).not.toContain('declara en mal estado estas')
     expect(b.querySelector('ul')).toBeNull()
   })
@@ -182,7 +184,7 @@ describe('las frases concuerdan, en los dos idiomas', () => {
       'zonasVerdes',
       'estas zonas verdes',
       'esta zona verde',
-      'La fase 2025 no declara ninguna zona verde en mal estado.',
+      'La fase 2025 no declara ninguna zona verde de titular municipal en mal estado.',
     ],
     [
       'es',
@@ -190,7 +192,7 @@ describe('las frases concuerdan, en los dos idiomas', () => {
       'deportivas',
       'estas instalaciones deportivas',
       'esta instalación deportiva',
-      'La fase 2025 no declara ninguna instalación deportiva en mal estado.',
+      'La fase 2025 no declara ninguna instalación deportiva de titular municipal en mal estado.',
     ],
     [
       'ca',
@@ -198,7 +200,7 @@ describe('las frases concuerdan, en los dos idiomas', () => {
       'zonasVerdes',
       'estes zones verdes',
       'esta zona verda',
-      'La fase 2025 no declara cap zona verda en mal estat.',
+      'La fase 2025 no declara cap zona verda de titular municipal en mal estat.',
     ],
     [
       'ca',
@@ -206,7 +208,7 @@ describe('las frases concuerdan, en los dos idiomas', () => {
       'deportivas',
       'estes instal·lacions esportives',
       'esta instal·lació esportiva',
-      'La fase 2025 no declara cap instal·lació esportiva en mal estat.',
+      'La fase 2025 no declara cap instal·lació esportiva de titular municipal en mal estat.',
     ],
   ])('%s · %s: varias, una y ninguna', async (idioma, servicio, clave, varias, una, ninguna) => {
     localStorage.setItem('cp:lang', idioma)

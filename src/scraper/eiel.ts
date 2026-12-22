@@ -17,7 +17,7 @@
  *   · parques: diccionario pp. 107–109, manual pp. 109–112;
  *   · instalaciones deportivas: diccionario pp. 72–74, manual pp. 100–104;
  *   · alumbrado: diccionario p. 2, manual pp. 96–97. Ahí `calidad` es la calidad
- *     del SERVICIO, no el estado de la instalación.
+ *     del SERVICIO: el deterioro de farolas y cableado es sólo uno de sus criterios.
  *
  * Tres decisiones que parecen sobrar y no sobran:
  *

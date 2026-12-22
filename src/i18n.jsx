@@ -123,7 +123,8 @@ export const CATALOGUE = {
       'La fase {fase} de la encuesta declara en mal estado estas {cosa} de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
     'eficiencia.eiel.intro.una':
       'La fase {fase} de la encuesta declara en mal estado esta {cosa} de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
-    'eficiencia.eiel.ninguna': 'La fase {fase} no declara ninguna {cosa} en mal estado.',
+    'eficiencia.eiel.ninguna':
+      'La fase {fase} no declara ninguna {cosa} de titular municipal en mal estado.',
     'eficiencia.eiel.sinNombre': 'Sin nombre legible en la fuente',
     'eficiencia.eiel.entidad': 'entidad',
     'eficiencia.eiel.cosa.zonasVerdes.una': 'zona verde',
@@ -178,7 +179,8 @@ export const CATALOGUE = {
       'La fase {fin} da la misma cifra que la fase {base}, con otras cifras entre medias.',
     'eficiencia.ccr.resultado.unaFase':
       'La cifra es de la fase {fase}: no hay otra con la que compararla.',
-    'eficiencia.ccr.resultado.soloFase': 'La cifra es de la fase {fase}.',
+    'eficiencia.ccr.resultado.soloFase':
+      'La cifra es de la fase {fase}; esta fila sólo compara fases desde {base}.',
     'eficiencia.ccr.resultado.unAnio':
       'Sólo hay un año publicado ({periodo}): sin serie no hay dirección.',
     'eficiencia.ccr.resultado.pares':
@@ -2907,7 +2909,7 @@ export const CATALOGUE = {
     'metodologia.frase.relacion-quejas-contratos':
       'Si coincide con la queja en zona y materia, el contrato se muestra sin revisión; sólo en zona, o en materia y fechas, espera a un curador, y ninguna coincidencia afirma que la resuelva.',
     'metodologia.frase.eficiencia':
-      'Cuando lo que declara el ayuntamiento lo permite, dividimos el coste de cada servicio entre sus unidades, lo comparamos con municipios parecidos del mismo modo de gestión y no publicamos ninguna nota.',
+      'Cuando lo que declara el ayuntamiento lo permite, dividimos el coste de cada servicio entre sus unidades, lo comparamos con municipios parecidos del mismo modo de gestión y no publicamos ninguna nota nuestra.',
     'metodologia.frase.opinion-editor':
       'Los datos no ponen nota; la opinión del editor sí juzga, rotulada como opinión, firmada por una persona, con cada hecho enlazado y sin cifra, escala ni ranking.',
     'metodologia.frase.frontera':
@@ -4119,7 +4121,8 @@ export const CATALOGUE = {
       "La fase {fase} de l'enquesta declara en mal estat estes {cosa} de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
     'eficiencia.eiel.intro.una':
       "La fase {fase} de l'enquesta declara en mal estat esta {cosa} de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
-    'eficiencia.eiel.ninguna': 'La fase {fase} no declara cap {cosa} en mal estat.',
+    'eficiencia.eiel.ninguna':
+      'La fase {fase} no declara cap {cosa} de titular municipal en mal estat.',
     'eficiencia.eiel.sinNombre': 'Sense nom llegible a la font',
     'eficiencia.eiel.entidad': 'entitat',
     'eficiencia.eiel.cosa.zonasVerdes.una': 'zona verda',
@@ -4171,14 +4174,15 @@ export const CATALOGUE = {
       'La fase {fin} dona la mateixa xifra que la fase {base}, amb altres xifres entremig.',
     'eficiencia.ccr.resultado.unaFase':
       "La xifra és de la fase {fase}: no n'hi ha cap altra amb què comparar-la.",
-    'eficiencia.ccr.resultado.soloFase': 'La xifra és de la fase {fase}.',
+    'eficiencia.ccr.resultado.soloFase':
+      'La xifra és de la fase {fase}; esta fila només compara fases des de {base}.',
     'eficiencia.ccr.resultado.unAnio':
       'Només hi ha un any publicat ({periodo}): sense sèrie no hi ha direcció.',
     'eficiencia.ccr.resultado.pares':
       'El valor és major que el de {p} de cada 100 municipis semblants ({n} amb dada).',
     'eficiencia.ccr.resultado.sinSerieGrupo':
       "Dels municipis semblants només tenim l'últim any, no la seua evolució.",
-    'eficiencia.ccr.resultado.sinPares': 'Aquesta xifra no es compara amb altres municipis.',
+    'eficiencia.ccr.resultado.sinPares': 'Esta xifra no es compara amb altres municipis.',
     'eficiencia.ccr.resultado.serieGrupo':
       'La línia grisa és la mediana dels mateixos {n} municipis semblants tots els anys: els que tenen dada en cada un.',
     'eficiencia.ccr.responde.competencia': 'Competència delegada',
@@ -6628,7 +6632,7 @@ export const CATALOGUE = {
     'metodologia.frase.relacion-quejas-contratos':
       'Si coincidix amb la queixa en zona i matèria, el contracte es mostra sense revisió; només en zona, o en matèria i dates, espera un curador, i cap coincidència no afirma que la resolga.',
     'metodologia.frase.eficiencia':
-      "Quan el que declara l'ajuntament ho permet, dividim el cost de cada servei entre les seues unitats, ho comparem amb municipis semblants del mateix mode de gestió i no publiquem cap nota.",
+      "Quan el que declara l'ajuntament ho permet, dividim el cost de cada servei entre les seues unitats, ho comparem amb municipis semblants del mateix mode de gestió i no publiquem cap nota nostra.",
     'metodologia.frase.opinion-editor':
       "Les dades no posen nota; l'opinió de l'editor sí que jutja, retolada com a opinió, signada per una persona, amb cada fet enllaçat i sense xifra, escala ni rànquing.",
     'metodologia.frase.frontera':
