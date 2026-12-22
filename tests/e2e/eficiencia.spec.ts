@@ -789,11 +789,12 @@ test.describe('Eficiencia (/eficiencia)', () => {
     await abrir(page, 'hallazgos')
     // Mismo contrato que CorrectionNote en los reportajes (17-08-2026): el
     // summary dice CUÁNTAS correcciones y de cuándo; el antes/después se abre.
-    const FICHAS = JSON.parse(readFileSync('public/data/eficiencia-findings.json', 'utf8'))
-    const conHistorial = (FICHAS.items ?? []).find(
+    // Sólo las de esta página: la primera con historial de todo el fichero puede
+    // vivir en /gestion, como la del plazo de pago desde el 22-12-2026.
+    const conHistorial = MIAS.find(
       (i: { corrections?: unknown[] }) => (i.corrections?.length ?? 0) > 0,
     )
-    test.skip(!conHistorial, 'ninguna ficha publicada lleva correcciones ahora mismo')
+    test.skip(!conHistorial, 'ninguna ficha de esta página lleva correcciones ahora mismo')
 
     const n = conHistorial.corrections.length
     const resumen =

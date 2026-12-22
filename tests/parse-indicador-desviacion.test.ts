@@ -82,7 +82,10 @@ describe('scraper/indicador-desviacion', () => {
     // comprobando una forma que producción no tenía.
     expect(legal.referencia).toBe(fuente.referencia!.valor)
     expect(legal.etiquetaReferencia).toBe(fuente.referencia!.etiqueta)
-    expect(legal.veces).toBeGreaterThan(2)
+    // Cuántas veces, del propio panel: «más del doble» era la cifra de un
+    // trimestre, y caducó en cuanto el ministerio publicó el siguiente.
+    expect(legal.veces).toBeCloseTo(fuente.valor! / fuente.referencia!.valor, 10)
+    expect(legal.veces).toBeGreaterThan(1)
     // Y el candidato lleva la norma enlazable: un hallazgo que dice «supera el
     // límite legal» tiene que poder enseñar el límite.
     expect(pmp.citas.map((c) => c.url)).toContain(fuente.referencia!.fuente)

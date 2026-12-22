@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T16:36:30.322Z",
+  "generatedAt": "2026-12-22T20:30:26.592Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2025,
   "source": {
@@ -8327,22 +8327,22 @@
       "etiqueta": "Periodo medio de pago a proveedores",
       "descripcion": "Días que tarda el ayuntamiento en pagar a sus proveedores, calculado por el Ministerio de Hacienda con la metodología del RD 1040/2017.",
       "numerador": {
-        "valor": 62.68,
+        "valor": 53.01,
         "estado": "declarado",
-        "fuente": "pmp:2026-T1:dias"
+        "fuente": "pmp:2026-T3:dias"
       },
       "denominador": {
         "valor": 1,
         "estado": "declarado",
-        "fuente": "pmp:2026-T1:unidad"
+        "fuente": "pmp:2026-T3:unidad"
       },
-      "valor": 62.68,
+      "valor": 53.01,
       "formato": "dias",
-      "periodo": "2026-T1",
+      "periodo": "2026-T3",
       "referencia": {
         "valor": 30,
         "etiqueta": "30 días, plazo legal",
-        "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-15446"
+        "fuente": "https://www.boe.es/buscar/act.php?id=BOE-A-2004-21830#a4"
       },
       "serie": [
         {
@@ -8472,20 +8472,28 @@
         {
           "periodo": "2026-T1",
           "valor": 62.68
+        },
+        {
+          "periodo": "2026-T2",
+          "valor": 56.96
+        },
+        {
+          "periodo": "2026-T3",
+          "valor": 53.01
         }
       ],
       "pares": {
         "conjunto": "municipios que publican PMP con la misma norma",
         "descripcion": "que publican su plazo de pago con la misma norma",
-        "n": 6013,
-        "percentil": 94,
-        "p25": 7.69,
-        "mediana": 15.47,
-        "p75": 27.14
+        "n": 6343,
+        "percentil": 93,
+        "p25": 5.025,
+        "mediana": 12.12,
+        "p75": 23.505000000000003
       },
       "caveats": [
         "Riba-roja reporta por trimestres, no por meses: es lo que corresponde a los municipios fuera del modelo de cesión.",
-        "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a publicar un plan de tesorería."
+        "El plazo legal de 30 días es una referencia de la norma, no una sanción automática. Superarlo obliga a la entidad a detallar en su plan de tesorería cuánto dedicará cada mes a pagar a proveedores y con qué medidas volverá al plazo (Ley Orgánica 2/2012, art. 13.6)."
       ],
       "citas": [
         {
@@ -8717,7 +8725,7 @@
       "caveats": [
         "Esto mide la DECLARACIÓN, no el servicio: una cantidad estable puede ser perfectamente correcta, y repetirla no prueba que nadie la haya comprobado.",
         "Una serie cuenta como sin remedir cuando sus últimas 4 entregas o más traen el mismo valor hasta el cuarto decimal. Repetir cifra dos años seguidos es normal y no cuenta.",
-        "Lo que sí se puede afirmar es lo que le pasa al cociente: si el coste se actualiza cada entrega y la unidad no, el coste unitario sube sin que el servicio haya cambiado, y su serie no se puede leer como gestión."
+        "Lo que sí se puede afirmar es lo que le pasa al cociente: si el coste se actualiza cada entrega y la unidad no, el coste unitario cambia sin que el servicio haya cambiado, y su serie no se puede leer como gestión."
       ],
       "citas": [
         {
