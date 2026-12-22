@@ -372,7 +372,9 @@ const PIEZA: Record<TablaEiel, (t: EielSnapshot['tablas']) => Pieza> = {
         'Superficie de instalaciones deportivas de titular municipal declarada en mal estado',
       uno: 'instalación',
       varios: 'instalaciones',
-      calificador: ' de titular municipal',
+      // La fila de /eficiencia no enseña las salvedades: que entran los patios
+      // de los colegios tiene que ir en la propia cuenta.
+      calificador: ' de titular municipal, incluidas las de centros docentes',
       // Regla del manual (pp. 100–101), no un recuento.
       notaPropia:
         'La encuesta incluye entre las instalaciones deportivas las de los centros docentes ' +
@@ -381,38 +383,20 @@ const PIEZA: Record<TablaEiel, (t: EielSnapshot['tablas']) => Pieza> = {
   ALUMBRADO: (t) => piezaAlumbrado(t.alumbrado),
 }
 
-/** «2023-06-17» → «17 de junio de 2023». */
-function fechaLarga(iso: string): string {
-  const d = new Date(`${iso}T00:00:00Z`)
-  // El segundo control caza el 31 de febrero, que `Date` corre a marzo.
-  if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== iso) {
-    throw new Error(`[eiel] mandatoDesde «${iso}» no es una fecha AAAA-MM-DD`)
-  }
-  return d.toLocaleDateString('es-ES', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-}
-
-function comoSeLee(pieza: Pieza, mandatoDesde: string): string {
+function comoSeLee(pieza: Pieza): string {
   const { lecturas, frases } = pieza
   // La escala entera, no los grados vistos: que no haya ningún «regular» también es un dato.
   const grados = GRADOS_VALORADOS.map((g) => ROTULO_ESTADO[g].toLowerCase())
   const fases = lecturas.map((l) => l.fase)
   const leidas =
     fases.length > 1 ? `se leen las fases ${enLista(fases)}` : `se lee la fase ${fases[0]}`
-  const constituida = fechaLarga(mandatoDesde)
   return (
     `${frases.apertura} quienes elaboran la Encuesta de Infraestructura y Equipamientos Locales ` +
     `(${enLista(grados)}), con los criterios de su manual: no es una medición ni una auditoría, ` +
     'y el dato no trae la fecha en que se anotó. La encuesta se entrega al ministerio por fases; ' +
-    `aquí ${leidas}. ${frases.cierre}` +
-    // El hecho, sin asignar ninguna fase a nadie: una fase no es un año natural.
-    (fases[0] < Number(mandatoDesde.slice(0, 4))
-      ? ` La corporación actual se constituyó el ${constituida}.`
-      : '')
+    // Sin la fecha de constitución de la corporación: junto a una cifra de estado
+    // invita a atribuírsela a alguien, y eso es lo que estos resultados no hacen.
+    `aquí ${leidas}. ${frases.cierre}`
   )
 }
 
@@ -463,10 +447,10 @@ function notasComunes({ lecturas, nombresRetenidos }: Pieza): string[] {
   )
 }
 
-export function resultadosEiel(
-  snap: EielSnapshot,
-  { mandatoDesde }: { mandatoDesde: string },
-): { items: IndicadorResultado[]; omitidas: { tabla: TablaEiel; motivo: string }[] } {
+export function resultadosEiel(snap: EielSnapshot): {
+  items: IndicadorResultado[]
+  omitidas: { tabla: TablaEiel; motivo: string }[]
+} {
   const items: IndicadorResultado[] = []
   const omitidas: { tabla: TablaEiel; motivo: string }[] = []
 
@@ -505,7 +489,7 @@ export function resultadosEiel(
       serie,
       pares: null,
       ...(deCambio ? { contexto: deCambio } : {}),
-      comoSeLee: comoSeLee(pieza, mandatoDesde),
+      comoSeLee: comoSeLee(pieza),
       caveats: [...pieza.notas(), ...notasComunes(pieza)],
       fuente: {
         nombre: snap.fuente.nombre,

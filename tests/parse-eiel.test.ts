@@ -552,15 +552,13 @@ const FASES_DE_PRUEBA: Record<TablaEiel, number[]> = {
   ALUMBRADO: [2019, 2021, 2025],
 }
 const PAGINAS = TABLAS_EIEL.flatMap((t) => FASES_DE_PRUEBA[t].map((f) => pagina(t, f)))
-const MANDATO = { mandatoDesde: '2023-06-17' }
 
 const construir = (paginas: PaginaEiel[]) =>
   construirEiel(paginas, FUENTE_DE_PRUEBA, '2026-12-22T00:00:00Z')
-const resultados = (paginas: PaginaEiel[], opts = MANDATO) =>
-  resultadosEiel(construir(paginas), opts)
+const resultados = (paginas: PaginaEiel[]) => resultadosEiel(construir(paginas))
 /** El único resultado de unas páginas de una sola tabla. */
-const unico = (paginas: PaginaEiel[], opts = MANDATO): IndicadorResultado => {
-  const { items } = resultados(paginas, opts)
+const unico = (paginas: PaginaEiel[]): IndicadorResultado => {
+  const { items } = resultados(paginas)
   expect(items).toHaveLength(1)
   return items[0]
 }
@@ -579,7 +577,7 @@ const con = (r: IndicadorResultado, trozo: string | RegExp) =>
   r.caveats.filter((c) => (typeof trozo === 'string' ? c.includes(trozo) : trozo.test(c)))
 
 const SNAP = construir(PAGINAS)
-const R = resultadosEiel(SNAP, MANDATO)
+const R = resultadosEiel(SNAP)
 const v = (prefijo: string): IndicadorResultado => {
   const hallados = R.items.filter((r) => r.id.startsWith(prefijo))
   expect(hallados).toHaveLength(1)
@@ -708,7 +706,8 @@ describe('resultadosEiel', () => {
     expect(R.items.map((r) => r.absoluto)).toEqual([
       '3.110 m de 115.284 m valorados · aparte, 7.753 m sin pavimentar y 1.177 m de travesías',
       '165.411 m² de 742.169 m² valorados · 16 de 129 zonas verdes',
-      '20.877 m² de 124.902 m² valorados · 2 de 16 instalaciones de titular municipal',
+      '20.877 m² de 124.902 m² valorados · 2 de 16 instalaciones de titular municipal, ' +
+        'incluidas las de centros docentes',
       '220 de 4.474 puntos de luz',
     ])
   })
@@ -755,14 +754,13 @@ describe('resultadosEiel', () => {
     expect(v('viario').comoSeLee).toMatch(/^Es el estado/)
   })
 
-  it('comoSeLee entero: la escala, las fases y la corporación', () => {
+  it('comoSeLee entero: la escala y las fases', () => {
     expect(v('viario').comoSeLee).toBe(
       'Es el estado que anotan quienes elaboran la Encuesta de Infraestructura y Equipamientos ' +
         'Locales (bueno, regular y malo), con los criterios de su manual: no es una medición ni ' +
         'una auditoría, y el dato no trae la fecha en que se anotó. La encuesta se entrega al ' +
         'ministerio por fases; aquí se leen las fases 2021, 2024 y 2025. El estado no depende ' +
-        'sólo de lo que gasta el ayuntamiento: se publica junto al coste, nunca dividido por él. ' +
-        'La corporación actual se constituyó el 17 de junio de 2023.',
+        'sólo de lo que gasta el ayuntamiento: se publica junto al coste, nunca dividido por él.',
     )
     expect(unico([pagina('PARQUE', 2024)]).comoSeLee).toContain('aquí se lee la fase 2024.')
   })
@@ -784,16 +782,12 @@ describe('resultadosEiel', () => {
     }
   })
 
-  it('la frase de la corporación sólo si la serie empieza antes', () => {
-    const frase = 'La corporación actual se constituyó'
-    expect(v('alumbrado').comoSeLee).toContain(frase)
-    // Zonas verdes empieza en 2023, el año del mandato: no es anterior.
-    expect(v('zonas-verdes').comoSeLee).not.toContain(frase)
-    for (const r of resultados(PAGINAS, { mandatoDesde: '2015-06-13' }).items) {
-      expect(r.comoSeLee).not.toContain(frase)
+  it('ninguna frase trae la corporación ni su fecha de constitución', () => {
+    expect(R.items).toHaveLength(4)
+    for (const r of R.items) {
+      const prosa = [r.etiqueta, r.absoluto, r.comoSeLee, r.contexto, ...r.caveats].join(' ')
+      expect(prosa).not.toMatch(/corporaci[oó]n|se constituy[oó]|mandato|legislatura/i)
     }
-    expect(() => resultados(PAGINAS, { mandatoDesde: 'junio de 2023' })).toThrow(/mandatoDesde/)
-    expect(() => resultados(PAGINAS, { mandatoDesde: '2023-02-31' })).toThrow(/mandatoDesde/)
   })
 
   it('el contexto dice la fase del último cambio y ninguna causa', () => {
@@ -895,7 +889,9 @@ describe('resultadosEiel', () => {
       return unico([{ ...p, filas: mala }]).absoluto
     }
     expect(sola('PARQUE')).toMatch(/ · 1 de 1 zona verde$/)
-    expect(sola('INSTAL_DEPORTIVA')).toMatch(/ · 1 de 1 instalación de titular municipal$/)
+    expect(sola('INSTAL_DEPORTIVA')).toMatch(
+      / · 1 de 1 instalación de titular municipal, incluidas las de centros docentes$/,
+    )
   })
 
   it('la cuenta más larga cabe en el límite del validador', () => {
