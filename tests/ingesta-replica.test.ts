@@ -81,6 +81,8 @@ describe.each(NOMBRES)('%s', (f) => {
         `  ###   ${rotulo} ###`,
         `> ### **${rotulo}**`,
         `### ${rotulo.toUpperCase()}`,
+        `1. - ### ${rotulo}`,
+        `### \\${rotulo}`,
         `${rotulo}\n---`,
       ])
         expect(() => leeTexto(f, `${TEXTO}\n\n${falso}\n\notro valor`), falso).toThrow(
@@ -110,18 +112,78 @@ describe('leerReplica', () => {
     expect(leeTexto('queja-response', largo.join('\n'))).toBe(largo.filter(Boolean).join('\n'))
   })
 
-  it('lo demás que GitHub no enseña tampoco pasa; un «<» o un enlace corrientes, sí', () => {
-    for (const malo of [
-      '<details><summary>Nota</summary>',
-      'a <b hidden>b',
-      '[//]: # (oculto)',
-      '> [x]: https://ejemplo.test',
-    ])
-      expect(() => leeTexto('resultado-response', `${TEXTO}\n\n${malo}`), malo).toThrow(
-        ReplicaIlegible,
-      )
-    const bueno = `${TEXTO} Nitrato < 50 mg/l, <https://ejemplo.test/a> y [nota](https://b.test).`
-    expect(leeTexto('resultado-response', bueno)).toBe(bueno)
+  // Uno por construcción. Cada una se prueba suelta y dentro de citas y listas.
+  it.each([
+    ['comentario HTML', '<!-- x -->'],
+    ['declaración', '<!DOCTYPE x>'],
+    ['CDATA', '<![CDATA[x]]>'],
+    ['instrucción', '<?x ?>'],
+    ['etiqueta', '<details>'],
+    ['etiqueta sin cerrar', 'a <b hidden'],
+    ['etiqueta de cierre', '</p>'],
+    ['etiqueta en varias líneas', '<span\ntitle="x">'],
+    ['autoenlace con espacios', '<https://ejemplo.test/a b>'],
+    ['autoenlace de otro esquema', '<javascript:x>'],
+    ['autoenlace sin cerrar', '<https://ejemplo.test'],
+    ['correo entre ángulos', '<a@ejemplo.test>'],
+    ['definición de enlace', '[x]: https://ejemplo.test "oculto"'],
+    ['comentario con definición', '[//]: # (oculto)'],
+    ['definición con destino debajo', '[x]:\nhttps://ejemplo.test'],
+    ['definición con rótulo partido', '[x\ny]: https://ejemplo.test'],
+    ['nota al pie', '[^1]: oculto'],
+    ['enlace con título', '[x](https://ejemplo.test "oculto")'],
+    ['imagen con título', '![x](https://ejemplo.test "oculto")'],
+    ['imagen', '![oculto](https://ejemplo.test/a.png)'],
+    ['enlace con formato', '[x](https://ejemplo.test)'],
+    ['enlace con espacios dentro', '[x]( https://ejemplo.test )'],
+    ['enlace por referencia', '[x][y]'],
+    ['código con nombre', '```js oculto\nx\n```'],
+    ['código con nombre, con ~', '~~~ oculto\nx\n~~~'],
+    ['código con nombre y valla larga', '`````oculto\nx\n`````'],
+    ['entidad', 'a&zwnj;b'],
+    ['entidad numérica', 'a&#8203;b'],
+    ['entidad hexadecimal', 'a&#x200B;b'],
+    ['fórmula', '$\\phantom{oculto}$'],
+    ['tabla', '| a |\n| - |\n| b | oculto |'],
+    ['tabla sin barras en los guiones', 'a\n:-\nb | oculto'],
+    ['título subrayado', 'Quién\nresponde\n---'],
+    ['espacio de ancho cero', 'a\u200Bb'],
+    ['cambio de dirección', 'a\u202Eb'],
+    ['guion opcional', 'a\u00ADb'],
+    ['relleno hangul', 'a\u3164b'],
+    ['etiquetas de Unicode', 'a\u{E0041}b'],
+    ['carácter de control', 'a\u0007b'],
+  ])('se rechaza: %s', (_que, malo) => {
+    for (const f of NOMBRES)
+      for (const prefijo of ['', '> ', '- ', '* ', '+ ', '1. ', '2) ', '   ', '> - 1. > ']) {
+        // La primera línea abre el contenedor y las demás siguen dentro.
+        const dentro = malo.replaceAll('\n', `\n${prefijo.replace(/[^>]/g, ' ')}`)
+        expect(
+          () => leeTexto(f, `${TEXTO}\n\n${prefijo}${dentro}\n\nFin.`),
+          JSON.stringify(prefijo),
+        ).toThrow(ReplicaIlegible)
+      }
+  })
+
+  it.each([
+    ['párrafos', 'Primer párrafo.\n\nSegundo párrafo,\nen dos líneas.'],
+    ['citas con «»', 'Dijimos «la obra acabará en junio», y "así fue".'],
+    ['una URL suelta', 'Véase https://ejemplo.test/a_b?x=1&y=2#z.'],
+    ['un autoenlace', 'Véase <https://ejemplo.test/a?b=1> y <http://ejemplo.test>.'],
+    ['«<» de «menor que»', 'Nitrato < 50 mg/l, <50 mg/l y 3 <5; también 7 > 5.'],
+    ['acentos y signos', '¿Ribera d’Ebre? L’Eliana, güelfo, ñandú, 1.234,56 € (12 %) · nº 3.'],
+    ['corchetes', 'La obra [sic] acabó [2025] (véase el anexo).'],
+    ['listas y guiones', '- Primero\n- Segundo — con raya\n\n1. Uno\n2. Dos\n\n---\n\nFin.'],
+    ['código sin nombre', '```\nx = 1\n```'],
+    ['un horario y un importe', '10:30-11:00\nCuesta 5 $ y Obras & Servicios; nada más.'],
+    ['un emoji', 'Gracias ✔️'],
+  ])('un texto corriente pasa entero: %s', (_que, bueno) => {
+    const f = 'resultado-response'
+    expect(leeTexto(f, bueno)).toBe(bueno)
+    expect(
+      leerReplica(cuerpo(f, { [texto(f).rotulo]: bueno }).replaceAll('\n', '\r\n'), f).quote,
+    ).toBe(bueno)
+    for (const otro of NOMBRES) expect(() => leeTexto(otro, bueno), otro).not.toThrow()
   })
 
   it('un campo de una línea con dos no se recorta: se rechaza', () => {

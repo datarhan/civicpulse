@@ -297,6 +297,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         const r = ingesta(wf, cuerpo(wf, { [texto]: mal }))
         expect(r.leido.codigo).toBe(1)
         expect(r.comentarios).toMatch(motivo)
+        expect(r.comentarios).toContain('texto corriente')
         expect(r.comentarios).not.toContain('lo que se manda publicar')
         expect(r.intacto).toBe(true)
       }
@@ -329,19 +330,19 @@ describe('la réplica a un resultado', () => {
         '',
         '### Antecedentes',
         '',
-        '  Una línea   sangrada; $(touch colado) `touch colado` ${HOME} && exit 1',
+        '  Una línea   sangrada; $(touch colado) `touch colado` && exit 1',
         'EOFQUOTE',
         'servicio_id=otro',
         ...Array.from({ length: 80 }, (_, i) => `Línea ${i} de un texto largo.`),
       ].join('\n')
-      const r = ingesta(WF, cuerpo(WF, { quote, 'source-url': 'https://ejemplo.test/a?b=1&c=$x' }))
+      const r = ingesta(WF, cuerpo(WF, { quote, 'source-url': 'https://ejemplo.test/a?b=1&c=x' }))
       bien(r)
       expect(publicada(r)).toEqual({
         servicioId: RESULTADO.servicioRelacionado,
         resultadoId: RESULTADO.id,
         from: 'ayuntamiento',
         quote,
-        sourceUrl: 'https://ejemplo.test/a?b=1&c=$x',
+        sourceUrl: 'https://ejemplo.test/a?b=1&c=x',
         // El día en Madrid, y no el de la aprobación.
         receivedAt: '2026-12-01',
         periodo: RESULTADO.periodo,

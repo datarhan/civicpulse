@@ -107,7 +107,7 @@ function main(): void {
     if (e instanceof ReplicaIlegible)
       comenta(
         numero,
-        `:warning: No se ha publicado: ${e.message}. Vuelve a enviar el formulario, sin tocar sus rótulos y con el texto sin formato HTML.`,
+        `:warning: No se ha publicado: ${e.message}. Vuelve a enviar el formulario con la réplica en texto corriente: sin formato, sin HTML, con los enlaces escritos tal cual (https://…) y sin tocar los rótulos.`,
       )
     throw e
   }

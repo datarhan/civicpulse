@@ -187,7 +187,8 @@ institution's email). `tests/ingesta-aprobacion.test.js` holds the rule.
 through `scripts/ingesta-replica.ts`: the body as it was when `publicar` was
 applied, never a re-fetch. It refuses, and says why in the issue, when the body
 was edited after the label (or that cannot be established), when it holds
-anything GitHub does not show the reviewer (HTML, link definitions), and when a
+anything but plain text (HTML, formatted links, tables, invisible characters:
+GitHub may not show those to the reviewer as they are written), and when a
 form heading is repeated or out of place. Before the CLI runs it posts the exact
 fields it read. To retry after a refusal, read the text again, then remove
 `publicar` and put it back; a manual run (`workflow_dispatch`) passes the same

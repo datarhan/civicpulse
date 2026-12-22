@@ -2,8 +2,8 @@
  * Leer una réplica del cuerpo de su issue, para las cinco ingestas de réplicas.
  *
  * Quien aprueba lee el issue como lo pinta GitHub; esto lee el texto en crudo.
- * Donde las dos lecturas pueden diferir, no se publica: un comentario HTML, que
- * no se ve, movía el corte de un campo; un rótulo repetido o escrito dentro de la
+ * Donde las dos lecturas pueden diferir, no se publica: sólo pasa el texto
+ * corriente. Un comentario HTML, que no se ve, movía el corte de un campo; un rótulo repetido o escrito dentro de la
  * réplica se hacía pasar por otro campo. Hasta el 22-12-2026 lo cortaba un `awk`
  * copiado en cada workflow, que además acababa la réplica en silencio en la
  * primera línea que empezara por «### » o a las 40 o 60 líneas.
@@ -89,26 +89,64 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
 /** Los saltos de línea que manda el navegador (CRLF), como los demás. */
 export const normaliza = (cuerpo: string) => cuerpo.replace(/\r\n?/g, '\n').trim()
 
-/** Lo que GitHub no pinta, o esconde tras un pliegue, y sin embargo está en el texto. */
-const INVISIBLE: readonly [RegExp, string][] = [
+/** La línea sin lo que la mete en una cita o en una lista, a cualquier profundidad. */
+const sinContenedor = (linea: string) =>
+  linea.replace(/^(?:[ \t]|>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t]))+/, '')
+
+/**
+ * Lo que un texto corriente no necesita y GitHub puede no enseñar, o enseñar de
+ * otra manera. Se rechaza por su sintaxis y no por una lista de trucos conocidos,
+ * y en la duda se rechaza: una réplica rechazada cuesta volver a enviarla; una
+ * publicada que no es la que se leyó no se puede retirar sin más.
+ */
+const EN_EL_TEXTO: readonly [RegExp, string][] = [
   [/<!--/, 'un comentario HTML («<!--»)'],
-  [/<\/?[a-z][a-z0-9-]*(\s[^<>]*)?\/?>/i, 'una etiqueta HTML'],
-  [/^[ >]*\[[^\]\n]+\]:\s*\S/m, 'una definición de enlace («[x]: …»)'],
+  // Todo «<» que pueda abrir algo, salvo un enlace automático y nada más que eso.
+  [/<(?!https?:\/\/[^\s<>]+>)[!?/a-z]/i, 'un «<» que puede abrir una etiqueta HTML'],
+  // Una definición no se pinta, y su rótulo y su destino pueden ir en varias líneas.
+  [/\]:/, 'una definición de enlace o una nota al pie («[x]: …»)'],
+  // El destino, el título y el texto alternativo no se leen en la página.
+  [/\][([]/, 'un enlace o una imagen con formato («[x](…)»)'],
+  [/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i, 'un carácter escrito como código («&…;»)'],
+  [/\$[^$]*\$/, 'una fórmula («$…$»)'],
+  [
+    /(?!\n|\t|\u{FE0F})[\p{Default_Ignorable_Code_Point}\p{Cc}\p{Cf}\p{Zl}\p{Zp}\p{Co}\u{2800}]/u,
+    'un carácter invisible',
+  ],
+]
+/** Lo mismo, línea a línea y ya fuera de citas y listas. */
+const EN_LA_LINEA: readonly [RegExp, string][] = [
+  [/^(?:`{3,}(?!`)|~{3,}(?!~))\s*\S/, 'un bloque de código con nombre («```x»)'],
+  // Las celdas que sobran en una fila no se pintan.
+  [/^(?=.*-)(?=.*[|:])[\s|:-]+$/, 'una tabla'],
 ]
 
-/** ¿Pinta GitHub la línea `i` como título? Con «#», o subrayada con «---» o «===». */
-const esTitulo = (lineas: string[], i: number) =>
-  /^[\s>*+-]*#{1,6}\s/.test(lineas[i]) || /^[\s>]*(-+|=+)\s*$/.test(lineas[i + 1] ?? '')
+/** Por qué el texto puede no verse como está escrito, o `null`. */
+function loQueNoSeVe(texto: string): string | null {
+  for (const [patron, que] of EN_EL_TEXTO) if (patron.test(texto)) return que
+  let anterior = ''
+  for (const linea of texto.split('\n').map(sinContenedor)) {
+    for (const [patron, que] of EN_LA_LINEA) if (patron.test(linea)) return que
+    // Con «---» o «===» debajo, un párrafo entero se pinta como título.
+    if (anterior.trim() && /^(?:-+|=+)\s*$/.test(linea)) return 'un título subrayado'
+    anterior = linea
+  }
+  return null
+}
 
-/** El rótulo de un título, sin las marcas con que se puede disfrazar. */
-const comoTitulo = (linea: string) =>
-  linea
-    .replace(/\s+/g, ' ')
-    .replace(/^[ >*+-]*(#{1,6} )?/, '')
-    .replace(/ #+ ?$/, '')
-    .replace(/[*_`]/g, '')
-    .trim()
-    .toLowerCase()
+/** El rótulo de un título, sin las marcas con que se puede disfrazar, o `null`. */
+function comoTitulo(linea: string): string | null {
+  const m = sinContenedor(linea).match(/^#{1,6}\s+(.*)$/)
+  return (
+    m &&
+    m[1]
+      .replace(/\s+/g, ' ')
+      .replace(/ #+ ?$/, '')
+      .replace(/[*_`~\\]/g, '')
+      .trim()
+      .toLowerCase()
+  )
+}
 
 const daForma = (lineas: string[], forma: Campo['forma']): string => {
   if (forma === 'parrafos')
@@ -129,20 +167,17 @@ export function leerReplica(cuerpo: string, plantilla: string): Record<string, s
     throw new Error(`formulario desconocido: ${plantilla}`)
   const campos = FORMULARIOS[plantilla]
   const texto = normaliza(cuerpo)
-  for (const [patron, que] of INVISIBLE) {
-    if (patron.test(texto))
-      throw new ReplicaIlegible(
-        `el texto lleva ${que}, y GitHub no lo enseña entero a quien lo revisa`,
-      )
-  }
+  const oculto = loQueNoSeVe(texto)
+  if (oculto)
+    throw new ReplicaIlegible(`el texto lleva ${oculto}, y quien lo revisa podría no verlo entero`)
 
   const lineas = texto.split('\n')
   const titulos = campos.map((c) => comoTitulo(`### ${c.rotulo}`))
   const donde = campos.map(() => -1)
   let ultimo = -1
   lineas.forEach((linea, i) => {
-    if (!esTitulo(lineas, i)) return
-    const c = titulos.indexOf(comoTitulo(linea))
+    const titulo = comoTitulo(linea)
+    const c = titulo === null ? -1 : titulos.indexOf(titulo)
     if (c < 0) return
     const { rotulo } = campos[c]
     if (donde[c] >= 0)
