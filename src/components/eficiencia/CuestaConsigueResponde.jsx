@@ -4,7 +4,7 @@ import { useOfficials } from '../../hooks/useOfficials'
 import { usePromises } from '../../hooks/usePromises'
 import { estadoLlano } from '../../lib/estado-llano'
 import { useRevelado } from '../../hooks/useRevelado'
-import { direccion, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
+import { ANIO_BASE_MINIMO, direccion, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
 import { rutaDeServicio } from '../../scraper/ruta-de-servicio'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
@@ -57,11 +57,13 @@ function FiguraIndice({
   rotuloGrupo,
   rotuloMandato,
   rotuloBase,
+  rotuloSinDato,
 }) {
   const { ref, marcas } = useRevelado({ umbral: 0.3 })
   const series = [nuestra, grupo].filter(Boolean)
   const anios = series.flatMap((s) => s.puntos.map((p) => p.anio))
   const valores = series.flatMap((s) => s.puntos.map((p) => p.indice)).concat(100)
+  const fin = (s) => s.puntos[s.puntos.length - 1]
   const x0 = Math.min(...anios)
   const x1 = Math.max(...anios)
   // Un tramo mínimo de 20 puntos de índice. Sin él, la escala se ajustaba al
@@ -82,10 +84,24 @@ function FiguraIndice({
   const der = 64
   const x = (a) => izq + ((a - x0) / Math.max(1, x1 - x0)) * (W - izq - der)
   const y = (v) => 8 + (1 - (v - (yMin - pad)) / (yMax + pad - (yMin - pad))) * (H - 24)
+  // La línea se corta en un año sin dato (2020, que el ayuntamiento no rindió):
+  // unir los extremos dibujaría un valor que nadie ha publicado. Un punto que
+  // se queda solo entre dos cortes no tiene línea, y lleva su marca.
+  const sigue = (a, b) => a && b && b.anio - a.anio === 1
   const camino = (s) =>
-    s.puntos.map((p, i) => `${i ? 'L' : 'M'}${x(p.anio)},${y(p.indice)}`).join(' ')
+    s.puntos
+      .map((p, i) => `${sigue(s.puntos[i - 1], p) ? 'L' : 'M'}${x(p.anio)},${y(p.indice)}`)
+      .join(' ')
+  // Los huecos de cualquiera de las dos líneas, entre su primer año y su último.
+  const huecos = (s) =>
+    s.puntos.flatMap((p, i) => {
+      const sig = s.puntos[i + 1]
+      return sig ? Array.from({ length: sig.anio - p.anio - 1 }, (_, k) => p.anio + 1 + k) : []
+    })
+  const sinDato = [...new Set(series.flatMap(huecos))].sort((a, b) => a - b)
+  const sueltos = (s) =>
+    s.puntos.filter((p, i) => !sigue(s.puntos[i - 1], p) && !sigue(p, s.puntos[i + 1]))
   const xm = mandatoDesde != null && mandatoDesde > x0 && mandatoDesde < x1 ? x(mandatoDesde) : null
-  const fin = (s) => s.puntos[s.puntos.length - 1]
   // Una serie que se para antes del final del eje lleva su año en la etiqueta:
   // pegada al borde derecho, «+67 %» se leía como del último año del eje.
   const cambio = (s) =>
@@ -118,6 +134,21 @@ function FiguraIndice({
             strokeDasharray="4 3"
           />
         )}
+        {grupo &&
+          sueltos(grupo).map((p) => (
+            <circle
+              key={p.anio}
+              cx={x(p.anio)}
+              cy={y(p.indice)}
+              r="4.5"
+              fill="none"
+              stroke="var(--ink50)"
+            />
+          ))}
+        {nuestra &&
+          sueltos(nuestra).map((p) => (
+            <circle key={p.anio} cx={x(p.anio)} cy={y(p.indice)} r="3" fill="var(--civic)" />
+          ))}
         {nuestra && (
           <path
             d={camino(nuestra)}
@@ -148,6 +179,11 @@ function FiguraIndice({
       </svg>
       <figcaption className="cp-ccr-leyenda">
         <span>{rotuloBase}</span>
+        {sinDato.length > 0 && (
+          <span>
+            {rotuloSinDato}: {sinDato.join(', ')}
+          </span>
+        )}
         <span>
           <span
             className="cp-ccr-muestra"
@@ -176,7 +212,7 @@ function FiguraIndice({
   )
 }
 
-function Cuesta({ coste, t, mandatoDesde }) {
+function Cuesta({ coste, basePropia, t, mandatoDesde }) {
   if (!coste) return <p className="cp-ccr-nota">{t('eficiencia.ccr.coste.sinSerie')}</p>
   const { nuestro, grupo } = coste
   const dir = direccion(nuestro.cambio)
@@ -219,12 +255,18 @@ function Cuesta({ coste, t, mandatoDesde }) {
         rotuloNuestra={t('eficiencia.ccr.rotulo.nuestro')}
         rotuloGrupo={t('eficiencia.ccr.rotulo.grupo')}
         rotuloMandato={t('eficiencia.ccr.rotulo.mandato')}
+        rotuloSinDato={t('eficiencia.ccr.rotulo.sinDato')}
         rotuloBase={rellena(t('eficiencia.ccr.rotulo.base'), { base: nuestro.base })}
       />
       <p className="cp-ccr-frase" data-ccr="coste">
         {frase} {fraseGrupo}
       </p>
       <p className="cp-ccr-nota">{t('eficiencia.ccr.coste.precio')}</p>
+      {basePropia != null && (
+        <p className="cp-ccr-nota">
+          {rellena(t('eficiencia.ccr.basePropia'), { base: basePropia, resto: ANIO_BASE_MINIMO })}
+        </p>
+      )}
       {coste.congelado && (
         <p className="cp-ccr-salvedad">
           {coste.congeladoDesde
@@ -292,6 +334,7 @@ function Consigue({ resultado, t, mandatoDesde }) {
           rotuloNuestra={t('eficiencia.ccr.rotulo.nuestro')}
           rotuloGrupo={grupo ? t('eficiencia.ccr.rotulo.grupo') : ''}
           rotuloMandato={t('eficiencia.ccr.rotulo.mandato')}
+          rotuloSinDato={t('eficiencia.ccr.rotulo.sinDato')}
           rotuloBase={rellena(t('eficiencia.ccr.rotulo.base'), { base: r.nuestro.base })}
         />
       )}
@@ -386,7 +429,7 @@ export function CuestaConsigueResponde({ data, competencias, porClave, nombresOn
       <div className="cp-ccr-columnas">
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.cuesta')}</div>
-          <Cuesta coste={f.coste} t={t} mandatoDesde={mandatoDesde} />
+          <Cuesta coste={f.coste} basePropia={f.basePropia} t={t} mandatoDesde={mandatoDesde} />
         </section>
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.consigue')}</div>

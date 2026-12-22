@@ -95,6 +95,7 @@ export const CATALOGUE = {
     'opinion.correcciones': 'Corregida {n} veces · ver qué cambió',
     'opinion.correcciones.una': 'Corregida una vez · ver qué cambió',
     'opinion.antes': 'Antes decía:',
+    'opinion.retirada': 'Opinión retirada el {fecha} · ver por qué',
     'opinion.replicaVia': 'Derecho de réplica:',
     'opinion.avisoLegal': 'aviso legal',
     // El recuadro de arriba de /aviso-legal (plan de las dos lecturas, 4a.9):
@@ -132,6 +133,9 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.grupo': 'Mediana de municipios parecidos',
     'eficiencia.ccr.rotulo.mandato': 'Mandato actual',
     'eficiencia.ccr.rotulo.base': 'Índice: {base} = 100',
+    'eficiencia.ccr.rotulo.sinDato': 'Sin dato',
+    'eficiencia.ccr.basePropia':
+      'Esta fila compara desde {base}, y las demás desde {resto} o después: aquí {resto} fue un año bajo, en el coste y en las infracciones, y empezar en él haría parecer mayores las dos subidas.',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el coste por unidad sube un {pct} % en euros constantes.',
     'eficiencia.ccr.coste.baja':
@@ -4067,6 +4071,7 @@ export const CATALOGUE = {
     'opinion.correcciones': 'Corregida {n} vegades · vore què va canviar',
     'opinion.correcciones.una': 'Corregida una vegada · vore què va canviar',
     'opinion.antes': 'Abans deia:',
+    'opinion.retirada': 'Opinió retirada el {fecha} · vore per què',
     'opinion.replicaVia': 'Dret de rèplica:',
     'opinion.avisoLegal': 'avís legal',
     'avisoLegal.enBreve.titulo': 'En breu',
@@ -4100,6 +4105,9 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.grupo': 'Mediana de municipis semblants',
     'eficiencia.ccr.rotulo.mandato': 'Mandat actual',
     'eficiencia.ccr.rotulo.base': 'Índex: {base} = 100',
+    'eficiencia.ccr.rotulo.sinDato': 'Sense dada',
+    'eficiencia.ccr.basePropia':
+      'Esta fila compara des de {base}, i les altres des de {resto} o després: ací {resto} va ser un any baix, en el cost i en les infraccions, i començar-hi faria paréixer majors les dos pujades.',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el cost per unitat puja un {pct} % en euros constants.',
     'eficiencia.ccr.coste.baja':

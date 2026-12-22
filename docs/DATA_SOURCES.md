@@ -439,7 +439,8 @@ overwrites it. Change the bot's SQLite instead.
   Criminalidad» travels in the snapshot and the card.
 - **Surfaces** — `/eficiencia` (police card result block), `/datos`
 - **Gotchas** — era joins are BY NORMALIZED NAME (INE-keyed joins silently
-  dropped 2020–2022); T4 = full year; each file also carries the prior year.
+  dropped 2020–2022); T4 = full year; which other years a
+  file carries is read from its header (the 2022 one has 2019 and 2021).
   Cadence `manual` 420d.
 
 ### Calidad del agua de consumo (outcome beside the water-supply card)
