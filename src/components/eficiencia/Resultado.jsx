@@ -1,6 +1,7 @@
 import { Card, Pill, SectionHead } from '../Primitives'
 import { Sparkline } from '../Charts'
 import { TIER_TONE } from './Escalones'
+import { ReplicaResultado } from './ReplicaResultado'
 import { impreso } from '../../scraper/cuesta-consigue'
 
 /** Lo que hay que leer con la cifra: `comoSeLee` y, si lo trae, `contexto`. */
@@ -185,6 +186,8 @@ export function Resultado({ resultado, id }) {
           {r.fuente.nombre} ↗
         </a>
       </p>
+
+      <ReplicaResultado servicioId={r.servicioRelacionado} resultadoId={r.id} />
     </div>
   )
 }

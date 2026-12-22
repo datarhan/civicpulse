@@ -48,6 +48,14 @@ describe('/metodologia#estado-declarado', () => {
     expect(t).not.toContain('quienes elaboran')
   })
 
+  it('dice cómo se publica una réplica, y que la publica una persona', () => {
+    const t = texto(pagina.querySelector('#estado-declarado'))
+    expect(t).toContain(
+      'un mantenedor publica su réplica íntegra, con sus propias palabras, junto a la cifra que contesta',
+    )
+    expect(t).toContain('sus réplicas son institucionales')
+  })
+
   it('no habla de inspecciones ni copia ninguna cifra', () => {
     const t = texto(pagina.querySelector('#estado-declarado'))
     expect(t).not.toMatch(/inspecci/i)

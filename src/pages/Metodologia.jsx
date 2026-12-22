@@ -3731,7 +3731,9 @@ function ContratoEditorial() {
             <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
               cauce del aviso legal
             </a>
-            .
+            . Si el Ayuntamiento u otra institución contesta a un resultado, un mantenedor publica
+            su réplica íntegra, con sus propias palabras, junto a la cifra que contesta. Los
+            resultados no nombran a ninguna persona: sus réplicas son institucionales.
           </p>
         </div>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>

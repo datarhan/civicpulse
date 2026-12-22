@@ -133,6 +133,16 @@ export const CATALOGUE = {
     'eficiencia.eiel.cosa.deportivas': 'instalaciones deportivas',
     'eficiencia.eiel.replica':
       'Si el Ayuntamiento o la entidad que elabora la encuesta consideran que una declaración no refleja el estado actual, pueden pedir la rectificación por el cauce del aviso legal.',
+    // La réplica de una institución a un resultado (ReplicaResultado.jsx). Una
+    // clave `de.*` por cada RESPONDENTES; la cita nunca pasa por aquí.
+    'eficiencia.replica.rotulo': 'Réplica · {institucion}',
+    'eficiencia.replica.recibida': 'Recibida el {fecha}',
+    'eficiencia.replica.periodo': 'Cifra contestada: {periodo}',
+    'eficiencia.replica.fuente': 'Fuente de la réplica',
+    'eficiencia.replica.de.ayuntamiento': 'Ayuntamiento',
+    'eficiencia.replica.de.intervencion': 'Intervención municipal',
+    'eficiencia.replica.de.concesionario': 'Empresa concesionaria',
+    'eficiencia.replica.de.ministerio': 'Ministerio',
     // «Cuesta · Consigue · Responde» (components/eficiencia/CuestaConsigueResponde.jsx):
     // palabras de DIRECCIÓN, nunca de valor. «Sube» no es «peor».
     'eficiencia.ccr.eyebrow': 'Cuesta · consigue · responde',
@@ -4140,6 +4150,14 @@ export const CATALOGUE = {
     'eficiencia.eiel.cosa.deportivas': 'instal·lacions esportives',
     'eficiencia.eiel.replica':
       "Si l'Ajuntament o l'entitat que elabora l'enquesta consideren que una declaració no reflectix l'estat actual, poden demanar la rectificació pel canal de l'avís legal.",
+    'eficiencia.replica.rotulo': 'Rèplica · {institucion}',
+    'eficiencia.replica.recibida': 'Rebuda el {fecha}',
+    'eficiencia.replica.periodo': 'Xifra contestada: {periodo}',
+    'eficiencia.replica.fuente': 'Font de la rèplica',
+    'eficiencia.replica.de.ayuntamiento': 'Ajuntament',
+    'eficiencia.replica.de.intervencion': 'Intervenció municipal',
+    'eficiencia.replica.de.concesionario': 'Empresa concessionària',
+    'eficiencia.replica.de.ministerio': 'Ministeri',
     'eficiencia.ccr.eyebrow': 'Costa · aconseguix · respon',
     'eficiencia.ccr.titulo': "El que costa, el que s'aconseguix i qui respon",
     'eficiencia.ccr.intro':

@@ -1,5 +1,6 @@
 import { Card, SectionHead } from '../Primitives'
 import { CompetenciaDelegada, fotoDeCompetencia } from './CompetenciaDelegada'
+import { ReplicaResultado } from './ReplicaResultado'
 import { useOfficials } from '../../hooks/useOfficials'
 import { usePromises } from '../../hooks/usePromises'
 import { estadoLlano } from '../../lib/estado-llano'
@@ -241,7 +242,7 @@ function Cuesta({ coste, t, mandatoDesde }) {
   )
 }
 
-function Consigue({ resultado, t, mandatoDesde }) {
+function Consigue({ servicioId, resultado, t, mandatoDesde }) {
   if (!resultado) return <p className="cp-ccr-nota">{t('eficiencia.ccr.resultado.sin')}</p>
   const r = resultado
   // Un porcentaje lleva siempre sus decimales («22,0 %»): así se lee junto a
@@ -366,6 +367,7 @@ function Consigue({ resultado, t, mandatoDesde }) {
       {/* La frase no-causal, en el cuerpo: sin ella, un coste que sube al lado
           de un resultado que sube se lee como causa. */}
       {r.comoSeLee && <p className="cp-ccr-salvedad">{r.comoSeLee}</p>}
+      <ReplicaResultado servicioId={servicioId} resultadoId={r.id} />
     </>
   )
 }
@@ -445,7 +447,12 @@ export function CuestaConsigueResponde({ data, competencias, porClave, nombresOn
         </section>
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.consigue')}</div>
-          <Consigue resultado={f.resultado} t={t} mandatoDesde={mandatoDesde} />
+          <Consigue
+            servicioId={f.servicioId}
+            resultado={f.resultado}
+            t={t}
+            mandatoDesde={mandatoDesde}
+          />
         </section>
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.responde')}</div>

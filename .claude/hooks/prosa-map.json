@@ -473,6 +473,10 @@
       "/cargos",
       "/cargos/:slug"
     ],
+    "resultados-replicas.json": [
+      "/eficiencia",
+      "/eficiencia/:id"
+    ],
     "sindic-expedientes.json": [
       "/datos",
       "/lab-health",
