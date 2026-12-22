@@ -20,6 +20,7 @@ import {
   COLUMNAS_HOJA,
   enlaceAlSegundo,
   ETIQUETAS_ESCUCHA,
+  FUENTES_DEL_SORTEO,
   hms,
   hojaOro,
   leerHojaOro,
@@ -345,11 +346,11 @@ describe('el CLI: congelar y comprobar', { timeout: 180_000 }, () => {
   })
 
   it('sin --ensayo, se niega si las fuentes del sorteo no están comiteadas tal cual', () => {
-    const sucio = spawnSync(
-      'git',
-      ['status', '--porcelain', '--', 'src/scraper/oro-atribucion.ts', 'scripts/oro-atribucion.ts'],
-      { encoding: 'utf8' },
-    ).stdout
+    // La lista del propio CLI, no una copia: en la nocturna los datos están
+    // recién bajados y sin comitear, y negarse es lo correcto.
+    const sucio = spawnSync('git', ['status', '--porcelain', '--', ...FUENTES_DEL_SORTEO], {
+      encoding: 'utf8',
+    }).stdout
     const d = caja()
     const r = spawnSync(
       TSX,

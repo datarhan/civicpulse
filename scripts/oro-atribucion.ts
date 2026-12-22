@@ -40,6 +40,7 @@ import {
   BLOQUE_RESERVA,
   COLUMNAS_HOJA,
   ETIQUETAS_ESCUCHA,
+  FUENTES_DEL_SORTEO,
   FUERA_DEL_DENOMINADOR,
   hojaOro,
   huellaDeLista,
@@ -175,21 +176,6 @@ function gitHead(): string | null {
   }
 }
 
-/**
- * El commit que se apunta tiene que CONTENER la regla y los datos del sorteo: si
- * el módulo, el script o public/data están sin comitear, el commit no reproduce
- * nada. Se niega en vez de apuntar uno que miente.
- */
-const FUENTES_DEL_SORTEO = [
-  'src/scraper/oro-atribucion.ts',
-  'scripts/oro-atribucion.ts',
-  'public/data/pleno-transcripts',
-  'public/data/plenos.json',
-  'public/data/pleno-videos.json',
-  'public/data/pleno-videos-regmeet.json',
-  'public/data/pleno-video-decisiones.json',
-  'public/data/pleno-claims',
-]
 function fuentesSucias(): string[] {
   const out = execFileSync('git', ['status', '--porcelain', '--', ...FUENTES_DEL_SORTEO], {
     encoding: 'utf8',

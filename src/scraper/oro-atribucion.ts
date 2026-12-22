@@ -402,3 +402,23 @@ export function leerHojaOro(texto: string): { filas: FilaEscuchada[]; errores: s
   }
   return { filas, errores }
 }
+
+/**
+ * El commit que se apunta tiene que CONTENER la regla y los datos del sorteo: si
+ * el módulo, el script o public/data están sin comitear, el commit no reproduce
+ * nada. Se niega en vez de apuntar uno que miente.
+ *
+ * Se exporta porque la prueba del CLI tiene que mirar ESTA lista: con una copia
+ * de dos rutas daba por limpio el árbol de la nocturna, que acaba de reescribir
+ * plenos.json sin comitearlo, y la dejaba en rojo cada noche.
+ */
+export const FUENTES_DEL_SORTEO = [
+  'src/scraper/oro-atribucion.ts',
+  'scripts/oro-atribucion.ts',
+  'public/data/pleno-transcripts',
+  'public/data/plenos.json',
+  'public/data/pleno-videos.json',
+  'public/data/pleno-videos-regmeet.json',
+  'public/data/pleno-video-decisiones.json',
+  'public/data/pleno-claims',
+] as const
