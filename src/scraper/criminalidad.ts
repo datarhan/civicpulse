@@ -173,3 +173,38 @@ export function normalizaNombre(nombre: string): string {
     .replace(/[̀-ͯ]/g, '')
     .replace(/[^a-z0-9]/g, '')
 }
+
+/**
+ * Todas las formas por las que se puede buscar un municipio: el nombre entero y
+ * cada mitad de un nombre doble. El INE escribe «Xàbia/Jávea» y el portal
+ * «Jávea/Xàbia», y en 2026 el INE pasó de «Moncada» a «Montcada/Moncada»: con el
+ * nombre entero de única clave, esos municipios salían de la comparación.
+ */
+export function clavesNombre(nombre: string): string[] {
+  return [...new Set([nombre, ...nombre.split('/')].map(normalizaNombre).filter(Boolean))]
+}
+
+/**
+ * Índice por nombre con esas claves. El nombre entero manda siempre; una mitad
+ * que comparten dos entradas no casa con ninguna. No es teórico: las tablas del
+ * INE traen la provincia «Alicante/Alacant» junto a la ciudad «Alacant/Alicante»,
+ * y elegir daría a la ciudad los habitantes de la provincia. Más vale un
+ * municipio de menos, que el snapshot cuenta, que una tasa ajena.
+ */
+export function indicePorNombre<T>(entradas: { nombre: string; valor: T }[]): Map<string, T> {
+  const enteros = new Map<string, T>()
+  const mitades = new Map<string, T | null>()
+  for (const { nombre, valor } of entradas) {
+    const entero = normalizaNombre(nombre)
+    if (enteros.has(entero)) throw new Error(`[criminalidad] «${nombre}» está dos veces`)
+    enteros.set(entero, valor)
+    for (const clave of clavesNombre(nombre)) {
+      if (clave !== entero) mitades.set(clave, mitades.has(clave) ? null : valor)
+    }
+  }
+  const out = new Map(enteros)
+  for (const [clave, valor] of mitades) {
+    if (valor !== null && !out.has(clave)) out.set(clave, valor)
+  }
+  return out
+}

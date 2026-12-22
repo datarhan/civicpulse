@@ -28,6 +28,8 @@ import {
   parseBalanceMunicipal,
   unirBalances,
   normalizaNombre,
+  clavesNombre,
+  indicePorNombre,
   type MunicipioCrimen,
 } from '../src/scraper/criminalidad'
 import { startRun, NO_LLM_STATS } from '../src/scraper/run-manifest'
@@ -82,7 +84,7 @@ interface SerieIne {
 
 /** Población por municipio (nombre normalizado → año → habitantes). */
 async function poblaciones(refetch: boolean): Promise<Map<string, Record<number, number>>> {
-  const porNombre = new Map<string, Record<number, number>>()
+  const entradas: { nombre: string; valor: Record<number, number> }[] = []
   for (const tabla of TABLAS_POBLACION) {
     const texto = await traer(
       `https://servicios.ine.es/wstempus/js/ES/DATOS_TABLA/${tabla}?nult=8`,
@@ -96,14 +98,14 @@ async function poblaciones(refetch: boolean): Promise<Map<string, Record<number,
       const nombre = s.Nombre ?? ''
       if (!/\. Total\. Total habitantes/.test(nombre)) continue
       const municipio = nombre.split('.')[0].trim()
-      const registro = porNombre.get(normalizaNombre(municipio)) ?? {}
+      const registro: Record<number, number> = {}
       for (const d of s.Data ?? []) {
         if (typeof d.Anyo === 'number' && typeof d.Valor === 'number') registro[d.Anyo] = d.Valor
       }
-      porNombre.set(normalizaNombre(municipio), registro)
+      entradas.push({ nombre: municipio, valor: registro })
     }
   }
-  return porNombre
+  return indicePorNombre(entradas)
 }
 
 function percentil(ordenada: number[], p: number): number {
@@ -163,8 +165,9 @@ async function main() {
 
   const tasa = (m: MunicipioCrimen, nombre: string, anio: number): number | null => {
     const total = m.totales[anio]
-    const habitantes =
-      pob.get(normalizaNombre(m.nombre))?.[anio] ?? pob.get(normalizaNombre(nombre))?.[anio]
+    const habitantes = [...clavesNombre(m.nombre), ...clavesNombre(nombre)]
+      .map((clave) => pob.get(clave)?.[anio])
+      .find((h) => h)
     if (typeof total !== 'number' || !habitantes) return null
     return (1000 * total) / habitantes
   }

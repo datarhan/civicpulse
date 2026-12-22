@@ -4,6 +4,8 @@ import { join } from 'node:path'
 import {
   parseBalanceMunicipal,
   unirBalances,
+  clavesNombre,
+  indicePorNombre,
   TOTAL_2022_EN_ADELANTE,
   TOTAL_2021,
 } from '../src/scraper/criminalidad'
@@ -104,5 +106,33 @@ describe('scraper/criminalidad', () => {
     const sinCabecera = f22.replace(/Enero-diciembre \d{4}/g, 'Periodo')
     expect(() => parseBalanceMunicipal(sinCabecera, { anioActual: 2022 })).toThrow(/cabecera/)
     expect(() => parseBalanceMunicipal(f24, { anioActual: 2025 })).toThrow(/2025/)
+  })
+
+  it('un nombre doble casa aunque la otra fuente lo escriba al revés o a medias', () => {
+    // Las cuatro parejas reales portal ↔ INE que se quedaban fuera.
+    for (const [portal, ine] of [
+      ['Jávea/Xàbia', 'Xàbia/Jávea'],
+      ['Benicasim/Benicàssim', 'Benicàssim/Benicasim'],
+      ['Villajoyosa/Vila Joiosa (la)', 'Vila Joiosa, la/Villajoyosa'],
+      ['Moncada', 'Montcada/Moncada'],
+    ]) {
+      const comunes = clavesNombre(portal).filter((c) => clavesNombre(ine).includes(c))
+      expect(comunes.length, `${portal} ↔ ${ine}`).toBeGreaterThan(0)
+    }
+    expect(clavesNombre('Montserrat').some((c) => clavesNombre('Moncada').includes(c))).toBe(false)
+  })
+
+  it('una mitad de nombre que comparten dos entradas no casa con ninguna', () => {
+    const indice = indicePorNombre([
+      { nombre: 'Alicante/Alacant', valor: 'provincia' },
+      { nombre: 'Alacant/Alicante', valor: 'ciudad' },
+      { nombre: 'Valencia/València', valor: 'provincia' },
+      { nombre: 'València', valor: 'ciudad' },
+      { nombre: 'Montcada/Moncada', valor: 'moncada' },
+    ])
+    expect(indice.get('alacant')).toBeUndefined()
+    expect(indice.get('alacantalicante')).toBe('ciudad')
+    expect(indice.get('valencia')).toBe('ciudad')
+    expect(indice.get('moncada')).toBe('moncada')
   })
 })
