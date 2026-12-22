@@ -243,11 +243,18 @@ async function main() {
     //        su celda. Aviso y dato tienen que ir o venir juntos.
     comprobaciones++
     const def = SERVICIOS[i.servicio!]
-    const esperada = medirDeclaracionCongelada(
-      propias,
-      [i.servicio!],
-      aniosDisponibles,
-    ).series.find((s) => s.magnitud === 'unidad')
+    const medida = medirDeclaracionCongelada(propias, [i.servicio!], aniosDisponibles).series.find(
+      (s) => s.magnitud === 'unidad',
+    )
+    // Repetida HOY: una casilla a cero en la última entrega del servicio corta el
+    // tramo, aunque la serie, que salta los ceros, siga viéndolo entero.
+    const ultimaEntrega = propias
+      .filter((f) => f.programa === i.servicio)
+      .reduce((max, f) => (f.anio > max ? f.anio : max), 0)
+    const esperada =
+      medida && medida.hasta !== ultimaEntrega
+        ? { ...medida, congelada: false, congeladaDesde: null }
+        : medida
     const publicada = i.declaracion?.denominador
     if (!esperada) {
       if (publicada)
