@@ -208,3 +208,78 @@ describe('con cifra: la fila se queda, y la frase ya no insinúa un desmentido',
     }
   })
 })
+
+/**
+ * Varios títulos contienen el objeto citado ENTERO y empatan a 1. Ganaba el
+ * primero del fichero, y el fichero lo ordena el origen: el 22-12-2026 lo
+ * reordenó y la cita del canon del agua pasó de un contrato de emergencia de
+ * 20.666 € a una dirección facultativa sin importe, con otra frase, sin que
+ * hubiera cambiado ninguna de las filas que empataban.
+ *
+ * Lo que depende de QUÉ filas empatan se prueba con esas filas congeladas: con
+ * las vivas, el siguiente contrato de agua potable volvería a poner esto en rojo.
+ */
+describe('el empate no lo decide el orden del fichero', () => {
+  /** Todas las listas de un corpus, del revés: contratos, licitaciones, avisos TED. */
+  const alReves = <T extends object>(d: T): T =>
+    Object.fromEntries(
+      Object.entries(d).map(([k, v]) => [k, Array.isArray(v) ? [...v].reverse() : v]),
+    ) as T
+  const AGUA = JSON.parse(
+    readFileSync(join(ROOT, 'tests/fixtures/empate-agua-potable_2026-12-22.json'), 'utf8'),
+  )
+  const canon = ANTES.conCifra.find((x) => x.claim.id === '15uvjew-015-cit-c4edb0')!.claim
+
+  it('con las filas al revés sale el mismo expediente y la misma frase', () => {
+    expect(conCifra.length).toBeGreaterThan(0)
+    const vuelta = {
+      ...DATOS,
+      tenders: alReves(DATOS.tenders),
+      tendersTed: alReves(DATOS.tendersTed),
+    }
+    for (const it of conCifra) {
+      const a = verifyClaim({ claim: it.claim, ...DATOS })
+      const b = verifyClaim({ claim: it.claim, ...vuelta })
+      expect(b.evidence, it.claim.id).toEqual(a.evidence)
+      expect(b.summary, it.claim.id).toBe(a.summary)
+    }
+  })
+
+  it('entre los que empatan enseña el del importe más cercano: el canon, con la concesión', () => {
+    // El caso existe en el fixture: empatan filas sin importe y con importe.
+    expect(AGUA.contracts.length).toBeGreaterThan(1)
+    for (const tenders of [AGUA, alReves(AGUA)]) {
+      const v = verifyClaim({ claim: canon, tenders })
+      const fila = v.evidence.find((e) => e.kind === 'tender')
+      expect(v.summary).toBe(resumenCasi(true))
+      expect(fila?.snippet).toMatch(/concesión del servicio público de abastecimiento de agua/i)
+      expect(fila?.snippet).toMatch(/55\.685\.179 €/)
+    }
+  })
+
+  it('una fila sin importe sólo gana si ninguna de las que empatan lo publica', () => {
+    const fila = (id: string, contractValue: number | null) => ({
+      id,
+      // Largo, como los reales: uno corto casa por el camino del importe y
+      // no llegaría al desempate.
+      title: `Obras de renovación de aceras, alumbrado, calzadas, jardines, mobiliario y red de agua potable, fase ${id}`,
+      permalink: `https://example.org/${id}`,
+      contractValue,
+      finalAmountNoTaxes: contractValue,
+      initialAmountNoTaxes: contractValue,
+    })
+    const con = (...tenders: unknown[]) =>
+      verifyClaim({ claim: canon, tenders: { contracts: [], tenders } } as never)
+    const v = con(fila('a', null), fila('b', 90_000_000))
+    expect(v.summary).toBe(resumenCasi(true))
+    expect(v.evidence[0]?.snippet).toMatch(/90\.000\.000 €/)
+    expect(con(fila('a', null)).summary).toBe(resumenCasi(false))
+
+    // Mismo importe, distinto expediente: tampoco decide el orden.
+    const [x, y] = [fila('x', 90_000_000), fila('y', 90_000_000)]
+    expect(con(x, y).evidence).toEqual(con(y, x).evidence)
+    // A la misma distancia por arriba y por abajo, con el mismo título y enlace.
+    const lejos = [fila('z', 35_000_000), fila('z', 350_000)]
+    expect(con(...lejos).evidence).toEqual(con(...lejos.reverse()).evidence)
+  })
+})

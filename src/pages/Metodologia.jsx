@@ -1522,9 +1522,10 @@ function ContratoEditorial() {
                 registro» no puede leerse como que nada la sostiene cuando la fuente que podría
                 sostenerla no se miró. Cuando la cifra citada se cotejó con los contratos y el
                 título de uno coincide en parte con lo citado, la tarjeta enseña ese expediente y
-                dice que su importe no es la cifra: se miró, y ni la sostiene ni la desmiente. A una
-                cita sin cifra no se le enseña ninguno, porque no hubo importe que cotejar. Los
-                recuentos de <code>/declaraciones</code>, <code>/plenos</code> y{' '}
+                dice que su importe no es la cifra: se miró, y ni la sostiene ni la desmiente. Si
+                coinciden varios por igual, enseña el del importe más cercano a la cifra. A una cita
+                sin cifra no se le enseña ninguno, porque no hubo importe que cotejar. Los recuentos
+                de <code>/declaraciones</code>, <code>/plenos</code> y{' '}
                 <code>/laboratorio/cobertura</code> las reparten en tres, con la misma regla que esa
                 línea: <strong>comprobadas sin hallar nada</strong>, porque consta alguna base
                 consultada; <strong>ningún comparador lanzado</strong>, porque no hay nada anotado
