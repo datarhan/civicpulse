@@ -6,6 +6,7 @@ import {
   unirBalances,
   clavesNombre,
   indicePorNombre,
+  respuestaDelPortal,
   TOTAL_2022_EN_ADELANTE,
   TOTAL_2021,
 } from '../src/scraper/criminalidad'
@@ -122,6 +123,21 @@ describe('scraper/criminalidad', () => {
       expect(comunes.length, `${portal} ↔ ${ine}`).toBeGreaterThan(0)
     }
     expect(clavesNombre('Montserrat').some((c) => clavesNombre('Moncada').includes(c))).toBe(false)
+  })
+
+  it('la página de error del portal no es un balance, aunque llegue con un 200', () => {
+    const csv = { status: 200, url: 'https://x/1509012.csv', contentType: 'text/plain' }
+    expect(respuestaDelPortal(csv)).toBe('fichero')
+    // Lo que contestó el 22-12-2026 al pedir el balance de 2026.
+    expect(
+      respuestaDelPortal({
+        status: 200,
+        url: 'https://estadisticasdecriminalidad.ses.mir.es/error/404.html',
+        contentType: 'text/html; charset=UTF-8',
+      }),
+    ).toBe('no-publicado')
+    expect(respuestaDelPortal({ ...csv, contentType: 'text/html' })).toBe('fallo')
+    expect(respuestaDelPortal({ ...csv, status: 503 })).toBe('fallo')
   })
 
   it('una mitad de nombre que comparten dos entradas no casa con ninguna', () => {

@@ -59,6 +59,22 @@ function numero(celda: string | undefined): number | null {
 }
 
 /**
+ * Qué ha contestado el portal. Un balance que aún no existe NO da un 404: redirige
+ * a `/error/404.html` y esa página llega con un 200. Guardada como si fuera el
+ * CSV, la caché la serviría para siempre y el año nuevo no entraría nunca. Las
+ * otras respuestas que no son un fichero son un fallo, no «aún no publicado».
+ */
+export function respuestaDelPortal(r: {
+  status: number
+  url: string
+  contentType: string | null
+}): 'fichero' | 'no-publicado' | 'fallo' {
+  if (r.status === 404 || /\/error\/404\.html$/.test(r.url)) return 'no-publicado'
+  if (r.status < 200 || r.status > 299 || /text\/html/i.test(r.contentType ?? '')) return 'fallo'
+  return 'fichero'
+}
+
+/**
  * El año de cada columna, leído de la cabecera («Enero-diciembre 2021»). Las de
  * variación no casan. El guion se repite en algún fichero («enero--diciembre
  * 2023»), y exigir «diciembre» deja fuera los periodos que no son un año entero.

@@ -133,6 +133,8 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.mandato': 'Mandato actual',
     'eficiencia.ccr.rotulo.base': 'Índice: {base} = 100',
     'eficiencia.ccr.rotulo.sinDato': 'Sin dato',
+    'eficiencia.ccr.basePropia':
+      'Esta fila compara desde {base}, y las demás desde {resto} o después: aquí {resto} fue un año bajo, en el coste y en las infracciones, y empezar en él haría parecer mayores las dos subidas.',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el coste por unidad sube un {pct} % en euros constantes.',
     'eficiencia.ccr.coste.baja':
@@ -4102,6 +4104,8 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.mandato': 'Mandat actual',
     'eficiencia.ccr.rotulo.base': 'Índex: {base} = 100',
     'eficiencia.ccr.rotulo.sinDato': 'Sense dada',
+    'eficiencia.ccr.basePropia':
+      'Esta fila compara des de {base}, i les altres des de {resto} o després: ací {resto} va ser un any baix, en el cost i en les infraccions, i començar-hi faria paréixer majors les dos pujades.',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el cost per unitat puja un {pct} % en euros constants.',
     'eficiencia.ccr.coste.baja':

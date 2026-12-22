@@ -34,7 +34,7 @@
  * ## Qué NO dice
  *
  * Con el denominador congelado (el caso de casi todo el panel), el coste por
- * unidad sigue al coste total: «sube un 50 % por efectivo» puede ser más
+ * unidad sigue al coste total: «sube por efectivo» puede ser más
  * efectivos o mejores sueldos, y la fila tiene que decirlo. El resultado no es
  * producto del servicio municipal (las infracciones las registran todos los
  * cuerpos). Y la serie de pares del resultado no existe todavía: sólo su último
@@ -107,6 +107,8 @@ export interface SerieIndexada {
 
 export interface CuestaConsigue {
   servicioId: string
+  /** El año base propio, si la fila lo usa; la página dice por qué. */
+  basePropia: number | null
   coste: {
     nuestro: SerieIndexada
     grupo: SerieIndexada | null
@@ -229,6 +231,7 @@ export function cuestaConsigue(
 
   return {
     servicioId: indicador.id,
+    basePropia,
     coste,
     resultado: res,
     promesas: PROMESAS_POR_SERVICIO[indicador.id] ?? [],

@@ -3634,6 +3634,14 @@ function ContratoEditorial() {
           un panel sin descarga reconstruible.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Desde qué año se compara.</strong> En «Cuesta · Consigue · Responde», cada
+          porcentaje parte de 2021 o del primer año posterior con dato: en 2020 el ayuntamiento no
+          rindió la entrega, y fue el año de la pandemia. La policía local es la excepción y parte
+          de 2019, en el coste y en las infracciones a la vez, porque en las dos series 2021 está
+          por debajo de 2019 y empezar en él haría parecer mayores las dos subidas. Donde falta un
+          año, la línea se corta y la leyenda dice cuál es.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El agua se archiva porque la fuente olvida.</strong> El resultado del
           abastecimiento sale de SINAC, el sistema del Ministerio de Sanidad al que el gestor
           notifica cada análisis del agua de consumo. Su consulta pública sólo enseña los últimos

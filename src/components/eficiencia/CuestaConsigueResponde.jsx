@@ -4,7 +4,7 @@ import { useOfficials } from '../../hooks/useOfficials'
 import { usePromises } from '../../hooks/usePromises'
 import { estadoLlano } from '../../lib/estado-llano'
 import { useRevelado } from '../../hooks/useRevelado'
-import { direccion, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
+import { ANIO_BASE_MINIMO, direccion, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
 import { rutaDeServicio } from '../../scraper/ruta-de-servicio'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
@@ -132,7 +132,14 @@ function FiguraIndice({
         )}
         {grupo &&
           sueltos(grupo).map((p) => (
-            <circle key={p.anio} cx={x(p.anio)} cy={y(p.indice)} r="2" fill="var(--ink50)" />
+            <circle
+              key={p.anio}
+              cx={x(p.anio)}
+              cy={y(p.indice)}
+              r="4.5"
+              fill="none"
+              stroke="var(--ink50)"
+            />
           ))}
         {nuestra &&
           sueltos(nuestra).map((p) => (
@@ -201,7 +208,7 @@ function FiguraIndice({
   )
 }
 
-function Cuesta({ coste, t, mandatoDesde }) {
+function Cuesta({ coste, basePropia, t, mandatoDesde }) {
   if (!coste) return <p className="cp-ccr-nota">{t('eficiencia.ccr.coste.sinSerie')}</p>
   const { nuestro, grupo } = coste
   const dir = direccion(nuestro.cambio)
@@ -251,6 +258,11 @@ function Cuesta({ coste, t, mandatoDesde }) {
         {frase} {fraseGrupo}
       </p>
       <p className="cp-ccr-nota">{t('eficiencia.ccr.coste.precio')}</p>
+      {basePropia != null && (
+        <p className="cp-ccr-nota">
+          {rellena(t('eficiencia.ccr.basePropia'), { base: basePropia, resto: ANIO_BASE_MINIMO })}
+        </p>
+      )}
       {coste.congelado && (
         <p className="cp-ccr-salvedad">
           {coste.congeladoDesde
@@ -413,7 +425,7 @@ export function CuestaConsigueResponde({ data, competencias, porClave, nombresOn
       <div className="cp-ccr-columnas">
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.cuesta')}</div>
-          <Cuesta coste={f.coste} t={t} mandatoDesde={mandatoDesde} />
+          <Cuesta coste={f.coste} basePropia={f.basePropia} t={t} mandatoDesde={mandatoDesde} />
         </section>
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.consigue')}</div>

@@ -226,6 +226,8 @@ describe('lo que lee el vecino', () => {
     // 2019 queda solo: un tramo más en la línea y un punto por serie.
     expect(figura.querySelector('path.cp-traza').getAttribute('d').match(/M/g)).toHaveLength(2)
     expect(figura.querySelectorAll('circle')).toHaveLength(2)
+    // La fila dice por qué parte de otro año, y sólo ella.
+    expect(container.textContent.match(/Esta fila compara desde 2019/g)).toHaveLength(1)
     // Las infracciones sí tienen 2020, y su línea va entera.
     const crimen = [...container.querySelectorAll('figure')].find(
       (f) => /2019 = 100/.test(f.textContent) && !/Sin dato/.test(f.textContent),

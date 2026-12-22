@@ -30,6 +30,7 @@ import {
   normalizaNombre,
   clavesNombre,
   indicePorNombre,
+  respuestaDelPortal,
   type MunicipioCrimen,
 } from '../src/scraper/criminalidad'
 import { startRun, NO_LLM_STATS } from '../src/scraper/run-manifest'
@@ -61,13 +62,22 @@ async function existe(p: string) {
   }
 }
 
+/** El portal dice que ese fichero no existe todavía. */
+class NoPublicado extends Error {}
+
 async function traer(url: string, cachePath: string, refetch: boolean): Promise<string> {
   if (!refetch && (await existe(cachePath))) return readFile(cachePath, 'utf8')
   const res = await fetch(url, {
     headers: { 'User-Agent': UA },
     signal: AbortSignal.timeout(120_000),
   })
-  if (!res.ok) throw new Error(`HTTP ${res.status} ${url}`)
+  const respuesta = respuestaDelPortal({
+    status: res.status,
+    url: res.url,
+    contentType: res.headers.get('content-type'),
+  })
+  if (respuesta === 'no-publicado') throw new NoPublicado(url)
+  if (respuesta === 'fallo') throw new Error(`HTTP ${res.status} sin fichero: ${url}`)
   // El servidor declara ISO-8859-15 pero los bytes son UTF-8 con BOM: se lee
   // el buffer y se decodifica como UTF-8, que es lo que de verdad hay.
   const texto = Buffer.from(await res.arrayBuffer()).toString('utf8')
@@ -127,7 +137,7 @@ async function main() {
   const ahora = new Date().getFullYear()
   const balances: { anioActual: number; filas: MunicipioCrimen[] }[] = []
   // El balance T4 de un año se publica ya entrado el siguiente: se intenta
-  // hasta ahora−1 y un 404 del último no es fallo, es calendario.
+  // hasta ahora−1 y que el último no exista no es fallo, es calendario.
   for (let anio = PRIMER_ANIO; anio < ahora; anio++) {
     rec.attempt()
     try {
@@ -140,7 +150,8 @@ async function main() {
       rec.judge()
       console.log(`[criminalidad] balance ${anio}T4: ${balances.at(-1)!.filas.length} municipios`)
     } catch (e) {
-      if (anio === ahora - 1) {
+      // Sólo «no existe»: un balance que llega y no se entiende es un fallo.
+      if (anio === ahora - 1 && e instanceof NoPublicado) {
         rec.skip('t4-aun-no-publicado')
         console.warn(`[criminalidad] balance ${anio}T4 aún no publicado (${String(e)})`)
       } else {
