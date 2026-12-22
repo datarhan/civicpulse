@@ -38,6 +38,7 @@ import {
   resultadosPublicables,
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
+import { ANIO_BASE_MINIMO, cuestaConsigue, impreso } from '../src/scraper/cuesta-consigue'
 import { pedirEiel } from '../scripts/lib/eiel-fetch'
 import { TABLA_EIEL_DE_SERVICIO } from '../src/scraper/eiel-servicios'
 import { CAUSAL, validarResultados, type IndicadorResultado } from '../src/scraper/resultados'
@@ -909,6 +910,80 @@ describe('resultadosEiel', () => {
     expect(r.contexto).toMatch(/aparece en la fase 2026\./)
   })
 
+  /** Una fase de viario de 100 km valorados: `malos` = 330 es un 0,33 %. */
+  const calles = (fase: number, malos: number): PaginaEiel => {
+    const comun = { ent: '0001', nucleo: '01', tipo: 'CA', viviendas: 0 } as const
+    return {
+      tabla: 'INFRAESTR_VIARIA',
+      fase,
+      estado: 'con-datos',
+      filas: [
+        { ...comun, estado: 'B', metros: 100000 - malos },
+        { ...comun, estado: 'M', metros: malos },
+      ],
+    }
+  }
+
+  it('la fila y el contexto no se contradicen en ninguna secuencia de fases', () => {
+    const fases = [2019, 2021, 2024, 2025]
+    // En tanto por cien mil. 332 y 334 se imprimen igual con dos decimales; 334 y
+    // 336, y 336 y 360 con uno, distintos por menos de lo que se imprime.
+    const valores = [0, 332, 334, 336, 360]
+    const vistas: Record<string, number> = {}
+    const comprueba = (partes: (number | null)[]) => {
+      const leidas = fases.flatMap((f, i) => (partes[i] === null ? [] : [{ f, n: partes[i] }]))
+      if (leidas.length === 0) return
+      for (const r of [
+        unico(leidas.map(({ f, n }) => calles(f, n))),
+        unico(leidas.map(({ f, n }) => luces(f, n / 10))),
+      ]) {
+        const d = r.decimales
+        const cifras = r.serie
+          .filter((p) => p.anio >= ANIO_BASE_MINIMO)
+          .map((p) => ({ fase: p.anio, texto: impreso(p.valor, d) }))
+        const cambios = cifras.filter((c, i) => i > 0 && c.texto !== cifras[i - 1].texto)
+        const { puntos } = cuestaConsigue({ id: 'x' }, r).resultado
+        const caso = `${d} dec · ${r.serie.map((p) => `${p.anio}: ${p.valor}`).join(' · ')}`
+
+        // El contexto nombra una fase si y sólo si en la ventana se imprime un cambio.
+        const nombrada = r.contexto?.match(/aparece en la fase (\d+)\./)?.[1]
+        expect(nombrada, caso).toBe(cambios.length ? String(cambios.at(-1).fase) : undefined)
+
+        if (cifras.length < 2) {
+          expect(puntos, caso).toBeNull()
+          vistas.unaFase = (vistas.unaFase ?? 0) + 1
+          continue
+        }
+        const extremosIguales = cifras[0].texto === cifras.at(-1).texto
+        expect(puntos.lectura === 'igual', caso).toBe(cambios.length === 0)
+        expect(puntos.lectura === 'vuelve', caso).toBe(extremosIguales && cambios.length > 0)
+        const seMueve = puntos.lectura === 'sube' || puntos.lectura === 'baja'
+        expect(seMueve, caso).toBe(!extremosIguales)
+        // Nunca «sube 0,0 puntos»: lo que se mueve, se imprime.
+        expect(impreso(Math.abs(puntos.cambio), d) !== impreso(0, d), caso).toBe(seMueve)
+        if (seMueve) expect(puntos.lectura, caso).toBe(puntos.cambio > 0 ? 'sube' : 'baja')
+        vistas[puntos.lectura] = (vistas[puntos.lectura] ?? 0) + 1
+        if (cambios.length === 0 && new Set(r.serie.map((p) => impreso(p.valor, d))).size > 1)
+          vistas.soloAntesDeLaBase = (vistas.soloAntesDeLaBase ?? 0) + 1
+      }
+    }
+    const recorre = (partes: (number | null)[]) => {
+      if (partes.length === fases.length) comprueba(partes)
+      else for (const n of [null, ...valores]) recorre([...partes, n])
+    }
+    recorre([])
+    // Mide algo: cada clase de secuencia ha pasado por aquí.
+    expect(Object.keys(vistas).sort()).toEqual(
+      ['baja', 'igual', 'soloAntesDeLaBase', 'sube', 'unaFase', 'vuelve'].sort(),
+    )
+  })
+
+  it('un cambio anterior a la base de la fila no se nombra', () => {
+    const r = unico([luces(2019, 100), luces(2021, 500), luces(2025, 500)])
+    expect(r.serie).toHaveLength(3)
+    expect(r.contexto).toBeUndefined()
+  })
+
   it('el cambio es el que se imprime con los decimales del resultado', () => {
     // 4,94 → 4,98 se lee 4,9 → 5,0; de 4,86 a 4,94 se lee 4,9 las dos veces.
     expect(unico([luces(2024, 494), luces(2025, 498)]).contexto).toMatch(/fase 2025\./)
@@ -1066,6 +1141,29 @@ describe('resultadosEiel', () => {
     const r = unico([alterada('PARQUE', (_f, i) => i < 2, { estado: 'R' })])
     expect(con(r, 'regular')).toEqual(['Declaradas en estado regular: 2 zonas verdes.'])
     expect(con(v('zonas-verdes'), 'regular')).toEqual([])
+    const regulares = (t: TablaEiel, cumple: (f: Fila, i: number) => boolean, cambio: Fila) =>
+      con(unico([alterada(t, cumple, cambio)]), 'regular')
+    // Con una sola, la nota va en singular.
+    expect(regulares('PARQUE', primera, { estado: 'R' })).toEqual([
+      'Declarada en estado regular: 1 zona verde.',
+    ])
+    const j = conFilas(crudo('INFRAESTR_VIARIA', 2025), (f) => f.estado === 'R', { longitud: 0 })
+    const unMetro = conFilas(j, primera, { estado: 'R', longitud: 1 })
+    expect(con(unico([parsePaginaEiel(unMetro, 'INFRAESTR_VIARIA', 2025)]), 'regular')).toEqual([
+      'Declarado en estado regular: 1 m.',
+    ])
+    const unaLuz = unico([
+      {
+        ...luces(2025, 10),
+        filas: [
+          { ent: '0001', nucleo: '01', calidad: 'B', puntos: 9 },
+          { ent: '0001', nucleo: '02', calidad: 'R', puntos: 1 },
+        ],
+      },
+    ])
+    expect(con(unaLuz, 'regular')).toEqual([
+      'Declarado con calidad de servicio regular: 1 punto de luz.',
+    ])
     const sinR = unico([alterada('ALUMBRADO', (f) => f.calidad === 'R', { calidad: 'B' })])
     expect(con(sinR, 'regular')).toEqual([])
   })

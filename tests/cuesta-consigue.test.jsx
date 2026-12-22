@@ -9,9 +9,10 @@ import {
   PROMESAS_POR_SERVICIO,
   cuestaConsigue,
   direccion,
-  direccionPuntos,
   filasCuestaConsigue,
+  impreso,
   indexar,
+  ultimoCambioImpreso,
 } from '../src/scraper/cuesta-consigue'
 import { indexarCompetencias } from '../src/hooks/useCompetencias'
 import { CuestaConsigueResponde } from '../src/components/eficiencia/CuestaConsigueResponde'
@@ -290,7 +291,12 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
   it('un porcentaje se mueve en puntos, y la base puede ser cero', () => {
     const f = cuestaConsigue(SERVICIO, porcentaje([2021, 0], [2024, 0], [2025, 22]))
     expect(f.resultado.nuestro).toBeNull()
-    expect(f.resultado.puntos).toEqual({ base: 2021, ultimo: 2025, cambio: 22 })
+    expect(f.resultado.puntos).toEqual({
+      base: 2021,
+      ultimo: 2025,
+      cambio: 22,
+      lectura: 'sube',
+    })
   })
 
   it('la base es la del índice (nunca antes de 2021), y el grupo tampoco se indexa', () => {
@@ -301,7 +307,12 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
         { anio: 2025, mediana: 8, n: 9 },
       ],
     })
-    expect(f.resultado.puntos).toEqual({ base: 2022, ultimo: 2025, cambio: 20 })
+    expect(f.resultado.puntos).toEqual({
+      base: 2022,
+      ultimo: 2025,
+      cambio: 20,
+      lectura: 'sube',
+    })
     expect(f.resultado.grupo).toBeNull()
   })
 
@@ -316,15 +327,37 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     expect(frase(s)).toBe('De la fase 2021 a la fase 2025, la cifra baja 12,0 puntos porcentuales.')
   })
 
-  it('nunca un porcentaje de un porcentaje: 0,33 → 2,67 es «sube 2,3 puntos»', () => {
-    const s = consigue(porcentaje([2021, 0.33], [2025, 2.67]))
-    expect(frase(s)).toBe('De la fase 2021 a la fase 2025, la cifra sube 2,3 puntos porcentuales.')
+  it('nunca un porcentaje de un porcentaje: 0,33 → 2,67, con dos decimales, «sube 2,34 puntos»', () => {
+    const s = consigue({ ...porcentaje([2021, 0.33], [2025, 2.67]), decimales: 2 })
+    expect(frase(s)).toBe('De la fase 2021 a la fase 2025, la cifra sube 2,34 puntos porcentuales.')
   })
 
-  it('un solo punto sigue sin dirección', () => {
-    const r = porcentaje([2025, 22])
-    expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
-    expect(frase(consigue(r))).toContain('Sólo hay un año publicado (2025)')
+  it('los puntos son la resta de las dos cifras impresas', () => {
+    // 0,33 → 2,67 se imprime 0,3 → 2,7; 4,752 → 4,917, 4,8 → 4,9.
+    expect(frase(consigue(porcentaje([2021, 0.33], [2025, 2.67])))).toContain('sube 2,4 puntos')
+    expect(frase(consigue(porcentaje([2021, 4.752], [2025, 4.917])))).toContain('sube 0,1 puntos')
+    // Lo que no llega a imprimirse no se mueve: nunca «sube 0,0 puntos».
+    expect(frase(consigue(porcentaje([2021, 4.86], [2025, 4.94])))).toBe(
+      'De la fase 2021 a la fase 2025, la cifra se mantiene.',
+    )
+  })
+
+  it('vuelve a la cifra de la base: ni «se mantiene» ni una dirección', () => {
+    const r = porcentaje([2021, 5], [2024, 10], [2025, 5])
+    expect(cuestaConsigue(SERVICIO, r).resultado.puntos.lectura).toBe('vuelve')
+    expect(frase(consigue(r))).toBe(
+      'La fase 2025 da la misma cifra que la fase 2021, con cambios en las fases intermedias.',
+    )
+  })
+
+  it('un solo punto en la ventana no tiene dirección, y dice su fase, no «un año»', () => {
+    // Con una fase anterior a 2021 también: la frase no puede decir «sólo hay una».
+    for (const r of [porcentaje([2025, 22]), porcentaje([2019, 5], [2025, 22])]) {
+      expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
+      expect(frase(consigue(r))).toBe(
+        'La cifra es de la fase 2025. Sin otra fase desde 2021 no hay dirección.',
+      )
+    }
   })
 
   it('la cuenta y el contexto se pintan en la fila; la cifra, con sus decimales («22,0 %»)', () => {
@@ -365,10 +398,12 @@ describe('un resultado que es un porcentaje se dice en puntos', () => {
     )
   })
 
-  it('direccionPuntos', () => {
-    expect(direccionPuntos(0.04)).toBe('igual')
-    expect(direccionPuntos(0.05)).toBe('sube')
-    expect(direccionPuntos(-3)).toBe('baja')
+  it('impreso y ultimoCambioImpreso', () => {
+    expect(impreso(22, 1)).toBe('22,0')
+    expect(impreso(0.334, 2)).toBe('0,33')
+    expect(ultimoCambioImpreso(serie([2025, 5], [2021, 1], [2024, 5]), 1)).toBe(2024)
+    expect(ultimoCambioImpreso(serie([2019, 1], [2021, 5], [2025, 5]), 1)).toBeNull()
+    expect(ultimoCambioImpreso([], 1)).toBeNull()
   })
 
   it('los resultados de hoy no cambian', () => {

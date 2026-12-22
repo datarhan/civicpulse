@@ -1,6 +1,7 @@
 import { Card, Pill, SectionHead } from '../Primitives'
 import { Sparkline } from '../Charts'
 import { TIER_TONE } from './Escalones'
+import { impreso } from '../../scraper/cuesta-consigue'
 
 /** Lo que hay que leer con la cifra: `comoSeLee` y, si lo trae, `contexto`. */
 const ESTILO_LECTURA = {
@@ -33,10 +34,9 @@ export function Resultado({ resultado, id }) {
   // «Consigue» de /eficiencia.
   const decimales = r.decimales ?? 1
   const cifra = (v) =>
-    v.toLocaleString('es-ES', {
-      minimumFractionDigits: r.escala ? decimales : undefined,
-      maximumFractionDigits: decimales,
-    })
+    r.escala
+      ? impreso(v, decimales)
+      : v.toLocaleString('es-ES', { maximumFractionDigits: decimales })
 
   return (
     <div

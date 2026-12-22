@@ -31,7 +31,8 @@
  * un año publicado», que es falso. Y donde la base es pequeña el índice existe
  * pero engaña: un cambio de pocos puntos de cada cien se leería como una subida
  * de varias veces la base. La regla del año base es la misma, con el cero
- * incluido; el grupo tampoco se indexa.
+ * incluido; el grupo tampoco se indexa. La dirección y los puntos salen de las
+ * cifras tal como se imprimen (`impreso`), no del umbral de `direccion`.
  *
  * ## Qué NO dice
  *
@@ -111,8 +112,13 @@ export interface SerieIndexada {
 export interface CambioEnPuntos {
   base: number
   ultimo: number
-  /** valor(ultimo) − valor(base), en puntos porcentuales. */
+  /** Última cifra impresa menos la de la base, en puntos porcentuales. */
   cambio: number
+  /**
+   * `igual`: ninguna fase desde la base se imprime distinta. `vuelve`: la última
+   * da la cifra de la base, pero entre medias se imprimió otra.
+   */
+  lectura: 'sube' | 'baja' | 'igual' | 'vuelve'
 }
 
 export interface CuestaConsigue {
@@ -128,6 +134,8 @@ export interface CuestaConsigue {
     etiqueta: string
     unidad: string
     periodo: string
+    /** El año (o la fase) de `valor`. */
+    anio: number
     valor: number
     /** Indexada sólo con dos años o más; un año suelto no tiene dirección. */
     nuestro: SerieIndexada | null
@@ -173,14 +181,78 @@ export function indexar(
 }
 
 /**
- * El cambio de un porcentaje desde `base`, en puntos. Un cero en la base es un
- * valor como otro. null con menos de dos años desde ella.
+ * Un porcentaje tal como lo imprime la página, siempre con sus decimales
+ * («22,0»). Es también la comparación: dos fases cambian si se IMPRIMEN
+ * distintas. Una sola función para la cifra, la dirección y el `contexto`
+ * (`eiel-resultados.ts`), porque dos formatos no redondean igual los empates.
  */
-function enPuntos(serie: { anio: number; valor: number }[], base: number): CambioEnPuntos | null {
-  const desde = serie.filter((p) => p.anio >= base).sort((a, b) => a.anio - b.anio)
-  if (desde.length < 2) return null
-  const ultimo = desde[desde.length - 1]
-  return { base, ultimo: ultimo.anio, cambio: ultimo.valor - desde[0].valor }
+export function impreso(n: number, decimales: number): string {
+  return n.toLocaleString('es-ES', {
+    minimumFractionDigits: decimales,
+    maximumFractionDigits: decimales,
+  })
+}
+
+/** El número que se lee en `impreso`: el mismo redondeo, sin la coma. */
+const comoSeLeeImpreso = (n: number, decimales: number): number =>
+  Number(
+    n.toLocaleString('en-US', {
+      minimumFractionDigits: decimales,
+      maximumFractionDigits: decimales,
+      useGrouping: false,
+    }),
+  )
+
+/** Las fases que mira la fila: de la base (primera desde 2021) a la última, en orden. */
+function ventana(serie: { anio: number; valor: number }[]): { anio: number; valor: number }[] {
+  return serie.filter((p) => p.anio >= ANIO_BASE_MINIMO).sort((a, b) => a.anio - b.anio)
+}
+
+/**
+ * La fase del último cambio impreso dentro de la ventana de la fila; null si no
+ * hay ninguno. Lo usan la fila y el `contexto`: con dos ventanas, una decía «se
+ * mantiene» y la otra nombraba un cambio.
+ */
+export function ultimoCambioImpreso(
+  serie: { anio: number; valor: number }[],
+  decimales: number,
+): number | null {
+  const v = ventana(serie)
+  // Sin `findLast`: corre en el navegador, y los de antes de 2022 no lo traen.
+  for (let i = v.length - 1; i > 0; i--)
+    if (impreso(v[i].valor, decimales) !== impreso(v[i - 1].valor, decimales)) return v[i].anio
+  return null
+}
+
+/**
+ * El cambio de un porcentaje de la base a la última fase, en puntos. Un cero en
+ * la base es un valor como otro. null con menos de dos fases en la ventana.
+ *
+ * Los puntos son la resta de las dos cifras IMPRESAS: con la de las crudas, dos
+ * cifras distintas podían acabar en «sube 0,0 puntos».
+ */
+function enPuntos(
+  serie: { anio: number; valor: number }[],
+  decimales: number,
+): CambioEnPuntos | null {
+  const v = ventana(serie)
+  if (v.length < 2) return null
+  const base = v[0]
+  const ultimo = v[v.length - 1]
+  const cambio = Number(
+    (comoSeLeeImpreso(ultimo.valor, decimales) - comoSeLeeImpreso(base.valor, decimales)).toFixed(
+      decimales,
+    ),
+  )
+  const lectura =
+    cambio > 0
+      ? 'sube'
+      : cambio < 0
+        ? 'baja'
+        : ultimoCambioImpreso(serie, decimales) === null
+          ? 'igual'
+          : 'vuelve'
+  return { base: base.anio, ultimo: ultimo.anio, cambio, lectura }
 }
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
@@ -222,6 +294,7 @@ export function cuestaConsigue(
     const serie = (resultado.serie ?? []).filter((p) => num(p.valor))
     const baseRes = anioBase(serie.map((p) => p.anio))
     const escala = resultado.escala ?? null
+    const decimales = num(resultado.decimales) ? resultado.decimales : 1
     const ultimo = serie.slice().sort((a, b) => b.anio - a.anio)[0]
     if (ultimo)
       res = {
@@ -229,9 +302,10 @@ export function cuestaConsigue(
         etiqueta: resultado.etiqueta,
         unidad: resultado.unidad,
         periodo: resultado.periodo,
+        anio: ultimo.anio,
         valor: ultimo.valor,
         nuestro: baseRes !== null && !escala ? indexar(serie, baseRes) : null,
-        puntos: baseRes !== null && escala ? enPuntos(serie, baseRes) : null,
+        puntos: escala ? enPuntos(serie, decimales) : null,
         escala,
         grupo:
           baseRes !== null && !escala && resultado.paresSerie?.length
@@ -241,7 +315,7 @@ export function cuestaConsigue(
               )
             : null,
         nGrupo: resultado.paresSerie?.length ? resultado.paresSerie[0].n : null,
-        decimales: num(resultado.decimales) ? resultado.decimales : 1,
+        decimales,
         percentil: num(resultado.pares?.percentil) ? resultado.pares!.percentil! : null,
         nPares: num(resultado.pares?.n) ? resultado.pares!.n! : null,
         absoluto: resultado.absoluto ?? null,
@@ -299,14 +373,5 @@ export function filasCuestaConsigue(data: {
  */
 export function direccion(cambio: number): 'sube' | 'baja' | 'igual' {
   if (Math.abs(cambio) < 1) return 'igual'
-  return cambio > 0 ? 'sube' : 'baja'
-}
-
-/**
- * La misma palabra para un cambio en puntos porcentuales. «igual» por debajo de
- * 0,05 puntos: lo que se pintaría «0,0».
- */
-export function direccionPuntos(cambio: number): 'sube' | 'baja' | 'igual' {
-  if (Math.abs(cambio) < 0.05) return 'igual'
   return cambio > 0 ? 'sube' : 'baja'
 }

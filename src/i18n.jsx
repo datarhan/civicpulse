@@ -159,6 +159,10 @@ export const CATALOGUE = {
       'De la fase {base} a la fase {fin}, la cifra baja {pp} puntos porcentuales.',
     'eficiencia.ccr.resultado.puntos.igual':
       'De la fase {base} a la fase {fin}, la cifra se mantiene.',
+    'eficiencia.ccr.resultado.puntos.vuelve':
+      'La fase {fin} da la misma cifra que la fase {base}, con cambios en las fases intermedias.',
+    'eficiencia.ccr.resultado.unaFase':
+      'La cifra es de la fase {fase}. Sin otra fase desde {desde} no hay dirección.',
     'eficiencia.ccr.resultado.unAnio':
       'Sólo hay un año publicado ({periodo}): sin serie no hay dirección.',
     'eficiencia.ccr.resultado.pares':
@@ -4133,6 +4137,10 @@ export const CATALOGUE = {
       'De la fase {base} a la fase {fin}, la xifra baixa {pp} punts percentuals.',
     'eficiencia.ccr.resultado.puntos.igual':
       'De la fase {base} a la fase {fin}, la xifra es manté.',
+    'eficiencia.ccr.resultado.puntos.vuelve':
+      'La fase {fin} dona la mateixa xifra que la fase {base}, amb canvis en les fases intermèdies.',
+    'eficiencia.ccr.resultado.unaFase':
+      'La xifra és de la fase {fase}. Sense una altra fase des de {desde} no hi ha direcció.',
     'eficiencia.ccr.resultado.unAnio':
       'Només hi ha un any publicat ({periodo}): sense sèrie no hi ha direcció.',
     'eficiencia.ccr.resultado.pares':

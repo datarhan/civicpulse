@@ -19,6 +19,7 @@
  * Módulo puro: sin red, sin ficheros, sin reloj.
  */
 import { fmt } from './bibliotecas'
+import { ultimoCambioImpreso } from './cuesta-consigue'
 import {
   GRADOS_VALORADOS,
   ROTULO_ESTADO,
@@ -282,7 +283,11 @@ function piezaViario({ porFase }: EielSnapshot['tablas']['viario']): Pieza {
             enEjecucion.metros,
             `${ROTULO_ESTADO.E}: ${fmt(enEjecucion.metros)} m, contados aparte.`,
           ],
-          [ultima.metros.R, `Declarados en estado regular: ${fmt(ultima.metros.R)} m.`],
+          [
+            ultima.metros.R,
+            `${ultima.metros.R === 1 ? 'Declarado' : 'Declarados'} en estado regular: ` +
+              `${fmt(ultima.metros.R)} m.`,
+          ],
         ),
       ]
     },
@@ -324,7 +329,7 @@ function piezaEquipamiento(
             `${ROTULO_ESTADO.E}: ${cuantas(enEjecucion)}, ` +
               `${enEjecucion === 1 ? 'contada' : 'contadas'} aparte.`,
           ],
-          [n.R, `Declaradas en estado regular: ${cuantas(n.R)}.`],
+          [n.R, `${n.R === 1 ? 'Declarada' : 'Declaradas'} en estado regular: ${cuantas(n.R)}.`],
           [
             otrosTitulares,
             `${cuantas(otrosTitulares)} ` +
@@ -362,7 +367,11 @@ function piezaAlumbrado({ porFase }: EielSnapshot['tablas']['alumbrado']): Pieza
             `${enEjecucion === 1 ? 'contado' : 'contados'} aparte.`,
         ],
         // «Calidad de servicio» y no «estado»: es lo que esta tabla valora.
-        [puntos.R, `Declarados con calidad de servicio regular: ${luces(puntos.R)}.`],
+        [
+          puntos.R,
+          `${puntos.R === 1 ? 'Declarado' : 'Declarados'} con calidad de servicio regular: ` +
+            `${luces(puntos.R)}.`,
+        ],
       )
     },
     nombresRetenidos: () => 0,
@@ -418,23 +427,18 @@ function comoSeLee(pieza: Pieza): string {
 }
 
 /**
- * La fase del último cambio que el lector puede ver: hay cambio si las dos cifras
- * se IMPRIMEN distintas. Mismo formato que la página, no `toFixed`: los empates
- * no redondean igual.
+ * La fase del último cambio que el lector puede ver, con la misma comparación y
+ * las mismas fases que la fila «Consigue» (`ultimoCambioImpreso`): un cambio
+ * anterior a la base de la fila no se nombra.
  */
 function contexto(
   serie: IndicadorResultado['serie'],
   { decimales, frases }: Pieza,
 ): string | undefined {
-  const impreso = (n: number) =>
-    n.toLocaleString('es-ES', {
-      minimumFractionDigits: decimales,
-      maximumFractionDigits: decimales,
-    })
-  const cambio = serie.findLast((p, i) => i > 0 && impreso(p.valor) !== impreso(serie[i - 1].valor))
-  if (!cambio) return undefined
+  const fase = ultimoCambioImpreso(serie, decimales)
+  if (fase === null) return undefined
   return (
-    `El último cambio de esta cifra aparece en la fase ${cambio.anio}. La encuesta no dice la ` +
+    `El último cambio de esta cifra aparece en la fase ${fase}. La encuesta no dice la ` +
     `causa de ningún ${frases.cambio} ni cuándo se anotó ${frases.anotado}: puede reflejar un ` +
     'cambio real o una revisión del inventario.'
   )

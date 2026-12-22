@@ -4,7 +4,12 @@ import { useOfficials } from '../../hooks/useOfficials'
 import { usePromises } from '../../hooks/usePromises'
 import { estadoLlano } from '../../lib/estado-llano'
 import { useRevelado } from '../../hooks/useRevelado'
-import { direccion, direccionPuntos, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
+import {
+  ANIO_BASE_MINIMO,
+  direccion,
+  filasCuestaConsigue,
+  impreso,
+} from '../../scraper/cuesta-consigue'
 import { rutaDeServicio } from '../../scraper/ruta-de-servicio'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
@@ -33,9 +38,6 @@ import { useLocale, useT } from '../../i18n'
  */
 
 const pct = (n) => Math.abs(Math.round(n)).toLocaleString('es-ES')
-/** Puntos porcentuales sin signo, siempre con un decimal: «12,0». */
-const pp = (n) =>
-  Math.abs(n).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 /** Año con fracción de una fecha ISO: «2023-06-17» → 2023,46. */
 function anioFraccion(iso) {
@@ -244,11 +246,10 @@ function Consigue({ resultado, t, mandatoDesde }) {
   const r = resultado
   // Un porcentaje lleva siempre sus decimales («22,0 %»): así se lee junto a
   // sus puntos, que también los llevan.
-  const decimales = r.decimales ?? 1
-  const valor = `${r.valor.toLocaleString('es-ES', {
-    minimumFractionDigits: r.escala ? decimales : undefined,
-    maximumFractionDigits: decimales,
-  })} ${r.unidad}`
+  const cifra = r.escala
+    ? impreso(r.valor, r.decimales)
+    : r.valor.toLocaleString('es-ES', { maximumFractionDigits: r.decimales })
+  const valor = `${cifra} ${r.unidad}`
   const dir = r.nuestro ? direccion(r.nuestro.cambio) : null
   // La línea del grupo, sólo si la fuente da su serie (panel fijo): la misma
   // frase de dirección que la columna del coste.
@@ -273,18 +274,22 @@ function Consigue({ resultado, t, mandatoDesde }) {
         sube: rellena(t('eficiencia.ccr.resultado.puntos.sube'), {
           base: r.puntos.base,
           fin: r.puntos.ultimo,
-          pp: pp(r.puntos.cambio),
+          pp: impreso(Math.abs(r.puntos.cambio), r.decimales),
         }),
         baja: rellena(t('eficiencia.ccr.resultado.puntos.baja'), {
           base: r.puntos.base,
           fin: r.puntos.ultimo,
-          pp: pp(r.puntos.cambio),
+          pp: impreso(Math.abs(r.puntos.cambio), r.decimales),
         }),
         igual: rellena(t('eficiencia.ccr.resultado.puntos.igual'), {
           base: r.puntos.base,
           fin: r.puntos.ultimo,
         }),
-      }[direccionPuntos(r.puntos.cambio)]
+        vuelve: rellena(t('eficiencia.ccr.resultado.puntos.vuelve'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
+        }),
+      }[r.puntos.lectura]
     : r.nuestro
       ? {
           sube: rellena(t('eficiencia.ccr.resultado.sube'), {
@@ -302,7 +307,9 @@ function Consigue({ resultado, t, mandatoDesde }) {
             fin: r.nuestro.ultimo,
           }),
         }[dir]
-      : rellena(t('eficiencia.ccr.resultado.unAnio'), { periodo: r.periodo })
+      : r.escala
+        ? rellena(t('eficiencia.ccr.resultado.unaFase'), { fase: r.anio, desde: ANIO_BASE_MINIMO })
+        : rellena(t('eficiencia.ccr.resultado.unAnio'), { periodo: r.periodo })
   return (
     <>
       <div>
