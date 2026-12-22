@@ -187,13 +187,24 @@ institution's email). `tests/ingesta-aprobacion.test.js` holds the rule.
 through `scripts/ingesta-replica.ts`: the body as it was when `publicar` was
 applied, never a re-fetch. It refuses, and says why in the issue, when the body
 was edited after the label (or that cannot be established), when it holds
-anything but plain text (HTML, formatted links, tables, invisible characters:
-GitHub may not show those to the reviewer as they are written), and when a
-form heading is repeated or out of place. Before the CLI runs it posts the exact
-fields it read. To retry after a refusal, read the text again, then remove
+anything but plain text (HTML, formatted links, tables, headings, renumbered
+lists, invisible characters: GitHub may not show those to the reviewer as they
+are written), and when a form heading is repeated or out of place; the comment
+quotes the offending line. Before the CLI runs it posts the exact fields it
+read. To retry after a refusal, read the text again, then remove
 `publicar` and put it back; a manual run (`workflow_dispatch`) passes the same
-checks. An edit made **before** the label cannot be detected: read the text
-right before applying it. `ingest-pleno-votes.yml` does not use the script yet.
+checks, and needs the label to be on the issue still. An edit made **before**
+the first label cannot be detected: read the text right before applying it. One
+made after it is: the next run only comments that the text has changed, and the
+label applied after that comment publishes. `ingest-pleno-votes.yml` does not
+use the script yet.
+
+**One reply at a time.** The reply ingests share the concurrency group
+`ingesta-replicas`, which is theirs alone. GitHub keeps a single run waiting in
+a group: a third one cancels the second, which then publishes nothing and says
+nothing in its issue, so after labelling several at once check that each issue
+was closed. If `main` moves meanwhile, `scripts/empujar-replica.sh` rebases and
+retries; if it still cannot push, it comments that nothing was published.
 
 Several templates share the `derecho-replica` label, so each ingest routes on
 the label that only its own template applies (`hallazgo`, `periodista`,

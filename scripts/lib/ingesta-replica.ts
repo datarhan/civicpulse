@@ -3,8 +3,8 @@
  *
  * Quien aprueba lee el issue como lo pinta GitHub; esto lee el texto en crudo.
  * Donde las dos lecturas pueden diferir, no se publica: sólo pasa el texto
- * corriente. Un comentario HTML, que no se ve, movía el corte de un campo; un rótulo repetido o escrito dentro de la
- * réplica se hacía pasar por otro campo. Hasta el 22-12-2026 lo cortaba un `awk`
+ * corriente. Un comentario HTML, que no se ve, movía el corte de un campo; un
+ * rótulo repetido o escrito dentro de la réplica se hacía pasar por otro campo. Hasta el 22-12-2026 lo cortaba un `awk`
  * copiado en cada workflow, que además acababa la réplica en silencio en la
  * primera línea que empezara por «### » o a las 40 o 60 líneas.
  *
@@ -14,13 +14,25 @@
  * Sin red y sin escribir nada: eso es de `scripts/ingesta-replica.ts`.
  */
 
-/** Se enseña a quien envió la réplica, tal cual. */
-export class ReplicaIlegible extends Error {}
+/**
+ * Se enseña a quien envió la réplica. La línea va aparte y no en el mensaje: el
+ * mensaje también sale por la consola de Actions, y la línea la escribe otro.
+ */
+export class ReplicaIlegible extends Error {
+  constructor(
+    mensaje: string,
+    readonly linea?: { numero: number; texto: string },
+  ) {
+    super(mensaje)
+  }
+}
 
 interface Campo {
   rotulo: string
-  /** Con qué nombre lo lee el workflow; sin él, el campo no se usa. */
+  /** Con qué nombre lo lee el workflow; sin él, el campo no se publica. */
   salida?: string
+  /** Las casillas que pinta el formulario: bajo su rótulo no puede haber otra cosa. */
+  casillas?: readonly string[]
   /**
    * `linea` (por defecto) es un valor de una línea. `parrafos` conserva el texto
    * como se escribió, `seguido` lo junta en un párrafo y `lineas` quita las
@@ -82,12 +94,25 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
       obligatorio: true,
     },
     { rotulo: 'URL de fuente primaria (opcional)', salida: 'url' },
-    { rotulo: 'Confirmaciones' },
+    {
+      rotulo: 'Confirmaciones',
+      casillas: [
+        'Confirmo que el texto es verbatim y que autorizo su publicación sin edición.',
+        'El firmante asume la responsabilidad sobre la veracidad de los hechos.',
+      ],
+    },
   ],
 }
 
 /** Los saltos de línea que manda el navegador (CRLF), como los demás. */
 export const normaliza = (cuerpo: string) => cuerpo.replace(/\r\n?/g, '\n').trim()
+
+/**
+ * Lo que un PDF mete al copiar y no se ve: guiones opcionales y espacios de ancho
+ * cero, que se quitan, y saltos de página, que quedan en un espacio. Se quitan
+ * antes de comprobar nada, y la constancia enseña el texto ya sin ellos.
+ */
+const sinRestosDePdf = (texto: string) => texto.replace(/[\u00AD\u200B]/g, '').replace(/\f/g, ' ')
 
 /** Lo que mete una línea en una cita o en una lista, a cualquier profundidad. */
 const CONTENEDOR = /^(?:[ \t]|>|[-*+](?=[ \t])|\d{1,9}[.)](?=[ \t]))+/
@@ -115,14 +140,19 @@ const SUBRAYADO = /^[\s>]*(?:-+|=+)[ \t]*$/
  */
 const EN_EL_TEXTO: readonly [RegExp, string][] = [
   [/<!--/, 'un comentario HTML («<!--»)'],
-  // Todo «<» que pueda abrir algo, salvo un enlace automático y nada más que eso.
-  [/<(?!https?:\/\/[^\s<>]+>)[!?/a-z]/i, 'un «<» que puede abrir una etiqueta HTML'],
+  // Todo «<» que pueda abrir algo, salvo un enlace o un correo y nada más que eso.
+  [
+    /<(?!https?:\/\/[^\s<>]+>|[\w.+-]+@[a-z\d-]+(?:\.[a-z\d-]+)+>)[!?/a-z]/i,
+    'un «<» que puede abrir una etiqueta HTML',
+  ],
   // Una definición no se pinta, y su rótulo y su destino pueden ir en varias líneas.
   [/\]:/, 'una definición de enlace o una nota al pie («[x]: …»)'],
   // El destino, el título y el texto alternativo no se leen en la página.
   [/\][([]/, 'un enlace o una imagen con formato («[x](…)»)'],
   [/&(?:#\d+|#x[\da-f]+|[a-z][a-z\d]*);/i, 'un carácter escrito como código («&…;»)'],
   [/\$[^$]*\$/, 'una fórmula («$…$»)'],
+  // Con una virgulilla o con dos, GitHub tacha.
+  [/~~|~[^\s~](?:[^~]*[^\s~])?~/, 'un texto tachado («~~x~~»)'],
   // Empuja el resto de la línea fuera de lo que se ve.
   [/[^\S\n]{8,}/, 'muchos espacios seguidos'],
   [
@@ -134,38 +164,78 @@ const EN_EL_TEXTO: readonly [RegExp, string][] = [
 const EN_LA_LINEA: readonly [RegExp, string][] = [
   // Una línea larga de código no se parte: su final queda fuera de la vista.
   [/^(?:`{3}|~{3})/, 'un bloque de código («```»)'],
+  // Sólo el formulario pone títulos: uno que se le parezca, con una letra de otro
+  // alfabeto, se leería como un campo más.
+  [/^#/, 'una línea que empieza por «#»'],
+  [/^\[[ x]\](?:\s|$)/i, 'una casilla de tareas'],
+  [/^\[!/, 'un aviso («[!…]»)'],
   // Las celdas que sobran en una fila no se pintan.
   [/^(?=.*-)(?=.*[|:])[\s|:-]+$/, 'una tabla'],
 ]
 
-/** Por qué el texto puede no verse como está escrito, o `null`. */
-function loQueNoSeVe(texto: string): string | null {
-  for (const [patron, que] of EN_EL_TEXTO) if (patron.test(texto)) return que
-  let anterior = ''
-  for (const cruda of texto.split('\n')) {
-    const linea = sinContenedor(cruda)
-    for (const [patron, que] of EN_LA_LINEA) if (patron.test(linea)) return que
-    if (sangradaComoCodigo(cruda)) return 'una línea sangrada con cuatro espacios o un tabulador'
-    // Con «---» o «===» debajo, un párrafo entero se pinta como título.
-    if (/[^\s>]/.test(anterior) && (SUBRAYADO.test(cruda) || /^(?:-+|=+)\s*$/.test(linea)))
-      return 'un título subrayado'
-    anterior = cruda
+/** El número con que empieza una línea de lista, dentro o no de citas y viñetas. */
+const NUMERADA = /^(?:[\s>]|[-*+](?=\s))*(\d{1,9})([.)])(?=\s|$)(.*)$/
+
+/**
+ * ¿Enseña GitHub otro número? En una lista sólo cuenta el primero: «3., 5.» se
+ * lee «3., 4.». Devuelve una función que se llama con cada línea, en orden.
+ */
+function numeracion(): (linea: string) => boolean {
+  let siguiente: { signo: string; numero: number } | null = null
+  let blanca = true
+  return (linea) => {
+    const m = linea.match(NUMERADA)
+    const tras = blanca
+    blanca = linea.trim() === ''
+    if (!m) {
+      // Un párrafo aparte, sin sangría, acaba la lista.
+      if (tras && /^[^\s>*+-]/.test(linea)) siguiente = null
+      return false
+    }
+    const numero = Number(m[1])
+    const cambia =
+      String(numero) !== m[1] ||
+      NUMERADA.test(m[3]) ||
+      (siguiente?.signo === m[2] && siguiente.numero !== numero)
+    siguiente = { signo: m[2], numero: numero + 1 }
+    return cambia
   }
-  return null
 }
 
-/** El rótulo de un título, sin las marcas con que se puede disfrazar, o `null`. */
-function comoTitulo(linea: string): string | null {
-  const m = sinContenedor(linea).match(/^#{1,6}\s+(.*)$/)
-  return (
-    m &&
-    m[1]
-      .replace(/\s+/g, ' ')
-      .replace(/ #+ ?$/, '')
-      .replace(/[*_`~\\]/g, '')
-      .trim()
-      .toLowerCase()
+const rechaza = (que: string, lineas: string[], i: number): never => {
+  throw new ReplicaIlegible(
+    `el texto lleva ${que}, y quien lo revisa podría no verlo como está escrito`,
+    { numero: i + 1, texto: lineas[i] },
   )
+}
+
+/** Lanza por lo que puede ir en varias líneas. */
+function exigirTexto(lineas: string[]): void {
+  const texto = lineas.join('\n')
+  for (const [patron, que] of EN_EL_TEXTO) {
+    const m = patron.exec(texto)
+    if (m) rechaza(que, lineas, texto.slice(0, m.index).split('\n').length - 1)
+  }
+}
+
+/** Lanza línea a línea. `suyas` son las que pone el formulario. */
+function exigirLineas(lineas: string[], suyas: ReadonlySet<number>): void {
+  const no = (que: string, i: number) => rechaza(que, lineas, i)
+  const cambiaDeNumero = numeracion()
+  lineas.forEach((cruda, i) => {
+    if (suyas.has(i)) return
+    const linea = sinContenedor(cruda)
+    for (const [patron, que] of EN_LA_LINEA) if (patron.test(linea)) no(que, i)
+    if (sangradaComoCodigo(cruda)) no('una línea sangrada con cuatro espacios o un tabulador', i)
+    if (cambiaDeNumero(cruda)) no('una lista numerada con números salteados', i)
+    // Con «---» o «===» debajo, un párrafo entero se pinta como título.
+    if (
+      i > 0 &&
+      /[^\s>]/.test(lineas[i - 1]) &&
+      (SUBRAYADO.test(cruda) || /^(?:-+|=+)\s*$/.test(linea))
+    )
+      no('guiones o iguales justo debajo de un texto, que lo convierten en título', i)
+  })
 }
 
 const daForma = (lineas: string[], forma: Campo['forma']): string => {
@@ -175,7 +245,7 @@ const daForma = (lineas: string[], forma: Campo['forma']): string => {
       .join('\n')
       .trimEnd()
   if (forma === 'seguido') return lineas.join(' ').replace(/\s+/g, ' ').trim()
-  return lineas.filter((l) => l.trim() && l !== '```').join('\n')
+  return lineas.filter((l) => l.trim()).join('\n')
 }
 
 /**
@@ -186,45 +256,75 @@ export function leerReplica(cuerpo: string, plantilla: string): Record<string, s
   if (!Object.hasOwn(FORMULARIOS, plantilla))
     throw new Error(`formulario desconocido: ${plantilla}`)
   const campos = FORMULARIOS[plantilla]
-  const texto = normaliza(cuerpo)
-  const oculto = loQueNoSeVe(texto)
-  if (oculto)
-    throw new ReplicaIlegible(`el texto lleva ${oculto}, y quien lo revisa podría no verlo entero`)
-
-  const lineas = texto.split('\n')
-  const titulos = campos.map((c) => comoTitulo(`### ${c.rotulo}`))
+  const crudas = normaliza(cuerpo).split('\n')
+  const lineas = crudas.map(sinRestosDePdf)
+  exigirTexto(lineas)
   const donde = campos.map(() => -1)
   let ultimo = -1
-  lineas.forEach((linea, i) => {
-    const titulo = comoTitulo(linea)
-    const c = titulo === null ? -1 : titulos.indexOf(titulo)
+  // Los rótulos, en crudo: quitar un carácter invisible no puede crear uno.
+  crudas.forEach((texto, i) => {
+    const c = campos.findIndex(({ rotulo }) => texto === `### ${rotulo}`)
     if (c < 0) return
+    const linea = { numero: i + 1, texto }
     const { rotulo } = campos[c]
     if (donde[c] >= 0)
-      throw new ReplicaIlegible(`el rótulo «${rotulo}» del formulario aparece más de una vez`)
-    if (linea !== `### ${rotulo}` || c < ultimo)
-      throw new ReplicaIlegible(`el rótulo «${rotulo}» no está donde lo pone el formulario`)
+      throw new ReplicaIlegible(
+        `el rótulo «${rotulo}» del formulario aparece más de una vez`,
+        linea,
+      )
+    if (c < ultimo)
+      throw new ReplicaIlegible(`el rótulo «${rotulo}» no está donde lo pone el formulario`, linea)
     donde[c] = i
     ultimo = c
   })
+  const tramo = (c: number): number[] => {
+    if (donde[c] < 0) return []
+    const fin = donde.find((d) => d > donde[c]) ?? lineas.length
+    return Array.from({ length: fin - donde[c] - 1 }, (_, k) => donde[c] + 1 + k)
+  }
+
+  // Lo que pone el formulario y no quien replica: rótulos y casillas.
+  const suyas = new Set(donde.filter((d) => d >= 0))
+  campos.forEach(({ casillas }, c) => {
+    for (const i of casillas ? tramo(c) : [])
+      if (casillas!.some((x) => /^- \[[ x]\] /i.test(lineas[i]) && lineas[i].slice(6) === x))
+        suyas.add(i)
+  })
+  exigirLineas(lineas, suyas)
+
+  const primero = donde.find((d) => d >= 0) ?? lineas.length
+  const antes = lineas.findIndex((l, i) => i < primero && l.trim())
+  if (antes >= 0)
+    throw new ReplicaIlegible('hay texto antes del primer campo del formulario', {
+      numero: antes + 1,
+      texto: lineas[antes],
+    })
 
   const salidas: Record<string, string> = {}
   const faltan: string[] = []
   campos.forEach((campo, c) => {
-    const fin = donde.find((d) => d > donde[c]) ?? lineas.length
-    const suyas = donde[c] < 0 ? [] : lineas.slice(donde[c] + 1, fin)
-    const escritas = suyas.filter((l) => l.trim())
+    const escritas = tramo(c).filter((i) => lineas[i].trim())
     // «_No response_» es lo que escribe GitHub bajo un campo en blanco.
-    const vacio = escritas.length === 0 || escritas.join('\n').trim() === '_No response_'
+    const vacio =
+      escritas.length === 0 || (escritas.length === 1 && lineas[escritas[0]] === '_No response_')
+    const deMas = campo.casillas ? escritas.find((i) => !suyas.has(i)) : escritas[1]
+    if (!vacio && !campo.forma && deMas !== undefined)
+      throw new ReplicaIlegible(
+        campo.casillas
+          ? `bajo «${campo.rotulo}» sólo van las casillas del formulario`
+          : `el campo «${campo.rotulo}» tiene más de una línea`,
+        { numero: deMas + 1, texto: lineas[deMas] },
+      )
     if (!campo.salida) return
     if (vacio && campo.obligatorio) faltan.push(`«${campo.rotulo}»`)
-    if (!campo.forma && escritas.length > 1)
-      throw new ReplicaIlegible(`el campo «${campo.rotulo}» tiene más de una línea`)
     const valor = vacio
       ? ''
       : campo.forma
-        ? daForma(suyas, campo.forma)
-        : escritas[0].replace(/\s+/g, ' ').trim()
+        ? daForma(
+            tramo(c).map((i) => lineas[i]),
+            campo.forma,
+          )
+        : lineas[escritas[0]].replace(/\s+/g, ' ').trim()
     salidas[campo.salida] = campo === MINISTERIO && valor === 'no aplica' ? '' : valor
   })
   if (faltan.length > 0)
@@ -237,30 +337,57 @@ export interface EstadoDelIssue {
   cuerpo: string
   /** Última edición del cuerpo; `null` si nunca se ha editado. */
   editado: string | null
-  /** Última vez que se puso la etiqueta `publicar`; `null` si no consta. */
-  aprobado: string | null
+  /** Todas las veces que se puso la etiqueta `publicar`. */
+  aprobaciones: readonly string[]
+  /** ¿La lleva ahora? */
+  etiquetado: boolean
+  /** Cuándo avisamos en el issue de que el texto había cambiado (`MARCA_CAMBIO`). */
+  avisos: readonly string[]
+}
+
+/** En nuestro comentario de que el texto cambió, para encontrarlo la vez siguiente. */
+export const MARCA_CAMBIO = '<!-- civicpulse:texto-cambiado -->'
+
+export interface NoFiarse {
+  motivo: string
+  /** El texto cambió: el comentario lleva `MARCA_CAMBIO`, y con otra etiqueta se publica. */
+  cambiado: boolean
 }
 
 /**
  * Por qué lo que se va a publicar puede no ser lo que se aprobó, o `null`.
  *
+ * Volver a poner la etiqueta no basta si el texto cambió desde la PRIMERA vez que
+ * se puso: tras una negativa —por la veda, por el validador— quien la repone
+ * puede creer que es el texto que ya leyó. Se avisa, y publica la etiqueta que se
+ * ponga después del aviso. Un aviso anterior a la última edición no cuenta.
+ *
  * `cuerpoEvento` es la foto que trae el evento de la etiqueta; a mano
- * (`workflow_dispatch`) no la hay. La API da segundos enteros, así que una
- * edición en el mismo segundo que la etiqueta cuenta como posterior.
+ * (`workflow_dispatch`) no la hay. La API da segundos enteros, así que lo que
+ * ocurre en el mismo segundo que la etiqueta cuenta como posterior.
  */
 export function motivoParaNoFiarse(
-  { cuerpo, editado, aprobado }: EstadoDelIssue,
+  { cuerpo, editado, aprobaciones, etiquetado, avisos }: EstadoDelIssue,
   cuerpoEvento: string | null,
-): string | null {
-  const cuando = aprobado === null ? NaN : Date.parse(aprobado)
-  if (Number.isNaN(cuando)) return 'no consta cuándo se puso la etiqueta «publicar»'
+): NoFiarse | null {
+  const no = (motivo: string, cambiado = false): NoFiarse => ({ motivo, cambiado })
+  const puestas = aprobaciones.map((a) => Date.parse(a))
+  if (puestas.length === 0 || puestas.some(Number.isNaN))
+    return no('no consta cuándo se puso la etiqueta «publicar»')
+  if (!etiquetado) return no('el issue ya no lleva la etiqueta «publicar»')
+  const primera = Math.min(...puestas)
+  const ultima = Math.max(...puestas)
   if (editado !== null) {
     const edicion = Date.parse(editado)
-    if (Number.isNaN(edicion)) return 'no se ha podido saber cuándo se editó el texto'
-    if (edicion >= cuando) return 'el texto se editó después de ponerle la etiqueta «publicar»'
+    if (Number.isNaN(edicion)) return no('no se ha podido saber cuándo se editó el texto')
+    if (edicion >= ultima)
+      return no('el texto se editó después de ponerle la etiqueta «publicar»', true)
+    const avisado = avisos.map((a) => Date.parse(a)).some((a) => a > edicion && a < ultima)
+    if (edicion >= primera && !avisado)
+      return no('el texto ha cambiado desde la primera vez que se aprobó', true)
   }
   if (cuerpoEvento !== null && normaliza(cuerpoEvento) !== normaliza(cuerpo))
-    return 'el texto ya no es el que había al ponerle la etiqueta «publicar»'
+    return no('el texto ya no es el que había al ponerle la etiqueta «publicar»', true)
   return null
 }
 
@@ -276,5 +403,5 @@ export function constancia(campos: Record<string, string>, plantilla: string): s
   const partes = FORMULARIOS[plantilla].flatMap((c) =>
     c.salida ? [`${c.rotulo}:\n${campos[c.salida] || '(en blanco)'}`] : [],
   )
-  return `Esto es, exactamente, lo que se ha leído de este issue y lo que se manda publicar:\n\n${bloque(partes.join('\n\n'))}`
+  return `Esto es, exactamente, lo que se ha leído de este issue y lo que se intenta publicar. Si no se publica, lo dirá otro comentario.\n\n${bloque(partes.join('\n\n'))}`
 }

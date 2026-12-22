@@ -29,7 +29,7 @@
  * por esta vía, y no se cuela bajo el nombre de otra institución.
  *
  * En veda electoral no se publica: `resultado-reply` se niega, como las demás
- * órdenes de réplica (`pararReplicaEnVeda`, scripts/lib/veda.ts).
+ * órdenes de réplica (`pararReplicaEnVeda`, scripts/lib/ordenes-replica.ts).
  *
  * Módulo puro: sin red, sin ficheros y sin reloj. Importa `eficiencia-finding`,
  * que usa node:crypto: el navegador no debe importarlo.
@@ -101,7 +101,8 @@ export function esDia(v: unknown): v is string {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v
 }
 
-function esEnlace(v: unknown): v is string {
+/** Un enlace http(s) entero. */
+export function esEnlace(v: unknown): v is string {
   return typeof v === 'string' && /^https?:\/\/\S+$/.test(v) && URL.canParse(v)
 }
 

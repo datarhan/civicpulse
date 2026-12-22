@@ -24,6 +24,13 @@ permissions:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    # Las ingestas de réplicas van de una en una: dos a la vez se pisarían al
+    # empujar. Aquí y no arriba, porque arriba entrarían en la fila también las
+    # pasadas que el `if` salta, y GitHub sólo guarda una en espera: cada una
+    # nueva cancela la que esperaba. El grupo es sólo suyo, no el de la nocturna.
+    concurrency:
+      group: ingesta-replicas
+      cancel-in-progress: false
     # Se enruta por la etiqueta que pone SU plantilla (`hallazgo`), no por
     # exclusión. Excluir sólo `eficiencia` dejaba que esta ingesta disparara
     # también sobre las réplicas de promesas, competencias y periodista —todas
@@ -57,6 +64,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # Con historia: `empujar-replica.sh` rebasa si `main` se ha movido.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
@@ -88,17 +97,27 @@ jobs:
           set -euo pipefail
           ARGS=("$FINDING_ID" "$PARTY" "$QUOTE")
           if [ -n "$SOURCE_URL" ]; then ARGS+=("$SOURCE_URL"); fi
-          npm run finding-reply -- "${ARGS[@]}" || {
+          # Entre las dos marcas, Actions no obedece ninguna línea de la salida: el
+          # texto lo escribe cualquiera, y «::error::» en una línea sería una orden.
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          npm run finding-reply -- "${ARGS[@]}" || CODIGO=$?
+          echo "::${MARCA}::"
+          if [ "$CODIGO" -ne 0 ]; then
             # 3 es SALIDA_VEDA (scripts/lib/veda.ts): no es un rechazo, espera.
-            if [ $? -eq 3 ]; then
-              gh issue comment "$ISSUE_NUMBER" --body "Estamos en periodo electoral (LOREG art. 50) y hasta que termine no publicamos ninguna réplica. La tuya queda guardada en este issue, que sigue abierto, y no hace falta que la envíes otra vez. Cuando termine el periodo, quien mantiene el sitio la publica volviendo a poner la etiqueta «publicar»."
+            if [ "$CODIGO" -eq 3 ]; then
+              gh issue comment "$ISSUE_NUMBER" --body "No se ha publicado. Estamos en periodo electoral (LOREG art. 50) y hasta que termine no publicamos ninguna réplica. La tuya queda guardada en este issue, que sigue abierto, y no hace falta que la envíes otra vez. Cuando termine, quien mantiene el sitio tiene que leer otra vez la réplica entera antes de volver a poner la etiqueta «publicar»."
             else
-              gh issue comment "$ISSUE_NUMBER" --body ":x: El validador rechazó la réplica. Comprueba que la cita tenga ≥20 caracteres y el ID del hallazgo sea correcto."
+              gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó la réplica. Comprueba que la cita tenga ≥20 caracteres y el ID del hallazgo sea correcto. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez la réplica entera."
             fi
             exit 1
-          }
+          fi
 
       - name: Commit + push if diff
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
         run: |
           set -euo pipefail
           if git diff --quiet public/data/pleno-findings.json; then
@@ -117,8 +136,8 @@ jobs:
           REDERIVADOS="$(npm run --silent refresh -- --rebuilt-paths 2>/dev/null | while IFS= read -r p; do [ -e "$p" ] && printf '%s ' "$p"; done)" || REDERIVADOS=""
           git add public/data/pleno-findings.json
           if [ -n "$REDERIVADOS" ]; then git add -- $REDERIVADOS; fi
-          git commit -m "feat(findings): ingest réplica from #${{ github.event.issue.number || inputs.issue_number }}"
-          git push
+          git commit -m "feat(findings): ingest réplica from #${ISSUE_NUMBER}"
+          bash scripts/empujar-replica.sh
 
       - name: Close the issue
         env:

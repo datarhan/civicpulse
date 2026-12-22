@@ -32,7 +32,7 @@ import {
 } from '../src/scraper/opinion-editor'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 import { nombresVisibles } from '../src/scraper/competencias'
-import { pararReplicaEnVeda } from './lib/veda'
+import { pararReplicaEnVeda } from './lib/ordenes-replica'
 
 const FICHERO = resolve('public/data/opiniones-editor.json')
 const COMPETENCIAS = resolve('public/data/competencias.json')

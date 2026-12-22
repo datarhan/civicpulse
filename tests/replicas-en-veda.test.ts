@@ -3,8 +3,10 @@
  * («Todo el proceso se detiene durante el periodo electoral»), y hasta el
  * 22-12-2026 ninguna orden de réplica miraba `frozenUntil`.
  *
- * Las órdenes salen de package.json (`reply` y todo lo que acaba en `-reply`):
- * una nueva que no esté en la tabla rompe la prueba. Cada una se lanza de verdad
+ * Las órdenes salen del registro (`ORDENES_DE_REPLICA`), y el registro se coteja
+ * con lo que hay: quién para por la veda a través de él, qué guion escribe una
+ * réplica y qué orden de package.json habla de réplicas. Una nueva que no esté
+ * rompe la prueba. Cada una se lanza de verdad
  * en una carpeta temporal con una copia de los datos publicados, nunca sobre el
  * `public/data/` del repositorio. Y cada una lleva su control: la misma orden,
  * sin veda, publica. Sin él, una negativa por otra causa pasaría por la veda.
@@ -19,6 +21,7 @@ import {
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   realpathSync,
   rmSync,
   symlinkSync,
@@ -28,6 +31,13 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
 
+import {
+  NO_PUBLICAN_REPLICA,
+  ORDENES_DE_REPLICA,
+  diaDeReplica,
+  enlaceDeFuente,
+  renglones,
+} from '../scripts/lib/ordenes-replica'
 import { SALIDA_VEDA } from '../scripts/lib/veda'
 import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { SPEAKER_GROUPS } from '../src/scraper/pleno-votes'
@@ -157,10 +167,88 @@ const contenido = (d: string, f: string) => {
 }
 const T = 60_000
 
-it('la tabla tiene todas las órdenes de réplica de package.json', () => {
-  const ordenes = Object.keys(SCRIPTS).filter((s) => /(^|-)reply$/.test(s))
-  expect(ordenes.length).toBeGreaterThanOrEqual(7)
-  expect(Object.keys(TABLA).sort()).toEqual(ordenes.sort())
+/** Las que son una opción de otra orden: sus argumentos y qué fichero echan en falta. */
+const OPCIONES: Record<string, { argv: string[]; sinFichero: string }> = {
+  'opinion replica': {
+    argv: ['replica', 'una-opinion', '--autor', 'Alguien', '--texto-de', 'texto.txt'],
+    sinFichero: 'no existe opiniones-editor.json',
+  },
+  'roster-correction --reply': {
+    argv: ['--reply', '--from-file', 'texto.txt'],
+    sinFichero: 'no hay fichero de correcciones',
+  },
+}
+
+describe('el registro de órdenes de réplica', () => {
+  const registro = Object.entries(ORDENES_DE_REPLICA)
+  const guiones = readdirSync(join(RAIZ, 'scripts'), { recursive: true, encoding: 'utf8' })
+    .filter((f) => /\.(ts|mjs|js)$/.test(f))
+    .map((f) => ({ f: `scripts/${f}`, texto: readFileSync(join(RAIZ, 'scripts', f), 'utf8') }))
+  const registrados = [...new Set(registro.map(([, o]) => o.guion as string))].sort()
+
+  it('se prueban todas: las que son opción de otra orden, en su propio bloque', () => {
+    expect([...Object.keys(TABLA), ...Object.keys(OPCIONES)].sort()).toEqual(
+      registro.map(([k]) => k).sort(),
+    )
+    for (const [k, caso] of Object.entries(TABLA))
+      expect(caso.escribe).toBe(ORDENES_DE_REPLICA[k as keyof typeof ORDENES_DE_REPLICA].escribe)
+  })
+
+  it('cada guion que para por la veda está, y cada uno del registro para', () => {
+    const paran = guiones
+      .filter((g) => /^\s*pararReplicaEnVeda\(/m.test(g.texto))
+      .map((g) => g.f)
+      .sort()
+    expect(paran).toEqual(registrados)
+    for (const [orden, { guion }] of registro)
+      expect(guiones.find((g) => g.f === guion)!.texto).toContain(`pararReplicaEnVeda('${orden}'`)
+  })
+
+  it('cada guion que escribe una réplica está', () => {
+    // Por lo que hace: escribe un fichero y pone en él una `response`, una réplica
+    // de competencias o de opinión, o una respuesta a una queja.
+    const PONE =
+      /\bresponse(?::| =|: [^=\n]+ =) \{|\breplicas: \[|replicarOpinion\(|addReplica\(|incorporarReplica\(|QuejaResponseItem = \{/
+    const escriben = guiones
+      .filter((g) => /\b(writeFile|writeFileSync|writeSnapshot|escribir)\(/.test(g.texto))
+      .filter((g) => PONE.test(g.texto))
+      .map((g) => g.f)
+      .sort()
+    expect(escriben).toEqual(registrados)
+  })
+
+  it('cada orden de package.json que habla de réplicas está, o dice por qué no publica', () => {
+    const hablan = Object.keys(SCRIPTS).filter((s) => /repl(y|ica)/i.test(s))
+    const conocidas = [...Object.keys(TABLA), ...Object.keys(NO_PUBLICAN_REPLICA)]
+    expect(hablan.sort()).toEqual(conocidas.sort())
+    for (const orden of Object.keys(TABLA))
+      expect(guionDe(orden)).toBe(
+        ORDENES_DE_REPLICA[orden as keyof typeof ORDENES_DE_REPLICA].guion,
+      )
+  })
+})
+
+describe('lo que leen igual todas', () => {
+  it('el día es el de Madrid, también cuando en UTC es todavía ayer', () => {
+    expect(diaDeReplica(undefined, new Date('2026-12-22T23:30:00Z'))).toBe('2026-12-23')
+    expect(diaDeReplica('2026-04-20')).toBe('2026-04-20')
+    for (const malo of ['ayer', '2026-02-30', 'https://ejemplo.test'])
+      expect(() => diaDeReplica(malo), malo).toThrow(/no es una fecha/)
+    for (const { guion } of Object.values(ORDENES_DE_REPLICA))
+      expect(readFileSync(join(RAIZ, guion), 'utf8')).not.toMatch(/respondedAt.*toISOString/)
+  })
+
+  it('un enlace es un enlace http(s), o nada', () => {
+    expect(enlaceDeFuente('')).toBeUndefined()
+    expect(enlaceDeFuente(' https://ejemplo.test/a ')).toBe('https://ejemplo.test/a')
+    for (const malo of ['2026-04-20', 'ftp://x', 'https://a b', 'javascript:x'])
+      expect(() => enlaceDeFuente(malo), malo).toThrow(/no es un enlace/)
+  })
+
+  it('ninguna línea de un texto ajeno empieza donde Actions lee órdenes', () => {
+    for (const salto of ['\n', '\r', '\r\n', '\u2028'])
+      expect(renglones(`a${salto}::error::x`)).toBe('a\n    ::error::x')
+  })
 })
 
 describe.each(Object.entries(TABLA))('%s', (orden, caso) => {
@@ -179,6 +267,38 @@ describe.each(Object.entries(TABLA))('%s', (orden, caso) => {
       expect(salida).toContain(`[${orden}]`)
       expect(codigo).toBe(SALIDA_VEDA)
       expect(despues).toBe(antes)
+    },
+    T,
+  )
+
+  it(
+    'una cita con órdenes para Actions no deja ninguna línea que empiece por «::»',
+    () => {
+      const hostil = `${CITA}\n::error file=x::falso\r::warning::falso\n::stop-commands::x`
+      for (const cita of [hostil, '::error::corta']) {
+        const d = monta(caso, null)
+        writeFileSync(join(d, 'texto.txt'), cita)
+        const { salida } = lanza(
+          guionDe(orden),
+          d,
+          caso.argv.map((a) => (a === CITA ? cita : a)),
+        )
+        expect(salida).not.toMatch(/(^|[\n\r])::/)
+      }
+    },
+    T,
+  )
+
+  it(
+    'una fecha en el sitio del enlace se rechaza, y no se publica nada',
+    () => {
+      const d = monta(caso, null)
+      const antes = contenido(d, caso.escribe)
+      const enlace = orden === 'competencia-reply' ? ['--url', '2020-01-01'] : ['2020-01-01']
+      const { codigo, salida } = lanza(guionDe(orden), d, [...caso.argv, ...enlace])
+      expect(salida).toContain('«2020-01-01» no es un enlace http(s)')
+      expect(codigo).toBe(2)
+      expect(contenido(d, caso.escribe)).toBe(antes)
     },
     T,
   )
@@ -206,24 +326,17 @@ describe.each(Object.entries(TABLA))('%s', (orden, caso) => {
   )
 })
 
-describe('opinion replica', () => {
-  // La octava vía de réplica no es una orden propia, sino una de `opinion`.
+describe.each(Object.entries(OPCIONES))('%s', (orden, { argv, sinFichero }) => {
   it.each([
-    ['en veda se niega antes de leer las opiniones', HASTA, SALIDA_VEDA, 'periodo electoral'],
-    // Sin veda llega a leer su fichero, que aquí no existe.
-    ['sin veda sigue adelante', null, 1, 'no existe opiniones-editor.json'],
+    ['en veda se niega antes de leer su fichero', HASTA, SALIDA_VEDA, 'periodo electoral'],
+    // Sin veda llega a leerlo, y aquí no existe.
+    ['sin veda sigue adelante', null, 1, sinFichero],
   ])(
     '%s',
     (_que, frozenUntil, codigo, mensaje) => {
       const d = monta({ escribe: 'no-esta.json', argv: [] }, frozenUntil)
-      const r = lanza('scripts/opinion.ts', d, [
-        'replica',
-        'una-opinion',
-        '--autor',
-        'Alguien',
-        '--texto-de',
-        'texto.txt',
-      ])
+      const { guion } = ORDENES_DE_REPLICA[orden as keyof typeof ORDENES_DE_REPLICA]
+      const r = lanza(guion, d, argv)
       expect(r.salida).toContain(mensaje)
       expect(r.codigo).toBe(codigo)
     },
@@ -256,7 +369,9 @@ describe('los workflows que publican réplicas', () => {
     const bin = join(d, 'bin')
     mkdirSync(bin)
     const log = join(d, 'gh.log')
-    writeFileSync(join(bin, 'npm'), `#!/bin/sh\nexit ${codigo}\n`, { mode: 0o755 })
+    writeFileSync(join(bin, 'npm'), `#!/bin/sh\necho ::error::de la orden\nexit ${codigo}\n`, {
+      mode: 0o755,
+    })
     writeFileSync(join(bin, 'gh'), `#!/bin/sh\necho "$@" >> "${log}"\n`, { mode: 0o755 })
     const r = spawnSync('bash', ['-c', guion], {
       cwd: RAIZ,
@@ -285,7 +400,11 @@ describe('los workflows que publican réplicas', () => {
         SOURCE_URL: url,
       },
     })
-    return { codigo: r.status, comentarios: existsSync(log) ? readFileSync(log, 'utf8') : '' }
+    return {
+      codigo: r.status,
+      salida: r.stdout,
+      comentarios: existsSync(log) ? readFileSync(log, 'utf8') : '',
+    }
   }
 
   describe.each(pasos.map((p: { fichero: string; guion: string }) => [p.fichero, p.guion]))(
@@ -306,8 +425,17 @@ describe('los workflows que publican réplicas', () => {
         expect(rechazo.comentarios).not.toContain('periodo electoral')
         expect(rechazo.codigo).not.toBe(0)
 
+        // Actions deja de obedecer antes de la salida de la orden y vuelve después.
+        const [, marca] = rechazo.salida.match(/^::stop-commands::(\S+)$/m)!
+        expect(rechazo.salida.trim().split('\n')).toEqual([
+          `::stop-commands::${marca}`,
+          '::error::de la orden',
+          `::${marca}::`,
+        ])
+        expect(veda.salida).not.toContain(marca)
+
         const bien = ejecuta(guion, 0, url)
-        expect(bien).toEqual({ codigo: 0, comentarios: '' })
+        expect(bien).toMatchObject({ codigo: 0, comentarios: '' })
       })
     },
   )

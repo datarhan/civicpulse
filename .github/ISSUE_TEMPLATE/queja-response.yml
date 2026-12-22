@@ -19,7 +19,9 @@ body:
         `npm run queja-reply` — no se edita su texto. ¿Prefieres no usar GitHub?
         Escribe a civicpulse_es@proton.me.
 
-        **Plazo orientativo:** 7 días naturales. Pasado ese plazo no se eliminan quejas
+        La respuesta se publica **en texto corriente**: sin tablas, sin HTML y sin enlaces con formato (escribe la dirección tal cual). Si la copias de un PDF, pega el texto, no la maqueta. Durante el periodo electoral (LOREG art. 50) no publicamos ninguna: guardamos la que envíes y se publica cuando termine.
+
+        **Plazo orientativo:** 7 días naturales, salvo en periodo electoral. Pasado ese plazo no se eliminan quejas
         publicadas, pero la respuesta sigue siendo aceptada en cualquier momento.
 
   - type: input

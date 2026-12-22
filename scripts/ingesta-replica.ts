@@ -18,20 +18,26 @@ import { appendFileSync } from 'node:fs'
 
 import {
   FORMULARIOS,
+  MARCA_CAMBIO,
   ReplicaIlegible,
+  bloque,
   constancia,
   leerReplica,
   motivoParaNoFiarse,
   type EstadoDelIssue,
 } from './lib/ingesta-replica'
+import { renglones } from './lib/ordenes-replica'
 
 const CONSULTA = `query($owner: String!, $repo: String!, $numero: Int!) {
   repository(owner: $owner, name: $repo) {
     issue(number: $numero) {
       body createdAt lastEditedAt
-      timelineItems(last: 100, itemTypes: [LABELED_EVENT]) {
+      labels(first: 100) { nodes { name } }
+      timelineItems(first: 100, itemTypes: [LABELED_EVENT]) {
+        pageInfo { hasNextPage }
         nodes { ... on LabeledEvent { createdAt label { name } } }
       }
+      comments(last: 100) { nodes { createdAt body viewerDidAuthor } }
     }
   }
 }`
@@ -59,14 +65,28 @@ function consulta(numero: string): EstadoDelIssue & { abierto: string } {
   // `lastEditedAt` null es «nunca editado»; ausente es que no lo sabemos.
   if (typeof issue?.body !== 'string' || issue.lastEditedAt === undefined)
     throw new Error('la API no ha devuelto el issue entero')
-  const aprobaciones = (issue.timelineItems?.nodes ?? [])
-    .filter((n: any) => n?.label?.name === 'publicar')
-    .map((n: any) => String(n.createdAt))
-    .sort()
+  const [etiquetas, puestas, comentarios] = [issue.labels, issue.timelineItems, issue.comments].map(
+    (x) => x?.nodes,
+  )
+  if (![etiquetas, puestas, comentarios].every(Array.isArray))
+    throw new Error('la API no ha devuelto las etiquetas o los comentarios')
+  // La primera vez que se aprobó importa tanto como la última: han de verse todas.
+  if (issue.timelineItems.pageInfo?.hasNextPage !== false)
+    throw new Error('el issue tiene más cambios de etiqueta de los que se leen')
   return {
     cuerpo: issue.body,
     editado: issue.lastEditedAt,
-    aprobado: aprobaciones.at(-1) ?? null,
+    aprobaciones: puestas
+      .filter((n: any) => n?.label?.name === 'publicar')
+      .map((n: any) => String(n.createdAt)),
+    etiquetado: etiquetas.some((n: any) => n?.name === 'publicar'),
+    // Sólo los nuestros, y con la marca al final: quien abrió el issue podría
+    // escribirla él, o hacer que se la citemos al rechazarle una línea.
+    avisos: comentarios
+      .filter(
+        (n: any) => n?.viewerDidAuthor === true && String(n.body).trimEnd().endsWith(MARCA_CAMBIO),
+      )
+      .map((n: any) => String(n.createdAt)),
     abierto: issue.createdAt,
   }
 }
@@ -96,19 +116,26 @@ function main(): void {
   const foto = entorno('GITHUB_EVENT_NAME') === 'issues' ? (process.env.BODY_EVENTO ?? '') : null
   const motivo = motivoParaNoFiarse(estado, foto)
   if (motivo) {
-    comenta(numero, `:warning: No se ha publicado: ${motivo}. ${OTRA_VEZ}`)
-    throw new Error(motivo)
+    comenta(
+      numero,
+      `:warning: No se ha publicado: ${motivo.motivo}. ${OTRA_VEZ}${motivo.cambiado ? `\n\n${MARCA_CAMBIO}` : ''}`,
+    )
+    throw new Error(motivo.motivo)
   }
 
   let campos: Record<string, string>
   try {
     campos = leerReplica(foto ?? estado.cuerpo, plantilla)
   } catch (e) {
-    if (e instanceof ReplicaIlegible)
+    if (e instanceof ReplicaIlegible) {
+      const donde = e.linea
+        ? `\n\nEs la línea ${e.linea.numero} del issue:\n\n${bloque(e.linea.texto.slice(0, 500))}`
+        : ''
       comenta(
         numero,
-        `:warning: No se ha publicado: ${e.message}. Vuelve a enviar el formulario con la réplica en texto corriente: sin formato, sin HTML, con los enlaces escritos tal cual (https://…) y sin tocar los rótulos.`,
+        `:warning: No se ha publicado: ${e.message}.${donde}\n\nVuelve a enviar el formulario con la réplica en texto corriente: sin formato, sin HTML, con los enlaces escritos tal cual (https://…) y sin tocar los rótulos.`,
       )
+    }
     throw e
   }
   // En blanco, el día en que se abrió el issue, que es cuando llegó: sin decirlo,
@@ -134,6 +161,7 @@ function main(): void {
 try {
   main()
 } catch (e) {
-  console.error(`::error::${(e as Error).message}`)
+  // Si falla `gh`, el mensaje trae la orden entera, con el texto de la réplica.
+  console.error(`::error::${renglones((e as Error).message)}`)
   process.exit(1)
 }

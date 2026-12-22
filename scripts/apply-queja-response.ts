@@ -19,7 +19,13 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { pararReplicaEnVeda } from './lib/veda'
+import {
+  ejecutar,
+  enlaceDeFuente,
+  pararReplicaEnVeda,
+  renglones,
+  sinSobras,
+} from './lib/ordenes-replica'
 
 interface QuejaResponseItem {
   id: string
@@ -79,11 +85,11 @@ function main() {
   rechazarOpcionesDesconocidas('queja-reply', {})
   const args = process.argv.slice(2)
   if (args.length < 4) usage()
-  const [rawId, role, firmante, text, sourceUrl] = args
+  const [rawId, role, firmante, text, url, ...sobra] = args
 
   const id = rawId.toUpperCase().trim()
   if (!/^Q-[0-9A-Z]{4,}$/.test(id)) {
-    console.error(`Invalid queja id: ${rawId}`)
+    console.error(`Invalid queja id: ${renglones(rawId)}`)
     process.exit(2)
   }
   if (role.trim().length < 3) {
@@ -102,10 +108,8 @@ function main() {
     console.error('Response text must be ≤ 2000 chars.')
     process.exit(2)
   }
-  if (sourceUrl && !/^https?:\/\//.test(sourceUrl)) {
-    console.error('Source URL must be absolute (https://…).')
-    process.exit(2)
-  }
+  sinSobras(sobra)
+  const sourceUrl = enlaceDeFuente(url)
 
   pararReplicaEnVeda('queja-reply')
   const path = resolve(process.cwd(), 'public/data/quejas-responses.json')
@@ -118,7 +122,7 @@ function main() {
     role: role.trim(),
     firmante: firmante.trim(),
     text: text.trim(),
-    source_url: sourceUrl?.trim() || null,
+    source_url: sourceUrl ?? null,
     appliedAt: new Date().toISOString(),
   }
   snap.items.push(entry)
@@ -128,7 +132,7 @@ function main() {
   const serialized = JSON.stringify(snap, null, 2) + '\n'
   validateQuejaResponsesSnapshot(serialized)
   writeFileSync(path, serialized)
-  console.log(`[queja-reply] applied ${newId} → ${id} (${firmante})`)
+  console.log(`[queja-reply] applied ${newId} → ${id} (${renglones(firmante)})`)
 }
 
-main()
+void ejecutar('queja-reply', main)

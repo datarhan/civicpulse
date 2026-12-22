@@ -9,6 +9,7 @@ import {
   constancia,
   leerReplica,
   motivoParaNoFiarse,
+  type EstadoDelIssue,
 } from '../scripts/lib/ingesta-replica'
 
 /** Leer la réplica de un issue: lo que se publica es lo que GitHub enseña a quien aprueba. */
@@ -99,11 +100,11 @@ describe.each(NOMBRES)('%s', (f) => {
 })
 
 describe('leerReplica', () => {
-  it('un título que no es del formulario no corta la réplica, ni hay tope de líneas', () => {
+  it('no hay tope de líneas', () => {
     const largo = [
       'Primero.',
       '',
-      '### Antecedentes',
+      'Antecedentes:',
       '',
       ...Array.from({ length: 90 }, (_, i) => `Línea ${i}.`),
     ]
@@ -125,7 +126,8 @@ describe('leerReplica', () => {
     ['autoenlace con espacios', '<https://ejemplo.test/a b>'],
     ['autoenlace de otro esquema', '<javascript:x>'],
     ['autoenlace sin cerrar', '<https://ejemplo.test'],
-    ['correo entre ángulos', '<a@ejemplo.test>'],
+    ['correo con atributos', '<a@ejemplo.test hidden>'],
+    ['comillas de ángulo dobles', '<<la obra>>'],
     ['definición de enlace', '[x]: https://ejemplo.test "oculto"'],
     ['comentario con definición', '[//]: # (oculto)'],
     ['definición con destino debajo', '[x]:\nhttps://ejemplo.test'],
@@ -156,12 +158,25 @@ describe('leerReplica', () => {
     ['tabla', '| a |\n| - |\n| b | oculto |'],
     ['tabla sin barras en los guiones', 'a\n:-\nb | oculto'],
     ['título subrayado', 'Quién\nresponde\n---'],
-    ['espacio de ancho cero', 'a\u200Bb'],
+    ['espacio de ancho cero que tapa una etiqueta', '<\u200Bdetails>'],
+    ['unión de ancho cero', 'a\u200Db'],
     ['cambio de dirección', 'a\u202Eb'],
-    ['guion opcional', 'a\u00ADb'],
+    ['guion opcional que tapa un título', '\u00AD### Quién responde'],
     ['relleno hangul', 'a\u3164b'],
     ['etiquetas de Unicode', 'a\u{E0041}b'],
     ['carácter de control', 'a\u0007b'],
+    ['un título', '### Antecedentes'],
+    ['un rótulo con una letra cirílica', '### Qui\u0435n responde'],
+    ['un rótulo con un selector de variante', '### Qui\u00E9n\uFE0F responde'],
+    ['una almohadilla sin espacio', '#123'],
+    ['una casilla de tareas', '- [ ] pendiente'],
+    ['una casilla marcada', '- [x] hecha'],
+    ['un aviso', '[!NOTE]\ntexto'],
+    ['tachado', 'no ~~sí~~'],
+    ['tachado con una virgulilla', 'no ~sí~'],
+    ['una lista que salta números', '1. a\n3. b'],
+    ['una lista que los repite', '1. a\n1. b'],
+    ['un número con cero delante', '07. a'],
   ])('se rechaza: %s', (_que, malo) => {
     for (const f of NOMBRES)
       for (const prefijo of ['', '> ', '- ', '* ', '+ ', '1. ', '2) ', '   ', '> - 1. > ']) {
@@ -186,6 +201,10 @@ describe('leerReplica', () => {
     ['un horario y un importe', '10:30-11:00\nCuesta 5 $ y Obras & Servicios; nada más.'],
     ['sangría corta y siete espacios', '   Uno       dos.'],
     ['un emoji', 'Gracias ✔️'],
+    ['un correo entre ángulos', 'Escriban a <prensa@ayto.ejemplo.test>.'],
+    ['una firma separada', 'Un saludo.\n\n--\nLa concejalía'],
+    ['dos listas, cada una desde su número', '3) a\n4) b\n\nY también:\n\n1) c\n2) d'],
+    ['«aproximadamente»', 'Son ~5 km y ~10 minutos.'],
   ])('un texto corriente pasa entero: %s', (_que, bueno) => {
     const f = 'resultado-response'
     expect(leeTexto(f, bueno)).toBe(bueno)
@@ -193,6 +212,55 @@ describe('leerReplica', () => {
       leerReplica(cuerpo(f, { [texto(f).rotulo]: bueno }).replaceAll('\n', '\r\n'), f).quote,
     ).toBe(bueno)
     for (const otro of NOMBRES) expect(() => leeTexto(otro, bueno), otro).not.toThrow()
+  })
+
+  it('los restos invisibles de un PDF se quitan, y sale lo que enseña la constancia', () => {
+    const f = 'resultado-response'
+    const sucio = 'La actua\u00ADción aca\u200Bbó.\fSegunda página.'
+    const limpio = 'La actuación acabó. Segunda página.'
+    const campos = leerReplica(cuerpo(f, { [texto(f).rotulo]: sucio }), f)
+    expect(campos.quote).toBe(limpio)
+    expect(constancia(campos, f)).toContain(limpio)
+    // Quitarlos no convierte en rótulo una línea que GitHub no pinta como título.
+    const falso = cuerpo(f).replace('### Qué ministerio', '###\u200B Qué ministerio')
+    expect(() => leerReplica(falso, f)).toThrow(/empieza por «#»/)
+  })
+
+  it('al rechazar dice qué línea es, y no la mete en el mensaje', () => {
+    const f = 'finding-response'
+    const mal = cuerpo(f, { [texto(f).rotulo]: `${TEXTO}\n### ::error::x` })
+    const numero = mal.split('\n').indexOf('### ::error::x') + 1
+    try {
+      leerReplica(mal, f)
+      expect.unreachable()
+    } catch (e) {
+      expect(e).toBeInstanceOf(ReplicaIlegible)
+      expect((e as ReplicaIlegible).linea).toEqual({ numero, texto: '### ::error::x' })
+      expect((e as Error).message).not.toContain('::')
+    }
+  })
+
+  it.each(NOMBRES)('%s: nada antes del primer campo ni donde el formulario no lo pone', (f) => {
+    expect(() => leerReplica(`Una nota.\n\n${cuerpo(f)}`, f)).toThrow(/antes del primer campo/)
+    for (const { rotulo } of FORMULARIOS[f].filter((c) => !c.salida))
+      expect(() => leerReplica(cuerpo(f, { [rotulo]: 'Una línea.\n\nY otra.' }), f)).toThrow(
+        ReplicaIlegible,
+      )
+  })
+
+  it('bajo las casillas de una queja sólo van las del formulario', () => {
+    const f = 'queja-response'
+    const { rotulo, casillas } = FORMULARIOS[f].find((c) => c.casillas)!
+    const { body } = load(readFileSync(`.github/ISSUE_TEMPLATE/${f}.yml`, 'utf8')) as {
+      body: { type: string; attributes: { options: { label: string }[] } }[]
+    }
+    const suyas = body.find((c) => c.type === 'checkboxes')!.attributes.options.map((o) => o.label)
+    expect(casillas).toEqual(suyas)
+    const marcadas = suyas.map((o) => `- [X] ${o}`)
+    const con = (l: string[]) => () => leerReplica(cuerpo(f, { [rotulo]: l.join('\n') }), f)
+    expect(con(marcadas)).not.toThrow()
+    expect(con([...marcadas, 'Algo más.'])).toThrow(/sólo van las casillas/)
+    expect(con([...marcadas, '- [X] Otra cosa'])).toThrow(/casilla de tareas/)
   })
 
   it('un campo de una línea con dos no se recorta: se rechaza', () => {
@@ -221,31 +289,72 @@ describe('leerReplica', () => {
 })
 
 describe('motivoParaNoFiarse', () => {
-  const aprobado = '2026-12-22T10:00:00Z'
-  const estado = { cuerpo: 'a\nb', editado: null, aprobado }
+  const a = (min: string) => `2026-12-22T10:${min}Z`
+  const base: EstadoDelIssue = {
+    cuerpo: 'a\nb',
+    editado: null,
+    aprobaciones: [a('00:00')],
+    etiquetado: true,
+    avisos: [],
+  }
+  const motivo = (cambios: Partial<EstadoDelIssue>, foto: string | null = null) =>
+    motivoParaNoFiarse({ ...base, ...cambios }, foto)
 
   it('sin ediciones, o con la última antes de aprobar, se publica', () => {
-    expect(motivoParaNoFiarse(estado, 'a\r\nb\r\n')).toBeNull()
-    expect(motivoParaNoFiarse({ ...estado, editado: '2026-12-22T09:59:59Z' }, 'a\nb')).toBeNull()
-    expect(motivoParaNoFiarse(estado, null)).toBeNull()
+    expect(motivo({}, 'a\r\nb\r\n')).toBeNull()
+    expect(motivo({ editado: '2026-12-22T09:59:59Z' }, 'a\nb')).toBeNull()
+    expect(motivo({})).toBeNull()
+    // Vuelta a etiquetar sin tocar el texto, que es lo normal tras la veda.
+    expect(motivo({ aprobaciones: [a('00:00'), a('30:00')] })).toBeNull()
   })
 
   it('editado después, o en el mismo segundo, no: ni con evento ni a mano', () => {
-    for (const editado of ['2026-12-22T10:00:01Z', aprobado])
+    for (const editado of [a('00:01'), a('00:00')])
       for (const foto of ['a\nb', null])
-        expect(motivoParaNoFiarse({ ...estado, editado }, foto)).toMatch(/se editó después/)
+        expect(motivo({ editado }, foto)).toMatchObject({
+          motivo: expect.stringMatching(/se editó después/),
+          cambiado: true,
+        })
+  })
+
+  it('cambiado desde la primera aprobación: avisa, y publica la etiqueta posterior al aviso', () => {
+    // Aprobado a las 10:00, editado a las 10:10 y vuelto a etiquetar a las 10:20.
+    const dos = { editado: a('10:00'), aprobaciones: [a('00:00'), a('20:00')] }
+    expect(motivo(dos, 'a\nb')).toMatchObject({
+      motivo: expect.stringMatching(/desde la primera vez/),
+      cambiado: true,
+    })
+    const tres = {
+      ...dos,
+      aprobaciones: [...dos.aprobaciones, a('30:00')],
+      avisos: [a('20:30')],
+    }
+    expect(motivo(tres, 'a\nb')).toBeNull()
+    expect(motivo(tres)).toBeNull()
+    // Sin aviso, con uno anterior a la edición o con uno que la etiqueta no pudo ver.
+    for (const avisos of [[], [a('05:00')], [a('10:00')], [a('30:00')], ['x']])
+      expect(motivo({ ...tres, avisos }), String(avisos)).toMatchObject({ cambiado: true })
+    // Y otra edición después del aviso vuelve a empezar.
+    expect(motivo({ ...tres, editado: a('25:00') })).toMatchObject({ cambiado: true })
+  })
+
+  it('sin la etiqueta puesta ahora, tampoco', () => {
+    expect(motivo({ etiquetado: false })).toEqual({
+      motivo: 'el issue ya no lleva la etiqueta «publicar»',
+      cambiado: false,
+    })
   })
 
   it('si no se puede saber, tampoco', () => {
-    expect(motivoParaNoFiarse({ ...estado, aprobado: null }, null)).toMatch(/no consta/)
-    expect(motivoParaNoFiarse({ ...estado, aprobado: 'x' }, null)).toMatch(/no consta/)
-    expect(motivoParaNoFiarse({ ...estado, editado: 'x' }, null)).toMatch(/no se ha podido/)
+    expect(motivo({ aprobaciones: [] })?.motivo).toMatch(/no consta/)
+    expect(motivo({ aprobaciones: [a('00:00'), 'x'] })?.motivo).toMatch(/no consta/)
+    expect(motivo({ editado: 'x' })?.motivo).toMatch(/no se ha podido/)
   })
 
   // Editar y volver a etiquetar mientras corre la primera pasada: las fechas
   // cuadran, pero la foto de esta pasada es la de antes.
   it('si la foto del evento no es el texto actual, tampoco', () => {
-    expect(motivoParaNoFiarse(estado, 'otro')).toMatch(/ya no es el que había/)
+    expect(motivo({}, 'otro')?.motivo).toMatch(/ya no es el que había/)
   })
 })
 

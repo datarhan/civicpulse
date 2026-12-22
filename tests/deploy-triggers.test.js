@@ -40,6 +40,8 @@ describe('workflows — todo lo que empuja a main dispara despliegue', () => {
     expect(empujaAMain('        run: git push')).toBe(true)
     expect(empujaAMain('          if git push origin HEAD; then')).toBe(true)
     expect(empujaAMain('          git push origin HEAD:refs/heads/main')).toBe(true)
+    expect(empujaAMain('          bash scripts/empujar-replica.sh')).toBe(true)
+    expect(empujaAMain('          # bash scripts/empujar-replica.sh')).toBe(false)
     expect(empujaAMain('          git push origin "$RAMA"')).toBe(false)
     expect(empujaAMain('          git push -u origin cesel-entrega-2025')).toBe(false)
     // Un `git push` citado dentro de un comentario no es un empujón.

@@ -22,7 +22,15 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { validatePromisesSnapshot, ALLOWED_PARTIES, type Party } from '../src/scraper/promises'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { pararReplicaEnVeda } from './lib/veda'
+import {
+  ArgumentoMalo,
+  diaDeReplica,
+  ejecutar,
+  enlaceDeFuente,
+  pararReplicaEnVeda,
+  renglones,
+  sinSobras,
+} from './lib/ordenes-replica'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -49,12 +57,13 @@ async function main() {
   // Antes de leer nada: una opción que este CLI no conoce no se ignora
   // (src/scraper/opciones-cli.ts).
   rechazarOpcionesDesconocidas('reply', {})
-  const [promiseId, partyRaw, quoteRaw, sourceUrl, sourcePublisher, respondedAtRaw] =
-    process.argv.slice(2)
+  const [promiseId, partyRaw, quoteRaw, url, sourcePublisher, dia, ...sobra] = process.argv.slice(2)
 
   if (!promiseId || !partyRaw || !quoteRaw) usage()
   if (!(ALLOWED_PARTIES as readonly string[]).includes(partyRaw)) {
-    console.error(`[reply] party must be one of: ${ALLOWED_PARTIES.join(', ')} (got "${partyRaw}")`)
+    console.error(
+      `[reply] party must be one of: ${ALLOWED_PARTIES.join(', ')} (got "${renglones(partyRaw)}")`,
+    )
     process.exit(2)
   }
   const party = partyRaw as Party
@@ -63,10 +72,13 @@ async function main() {
     console.error(`[reply] verbatim quote must be ≥20 characters (got ${quote.length})`)
     process.exit(2)
   }
-  const respondedAt =
-    respondedAtRaw && /^\d{4}-\d{2}-\d{2}$/.test(respondedAtRaw)
-      ? respondedAtRaw
-      : new Date().toISOString().slice(0, 10)
+  // Hasta el 23-12-2026, un enlace sin su medio o una fecha mal escrita se
+  // perdían en silencio.
+  sinSobras(sobra)
+  const sourceUrl = enlaceDeFuente(url)
+  const respondedAt = diaDeReplica(dia)
+  if (Boolean(sourceUrl) !== Boolean(sourcePublisher?.trim()))
+    throw new ArgumentoMalo('el enlace y el medio que lo publica van juntos: falta uno de los dos')
 
   pararReplicaEnVeda('reply', PROMISES)
   const raw = await readFile(PROMISES, 'utf8')
@@ -76,7 +88,7 @@ async function main() {
   const items = (snap.items as Array<Record<string, unknown>>) || []
   const target = items.find((p) => p.id === promiseId)
   if (!target) {
-    console.error(`[reply] promise id "${promiseId}" not found`)
+    console.error(`[reply] promise id "${renglones(promiseId)}" not found`)
     process.exit(1)
   }
 
@@ -105,7 +117,4 @@ async function main() {
   console.log(`[reply] applied to "${promiseId}": ${party} replied (${quote.length} chars)`)
 }
 
-main().catch((err) => {
-  console.error('[reply] failed:', err)
-  process.exit(1)
-})
+void ejecutar('reply', main)

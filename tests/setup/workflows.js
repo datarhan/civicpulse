@@ -50,8 +50,12 @@ export const empujonAMain = (args) => {
   return /^(HEAD|main)(:(refs\/heads\/)?main)?$/.test(destino.replace(/["']/g, ''))
 }
 
+/** El empujón que comparten las ingestas de réplicas: va a la rama del workflow, main. */
+export const EMPUJA_REPLICA = /\bscripts\/empujar-replica\.sh\b/
+
 /** ¿Este workflow empuja commits a la rama por defecto? */
-export const empujaAMain = (texto) => empujones(texto).some(empujonAMain)
+export const empujaAMain = (texto) =>
+  empujones(texto).some(empujonAMain) || EMPUJA_REPLICA.test(sinComentarios(texto))
 
 /*
  * ¿Corre un paso los TIPOS o las PRUEBAS del bot?

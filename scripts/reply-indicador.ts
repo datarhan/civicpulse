@@ -30,12 +30,19 @@ import {
 } from '../src/scraper/eficiencia-finding'
 import { falloDeMinisterio, leFaltaElMinisterio } from '../src/scraper/ministerios'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { pararReplicaEnVeda } from './lib/veda'
+import {
+  diaDeReplica,
+  ejecutar,
+  enlaceDeFuente,
+  pararReplicaEnVeda,
+  renglones,
+  sinSobras,
+} from './lib/ordenes-replica'
 
 const PUBLICADOS = resolve('public/data/eficiencia-findings.json')
 
 function fail(msg: string, code = 1): never {
-  process.stderr.write(`[indicador-reply] ${msg}\n`)
+  process.stderr.write(`[indicador-reply] ${renglones(msg)}\n`)
   process.exit(code)
 }
 
@@ -46,7 +53,7 @@ function main(): void {
   const argv = process.argv.slice(2)
   const i = argv.indexOf('--ministerio')
   const ministerio = i < 0 ? undefined : argv.splice(i, 2)[1]
-  const [findingId, from, quote, sourceUrl] = argv
+  const [findingId, from, quote, url, ...sobra] = argv
   if (!findingId || !from || !quote) {
     fail(
       `usage: indicador-reply <findingId> <${RESPONDENTES.join('|')}> "<cita literal ≥20>" [url]\n` +
@@ -65,6 +72,8 @@ function main(): void {
   const fallo = falloDeMinisterio(from, ministerio)
   if (fallo) fail(`--ministerio: ${fallo}`, 2)
   if (quote.trim().length < 20) fail('la cita debe ser literal y de al menos 20 caracteres', 2)
+  sinSobras(sobra)
+  const sourceUrl = enlaceDeFuente(url)
   pararReplicaEnVeda('indicador-reply')
   if (!existsSync(PUBLICADOS)) fail(`falta ${PUBLICADOS}`)
 
@@ -90,7 +99,7 @@ function main(): void {
     ...(ministerio ? { ministerio: ministerio as Ministerio } : {}),
     quote: quote.trim(),
     ...(sourceUrl ? { sourceUrl } : {}),
-    respondedAt: new Date().toISOString().slice(0, 10),
+    respondedAt: diaDeReplica(undefined),
   }
 
   const validado = validateEficienciaFindingsSnapshot(
@@ -102,4 +111,4 @@ function main(): void {
   )
 }
 
-main()
+void ejecutar('indicador-reply', main)

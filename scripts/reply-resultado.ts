@@ -31,13 +31,13 @@ import {
   type ReplicaResultado,
 } from '../src/scraper/resultado-replica'
 import { leerJson } from './lib/snapshot-io'
-import { pararReplicaEnVeda } from './lib/veda'
+import { pararReplicaEnVeda, renglones } from './lib/ordenes-replica'
 
 const REPLICAS = resolve('public/data/resultados-replicas.json')
 const PANEL = resolve('public/data/indicadores.json')
 
 function fail(msg: string, code = 1): never {
-  process.stderr.write(`[resultado-reply] ${msg}\n`)
+  process.stderr.write(`[resultado-reply] ${renglones(msg)}\n`)
   process.exit(code)
 }
 
@@ -96,7 +96,7 @@ function main(): void {
       `  recibida: ${replica.receivedAt}` +
       `${recibida ? '' : ' (hoy; si llegó otro día, repite la orden con --recibida)'}\n` +
       `  fuente: ${replica.sourceUrl ?? 'sin enlace'}\n` +
-      `  «${replica.quote}»\n` +
+      `    «${renglones(replica.quote)}»\n` +
       (sustituida
         ? `  sustituye a la de ${quien(sustituida)} recibida el ${sustituida.receivedAt}\n`
         : ''),

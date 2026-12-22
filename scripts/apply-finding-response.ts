@@ -14,7 +14,14 @@ import { resolve } from 'node:path'
 import { validateFindingsSnapshot } from '../src/scraper/pleno-finding'
 import { SPEAKER_GROUPS, type SpeakerGroup } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { pararReplicaEnVeda } from './lib/veda'
+import {
+  diaDeReplica,
+  ejecutar,
+  enlaceDeFuente,
+  pararReplicaEnVeda,
+  renglones,
+  sinSobras,
+} from './lib/ordenes-replica'
 
 const FINDINGS = resolve('public/data/pleno-findings.json')
 // Imported, not restated. The hand-copied version of this set had drifted:
@@ -33,16 +40,22 @@ function main() {
   // Antes de leer nada: una opción que este CLI no conoce no se ignora
   // (src/scraper/opciones-cli.ts).
   rechazarOpcionesDesconocidas('finding-reply', {})
-  const [findingId, party, quote, maybeUrl, maybeDate] = process.argv.slice(2)
+  const [findingId, party, quote, url, dia, ...sobra] = process.argv.slice(2)
   if (!findingId || !party || !quote) usage()
   if (!ALLOWED_PARTIES.has(party)) {
-    process.stderr.write(`unknown party "${party}" — allowed: ${[...ALLOWED_PARTIES].join(', ')}\n`)
+    process.stderr.write(
+      `unknown party "${renglones(party)}" — allowed: ${[...ALLOWED_PARTIES].join(', ')}\n`,
+    )
     process.exit(2)
   }
   if (quote.trim().length < 20) {
     process.stderr.write('quote must be ≥20 chars verbatim\n')
     process.exit(2)
   }
+  // Hasta el 23-12-2026, un enlace o una fecha mal escritos se perdían en silencio.
+  sinSobras(sobra)
+  const sourceUrl = enlaceDeFuente(url)
+  const respondedAt = diaDeReplica(dia)
   pararReplicaEnVeda('finding-reply')
   if (!existsSync(FINDINGS)) {
     process.stderr.write(`${FINDINGS} not found\n`)
@@ -52,18 +65,9 @@ function main() {
   const snapshot = validateFindingsSnapshot(readFileSync(FINDINGS, 'utf8'))
   const idx = snapshot.items.findIndex((f) => f.id === findingId)
   if (idx < 0) {
-    process.stderr.write(`finding ${findingId} not found\n`)
+    process.stderr.write(`finding ${renglones(findingId)} not found\n`)
     process.exit(1)
   }
-
-  const respondedAt =
-    maybeDate && /^\d{4}-\d{2}-\d{2}$/.test(maybeDate)
-      ? maybeDate
-      : new Date().toISOString().slice(0, 10)
-  const sourceUrl =
-    maybeUrl && maybeUrl.trim().length > 0 && /^https?:\/\//.test(maybeUrl)
-      ? maybeUrl.trim()
-      : undefined
 
   snapshot.items[idx] = {
     ...snapshot.items[idx],
@@ -84,4 +88,4 @@ function main() {
   )
 }
 
-main()
+void ejecutar('finding-reply', main)

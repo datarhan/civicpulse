@@ -21,7 +21,13 @@ import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { validarCompetencias, type Replica } from '../src/scraper/competencias'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { pararReplicaEnVeda } from './lib/veda'
+import {
+  diaDeReplica,
+  ejecutar,
+  enlaceDeFuente,
+  pararReplicaEnVeda,
+  renglones,
+} from './lib/ordenes-replica'
 
 const MAPA = resolve('public/data/competencias.json')
 
@@ -39,7 +45,7 @@ function main(): void {
   const oficial = arg('oficial')
   const fecha = arg('fecha')
   const rutaTexto = arg('texto')
-  const url = arg('url')
+  const url = enlaceDeFuente(arg('url'))
 
   if (!oficial || !fecha || !rutaTexto) {
     process.stderr.write(
@@ -52,19 +58,21 @@ function main(): void {
     process.exit(1)
   }
 
+  const recibidaEl = diaDeReplica(fecha)
+
   pararReplicaEnVeda('competencia-reply')
   const snapshot = validarCompetencias(JSON.parse(readFileSync(MAPA, 'utf8')))
   const conocido = snapshot.asignaciones.some((a) => a.oficial === oficial)
   if (!conocido) {
     process.stderr.write(
-      `[competencia-reply] «${oficial}» no aparece en ninguna asignación: no hay nada que replicar\n`,
+      `[competencia-reply] «${renglones(oficial)}» no aparece en ninguna asignación: no hay nada que replicar\n`,
     )
     process.exit(1)
   }
 
   const replica: Replica = {
     oficial,
-    recibidaEl: fecha,
+    recibidaEl,
     texto: readFileSync(rutaTexto, 'utf8').trim(),
     ...(url ? { url } : {}),
   }
@@ -76,4 +84,4 @@ function main(): void {
   )
 }
 
-main()
+void ejecutar('competencia-reply', main)

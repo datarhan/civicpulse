@@ -4,6 +4,8 @@
  *   npm run journalist-reply -- <reportId> <FROM> "<verbatim ≥20 chars>" [sourceUrl] [YYYY-MM-DD]
  *                               [--nombre "<quién firma>"]
  *
+ * Con fecha y sin enlace, el enlace va vacío: "" 2026-05-23.
+ *
  * FROM es un valor de RESPONSE_BLOCS (src/scraper/journalist/types.ts):
  *
  *   - un grupo municipal (PSOE, PP, VOX, Compromís, Ciudadanos, EU-Podem);
@@ -23,7 +25,14 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { rewriteJsonIfPresent, writeSnapshot } from './lib/snapshot-io'
-import { pararReplicaEnVeda } from './lib/veda'
+import {
+  diaDeReplica,
+  ejecutar,
+  enlaceDeFuente,
+  pararReplicaEnVeda,
+  renglones,
+  sinSobras,
+} from './lib/ordenes-replica'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import {
@@ -75,14 +84,12 @@ export function parseArgs(argv: string[]): Opts {
     else args.push(a)
   }
   if (args.length < 3) usage()
-  const [reportId, from, quote, ...rest] = args
-  let sourceUrl: string | undefined
-  let respondedAt = new Date().toISOString().slice(0, 10)
-  for (const r of rest) {
-    if (/^https?:\/\//.test(r)) sourceUrl = r
-    else if (/^\d{4}-\d{2}-\d{2}$/.test(r)) respondedAt = r
-    else throw new Error(`cannot interpret extra arg "${r}" (expected URL or YYYY-MM-DD)`)
-  }
+  // Cada uno en su sitio. Se aceptaban en cualquier orden, y una fecha escrita en
+  // el campo del enlace cambiaba el día de la réplica.
+  const [reportId, from, quote, url, dia, ...sobra] = args
+  sinSobras(sobra)
+  const sourceUrl = enlaceDeFuente(url)
+  const respondedAt = diaDeReplica(dia)
   if (!ALLOWED_FROM.includes(from)) {
     throw new Error(`FROM must be one of ${ALLOWED_FROM.join('|')}`)
   }
@@ -111,7 +118,7 @@ function main(): void {
   try {
     opts = parseArgs(process.argv.slice(2))
   } catch (err) {
-    process.stderr.write(`[journalist-reply] ${(err as Error).message}\n`)
+    process.stderr.write(`[journalist-reply] ${renglones((err as Error).message)}\n`)
     process.exit(2)
   }
   pararReplicaEnVeda('journalist-reply')
@@ -147,4 +154,5 @@ function main(): void {
 // `pathToFileURL` y no con `file://${argv[1]}`: una ruta con espacios o acentos
 // se codifica, y una guarda que no casara dejaría el workflow sin escribir nada
 // y cerrando el issue con «Réplica publicada».
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  void ejecutar('journalist-reply', main)

@@ -1,6 +1,6 @@
 name: Derecho de réplica — hallazgo editorial
 description: Formaliza la respuesta oficial de un partido o grupo municipal a un hallazgo publicado en /hallazgos.
-title: "[derecho-replica] <finding-id> · <partido>"
+title: '[derecho-replica] <finding-id> · <partido>'
 labels: [derecho-replica, hallazgo]
 body:
   - type: markdown
@@ -8,7 +8,9 @@ body:
       value: |
         Si tu grupo municipal ha sido citado en un hallazgo editorial de CivicPulse y quieres publicar una respuesta oficial, este es el canal. Cada respuesta aprobada se inserta íntegra y verbatim en `public/data/pleno-findings.json` y se muestra en la ficha del hallazgo como *"Réplica del grupo X"*.
 
-        Plazo de revisión: 24 h hábiles. Resolución: 72 h. Historial público en git.
+        Plazo de revisión: 24 h hábiles. Resolución: 72 h, salvo en periodo electoral. Historial público en git.
+
+        La réplica se publica **en texto corriente**: sin tablas, sin HTML y sin enlaces con formato (escribe la dirección tal cual). Si la copias de un PDF, pega el texto, no la maqueta. Durante el periodo electoral (LOREG art. 50) no publicamos ninguna: guardamos la tuya y se publica cuando termine.
 
         Antes de publicarla comprobamos que la réplica viene de quien dice venir —el grupo, el cargo o la institución—; si hace falta, escribimos a su correo institucional para confirmarlo. Se publica cuando un mantenedor la aprueba, no al enviar este formulario. ¿Prefieres no usar GitHub? Escribe a civicpulse_es@proton.me y la tramitamos igual.
 
@@ -42,7 +44,7 @@ body:
     attributes:
       label: Portavoz o firmante (opcional)
       description: Nombre y cargo de la persona que firma la réplica. No se publica; se usa sólo para la verificación interna del origen.
-      placeholder: "ej. Portavoz del Grupo PP en el pleno"
+      placeholder: 'ej. Portavoz del Grupo PP en el pleno'
 
   - type: textarea
     id: quote
@@ -62,7 +64,7 @@ body:
     attributes:
       label: URL de la fuente (opcional)
       description: Nota de prensa oficial, acta, o cualquier documento público que soporte la réplica. El enlace se publica junto al texto para que la ciudadanía pueda contrastar.
-      placeholder: "https://www.ribarroja.es/noticias/nota-replica-X"
+      placeholder: 'https://www.ribarroja.es/noticias/nota-replica-X'
 
   - type: markdown
     attributes:

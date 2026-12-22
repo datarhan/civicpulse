@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
+  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
@@ -17,6 +18,7 @@ import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-findi
 import { RESPONSE_BLOCS } from '../src/scraper/journalist'
 import { SPEAKER_GROUPS } from '../src/scraper/pleno-votes'
 import { validarReplicas } from '../src/scraper/resultado-replica'
+import { MARCA_CAMBIO } from '../scripts/lib/ingesta-replica'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 import { leer } from './setup/workflows.js'
 
@@ -133,6 +135,9 @@ function ingesta(
     ahora = foto,
     editado = null,
     aprobado = APROBADO,
+    otraVez = [],
+    etiquetado = Boolean(aprobado),
+    comentados = [],
     evento = true,
     api = null,
     frozenUntil = null,
@@ -156,10 +161,18 @@ function ingesta(
     body: ahora,
     createdAt: '2026-11-30T23:30:00Z',
     lastEditedAt: editado,
+    labels: {
+      nodes: ['derecho-replica', ...(etiquetado ? ['publicar'] : [])].map((name) => ({ name })),
+    },
+    comments: { nodes: comentados },
     timelineItems: {
+      pageInfo: { hasNextPage: false },
       nodes: [
         { createdAt: '2026-12-01T00:00:00Z', label: { name: 'derecho-replica' } },
-        ...(aprobado ? [{ createdAt: aprobado, label: { name: 'publicar' } }] : []),
+        ...[...(aprobado ? [aprobado] : []), ...otraVez].map((createdAt) => ({
+          createdAt,
+          label: { name: 'publicar' },
+        })),
       ],
     },
   }
@@ -248,7 +261,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         expect(r.publicado).not.toContain('_No response_')
         for (const v of Object.values(FLUJOS[wf].valores))
           if (v !== 'no aplica') expect(r.comentarios).toContain(v)
-        expect(r.comentarios).toContain('lo que se manda publicar')
+        expect(r.comentarios).toContain('lo que se intenta publicar')
         expect(r.comentarios).toContain(CITA)
       }
     },
@@ -264,6 +277,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
       /se editó/,
     ],
     ['editado y vuelto a aprobar a la vez', { ahora: cambiado }, /ya no es el que había/],
+    ['a mano y sin la etiqueta puesta', { evento: false, etiquetado: false }, /ya no lleva/],
     ['a mano y sin aprobar', { evento: false, aprobado: null }, /no consta/],
     ['sin poder preguntar a la API', { api: '{"data":null}' }, /no se ha podido comprobar/],
     [
@@ -278,7 +292,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
       expect(r.leido.codigo).toBe(1)
       expect(r.comentarios).toMatch(motivo)
       expect(r.comentarios).toContain('volver a ponerla')
-      expect(r.comentarios).not.toContain('lo que se manda publicar')
+      expect(r.comentarios).not.toContain('lo que se intenta publicar')
       expect(r.campos).toEqual({})
       expect(r.intacto).toBe(true)
     },
@@ -298,9 +312,38 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         expect(r.leido.codigo).toBe(1)
         expect(r.comentarios).toMatch(motivo)
         expect(r.comentarios).toContain('texto corriente')
-        expect(r.comentarios).not.toContain('lo que se manda publicar')
+        expect(r.comentarios).toMatch(/Es la línea \d+ del issue:\n\n```text\n/)
+        expect(r.comentarios).not.toContain('lo que se intenta publicar')
         expect(r.intacto).toBe(true)
       }
+    },
+    T,
+  )
+
+  it(
+    'editado entre dos aprobaciones: avisa una vez, y la siguiente etiqueta publica',
+    () => {
+      const editado = '2026-12-05T11:00:00Z'
+      const segunda = '2026-12-05T12:00:00Z'
+      const una = ingesta(wf, cuerpo(wf), { editado, otraVez: [segunda] })
+      expect(una.leido.codigo).toBe(1)
+      expect(una.comentarios).toContain('ha cambiado desde la primera vez que se aprobó')
+      expect(una.comentarios.trimEnd().endsWith(MARCA_CAMBIO)).toBe(true)
+      expect(una.comentarios).not.toContain(CITA)
+      expect(una.intacto).toBe(true)
+
+      const aviso = { createdAt: '2026-12-05T12:00:40Z', body: una.comentarios }
+      const otraVez = [segunda, '2026-12-05T13:00:00Z']
+      const con = (c) => ingesta(wf, cuerpo(wf), { editado, otraVez, comentados: [c] })
+      const dos = con({ ...aviso, viewerDidAuthor: true })
+      bien(dos)
+      expect(dos.publicado).toContain(CITA)
+      // El aviso imitado por otro, o la marca citada dentro de otro comentario, no.
+      for (const falso of [
+        { ...aviso, viewerDidAuthor: false },
+        { ...aviso, viewerDidAuthor: true, body: `${MARCA_CAMBIO}\n\nVuelve a enviarlo.` },
+      ])
+        expect(con(falso).intacto).toBe(true)
     },
     T,
   )
@@ -312,6 +355,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
       expect(r.aplicar.codigo).not.toBe(0)
       expect(r.comentarios).toContain('periodo electoral')
       expect(r.comentarios).not.toContain(':x:')
+      expect(r.comentarios).toContain('leer otra vez la réplica entera')
       expect(r.intacto).toBe(true)
     },
     T,
@@ -328,7 +372,7 @@ describe('la réplica a un resultado', () => {
       const quote = [
         'Primer párrafo de la respuesta, con «comillas», "dobles" y \'simples\'.',
         '',
-        '### Antecedentes',
+        'Antecedentes:',
         '',
         '  Una línea   sangrada; $(touch colado) `touch colado` && exit 1',
         'EOFQUOTE',
@@ -402,6 +446,8 @@ describe('la réplica a un resultado', () => {
       git('remote', 'add', 'origin', remoto)
       git('-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-q', '--allow-empty', '-m', 'x')
       git('push', '-q', '-u', 'origin', 'main')
+      mkdirSync(join(r.d, 'scripts'))
+      copyFileSync('scripts/empujar-replica.sh', join(r.d, 'scripts/empujar-replica.sh'))
       execFileSync('bash', ['-c', paso(WF, 'Commit').run], { cwd: r.d, env, stdio: 'pipe' })
       const subidos = git('--git-dir', remoto, 'show', '--name-only', '--format=%s', 'main')
       expect(subidos).toContain('from #7')

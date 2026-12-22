@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { ficheros, leer, sinComentarios, empujaAMain } from './setup/workflows.js'
+import { load } from 'js-yaml'
+import { EMPUJA_REPLICA, ficheros, leer, sinComentarios, empujaAMain } from './setup/workflows.js'
 
 /**
  * Una réplica —o un voto de pleno— no se publica sin que un mantenedor lo
@@ -92,7 +93,7 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     const mal = todas
       .filter((w) => {
         const permiso = w.texto.search(/collaborators\/[^\n]*\/permission/)
-        const empujon = w.texto.search(/\bgit push\b/)
+        const empujon = w.texto.search(/\bgit push\b|empujar-replica\.sh/)
         return permiso < 0 || permiso > empujon
       })
       .map((w) => w.fichero)
@@ -176,6 +177,76 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       expect(Math.min(...orden)).toBeGreaterThan(0)
       expect(orden).toEqual([...orden].sort((a, b) => a - b))
     })
+  })
+
+  it('ninguna réplica interpola nada del issue ni de `inputs` en su guion', () => {
+    const replicas = todas.filter((w) => /ingesta:replica/.test(w.texto))
+    expect(replicas.length).toBeGreaterThanOrEqual(5)
+    for (const { fichero } of replicas)
+      for (const { run } of load(leer(fichero)).jobs.ingest.steps.filter((s) => s.run))
+        expect(run, fichero).not.toMatch(/\$\{\{/)
+  })
+
+  it('las réplicas van de una en una, en una fila que no es de nadie más', () => {
+    const grupo = (doc) => [doc.concurrency, ...Object.values(doc.jobs).map((j) => j.concurrency)]
+    const deReplicas = todas.filter((w) => /ingesta:replica/.test(w.texto)).map((w) => w.fichero)
+    for (const f of deReplicas) {
+      const doc = load(leer(f))
+      // En el trabajo: arriba, las pasadas que el `if` salta cancelarían la que espera.
+      expect(doc.concurrency, f).toBeUndefined()
+      expect(doc.jobs.ingest.concurrency, f).toEqual({
+        group: 'ingesta-replicas',
+        'cancel-in-progress': false,
+      })
+      expect(sinComentarios(leer(f)), f).toMatch(EMPUJA_REPLICA)
+    }
+    const ajenos = ficheros()
+      .filter((f) => !deReplicas.includes(f))
+      .flatMap((f) => grupo(load(leer(f))).filter(Boolean))
+      .map((c) => c.group ?? c)
+    expect(ajenos).toContain('scrape')
+    expect(ajenos).not.toContain('ingesta-replicas')
+  })
+
+  it('lo que imprime la orden no puede dar órdenes a Actions', () => {
+    for (const { fichero, texto } of todas.filter((w) => /ingesta:replica/.test(w.texto))) {
+      const [calla, orden, habla] = [
+        'echo "::stop-commands::${MARCA}"',
+        texto.match(/npm run \S*reply --/)[0],
+        'echo "::${MARCA}::"',
+      ].map((x) => texto.indexOf(x))
+      expect(calla, fichero).toBeGreaterThan(0)
+      expect(orden, fichero).toBeGreaterThan(calla)
+      expect(habla, fichero).toBeGreaterThan(orden)
+      expect(texto, fichero).toContain('randomUUID()')
+    }
+  })
+
+  it('una negativa dice que no se ha publicado y pide leer otra vez', () => {
+    for (const { fichero, texto } of todas.filter((w) => /ingesta:replica/.test(w.texto))) {
+      const negativas = [...texto.matchAll(/--body "([^"]*)"/g)]
+        .map((m) => m[1])
+        .filter((c) => !c.startsWith(':white_check_mark:'))
+      expect(negativas, fichero).toHaveLength(2)
+      for (const c of negativas) {
+        expect(c, fichero).toContain('No se ha publicado')
+        expect(c, fichero).toContain('leer otra vez la réplica entera')
+      }
+    }
+  })
+
+  it('cada formulario de réplica dice cómo se publica y qué pasa en periodo electoral', () => {
+    const deReplica = plantillas().filter((p) => p.etiquetas.includes('derecho-replica'))
+    expect(deReplica.length).toBeGreaterThanOrEqual(7)
+    for (const { fichero } of deReplica) {
+      const [intro] = load(readFileSync(join(PLANTILLAS, fichero), 'utf8')).body
+      expect(intro.type, fichero).toBe('markdown')
+      expect(intro.attributes.value, fichero).toContain('en texto corriente')
+      expect(intro.attributes.value, fichero).toContain('se publica cuando termine')
+      // Ningún plazo se promete sin la excepción.
+      for (const [frase] of intro.attributes.value.matchAll(/(72 h|7 días naturales)[^.]*\./g))
+        expect(frase, fichero).toContain('salvo en periodo electoral')
+    }
   })
 
   it('ningún paso interpola el issue dentro de su guion', () => {
