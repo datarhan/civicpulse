@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:16:42.831Z",
+  "generatedAt": "2026-12-22T12:02:11.158Z",
   "feeds": [
     {
       "url": "https://www.ribarroja.es/es/noticias/rss.xml",
@@ -17,53 +17,111 @@
       "url": "https://news.google.com/rss/search?q=%22Riba-roja%20de%20T%C3%BAria%22&hl=es&gl=ES&ceid=ES:es",
       "platform": "Google News RSS",
       "ok": true,
-      "items": 93
+      "items": 94
     }
   ],
   "stats": {
-    "total": 150,
+    "total": 151,
     "sources": 35,
-    "latestDate": "2026-12-21T10:35:08.000Z",
+    "latestDate": "2026-12-22T10:39:19.000Z",
     "carriedForward": 0
   },
   "sources": [
-    "7TeleValencia",
     "ABC",
+    "Actualidad Valencia",
     "Ayuntamiento de Cheste",
     "Ayuntamiento de Riba-roja de Túria",
     "Cadena SER",
+    "Castelló Extra",
     "Comunica GVA",
     "Confidencial Digital",
     "Cuestiones Laborales",
+    "Diario Sur",
     "Diario de Sevilla",
     "EL PAÍS",
     "El Español",
     "El Periódico de Aquí",
+    "Europa Press",
     "Fotocasa",
     "Interempresas Media",
     "La Razón",
     "La Vanguardia",
     "LaSexta",
     "Las Provincias",
-    "Leonoticias",
     "Levante-EMV",
     "Mundo Deportivo",
     "Periòdic del Camp de Túria",
-    "RETEMA",
     "Radiobanda",
     "Turisme Comunitat Valenciana",
-    "Umivale Activa",
     "Universitat de València",
+    "Valencia News",
     "Valencia Plaza",
     "Valenciabonita",
     "València Extra",
     "boletinbien.com",
     "elDiario.es",
     "elperiodic.com",
-    "https://boletinbien.com/",
-    "rfet.es"
+    "https://boletinbien.com/"
   ],
   "items": [
+    {
+      "id": "cam8nk",
+      "title": "El Consell aprova 7,5 milions per a les obres del col·legi Cervantes de Riba-roja",
+      "link": "https://www.infoturia.com/riba-roja-de-turia/88184-el-consell-aprova-75-milions-per-a-les-obres-del-collegi-cervantes-de-riba-roja.html",
+      "source": "Periòdic del Camp de Túria",
+      "sourceHost": "infoturia.com",
+      "date": "2026-12-22T10:39:19.000Z",
+      "fingerprint": "fml190"
+    },
+    {
+      "id": "aw53vg",
+      "title": "Bon Nadal i Feliç Any Nou 2027",
+      "link": "https://www.ribarroja.es/es/noticia/bon-nadal-i-feli%C3%A7-any-nou-2027",
+      "source": "Ayuntamiento de Riba-roja de Túria",
+      "sourceHost": "ribarroja.es",
+      "date": "2026-12-22T10:20:09.000Z",
+      "fingerprint": "1dgne6l",
+      "official": true,
+      "section": null
+    },
+    {
+      "id": "1h50qxk",
+      "title": "La Generalitat destina más de 27 millones a renovar cuatro colegios en Torrevieja, Riba-roja, El Pinós y San Fulgencio",
+      "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOY0VzZUZweElHcmFnczlZY250RkpUT3QxaS1IT1lrSGxoTUV0QUdiaUFuekdQVFNXRGMyVDJnLUctVEtMNFFYUnNTYUcxbThPSlUzdlI4LUNwWFF3X3FlcXdNdmNxYmZfOFhEZHJRbGpUQ2x5VEE1R1NyZVlFVFdYQ1pQekpRZTk1VEVXbXZIRFRfcEZMUnVsTy15dEQ4MzVZZFBCcHZfRVBaY2xWcnoxOU5rNDVDaUNZNFhCZ01lVnRFTUVSOHh5aUN2ak4xdTh1aG5aWkRIeHh5dG95RjZfM0pHWnRNTkwtUDUwaUgwdWFUenhpWWpxdzU4dk9JeEI4UlhNUQ?oc=5",
+      "source": "València Extra",
+      "sourceHost": "valenciaextra.com",
+      "date": "2026-12-22T09:46:45.000Z",
+      "fingerprint": "3vujl0"
+    },
+    {
+      "id": "f9wzxg",
+      "title": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
+      "link": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
+      "source": "Periòdic del Camp de Túria",
+      "sourceHost": "infoturia.com",
+      "date": "2026-12-21T17:54:30.000Z",
+      "fingerprint": "1422daw"
+    },
+    {
+      "id": "sw7lzz",
+      "title": "Resultados Elecciones Generales 2026 en Riba-roja de Túria",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGNCQ1htMncyamNoTG1zOWJGQVJ2ZjVlSF85TlpkWDlwZVVuUXNCMVZzaWRDc2JXWEtfM01KRWE2SExaZkxjbG1qcGcxUGhqMjZUTUgzdHRFSEFGbXpYZEczSnVQenVMQWxOQnFlQWZ6RmtYTXpKSnJ6em1UQ2pwOXhaWnhqTDRIaVF0dDhWX0FpcXkyajRxSWlrLTRRQzdaMHQ3cnBpdVk3QXExc1Uw?oc=5",
+      "source": "Diario Sur",
+      "sourceHost": "diariosur.es",
+      "date": "2026-12-21T15:07:31.000Z",
+      "fingerprint": "yrm130"
+    },
+    {
+      "id": "1z0oasg",
+      "title": "Riba-roja de Túria adjudica los 140.000 euros previstos en subvenciones y ayudas económicas destinados a los clubes y entidades deportivas por su labor en la temporada 2025-2026",
+      "link": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
+      "source": "Ayuntamiento de Riba-roja de Túria",
+      "sourceHost": "ribarroja.es",
+      "date": "2026-12-21T12:26:53.000Z",
+      "fingerprint": "10phhww",
+      "official": true,
+      "section": "Esports"
+    },
     {
       "id": "v8yf5q",
       "title": "Riba-roja de Túria ajusta su plantilla municipal para 2026",
@@ -110,15 +168,6 @@
       "sourceHost": "elpais.com",
       "date": "2026-12-18T04:35:42.000Z",
       "fingerprint": "1trhig7"
-    },
-    {
-      "id": "7vbbng",
-      "title": "Resultados Elecciones Generales 2026 en Riba-roja de Túria | 29N",
-      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY1ItNjVDcTFudmNpbk4wWjE5ZmJlSzAzZjJtNGtNT2Y2d1A5YWdnLXNhakQzSTlFRmtMMVdVa1h0RzJhYnlDT2VmZjNfRWRtaF9RMkZVWDN2bkt1aTRpVU9TSzhVT2R0RUZwaFdjNUYwTUppdzVPcDBsenkyLUVoYkRfTi1XaUFxUkNKNmtmdFNyOTdzNS1wSEh6dHZVMVFsNFgyekxtOWNnZ0xfZHNrRTN6dw?oc=5",
-      "source": "Leonoticias",
-      "sourceHost": "leonoticias.com",
-      "date": "2026-12-18T03:45:11.000Z",
-      "fingerprint": "yrm130"
     },
     {
       "id": "sux48w",
@@ -179,15 +228,6 @@
       "fingerprint": "xwbfe8",
       "official": true,
       "section": "Foment economic i Comerc"
-    },
-    {
-      "id": "1b62u8k",
-      "title": "Ayudas de urgencia en Riba-roja de Túria para 2027",
-      "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMjE4VjlFRjlhWktFSXNSeW1zeE1fYmJaQ3NFM0dLb2Q5bTBtMVJHZmNmZzJvLVhKZGczUjhhSkI0QWFWT3VrSWl2SHplZ2l0ZGdHZTV2cTlETFFINXpQRmNNM0xBamZoWm9fLUtwRm9NSHVMdlBzRkRVNGhOZ3VJcA?oc=5",
-      "source": "boletinbien.com",
-      "sourceHost": "boletinbien.com",
-      "date": "2026-12-16T10:35:28.000Z",
-      "fingerprint": "1pozuhk"
     },
     {
       "id": "lzxb43",
@@ -366,6 +406,24 @@
       "section": "Esports"
     },
     {
+      "id": "w2pys7",
+      "title": "La Generalitat ha iniciado el proceso para construir unas 40 viviendas protegidas en Riba-roja de Túria",
+      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNVE5teG9HYnlYbm45ZUlmY3VSMVZhbElvOGtPTmxNMWxpNkVTSEpNT1JtdEZxSWswOEVfZ0Q3ZnlFUEpLdHlLTGVsc1ZncG4tMk40cVV6eEUxd1QxVnh3NUZ4RU0zZTlWZzZuSExrWlNrM3lTZmZHQ2dQTkplTkN2NVhJb3QxanJQbWZud2VnZ0hzZXh3UFBDSFROV2t1NGJ2LW9iMUh6bEVFQU9ZWkZaOV94WEZ0R0I5ZVhsZzRkWWQ0Sm5mbUEtTm5JandrUDM0OWZNUTZ0ZGtWYTlXVkNMOTB0TTlWTjZtdGFpdjdB?oc=5",
+      "source": "Castelló Extra",
+      "sourceHost": "castelloextra.com",
+      "date": "2026-12-09T13:30:04.000Z",
+      "fingerprint": "1b8filc"
+    },
+    {
+      "id": "13sy0tc",
+      "title": "Riba-roja tendrá 40 viviendas de alquiler asequible",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSlFyN0Q1X3RoTjRMZzN4SVRYSkhfQnMwYlk5ckxWNnRsY2I4U2FnNzJFbFBHbUJocTRRdThHS1FpUUlId1B0dmZhU184UHI3eUIwaDBYSjJFaDEzM2VyU3ZJMnZHN3Qxcl8xclptZWJKSFlkNlVKa2xsb3VQN0tkcTlkbw?oc=5",
+      "source": "Valencia News",
+      "sourceHost": "valencianews.es",
+      "date": "2026-12-09T13:21:02.000Z",
+      "fingerprint": "1tb1wgo"
+    },
+    {
       "id": "5c38v8",
       "title": "Acta de corrección de errores del acta provisional de baremación del alumnado-trabajador del programa Talent Jove Ribactiva (FOTAV/2026/17/46)",
       "link": "https://www.ribarroja.es/es/noticia/acta-de-correcci%C3%B3n-de-errores-del-acta-provisional-de-baremaci%C3%B3n-del-alumnado-trabajador-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
@@ -384,6 +442,15 @@
       "sourceHost": "levante-emv.com",
       "date": "2026-12-09T08:00:00.000Z",
       "fingerprint": "1n0h4zc"
+    },
+    {
+      "id": "1i2brt2",
+      "title": "Alquileres de 300 a 500 euros en Riba-roja: así será la nueva promoción de 40 viviendas",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
+      "source": "Levante-EMV",
+      "sourceHost": "levante-emv.com",
+      "date": "2026-12-09T08:00:00.000Z",
+      "fingerprint": "1ht0a1g"
     },
     {
       "id": "lt87mc",
@@ -422,6 +489,15 @@
       "fingerprint": "1kibbin",
       "official": true,
       "section": "Secretaria"
+    },
+    {
+      "id": "llcrey",
+      "title": "Vuelve la pista de hielo a Riba-roja por Navidad: fechas, horarios y planes para disfrutar en familia",
+      "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxObTh2Q0dtUlFscjc2N3d2b2hHUEFsY1VpUlZFM3FKMUtmckY0TmltY3VNVWp6NTNBSDlGZG9kMlBVNllUa2NmT09hZzNyd3NJYVFnMlR5VlhiYTAxZFJ4YW9TWW1fbkZwejBZaDdQUldfbzNaTHNCOUFfb2F4bHpIOG5xUzVLTXJaM045OURuZmdZcm1yN29SUWJrVXZIVFF1Y3ZiU2ZKNVNDb3FhTGZ0dUlUVGxxVUpZeGFtN3JGTU9ZV1VLemRKc3VmU3ZIdw?oc=5",
+      "source": "El Periódico de Aquí",
+      "sourceHost": "elperiodicodeaqui.com",
+      "date": "2026-12-05T07:00:00.000Z",
+      "fingerprint": "3vyxve"
     },
     {
       "id": "69r5xk",
@@ -493,13 +569,13 @@
       "fingerprint": "15my8hc"
     },
     {
-      "id": "1gb260w",
-      "title": "Dos personas quedan atrapadas tras el choque de dos camiones en Riba-roja de Túria",
-      "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdVdBUTFoWXZBN04zTzEtdFZnaUF2TkhIanl5b3E3VkJMbzMyU09Ia0E4V1dselhfZGt5d2NHam1SR1RTVlhfSHNIYllZOHVpMzV6VGotaVZ6R0ZaWFVzRnJYdUhrVmxVOG1EOXM2a202bEJNNDRpVGxkUFpKWDZnSXRfc1ZtRTlrdExmYVlubUdUVFFDaEpfemgwVWViTkhaTFM0TE5veHJOYUd5a3fSAbMBQVVfeXFMT1RqMEd1VlVIVzBRVVJzOGNkakZtbkFQeFhWUGczZW9wR2FwUlp5dmJVT2hvaEdkd0pLMkxnbE5WeWdtWENtZGMzRnRNYnk1WWFPWXhUWmloTDdhbWR4VkxUY0gtMlJVbTVTTGZqMlFLSmE2QW5icE5VeEhPRTNQb3l2X2NQV2NSNWQ2bFRidzNBSU1sM2FZb1g0MFpmTmVnWFY4MTBnSmVRSjRaclczNTAxUDQ?oc=5",
-      "source": "7TeleValencia",
-      "sourceHost": "7televalencia.com",
+      "id": "1gng1qi",
+      "title": "Bomberos excarcelan a dos ocupantes de una furgoneta tras un accidente de tráfico en la A-3 a su paso por Riba-roja",
+      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNRlpfejdIZUI2U0hkUGVvZUR1bU50N0J5czdxYUpvbmloWnExNHc1djRGcWxDVm5hMC02dnlDUnBQX0lEQldvdnZ1d0I1emdqdkxrNXZIdm9QSUdSZmJtejkwZ1djU0YwbjRDLTBLWTNMNUl3enJHcjZ0eEsyYnB6dUw0dVJOTXl4d21NbldCWnl4MGhpRTBKdHNNZm9MeFdFTjJPV0Zwa1dqdmJiZVMzTEhPWlpMZTB2WC1yVU9nTFNoQ1JYeUd4WHh1dE92d2FpdXFVYjN4SnNRQ0hLOEVwaG0xZ29JWmM?oc=5",
+      "source": "Europa Press",
+      "sourceHost": "europapress.es",
       "date": "2026-12-04T08:00:00.000Z",
-      "fingerprint": "1i21my"
+      "fingerprint": "bxtbwo"
     },
     {
       "id": "9m3zqf",
@@ -522,6 +598,24 @@
       "section": "Foment economic i Comerc"
     },
     {
+      "id": "jvnd4w",
+      "title": "Los bomberos controlan un vertido de gasóleo en el polígono l'Oliveral de Riba-roja",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPbmFRdDhaNzNKRzJ3V3RNeE5obExrYVJ1bnF0OC1ZTmpER0lwNGRBbjh1S280OWZXcVU1dnhxNEwzazQtc0dyNkVHQlpCSTRQcnc1djhLeDhVLUxIUXZjazlKYzBSMklJZTRQbmNlNEh3c3RMS1Q3ZzZCam1DSGtXUzh6cDRlR0lrdFQ5MFhwbjFqamp3cWJpVkU1dTFoZzhFZVJhb2VoQ3EtTGZjakJBRmJmNVh4VEo0ZmN5SXJOONIBxAFBVV95cUxQdnRfNU1JZnRhTUtXOVBiOThKRXNkaE1ESk5lb0EtMTlHcm5hdnFBT0xYWnZIelE3Vnk0dHVDZWxjN3JTblhIbzRudWktZkVSY2lFbzZsNGJxc1UxWUZIczFIa2dxYTNsNGI2V19PRzdXdzdFSE9Ga0RwZ19TNjVaa3VndFBLTk5idG1IUTNjcXNSQ1dIbE9ldXpwYWpYeHM0YmJkdVJ5VzZ2ZXpWNWhCSUV1aTgwWUEzcEJEenVROUtxcXR4?oc=5",
+      "source": "Las Provincias",
+      "sourceHost": "lasprovincias.es",
+      "date": "2026-12-03T08:00:00.000Z",
+      "fingerprint": "lht9p0"
+    },
+    {
+      "id": "1use8yw",
+      "title": "Vuelve el patinaje sobre hielo a Riba-roja para dinamizar el comercio y el ocio esta Navidad",
+      "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYnVUX0Q1eWM5RUpzVHhjOFN1bXQtM2JFcWRBRFlaam5oWl9qOW5OUWItZnFYZmFxZkhDWndVQjduRjNmMkI3R3V3MEpXRHFhU2Z1dDFocXQxN19iQnkyVW8wZ1BfcHE5Ml9HSndidm12Q0I1cWd1N1ZQWkt4dElJODRpRENuNmRvTURKNlFUM21JaDNsMXhRb05nOW9ScE16ZFdrZ2JDOVJmTmNFdWwwU1VXeUJzUV9aY3hTZ3I0WXlxSGVtdnhCY0RDX0xmbkxRT1pxVGoxSjlHaUhuVzdJMldmNm8?oc=5",
+      "source": "Valencia Plaza",
+      "sourceHost": "valenciaplaza.com",
+      "date": "2026-12-02T12:39:25.000Z",
+      "fingerprint": "9bywe0"
+    },
+    {
       "id": "183jh20",
       "title": "Llega el patinaje sobre hielo a Riba-roja para dinamizar el comercio y el ocio esta Navidad",
       "link": "https://www.ribarroja.es/es/noticia/llega-el-patinaje-sobre-hielo-a-riba-roja-para-dinamizar-el-comercio-y-el-ocio-esta-navidad",
@@ -533,6 +627,15 @@
       "section": "Patrimoni y Turisme"
     },
     {
+      "id": "1mtw29o",
+      "title": "Riba-roja recupera la pista de hielo por Navidad y estrena las 'Pequecampanadas': fechas y horarios",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQXM4My1lc0hGYThSZk5sazNSN2lUWkp3SGJEVFdvTnNXeG5PRjZ1a0RDNzlkMzBfTGNBRzhKTTZjN0F3bWVUQjhiVGV4QWdwQmJDd3l4Y1lTYmxuTnhZczhHQVFUNUZ0dXk2a1VES0x1WkFheFh0VnhId3VqNUtNdm53eEtVb21RNWdVNDc4MG5jTXp6T29iOGhqa1doUnpiZHRlZ0xrNjJ4dTdwSDlvU1hQUDBBUHlOU0xybVZ5ZFotaE41cE9GelhET1lqRXh3Qkd1UHkxblhLR0xiV0ZrVjdqY3VfZ9IB6wFBVV95cUxPMTFHLWZrWko4Zld3UDRCUjFTLTBqajhwdTkyc015YkhsWURZcVBRSmc3b1lZWk05b3JXLU5TUWdtNXR3bUlocFQ4TThLYy1oVjZqY1J2WVpNUjF6LVVSVXhQUGR1eDd1N1dtN0VIb1VvNFB5QTBTZTFleHdlVjY2V1ZSWkhyRDJDZFh0NlNHVG5jZ3lHZzZ3VVUwMTFtLVRXWk5nZTdvRzBmQjkyR3pUNTBMb2pIVy1OOEZxZ3FjenhTcWRjbVVkMndERVgzMmx5RXhheHg0MjRpc3hQWlZlZm90RVFjbTEwb1p3?oc=5",
+      "source": "Levante-EMV",
+      "sourceHost": "levante-emv.com",
+      "date": "2026-12-02T08:00:00.000Z",
+      "fingerprint": "1no1xno"
+    },
+    {
       "id": "1jyhxbu",
       "title": "Paterna, Torrent y Riba-roja impulsan suelo industrial y urgen nuevas infraestructuras: \"Vamos a morir de éxito\"",
       "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOTFNTU0I1SEdfZ0QxWWpQdERVYmt5X2t0N3Y1OHpYTTc3T19UMUtweUVLd2d1WXd2LV9taEdGb1dMLUExWEx3QURYLTAwVkkwR3AtRGpQWHA0bXhvYmxkdlRyZjhHeVhwd25XWEJqajloRHdMUWJLZ3FqTmhmTnM2UlJWb2hxTWx2Q1hYRVRYdVIzY21Yb1piU0E4WFZVODRUWXBTb0R3aGNUejVHTTFMZ1Q3aUNOOWZ1eXNxbFlmZndkOVFjNzlKZU9VNnBjdHUxRkF4bDQ2eU0yblJydXhzRm1sNlBxazU5N2ZOaXZpT0dTQlljaWVDaUxNMXY3dTZCbUxfSzV1akkxUTRtR0dJT0haVFJtQkFWSWd1NNIBogJBVV95cUxNWnh0V1V0dnFSaFJMWV9tcDZEUXZTRElpOG5OekItdVRqS2xzU0p1M3ZlZm5kay1zc3Q2ZGIyalBFZXB5Q2hMWGxSLUNjSTd3d2dFUzZTRkt4QVhzZmtVUEtGdVNWMl90OG41TThkWVlVQmJGN2drT3NNaW0zY2JMbzRBZVVHaHJoaDlfdVNESWJfRkNCQkstejk3TXNkbXBaS0NIQ01ITzQ0ZEJ6dGdwM3VaMTZlV2hxb1dzQnJwc1p1M0JkMV91VnJKcFppbjB5TWNuNUtvS0owOFN0M0dMbXNmQUNWX0VwcmNfYXFBc0pYbWFxaEdCbjVkajlOMUNXXzFnXzdfZ1NyNUlQSnhBOVk4M1oza1N5U2tkbHN5a3BCQQ?oc=5",
@@ -542,13 +645,13 @@
       "fingerprint": "kfgsto"
     },
     {
-      "id": "1mtw29o",
-      "title": "Riba-roja recupera la pista de hielo por Navidad y estrena las 'Pequecampanadas': fechas y horarios",
-      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQXM4My1lc0hGYThSZk5sazNSN2lUWkp3SGJEVFdvTnNXeG5PRjZ1a0RDNzlkMzBfTGNBRzhKTTZjN0F3bWVUQjhiVGV4QWdwQmJDd3l4Y1lTYmxuTnhZczhHQVFUNUZ0dXk2a1VES0x1WkFheFh0VnhId3VqNUtNdm53eEtVb21RNWdVNDc4MG5jTXp6T29iOGhqa1doUnpiZHRlZ0xrNjJ4dTdwSDlvU1hQUDBBUHlOU0xybVZ5ZFotaE41cE9GelhET1lqRXh3Qkd1UHkxblhLR0xiV0ZrVjdqY3VfZ9IB6wFBVV95cUxPMTFHLWZrWko4Zld3UDRCUjFTLTBqajhwdTkyc015YkhsWURZcVBRSmc3b1lZWk05b3JXLU5TUWdtNXR3bUlocFQ4TThLYy1oVjZqY1J2WVpNUjF6LVVSVXhQUGR1eDd1N1dtN0VIb1VvNFB5QTBTZTFleHdlVjY2V1ZSWkhyRDJDZFh0NlNHVG5jZ3lHZzZ3VVUwMTFtLVRXWk5nZTdvRzBmQjkyR3pUNTBMb2pIVy1OOEZxZ3FjenhTcWRjbVVkMndERVgzMmx5RXhheHg0MjRpc3hQWlZlZm90RVFjbTEwb1p3?oc=5",
-      "source": "Levante-EMV",
-      "sourceHost": "levante-emv.com",
+      "id": "ycmko0",
+      "title": "Riba-roja prepara los terrenos para una residencia en Calvari",
+      "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOS2xoZ05uTElhOFJsM1cyeWhQY09uNDFldlM2Tk9pc2M2QWZ5b19Fa0s1VVlCMnZMbzBId2d3T0VnTk14bU9mRVI3dVJucXlsV1V4WHpJdHBwOXQyQ002aDNGZ25xaXBfSVVDNzFTZWNVWHBTdWdhcko2OVhsX29wOUZjOUVGNUwwclVoMUhnXzl6WGcwcGc?oc=5",
+      "source": "boletinbien.com",
+      "sourceHost": "boletinbien.com",
       "date": "2026-12-02T08:00:00.000Z",
-      "fingerprint": "1no1xno"
+      "fingerprint": "7sqwc4"
     },
     {
       "id": "1h7t38c",
@@ -609,15 +712,6 @@
       "fingerprint": "1chybg"
     },
     {
-      "id": "1iejhmo",
-      "title": "La policia de Riba-roja va alertar que «no cabia més aigua» en el Poyo al migdia del 29-O",
-      "link": "https://www.infoturia.com/riba-roja-de-turia/87723-la-policia-de-riba-roja-va-alertar-que-no-cabia-mes-aigua-en-el-poyo-al-migdia-del-29-o.html",
-      "source": "Periòdic del Camp de Túria",
-      "sourceHost": "infoturia.com",
-      "date": "2026-11-30T17:02:12.000Z",
-      "fingerprint": "1qtmo7o"
-    },
-    {
       "id": "7x2o0w",
       "title": "Resultados de las elecciones generales 2026 en Riba-roja de Túria y ganador",
       "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcFl0U2dFYTF5Y0JrODRyU09ud2ZBZHRlSmdCRGpoYTVsbmhId3VpVE5oQS10UWU1VkpUU3Zsa2M5UzY1cE9KR2tMenZNYU9qMmptV0NsNmNob3ZJZzMyajRhanJtTktlc1FrLUJ6MXBwVWdqMEJpNmNqNWt3T1VSVEFCS3ZpekZZUUMtdm9vNXlPWk50UnhzVDNlbmZyMU5EQXdiQ29ZVEFQekJkN0RaUmdB0gG3AUFVX3lxTE1JTkxTLUhfSWM5TW1FOHozeEo3UG9pS1NuTmNjdUYwR20zcEkwbUxwQnhzUHZwN3R5elpOLWQtSkNiRFNEVWI3YXRTQTFObUd0d3JzT1RtaGpUOHNxTVF2Mmxad3gyNWlPSzhXcHQxRFR6OUNDRVJZODcyNHdvM2RwOUZSTFo0SFh1QlNBbzdMdHpDVEtlaEN0T2d3aEJFZnlWdU5YMmJ6VVpPdHUtNGV2LXQzRFBycw?oc=5",
@@ -663,13 +757,13 @@
       "fingerprint": "1ioq0m0"
     },
     {
-      "id": "m9b0a8",
-      "title": "Quatre ferits en un accident en l’A-3 en Riba-roja",
-      "link": "https://www.infoturia.com/riba-roja-de-turia/87629-quatre-ferits-en-un-accident-en-la-3-en-riba-roja.html",
-      "source": "Periòdic del Camp de Túria",
-      "sourceHost": "infoturia.com",
-      "date": "2026-11-29T20:02:01.000Z",
-      "fingerprint": "dtfq8"
+      "id": "oyic9k",
+      "title": "Las alertas de Riba-roja avisaron de que el barranco del Poyo no admitía más agua",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQS21HbzBqcTgwTjRReFlRaDU3YndJQ3N2dUdUNlFfSjBQQ1NZaWhkWS00UGlWWk5XNEx1QmFVRjNCS1AwV0swSW9ROGNpaE9GSGpZbkFWOU52bDM4YUR5aEwyem5pMHVoVklKMy1SQldieklURHJCSlRJejZESTR4LUh3?oc=5",
+      "source": "Actualidad Valencia",
+      "sourceHost": "actualidadvalencia.com",
+      "date": "2026-11-30T08:00:00.000Z",
+      "fingerprint": "gzwrmc"
     },
     {
       "id": "44du5s",
@@ -679,6 +773,15 @@
       "sourceHost": "levante-emv.com",
       "date": "2026-11-29T08:00:00.000Z",
       "fingerprint": "1ms3h88"
+    },
+    {
+      "id": "s7pq8o",
+      "title": "Una mujer queda atrapada tras una colisión entre dos vehículos en la A-3 a la altura de Riba-roja",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1QMkNRLWtZQ1o1MWhSNlIyUVBmRTVEb3QtNTdzQkVDNTlmR0ExNTZHRkhLNTJqOTk3dlJvVVVzVkJfdVlCaU5hWmVUMHk2UDlieFJEeXl5NDJ5WmhMQS1IX3VQS215XzlZSk5jX2lYVVBUUEVzN0tjWA?oc=5",
+      "source": "Actualidad Valencia",
+      "sourceHost": "actualidadvalencia.com",
+      "date": "2026-11-29T08:00:00.000Z",
+      "fingerprint": "13zqnik"
     },
     {
       "id": "1xf61bk",
@@ -774,17 +877,6 @@
       "section": "Igualtat"
     },
     {
-      "id": "57l8oi",
-      "title": "Riba-roja conecta el talento joven con su motor empresarial a través del nuevo programa \"Encuentra Talento\"",
-      "link": "https://www.ribarroja.es/es/noticia/riba-roja-conecta-el-talento-joven-con-su-motor-empresarial-a-trav%C3%A9s-del-nuevo-programa-%22encuentra-talento%22",
-      "source": "Ayuntamiento de Riba-roja de Túria",
-      "sourceHost": "ribarroja.es",
-      "date": "2026-11-25T11:55:32.000Z",
-      "fingerprint": "1mm0diu",
-      "official": true,
-      "section": "Foment economic i Comerc"
-    },
-    {
       "id": "edut7o",
       "title": "Riba-roja acollirà per primera vegada la manifestació comarcal organitzada per l'entitat LGTBI+ Mirall per a reafirmar el compromís per la igualtat, la llibertat i els drets humans de les persones",
       "link": "https://www.ribarroja.es/es/noticia/riba-roja-acollir%C3%A0-per-primera-vegada-la-manifestaci%C3%B3-comarcal-organitzada-per-l%27entitat-lgtbi%2B-mirall-per-a-reafirmar-el-comprom%C3%ADs-per-la-igualtat%2C-la-llibertat-i-els-drets-humans-de-les-persones",
@@ -794,6 +886,17 @@
       "fingerprint": "zcb4h0",
       "official": true,
       "section": "Igualtat"
+    },
+    {
+      "id": "57l8oi",
+      "title": "Riba-roja conecta el talento joven con su motor empresarial a través del nuevo programa \"Encuentra Talento\"",
+      "link": "https://www.ribarroja.es/es/noticia/riba-roja-conecta-el-talento-joven-con-su-motor-empresarial-a-trav%C3%A9s-del-nuevo-programa-%22encuentra-talento%22",
+      "source": "Ayuntamiento de Riba-roja de Túria",
+      "sourceHost": "ribarroja.es",
+      "date": "2026-11-25T11:55:32.000Z",
+      "fingerprint": "1mm0diu",
+      "official": true,
+      "section": "Foment economic i Comerc"
     },
     {
       "id": "1g1feij",
@@ -836,6 +939,15 @@
       "sourceHost": "mundodeportivo.com",
       "date": "2026-11-25T08:00:00.000Z",
       "fingerprint": "106jgdk"
+    },
+    {
+      "id": "tv7wn4",
+      "title": "Más de 2.000 empresas valencianas reclaman una nueva ITV en Valencia ante el cierre inminente de la de Riba-roja",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQWJSZDRrWHZ0MGlHUGxabTBsQ3dybmxmTU84bnlJTVZNZDhBQnNyYUFKQURleC10TzJmSC1IZktjeGFuamxNMmRTNnA1MnIxcDFnV0JWdXotNWlWXzlLNTl1TUVENDlETDdJbGIxMkZNUVY0T21iTTFYdG93V08zcDVSNWpWMFU5ZjNxb0tLR1hRQnpTLWRJd0R0R2ZXTGtfVmRCWlZTdkU1S05GQXIwVFlzUTXSAboBQVVfeXFMT01mZzhoWkxKMExrQzRURllYa2RRaWF2WHRxU1BBU3dxY1pjZUlYYW1TSndkUWZJTWxuY2ljbWZZNHBjTUg2LUZnbUU0SEVFYlNRSUpPVi1pWmZiS0pPTHFscXhUVkhYekdIbTR2SENGM0czdm96T1dmX1hYRi1xSF9nOHFVTTBTRVFHRml2VzNiTndjOThXQjF2ZmVQWGpaQjZtUkt3QThRRF9nRlRzTUs3QjlMSDRpSDJ3?oc=5",
+      "source": "Las Provincias",
+      "sourceHost": "lasprovincias.es",
+      "date": "2026-11-25T08:00:00.000Z",
+      "fingerprint": "q1oww8"
     },
     {
       "id": "1y0t4r4",
@@ -962,6 +1074,15 @@
       "fingerprint": "1pjlg3g"
     },
     {
+      "id": "aryais",
+      "title": "Riba-roja alcanza cifras récord en afiliaciones de autónomos a la Seguridad Social y se sitúa ya en 1.885",
+      "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQYlZzS3N0MUV1OUI5UE9JamxQdGNDWFFFWkh0UW84UkNfVmpMQWl4LVRqSUprclYzZ21YclJKSEsxZWtkY0lLOU53X3hXYlRZa1NMODEyQXdLTC13OEZUdUdQYWl2MFBlQlNEY200VUgyREpnaU1ZcDdoZGl0M3ZoVnotcmdudGRDOHBkTi12ZlV2SWEzWWpSOVNKSzdCM1NPZFZtZGRTU0psRWdUbXIzYl9PU2RVMWVpU3hUczJtbEplX2w5NU0tWWZEX1BTSlNfUWJpV0diVmtTTXJVM2dWRTNkV2x0SkpGTzkzbzdaUDExRHo2?oc=5",
+      "source": "Valencia Plaza",
+      "sourceHost": "valenciaplaza.com",
+      "date": "2026-11-11T08:00:00.000Z",
+      "fingerprint": "s0a0bs"
+    },
+    {
       "id": "15f7ek4",
       "title": "Galeria imatges VII Ofrena Riu Túria",
       "link": "https://www.ribarroja.es/es/noticia/galeria-imatges-vii-ofrena-riu-t%C3%BAria",
@@ -1013,6 +1134,15 @@
       "section": "Accio Social"
     },
     {
+      "id": "1ni4o4j",
+      "title": "🎙️Arrelant desembarca a Riba-roja de Túria per a vindicar el seu passat visigot i la memòria fluvial del riu",
+      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQVE9LdEZmQnpERHdfeEt6aV8wVmJQYVJ6ZDRxemY3akZ1bzY5YTBlX09jTkRwVkxHN09wVnNaR2lBX0JWWTVsUmZkcXpiaG8tQloxTmxEc1RXdDRTOWNaWFMzU242dXkxYnMxTk5sTWhMS1Y0RnRMOTBSSmROSk1jMERSTUJBVjFRWG45Q2RSX25QMTFYblR1U2kxV1ZtSVdnWmtmVVU2aWdTQWZndFZXVlc5RmUxM0sxTWFNWHVwZHJKS2k5RnRBUERCYkRLdnR3V05rNE9GUmY1dXpCNW5HVEV5Z1E0ZUhGYnhoQWM3QdIB9AFBVV95cUxQWktDTWx5ai1BbzFpTFU2NnVfOFJ2SlpqenRicGFDcmo4UDc3TE5oNEQxdmhJX2tRZ2VTaGlXaUlYdTVXcElGZGlKbl8zWU1YNnk1SW1BTndOamRzZzRHRkNQNUs0ZHlTYXdLcUtHT29CLTZDRFkybnpmbXQ5eWlCNjItNzBKLU54amYzY3NEbUVjUEMxb1RFYXVRbjFOaWlLVUlZdmdxYzRPbGUtMVphbnVtdHlMTEZnRXlYTjc5YTBqMUtDa0JHX3B4c0huSlJNOGw4ZEYyOWRhQUhQVjhEVldMMEpTTWV0SnR5RzZPaXp2UHVr?oc=5",
+      "source": "elDiario.es",
+      "sourceHost": "eldiario.es",
+      "date": "2026-11-06T08:00:00.000Z",
+      "fingerprint": "1kgolmo"
+    },
+    {
       "id": "ux557c",
       "title": "Riba-roja habilita en la web municipal un enlace para conocer en qué mesa votar en las próximas elecciones generales",
       "link": "https://www.ribarroja.es/es/noticia/riba-roja-habilita-en-la-web-municipal-un-enlace-para-conocer-en-qu%C3%A9-mesa-votar-en-las-pr%C3%B3ximas-elecciones-generales",
@@ -1022,6 +1152,15 @@
       "fingerprint": "1wtaebr",
       "official": true,
       "section": "Noves tecnologies"
+    },
+    {
+      "id": "12bk3aw",
+      "title": "Riba-roja plantea nuevas zonas de laminación en el barranco del Poyo para evitar otra catástrofe como la dana",
+      "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPUXNXSHg4emd0VS1GVW5DVFlpc1l0Mml2Q1pvUE5EaFhfekQyTzFTMUtZVFZwalEySnNIcWZCQ3lZbmx3VGJpVGxHVzNRNG41VExzVVZleHR5UUNIVWNGTnpJaXVwd3UtWlp6bVFfQ3hfVHZnblhEVlROeFZNcllvSVVWOXV4SHZlRGNsSVVRMXlkMTdVeGd3aXk2NExDY2pfVE9XMzhqeUhvMG4zYVFoRjRsR0hCSC1KdU5EaENYOVBXNnBXR1FnZWNhYmRmdUdSVHZtQWFqTWFDajhGeUVj0gHkAUFVX3lxTE9YMU93QnVaSG5Yc0NpSXVmclhBNzAydk1YOGZpUTRqWGE1eFJDMlptZVVTV2IzUmdwdnVaeWZYc1U2MDFVbk9sSlptdHBEdkVEU2xuY0NKSzZ0ZWszbkROYWhQRDBXVE1DdzFmY3RqM1NUUE9iUHJaRWxNcVA1Qlk1bFRjTGpMZ1hLYlBGTG1LZVk1XzFEUG1DX1R2UHduMlJkM1VueVFWcko3UHRyMTktWU5pYTlzRml4WU1DbmZmcEVxUHlhcFpzOUhfVnFieVNhQmZuakFpalR4ZzRjWl84N3NsWA?oc=5",
+      "source": "Levante-EMV",
+      "sourceHost": "levante-emv.com",
+      "date": "2026-11-04T08:00:00.000Z",
+      "fingerprint": "15rjje8"
     },
     {
       "id": "l2w55p",
@@ -1077,28 +1216,6 @@
       "fingerprint": "j7916q",
       "official": true,
       "section": "Medi ambient"
-    },
-    {
-      "id": "p6dnms",
-      "title": "Riba-roja acoge la jornada de presentación del Programa de Innovación para la Resiliencia Climática impulsado por la Red Innpulso",
-      "link": "https://www.ribarroja.es/es/noticia/riba-roja-acoge-la-jornada-de-presentaci%C3%B3n-del-programa-de-innovaci%C3%B3n-para-la-resiliencia-clim%C3%A1tica-impulsado-por-la-red-innpulso-0",
-      "source": "Ayuntamiento de Riba-roja de Túria",
-      "sourceHost": "ribarroja.es",
-      "date": "2026-10-29T08:24:45.000Z",
-      "fingerprint": "1mni4uk",
-      "official": true,
-      "section": "Medi ambient"
-    },
-    {
-      "id": "1hz8q7k",
-      "title": "Riba-roja acoge el VI Encuentro anual de Secretarías e Intervenciones de la Red Innpulso",
-      "link": "https://www.ribarroja.es/es/noticia/riba-roja-acoge-el-vi-encuentro-anual-de-secretar%C3%ADas-e-intervenciones-de-la-red-innpulso",
-      "source": "Ayuntamiento de Riba-roja de Túria",
-      "sourceHost": "ribarroja.es",
-      "date": "2026-10-28T14:01:12.000Z",
-      "fingerprint": "n35rog",
-      "official": true,
-      "section": "Secretaria"
     },
     {
       "id": "1je9lnf",
@@ -1191,13 +1308,13 @@
       "fingerprint": "1ffsisx"
     },
     {
-      "id": "kgtmy4",
-      "title": "Un alcalde alertó la víspera de la dana del peligro de los barrancos para la población",
-      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbUxhSldzNUs5MHR1bFVtS3ozb0JCVE90SU85Y29fdm1rY3FRRUNFZEFJUkN5d0d0N3F2MUYtV3VBVVphamJtQ25WMTRmZE83eE9LRWdrMmVUMUg1dTItbmZQZVIwV2VTUVdHMk1nZmprMEpBeUZkMGg5TUJMZkpRaU45NGwyd0VqV1RnZG14UlRhQnNaR1VhSnRQTUR6d0JPUFZndlVsTTdtSjhiRjlrTU5zajRzTEnSAbwBQVVfeXFMT0tzdUt2YjV2bXdmYm8ydnA0aC16Wk5zTnU3dEcyMlBmdkJOazJIM2diUDhXWXZBWEktY2RqNjBCQXk0QUJPWXhzbjVWV1M4a2h0RExycW9Bb3hQWVhucERYbzJIY1dGYU80UWgzT2hpc1JJNjBITWdZRnBlSXUyLThYNWhpQThheWplSDZUQ3N6SS1SdHNLU2tNVDZ6c1pXSHlLRjJRUFNoS3NxemphbG5xZVJSWmN6V2Q1dnE?oc=5",
-      "source": "elDiario.es",
-      "sourceHost": "eldiario.es",
-      "date": "2026-10-15T07:00:00.000Z",
-      "fingerprint": "povctw"
+      "id": "pqxb2e",
+      "title": "Riba-roja aprueba la cuenta general de 2025 con un superávit de 4'5 millones y 3,3 de remanente",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOUGxVWTVsNWU2Y3RCWFlJM25PME9qaTZfVlJZVmdxMC1KdmpIS3F5SHdHU2RuTjVyLWlPSnAyZ2IwVDlBMTF4a3ozMU03YVp3RHh5Q1hqZ3hmM09OOFlsUE5lOHJtSGZ2QWRjQ1ZEYXRONW1nMVNxV3NEWnkteG5WVFNiLVV1Z0JSWUdmRXhjaGUwOTJTV3VIWHQtOFQxRTgtaS14RWJSSDQ4ZDVHMkNaeF9vWW5yQjRXVTVVcF9abFB4Q2RoWkVtM2ttUFVWNVhHclZFZzRnZFBhaTdMaWRBMlVPOXU0UQ?oc=5",
+      "source": "Valencia Plaza",
+      "sourceHost": "valenciaplaza.com",
+      "date": "2026-10-13T07:00:00.000Z",
+      "fingerprint": "18wtlak"
     },
     {
       "id": "1w31adk",
@@ -1362,24 +1479,6 @@
       "fingerprint": "107j3y8"
     },
     {
-      "id": "15030yg",
-      "title": "Riba-roja de Túria ejecuta a buen ritmo las inversiones hidráulicas tras la dana con 4,4 millones de euros",
-      "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPbnFjS3Y1SWJfME5aZHRVdGdiSlVhLURNRU5nTU9fOTRhYTg1TWw2U0Z3aUFzT3NKQVNrNXB5a19yUkMzako4QnBaWlNPRlI1OGF5cWJ0YnBPWTVhbTRWTGJwdnBGN1JaZWdLQXo4MGFicy1YV0FaVEF5VzhTU1pQRHhfRWdrU0ZsS2loMGZGRDE0aUp5RUJBa0RPX1NnclJPXzVUTHBDWXFwc2VOZUR4SVB0T3Y4d3VK0gG-AUFVX3lxTE1DaVBtekpPeHJqa0Y1SHhRWjNUa05ZTmlLS3RTOUZ2bDNvWG95OTBzUWRHZ25TSEdFS2Zvbi1McndKMWUzSkREeTJvYVZxX183UTVlV01IR0RxM3JiQUNYaWp3UmNjZ2NMYm12ajVWRFp1UEpuZ3I4cXV2R3hWVVd4SFBmWC1ueENnV3N2c3hrcWFwNXhZaXA0UldfTk5lOUlFdTl5aFpMNTh5clAwRnpOLS0xd1g1MTF5VjR4NWc?oc=5",
-      "source": "Levante-EMV",
-      "sourceHost": "levante-emv.com",
-      "date": "2026-09-04T07:00:00.000Z",
-      "fingerprint": "1n28ylo"
-    },
-    {
-      "id": "1ezylig",
-      "title": "Riba-roja de Túria destina una partida de 100.000 euros para la rehabilitación de las fachadas",
-      "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQSjIzVFJONlJSTzg4ekpmU3dKM3AtenBUeWdqaDIyZ084VXpIRGhyQUg0cFBhWHdkbWRoYVBmcTd2MmstQkdzaGpSSlQ5ZldwTkFBOUFDX3V1bGRjcFdPWHpudEJObDlZLWNnYzR4MlhwcF81SllEMmpMRlkyWHhnaUVpNFY3eFR5T1o5dXJXY1p5RjFKVVlBUU55Nmo1Z3Jwa1gxVG1JOXVrdW0wLWRmaDY3WTlwdHNOd0ZaNkhmV1ZmQ0hGU05IYzBGV1JkMDFrS1NoYS0zbW12dTBn0gHiAUFVX3lxTE4yeHBabkwxVU9QN2NnUXlUVTZNel8tY0Q5UTBYdk9VbS1Wd0NhUUlDZkhqeFgyTVR3R1lhMDBHZ2hzc0ZnUklwZ25CY0JyQ1hlNVlqQmNiRE9WNlRBZFU5c2RpYk00dlBSNS1ueE55NDhGczJaa0J1UDFWMlJDd3I2TS14NGJJb0dScDhEM2I2Nzd1bWdpdTVSRkQySHhFQVp1NXZZMnlvYmpUUERld2NYMkxwNzNZMEhIeVY1QWZld0NWVXhlYW5sVVZES2dvMm9Qbk9FTlkwcy1ZVlJwOWlmR2c?oc=5",
-      "source": "Levante-EMV",
-      "sourceHost": "levante-emv.com",
-      "date": "2026-08-25T07:00:00.000Z",
-      "fingerprint": "13vj4ds"
-    },
-    {
       "id": "y1bw9k",
       "title": "Riba-roja busca el equilibrio en el río Túria: baño y ocio frente al descanso de los vecinos",
       "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxONFg2NE9XdlYtMS05MmZ4VWhKUjBxVnlnazdma2dMWkZWbWVPdDJTQjlQcDRkZEh2NHlfVHUtbk9XSXFxal9tQlpyNm5ZNzhCNFhWbkFtS3R3cnVYTjFhUHpnNWRycjlrWGxUYm9NUDBGdEJnTWNZZGdGeERKNm9aRWlHR1kxdVNHbnJvS3B4M1NuSmJOdTB5cGVLVjdhbkx4N084LTZqY2NBeERkYUJTZUZHTmdfQzMtckdhc212VnZWUlFoOGhKVTNjYlZ6VUlV0gHWAUFVX3lxTE45OTBENlFIQzZDU3RiUFlGNFJoR1VKWjBhb3pLajJkX2c0cktoQ0xZSWdUanN3MENzWVBhaG1vclp4dVZBYkR4enhiUEdjWE00aTlIS3FILWFfUUh4QTJhWHM4WnFkdEFYZ0tKVUNxUkxFWXVNdFV1T0h4ZXZ1WktDdGVBejM0dGlybTJvV3d0OWdjeEtPMG1zZkdPUk1zUW1aUVVFZFJRbUFVa3RNNEV2RVJfclduVUpyNXJZUGcwRktGOTFhZDkxXzNrMTJjckRCRDUxMUE?oc=5",
@@ -1387,24 +1486,6 @@
       "sourceHost": "levante-emv.com",
       "date": "2026-08-23T07:00:00.000Z",
       "fingerprint": "i5wpe4"
-    },
-    {
-      "id": "1fqbhjs",
-      "title": "Un vehículo controlará 30 puntos de imagen captados por once cámaras durante las fiestas de Riba-roja",
-      "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPTTRDT1I4MXBzbE9PcC13Zkw2R2pUTjF6elRWOUJ6Y0NuaTk4bVkzN2czWVNQZkJDejd3S1dPQUZnT3RIYTEwZ2FjRnVhUEwtRldWSmxfeWdXQlZfMkJWMmh5YThoLVA3N0czSTBSaVJ3TF9lN2ZGZGxad3NwaWRxNFdUZ0oxWlJwdlZVMXBLR2dZV1BYeWcyZUdScnZuRFZHZmliYlVQYXI4bmtBT3JCMV9FSVBUYTlTSXpsa25EZEtNVzktcXBSbXdydlIyaEZSTUhBdkNVUGJ2UmpLa0JobjVVbXpQZXFFWnE0a1BNenk?oc=5",
-      "source": "Valencia Plaza",
-      "sourceHost": "valenciaplaza.com",
-      "date": "2026-08-21T07:00:00.000Z",
-      "fingerprint": "1oq1ic8"
-    },
-    {
-      "id": "1yotn1k",
-      "title": "Riba-roja pone en marcha un servicio gratuito de atención terapéutica para menores con autismo",
-      "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOeDhkMlBHa2ZFNFJKRWZQNXdKb0VhdTRnaEJEcEthOEw1dGdxTUtnbDdWLUtQa2g1UGRxaGpKWm5vekRxQVE3a292NlZqdzBWVmNpTi1HU3NYVnZmZXBBX2ZfR05abURPRERCN01MMDFOM1dwSjhiZ004Y2c3THdJb3ZuVVJhYzZIVVNHNDV3S29NZEVBX1Y1czZUZTR2Zk5uY01IcFB5QlpmVHBUX2VXWlNRVGNhZThMSS1kZzVIVk9tRGJmVW95dThyM205LTBMU0E5cGxISWNIT1NFN0liOU42QmFIYjQ?oc=5",
-      "source": "Valencia Plaza",
-      "sourceHost": "valenciaplaza.com",
-      "date": "2026-08-18T07:00:00.000Z",
-      "fingerprint": "1ijhbip"
     },
     {
       "id": "17gleav",
@@ -1434,33 +1515,6 @@
       "fingerprint": "fxc6ts"
     },
     {
-      "id": "hcda7k",
-      "title": "Fiestas Patronales de Agosto de Riba-roja de Túria 2026: programa completo de actos y conciertos gratuitos",
-      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxONi1XQzBZQ1pNZGFKTGZVeUhsRDBpTWhsaG45d3l1T05EdjU5alNxQUJFT1hZZmVRZDYzdElTcmx4dXZXMUpyYVRTRDJnUzFwNDVpTDN4Vjh3aDZVZWxYbXlQWlhueXhhT3lpUkxlZ2c5QWduRDd2T0tUc0gwbVU3RnE5Zw?oc=5",
-      "source": "Valenciabonita",
-      "sourceHost": "valenciabonita.es",
-      "date": "2026-07-30T07:00:00.000Z",
-      "fingerprint": "ijtlbc"
-    },
-    {
-      "id": "2c5kl0",
-      "title": "Alarma en Riba-roja por una selva de cañas en el Turia: «No hacemos siesta por estar alerta»",
-      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPckdBZElla0FxR2MzNUdnWWRGVzZyUHlvZm5oNVlockd0VV9fd0lTeWFTR29nRTJIdGhMbVZNWlFKcllidFk4UDB3X0IxQXd1bW42aUYwV0VqX2NhVk9zU002aGdpcXNCTXBBT0dJVWhWMzVDWTcxbm9kZTlvV1lNQjZMLVN6UndJTjZfSFpubE44SmNZRjFWOGc1eWRwR2dKNGY1b0t0VDJHZU9GcjdR0gG0AUFVX3lxTE9OTldLUU0tNmxPaDROUlU1VkRoZWFsNWN6NWRTYnJxeVVCcExENUdQMEM1akM5YXRVV2t0RWpOTXhjdjBMd1BueGRrdi02OWZseE9QMmlLQUxzTTB3TlI0amFMMWs3N1lRNE5EZTYyVDdCMHNyQmpOSk9kNzh0TjVFbTRMeGZVeEF6RnYxdzFJZ0FXQ2hrVU15eUNKLVBIbkVYMFl2a3dSd2VXc3QtZjhXLWJfTQ?oc=5",
-      "source": "Las Provincias",
-      "sourceHost": "lasprovincias.es",
-      "date": "2026-07-14T07:00:00.000Z",
-      "fingerprint": "b16f78"
-    },
-    {
-      "id": "mnfpps",
-      "title": "La Generalitat invertirá 23,6 millones para ampliar la depuradora de Setrece en Riba-roja de Túria",
-      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVFRnWlRKekJVM3pyQUZLN1hOYkpJTEd3NU1VdVYxNF9OQkpmNWVSc2VvcWhEQnlVa0hHUjZXSG1LcV9lTFJGSDQ2Y1lKMVZyUVRweWhLNms0V21KbkFQUXFGVDh0SWtBWkVFY2NhY1FqMHg4MWZKb1pjdXFnTGhFejlTNzhrS1pkRkZwYjl3cTRrSnd0UHdsYTRQM3pZaThYUUV0cG5NQWpKOXRTNGxLdUN4RGZqdC1nYVptNHVn?oc=5",
-      "source": "RETEMA",
-      "sourceHost": "retema.es",
-      "date": "2026-07-13T07:00:00.000Z",
-      "fingerprint": "ejkdlc"
-    },
-    {
       "id": "1nq9i7v",
       "title": "La Generalitat y el Ayuntamiento de Riba-roja de Túria colaboran en el desarrollo de suelo para viviendas e industrias en zonas seguras",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1oTHdpZGFGVG1XSVVMWGZjZ2tkSktrOHVHWWdydEl6SFFwRkpidG13MmQ0R3VuY25ZcENGUUtFRHU1N0xXNXdrTkNhQTkzX0l5Z3NUOFhBQVhvYy1XOHhtTFNhYkJJRFJMUG1OaUVuRQ?oc=5",
@@ -1468,51 +1522,6 @@
       "sourceHost": "comunica.gva.es",
       "date": "2026-07-07T07:00:00.000Z",
       "fingerprint": "yy5ycg"
-    },
-    {
-      "id": "11bfg2o",
-      "title": "Territori Jove de Riba-roja de Túria celebra tres años de éxito con un crecimiento constante de visitantes",
-      "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeFJXS0ZtV0M0cTlOX2tlNDhOckdnMXFQUVQwTENuWGh3OEd5SkxqU2ZVOU9tMkVnTDRzalVvZkZTem1OTVZtdl9Dc0J1SXhQZkNhX29wWF8zcFpyQ2ZCMVNLMFZwVXhRTHNCUkpVWFRtNkJxaFp6NmhVcVJmdlNkYXlnNWtrdm55OEo2M3pBWllKRnBpdVl3VFZYNmZqT2M4MjVQV0JjM2VkOUxybjYyY1g1M0cySEQzbXZpb2ppb19QbXBrM0gtNtIBzgFBVV95cUxOdGNDQTE3ZndlaEN6ZmhwS1BDWklZNzhSTnNhQlk0QjZqS05XaDUxMHgzOWRMN2R5eTE3YWNhMDdnbzlQeEhEWTN0VnhiMGZZN0JNMDRNRE5PSk1rbklvMlk3ajNEUmw3OFVqaWJXeUVZdUZOU1RpZExfTmJKQ3JHa1k2R2pxTUc2ZkRkN3F3c0toNm9nRGNta1BwZFFsRUFrX01iYU9qZ2ZrWVM4RnpPU1l2WVhPeG41YmItV3ZyRVdsQnBpQW1LTnhOb1pyZw?oc=5",
-      "source": "Levante-EMV",
-      "sourceHost": "levante-emv.com",
-      "date": "2026-06-22T07:00:00.000Z",
-      "fingerprint": "wy4bq0"
-    },
-    {
-      "id": "2yha68",
-      "title": "Ganadores del torneo internacional de veteranos de Riba-roja de Túria",
-      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPazJhZWw2NDlpVTBjRzI2Q3haT0o4MG9rU3ZWelgyc19DZFA3TF8wN3A4LTJRQTVvRTN0LVZ3M3NXbEtiNDBKYU9oN1pZRml5LWg2eV95TS1oOXJxNzBiNy13S1V5LVloVFlpZEkzUGV2SFY3ajNkT3lrU1FYUm16N0dOellydER6Xzh1LWs2UzRLYUV6a1V6SEtqWHlrQ2RvM3c?oc=5",
-      "source": "rfet.es",
-      "sourceHost": "rfet.es",
-      "date": "2026-06-15T07:00:00.000Z",
-      "fingerprint": "1hn4rrd"
-    },
-    {
-      "id": "11uwwaw",
-      "title": "La Generalitat acuerda con Riba-roja de Túria la construcción de 36 viviendas protegidas industrializadas en el marco del Plan Vive Dana",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBZbEd6d0tIQVpvaGtySWY4VVFQR1JDREpvaEJMOV83V2ZUUmNXczllTjV1TDFrSGxPUHRycy05YkhKdWZicldYbnhJUm1XX1R1NFZhY2hjdFRVSjRoajd3RlZ3QVNJTEItSGtoY0hTbw?oc=5",
-      "source": "Comunica GVA",
-      "sourceHost": "comunica.gva.es",
-      "date": "2026-05-18T07:00:00.000Z",
-      "fingerprint": "hz8a60"
-    },
-    {
-      "id": "6jjhh4",
-      "title": "Iglesia Parroquial de la Asunción de Nuestra Señora à Riba-roja de Túria",
-      "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOUk5KalBMektxODYzUDM1SFhWbjN5bm9FRi1WNi1sQzlsalR3a1Z0MWhMSzhQdW9XNlMyV29tcmRXNVZDTGtZNDRkZ2FJQ2tIUHhXZXVFc0d2cGd1ZFYzRW1nZ1lKQUVBRTJlTVA5TXdCQWp4MmpTMDlvQWVEMFh0YVlCQ0NacG1GdzNBTUdqOWVHUVM5LUhxaENSd1JTcm9jSVlzbEZLUm95NTE4d0t4ZGVZZklMVkRuOUNKSHY3bUVMWEQ0UDNBX0VB?oc=5",
-      "source": "Turisme Comunitat Valenciana",
-      "sourceHost": "comunitatvalenciana.com",
-      "date": "2026-05-14T20:46:53.000Z",
-      "fingerprint": "1s7zwpc"
-    },
-    {
-      "id": "1u1mix8",
-      "title": "Umivale Activa reabre sus instalaciones en el polígono La Reva de Riba-roja de Túria",
-      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQXzBuTmtoekIzMVBNbzVUNGFQanY3WkliN0xIbjNIMElvQlZWaFlOZ2Y5MmNXcWJPMHVKNXpLX3dVVmRYSjczQzBQZkp3b0VGVnlaemtyRkdxcTRmaVQ3cVExdkVUTFNUVnp5UkNKdG04YmJJZHpueE1LOE5NYnJRbHNabjJBdzdJNEgxYk00YnFaWE1NWkhCMFE3VEtkRTZQVHA2bjdCNWN5VUhic2x5dUY1alJZT3lsVFVpbHFuYjlYWjdDWUZqQWZmc1cwUzllU0F4YVZwMA?oc=5",
-      "source": "Umivale Activa",
-      "sourceHost": "umivaleactiva.es",
-      "date": "2026-04-14T07:00:00.000Z",
-      "fingerprint": "1wc2ewk"
     }
   ]
 }
