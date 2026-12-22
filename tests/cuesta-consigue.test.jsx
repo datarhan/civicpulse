@@ -9,11 +9,13 @@ import {
   PROMESAS_POR_SERVICIO,
   cuestaConsigue,
   direccion,
+  direccionPuntos,
   filasCuestaConsigue,
   indexar,
 } from '../src/scraper/cuesta-consigue'
 import { indexarCompetencias } from '../src/hooks/useCompetencias'
 import { CuestaConsigueResponde } from '../src/components/eficiencia/CuestaConsigueResponde'
+import { Resultado } from '../src/components/eficiencia/Resultado'
 import { installFetchMock } from './setup/mockFetch'
 
 /**
@@ -260,5 +262,139 @@ describe('el retrato en «Responde»', () => {
     const fila = container.querySelector(`[data-ccr-servicio="${POLICIA}"]`)
     await waitFor(() => expect(fila.textContent).toContain(titular.nombre))
     expect(fila.querySelector('img')).toBeNull()
+  })
+})
+
+describe('un resultado que es un porcentaje se dice en puntos', () => {
+  const SERVICIO = IND.indicadores[0]
+  const RES = {
+    id: 'porcentaje-de-prueba',
+    servicioRelacionado: SERVICIO.id,
+    etiqueta: 'superficie declarada en mal estado',
+    unidad: '%',
+    periodo: '2025',
+    comoSeLee: 'No mide el servicio: es lo que declara la encuesta.',
+  }
+  const serie = (...pares) => pares.map(([anio, valor]) => ({ anio, valor }))
+  const porcentaje = (...pares) => ({ ...RES, escala: 'porcentaje', serie: serie(...pares) })
+  /** La columna «Consigue» de la fila, con `r` como único resultado del panel. */
+  const consigue = (r) => {
+    const { container } = pinta({
+      data: { ...IND, resultados: { ...IND.resultados, items: [r] } },
+    })
+    const fila = container.querySelector(`[data-ccr-servicio="${SERVICIO.id}"]`)
+    return fila.querySelectorAll('.cp-ccr-columnas > section')[1]
+  }
+  const frase = (seccion) => seccion.querySelector('[data-ccr="resultado"]').textContent.trim()
+
+  it('un porcentaje se mueve en puntos, y la base puede ser cero', () => {
+    const f = cuestaConsigue(SERVICIO, porcentaje([2021, 0], [2024, 0], [2025, 22]))
+    expect(f.resultado.nuestro).toBeNull()
+    expect(f.resultado.puntos).toEqual({ base: 2021, ultimo: 2025, cambio: 22 })
+  })
+
+  it('la base es la del índice (nunca antes de 2021), y el grupo tampoco se indexa', () => {
+    const f = cuestaConsigue(SERVICIO, {
+      ...porcentaje([2025, 30], [2019, 5], [2022, 10]),
+      paresSerie: [
+        { anio: 2022, mediana: 4, n: 9 },
+        { anio: 2025, mediana: 8, n: 9 },
+      ],
+    })
+    expect(f.resultado.puntos).toEqual({ base: 2022, ultimo: 2025, cambio: 20 })
+    expect(f.resultado.grupo).toBeNull()
+  })
+
+  it('de cero a cero se mantiene; nunca «sólo hay un año»', () => {
+    const s = consigue(porcentaje([2021, 0], [2025, 0]))
+    expect(frase(s)).toBe('De la fase 2021 a la fase 2025, la cifra se mantiene.')
+    expect(s.textContent).not.toContain('Sólo hay un año')
+  })
+
+  it('vuelve a cero: «baja 12,0 puntos porcentuales»', () => {
+    const s = consigue(porcentaje([2021, 12], [2025, 0]))
+    expect(frase(s)).toBe('De la fase 2021 a la fase 2025, la cifra baja 12,0 puntos porcentuales.')
+  })
+
+  it('nunca un porcentaje de un porcentaje: 0,33 → 2,67 es «sube 2,3 puntos»', () => {
+    const s = consigue(porcentaje([2021, 0.33], [2025, 2.67]))
+    expect(frase(s)).toBe('De la fase 2021 a la fase 2025, la cifra sube 2,3 puntos porcentuales.')
+  })
+
+  it('un solo punto sigue sin dirección', () => {
+    const r = porcentaje([2025, 22])
+    expect(cuestaConsigue(SERVICIO, r).resultado.puntos).toBeNull()
+    expect(frase(consigue(r))).toContain('Sólo hay un año publicado (2025)')
+  })
+
+  it('la cuenta y el contexto se pintan en la fila; la cifra, con sus decimales («22,0 %»)', () => {
+    const s = consigue({
+      ...porcentaje([2021, 0], [2025, 22]),
+      absoluto: '16 de 129 zonas verdes',
+      contexto: 'El cambio aparece en la fase 2025.',
+    })
+    expect(s.querySelector('.cp-ccr-cifra').textContent).toBe('22,0 %')
+    expect(s.querySelector('[data-ccr="absoluto"]').textContent).toBe('16 de 129 zonas verdes')
+    const contexto = s.querySelector('[data-ccr="contexto"]')
+    expect(contexto.textContent).toBe('El cambio aparece en la fase 2025.')
+    const direccionP = s.querySelector('[data-ccr="resultado"]')
+    expect(
+      direccionP.compareDocumentPosition(contexto) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+  })
+
+  it('la ficha pinta lo mismo: cifra, cuenta y contexto tras la frase no-causal', () => {
+    const r = {
+      ...porcentaje([2021, 0], [2025, 22]),
+      valor: 22,
+      absoluto: '16 de 129 zonas verdes',
+      contexto: 'El cambio aparece en la fase 2025.',
+      fuente: { atribucion: 'Fuente', nombre: 'fuente', url: 'https://example.org' },
+    }
+    const texto = render(<Resultado resultado={r} />).container.textContent
+    expect(texto).toContain('22,0 %')
+    expect(texto).toContain('16 de 129 zonas verdes')
+    expect(texto).toContain(`${r.comoSeLee}${r.contexto}`)
+  })
+
+  it('sin figura de índice, y la nota dice que no se compara', () => {
+    const s = consigue(porcentaje([2021, 10], [2025, 22]))
+    expect(s.querySelector('svg')).toBeNull()
+    expect(s.querySelector('[data-ccr="nota-grupo"]').textContent).toBe(
+      'Esta cifra no se compara con otros municipios.',
+    )
+  })
+
+  it('direccionPuntos', () => {
+    expect(direccionPuntos(0.04)).toBe('igual')
+    expect(direccionPuntos(0.05)).toBe('sube')
+    expect(direccionPuntos(-3)).toBe('baja')
+  })
+
+  it('los resultados de hoy no cambian', () => {
+    const sinEscala = IND.resultados.items.filter((r) => !r.escala)
+    expect(sinEscala.length).toBeGreaterThan(0)
+    let conIndice = 0
+    for (const r of sinEscala) {
+      const { resultado } = cuestaConsigue(SERVICIO, r)
+      expect(resultado.puntos, r.id).toBeNull()
+      expect(resultado.escala, r.id).toBeNull()
+      const anios = r.serie.map((p) => p.anio).filter((a) => a >= ANIO_BASE_MINIMO)
+      expect(resultado.nuestro, r.id).toEqual(indexar(r.serie, Math.min(...anios)))
+      if (resultado.nuestro) conIndice++
+    }
+    expect(conIndice).toBeGreaterThan(0)
+
+    const { container } = pinta()
+    const filas = FILAS.filter((f) => f.resultado && !f.resultado.escala)
+    expect(filas.length).toBeGreaterThan(0)
+    for (const { servicioId, resultado: r } of filas) {
+      const fila = container.querySelector(`[data-ccr-servicio="${servicioId}"]`)
+      const s = fila.querySelectorAll('.cp-ccr-columnas > section')[1]
+      const cifra = r.valor.toLocaleString('es-ES', { maximumFractionDigits: r.decimales })
+      expect(s.querySelector('.cp-ccr-cifra').textContent).toBe(`${cifra} ${r.unidad}`)
+      expect(s.textContent).not.toContain('puntos porcentuales')
+      expect(!!s.querySelector('svg'), r.id).toBe(!!r.nuestro)
+    }
   })
 })

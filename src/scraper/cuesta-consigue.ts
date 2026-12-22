@@ -25,6 +25,14 @@
  * de la pandemia en la serie de infracciones (empezar ahí exageraría cualquier
  * subida). Si un servicio no tiene 2021, la base es su primer año posterior.
  *
+ * Un resultado que ya es un porcentaje (`escala: 'porcentaje'`) NO se indexa:
+ * se dice en puntos. Muchos de esos años valen 0 %, y sobre una base cero no
+ * hay índice posible: la serie perdería su dirección y la fila diría «sólo hay
+ * un año publicado», que es falso. Y donde la base es pequeña el índice existe
+ * pero engaña: de 0,33 % a 2,67 % «sube un 709 %», cuando lo que ha cambiado
+ * son 2,3 puntos de cada cien. La regla del año base es la misma, con el cero
+ * incluido; el grupo tampoco se indexa.
+ *
  * ## Qué NO dice
  *
  * Con el denominador congelado (el caso de casi todo el panel), el coste por
@@ -77,6 +85,12 @@ export interface ResultadoCC {
   pares?: { percentil?: number | null; mediana?: number | null; n?: number } | null
   paresSerie?: { anio: number; mediana: number; n: number }[] | null
   decimales?: number
+  /** Valor y serie van de 0 a 100: la evolución se dice en puntos, no en índice. */
+  escala?: 'porcentaje'
+  /** La cuenta que acompaña a la cifra, ya en texto. */
+  absoluto?: string
+  /** En qué fase aparece el último cambio; nunca por qué. */
+  contexto?: string
   comoSeLee?: string
   caveats?: string[]
 }
@@ -91,6 +105,13 @@ export interface SerieIndexada {
   puntos: PuntoIndice[]
   ultimo: number
   /** Cambio del último año sobre la base, en puntos porcentuales. */
+  cambio: number
+}
+
+export interface CambioEnPuntos {
+  base: number
+  ultimo: number
+  /** valor(ultimo) − valor(base), en puntos porcentuales. */
   cambio: number
 }
 
@@ -110,6 +131,9 @@ export interface CuestaConsigue {
     valor: number
     /** Indexada sólo con dos años o más; un año suelto no tiene dirección. */
     nuestro: SerieIndexada | null
+    /** Sólo con `escala: 'porcentaje'` (y entonces `nuestro` y `grupo` son null). */
+    puntos: CambioEnPuntos | null
+    escala: 'porcentaje' | null
     /**
      * La mediana del grupo indexada sobre la MISMA base, cuando la fuente da su
      * serie (`paresSerie`, panel fijo). Sin ella, del grupo sólo hay el último
@@ -121,6 +145,8 @@ export interface CuestaConsigue {
     decimales: number
     percentil: number | null
     nPares: number | null
+    absoluto: string | null
+    contexto: string | null
     comoSeLee: string | null
   } | null
   promesas: readonly string[]
@@ -144,6 +170,17 @@ export function indexar(
   const conIndice = desde.map((p) => ({ anio: p.anio, indice: (p.valor / enBase) * 100 }))
   const ultimo = conIndice[conIndice.length - 1]
   return { base, puntos: conIndice, ultimo: ultimo.anio, cambio: ultimo.indice - 100 }
+}
+
+/**
+ * El cambio de un porcentaje desde `base`, en puntos. Un cero en la base es un
+ * valor como otro. null con menos de dos años desde ella.
+ */
+function enPuntos(serie: { anio: number; valor: number }[], base: number): CambioEnPuntos | null {
+  const desde = serie.filter((p) => p.anio >= base).sort((a, b) => a.anio - b.anio)
+  if (desde.length < 2) return null
+  const ultimo = desde[desde.length - 1]
+  return { base, ultimo: ultimo.anio, cambio: ultimo.valor - desde[0].valor }
 }
 
 const num = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
@@ -184,6 +221,7 @@ export function cuestaConsigue(
   if (resultado) {
     const serie = (resultado.serie ?? []).filter((p) => num(p.valor))
     const baseRes = anioBase(serie.map((p) => p.anio))
+    const escala = resultado.escala ?? null
     const ultimo = serie.slice().sort((a, b) => b.anio - a.anio)[0]
     if (ultimo)
       res = {
@@ -192,9 +230,11 @@ export function cuestaConsigue(
         unidad: resultado.unidad,
         periodo: resultado.periodo,
         valor: ultimo.valor,
-        nuestro: baseRes !== null ? indexar(serie, baseRes) : null,
+        nuestro: baseRes !== null && !escala ? indexar(serie, baseRes) : null,
+        puntos: baseRes !== null && escala ? enPuntos(serie, baseRes) : null,
+        escala,
         grupo:
-          baseRes !== null && resultado.paresSerie?.length
+          baseRes !== null && !escala && resultado.paresSerie?.length
             ? indexar(
                 resultado.paresSerie.map((p) => ({ anio: p.anio, valor: p.mediana })),
                 baseRes,
@@ -204,6 +244,8 @@ export function cuestaConsigue(
         decimales: num(resultado.decimales) ? resultado.decimales : 1,
         percentil: num(resultado.pares?.percentil) ? resultado.pares!.percentil! : null,
         nPares: num(resultado.pares?.n) ? resultado.pares!.n! : null,
+        absoluto: resultado.absoluto ?? null,
+        contexto: resultado.contexto ?? null,
         comoSeLee: resultado.comoSeLee ?? null,
       }
   }
@@ -257,5 +299,14 @@ export function filasCuestaConsigue(data: {
  */
 export function direccion(cambio: number): 'sube' | 'baja' | 'igual' {
   if (Math.abs(cambio) < 1) return 'igual'
+  return cambio > 0 ? 'sube' : 'baja'
+}
+
+/**
+ * La misma palabra para un cambio en puntos porcentuales. «igual» por debajo de
+ * 0,05 puntos: lo que se pintaría «0,0».
+ */
+export function direccionPuntos(cambio: number): 'sube' | 'baja' | 'igual' {
+  if (Math.abs(cambio) < 0.05) return 'igual'
   return cambio > 0 ? 'sube' : 'baja'
 }

@@ -4,7 +4,7 @@ import { useOfficials } from '../../hooks/useOfficials'
 import { usePromises } from '../../hooks/usePromises'
 import { estadoLlano } from '../../lib/estado-llano'
 import { useRevelado } from '../../hooks/useRevelado'
-import { direccion, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
+import { direccion, direccionPuntos, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
 import { rutaDeServicio } from '../../scraper/ruta-de-servicio'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
@@ -33,6 +33,9 @@ import { useLocale, useT } from '../../i18n'
  */
 
 const pct = (n) => Math.abs(Math.round(n)).toLocaleString('es-ES')
+/** Puntos porcentuales sin signo, siempre con un decimal: «12,0». */
+const pp = (n) =>
+  Math.abs(n).toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 /** Año con fracción de una fecha ISO: «2023-06-17» → 2023,46. */
 function anioFraccion(iso) {
@@ -239,7 +242,13 @@ function Cuesta({ coste, t, mandatoDesde }) {
 function Consigue({ resultado, t, mandatoDesde }) {
   if (!resultado) return <p className="cp-ccr-nota">{t('eficiencia.ccr.resultado.sin')}</p>
   const r = resultado
-  const valor = `${r.valor.toLocaleString('es-ES', { maximumFractionDigits: r.decimales ?? 1 })} ${r.unidad}`
+  // Un porcentaje lleva siempre sus decimales («22,0 %»): así se lee junto a
+  // sus puntos, que también los llevan.
+  const decimales = r.decimales ?? 1
+  const valor = `${r.valor.toLocaleString('es-ES', {
+    minimumFractionDigits: r.escala ? decimales : undefined,
+    maximumFractionDigits: decimales,
+  })} ${r.unidad}`
   const dir = r.nuestro ? direccion(r.nuestro.cambio) : null
   // La línea del grupo, sólo si la fuente da su serie (panel fijo): la misma
   // frase de dirección que la columna del coste.
@@ -259,30 +268,52 @@ function Consigue({ resultado, t, mandatoDesde }) {
         igual: rellena(t('eficiencia.ccr.grupo.igual'), { base: grupo.base, fin: grupo.ultimo }),
       }[direccion(grupo.cambio)]
     : ''
-  const frase = r.nuestro
+  const frase = r.puntos
     ? {
-        sube: rellena(t('eficiencia.ccr.resultado.sube'), {
-          base: r.nuestro.base,
-          fin: r.nuestro.ultimo,
-          pct: pct(r.nuestro.cambio),
+        sube: rellena(t('eficiencia.ccr.resultado.puntos.sube'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
+          pp: pp(r.puntos.cambio),
         }),
-        baja: rellena(t('eficiencia.ccr.resultado.baja'), {
-          base: r.nuestro.base,
-          fin: r.nuestro.ultimo,
-          pct: pct(r.nuestro.cambio),
+        baja: rellena(t('eficiencia.ccr.resultado.puntos.baja'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
+          pp: pp(r.puntos.cambio),
         }),
-        igual: rellena(t('eficiencia.ccr.resultado.igual'), {
-          base: r.nuestro.base,
-          fin: r.nuestro.ultimo,
+        igual: rellena(t('eficiencia.ccr.resultado.puntos.igual'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
         }),
-      }[dir]
-    : rellena(t('eficiencia.ccr.resultado.unAnio'), { periodo: r.periodo })
+      }[direccionPuntos(r.puntos.cambio)]
+    : r.nuestro
+      ? {
+          sube: rellena(t('eficiencia.ccr.resultado.sube'), {
+            base: r.nuestro.base,
+            fin: r.nuestro.ultimo,
+            pct: pct(r.nuestro.cambio),
+          }),
+          baja: rellena(t('eficiencia.ccr.resultado.baja'), {
+            base: r.nuestro.base,
+            fin: r.nuestro.ultimo,
+            pct: pct(r.nuestro.cambio),
+          }),
+          igual: rellena(t('eficiencia.ccr.resultado.igual'), {
+            base: r.nuestro.base,
+            fin: r.nuestro.ultimo,
+          }),
+        }[dir]
+      : rellena(t('eficiencia.ccr.resultado.unAnio'), { periodo: r.periodo })
   return (
     <>
       <div>
         <span className="mono cp-ccr-cifra">{valor}</span>
         <span className="cp-ccr-nota"> · {r.etiqueta}</span>
       </div>
+      {r.absoluto && (
+        <p className="mono cp-ccr-nota" data-ccr="absoluto">
+          {r.absoluto}
+        </p>
+      )}
       {r.nuestro && (
         <FiguraIndice
           nuestra={r.nuestro}
@@ -301,11 +332,16 @@ function Consigue({ resultado, t, mandatoDesde }) {
           ? rellena(t('eficiencia.ccr.resultado.pares'), { p: r.percentil, n: r.nPares })
           : ''}
       </p>
+      {r.contexto && (
+        <p className="cp-ccr-salvedad" data-ccr="contexto">
+          {r.contexto}
+        </p>
+      )}
       {/* La nota sobre el grupo dice lo que hay, en tres casos: su serie (las
           bibliotecas: panel fijo, con su n), sólo su último año (la
           criminalidad), o ningún grupo (el agua). Decir «sólo el último año»
           de un resultado sin comparables, o de uno con su serie, era falso. */}
-      {r.nuestro && (
+      {(r.nuestro || r.escala) && (
         <p className="cp-ccr-nota" data-ccr="nota-grupo">
           {grupo && r.nGrupo != null
             ? rellena(t('eficiencia.ccr.resultado.serieGrupo'), { n: r.nGrupo })

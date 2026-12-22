@@ -2,6 +2,15 @@ import { Card, Pill, SectionHead } from '../Primitives'
 import { Sparkline } from '../Charts'
 import { TIER_TONE } from './Escalones'
 
+/** Lo que hay que leer con la cifra: `comoSeLee` y, si lo trae, `contexto`. */
+const ESTILO_LECTURA = {
+  margin: '10px 0 0',
+  paddingLeft: 10,
+  borderLeft: '2px solid var(--intel, var(--border))',
+  fontSize: 'var(--fs-aux)',
+  color: 'var(--ink70, var(--ink50))',
+}
+
 /**
  * Un RESULTADO, publicado al lado del coste y nunca dentro de él.
  *
@@ -20,7 +29,14 @@ export function Resultado({ resultado, id }) {
   if (!resultado) return null
   const r = resultado
   const p = r.pares
-  const cifra = (v) => v.toLocaleString('es-ES', { maximumFractionDigits: r.decimales ?? 1 })
+  // Un porcentaje lleva siempre sus decimales («22,0 %»), como en la fila
+  // «Consigue» de /eficiencia.
+  const decimales = r.decimales ?? 1
+  const cifra = (v) =>
+    v.toLocaleString('es-ES', {
+      minimumFractionDigits: r.escala ? decimales : undefined,
+      maximumFractionDigits: decimales,
+    })
 
   return (
     <div
@@ -57,6 +73,15 @@ export function Resultado({ resultado, id }) {
         </span>
       </div>
 
+      {r.absoluto && (
+        <p
+          className="mono"
+          style={{ margin: '4px 0 0', fontSize: 'var(--fs-aux)', color: 'var(--ink50)' }}
+        >
+          {r.absoluto}
+        </p>
+      )}
+
       {r.serie?.length >= 2 && (
         <div style={{ marginTop: 8, maxWidth: 300 }}>
           <Sparkline data={r.serie.map((s) => s.valor)} color="var(--intel)" />
@@ -85,17 +110,8 @@ export function Resultado({ resultado, id }) {
         </p>
       )}
 
-      <p
-        style={{
-          margin: '10px 0 0',
-          paddingLeft: 10,
-          borderLeft: '2px solid var(--intel, var(--border))',
-          fontSize: 'var(--fs-aux)',
-          color: 'var(--ink70, var(--ink50))',
-        }}
-      >
-        {r.comoSeLee}
-      </p>
+      <p style={ESTILO_LECTURA}>{r.comoSeLee}</p>
+      {r.contexto && <p style={ESTILO_LECTURA}>{r.contexto}</p>}
 
       {r.caveats?.length > 0 && (
         <ul
