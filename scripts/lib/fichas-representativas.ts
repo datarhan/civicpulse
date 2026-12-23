@@ -46,6 +46,7 @@ import { conEstado, ESTADO_PESTANAS } from '../../src/scraper/reader-review'
 import { computeDepartmentStats } from '../../src/lib/department-stats'
 import { bioReportRoutes } from '../../src/lib/journalist-links'
 import { ALLOWED_FINDING_SEVERITIES } from '../../src/scraper/pleno-finding'
+import { listaDeclarada } from '../../src/scraper/eiel-servicios'
 
 /** Un snapshot de `public/data` por su nombre relativo (`pleno-claims/index.json`); null si no está. */
 export type LeerSnapshot = (nombre: string) => unknown
@@ -218,8 +219,16 @@ export const ELECTORES: Record<
       const conTitular = new Set(
         lista(leer('competencias.json'), 'asignaciones').map((a) => a.clave),
       )
-      return elige(lista(leer('indicadores.json'), 'indicadores'), (i) => String(i.id), [
+      const indicadores = leer('indicadores.json') as Fila | null
+      const resultados = lista(indicadores?.resultados)
+      const eiel = leer('eiel.json')
+      return elige(lista(indicadores, 'indicadores'), (i) => String(i.id), [
         (i) => si(conTitular.has(i.id)),
+        // Con resultado junto al coste; y antes aún, la que además nombra los
+        // sitios declarados en mal estado (la misma regla que la página).
+        (i) =>
+          si(resultados.some((r) => r.servicioRelacionado === i.id)) +
+          si(listaDeclarada(String(i.id), resultados, eiel)?.filas.length),
         (i) =>
           si(i.pares) +
           si((i.serie ?? []).filter((p: Fila) => p.estado === 'declarado').length > 1) +

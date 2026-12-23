@@ -44,7 +44,7 @@ Everything produced by the convention above. Safe to delete and rebuild.
 | File                                                | Schema / CLI                                                                                                                                                                                                                                                                                                                      |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `promises.json`                                     | `src/scraper/promises.ts` · `npm run reply`, `freeze:set`, `freeze:clear`, `aviso-promesas`, `corregir-promesa`                                                                                                                                                                                                                   |
-| `pleno-votes.json`                                  | `src/scraper/pleno-votes.ts` · `npm run pleno-vote`, `promote-vote`, `retract-vote`, `corregir-voto`                                                                                                                                                                                                                              |
+| `pleno-votes.json`                                  | `src/scraper/pleno-votes.ts` · `npm run pleno-vote`, `promote-vote`, `retract-vote`, `corregir-voto`, `corregir-resultado`                                                                                                                                                                                                        |
 | `pleno-findings.json`                               | `src/scraper/pleno-finding.ts` · `npm run promote-claim`, `finding-reply`, `correct-pleno-finding`                                                                                                                                                                                                                                |
 | `press-findings.json`                               | `src/scraper/press-finding.ts` · rows arrive only through `npm run auto-curate-press` (`informational` only) · `correct-press-finding`                                                                                                                                                                                            |
 | `journalist-reports.json` (+ `journalist-reports/`) | `src/scraper/journalist.ts` · `npm run promote-report`, `correct-journalist-report`, `journalist-reply`, `repoint-source-url`, `journalist:archive`, `journalist:archive-sources`                                                                                                                                                 |
@@ -58,6 +58,7 @@ Everything produced by the convention above. Safe to delete and rebuild.
 | `requisitos-cargo.json`                             | curated · cited al BOE · hand-edit via PR                                                                                                                                                                                                                                                                                         |
 | `eficiencia-findings.json`                          | `src/scraper/eficiencia-finding.ts` · `npm run promote-indicador`, `correct-indicador`, `retract-indicador`                                                                                                                                                                                                                       |
 | `eficiencia-preguntas.json`                         | `src/scraper/eficiencia-preguntas.ts` · curated · hand-edit via PR                                                                                                                                                                                                                                                                |
+| `resultados-replicas.json`                          | `src/scraper/resultado-replica.ts` · `npm run resultado-reply` · `check:resultados-replicas` · absent until the first reply                                                                                                                                                                                                       |
 | `competencias.json`                                 | `src/scraper/competencias.ts` · curated · hand-edit via PR · `npm run competencia-reply` · `check:competencias`                                                                                                                                                                                                                   |
 | `opiniones-editor.json`                             | `src/scraper/opinion-editor.ts` · `npm run opinion -- publicar / replica / corregir / retirar / corregir-retirada` · `check:opiniones` · drafts in `editorial/opiniones/`                                                                                                                                                         |
 | `officials-corrections.json`                        | `src/scraper/officials-corrections.ts` · `npm run roster-correction` (`--alta` / `--baja` / `--retirar` / `--reply` / `--apply`) · `check:officials-corrections`                                                                                                                                                                  |
@@ -546,6 +547,44 @@ overwrites it. Change the bot's SQLite instead.
   n declared. Cadence `manual` 800d — the long budget is the re-check-upstream
   reminder, not a refresh promise.
 
+### Estado declarado (EIEL · outcome beside four cost cards)
+
+- **Pipeline** — `eiel.ts` + `eiel-resultados.ts` → `scrape:eiel` →
+  `eiel.json`, absent until the first confirmed run; `compute:indicadores`
+  embeds its `resultados` items. `/metodologia#estado-declarado` and every
+  sentence about it render only while the panel carries one of them.
+- **Source** — Encuesta de Infraestructura y Equipamientos Locales, one JSON
+  response per table and phase. Municipality and phase travel in the request
+  headers, not in the URL.
+- **Two permissions, both the ministry's to give** — asking
+  (`consultaAutomatizadaAdmitida`) and publishing (`licenciaComprobada` with its
+  attribution and licence). They are independent: the first gates only the
+  network preview, the second gates every write.
+- **Two steps** — a preview that writes nothing under `public/`, then
+  `npm run scrape:eiel -- --confirmar`, which rebuilds that same preview from
+  `.cache/eiel/` within 24 hours. In the electoral freeze it writes nothing that
+  changes.
+- **By hand, if programs may not ask but reuse is allowed** —
+  `npm run scrape:eiel -- --de-carpeta <dir> --listar` prints which responses are
+  missing, what to ask for and what to call each file (`<TABLA>-<fase>.json`); it
+  reads nothing, writes no manifest and exits 0. Then
+  `npm run scrape:eiel -- --de-carpeta <dir> --descargado-por "<Nombre Apellido>" --el YYYY-MM-DD [--vacias TABLA-fase,…] [--sin-fase YYYY,…]`
+  reads them without any request. The folder must be outside the repository and
+  the download at most 30 days old. Same parser and checks as the network path,
+  all or nothing, and confirmed the same way.
+- **Gotcha: empty responses** — an empty response carries neither municipality
+  nor phase, so on the hand path every one must be declared with `--vacias`, and
+  every phase the public page does not offer with `--sin-fase`. A table that is
+  empty in the newest phase with data, or in every phase, is refused even when
+  declared: it would silently move or delete a published figure.
+- **What is published about the download** — `fuente.descarga` says how, when and
+  what was declared, never who: its validator rejects a name. The name stays in
+  `.cache/eiel/avance.json` and the run manifest, both gitignored. Do not put it in
+  the commit message either: the repository's history is public.
+- **Gotcha: npm's `--`** — without it npm keeps the flags as its own
+  configuration and the script receives none; it refuses when it finds them in the
+  environment.
+
 ### Municipal hiring (procesos selectivos)
 
 - **Pipeline** — `procesos-selectivos.ts` → `procesos-selectivos.json`
@@ -920,7 +959,28 @@ overwrites it. Change the bot's SQLite instead.
   regmeet session's «Documentos» tab; `scripts/scrape-pleno-actas.ts` indexes
   them into `pleno-actas.json`, `npm run check:votos-acta` coteja each
   published tally against its acta, and `npm run corregir-voto` replaces a
-  wrong one with a signed record. A breakdown cited to the acta itself carries
+  wrong one with a signed record. `npm run corregir-resultado` does the same for
+  a wrong outcome or title, citing the session's acta or portal page; both write
+  `corrections[]`, where an entry with no `scope` is a breakdown one.
+  `npm run pleno-vote -- --file … --reason … --editor …` changes what is not the
+  claim on a published vote — área, cotejo marks, expediente, note
+  (`CAMPOS_ACTUALIZABLES`) — and records every field in `updates[]`, a separate
+  ledger that no page renders and that is absent while empty.
+  «Aprobado» is refused only when the seats against exceed those for plus every seat
+  of the corporation the tally does not list (`contradiceElReparto`); the seats on the
+  session's date come from `officials.json` (`scripts/lib/corporacion.ts`), and with an
+  unknown corporation or a listed group without seats nothing is judged. The commands
+  refuse only when **their own row** would be left contradicted, and never refuse a
+  withdrawal; any other contradicted row is a warning naming it, because a change in the
+  roster can contradict a row nobody touched. `check:votos-acta` reports each one as
+  `desmentida` and exits 1. When a command writes an «aprobado» it could not judge, it
+  says so on stderr with the row and what is missing. A new vote, typed or from a file,
+  must belong to a pleno in `plenos.json`, with that pleno's date.
+  A half marked `verificado` must cite a document of **that session** — the indexed acta
+  or the session's video (`scripts/lib/documento-de-sesion.ts`), never one of the kind it
+  already cites, so an outcome cited to regmeet is verified only by the acta — and a
+  person signs it.
+  A breakdown cited to the acta itself carries
   no «sin cotejar» caveat; `breakdownNeedsCaveat` is the one predicate the vote
   card, `/datos` and `check:relations` read for it
 - **Withdrawal** — `npm run retract-vote` is the only way out. Three scopes, because the
@@ -941,6 +1001,11 @@ overwrites it. Change the bot's SQLite instead.
   — `pleno-vote` and `promote-vote` both run it, so a withdrawn vote cannot reappear
   without an explicit signed `--unretract`. Read-side twin: `check:relations`
   → `votes-retractions`
+  A vote with a tally or a deadline already withdrawn can still be withdrawn whole: the
+  partial entry stays live, the row comes back with its stamp, and the partial is lifted
+  only while the vote is published.
+  A scope can be withdrawn again once its previous withdrawal is lifted: only one entry
+  per vote and scope is live, and it is always the last one.
 - **Surfaces** — `/plenos` — `PlenoVotesBlock` (empty-state honest when no votes registered).
   A withdrawn breakdown renders `VoteBreakdownRetracted` in the tally's place on
   `/plenos/:id` and `/departamentos/:slug`; a withdrawn record simply is not there.

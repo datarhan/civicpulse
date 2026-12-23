@@ -7,7 +7,7 @@
  * Por eso sólo se mira `fase === 'fondo'`; «no es urgencia» no basta, porque
  * también existe la ratificación de un asunto sin dictaminar (`acta-votos.ts`).
  *
- * Cinco desenlaces, ninguno plegado en otro (DATA_INTEGRITY, reglas 2 y 3):
+ * Seis desenlaces, ninguno plegado en otro (DATA_INTEGRITY, reglas 2 y 3):
  *  - `coincide`: una sola votación de fondo y nada publicado la contradice.
  *  - `contradice`: un grupo que el acta nombra con otro sentido u otros escaños,
  *    o un sentido distinto de a favor/ausente frente a «por unanimidad».
@@ -17,13 +17,16 @@
  *  - `no-encontrada`: el acta no tiene fondo para ese punto, o lo tiene sin
  *    desglose legible. Nunca `coincide`: «no lo leí» no es «cuadra».
  *  - `sin-acta`: la sesión no tiene acta indexada. No cuenta como evaluada.
+ *  - `desmentida`: el propio reparto publicado no da el resultado publicado
+ *    (`desmentidas`). Manda sobre los demás, diga lo que diga el acta.
  *
  * Puro: lo usa `scripts/check-votos-acta.ts`, que sólo informa y nunca escribe.
  */
 import { SIN_DESGLOSE, type VotacionActa } from './acta-votos'
 import type { VoteByBloc } from './pleno-votes'
 
-export type ResultadoCotejo = 'coincide' | 'contradice' | 'ambigua' | 'no-encontrada' | 'sin-acta'
+export type ResultadoCotejo =
+  'coincide' | 'contradice' | 'ambigua' | 'no-encontrada' | 'sin-acta' | 'desmentida'
 
 export const RESULTADOS_COTEJO: readonly ResultadoCotejo[] = [
   'coincide',
@@ -31,6 +34,7 @@ export const RESULTADOS_COTEJO: readonly ResultadoCotejo[] = [
   'ambigua',
   'no-encontrada',
   'sin-acta',
+  'desmentida',
 ]
 
 export interface Cotejo {
@@ -160,8 +164,15 @@ export function resumenCotejo(c: Cotejo[]): {
   const leidos = porResultado.coincide + porResultado.contradice + porResultado.ambigua
 
   let motivo: string | null = null
-  if (porResultado.contradice > 0) {
-    motivo = `${porResultado.contradice} desglose(s) que el acta contradice`
+  if (porResultado.contradice > 0 || porResultado.desmentida > 0) {
+    motivo = [
+      porResultado.contradice > 0 &&
+        `${porResultado.contradice} desglose(s) que el acta contradice`,
+      porResultado.desmentida > 0 &&
+        `${porResultado.desmentida} resultado(s) que su propio reparto desmiente`,
+    ]
+      .filter(Boolean)
+      .join(' y ')
   } else if (c.length > 0 && evaluados === 0) {
     // Todo «sin-acta»: un índice de actas vacío o roto. Un cotejo que no comparó
     // nada no puede imprimir «ok» (regla 2). Sin desgloses publicados, no aplica.

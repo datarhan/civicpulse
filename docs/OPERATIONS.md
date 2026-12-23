@@ -159,11 +159,12 @@ rewrites the same files, every agent's opening pull conflicts, and only
 | `deploy-vercel.yml`               | push, plus `workflow_run` after **every** workflow that pushes to `main` (see below)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `batch-reminder.yml`              | Mondays 08:00 UTC — nudges the queja batch registrar                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `pull-quejas.yml`                 | daily 04:00 UTC (before the scrape), and dispatched by the bot on every confirmed `/olvidar` when `GITHUB_DISPATCH_TOKEN` is set on Fly; two runs never overlap (`concurrency`) — pulls the bot's `/export/quejas.json` from Fly.io into `public/data/`, then `scripts/fotos-quejas.mjs` prunes the photos of quejas no longer in it and fetches the anonymized photos it links from `/export/quejas-photos/`. Live since 2026-08-02. Needs `vars.BOT_EXPORT_URL`: without it the run fails (`exit 1`) and its step summary says how to set it. The bot anonymizes the photos hourly on its volume (`QUEJAS_PHOTOS_DIR`); without `GEMINI_API_KEY` on Fly it holds every one                                                                                                                                                                                                                                                  |
-| `ingest-finding-responses.yml`    | label `publicar` (applied by a maintainer) on an issue labelled `derecho-replica` **and** `hallazgo`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| `ingest-journalist-responses.yml` | label `publicar` (applied by a maintainer) on an issue labelled `derecho-replica` **and** `periodista`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| `ingest-pleno-votes.yml`          | label `publicar` (applied by a maintainer) on an issue from the `pleno-vote.yml` form                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
-| `ingest-queja-responses.yml`      | label `publicar` (applied by a maintainer) on an issue from the `queja-response.yml` form                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| `ingest-eficiencia-responses.yml` | label `publicar` (applied by a maintainer) on an issue labelled `derecho-replica` **and** `eficiencia`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| `ingest-finding-responses.yml`    | label `publicar`, or a comment `/publicar <code>`, by a maintainer, on an issue labelled `derecho-replica` **and** `hallazgo`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `ingest-journalist-responses.yml` | label `publicar`, or a comment `/publicar <code>`, by a maintainer, on an issue labelled `derecho-replica` **and** `periodista`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `ingest-pleno-votes.yml`          | label `publicar`, or a comment `/publicar <code>`, by a maintainer, on an issue from the `pleno-vote.yml` form                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `ingest-queja-responses.yml`      | label `publicar`, or a comment `/publicar <code>`, by a maintainer, on an issue from the `queja-response.yml` form                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `ingest-eficiencia-responses.yml` | label `publicar`, or a comment `/publicar <code>`, by a maintainer, on an issue labelled `derecho-replica` **and** `eficiencia`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `ingest-resultado-responses.yml`  | label `publicar`, or a comment `/publicar <code>`, by a maintainer, on an issue labelled `derecho-replica` **and** `resultado`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | `bot.yml`                         | PR touching `bot/**` or a file the bot reads outside it, and called by `bot-deploy.yml` (`workflow_call`) on every deploy — typechecks the bot and runs its own suite, both with `working-directory: bot`. Its tests ran in no workflow until 2026-09-09 and its types in none until 2026-09-14: the root `npm test` only globs `tests/**` and `src/**`, and the root `tsc` does not cover `bot/`. The bot's tests read a fixture for the LOREG freeze (`PROMISES_JSON`), never the live `promises.json`: otherwise a `freeze:set` would turn them red and block the very deploy that carries the freeze                                                                                                                                                                                                                                                                                                                      |
 | `bot-deploy.yml`                  | push to `main` touching `bot/**` or a file the bot image reads outside it — the LOREG `frozenUntil` lives in `promises.json`; `tests/bot-despliegue.test.js` derives the list from `bot/src` — first runs `bot.yml` and **deploys only if it is green** (until 2026-09-27 the two ran in parallel, so a red bot reached Fly anyway), then `flyctl deploy --remote-only --env GIT_SHA=…`, then polls `/health` (the URL comes from `WEBHOOK_URL` in `bot/fly.toml`) for up to three minutes and goes red unless it reports **that** commit as `version` with `webhookAuthenticated: true`. Refuses to run from any ref but `main`, and deploys queue rather than cancel each other. Committing is not deploying: on 2026-09-09 the calendar gained a prize closing in 36 days while Fly still served a build from hours earlier, with every check green. Fails loudly if `FLY_API_TOKEN` is missing rather than skipping green |
 | `cesel-entrega.yml`               | Mondays 06:00 UTC in **November, December and January only** — the one window in which a new coste-efectivo entrega can appear (see below)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
@@ -173,18 +174,67 @@ Each ingest workflow parses the structured form, calls the matching curator CLI,
 commits, and closes the issue with a permalink. Git history is the sole audit
 trail.
 
-**Nothing publishes on submission.** The form's own labels only route the issue;
-publishing takes the label `publicar`, which no template applies, and the
-workflow checks that whoever applied it has write access before it touches
-anything. Until 2026-09-25 the template's label was enough to commit to `main`
-and deploy, and `edited` re-ran the ingest on every edit, so anyone with a
-GitHub account could publish a text under a group's name. Before applying
-`publicar`, confirm the reply comes from who it claims (the group's or
-institution's email). `tests/ingesta-aprobacion.test.js` holds the rule.
+**Nothing publishes on submission.** The form's own labels only route the issue.
+Publishing takes two acts by someone with write access, and the workflow checks
+that access through the API in both. Until 2026-09-25 the template's label was
+enough to commit to `main` and deploy, and `edited` re-ran the ingest on every
+edit, so anyone with a GitHub account could publish a text under a group's name.
+`tests/ingesta-aprobacion.test.js` holds the rule.
+
+1. Confirm the reply comes from who it claims (the group's or institution's
+   email), then add the label `publicar`, which no template applies. The
+   workflow publishes nothing. It reads the issue as it is now, tries the
+   curator CLI on a throwaway checkout, and posts one comment: every field that
+   would be written, each in its own code block with its length, and a code. Long
+   lines are wrapped for reading only, and the comment says where.
+2. Read that comment in full (not the issue, which GitHub may render
+   differently) and reply with the line it gives and nothing else:
+   `/publicar <16 hex digits>`. The workflow publishes, commits and closes the
+   issue.
+
+By hand it is the same: run the workflow with `issue_number`, then again with
+the code in `confirmacion`. The label has to be on the issue both times.
+
+**What was confirmed is what publishes.** The extract carries a SHA-256 over the
+form, the issue number and every field that gets written, and a random number
+drawn for that comment; the code is the start of a second hash over both
+(`scripts/lib/ingesta-replica.ts`). So whoever writes the text cannot choose or
+predict its code, and putting the label back always shows a new one. The second
+run finds the last extract the workflow itself posted, however many comments
+came after, and publishes only if the code is that extract's **and** its whole
+hash matches the text as it is now. An edit that changes one published character
+voids it; one that changes nothing published does not. The hash goes into the
+commit message (`Extracto-SHA256:`), which is how a repeated confirmation is told
+«Ya está publicada». If the CLI changes nothing, the issue closes with «Ya estaba
+publicada: no se ha cambiado nada». The date of a reply that carries none is the
+day it is confirmed, and the extract says so.
+
+A refusal comments why. To retry, remove `publicar` and put it back: that posts
+a new extract to read, with a new code. A comment by someone with write access
+that starts with `/publicar` and is not exactly the order gets the exact line to
+write; spaces or line breaks after the code do not matter, but with any before the
+order the run does not start and there is no answer. Any other comment is
+ignored with no answer, and so is one from somebody who is not a collaborator, or
+on an issue without the label. A run by hand on an issue without the form's labels
+goes red and says so only in its log. Before any of this the script refuses text
+that is not plain (HTML, formatted links, tables, headings, renumbered lists,
+invisible characters) and form headings that are repeated or out of place, quoting
+the line. A text whose extract does not fit in a GitHub comment (65,536 characters)
+cannot be confirmed this way: the workflow says so, and a maintainer runs the CLI.
+
+**One queue per issue.** Replies on different issues run independently; two runs
+on the same issue wait for each other. Each run checks out today's default
+branch, not the event's commit, so re-running an old one reads the current
+freeze. If `main` moves meanwhile, `scripts/empujar-replica.sh` rebases, checks
+the freeze again and retries. Two replies that touch the same file within a
+minute can conflict: the loser is refused with a «No se ha publicado» comment on
+its own issue, and publishes after a new extract is confirmed.
 
 Several templates share the `derecho-replica` label, so each ingest routes on
 the label that only its own template applies (`hallazgo`, `periodista`,
-`eficiencia`). Routing by exclusion (`ingest-finding-responses.yml` used to
+`eficiencia`, `resultado`). GitHub applies a form's label only if it already
+exists in the repository, so a new one has to be created there first. Routing by
+exclusion (`ingest-finding-responses.yml` used to
 skip only `eficiencia`) made the pleno ingester fire on promise, competencia and
 journalist replies and comment «no se pudieron extraer los campos obligatorios»
 on a valid reply — indistinguishable, to whoever wrote it, from a rejection.
@@ -759,6 +809,7 @@ All report-only inside `scrape:all`; run any of them directly.
 | `check:surfaces`                  | public pages nobody has read lately, or a reader-review flag left standing   |
 | `check:indicadores`               | a `/eficiencia` figure that no longer resolves to its source cell            |
 | `check:eficiencia-findings`       | a signed ficha asserting a figure its source has since revised               |
+| `check:resultados-replicas`       | an institution's published reply whose figure is no longer on the page       |
 | `check:dea`                       | a frontier score that no longer reproduces, or names a third party           |
 | `check:competencias`              | a nightly `officials.json` moving the name printed beside a published figure |
 | `check:sparse`                    | a working tree pruned by a foreign `sparse-checkout` (also in pre-commit)    |
@@ -867,11 +918,16 @@ reports «not exercised» rather than a silence it did not measure.
 
 ### The health digest: red, clean, or «sin comprobar»
 
-`monitor:health` runs every guard in its list and reads each one three ways
+`monitor:health` runs every guard in its list and reads each one four ways
 (`clasificarGuarda` in `src/scraper/health-monitor.ts`): **red**, exit ≠ 0 — a 🔴
-integrity alert, even when the output also says SALTADO; **clean**, exit 0; or
+integrity alert, even when the output also says SALTADO; **clean**, exit 0;
 **«sin comprobar»**, exit 0 with the guard saying in its own words that it
-measured nothing, or nothing of one part: «SALTADO» or «NO COMPROBADO». Until
+measured nothing, or nothing of one part: «SALTADO» or «NO COMPROBADO»; or
+**«nada todavía»**, exit 0 with «SIN RÉPLICAS TODAVÍA», when what it guards has
+never existed. That last one is a plain note in the day's summary
+(`monitor:health --explain`), never in an alert, with no streak, and
+only `check:resultados-replicas` prints it, after asking git that the file is not
+a lost one: tracked or in the history but absent from disk is red. Until
 2026-10-06 the digest knew only the first two. `runCheck` read any exit 0 as
 clean, so `check:queues` without `editorial/`, `check:verified-compose` and
 `check:veredictos` without the gitignored base, `check:solicitudes` without a

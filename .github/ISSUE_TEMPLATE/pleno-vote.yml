@@ -9,9 +9,22 @@ body:
         Gracias por colaborar. Este formulario ingresa transcripciones de votos
         registrados en actas oficiales del Pleno de Riba-roja de Túria. El dato
         se valida con el esquema en `src/scraper/pleno-votes.ts` y se publica
-        tras revisión humana: cuando un mantenedor lo coteja con el acta y lo
-        aprueba, no al enviar este formulario. No aceptamos interpretaciones,
-        sólo la cita literal del acta.
+        tras revisión humana, no al enviar este formulario: primero aparece en un
+        comentario de este issue el texto exacto que se publicaría, y se publica
+        cuando quien mantiene el sitio confirma ese texto. No aceptamos
+        interpretaciones, sólo la cita literal del acta.
+
+        No recoge plazos de ejecución. Un plazo sólo entra cuando quien mantiene
+        el sitio publica la votación a mano, con su cláusula copiada del acta.
+
+        Sólo sirve para votaciones que aún no están publicadas. Para corregir una
+        publicada, mira https://www.civicpulse.es/aviso-legal#rectificacion.
+
+        Escribe en texto corriente: sin formato, sin HTML y con los enlaces tal
+        cual (https://…). En los campos que piden un número, una fecha o una
+        lista de votos, sólo eso. Lo que no se pueda leer así no se publica, y te
+        lo diremos en este issue. Si editas algo de lo que se publica antes de que
+        se confirme, hay que volver a confirmarlo.
 
   - type: input
     id: pleno-id
@@ -26,6 +39,7 @@ body:
     id: item-number
     attributes:
       label: 'Número de punto en el orden del día'
+      description: 'Sólo la cifra, sin ceros delante.'
       placeholder: '3'
     validations:
       required: true
@@ -60,7 +74,7 @@ body:
         ```
         PSOE:a_favor:11
         PP:en_contra:7
-        VOX:abstencion:2
+        VOX:abstencion:1
         Compromís:a_favor:1
         ```
         Direcciones admitidas: `a_favor`, `en_contra`, `abstencion`, `ausente`.
@@ -73,52 +87,69 @@ body:
       # No pongas aquí una URL de ejemplo: el portal municipal se ha reorganizado
       # dos veces y la que había (…/plenos/2026/acta-20-abril.pdf) devuelve 404,
       # así que hacía de modelo de una ruta que ya no existe. El texto de esta
-      # etiqueta lo lee ingest-pleno-votes.yml por su literal — cámbialo allí a la vez.
+      # etiqueta lo lee scripts/lib/ingesta-replica.ts por su literal — cámbialo allí a la vez.
       label: 'URL del acta oficial'
       description: |
-        Enlace al documento donde consta el acuerdo. Preferiblemente el acta;
-        si no está publicada, el portal de sesiones (regmeet.com) o el vídeo de
-        la sesión. El esquema rechaza una URL cuyo tipo de documento no pueda
-        reconocer, y rechaza atribuir el desglose por grupos a una fuente que
-        no lo publica.
+        Enlace al documento donde constan el resultado y los votos por grupo: se
+        citará para las dos cosas. Se admiten el PDF del acta en la pestaña
+        «Documentos» de la sesión en regmeet.com o, si el acta no está
+        publicada, el vídeo de la sesión en YouTube, con un enlace de la forma
+        youtube.com/watch?v=…, youtube.com/live/… o youtu.be/…
+
+        Tiene que ser el acta o el vídeo de ESE pleno: lo comparamos con
+        nuestras listas de actas y de vídeos, y si no coincide o todavía no lo
+        tenemos, no se publica. Un documento de ribarroja.es sólo vale si es el
+        acta que consta en esa lista. La página de la sesión en regmeet.com no
+        vale: no publica quién votó qué.
     validations:
       required: true
 
   - type: input
+    id: consultado
+    attributes:
+      label: 'Día en que consultaste ese documento (AAAA-MM-DD)'
+      description: 'El día en que abriste el enlace y leíste en él la votación. Se publica junto a la fuente.'
+      placeholder: '2026-05-02'
+    validations:
+      required: true
+
+  - type: dropdown
     id: department
     attributes:
       label: 'Departamento / concejalía (opcional)'
-      placeholder: 'Hacienda'
+      # Las áreas de src/scraper/departments.ts; lo sostiene tests/ingesta-replica.test.ts.
+      options:
+        - Alcaldía
+        - Urbanismo
+        - Obras públicas
+        - Medio ambiente
+        - Movilidad
+        - Deportes
+        - Educación
+        - Cultura
+        - Fiestas
+        - Juventud
+        - Mayores
+        - Servicios sociales
+        - Salud
+        - Igualdad
+        - Transparencia
+        - Hacienda
+        - Contratación
+        - Seguridad
+        - Empleo y economía
+        - Comercio
+        - Agricultura
+        - Turismo
+        - Vivienda
+        - Recursos humanos
+        - Servicios generales
+        - Bienestar animal
+        - Innovación
+        - Comunicación
 
   - type: input
     id: expediente
     attributes:
       label: 'Expediente (opcional)'
       placeholder: '4305/2026/GEN'
-
-  - type: input
-    id: due-by
-    attributes:
-      label: 'Plazo de ejecución (opcional, ISO YYYY-MM-DD)'
-      description: |
-        Fecha por la que el acuerdo debe estar ejecutado, si el acta lo indica
-        explícitamente. Si rellenas este campo, es obligatorio rellenar también
-        la cita literal del plazo en el campo siguiente.
-      placeholder: '2026-10-20'
-
-  - type: textarea
-    id: due-by-source
-    attributes:
-      label: 'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)'
-      description: |
-        Texto exacto del acta que fija el plazo, por ejemplo:
-        «con plazo de ejecución de 6 meses desde la aprobación». Sin cita
-        verbatim el plazo no se publica — es una garantía editorial contra
-        las atribuciones sin base documental.
-      placeholder: 'con plazo de ejecución de 6 meses desde la aprobación'
-
-  - type: textarea
-    id: note
-    attributes:
-      label: 'Nota editorial (opcional)'
-      description: 'Por ejemplo: «Votación nominal» o «Con voto de calidad del Alcalde».'

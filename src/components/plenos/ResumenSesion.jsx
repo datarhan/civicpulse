@@ -7,6 +7,7 @@ import {
   votosDeLaSesion,
   votosEnBreve,
 } from '../../scraper/en-breve-plenos'
+import { estaCorregida } from '../../scraper/pleno-votes'
 import { rellena } from '../../lib/formatters'
 import { estiloEnBrevePlenos } from './plenos.css.js'
 import { rotuloDe, useT } from '../../i18n'
@@ -35,9 +36,10 @@ import { rotuloDe, useT } from '../../i18n'
  * @param {{
  *   agenda: { agenda?: object[] } | undefined,
  *   votos: object[],
+ *   registro?: import('../../scraper/pleno-votes').PlenoVotesSnapshot,
  * }} props
  */
-export function ResumenSesion({ agenda, votos }) {
+export function ResumenSesion({ agenda, votos, registro }) {
   const t = useT()
   const puntos = agenda?.agenda
   const o = useMemo(
@@ -46,7 +48,16 @@ export function ResumenSesion({ agenda, votos }) {
   )
   const vocabulario = useMemo(() => vocabularioDelOrdenDelDia(puntos ?? []), [puntos])
   const v = useMemo(() => votosEnBreve(votos), [votos])
-  const filas = useMemo(() => votosDeLaSesion(votos), [votos])
+  const filas = useMemo(
+    () =>
+      votosDeLaSesion(votos).map((f) => ({
+        ...f,
+        corregida:
+          registro != null &&
+          estaCorregida(registro, { id: f.id, votesRetracted: f.retirado || null }),
+      })),
+    [votos, registro],
+  )
 
   return (
     <div className="cp-plenos-en-breve">
@@ -98,6 +109,7 @@ export function ResumenSesion({ agenda, votos }) {
                       </span>
                       <span className="cp-plenos-votos-desenlace">
                         {rotuloDe(t, `pleno.desenlace.${f.outcome}`, f.outcome)}
+                        {f.corregida && ` · ${t('plenoDetail.resumen.votos.corregido')}`}
                         {f.retirado && ` · ${t('plenoDetail.resumen.votos.retirado')}`}
                       </span>
                     </span>

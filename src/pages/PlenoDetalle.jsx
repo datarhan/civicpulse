@@ -6,6 +6,7 @@ import { AgendaRow } from '../components/plenos/AgendaRow'
 import { VoteTallyBar, DirectionLegend } from '../components/plenos/VoteTallyBar'
 import { VoteBreakdownRetracted } from '../components/plenos/VoteBreakdownRetracted'
 import { VoteBreakdownCorrected } from '../components/plenos/VoteBreakdownCorrected'
+import { VoteOutcomeCorrected } from '../components/plenos/VoteOutcomeCorrected'
 import { VoteProvenance } from '../components/plenos/VoteProvenance'
 import { ResumenSesion } from '../components/plenos/ResumenSesion'
 import DivisorLecturas from '../components/DivisorLecturas'
@@ -25,7 +26,12 @@ import {
 import { usePlenoFindings } from '../hooks/usePlenoFindings'
 import { fmtDateLong, fmtDateShort, rellena } from '../lib/formatters'
 import { conHuecos } from '../lib/huecos'
-import { breakdownNeedsCaveat, latestCorrection, VOTE_SOURCE_KINDS } from '../scraper/pleno-votes'
+import {
+  breakdownNeedsCaveat,
+  estaCorregida,
+  latestCorrection,
+  VOTE_SOURCE_KINDS,
+} from '../scraper/pleno-votes'
 import { rutaDeSesion, sesionDeParametro } from '../scraper/ruta-de-sesion'
 import { hallazgosPorTema } from '../scraper/hallazgos-por-tema'
 import { rotuloDe, useLocale, useT } from '../i18n'
@@ -517,6 +523,7 @@ function DetalleDeSesion({ id }) {
   )
   const groundedCount = cotejadas.total
   const aprobados = votes.filter((v) => v.outcome === 'aprobado').length
+  const corregidas = votesData ? votes.filter((v) => estaCorregida(votesData, v)).length : 0
 
   if (plenosLoading) {
     return <div style={{ padding: 32, color: 'var(--ink50)', fontSize: 'var(--fs-aux)' }}>…</div>
@@ -684,7 +691,9 @@ function DetalleDeSesion({ id }) {
               hallazgos— sigue debajo del divisor. La barra de resultados y la
               lista de títulos literales se han ido: las votaciones van en su
               tarjeta, y los títulos, en su pestaña. */}
-          {agendasData && votesData && <ResumenSesion agenda={agenda} votos={votes} />}
+          {agendasData && votesData && (
+            <ResumenSesion agenda={agenda} votos={votes} registro={votesData} />
+          )}
           <DivisorLecturas />
           {/* Lo que pliega «Ver: lo esencial» (components/Lecturas.jsx). */}
           <SeccionExperta
@@ -817,6 +826,29 @@ function DetalleDeSesion({ id }) {
                 {'. '}
                 {t('plenos.indice.lede.aviso')}
               </p>
+              {corregidas > 0 && (
+                <a
+                  data-votaciones-corregidas
+                  href="#pestana-votos"
+                  style={{
+                    display: 'block',
+                    marginTop: -16,
+                    fontSize: 'var(--fs-aux)',
+                    color: 'var(--civic)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  {rellena(
+                    t(
+                      corregidas === 1
+                        ? 'plenoDetail.line.corregidas.uno'
+                        : 'plenoDetail.line.corregidas.varios',
+                    ),
+                    { n: corregidas },
+                  )}{' '}
+                  ↓
+                </a>
+              )}
 
               {claimItems.length > 0 && (
                 <div>
@@ -920,6 +952,7 @@ function DetalleDeSesion({ id }) {
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, marginBottom: 8 }}>
                     {rec.itemNumber}. {rec.title}
                   </div>
+                  <VoteOutcomeCorrected votos={votesData} voteId={rec.id} />
                   {rec.votesRetracted ? (
                     <VoteBreakdownRetracted retraction={rec.votesRetracted} />
                   ) : (

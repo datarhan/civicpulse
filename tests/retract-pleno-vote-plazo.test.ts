@@ -46,7 +46,7 @@ const SIG = {
 }
 const REVOKE = {
   reason: 'el acta publicada fija ese plazo con estas mismas palabras',
-  editor: 'Test Curator',
+  editor: 'María de la Fuente Llorens',
   at: '2026-09-11T10:00:00.000Z',
 }
 const OVERDUE_BY = '2026-01-15'
@@ -214,16 +214,14 @@ describe('un plazo retirado no puede volver en silencio', () => {
     ).toThrow(PlenoVoteValidationError)
   })
 
-  it('el validador rechaza retirar el registro entero sobre un plazo retirado', () => {
-    // Mismo diseño que con el desglose: el paso puro es permisivo (debilita) y
-    // es el validador, que corre antes de CADA escritura, el que se niega.
+  it('la votación entera se puede retirar sobre un plazo retirado, que sigue retirado', () => {
     const snap = corpus()
     const id = conPlazo(snap).id
     const conRetracion = validateSnapshot(retractVoteDueBy(snap, id, SIG))
     expect(conRetracion.items.map((v) => v.id)).toContain(id) // ablación
-    expect(() => validateSnapshot(retractVoteRecord(conRetracion, id, SIG))).toThrow(
-      PlenoVoteValidationError,
-    )
+    const fuera = validateSnapshot(retractVoteRecord(conRetracion, id, SIG))
+    expect(fuera.items.map((v) => v.id)).not.toContain(id)
+    expect(findLiveRetraction(fuera, id, 'plazo')).toBeDefined()
   })
 })
 
@@ -382,7 +380,16 @@ describe('el snapshot publicado cumple el invariante del plazo', () => {
     const DATA = resolve(__dirname, '../public/data/pleno-votes.json')
     const snap = validateSnapshot(JSON.parse(readFileSync(DATA, 'utf8')))
     const byId = new Map(snap.items.map((v) => [v.id, v]))
-    const plazos = snap.retractions.filter((r) => isLiveRetraction(r) && r.scope === 'plazo')
+    // Retirada también entera no hay fila, y lo explica su propia entrada.
+    const enteras = new Set(
+      snap.retractions.filter((r) => r.scope === 'record').map((r) => r.voteId),
+    )
+    const plazos = snap.retractions.filter(
+      (r) =>
+        isLiveRetraction(r) &&
+        r.scope === 'plazo' &&
+        (byId.has(r.voteId) || !enteras.has(r.voteId)),
+    )
     let inspected = 0
     for (const r of plazos) {
       inspected += 1

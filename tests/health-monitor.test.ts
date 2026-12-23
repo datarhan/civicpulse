@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import {
   evaluateHealth,
@@ -10,6 +11,8 @@ import {
   lineaSinAvisos,
   rachasSinComprobar,
   tocaEnviar,
+  MARCA_NADA_TODAVIA,
+  MARCAS_SIN_COMPROBAR,
   NIGHTLY_STREAK_ALARM,
   type Observations,
 } from '../src/scraper/health-monitor'
@@ -467,6 +470,34 @@ describe('clasificarGuarda · salir 0 no es haber medido', () => {
   // Sin código —la mataron, o ni siquiera arrancó— no hay nada que absolver.
   it('una guarda sin código de salida es un fallo, ni salto ni verde', () => {
     expect(clasificarGuarda(null, '').desenlace).toBe('fallo')
+  })
+})
+
+describe('lo que todavía no existe no es un salto', () => {
+  const salida = `[check-x] ${MARCA_NADA_TODAVIA}: nadie ha contestado`
+  const nota = { check: 'check:x', motivo: salida }
+
+  it('es su propio desenlace, y ni el código ni un salto de verdad quedan tapados', () => {
+    expect(clasificarGuarda(0, salida)).toEqual({ desenlace: 'nada-todavia', motivo: salida })
+    expect(clasificarGuarda(1, salida).desenlace).toBe('fallo')
+    expect(clasificarGuarda(0, `${salida}\n[check-x] NO COMPROBADO: otra parte`).desenlace).toBe(
+      'sin-comprobar',
+    )
+    expect(MARCAS_SIN_COMPROBAR.some((m) => MARCA_NADA_TODAVIA.includes(m))).toBe(false)
+  })
+
+  it('no avisa nunca: sale en el resumen del día y no en un parte con avisos', () => {
+    const o = obs({ nadaTodavia: [nota] })
+    expect(evaluateHealth(o)).toEqual([])
+    expect(resumenIntegridad(o)).toBe('sin fallos · nada que mirar todavía: check:x')
+    expect(lineaSinAvisos(o.sinComprobar)).toContain('✓')
+
+    const avisos = evaluateHealth(obs({ integrity: [{ check: 'check:json', message: 'roto' }] }))
+    expect(avisos).toHaveLength(1)
+    // La orden no le pasa las notas al parte.
+    expect(readFileSync('scripts/monitor-health.ts', 'utf8')).toContain(
+      'formatAlerts(alerts, observations.sinComprobar)}',
+    )
   })
 })
 

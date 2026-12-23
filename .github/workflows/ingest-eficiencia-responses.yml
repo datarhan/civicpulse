@@ -14,8 +14,10 @@ name: Ingest eficiencia responses
 # ejecución de comandos con otro nombre.
 
 # Publicar exige APROBACIÓN. La plantilla del issue pone la etiqueta que lo
-# enruta; la que publica es `publicar`, que ninguna plantilla pone y que aplica
-# un mantenedor después de comprobar que el texto viene de quien dice venir.
+# enruta; la que cuenta es `publicar`, que ninguna plantilla pone y que aplica
+# un mantenedor después de comprobar que el texto viene de quien dice venir. Esa
+# etiqueta sólo enseña en un comentario lo que se publicaría; publica el
+# comentario «/publicar <código>» de un mantenedor, con el código que trae.
 # Hasta el 2026-09-25 la etiqueta de la propia plantilla bastaba para comitear en
 # main y desplegar, y `edited` volvía a publicar en cada edición: cualquiera con
 # cuenta de GitHub podía publicar un texto bajo el nombre de un grupo.
@@ -24,11 +26,17 @@ name: Ingest eficiencia responses
 on:
   issues:
     types: [labeled]
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       issue_number:
         description: Issue number to re-process
         required: true
+      confirmacion:
+        description: 'Vacío para ver el extracto; para publicarlo, las 16 cifras de su código'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -37,9 +45,24 @@ permissions:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    # Una cola por issue. Con una para todas, GitHub sólo guarda una pasada en
+    # espera y la siguiente la cancela: esa réplica se perdía sin decirlo. Dos
+    # issues a la vez pueden chocar al empujar; lo resuelve `empujar-replica.sh`,
+    # o lo dice en el issue del que pierde.
+    concurrency:
+      group: ingesta-${{ github.workflow }}-${{ github.event.issue.number || inputs.issue_number }}
+      cancel-in-progress: false
+    # El comentario que confirma lo filtra aquí quien puede escribirlo, para que un
+    # desconocido no ocupe la cola del issue ni ponga pasadas en rojo; el permiso de
+    # verdad lo mira el primer paso. `issue_comment` llega también de los PR.
     if: >
       github.event_name == 'workflow_dispatch' ||
-      (github.event.label.name == 'publicar' &&
+      (((github.event_name == 'issues' && github.event.label.name == 'publicar') ||
+        (github.event_name == 'issue_comment' &&
+          !github.event.issue.pull_request &&
+          startsWith(github.event.comment.body, '/publicar') &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+          contains(github.event.issue.labels.*.name, 'publicar'))) &&
         contains(github.event.issue.labels.*.name, 'derecho-replica') &&
         contains(github.event.issue.labels.*.name, 'eficiencia'))
     steps:
@@ -64,6 +87,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # La rama de hoy y no el commit del evento: al volver a lanzar una pasada
+          # vieja, ese commit no sabe si ha empezado la veda.
+          ref: ${{ github.event.repository.default_branch }}
+          # Con historia: `empujar-replica.sh` rebasa si `main` se ha movido.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
@@ -72,85 +100,107 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # El mismo guion en las seis. Con la etiqueta, prepara el extracto que se enseña
+      # (`paso=mostrar`); con «/publicar <código>», comprueba que ese extracto es lo
+      # que dice ahora el issue (`paso=publicar`). Sin `paso`, no hay nada que hacer.
       - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          CONFIRMACION: ${{ github.event.comment.body || inputs.confirmacion }}
         run: |
           set -euo pipefail
-          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body)
-
-          # Un opcional en blanco llega como «_No response_», que es lo que GitHub
-          # escribe en el cuerpo del issue, no lo que escribió quien envía: se descarta.
-          # tests/ingesta-sin-respuesta.test.js ejecuta esta función.
-          field() {
-            awk -v h="$1" 'BEGIN{cap=0} $0 == "### " h {cap=1; next} /^### /{cap=0} cap' <<< "$BODY" \
-              | sed '/^$/d' | awk '{$1=$1;print}' | sed '/^_No response_$/d' | head -n 60
-          }
-
-          FINDING_ID=$(field 'ID de la ficha' | head -n1)
-          RESPONDENTE=$(field 'Quién responde' | head -n1)
-          QUOTE=$(field 'Texto literal de la réplica (verbatim, ≥20 caracteres)' | tr '\n' ' ' | sed 's/  */ /g' | awk '{$1=$1;print}')
-          SOURCE_URL=$(field 'URL de la fuente (opcional)' | head -n1)
-
-          if [ -z "$FINDING_ID" ] || [ -z "$RESPONDENTE" ] || [ -z "$QUOTE" ]; then
-            echo "::error::Missing finding-id / respondente / quote"
-            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer los campos obligatorios (ID de la ficha, quién responde, texto). Revisa la plantilla y vuelve a enviar."
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          npm run --silent ingesta:replica -- eficiencia-finding-response || CODIGO=$?
+          echo "::${MARCA}::"
+          if [ "$CODIGO" -ne 0 ]; then
+            echo "::error::no se ha publicado: el motivo está en el issue #${ISSUE_NUMBER} y arriba"
             exit 1
           fi
 
-          echo "finding_id=$FINDING_ID"   >> "$GITHUB_OUTPUT"
-          echo "respondente=$RESPONDENTE" >> "$GITHUB_OUTPUT"
-          {
-            echo "quote<<EOFQUOTE"
-            echo "$QUOTE"
-            echo "EOFQUOTE"
-          } >> "$GITHUB_OUTPUT"
-          echo "source_url=$SOURCE_URL"   >> "$GITHUB_OUTPUT"
-
+      # En las dos pasadas: en la primera se prueba, y lo escrito se pierde con la
+      # máquina; así quien aprueba sabe antes de confirmar si se va a rechazar.
       - name: Apply via indicador-reply CLI
+        if: steps.parse.outputs.paso != ''
         env:
           FINDING_ID: ${{ steps.parse.outputs.finding_id }}
           RESPONDENTE: ${{ steps.parse.outputs.respondente }}
+          MINISTERIO: ${{ steps.parse.outputs.ministerio }}
           QUOTE: ${{ steps.parse.outputs.quote }}
           SOURCE_URL: ${{ steps.parse.outputs.source_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
         run: |
           set -euo pipefail
-          if [ -n "$SOURCE_URL" ]; then
-            npm run indicador-reply -- "$FINDING_ID" "$RESPONDENTE" "$QUOTE" "$SOURCE_URL" || {
-              gh issue comment "$ISSUE_NUMBER" --body ":x: El validador rechazó la réplica. Comprueba que el texto tenga ≥20 caracteres, que el ID de la ficha sea correcto y que la ficha siga publicada."
-              exit 1
-            }
-          else
-            npm run indicador-reply -- "$FINDING_ID" "$RESPONDENTE" "$QUOTE" || {
-              gh issue comment "$ISSUE_NUMBER" --body ":x: El validador rechazó la réplica. Comprueba que el texto tenga ≥20 caracteres, que el ID de la ficha sea correcto y que la ficha siga publicada."
-              exit 1
-            }
+          ARGS=("$FINDING_ID" "$RESPONDENTE" "$QUOTE")
+          if [ -n "$SOURCE_URL" ]; then ARGS+=("$SOURCE_URL"); fi
+          if [ -n "$MINISTERIO" ]; then ARGS+=(--ministerio "$MINISTERIO"); fi
+          # Entre las dos marcas, Actions no obedece ninguna línea de la salida: el
+          # texto lo escribe cualquiera, y «::error::» en una línea sería una orden.
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          npm run --silent indicador-reply -- "${ARGS[@]}" || CODIGO=$?
+          echo "::${MARCA}::"
+          if [ "$CODIGO" -ne 0 ]; then
+            # 3 es SALIDA_VEDA (scripts/lib/veda.ts): no es un rechazo, espera.
+            if [ "$CODIGO" -eq 3 ]; then
+              gh issue comment "$ISSUE_NUMBER" --body "No se ha publicado. Estamos en periodo electoral (LOREG art. 50) y hasta que termine no publicamos ninguna réplica. La tuya queda guardada en este issue, que sigue abierto, y no hace falta que la envíes otra vez. Cuando termine, quien mantiene el sitio tiene que leer otra vez la réplica entera antes de volver a poner la etiqueta «publicar»."
+            else
+              gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó la réplica. Comprueba que el texto tenga ≥20 caracteres, que el ID de la ficha sea correcto, que la ficha siga publicada y que, si responde un ministerio —y sólo entonces—, diga cuál. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez la réplica entera."
+            fi
+            exit 1
+          fi
+
+      # Aquí acaba la primera pasada. Sin la salida de `gh`, que podría repetir el texto.
+      - name: Show the extract
+        if: steps.parse.outputs.paso == 'mostrar'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          set -euo pipefail
+          if ! gh issue comment "$ISSUE_NUMBER" --body-file "${RUNNER_TEMP}/extracto.md" > /dev/null 2>&1; then
+            echo "::error::no se ha podido enseñar el extracto en el issue #${ISSUE_NUMBER}"
+            exit 1
           fi
 
       - name: Commit + push if diff
+        if: steps.parse.outputs.paso == 'publicar'
+        id: empuja
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          HUELLA: ${{ steps.parse.outputs.huella }}
         run: |
           set -euo pipefail
           if git diff --quiet public/data/eficiencia-findings.json; then
             echo "No diff to commit."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "civicpulse-bot"
           git config user.email "bot@civicpulse"
           git add public/data/eficiencia-findings.json
-          git commit -m "feat(eficiencia): ingest réplica from #${ISSUE_NUMBER}"
-          git push
-        env:
-          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          # La huella en el mensaje es lo que dice, a la siguiente, que ya está publicado.
+          git commit -m "feat(eficiencia): ingest réplica from #${ISSUE_NUMBER}" -m "Extracto-SHA256: ${HUELLA}"
+          bash scripts/empujar-replica.sh
 
       - name: Close the issue
+        if: steps.parse.outputs.paso == 'publicar'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           FINDING_ID: ${{ steps.parse.outputs.finding_id }}
+          CAMBIO: ${{ steps.empuja.outputs.cambio }}
         run: |
+          if [ "${CAMBIO:-}" = no ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Ya estaba publicada: no se ha cambiado nada."
+            gh issue close "$ISSUE_NUMBER" --reason completed
+            exit 0
+          fi
           gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Réplica publicada en la ficha \`${FINDING_ID}\`. Visible en https://www.civicpulse.es/eficiencia#hallazgos"
           gh issue close "$ISSUE_NUMBER" --reason completed

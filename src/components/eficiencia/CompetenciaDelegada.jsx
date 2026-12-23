@@ -30,6 +30,7 @@
  * Sin asignación no se pinta nada: un hueco es honesto, y el "no consta" vive
  * en el fichero, no aquí.
  */
+import { rellena } from '../../lib/formatters'
 import { useT } from '../../i18n'
 import { RetratoCargo } from './RetratoCargo'
 
@@ -49,7 +50,22 @@ export function fotoDeCompetencia(asignacion, officials) {
   return (officials ?? []).find((o) => o.slug === asignacion.oficial)?.photoUrl ?? null
 }
 
-export function CompetenciaDelegada({ asignacion, conFoto = false, foto = null, fuente = null }) {
+/**
+ * `declara` (`queDeclaran`): al lado hay, además del coste, un estado o una calidad
+ * declarados. «La cifra» ya no dice cuál de las dos, así que la nota nombra las dos.
+ */
+const NOTA_DE_QUE = {
+  estado: 'eficiencia.competencia.nota.costeYEstado',
+  calidad: 'eficiencia.competencia.nota.costeYCalidad',
+}
+
+export function CompetenciaDelegada({
+  asignacion,
+  conFoto = false,
+  foto = null,
+  fuente = null,
+  declara = null,
+}) {
   const t = useT()
   if (!asignacion) return null
   const a = asignacion
@@ -105,19 +121,12 @@ export function CompetenciaDelegada({ asignacion, conFoto = false, foto = null, 
             color: 'var(--ink50)',
           }}
         >
-          {esEditorial ? (
-            <>
-              El salto del área al servicio lo damos nosotros, no el ayuntamiento con sus palabras.
-              Sirve para saber <strong>a quién preguntar</strong>: no dice que la cifra sea de
-              nadie.
-            </>
-          ) : (
-            <>
-              El cargo nombra este servicio con las palabras del propio ayuntamiento, así que la
-              línea va tal cual. Sirve para saber <strong>a quién preguntar</strong>: no dice que la
-              cifra sea de nadie.
-            </>
-          )}
+          {esEditorial
+            ? t('eficiencia.competencia.nota.editorial')
+            : t('eficiencia.competencia.nota.literal')}{' '}
+          {t('eficiencia.competencia.nota.sirve')}{' '}
+          <strong>{t('eficiencia.competencia.nota.aQuien')}</strong>
+          {t(NOTA_DE_QUE[declara] ?? 'eficiencia.competencia.nota.cifra')}
         </p>
 
         {esEditorial && a.razon && (
@@ -156,26 +165,30 @@ export function CompetenciaDelegada({ asignacion, conFoto = false, foto = null, 
               color: 'var(--ink50)',
             }}
           >
-            Republicado del{' '}
+            {t('eficiencia.competencia.decreto.republicado')}{' '}
             <a
               href={fuente.decreto.url}
               target="_blank"
               rel="noreferrer noopener"
               style={{ color: 'var(--civic)' }}
             >
-              decreto de delegación de áreas ↗
+              {t('eficiencia.competencia.decreto.enlace')} ↗
             </a>
             {fuente.decreto.expediente
               ? ` · ${fuente.decreto.expediente.split('·')[0].trim()}`
               : ''}
-            {fuente.decreto.fecha ? `, de ${fuente.decreto.fecha}` : ''}
+            {fuente.decreto.fecha
+              ? rellena(t('eficiencia.competencia.decreto.fecha'), { fecha: fuente.decreto.fecha })
+              : ''}
             {/* «firmado el 2026-08-23» iba pegado al anuncio del BOP de 2023, y
                 un decreto no se publica tres años antes de firmarse: la fecha
                 del decreto es `fuente.decreto.fecha` y ésta es la de QUIEN
                 curó la atribución. Dos fechas de dos cosas distintas puestas
                 seguidas, la segunda sin sujeto. Lo señaló la revisión lectora
                 del 2026-09-02. */}
-            {a.firmadoEl ? ` · atribución firmada el ${a.firmadoEl}` : ''}
+            {a.firmadoEl
+              ? ` · ${rellena(t('eficiencia.competencia.firmada'), { fecha: a.firmadoEl })}`
+              : ''}
           </p>
         )}
       </div>

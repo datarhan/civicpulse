@@ -9,7 +9,9 @@
  *   npm run retract-vote -- <voteId> --reason "<≥20 chars>" --editor "<name>"
  *       Withdraw the WHOLE vote. It leaves items[] (so it stops counting on
  *       /plenos, /departamentos and in the «plazos vencidos» flag) and its full
- *       content is tombstoned into retractions[].
+ *       content is tombstoned into retractions[]. A tally or deadline already
+ *       withdrawn stays withdrawn: the vote comes back with those stamps, and
+ *       only then can that partial retraction be lifted.
  *
  *   npm run retract-vote -- <voteId> --breakdown --reason "…" --editor "…"
  *       Withdraw ONLY the per-bloc tally. Item number, title, outcome, plazo
@@ -30,9 +32,10 @@
  *
  *   --dry-run   print the effect, write nothing.
  *
- * `--editor` acepta la cuenta de rol y rechaza, antes de leer nada, el hueco de
- * una orden preparada sin rellenar —el validador pide devolver un voto retirado
- * con `--editor "…"`— (`rechazoDeMarcador`, src/scraper/firma-de-persona.ts).
+ * `--editor`, mirado antes de leer nada (src/scraper/firma-de-persona.ts): retirar
+ * dice menos y admite la cuenta de rol, pero no el hueco de una orden sin rellenar
+ * (`rechazoDeMarcador`); `--unretract` devuelve al sitio lo que se quitó, y lo firma
+ * una persona (`rechazoDeFirma`).
  *
  * read → validateSnapshot → pure mutate → re-validate WHOLE snapshot → write.
  * Nothing is deleted without a record; the retraction ledger IS the record.
@@ -40,8 +43,9 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-import { rechazoDeMarcador } from '../src/scraper/firma-de-persona'
+import { rechazoDeFirma, rechazoDeMarcador } from '../src/scraper/firma-de-persona'
 import {
+  exigirSuReparto,
   validateSnapshot,
   retractVoteRecord,
   retractVoteBreakdown,
@@ -53,6 +57,7 @@ import {
   type VoteRetractionScope,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { avisaDeDesmentidas, avisaSiNoSeJuzga, corporacionPublicada } from './lib/corporacion'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 
@@ -126,14 +131,13 @@ function main() {
         `This is a public correction about how named political groups voted.`,
     )
   }
-  // Antes de leer nada: con el motivo relleno, el hueco de la orden que compone
-  // el validador firmaría la revocación. Sólo el hueco; la cuenta de rol, sí
-  // (`rechazoDeMarcador`).
-  const hueco = rechazoDeMarcador(editor)
-  if (hueco) bail(`--editor: ${hueco}`)
+  // Antes de leer nada. Retirar es debilitar; levantar una retirada, no.
+  const rechazo = rechazoDeMarcador(editor) ?? (unretract ? rechazoDeFirma(editor) : null)
+  if (rechazo) bail(`--editor: ${rechazo}`)
 
   if (!existsSync(DATA_PATH)) bail(`${DATA_PATH} not found`)
 
+  const escanosEn = corporacionPublicada()
   let snap: PlenoVotesSnapshot
   try {
     // Never write on top of a broken snapshot.
@@ -142,6 +146,8 @@ function main() {
     bail(`existing snapshot fails validation: ${(err as Error).message}`)
   }
 
+  avisaDeDesmentidas('retract-vote', snap, escanosEn)
+
   const before = summarise(snap, voteId)
   const sig = { reason, editor, at: new Date().toISOString() }
 
@@ -149,7 +155,7 @@ function main() {
   let verb: string
   try {
     if (unretract) {
-      next = revokeRetraction(snap, voteId, scope, sig)
+      next = revokeRetraction(snap, voteId, scope, sig, escanosEn)
       verb = `revoked ${scope} retraction of`
     } else if (scope === 'breakdown') {
       if (findLiveRetraction(snap, voteId, 'breakdown')) {
@@ -180,6 +186,11 @@ function main() {
   let validated: PlenoVotesSnapshot
   try {
     validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
+    // Retirar cabe siempre, también lo que su reparto desmiente.
+    if (unretract) {
+      exigirSuReparto(validated, voteId, escanosEn)
+      avisaSiNoSeJuzga('retract-vote', validated, voteId, escanosEn)
+    }
   } catch (err) {
     bail(`refusing to write — snapshot would be invalid: ${(err as Error).message}`, 1)
   }

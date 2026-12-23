@@ -271,7 +271,8 @@ export const nombraAUnaPersona = (editor: string): boolean => rechazoDeFirma(edi
  * dejaba pasar como si alguien hubiera firmado así.
  *
  * No pide una persona: esas vías las firma el operador con la cuenta de rol
- * (`civicpulse-curator`), y esa convención es suya. Rechaza sólo lo que no
+ * (`civicpulse-curator`), y esa convención es suya. Levantar la retirada de una
+ * votación (`retract-vote --unretract`) sí la pide, con `rechazoDeFirma`. Rechaza sólo lo que no
  * firma nada —una firma sin una sola letra, la sintaxis de un hueco (`<…>`),
  * una hecha sólo de VALORES_SIN_DATO o una palabra de PALABRAS_DE_MARCADOR—,
  * así que todo lo que rechaza lo rechaza también `rechazoDeFirma`.

@@ -109,6 +109,10 @@
       "/eficiencia",
       "/gestion"
     ],
+    "eiel.json": [
+      "/eficiencia/:id",
+      "/metodologia"
+    ],
     "elections.json": [
       "/cargos/:slug",
       "/datos"
@@ -469,6 +473,10 @@
     "requisitos-cargo.json": [
       "/cargos",
       "/cargos/:slug"
+    ],
+    "resultados-replicas.json": [
+      "/eficiencia",
+      "/eficiencia/:id"
     ],
     "sindic-expedientes.json": [
       "/datos",

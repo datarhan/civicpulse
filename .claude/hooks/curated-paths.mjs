@@ -38,7 +38,8 @@ import { inicioDeOrden, nombreDe, ordenes } from './shell-tokens.mjs'
  */
 export const CURATED = {
   'promises.json': 'npm run reply / freeze:set / freeze:clear / aviso-promesas / corregir-promesa',
-  'pleno-votes.json': 'npm run pleno-vote / promote-vote / retract-vote / corregir-voto',
+  'pleno-votes.json':
+    'npm run pleno-vote / promote-vote / retract-vote / corregir-voto / corregir-resultado',
   'pleno-findings.json': 'npm run promote-claim / finding-reply / correct-pleno-finding',
   // Los veredictos publicados son base⊕overlay y sus CLIs son la única puerta;
   // faltaban de esta lista (hueco señalado en la revisión del 17-08): una
@@ -67,6 +68,9 @@ export const CURATED = {
   'requisitos-cargo.json': 'curated + cited — hand-edit via PR, never programmatically',
   'eficiencia-findings.json': 'npm run promote-indicador / correct-indicador / retract-indicador',
   'eficiencia-preguntas.json': 'curated + cited — hand-edit via PR, never programmatically',
+  // Lo que una institución contesta a un resultado de /eficiencia, literal y
+  // entero. No nombra a nadie: el esquema rechaza cualquier clave que no conozca.
+  'resultados-replicas.json': 'npm run resultado-reply',
   // Nombra a personas vivas junto a una cifra, y officials.json se raspa cada
   // noche: si esto no estuviera congelado, un cron podría cambiar solo quién
   // aparece en una página publicada. La deriva la caza check:competencias; la

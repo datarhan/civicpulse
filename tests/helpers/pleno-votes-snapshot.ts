@@ -16,7 +16,7 @@ import {
   retractVoteBreakdown,
   type PlenoVote,
   type VoteRetraction,
-  type VoteBreakdownCorrection,
+  type VoteCorrection,
   type PlenoVotesSnapshot,
 } from '../../src/scraper/pleno-votes'
 
@@ -68,7 +68,7 @@ export function makeVote(id: string, over: Partial<PlenoVote> = {}): PlenoVote {
 export function makeSnapshot(
   items: PlenoVote[],
   retractions: VoteRetraction[] = [],
-  corrections: VoteBreakdownCorrection[] = [],
+  corrections: VoteCorrection[] = [],
 ): PlenoVotesSnapshot {
   return validateSnapshot({
     generatedAt: '2026-08-05T00:00:00.000Z',
@@ -144,4 +144,19 @@ export function buildSnapshotWithBreakdownRetracted(voteId: string): PlenoVotesS
       at: '2026-10-12T10:00:00.000Z',
     }),
   )
+}
+
+/** Una corporación de prueba de 21 escaños, y los dos ficheros de los que la leen las órdenes. */
+export const CORPORACION = [
+  { bloc: 'PSOE', seats: 11 },
+  { bloc: 'PP', seats: 7 },
+  { bloc: 'VOX', seats: 1 },
+  { bloc: 'EU-Podem', seats: 1 },
+  { bloc: 'Compromís', seats: 1 },
+]
+export const FICHEROS_DE_CORPORACION = {
+  'officials.json': {
+    composition: Object.fromEntries(CORPORACION.map((b) => [b.bloc, b.seats])),
+  },
+  'competencias.json': { mandato: { desde: '2023-06-17', hasta: null } },
 }

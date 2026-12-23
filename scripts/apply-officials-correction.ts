@@ -30,6 +30,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { pararReplicaEnVeda, renglones } from './lib/ordenes-replica'
 import { writeJsonFile, writeSnapshot } from './lib/snapshot-io'
 import {
   addReplica,
@@ -179,6 +180,7 @@ function main(): void {
     return
   }
   if (argv.includes('--reply')) {
+    pararReplicaEnVeda('roster-correction --reply')
     const snap = loadCorrections()
     if (!snap) {
       process.stderr.write('[roster-correction] no hay fichero de correcciones\n')
@@ -206,7 +208,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   try {
     main()
   } catch (err) {
-    process.stderr.write(`[roster-correction] ${(err as Error).message}\n`)
+    process.stderr.write(`[roster-correction] ${renglones((err as Error).message)}\n`)
     process.exit(1)
   }
 }

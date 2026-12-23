@@ -352,6 +352,15 @@ has the reasoning):
   (`indicador-registry.ts`), never by concejalía — grouping by cargo would make
   the page a scoreboard of people.
 
+**A result beside a cost has its own reply slot.** A result (what a service
+achieves, published next to what it costs and never divided by it) names no
+person, so its reply is institutional: `npm run resultado-reply` writes
+`resultados-replicas.json` — `from` is one of `RESPONDENTES`, a ministry says
+which one from the closed list in `ministerios.ts`, the period answered is
+stated by whoever enters it and never filled in — and the page prints it whole
+beside the figure. `check:resultados-replicas` keeps «no replies yet», «reply
+whose result is gone» and «could not read» apart.
+
 `eficiencia-preguntas.json` is hand-curated (its validator rejects person-shaped
 fields and any «pregunta» that is not interrogative). The reportaje's
 infographic is served frozen from `public/infografias/`, figure-synced to the
@@ -474,15 +483,72 @@ Beyond those:
   promotions, the journalist agent, relation engines, overdue flags, the
   competencia and area-fit layers, the bot's broadcasts. Grep `frozenUntil` for
   the full set; `bot-deploy.yml` redeploys the bot when it changes. Toggle only
-  via `npm run freeze:set -- YYYY-MM-DD` / `freeze:clear`.
-- **Right of reply is end-to-end, and a maintainer publishes it.** Replies
-  arrive by GitHub Issue form or by email (`/aviso-legal#rectificacion`); filing
-  only routes one. An `ingest-*` workflow publishes it when someone with write
-  permission adds `publicar` — a label no template applies — re-checking that
-  permission, then running the validator-fronted CLI and committing. Promise and
-  competencia replies have no workflow: a maintainer runs `npm run reply` /
-  `competencia-reply`. `tests/ingesta-aprobacion.test.js` pins the gate. Keep
-  new claim types wired the same way.
+  via `npm run freeze:set -- YYYY-MM-DD` / `freeze:clear`. It also holds every
+  reply: each reply command refuses through `pararReplicaEnVeda` before it
+  touches its file, and the reply waits for the freeze to end. A new reply
+  path goes through that guard — `tests/replicas-en-veda.test.ts` reds on a
+  reply command that does not. Its sweep follows `node:fs` writes and shell
+  lines; a write made through `child_process`, Python or a path built from
+  pieces escapes it. A pleno vote is not a reply and is not held:
+  `npm run pleno-vote` and `ingest-pleno-votes.yml` do not read `frozenUntil`.
+- **Right of reply is end-to-end, and a maintainer publishes it, in two acts.**
+  Replies arrive by GitHub Issue form or by email
+  (`/aviso-legal#rectificacion`); filing only routes one. When someone with
+  write permission adds `publicar` — a label no template applies — the
+  `ingest-*` workflow publishes nothing: it reads the issue as it is then,
+  tries the validator-fronted CLI on its own checkout, and posts the extract,
+  every field it would write, with a SHA-256 over the form, the issue number
+  and those fields, and a code derived from that hash and a random number drawn for that extract
+  (`scripts/lib/ingesta-replica.ts`). It publishes when someone with write
+  permission comments `/publicar <code>` and nothing else:
+  `scripts/ingesta-replica.ts` re-reads the issue and goes on only if the label
+  is still there, the code is that of the last extract the workflow itself
+  posted, and that extract's hash is the hash of the text as it is now.
+  Permission is checked through the API both times, on whoever labelled or
+  commented. The commit carries `Extracto-SHA256:`, which is how a repeat is
+  told «Ya está publicada». What is approved is the extract, not the issue: the
+  plain-text refusals are a first filter, not a proof, and every extract carries a new code, so after a new label read the extract again. A reply whose form has no date field is dated the day it is confirmed; a `resultado-response` that leaves its date blank takes the day the issue was opened, and the extract shows it. The extract is trusted because the workflow
+  wrote it, so no other workflow may comment on an issue with text taken from
+  it. None of this has run on GitHub until it is on `main`: `issue_comment`
+  runs only from the default branch. `ingest-pleno-votes.yml` publishes a vote
+  record, not a reply, through the same gate and reader. Promise, competencia,
+  opinion and roster-correction replies have no workflow: a maintainer runs
+  `npm run reply`, `competencia-reply`, `opinion replica` or
+  `roster-correction --reply`. `tests/ingesta-aprobacion.test.js` pins the gate
+  for every `ingest-*.yml` and `tests/ingesta-flujos.test.js` runs their steps.
+  Keep new claim types wired the same way.
+- **The pleno-vote form only adds.** `scripts/lib/voto-formulario.ts` refuses a
+  `plenoId + itemNumber` already published or ever withdrawn whole (corrections
+  go through `corregir-voto` / `corregir-resultado` / `retract-vote`), cites
+  one document for both halves as `sin-verificar`, takes the submitter's stated
+  day as `retrievedAt`, and publishes no deadline. It checks the source against
+  our own acta and video lists and the groups against the corporation's seats
+  — not the vote against the source: outcome, tally and title are whatever the
+  form says, so approving means opening the document. By hand,
+  `npm run pleno-vote` refuses to change what a published vote says (outcome,
+  title, deadline, source). It changes the area, the verification marks, the day a source was consulted, its locator, the expediente or the note only with `--reason` and `--editor` (a person), and
+  records the change in `updates[]`, which no page renders but the file
+  serves. `verificado` needs a named person and a document of that session, of another kind than the one already cited: for the outcome, its indexed acta or its portal page; for the tally, its indexed acta or its video. So an outcome cited to the portal is verified only by the acta. The command checks the session and the person; the validator checks only the kinds.
+- **A published vote is corrected in place and signed.** `npm run corregir-voto`
+  for the tally, `npm run corregir-resultado` for the outcome or the title: tier
+  C, signed by a person. `corregir-resultado` takes only the session's acta as
+  `pleno-actas.json` lists it, or its portal page. `corregir-voto` refuses the
+  portal, which publishes no tally, and checks that a regmeet PDF is that
+  session's acta; it still accepts a video, a transcript or another site's PDF
+  unchecked, so cite the acta. Each appends to `corrections[]`
+  (`scope: 'resultado'`; no `scope` means a tally correction). The card shows
+  the previous outcome or title; for a tally it shows only the mark, date and
+  reason, and the old tally stays in the ledger. `validateSnapshot` holds a row
+  to its last correction of each kind and its last update, and lets a vote
+  corrected before it was withdrawn whole come back only with the same session,
+  item, date, outcome, title, tally, deadline and sources — except a deadline
+  or tally whose own withdrawal is lifted afterwards. The vote commands refuse
+  to leave their own vote «aprobado» when the seats against exceed those for
+  plus every seat the tally does not list, by the corporation on the session's date (nothing is judged if a listed group states no seats or the corporation on that date is unknown); they never refuse a withdrawal and only warn about other rows, and
+  `check:votos-acta` reports any such row. A whole withdrawal is possible over
+  a partial one, lifting any withdrawal takes a person, and a lifted one can be
+  followed by a new one. No command adds a new deadline to a published vote,
+  and none of the vote commands reads `frozenUntil`.
 
 `/metodologia` and `/aviso-legal` are the **published editorial contract**, not
 marketing copy. When any of this behaviour changes, update them in the same PR.

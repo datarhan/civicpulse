@@ -49,7 +49,7 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import { CURATED } from '../.claude/hooks/curated-paths.mjs'
-import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { ALLOWED_PARTIES } from '../src/scraper/promises'
 import { ALLOWED_MATERIAS, ALLOWED_SENTIDOS } from '../src/scraper/sindic'
 import { ALLOWED_CLAIM_TYPES } from '../src/scraper/pleno-claim'
@@ -423,8 +423,14 @@ const ABIERTOS: Caso[] = [
   {
     orden: 'indicador-reply',
     script: 'reply-indicador.ts',
-    argv: ['una-ficha', RESPONDENTES[0], CITA],
+    argv: ['una-ficha', 'ministerio', CITA, '--ministerio', CLAVES_MINISTERIO[0]],
     datos: ['eficiencia-findings.json'],
+  },
+  {
+    orden: 'resultado-reply',
+    script: 'reply-resultado.ts',
+    argv: ['un-servicio', 'un-resultado', RESPONDENTES[0], CITA, '--periodo', '2025'],
+    datos: ['indicadores.json', 'resultados-replicas.json'],
   },
   {
     orden: 'repoint-finding-claims',
@@ -588,6 +594,23 @@ const CERRADOS: Caso[] = [
     dryRun: true,
   },
   {
+    orden: 'corregir-resultado',
+    script: 'corregir-resultado-voto.ts',
+    argv: [
+      'un-voto-03',
+      '--resultado',
+      'rechazado',
+      '--fuente',
+      'https://ribarroja.es/acta.pdf',
+      '--reason',
+      MOTIVO,
+      '--editor',
+      PERSONA,
+    ],
+    datos: ['pleno-votes.json'],
+    dryRun: true,
+  },
+  {
     orden: 'corregir-rotulo-motor',
     script: 'corregir-rotulo-motor.ts',
     argv: ['--ids', 'ids.txt', '--reason', MOTIVO, '--editor', PERSONA],
@@ -627,13 +650,14 @@ function montar(caso: Caso): string {
 
 /**
  * La ruta del script que se lanza: el del repositorio o, si lee sus datos desde
- * su carpeta, una copia bajo `dir` con `src/` enlazado.
+ * su carpeta, una copia bajo `dir` con `src/` y `scripts/lib/` enlazados.
  */
 function rutaDelScript(caso: Caso, dir: string): string {
   if (!caso.copia) return join(RAIZ, 'scripts', caso.script)
   mkdirSync(join(dir, 'scripts'))
   copyFileSync(join(RAIZ, 'scripts', caso.script), join(dir, 'scripts', caso.script))
   symlinkSync(join(RAIZ, 'src'), join(dir, 'src'), 'dir')
+  symlinkSync(join(RAIZ, 'scripts/lib'), join(dir, 'scripts/lib'), 'dir')
   copyFileSync(join(RAIZ, 'package.json'), join(dir, 'package.json'))
   return join(dir, 'scripts', caso.script)
 }
@@ -676,10 +700,12 @@ function huella(dir: string): Record<string, string> {
 }
 
 function limpiar(dir: string): void {
-  try {
-    if (lstatSync(join(dir, 'src')).isSymbolicLink()) unlinkSync(join(dir, 'src'))
-  } catch {
-    // No había enlace.
+  for (const enlace of ['src', 'scripts/lib']) {
+    try {
+      if (lstatSync(join(dir, enlace)).isSymbolicLink()) unlinkSync(join(dir, enlace))
+    } catch {
+      // No había enlace.
+    }
   }
   rmSync(dir, { recursive: true, force: true })
 }

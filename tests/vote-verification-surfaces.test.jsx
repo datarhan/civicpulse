@@ -6,7 +6,12 @@ import { render } from '@testing-library/react'
 import { VoteProvenance } from '../src/components/plenos/VoteProvenance'
 import { VoteBreakdownCorrected } from '../src/components/plenos/VoteBreakdownCorrected'
 import { unverifiedBreakdownNote } from '../src/pages/Datos'
-import { breakdownNeedsCaveat, VOTE_SOURCE_KINDS } from '../src/scraper/pleno-votes'
+import {
+  breakdownNeedsCaveat,
+  isIndependentlyVerified,
+  OFFICIAL_OUTCOME_KINDS,
+  VOTE_SOURCE_KINDS,
+} from '../src/scraper/pleno-votes'
 
 /**
  * One number, one named set — across two pages.
@@ -61,29 +66,56 @@ describe('the /datos count and the vote cards describe the same set', () => {
 
   it('marks each counted row once — not once per provenance row', () => {
     // The old component applied one caveat to both halves, so a card marked
-    // twice what /datos counted once.
-    for (const v of unverified) expect(caveatsOn(v)).toHaveLength(1)
+    // twice what /datos counted once. Only an outcome read off a video, which the
+    // public form may publish, brings a caveat of its own.
+    for (const v of unverified)
+      expect(caveatsOn(v)).toHaveLength(breakdownNeedsCaveat(v.provenance.outcome) ? 2 : 1)
   })
 
-  it('never puts the acta caveat under an outcome regmeet publishes itself', () => {
-    // All 17 outcomes are `sin-verificar` and all 17 cite regmeet, so this is a
-    // whole-snapshot assertion and not a spot check.
-    expect(snapshot.items.every((v) => v.provenance?.outcome?.kind === 'regmeet')).toBe(true)
-    expect(
-      snapshot.items.every((v) => v.provenance?.outcome?.verification === 'sin-verificar'),
-    ).toBe(true)
-    for (const v of snapshot.items) {
-      const { container } = render(<VoteProvenance provenance={v.provenance} />)
-      expect(container.textContent).not.toMatch(/sin cotejar con el acta/)
-    }
-    expect(VOTE_SOURCE_KINDS.regmeet.unverifiedNote).toBeNull()
+  /**
+   * Why the card misdescribes where an outcome comes from, or null. The portal and
+   * the acta state it themselves, so they carry no caveat; the session video can
+   * publish one through the form, and only with its caveat in view.
+   */
+  function resultadoMalContado({ outcome }, texto) {
+    if (OFFICIAL_OUTCOME_KINDS.includes(outcome.kind))
+      return VOTE_SOURCE_KINDS[outcome.kind].unverifiedNote === null &&
+        !/sin cotejar con el acta/.test(texto)
+        ? null
+        : 'salvedad bajo una fuente oficial'
+    if (outcome.kind !== 'video') return `un resultado no sale de «${outcome.kind}»`
+    return isIndependentlyVerified(outcome) ||
+      texto.includes(VOTE_SOURCE_KINDS.video.unverifiedNote)
+      ? null
+      : 'un vídeo sin su salvedad'
+  }
+  /** Sólo la fila del resultado: la del desglose lleva su propia salvedad. */
+  const pintaResultado = ({ outcome }) =>
+    render(<VoteProvenance provenance={{ outcome, breakdown: null }} />).container.textContent
+
+  it('every published outcome is described as what it is', () => {
+    for (const v of snapshot.items)
+      expect(resultadoMalContado(v.provenance, pintaResultado(v.provenance)), v.id).toBeNull()
+  })
+
+  it('…and that check still bites: transcript, unknown kind, a video with no caveat', () => {
+    const con = (kind, mas = {}) => ({
+      outcome: { ...snapshot.items[0].provenance.outcome, kind, ...mas },
+    })
+    const juzga = (p) => resultadoMalContado(p, pintaResultado(p))
+    expect(juzga(con('acta'))).toBeNull()
+    expect(juzga(con('video', { url: 'https://youtu.be/C5ZVIzmEK4U' }))).toBeNull()
+    expect(resultadoMalContado(con('video'), 'Resultado Vídeo de la sesión →')).toMatch(/salvedad/)
+    expect(juzga(con('transcripcion'))).toMatch(/transcripcion/)
+    expect(resultadoMalContado(con('blog'), '')).toMatch(/blog/)
+    expect(resultadoMalContado(con('acta'), 'sin cotejar con el acta')).toMatch(/oficial/)
   })
 
   it('drops a row from BOTH surfaces the moment it is independently cotejado', () => {
     // ABLATION for the three cases above: they would also pass if nothing could
     // ever leave the set. One verified row, and both the count and the marker
     // move together.
-    const target = unverified[0]
+    const target = unverified.find((v) => !breakdownNeedsCaveat(v.provenance.outcome))
     const verified = {
       ...target,
       provenance: {

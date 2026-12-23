@@ -1,8 +1,10 @@
 name: Ingest queja responses
 
 # Publicar exige APROBACIÓN. La plantilla del issue pone la etiqueta que lo
-# enruta; la que publica es `publicar`, que ninguna plantilla pone y que aplica
-# un mantenedor después de comprobar que el texto viene de quien dice venir.
+# enruta; la que cuenta es `publicar`, que ninguna plantilla pone y que aplica
+# un mantenedor después de comprobar que el texto viene de quien dice venir. Esa
+# etiqueta sólo enseña en un comentario lo que se publicaría; publica el
+# comentario «/publicar <código>» de un mantenedor, con el código que trae.
 # Hasta el 2026-09-25 la etiqueta de la propia plantilla bastaba para comitear en
 # main y desplegar, y `edited` volvía a publicar en cada edición: cualquiera con
 # cuenta de GitHub podía publicar un texto bajo el nombre de un grupo.
@@ -11,11 +13,17 @@ name: Ingest queja responses
 on:
   issues:
     types: [labeled]
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       issue_number:
         description: Issue number to re-process
         required: true
+      confirmacion:
+        description: 'Vacío para ver el extracto; para publicarlo, las 16 cifras de su código'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -24,11 +32,26 @@ permissions:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    # Una cola por issue. Con una para todas, GitHub sólo guarda una pasada en
+    # espera y la siguiente la cancela: esa réplica se perdía sin decirlo. Dos
+    # issues a la vez pueden chocar al empujar; lo resuelve `empujar-replica.sh`,
+    # o lo dice en el issue del que pierde.
+    concurrency:
+      group: ingesta-${{ github.workflow }}-${{ github.event.issue.number || inputs.issue_number }}
+      cancel-in-progress: false
     # Only run when the issue carries the `queja-response` label
     # (set by the issue template).
+    # El comentario que confirma lo filtra aquí quien puede escribirlo, para que un
+    # desconocido no ocupe la cola del issue ni ponga pasadas en rojo; el permiso de
+    # verdad lo mira el primer paso. `issue_comment` llega también de los PR.
     if: >
       github.event_name == 'workflow_dispatch' ||
-      (github.event.label.name == 'publicar' &&
+      (((github.event_name == 'issues' && github.event.label.name == 'publicar') ||
+        (github.event_name == 'issue_comment' &&
+          !github.event.issue.pull_request &&
+          startsWith(github.event.comment.body, '/publicar') &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+          contains(github.event.issue.labels.*.name, 'publicar'))) &&
         contains(github.event.issue.labels.*.name, 'queja-response'))
     steps:
       # Publica sólo quien mantiene el repositorio. La etiqueta `publicar` no la
@@ -52,6 +75,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # La rama de hoy y no el commit del evento: al volver a lanzar una pasada
+          # vieja, ese commit no sabe si ha empezado la veda.
+          ref: ${{ github.event.repository.default_branch }}
+          # Con historia: `empujar-replica.sh` rebasa si `main` se ha movido.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
@@ -60,81 +88,108 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
+      # El mismo guion en las seis. Con la etiqueta, prepara el extracto que se enseña
+      # (`paso=mostrar`); con «/publicar <código>», comprueba que ese extracto es lo
+      # que dice ahora el issue (`paso=publicar`). Sin `paso`, no hay nada que hacer.
       - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          CONFIRMACION: ${{ github.event.comment.body || inputs.confirmacion }}
         run: |
           set -euo pipefail
-          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body)
-          # The issue template uses these exact headings in the markdown body.
-          QID=$(awk '/^### ID de la queja$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          ROLE=$(awk '/^### Rol del firmante$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          FIRMANTE=$(awk '/^### Nombre del firmante$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          TEXT=$(awk 'BEGIN{cap=0} /^### Texto de la respuesta \(verbatim\)$/{cap=1; next} /^### /{cap=0} cap' <<< "$BODY" | sed '/^$/d' | sed 's/^```$//g')
-          URL=$(awk '/^### URL de fuente primaria \(opcional\)$/{getline; getline; print; exit}' <<< "$BODY" | tr -d '\r\n' | xargs)
-          # En blanco, GitHub escribe «_No response_» bajo el campo, y como URL el
-          # CLI rechazaba la respuesta entera. tests/ingesta-sin-respuesta.test.js.
-          if [ "$URL" = "_No response_" ]; then URL=""; fi
-
-          if [ -z "$QID" ] || [ -z "$ROLE" ] || [ -z "$FIRMANTE" ] || [ -z "$TEXT" ]; then
-            echo "::error::Missing required fields in issue body (Q-ID / role / firmante / text)."
-            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer todos los campos obligatorios. Revisa la plantilla y vuelve a enviar."
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          npm run --silent ingesta:replica -- queja-response || CODIGO=$?
+          echo "::${MARCA}::"
+          if [ "$CODIGO" -ne 0 ]; then
+            echo "::error::no se ha publicado: el motivo está en el issue #${ISSUE_NUMBER} y arriba"
             exit 1
           fi
-          # Passes via env-ified stdout so shell quoting is safe.
-          printf '%s\0' "$QID" "$ROLE" "$FIRMANTE" "$TEXT" "$URL" > /tmp/fields
-          echo "qid=$QID" >> "$GITHUB_OUTPUT"
-          echo "firmante=$FIRMANTE" >> "$GITHUB_OUTPUT"
 
+      # En las dos pasadas: en la primera se prueba, y lo escrito se pierde con la
+      # máquina; así quien aprueba sabe antes de confirmar si se va a rechazar.
       - name: Apply via curator CLI
         id: apply
+        if: steps.parse.outputs.paso != ''
+        env:
+          QID: ${{ steps.parse.outputs.qid }}
+          ROLE: ${{ steps.parse.outputs.role }}
+          FIRMANTE: ${{ steps.parse.outputs.firmante }}
+          TEXT: ${{ steps.parse.outputs.text }}
+          URL: ${{ steps.parse.outputs.url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          set -euo pipefail
+          ARGS=("$QID" "$ROLE" "$FIRMANTE" "$TEXT")
+          if [ -n "$URL" ]; then ARGS+=("$URL"); fi
+          # Entre las dos marcas, Actions no obedece ninguna línea de la salida: el
+          # texto lo escribe cualquiera, y «::error::» en una línea sería una orden.
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          npm run --silent queja-reply -- "${ARGS[@]}" || CODIGO=$?
+          echo "::${MARCA}::"
+          if [ "$CODIGO" -ne 0 ]; then
+            # 3 es SALIDA_VEDA (scripts/lib/veda.ts): no es un rechazo, espera.
+            if [ "$CODIGO" -eq 3 ]; then
+              gh issue comment "$ISSUE_NUMBER" --body "No se ha publicado. Estamos en periodo electoral (LOREG art. 50) y hasta que termine no publicamos ninguna réplica. La tuya queda guardada en este issue, que sigue abierto, y no hace falta que la envíes otra vez. Cuando termine, quien mantiene el sitio tiene que leer otra vez la réplica entera antes de volver a poner la etiqueta «publicar»."
+            else
+              gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó la respuesta. Revisa el formato (Q-ID válido, texto 20–2000 caracteres, URL https://…). Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez la réplica entera."
+            fi
+            exit 1
+          fi
+
+      # Aquí acaba la primera pasada. Sin la salida de `gh`, que podría repetir el texto.
+      - name: Show the extract
+        if: steps.parse.outputs.paso == 'mostrar'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
         run: |
           set -euo pipefail
-          # Los campos van separados por NUL, uno por lectura. Aquí había
-          # `IFS=$'\0' read -rd '' QID ROLE FIRMANTE TEXT URL`, que no separa
-          # nada —bash no puede guardar un NUL en IFS— y leía sólo el primero:
-          # rol, firmante y texto llegaban vacíos y el CLI rechazaba toda
-          # respuesta (medido el 27-09-2026). tests/ingesta-queja-campos.test.js
-          # ejecuta este bloque.
-          # campos:inicio
-          CAMPOS=()
-          while IFS= read -r -d '' campo; do CAMPOS+=("$campo"); done < /tmp/fields
-          QID=${CAMPOS[0]:-}
-          ROLE=${CAMPOS[1]:-}
-          FIRMANTE=${CAMPOS[2]:-}
-          TEXT=${CAMPOS[3]:-}
-          URL=${CAMPOS[4]:-}
-          # campos:fin
-          ARGS=("$QID" "$ROLE" "$FIRMANTE" "$TEXT")
-          if [ -n "$URL" ]; then ARGS+=("$URL"); fi
-          if ! npm run queja-reply -- "${ARGS[@]}"; then
-            gh issue comment "$ISSUE_NUMBER" --body ":x: CLI validación fallida. Revisa el formato (Q-ID válido, texto 20–2000 caracteres, URL https://…)."
+          if ! gh issue comment "$ISSUE_NUMBER" --body-file "${RUNNER_TEMP}/extracto.md" > /dev/null 2>&1; then
+            echo "::error::no se ha podido enseñar el extracto en el issue #${ISSUE_NUMBER}"
             exit 1
           fi
 
       - name: Commit + push if diff
+        if: steps.parse.outputs.paso == 'publicar'
+        id: empuja
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          HUELLA: ${{ steps.parse.outputs.huella }}
         run: |
           set -euo pipefail
           if git diff --quiet public/data/quejas-responses.json; then
             echo "No diff to commit."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "civicpulse-bot"
           git config user.email "bot@civicpulse"
           git add public/data/quejas-responses.json
-          git commit -m "feat(queja-response): ingest from #${{ github.event.issue.number || inputs.issue_number }}"
-          git push
+          # La huella en el mensaje es lo que dice, a la siguiente, que ya está publicado.
+          git commit -m "feat(queja-response): ingest from #${ISSUE_NUMBER}" -m "Extracto-SHA256: ${HUELLA}"
+          bash scripts/empujar-replica.sh
 
       - name: Close the issue with a pointer
+        if: steps.parse.outputs.paso == 'publicar'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           QID: ${{ steps.parse.outputs.qid }}
+          CAMBIO: ${{ steps.empuja.outputs.cambio }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Respuesta incorporada a \`public/data/quejas-responses.json\`. Visible en https://www.civicpulse.es/quejas/${QID,,}"
+          if [ "${CAMBIO:-}" = no ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Ya estaba publicada: no se ha cambiado nada."
+            gh issue close "$ISSUE_NUMBER" --reason completed
+            exit 0
+          fi
+          FICHA="$(printf '%s' "$QID" | tr '[:upper:]' '[:lower:]')"
+          gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Respuesta incorporada a \`public/data/quejas-responses.json\`. Visible en https://www.civicpulse.es/quejas/${FICHA}"
           gh issue close "$ISSUE_NUMBER" --reason completed

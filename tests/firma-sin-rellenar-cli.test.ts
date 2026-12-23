@@ -86,6 +86,7 @@ import {
   findLiveRetraction,
   isLiveRetraction,
   retractVoteRecord,
+  revokeRetraction,
   RETRACTION_SCOPES,
   validateSnapshot,
 } from '../src/scraper/pleno-votes'
@@ -781,18 +782,48 @@ describe('retract-vote', () => {
     },
   )
 
-  it.each(FIRMAS)('firmada «%s», levanta una retirada y la revocación lleva esa firma', (firma) => {
+  it('una persona levanta una retirada y la revocación lleva su firma', () => {
     const dir = montar('votos-firma-', { 'pleno-votes.json': VOTOS })
     try {
-      const r = lanzar(SCRIPT, dir, levantar(firma))
+      const r = lanzar(SCRIPT, dir, levantar(FIRMAS[1]))
       expect(r.status, r.stdout + r.stderr).toBe(0)
       const entrada = leerJson(dir, 'pleno-votes.json').retractions.find(
         (x: { voteId: string; scope: string }) => x.voteId === viva!.voteId && x.scope === 'record',
       )
-      expect(entrada).toMatchObject({ revokedBy: firma })
+      expect(entrada).toMatchObject({ revokedBy: FIRMAS[1] })
     } finally {
       limpiar(dir)
     }
+  })
+
+  // Sin datos en el directorio: si leyera algo antes, el mensaje sería otro.
+  it.each(
+    [FIRMAS[0], 'claude-opus-5', 'María'].flatMap((firma) =>
+      [[], ['--breakdown'], ['--plazo']].map((alcance) => [firma, alcance] as const),
+    ),
+  )('«%s» no levanta una retirada (%j), y se niega antes de leer nada', (firma, alcance) => {
+    const dir = montar('votos-firma-', {})
+    try {
+      const r = lanzar(SCRIPT, dir, [...levantar(firma), ...alcance])
+      expect(r.status, r.stdout).not.toBe(0)
+      expect(r.stderr).toContain('--editor')
+      expect(r.stderr).toContain(`«${firma}»`)
+      expect(r.stderr).not.toContain('not found')
+    } finally {
+      limpiar(dir)
+    }
+  })
+
+  it('una retirada ya levantada por la cuenta de rol sigue validando', () => {
+    const levantada = revokeRetraction(snap, viva!.voteId, 'record', {
+      reason: MOTIVO,
+      editor: 'María de la Fuente Llorens',
+      at: '2026-10-05T00:00:00.000Z',
+    })
+    // Hoy la orden no la admite; lo escrito antes, sí.
+    const entrada = levantada.retractions!.find((r) => r.voteId === viva!.voteId && r.revokedAt)!
+    entrada.revokedBy = FIRMAS[0]
+    expect(() => validateSnapshot(levantada)).not.toThrow()
   })
 })
 

@@ -9,6 +9,7 @@ import { DeclaracionEntregas } from '../components/eficiencia/DeclaracionEntrega
 import { SerieServicio, enTerminosReales } from '../components/eficiencia/SerieServicio'
 import { Lectura } from '../components/eficiencia/Lectura'
 import { Resultado } from '../components/eficiencia/Resultado'
+import { DeclaradosMal } from '../components/eficiencia/DeclaradosMal'
 import { Concesion } from '../components/eficiencia/Concesion'
 import {
   CompetenciaDelegada,
@@ -20,6 +21,7 @@ import {
   SALVEDAD_DENOMINADOR_CONGELADO,
   paresDeclaracionCongelada,
 } from '../scraper/indicador-lectura'
+import { queDeclaran } from '../scraper/resultados'
 import { idDeParametro } from '../scraper/ruta-de-servicio'
 import { useIndicadores } from '../hooks/useIndicadores'
 import { useCompetencias, indexarCompetencias, useNombresVisibles } from '../hooks/useCompetencias'
@@ -126,6 +128,120 @@ function CitaCelda({ cita, titulo, celdas = true, documento = true }) {
   )
 }
 
+// Los rótulos de sección son <h2>: la ficha no tenía ninguno, y ni un lector
+// de pantalla ni quien hojea podía saltar a «Fuente y réplica» (auditoría de
+// las dos lecturas, §7). Se ven igual que antes: el `margin: 0` quita el del
+// navegador.
+const rotulo = {
+  margin: 0,
+  fontSize: 'var(--fs-micro)',
+  fontWeight: 700,
+  textTransform: 'uppercase',
+  letterSpacing: '.07em',
+  color: 'var(--ink50)',
+}
+
+/**
+ * De dónde sale lo que la ficha publica y por dónde se contesta.
+ *
+ * `resultados` sólo se pasa cuando no hay coste unitario: con él, la tarjeta es la
+ * de la cifra que titula, y cada resultado dice su fuente en su propio bloque. Sin
+ * él tampoco se dibuja «La década», y el rótulo de las celdas no habla de su serie.
+ */
+function FuenteYReplica({ cita, otrasProcedencias = [], resultados = [] }) {
+  return (
+    <div className="cp-card" data-tarjeta="">
+      <h2 className="mono" style={rotulo}>
+        Fuente y réplica
+      </h2>
+      {/* Imprimía «celda CE2:a1621:Econ14» —la dirección interna de la
+          cifra, con la forma del volcado de 2021— y enlazaba ese
+          volcado bajo una cifra de 2024 que sale del informe por
+          comunidad: quien seguía el enlace encontraba otra cifra. Ahora
+          dice el documento y la hoja, fila y columna de cada mitad. */}
+      {/* A la vista, cada documento distinto y su enlace: el de la
+          cifra que titula y los de los demás años de la serie (el
+          volcado nacional de 2021 es otro fichero, y «La década»
+          dibuja ese año). Una cita no se pliega. Plegadas, la hoja,
+          la fila y la columna: sirven para volver a comprobar la
+          cifra, no para leerla. */}
+      {cita && <CitaCelda cita={cita} titulo={`Coste efectivo ${cita.entrega}`} celdas={false} />}
+      {otrasProcedencias
+        .filter((g) => g.url !== cita?.url)
+        .map((g) => (
+          <CitaCelda
+            key={g.entregas.join('-')}
+            cita={g}
+            titulo={aniosEnTexto(g.entregas.filter((a) => a !== cita?.entrega))}
+            celdas={false}
+          />
+        ))}
+      {(cita?.coste || cita?.unidad || otrasProcedencias.length > 0) && (
+        <FichaTecnica
+          rotulo={
+            resultados.length
+              ? 'Hoja, fila y columna'
+              : 'Hoja, fila y columna de la cifra y de su serie'
+          }
+          style={{ marginTop: 9, fontSize: 'var(--fs-micro)', color: 'var(--ink50)' }}
+        >
+          {cita && (cita.coste || cita.unidad) && (
+            <CitaCelda cita={cita} titulo={`Coste efectivo ${cita.entrega}`} documento={false} />
+          )}
+          {otrasProcedencias.map((g) => {
+            const otras = g.entregas.filter((a) => a !== cita?.entrega)
+            const mismaQueLaCita =
+              cita && g.url === cita.url && g.coste === cita.coste && g.unidad === cita.unidad
+            return mismaQueLaCita ? (
+              <p key={g.entregas.join('-')} style={estiloCita}>
+                {aniosEnTexto(otras)}: el mismo documento y las mismas celdas, en la entrega de cada
+                año.
+              </p>
+            ) : (
+              <CitaCelda
+                key={g.entregas.join('-')}
+                cita={g}
+                titulo={aniosEnTexto(otras)}
+                documento={false}
+              />
+            )
+          })}
+        </FichaTecnica>
+      )}
+      {resultados.map((r) => (
+        <p key={r.id} style={estiloCita}>
+          <span style={{ color: 'var(--ink70)' }}>{r.etiqueta}</span> · {r.fuente.atribucion}
+          <br />
+          <a
+            href={r.fuente.url}
+            target="_blank"
+            rel="noreferrer noopener"
+            style={{ color: 'var(--civic)' }}
+          >
+            {r.fuente.nombre} ↗
+          </a>
+        </p>
+      ))}
+      <p
+        style={{
+          margin: '10px 0 0',
+          paddingTop: 10,
+          borderTop: '1px solid var(--border2)',
+          fontSize: 'var(--fs-micro)',
+          color: 'var(--ink50)',
+          lineHeight: 1.6,
+        }}
+      >
+        Derecho de réplica abierto para el ayuntamiento:{' '}
+        <a href="/aviso-legal" style={{ color: 'var(--civic)' }}>
+          cómo responder
+        </a>
+        .
+      </p>
+    </div>
+  )
+}
+
 export default function ServicioDetalle() {
   // El parámetro es el id o el alias legible («policia-local»); de aquí abajo
   // todo se cruza por id (`scraper/ruta-de-servicio`).
@@ -218,18 +334,59 @@ export default function ServicioDetalle() {
   // haría que la distancia entre la línea y la mediana dejara de significar.
   const serie = enTerminosReales((i.serie ?? []).filter((p) => p.estado === 'declarado'))
 
-  // Los rótulos de sección son <h2>: la ficha no tenía ninguno, y ni un lector
-  // de pantalla ni quien hojea podía saltar a «Fuente y réplica» (auditoría de
-  // las dos lecturas, §7). Se ven igual que antes: el `margin: 0` quita el del
-  // navegador.
-  const rotulo = {
-    margin: 0,
-    fontSize: 'var(--fs-micro)',
-    fontWeight: 700,
-    textTransform: 'uppercase',
-    letterSpacing: '.07em',
-    color: 'var(--ink50)',
-  }
+  /* Sin coste unitario no hay columna de al lado. Pero si el servicio trae un
+     resultado, la página publica una cifra —y quizá una lista de sitios por su
+     nombre—, y eso lleva su fuente y por dónde contestar.
+
+     Quién responde del área NO se pinta aquí. Su nombre va siempre con la salvedad
+     del escalón, «es un precio y no un rendimiento», y sin precio no la hay: el
+     nombre quedaría solo junto a lo declarado en mal estado. */
+  const sinCocienteTexto = (
+    <>
+      <p
+        style={{
+          margin: '16px 0 0',
+          fontSize: 'var(--fs-aux)',
+          color: 'var(--ink70)',
+          lineHeight: 1.6,
+        }}
+      >
+        <strong>Sin cociente posible.</strong> {MOTIVO[motivo] ?? MOTIVO.ausente}
+      </p>
+      <p
+        className="mono"
+        style={{ fontSize: 'var(--fs-aux)', color: 'var(--ink50)', marginTop: 8 }}
+      >
+        {/* Esta frase afirmaba «la casilla viene vacía» en una ficha cuya
+                cabecera dice ENTREGA 2024, y en 2024 el ministerio declara
+                1.898.034,08 € para el agua: `valor === null` no significaba que
+                la fuente callara. Desde el 2026-09-02 sí lo significa, porque
+                un coste declarado bajo concesión ya se divide y esta rama no lo
+                alcanza — pero sólo mientras el motor no vuelva a inventarse un
+                cuarto motivo para no dividir. */}
+        {i.numerador.valor !== null
+          ? `Coste declarado: ${euros(i.numerador.valor)}`
+          : 'El ayuntamiento no declara coste para este servicio: la casilla viene vacía o a cero.'}
+      </p>
+      {/* Sin el `que`: para una ficha bloqueada, `MOTIVO` dice lo mismo y
+              más —incluye por qué compararla diría que aquí es gratis—, así que
+              dejar las dos frases era decirlo dos veces. Lo que se queda es el
+              `como`, que es la parte que MOTIVO no cubre: esto es un hecho
+              sobre la declaración, no un hueco de esta página. */}
+      <Lectura lectura={{ ...lectura, que: null }} />
+      <Concesion concesion={i.concesion} />
+    </>
+  )
+  const sinCociente = resultados.length ? (
+    <div className="cp-ficha-cols">
+      <div>{sinCocienteTexto}</div>
+      <div className="cp-ficha-rail">
+        <FuenteYReplica cita={cita} resultados={resultados} />
+      </div>
+    </div>
+  ) : (
+    sinCocienteTexto
+  )
 
   return (
     <div className="cp-page" style={{ padding: 24, maxWidth: 1180, margin: '0 auto' }}>
@@ -278,40 +435,7 @@ export default function ServicioDetalle() {
       </div>
 
       {i.valor === null ? (
-        <>
-          <p
-            style={{
-              margin: '16px 0 0',
-              fontSize: 'var(--fs-aux)',
-              color: 'var(--ink70)',
-              lineHeight: 1.6,
-            }}
-          >
-            <strong>Sin cociente posible.</strong> {MOTIVO[motivo] ?? MOTIVO.ausente}
-          </p>
-          <p
-            className="mono"
-            style={{ fontSize: 'var(--fs-aux)', color: 'var(--ink50)', marginTop: 8 }}
-          >
-            {/* Esta frase afirmaba «la casilla viene vacía» en una ficha cuya
-                cabecera dice ENTREGA 2024, y en 2024 el ministerio declara
-                1.898.034,08 € para el agua: `valor === null` no significaba que
-                la fuente callara. Desde el 2026-09-02 sí lo significa, porque
-                un coste declarado bajo concesión ya se divide y esta rama no lo
-                alcanza — pero sólo mientras el motor no vuelva a inventarse un
-                cuarto motivo para no dividir. */}
-            {i.numerador.valor !== null
-              ? `Coste declarado: ${euros(i.numerador.valor)}`
-              : 'El ayuntamiento no declara coste para este servicio: la casilla viene vacía o a cero.'}
-          </p>
-          {/* Sin el `que`: para una ficha bloqueada, `MOTIVO` dice lo mismo y
-              más —incluye por qué compararla diría que aquí es gratis—, así que
-              dejar las dos frases era decirlo dos veces. Lo que se queda es el
-              `como`, que es la parte que MOTIVO no cubre: esto es un hecho
-              sobre la declaración, no un hueco de esta página. */}
-          <Lectura lectura={{ ...lectura, que: null }} />
-          <Concesion concesion={i.concesion} />
-        </>
+        sinCociente
       ) : (
         <div className="cp-ficha-cols">
           <div>
@@ -408,86 +532,7 @@ export default function ServicioDetalle() {
               </div>
             )}
 
-            <div className="cp-card" data-tarjeta="">
-              <h2 className="mono" style={rotulo}>
-                Fuente y réplica
-              </h2>
-              {/* Imprimía «celda CE2:a1621:Econ14» —la dirección interna de la
-                  cifra, con la forma del volcado de 2021— y enlazaba ese
-                  volcado bajo una cifra de 2024 que sale del informe por
-                  comunidad: quien seguía el enlace encontraba otra cifra. Ahora
-                  dice el documento y la hoja, fila y columna de cada mitad. */}
-              {/* A la vista, cada documento distinto y su enlace: el de la
-                  cifra que titula y los de los demás años de la serie (el
-                  volcado nacional de 2021 es otro fichero, y «La década»
-                  dibuja ese año). Una cita no se pliega. Plegadas, la hoja,
-                  la fila y la columna: sirven para volver a comprobar la
-                  cifra, no para leerla. */}
-              {cita && (
-                <CitaCelda cita={cita} titulo={`Coste efectivo ${cita.entrega}`} celdas={false} />
-              )}
-              {otrasProcedencias
-                .filter((g) => g.url !== cita?.url)
-                .map((g) => (
-                  <CitaCelda
-                    key={g.entregas.join('-')}
-                    cita={g}
-                    titulo={aniosEnTexto(g.entregas.filter((a) => a !== cita?.entrega))}
-                    celdas={false}
-                  />
-                ))}
-              {(cita?.coste || cita?.unidad || otrasProcedencias.length > 0) && (
-                <FichaTecnica
-                  rotulo="Hoja, fila y columna de la cifra y de su serie"
-                  style={{ marginTop: 9, fontSize: 'var(--fs-micro)', color: 'var(--ink50)' }}
-                >
-                  {cita && (cita.coste || cita.unidad) && (
-                    <CitaCelda
-                      cita={cita}
-                      titulo={`Coste efectivo ${cita.entrega}`}
-                      documento={false}
-                    />
-                  )}
-                  {otrasProcedencias.map((g) => {
-                    const otras = g.entregas.filter((a) => a !== cita?.entrega)
-                    const mismaQueLaCita =
-                      cita &&
-                      g.url === cita.url &&
-                      g.coste === cita.coste &&
-                      g.unidad === cita.unidad
-                    return mismaQueLaCita ? (
-                      <p key={g.entregas.join('-')} style={estiloCita}>
-                        {aniosEnTexto(otras)}: el mismo documento y las mismas celdas, en la entrega
-                        de cada año.
-                      </p>
-                    ) : (
-                      <CitaCelda
-                        key={g.entregas.join('-')}
-                        cita={g}
-                        titulo={aniosEnTexto(otras)}
-                        documento={false}
-                      />
-                    )
-                  })}
-                </FichaTecnica>
-              )}
-              <p
-                style={{
-                  margin: '10px 0 0',
-                  paddingTop: 10,
-                  borderTop: '1px solid var(--border2)',
-                  fontSize: 'var(--fs-micro)',
-                  color: 'var(--ink50)',
-                  lineHeight: 1.6,
-                }}
-              >
-                Derecho de réplica abierto para el ayuntamiento:{' '}
-                <a href="/aviso-legal" style={{ color: 'var(--civic)' }}>
-                  cómo responder
-                </a>
-                .
-              </p>
-            </div>
+            <FuenteYReplica cita={cita} otrasProcedencias={otrasProcedencias} />
 
             <div className="cp-card" data-tarjeta="">
               <h2 className="mono" style={rotulo}>
@@ -553,13 +598,14 @@ export default function ServicioDetalle() {
             {competencia && (
               <div className="cp-card" data-tarjeta="">
                 <h2 className="mono" style={rotulo}>
-                  Quién responde de esta área
+                  {t('eficiencia.competencia.quien')}
                 </h2>
                 <CompetenciaDelegada
                   asignacion={competencia}
                   conFoto
                   foto={foto}
                   fuente={competencias?.fuente}
+                  declara={queDeclaran(resultados)}
                 />
               </div>
             )}
@@ -584,6 +630,7 @@ export default function ServicioDetalle() {
       {resultados.map((r, k) => (
         <Resultado key={r.id} resultado={r} id={k === 0 ? `r-${i.id}` : `r-${r.id}`} />
       ))}
+      <DeclaradosMal servicioId={i.id} resultados={resultados} />
     </div>
   )
 }

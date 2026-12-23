@@ -1,7 +1,8 @@
 /**
  * ¿Hay veda electoral (LOREG) ahora mismo? Lo pregunta cada script que escribe
  * a qué grupo municipal se atribuye una cita (`speakerGroup`) o el mapa de
- * voces del que sale.
+ * voces del que sale y, desde el 22-12-2026, cada orden que publica una réplica
+ * (`ordenes-replica.ts`).
  *
  * Hasta el 22-11-2026 sólo `relabel-attribution.ts`, `extract-speaker-map-texto.ts`
  * y el auto-curador (con su copia local) miraban `frozenUntil`. El mapa de voces
@@ -37,7 +38,7 @@ export function vedaActiva(ruta: string = resolve(PROMESAS), ahora = new Date())
   } catch (err) {
     throw new Error(
       `no se pudo leer ${ruta} para saber si hay veda electoral (${(err as Error).message}); ` +
-        'sin saberlo no se escribe ninguna atribución',
+        'sin saberlo no se escribe nada',
     )
   }
   const frozenUntil = crudo?.frozenUntil ?? null
@@ -50,3 +51,6 @@ export function vedaActiva(ruta: string = resolve(PROMESAS), ahora = new Date())
     return String(frozenUntil)
   return isFrozen({ frozenUntil }, ahora) ? frozenUntil : null
 }
+
+/** Con lo que sale una orden que se niega por la veda; las demás negativas usan 1 y 2. */
+export const SALIDA_VEDA = 3

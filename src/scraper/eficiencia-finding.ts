@@ -49,6 +49,7 @@
 import { MOTIVOS_DESVIACION, FIABILIDADES } from './indicador-desviacion'
 import type { MotivoDesviacion, Fiabilidad } from './indicador-desviacion'
 import { sha256Short } from './hash'
+import { falloDeMinisterio, type Ministerio } from './ministerios'
 
 /**
  * Quién puede replicar. Instituciones y roles, jamás un nombre propio.
@@ -61,6 +62,7 @@ import { sha256Short } from './hash'
  */
 export const RESPONDENTES = ['ayuntamiento', 'intervencion', 'concesionario', 'ministerio'] as const
 export type Respondente = (typeof RESPONDENTES)[number]
+export { CLAVES_MINISTERIO, MINISTERIOS, type Ministerio } from './ministerios'
 
 /** La medición, congelada el día que se firmó la ficha. */
 export interface MedicionCongelada {
@@ -128,6 +130,8 @@ export interface EficienciaFinding {
   publishedAt: string
   response?: {
     from: Respondente
+    /** Cuál, cuando responde un ministerio; en las demás, ausente. */
+    ministerio?: Ministerio
     quote: string
     sourceUrl?: string
     respondedAt: string
@@ -177,7 +181,7 @@ function must(cond: unknown, msg: string): asserts cond {
  * servicios; si alguien necesita atribuir una cifra a quien la decidió, ése es
  * otro hallazgo y va por el flujo de plenos, con su cita literal detrás.
  */
-const CAMPOS_PROHIBIDOS = [
+export const CAMPOS_PROHIBIDOS = [
   'individualSpeaker',
   'speakerGroup',
   'quotes',
@@ -350,6 +354,13 @@ function validarFinding(f: unknown, idx: number): EficienciaFinding {
       typeof response.from === 'string' &&
         (RESPONDENTES as readonly string[]).includes(response.from),
       `items[${idx}].response.from must be one of ${RESPONDENTES.join(', ')} — instituciones, no personas`,
+    )
+    const fallo = falloDeMinisterio(response.from, response.ministerio)
+    must(
+      !fallo,
+      `items[${idx}].response.ministerio: ${fallo}. Se corrige con npm run indicador-reply -- ` +
+        `${o.id} ${response.from} "<cita>" [url]` +
+        (response.from === 'ministerio' ? ' --ministerio <clave>' : ''),
     )
     must(
       typeof response.quote === 'string' && response.quote.trim().length >= 20,

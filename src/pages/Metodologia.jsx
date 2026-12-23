@@ -11,6 +11,7 @@ import { useT } from '../i18n'
 import { usePlenoFindings } from '../hooks/usePlenoFindings'
 import { usePlenoClaimsManifest } from '../hooks/usePlenoClaims'
 import { useFindingQuoteProvenance } from '../hooks/useFindingQuoteProvenance'
+import { useEiel } from '../hooks/useEiel'
 import { useIndicadores } from '../hooks/useIndicadores'
 import { useOfficials } from '../hooks/useOfficials'
 import { useFrontera } from '../hooks/useFrontera'
@@ -19,6 +20,7 @@ import { mailboxKinds } from '../lib/mailboxes'
 // dejaría esta página afirmando una regla que el código ya no aplica — y esta
 // página es el contrato editorial publicado, no una nota interna.
 import { ATIPICO_FACTOR } from '../scraper/indicadores'
+import { MODOS_DE_DESCARGA, hayEstadoDeclarado } from '../scraper/eiel-servicios'
 import { authorshipBreakdown } from '../scraper/finding-authorship'
 import { STATUS_TIER } from '../scraper/promise-auto-curate'
 import { PROGRESS_STATUSES } from '../scraper/promises'
@@ -157,6 +159,71 @@ function useAtipicosDisclosure() {
     servicios: conPares.filter((i) => (i.pares.atipicos ?? 0) > 0).length,
     peor,
   }
+}
+
+/**
+ * ¿Se publica ya el estado que declara la EIEL? Mientras no haya ninguna cifra
+ * suya en el panel, esta página no puede describirla en presente: ni el bloque,
+ * ni los enlaces a él, ni ninguna otra frase suya. Cargando, con un 404 o con un
+ * error es que no: nada aparece un instante para irse después.
+ */
+function useHayEstadoDeclarado() {
+  const { data } = useIndicadores()
+  return hayEstadoDeclarado(data?.resultados?.items)
+}
+
+/**
+ * Si las respuestas de la encuesta las guardó una persona, se dice, con el día y con lo
+ * que declaró: `fuente.descarga` de eiel.json. Sólo se monta dentro del bloque que
+ * explica las cifras, así que sin ellas no se pide el fichero. Por la red, o mientras
+ * no se sepa, nada.
+ */
+function ComoLlegaronLasRespuestas() {
+  const { data } = useEiel()
+  const d = data?.fuente?.descarga
+  if (!d || !MODOS_DE_DESCARGA.includes(d.modo)) return null
+  const sinFase = d.sinFase ?? []
+  const fases = new Intl.ListFormat('es', { type: 'conjunction' }).format(sinFase.map(String))
+  const declarado = [
+    d.vacias?.length && 'algunas tablas llegaron vacías en alguna fase',
+    sinFase.length &&
+      `la página no ofrecía ${sinFase.length === 1 ? 'la fase' : 'las fases'} ${fases}`,
+  ].filter(Boolean)
+  return (
+    <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+      <strong>Cómo llegaron las respuestas.</strong> Las respuestas no las pidió un programa: una
+      persona las consultó en la página pública del ministerio y las guardó a mano el{' '}
+      {fmtDateLong(d.el)}.
+      {declarado.length > 0 && ` Según quien las guardó, ${declarado.join(', y ')}.`}
+    </p>
+  )
+}
+
+/**
+ * Cómo se publica la réplica a un resultado. Vale para todos —el nitrato, la
+ * biblioteca—, así que se dice haya o no cifras de la encuesta; con ellas, va al
+ * final de su bloque, detrás de una frase que ya enlaza el cauce (`cauceYaDicho`).
+ */
+function ReplicaAUnResultado({ cauceYaDicho = false }) {
+  return (
+    <>
+      Si el Ayuntamiento, su Intervención, una concesionaria o un ministerio contesta a un
+      resultado, un mantenedor publica su réplica íntegra, con sus propias palabras, junto a la
+      cifra que contesta. La réplica se envía por{' '}
+      {cauceYaDicho ? (
+        'ese mismo cauce'
+      ) : (
+        <>
+          el{' '}
+          <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
+            cauce del aviso legal
+          </a>
+        </>
+      )}
+      . También se puede enviar en periodo electoral, pero no se publica hasta que termina. Los
+      resultados no nombran a ninguna persona: sus réplicas son institucionales.
+    </>
+  )
 }
 
 /**
@@ -430,6 +497,7 @@ function ContratoEditorial() {
   const claimProvenance = useClaimProvenanceDisclosure()
   const quoteContrast = useQuoteContrastDisclosure()
   const atipicos = useAtipicosDisclosure()
+  const conEstadoDeclarado = useHayEstadoDeclarado()
   return (
     <div
       className="cp-page"
@@ -558,8 +626,10 @@ function ContratoEditorial() {
               civicpulse_es@proton.me
             </a>
             . Una réplica no se publica al enviarla: un mantenedor comprueba antes que viene de
-            quien la firma. Plazo de revisión: 24 h hábiles (L-V). Plazo de resolución: 72 h. Son
-            los mismos plazos que fija{' '}
+            quien la firma. En los formularios de GitHub, salvo los de promesas y competencias,
+            confirma además el texto exacto que se va a publicar, que aparece antes en un comentario
+            del propio issue. Plazo de revisión: 24 h hábiles (L-V). Plazo de resolución: 72 h; en
+            periodo electoral, las réplicas esperan a que termine. Son los mismos plazos que fija{' '}
             <a href="/aviso-legal" style={{ color: 'var(--civic)' }}>
               /aviso-legal
             </a>
@@ -712,6 +782,26 @@ function ContratoEditorial() {
             son otra cosa: datos de fuentes públicas y cálculos sobre ellos, con su regla en su
             apartado; esta política no los gobierna.
           </p>
+          {/* `decidirEscritura` y `eielParaIndicadores` (src/scraper/eiel-resultados.ts). No dice
+              «en veda no escribe nada»: confirmar un avance sin cambios vuelve a fechar el fichero. */}
+          {conEstadoDeclarado && (
+            <p>
+              <strong>
+                Entre esas cifras, las de la encuesta de infraestructuras (EIEL) no se renuevan
+                solas.
+              </strong>{' '}
+              El{' '}
+              <a href="#estado-declarado" style={{ color: 'var(--civic)' }}>
+                estado declarado
+              </a>{' '}
+              de calles, zonas verdes, instalaciones deportivas y alumbrado lo actualiza una persona
+              en dos pasos: el primero lee las respuestas de la fuente y enseña una vista previa de
+              lo que cambiaría, sin publicar nada; el segundo sólo puede confirmar esa misma vista
+              previa. En veda electoral, el programa no escribe nada que cambie esas cifras ni las
+              listas de sitios que las acompañan, tampoco una primera publicación, y el recálculo
+              nocturno deja esas cifras como estaban.
+            </p>
+          )}
           <p style={{ marginBottom: 0 }}>
             La suspensión electoral (LOREG art. 50) prevalece sobre todo lo anterior: con{' '}
             <code>frozenUntil</code> activo no se publica ni se retracta nada de forma automática,
@@ -2632,8 +2722,13 @@ function ContratoEditorial() {
             no lo hemos leído del acta —porque aún no se ha aprobado o porque todavía no la hemos
             cotejado—, el desglose procede de la transcripción automática (Whisper) del audio de la
             sesión, que publicamos íntegra en <code>/data/pleno-transcripts/</code>; cada voto dice
-            de cuál de las dos sale. Antes ambas mitades colgaban de un único enlace que sólo
-            sostenía una de ellas, y en{' '}
+            de cuál de las dos sale. La excepción es un voto que llegue por el formulario público de
+            GitHub: sus dos mitades salen de un solo documento, que tiene que ser el acta de esa
+            sesión que consta en nuestra lista o el vídeo que tenemos por el de esa sesión. Se
+            publica cuando quien mantiene el sitio confirma el texto exacto, que aparece antes en un
+            comentario del propio issue, y en el fichero de votos figura como «sin-verificar»,
+            también frente al portal, mientras nadie lo coteje. Antes ambas mitades colgaban de un
+            único enlace que sólo sostenía una de ellas, y en{' '}
             <a href="/departamentos" style={{ color: 'var(--civic)' }}>
               /departamentos
             </a>{' '}
@@ -2641,7 +2736,10 @@ function ContratoEditorial() {
             verificable que publica este sitio: varios desgloses leídos de ella resultaron erróneos.
             Los que se retiraron constan como retirados, y los que el acta corrigió se publican con
             la marca <strong>«desglose corregido»</strong>, la fecha y el motivo; el desglose
-            anterior queda en el registro de correcciones de <code>/data/pleno-votes.json</code>.
+            anterior queda en el registro de correcciones de <code>/data/pleno-votes.json</code>. El
+            resultado y el título de una votación se corrigen igual, con la firma de una persona y
+            citando el acta o la página de la sesión en el portal. En ese caso lo que decían antes
+            sigue a la vista junto a la votación, con la fecha, el motivo y el documento.
           </li>
           <li>
             <strong>Un desglose no cotejado se declara como tal.</strong> Mientras no se haya
@@ -2666,9 +2764,11 @@ function ContratoEditorial() {
             una transcripción, porque lo que se comprueba es precisamente el paso de transcribir. La
             página nombra el documento consultado, nunca «el acta» por defecto. Antes de ese cambio
             bastaba con citar la propia transcripción de la que salía el recuento: una verificación
-            que no verificaba nada. No hay proceso automático que pueda levantar la marca. El
-            esquema rechaza además atribuir un desglose a una fuente que no publica desgloses, de
-            modo que el fallo original no puede repetirse por descuido.
+            que no verificaba nada. No hay proceso automático que pueda levantar la marca. En una
+            votación ya publicada, levantarla o volver a ponerla, y también cambiar el área a la que
+            se asigna, lo firma una persona con su motivo, y lo que decía antes queda en el mismo
+            fichero de votos. El esquema rechaza además atribuir un desglose a una fuente que no
+            publica desgloses, de modo que el fallo original no puede repetirse por descuido.
           </li>
           <li>
             {/* Decía «Hoy no hay ningún desglose cotejado… este proyecto no puede
@@ -3419,6 +3519,16 @@ function ContratoEditorial() {
           firme—, así que los cocientes de coste solos no dicen si el dinero se convirtió en algo
           bueno. Los resultados que sí existen vienen de OTRAS fuentes y se publican en su propio
           escalón, junto al coste y nunca divididos por él: es el bloque siguiente.
+          {conEstadoDeclarado && (
+            <>
+              {' '}
+              El estado declarado del firme, en concreto, sale de una{' '}
+              <a href="#estado-declarado" style={{ color: 'var(--civic)' }}>
+                encuesta de infraestructuras
+              </a>
+              , no de esa entrega.
+            </>
+          )}
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>Qué entregas hay, y por qué no están todas.</strong> El ministerio publica doce
@@ -3676,6 +3786,61 @@ function ContratoEditorial() {
           año es la de un grupo fijo: los que tienen dato todos los años, para que la mediana no se
           mueva por quién entra y quién sale.
         </p>
+        {/* Lo que hace `src/scraper/eiel-resultados.ts`. No dice «no es una inspección»: el manual
+            de la encuesta cuenta que los datos los recogen técnicos en campo. Ni que una fase
+            repita la anterior: ningún documento lo dice. Y no lleva cifras: las da la ficha. */}
+        {conEstadoDeclarado ? (
+          <div id="estado-declarado" style={{ scrollMarginTop: 24, marginTop: 10 }}>
+            <p style={{ margin: 0, color: 'var(--ink70)' }}>
+              <strong>
+                El estado declarado es lo que anota una encuesta, no una medición ni una auditoría.
+              </strong>{' '}
+              El de las calles, las zonas verdes, las instalaciones deportivas y el alumbrado sale
+              de la Encuesta de Infraestructura y Equipamientos Locales (EIEL). Es el grado —bueno,
+              regular o malo— que anota la entidad que elabora la encuesta con los criterios de su
+              manual. En el alumbrado, ese grado valora la calidad del servicio, que no es sólo el
+              estado de las farolas. La encuesta se entrega al ministerio por fases y no dice cuándo
+              se anotó el estado de cada sitio ni la causa de ningún cambio: una cifra distinta de
+              una fase a otra puede reflejar un cambio real o una revisión del inventario. El cambio
+              se dice en puntos porcentuales, desde la primera fase que toma la fila de /eficiencia,
+              que se dice en ella, y a partir de las cifras tal como se imprimen en la página; si
+              sólo una fase trae la cifra, no se dice ninguna dirección.
+            </p>
+            <ComoLlegaronLasRespuestas />
+            <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+              <strong>Qué entra en cada porcentaje.</strong> Publicamos la parte declarada en mal
+              estado —en el alumbrado, con mala calidad de servicio— de lo que entra en la cuenta.
+              Las calles pesan por metros, y las plazas entran con la longitud que les da la
+              encuesta; el alumbrado, por puntos de luz. Las travesías (tramos urbanos de
+              carretera), los tramos sin pavimentar y lo que está en ejecución se cuentan aparte,
+              fuera del porcentaje; la tabla no dice de quién es una travesía. Las zonas verdes y
+              las instalaciones deportivas pesan por la superficie propia de cada sitio, la cubierta
+              más la que está al aire libre, y no por su parcela; al lado se dice cuántos sitios
+              son. En esas dos tablas sólo cuentan las filas a las que la encuesta da titular
+              municipal. La deportiva incluye, por regla del manual, las instalaciones de los
+              centros docentes públicos que pueden usarse fuera del horario lectivo. La de zonas
+              verdes se titula en la encuesta «Parques, jardines y áreas naturales», y no quitamos
+              ninguna fila por el tipo de espacio.
+            </p>
+            <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+              <strong>Qué no se hace con esos grados.</strong> No se dividen por el coste, no se
+              comparan con los de otros municipios, no generan una ficha firmada y no se atribuyen a
+              ninguna persona. Las páginas de los servicios de zonas verdes y de instalaciones
+              deportivas listan por su nombre los sitios municipales que la última fase con datos
+              declara en mal estado. Si el Ayuntamiento o la entidad que elabora la encuesta
+              consideran que una declaración no refleja el estado actual, pueden pedir la
+              rectificación por el{' '}
+              <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
+                cauce del aviso legal
+              </a>
+              . <ReplicaAUnResultado cauceYaDicho />
+            </p>
+          </div>
+        ) : (
+          <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+            <ReplicaAUnResultado />
+          </p>
+        )}
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El plazo de pago es la única cifra del panel con umbral legal.</strong> El periodo
           medio de pago a proveedores lo calcula el Ministerio de Hacienda con la metodología del RD

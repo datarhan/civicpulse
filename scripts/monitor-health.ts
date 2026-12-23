@@ -11,10 +11,11 @@
  *   npm run monitor:health -- --dry-run   # print; never send, never write state
  *   npm run monitor:health -- --force     # send even if unchanged
  *
- * Each guard ends one of three ways (`clasificarGuarda`): red, clean, or
- * «sin comprobar» — exit 0 with its own SALTADO / NO COMPROBADO. The third is
- * never folded into «sin fallos»; after seven days in a row it is its own
- * weekly warning (see `evaluateHealth` and `tocaEnviar`).
+ * Each guard ends one of four ways (`clasificarGuarda`): red, clean, «sin
+ * comprobar» — exit 0 with its own SALTADO / NO COMPROBADO — or «nada todavía»,
+ * when what it guards has never existed. «Sin comprobar» is never folded into
+ * «sin fallos»; after seven days in a row it is its own weekly warning (see
+ * `evaluateHealth` and `tocaEnviar`). «Nada todavía» is a plain note.
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, renameSync, statSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -225,6 +226,7 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
   // `integrity` a propósito: no son un rojo —el caso crónico es una web ajena
   // en 403— pero tampoco un verde, y hasta el 06-10-2026 se leían como tal.
   const sinComprobarHoy: { check: string; motivo: string }[] = []
+  const nadaTodavia: { check: string; motivo: string }[] = []
   // `check:runs` is here because everything else on this screen measures how
   // FRESH the data looks, and on 2026-08-11 that was the difference between
   // «✓ sin avisos» and nine days with no LLM work at all: the deterministic
@@ -296,6 +298,9 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
     'check:cadence',
     'check:indicadores',
     'check:eficiencia-findings',
+    // Una réplica institucional que se queda sin su cifra no se pinta en ninguna
+    // página. Mientras nadie haya replicado dice SIN RÉPLICAS TODAVÍA: una nota.
+    'check:resultados-replicas',
     'check:dea',
     'check:coste-esperado',
     // Por el mismo motivo que las cuatro de arriba: la nocturna la ejecutaba y
@@ -417,6 +422,7 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
     const r = runCheck(c)
     if (r.desenlace === 'fallo') integrity.push({ check: c, message: r.mensaje })
     else if (r.desenlace === 'sin-comprobar') sinComprobarHoy.push({ check: c, motivo: r.motivo })
+    else if (r.desenlace === 'nada-todavia') nadaTodavia.push({ check: c, motivo: r.motivo })
   }
   const now = new Date()
   const desde = rachasSinComprobar(
@@ -496,6 +502,7 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
     nightlyFailStreak: nightlyFailStreak(),
     integrity,
     sinComprobar: sinComprobarHoy.map((s) => ({ ...s, desde: new Date(desde[s.check]) })),
+    nadaTodavia,
   }
 }
 
@@ -579,6 +586,9 @@ async function main() {
       process.stdout.write(
         `    sin comprobar ${s.check} desde ${s.desde.toISOString().slice(0, 10)} — ${s.motivo}\n`,
       )
+    }
+    for (const s of o.nadaTodavia ?? []) {
+      process.stdout.write(`    ${s.check} — ${s.motivo}\n`)
     }
     process.stdout.write('\n')
   }

@@ -13,14 +13,22 @@
  * The file form is one JSON object matching the PlenoVote schema (the same one
  * that ships in pleno-votes.json). Both forms re-validate the ENTIRE snapshot
  * after the insert — a single broken record refuses the write.
+ *
+ * Una votación ya publicada no se reescribe: sólo se actualiza lo que no es la
+ * afirmación —el área, el cotejo, la nota—, y con la firma de una persona, que se
+ * anota en `updates[]` (scripts/lib/votacion-publicada.ts):
+ *   npm run pleno-vote -- --file vote.json --reason "<≥20 caracteres>" --editor "<nombre>"
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  procedenciaDeUnDocumento,
+  RETRACTION_REASON_MIN,
   sameTally,
+  updateVote,
+  exigirSuReparto,
   validateSnapshot,
   validateVote,
-  voteSourceKindForUrl,
   ALLOWED_BLOCS,
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
@@ -29,9 +37,17 @@ import {
   type PlenoVotesSnapshot,
   type VoteDirection,
   type VoteBloc,
-  type VoteProvenance,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { avisaDeDesmentidas, avisaSiNoSeJuzga, corporacionPublicada } from './lib/corporacion'
+import { documentosDelSitio } from './lib/documento-de-sesion'
+import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
+import {
+  cambiosDeFila,
+  rechazoDeArea,
+  rechazoDeCotejo,
+  viaConRastro,
+} from './lib/votacion-publicada'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 const PLENOS_PATH = resolve('public/data/plenos.json')
@@ -96,14 +112,14 @@ function parseVoteTuples(spec: string) {
   })
 }
 
+/** El pleno de una votación nueva, venga tecleada o en un fichero. */
 function lookupPleno(plenoId: string): { date: string } {
-  if (!existsSync(PLENOS_PATH))
-    throw new Error('plenos.json not found — run `npm run scrape:plenos` first')
+  if (!existsSync(PLENOS_PATH)) bail('plenos.json not found — run `npm run scrape:plenos` first')
   const plenos = JSON.parse(readFileSync(PLENOS_PATH, 'utf8')) as {
     items: { id: string; date: string }[]
   }
   const match = plenos.items.find((p) => p.id === plenoId)
-  if (!match) throw new Error(`pleno id "${plenoId}" not found in plenos.json`)
+  if (!match) bail(`pleno id "${plenoId}" not found in plenos.json`)
   return { date: match.date }
 }
 
@@ -111,7 +127,8 @@ function usage(): never {
   process.stderr.write(
     'Usage:\n' +
       '  npm run pleno-vote -- <pleno-id> <item#> <outcome> "<title>" <source-url> "<votes>"\n' +
-      '  npm run pleno-vote -- --file path/to/vote.json\n\n' +
+      '  npm run pleno-vote -- --file path/to/vote.json\n' +
+      '  (to update a published vote, add --reason "<why>" --editor "<person>")\n\n' +
       `Outcomes:   ${ALLOWED_OUTCOMES.join(', ')}\n` +
       `Blocs:      ${ALLOWED_BLOCS.join(', ')}\n` +
       `            ${[...UNNAMED_BLOC].join(' / ')} — the acta records the vote but names no group\n` +
@@ -120,17 +137,47 @@ function usage(): never {
   process.exit(1)
 }
 
+function bail(msg: string): never {
+  process.stderr.write(`[pleno-vote] ${msg}\n`)
+  process.exit(1)
+}
+
+/** Un voto mal escrito es un aviso para quien lo teclea, no una traza. */
+function valida(raw: unknown): PlenoVote {
+  try {
+    return validateVote(raw)
+  } catch (err) {
+    return bail(`no se escribe: ${(err as Error).message}`)
+  }
+}
+
+/** La firma de una actualización, mirada antes de leer nada; `null` si no la hay. */
+function leeFirma(reason: string | undefined, editor: string | undefined) {
+  if (reason === undefined && editor === undefined) return null
+  if (reason === undefined || editor === undefined) bail('--reason y --editor van juntos')
+  if (reason.trim().length < RETRACTION_REASON_MIN)
+    bail(`--reason debe tener ≥${RETRACTION_REASON_MIN} caracteres (tiene ${reason.trim().length})`)
+  const rechazo = rechazoDeFirma(editor)
+  if (rechazo) bail(`--editor: ${rechazo}`)
+  return { reason, editor }
+}
+
 function main() {
   // Antes de leer nada: una opción que este CLI no conoce no se ignora
   // (src/scraper/opciones-cli.ts).
-  rechazarOpcionesDesconocidas('pleno-vote', { conValor: ['--file'] })
-  const args = process.argv.slice(2)
+  const conValor = ['--file', '--reason', '--editor']
+  rechazarOpcionesDesconocidas('pleno-vote', { conValor })
+  const argv = process.argv.slice(2)
+  const valorDe = (o: string) => (argv.includes(o) ? argv[argv.indexOf(o) + 1] : undefined)
+  const args = argv.filter((a, i) => !conValor.includes(a) && !conValor.includes(argv[i - 1]))
+  const firma = leeFirma(valorDe('--reason'), valorDe('--editor'))
+  const file = valorDe('--file')
   let incoming: PlenoVote
 
-  if (args[0] === '--file') {
-    if (!args[1]) usage()
-    const raw = JSON.parse(readFileSync(resolve(args[1]), 'utf8'))
-    incoming = validateVote(raw)
+  if (file !== undefined) {
+    if (!file || args.length > 0) usage()
+    const raw = JSON.parse(readFileSync(resolve(file), 'utf8'))
+    incoming = valida(raw)
   } else if (args.length === 6) {
     const [plenoId, itemStr, outcome, title, sourceUrl, voteSpec] = args
     const item = Number(itemStr)
@@ -143,37 +190,26 @@ function main() {
     // tally attributed to a source that publishes no tally. To enter a vote
     // whose outcome and breakdown come from DIFFERENT documents (a regmeet
     // outcome with a transcript breakdown, the ordinary case), use --file.
-    const kind = voteSourceKindForUrl(sourceUrl)
-    if (kind == null) {
-      process.stderr.write(
-        `[pleno-vote] unrecognised source url "${sourceUrl}" — cannot tell what kind of ` +
-          `document it is, and guessing is how a breakdown ends up cited to something ` +
-          `that does not publish one. Use --file and state provenance explicitly.\n`,
-      )
-      process.exit(1)
-    }
-    if (votes.length > 0 && !(BREAKDOWN_SOURCE_KINDS as readonly string[]).includes(kind)) {
-      process.stderr.write(
-        `[pleno-vote] ${sourceUrl} publishes no per-bloc breakdown, so it cannot be the ` +
-          `source of one. Record the outcome from it and the tally from the document that ` +
-          `does carry it (the session transcript, or the acta) via:\n` +
-          `  npm run pleno-vote -- --file <vote.json>\n`,
-      )
-      process.exit(1)
-    }
     const today = new Date().toISOString().slice(0, 10)
-    const ref = {
-      kind,
+    const procedencia = procedenciaDeUnDocumento({
       url: sourceUrl,
-      publisher: 'Ayuntamiento de Riba-roja de Túria',
+      conDesglose: votes.length > 0,
       retrievedAt: today,
-      verification: 'sin-verificar' as const,
+    })
+    if ('rechazo' in procedencia) {
+      process.stderr.write(
+        procedencia.rechazo === 'clase-desconocida'
+          ? `[pleno-vote] unrecognised source url "${sourceUrl}" — cannot tell what kind of ` +
+              `document it is, and guessing is how a breakdown ends up cited to something ` +
+              `that does not publish one. Use --file and state provenance explicitly.\n`
+          : `[pleno-vote] ${sourceUrl} publishes no per-bloc breakdown, so it cannot be the ` +
+              `source of one. Record the outcome from it and the tally from the document that ` +
+              `does carry it (the session transcript, or the acta) via:\n` +
+              `  npm run pleno-vote -- --file <vote.json>\n`,
+      )
+      process.exit(1)
     }
-    const provenance: VoteProvenance = {
-      outcome: ref,
-      breakdown: votes.length > 0 ? ref : null,
-    }
-    incoming = validateVote({
+    incoming = valida({
       id: `${plenoId}-${String(item).padStart(2, '0')}`,
       plenoId,
       plenoDate: date,
@@ -181,7 +217,7 @@ function main() {
       title,
       outcome,
       votes,
-      provenance,
+      provenance: procedencia.provenance,
       sourceUrl,
       sourcePublisher: 'Ayuntamiento de Riba-roja de Túria',
       retrievedAt: today,
@@ -207,7 +243,9 @@ function main() {
     process.exit(1)
   }
 
-  const snap = loadSnapshot()
+  const escanosEn = corporacionPublicada()
+  let snap = loadSnapshot()
+  avisaDeDesmentidas('pleno-vote', snap, escanosEn)
   const existingIdx = snap.items.findIndex((v) => v.id === incoming.id)
   if (existingIdx >= 0) {
     // Sustituir la fila borraba el desglose publicado sin dejar rastro de qué
@@ -238,9 +276,62 @@ function main() {
       )
       process.exit(1)
     }
-    process.stdout.write(`[pleno-vote] replacing existing ${incoming.id}\n`)
-    snap.items[existingIdx] = incoming
+    // Queda el mismo reparto, o un primero sobre uno retirado: ése trae siempre
+    // cambios rechazados (su sello y su fuente), y no se sustituye la fila.
+    const { rechazados, actualizados } = cambiosDeFila(existing, incoming)
+    if (rechazados.length > 0) {
+      process.stderr.write(
+        `[pleno-vote] ${incoming.id} ya está publicado, y esta orden no cambia sin dejar ` +
+          `constancia lo que dice:\n` +
+          rechazados.map((c) => `  ${c.texto}\n`).join('') +
+          (sameTally(existing.votes, incoming.votes)
+            ? viaConRastro(snap, incoming, rechazados, escanosEn)
+            : `Su desglose está retirado, y publicarlo otra vez lo firma una persona: ` +
+              `npm run retract-vote -- ${incoming.id} --unretract --breakdown --reason … --editor …\n`),
+      )
+      process.exit(1)
+    }
+    if (actualizados.length === 0) {
+      process.stdout.write(`[pleno-vote] ${incoming.id} ya está publicado así: no cambia nada\n`)
+      return
+    }
+    const lista = actualizados.map((c) => `  ${c.texto}`).join('\n')
+    if (!firma)
+      bail(
+        `${incoming.id} ya está publicado, y estos cambios los firma una persona, con su motivo:\n` +
+          `${lista}\n  npm run pleno-vote -- --file <vote.json> --reason "…" --editor "…"`,
+      )
+    const cambia = (campo: string) => actualizados.some((c) => c.campo.startsWith(campo))
+    const mal =
+      (cambia('department') ? rechazoDeArea(incoming.department) : null) ??
+      rechazoDeCotejo(
+        incoming,
+        documentosDelSitio,
+        (['outcome', 'breakdown'] as const).filter((m) => cambia(`provenance.${m}.`)),
+      )
+    if (mal) bail(mal)
+    snap = updateVote(snap, incoming, { ...firma, at: new Date().toISOString() })
+    process.stdout.write(
+      `[pleno-vote] ${incoming.id} actualiza:\n${lista}\n` +
+        (cambia('department')
+          ? '  Falta rehacer los ficheros que cuentan votaciones por área: npm run refresh\n'
+          : ''),
+    )
   } else {
+    if (firma)
+      bail(
+        `${incoming.id} no está publicado: --reason y --editor firman un cambio en una votación ` +
+          `publicada, y aquí no quedarían en ningún sitio`,
+      )
+    // La fecha decide qué corporación juzga el reparto: no la elige la fila.
+    const { date } = lookupPleno(incoming.plenoId)
+    if (incoming.plenoDate !== date)
+      bail(
+        `el pleno "${incoming.plenoId}" fue el ${date} según plenos.json, y ${incoming.id} dice ` +
+          `${incoming.plenoDate}`,
+      )
+    const mal = rechazoDeCotejo(incoming, documentosDelSitio)
+    if (mal) bail(mal)
     snap.items.push(incoming)
   }
 
@@ -252,7 +343,15 @@ function main() {
   )
 
   snap.generatedAt = new Date().toISOString()
-  const validated = validateSnapshot(snap)
+  let validated: PlenoVotesSnapshot
+  try {
+    validated = validateSnapshot(snap)
+    exigirSuReparto(validated, incoming.id, escanosEn)
+    avisaSiNoSeJuzga('pleno-vote', validated, incoming.id, escanosEn)
+  } catch (err) {
+    process.stderr.write(`[pleno-vote] no se escribe: ${(err as Error).message}\n`)
+    process.exit(1)
+  }
   writeFileSync(DATA_PATH, JSON.stringify(validated, null, 2) + '\n', 'utf8')
   process.stdout.write(`[pleno-vote] wrote ${validated.items.length} record(s) → ${DATA_PATH}\n`)
 }

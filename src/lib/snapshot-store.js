@@ -50,10 +50,16 @@ function settle(path, started, patch) {
 /**
  * Ensure `path` is loaded (or loading). Returns a promise for the settled
  * entry; never rejects. Re-fetches when the cached entry is an error.
+ *
+ * `htmlEsAusente` is for a snapshot that may legitimately not exist: the host
+ * answers an unknown path with the SPA's own HTML and a 200, which would parse
+ * as an error and be fetched again on every mount. With it, that answer is
+ * 'missing', like a 404, and is cached.
  * @param {string} path
+ * @param {{ htmlEsAusente?: boolean }} [opciones]
  * @returns {Promise<SnapshotEntry>}
  */
-export function ensureSnapshot(path) {
+export function ensureSnapshot(path, { htmlEsAusente = false } = {}) {
   const existing = entries.get(path)
   if (existing && existing.status !== 'error') return existing.promise
   /** @type {SnapshotEntry} */
@@ -72,6 +78,16 @@ export function ensureSnapshot(path) {
           status: 'error',
           error: new Error(`${path} returned ${r.status}`),
         })
+      }
+      if (htmlEsAusente) {
+        const texto = await r.text()
+        if (/^\s*</.test(texto)) {
+          return settle(path, entry, {
+            status: 'missing',
+            error: new Error(`${path} returned HTML, not JSON`),
+          })
+        }
+        return settle(path, entry, { status: 'ready', data: JSON.parse(texto), error: null })
       }
       const data = await r.json()
       return settle(path, entry, { status: 'ready', data, error: null })

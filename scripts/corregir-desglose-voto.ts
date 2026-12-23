@@ -45,6 +45,7 @@ import { resolve } from 'node:path'
 import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
 import {
   correctVoteBreakdown,
+  exigirSuReparto,
   validateSnapshot,
   voteSourceKindForUrl,
   ALLOWED_BLOCS,
@@ -57,7 +58,12 @@ import {
   type VoteSourceRef,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { esDocumentoDeSesionRegmeet, fechaDeSesionRegmeet } from '../src/scraper/regmeet-documentos'
+import { avisaDeDesmentidas, avisaSiNoSeJuzga, corporacionPublicada } from './lib/corporacion'
+import {
+  esDocumentoDeSesionRegmeet,
+  porQueNoEsSuActa,
+  type FilaDeActa,
+} from '../src/scraper/regmeet-documentos'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 const ACTAS_PATH = resolve('public/data/pleno-actas.json')
@@ -124,7 +130,7 @@ function rechazoDeSesion(
   voto: { id: string; plenoId: string; plenoDate: string },
 ): string | null {
   if (!esDocumentoDeSesionRegmeet(fuente)) return null
-  let indice: { plenoId?: unknown; url?: unknown }[] = []
+  let indice: FilaDeActa[] = []
   if (existsSync(ACTAS_PATH)) {
     try {
       const raw = JSON.parse(readFileSync(ACTAS_PATH, 'utf8'))
@@ -133,20 +139,20 @@ function rechazoDeSesion(
       return `${ACTAS_PATH} no se puede leer (${(err as Error).message}); no se comprueba a ciegas`
     }
   }
-  const fila = indice.find((a) => a?.plenoId === voto.plenoId)
-  if (fila != null) {
-    return fila.url === fuente
-      ? null
-      : `--fuente no es el acta de la sesión de ${voto.id}: pleno-actas.json lista para ` +
-          `${voto.plenoId} ${String(fila.url)}`
+  const no = porQueNoEsSuActa(fuente, { id: voto.plenoId, date: voto.plenoDate }, indice)
+  if (no?.por === 'indice') {
+    return (
+      `--fuente no es el acta de la sesión de ${voto.id}: pleno-actas.json lista para ` +
+      `${voto.plenoId} ${no.listada}`
+    )
   }
-  const fecha = fechaDeSesionRegmeet(fuente)
-  if (fecha === voto.plenoDate) return null
-  const carpeta = /\/aytoribarroja\/([^/]+)\/documentos\//.exec(fuente)?.[1] ?? '?'
-  return (
-    `--fuente es de la sesión «${carpeta}» y ${voto.id} se votó el ${voto.plenoDate}; ` +
-    `pleno-actas.json no tiene fila para ${voto.plenoId} con que comprobarlo de otro modo`
-  )
+  if (no?.por === 'carpeta') {
+    return (
+      `--fuente es de la sesión «${no.carpeta}» y ${voto.id} se votó el ${voto.plenoDate}; ` +
+      `pleno-actas.json no tiene fila para ${voto.plenoId} con que comprobarlo de otro modo`
+    )
+  }
+  return null
 }
 
 /** Una línea por grupo: lo publicado y lo que lo sustituye, uno al lado del otro. */
@@ -211,6 +217,7 @@ function main() {
   }
 
   if (!existsSync(DATA_PATH)) bail(`${DATA_PATH} no existe`)
+  const escanosEn = corporacionPublicada()
   let snap: PlenoVotesSnapshot
   try {
     // Nunca se escribe encima de una instantánea rota.
@@ -218,6 +225,8 @@ function main() {
   } catch (err) {
     bail(`la instantánea actual no valida: ${(err as Error).message}`)
   }
+
+  avisaDeDesmentidas('corregir-voto', snap, escanosEn)
 
   const antes = snap.items.find((v) => v.id === voteId)
   if (antes) {
@@ -231,6 +240,7 @@ function main() {
       voteId,
       { votes, breakdownSource },
       { reason, editor, at: new Date().toISOString() },
+      escanosEn,
     )
   } catch (err) {
     bail((err as Error).message)
@@ -241,6 +251,8 @@ function main() {
   let validated: PlenoVotesSnapshot
   try {
     validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
+    exigirSuReparto(validated, voteId, escanosEn)
+    avisaSiNoSeJuzga('corregir-voto', validated, voteId, escanosEn)
   } catch (err) {
     bail(`no se escribe — la instantánea quedaría inválida: ${(err as Error).message}`, 1)
   }

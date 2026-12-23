@@ -229,7 +229,12 @@ export default function AvisoLegal() {
         <p>
           Una réplica no se publica al enviarla: antes comprobamos que viene de quien la firma,
           escribiendo, si hace falta, al correo institucional del grupo, del cargo o de la
-          institución. Después la publicamos íntegra y literal junto a lo que responde.
+          institución. Si llega por un formulario de GitHub, salvo los de promesas y competencias,
+          el texto exacto que se publicaría aparece antes en un comentario del propio issue, y no se
+          publica hasta que quien mantiene el sitio confirma ese texto. La publicamos íntegra y
+          literal, en texto corriente, junto a lo que responde. La réplica a un resultado de{' '}
+          <code>/eficiencia</code> tiene su propio formulario y aparece bajo esa cifra, en la ficha
+          del servicio y en la fila de la página que la muestre.
         </p>
         <ul>
           <li>Revisión en 24 h hábiles (L-V).</li>
@@ -469,6 +474,10 @@ export default function AvisoLegal() {
           </li>
           <li>
             Las solicitudes de rectificación siguen atendiéndose en el mismo plazo de 24/72 h.
+          </li>
+          <li>
+            Ninguna réplica se publica hasta que termina el periodo. Se puede enviar igual, por las
+            mismas vías, y queda guardada hasta entonces.
           </li>
         </ul>
       </Card>

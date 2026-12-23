@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest'
+import { load } from 'js-yaml'
 import { ficheros as listarWorkflows, leer, nombreDe, empujaAMain } from './setup/workflows.js'
 
 /**
@@ -40,6 +41,8 @@ describe('workflows — todo lo que empuja a main dispara despliegue', () => {
     expect(empujaAMain('        run: git push')).toBe(true)
     expect(empujaAMain('          if git push origin HEAD; then')).toBe(true)
     expect(empujaAMain('          git push origin HEAD:refs/heads/main')).toBe(true)
+    expect(empujaAMain('          bash scripts/empujar-replica.sh')).toBe(true)
+    expect(empujaAMain('          # bash scripts/empujar-replica.sh')).toBe(false)
     expect(empujaAMain('          git push origin "$RAMA"')).toBe(false)
     expect(empujaAMain('          git push -u origin cesel-entrega-2025')).toBe(false)
     // Un `git push` citado dentro de un comentario no es un empujón.
@@ -61,6 +64,18 @@ describe('workflows — todo lo que empuja a main dispara despliegue', () => {
       faltan.map((p) => `${p.fichero} («${p.nombre}»)`),
       'empujan a main y no disparan despliegue',
     ).toEqual([])
+  })
+
+  // Cada comentario en un issue deja saltadas las ingestas, y cada una, un
+  // `workflow_run`. Con la cola arriba, ésos echarían al despliegue que espera.
+  it('la cola del despliegue es del trabajo, que un `if` puede saltar, y no del workflow', () => {
+    const doc = load(deploy)
+    expect(doc.concurrency).toBeUndefined()
+    expect(doc.jobs.deploy.if).toContain("workflow_run.conclusion == 'success'")
+    expect(doc.jobs.deploy.concurrency).toEqual({
+      group: 'vercel-production',
+      'cancel-in-progress': false,
+    })
   })
 
   it('la lista no nombra workflows que no existen', () => {

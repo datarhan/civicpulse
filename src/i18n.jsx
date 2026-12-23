@@ -119,6 +119,34 @@ export const CATALOGUE = {
     'avisoLegal.enBreve.quien.despues': 'y asume la responsabilidad editorial de lo publicado.',
     'avisoLegal.enBreve.quien.enlace': 'Identidad ↓',
     'opinion.comoSeHace': 'cómo se escribe una opinión aquí',
+    // Lista de sitios declarados en mal estado (components/eficiencia/DeclaradosMal.jsx).
+    'eficiencia.eiel.titulo': 'Lo que la encuesta declara en mal estado',
+    'eficiencia.eiel.intro':
+      'La fase {fase} de la encuesta declara en mal estado estas {cosa} de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
+    'eficiencia.eiel.intro.una':
+      'La fase {fase} de la encuesta declara en mal estado esta {cosa} de titular municipal. Es lo que anota la encuesta: no es una medición ni una auditoría.',
+    'eficiencia.eiel.ninguna':
+      'La fase {fase} no declara ninguna {cosa} de titular municipal en mal estado.',
+    'eficiencia.eiel.sinNombre': 'Sin nombre legible en la fuente',
+    'eficiencia.eiel.entidad': 'entidad',
+    'eficiencia.eiel.cosa.zonasVerdes.una': 'zona verde',
+    'eficiencia.eiel.cosa.zonasVerdes': 'zonas verdes',
+    'eficiencia.eiel.cosa.deportivas.una': 'instalación deportiva',
+    'eficiencia.eiel.cosa.deportivas': 'instalaciones deportivas',
+    'eficiencia.eiel.replica':
+      'Si el Ayuntamiento o la entidad que elabora la encuesta consideran que una declaración no refleja el estado actual, pueden pedir la rectificación por el cauce del aviso legal.',
+    // La réplica de una institución a un resultado (ReplicaResultado.jsx). Una
+    // clave `de.*` por cada RESPONDENTES; la cita nunca pasa por aquí.
+    'eficiencia.replica.rotulo': 'Réplica · {institucion}',
+    'eficiencia.replica.recibida': 'Recibida el {fecha}',
+    'eficiencia.replica.periodo': 'Cifra contestada: {periodo}',
+    'eficiencia.replica.fuente': 'Fuente de la réplica',
+    'eficiencia.replica.entera': 'Leer la réplica entera',
+    'eficiencia.replica.plegar': 'Plegar la réplica',
+    'eficiencia.replica.de.ayuntamiento': 'Ayuntamiento',
+    'eficiencia.replica.de.intervencion': 'Intervención municipal',
+    'eficiencia.replica.de.concesionario': 'Empresa concesionaria',
+    'eficiencia.replica.de.ministerio': 'Ministerio',
     // «Cuesta · Consigue · Responde» (components/eficiencia/CuestaConsigueResponde.jsx):
     // palabras de DIRECCIÓN, nunca de valor. «Sube» no es «peor».
     'eficiencia.ccr.eyebrow': 'Cuesta · consigue · responde',
@@ -160,6 +188,18 @@ export const CATALOGUE = {
     'eficiencia.ccr.resultado.sube': 'De {base} a {fin}, la cifra sube un {pct} %.',
     'eficiencia.ccr.resultado.baja': 'De {base} a {fin}, la cifra baja un {pct} %.',
     'eficiencia.ccr.resultado.igual': 'De {base} a {fin}, la cifra se mantiene.',
+    'eficiencia.ccr.resultado.puntos.sube':
+      'De la fase {base} a la fase {fin}, la cifra sube {pp} puntos porcentuales.',
+    'eficiencia.ccr.resultado.puntos.baja':
+      'De la fase {base} a la fase {fin}, la cifra baja {pp} puntos porcentuales.',
+    'eficiencia.ccr.resultado.puntos.igual':
+      'De la fase {base} a la fase {fin}, la cifra se mantiene.',
+    'eficiencia.ccr.resultado.puntos.vuelve':
+      'La fase {fin} da la misma cifra que la fase {base}, con otras cifras entre medias.',
+    'eficiencia.ccr.resultado.unaFase':
+      'La cifra es de la fase {fase}: no hay otra con la que compararla.',
+    'eficiencia.ccr.resultado.soloFase':
+      'La cifra es de la fase {fase}; esta fila sólo compara fases desde {base}.',
     'eficiencia.ccr.resultado.unAnio':
       'Sólo hay un año publicado ({periodo}): sin serie no hay dirección.',
     'eficiencia.ccr.resultado.pares':
@@ -198,6 +238,23 @@ export const CATALOGUE = {
     'eficiencia.pares.atipico': 'a más de {n} veces de la mediana',
     'eficiencia.competencia.eyebrow': 'Competencia delegada',
     'eficiencia.competencia.editorial': 'La atribución la hacemos nosotros — por qué',
+    'eficiencia.competencia.nota.editorial':
+      'El salto del área al servicio lo damos nosotros, no el ayuntamiento con sus palabras.',
+    'eficiencia.competencia.nota.literal':
+      'El cargo nombra este servicio con las palabras del propio ayuntamiento, así que la línea va tal cual.',
+    'eficiencia.competencia.nota.sirve': 'Sirve para saber',
+    'eficiencia.competencia.nota.aQuien': 'a quién preguntar',
+    'eficiencia.competencia.nota.cifra': ': no dice que la cifra sea de nadie.',
+    'eficiencia.competencia.nota.costeYEstado':
+      ': no dice que el coste ni el estado declarado sean de nadie.',
+    'eficiencia.competencia.nota.costeYCalidad':
+      ': no dice que el coste ni la calidad declarada del servicio sean de nadie.',
+    // El título del decreto, su boletín y las fechas en cifras son datos.
+    'eficiencia.competencia.decreto.republicado': 'Republicado del',
+    'eficiencia.competencia.decreto.enlace': 'decreto de delegación de áreas',
+    'eficiencia.competencia.decreto.fecha': ', de {fecha}',
+    'eficiencia.competencia.firmada': 'atribución firmada el {fecha}',
+    'eficiencia.competencia.quien': 'Quién responde de esta área',
     'eficiencia.empty': 'Todavía no hay indicadores calculados.',
     'eficiencia.subnav.aria': 'Secciones de la página',
     'eficiencia.subnav.lectura': 'Lectura',
@@ -1253,6 +1310,7 @@ export const CATALOGUE = {
     'plenoDetail.resumen.votos': 'Hemos transcrito {n} votaciones de esta sesión.',
     'plenoDetail.resumen.votos.una': 'Hemos transcrito una votación de esta sesión.',
     'plenoDetail.resumen.votos.retirado': 'reparto por grupos retirado',
+    'plenoDetail.resumen.votos.corregido': 'votación corregida',
     'plenoDetail.resumen.votos.ver': 'Quién votó qué, con sus fuentes ↓',
     // El índice de sesiones (/plenos): la entradilla, la escalera de cobertura, la
     // tabla con sus filtros, las tarjetas de votaciones y declaraciones y el reparto
@@ -2016,6 +2074,8 @@ export const CATALOGUE = {
     'plenoDetail.line.votes.varios': '{n} votaciones transcritas ({aprobadas})',
     'plenoDetail.line.approved.uno': '{n} aprobada',
     'plenoDetail.line.approved.varios': '{n} aprobadas',
+    'plenoDetail.line.corregidas.uno': '{n} de estas votaciones está corregida',
+    'plenoDetail.line.corregidas.varios': '{n} de estas votaciones están corregidas',
     'plenoDetail.line.declarations.uno': '{n} declaración cotejada',
     'plenoDetail.line.declarations.varios': '{n} declaraciones cotejadas',
     // La leyenda de la barra de declaraciones del resumen.
@@ -2056,6 +2116,9 @@ export const CATALOGUE = {
     'plenoDetail.hallazgos.informational': '{n} informativos',
     'plenoDetail.voto.desgloseRetirado': 'DESGLOSE POR GRUPOS RETIRADO',
     'plenoDetail.voto.desgloseCorregido': 'DESGLOSE POR GRUPOS CORREGIDO',
+    'plenoDetail.voto.resultadoCorregido':
+      'Resultado corregido el {fecha}: antes decía «{anterior}».',
+    'plenoDetail.voto.tituloCorregido': 'Título corregido el {fecha}: antes decía «{anterior}».',
     'pleno.desenlace.aprobado': 'Aprobado',
     'pleno.desenlace.rechazado': 'Rechazado',
     'pleno.desenlace.retirado': 'Retirado',
@@ -2888,7 +2951,7 @@ export const CATALOGUE = {
     'metodologia.frase.relacion-quejas-contratos':
       'Si coincide con la queja en zona y materia, el contrato se muestra sin revisión; sólo en zona, o en materia y fechas, espera a un curador, y ninguna coincidencia afirma que la resuelva.',
     'metodologia.frase.eficiencia':
-      'Cuando lo que declara el ayuntamiento lo permite, dividimos el coste de cada servicio entre sus unidades, lo comparamos con municipios parecidos del mismo modo de gestión y no publicamos ninguna nota.',
+      'Cuando lo que declara el ayuntamiento lo permite, dividimos el coste de cada servicio entre sus unidades, lo comparamos con municipios parecidos del mismo modo de gestión y no publicamos ninguna nota nuestra.',
     'metodologia.frase.opinion-editor':
       'Los datos no ponen nota; la opinión del editor sí juzga, rotulada como opinión, firmada por una persona, con cada hecho enlazado y sin cifra, escala ni ranking.',
     'metodologia.frase.frontera':
@@ -4097,6 +4160,31 @@ export const CATALOGUE = {
       "i assumeix la responsabilitat editorial del que s'hi publica.",
     'avisoLegal.enBreve.quien.enlace': 'Identitat ↓',
     'opinion.comoSeHace': 'com s’escriu una opinió ací',
+    'eficiencia.eiel.titulo': "El que l'enquesta declara en mal estat",
+    'eficiencia.eiel.intro':
+      "La fase {fase} de l'enquesta declara en mal estat estes {cosa} de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
+    'eficiencia.eiel.intro.una':
+      "La fase {fase} de l'enquesta declara en mal estat esta {cosa} de titular municipal. És el que anota l'enquesta: no és un mesurament ni una auditoria.",
+    'eficiencia.eiel.ninguna':
+      'La fase {fase} no declara cap {cosa} de titular municipal en mal estat.',
+    'eficiencia.eiel.sinNombre': 'Sense nom llegible a la font',
+    'eficiencia.eiel.entidad': 'entitat',
+    'eficiencia.eiel.cosa.zonasVerdes.una': 'zona verda',
+    'eficiencia.eiel.cosa.zonasVerdes': 'zones verdes',
+    'eficiencia.eiel.cosa.deportivas.una': 'instal·lació esportiva',
+    'eficiencia.eiel.cosa.deportivas': 'instal·lacions esportives',
+    'eficiencia.eiel.replica':
+      "Si l'Ajuntament o l'entitat que elabora l'enquesta consideren que una declaració no reflectix l'estat actual, poden demanar la rectificació pel canal de l'avís legal.",
+    'eficiencia.replica.rotulo': 'Rèplica · {institucion}',
+    'eficiencia.replica.recibida': 'Rebuda el {fecha}',
+    'eficiencia.replica.periodo': 'Xifra contestada: {periodo}',
+    'eficiencia.replica.fuente': 'Font de la rèplica',
+    'eficiencia.replica.entera': 'Llegir la rèplica sencera',
+    'eficiencia.replica.plegar': 'Plegar la rèplica',
+    'eficiencia.replica.de.ayuntamiento': 'Ajuntament',
+    'eficiencia.replica.de.intervencion': 'Intervenció municipal',
+    'eficiencia.replica.de.concesionario': 'Empresa concessionària',
+    'eficiencia.replica.de.ministerio': 'Ministeri',
     'eficiencia.ccr.eyebrow': 'Costa · aconseguix · respon',
     'eficiencia.ccr.titulo': "El que costa, el que s'aconseguix i qui respon",
     'eficiencia.ccr.intro':
@@ -4135,20 +4223,32 @@ export const CATALOGUE = {
     'eficiencia.ccr.resultado.sube': 'De {base} a {fin}, la xifra puja un {pct} %.',
     'eficiencia.ccr.resultado.baja': 'De {base} a {fin}, la xifra baixa un {pct} %.',
     'eficiencia.ccr.resultado.igual': 'De {base} a {fin}, la xifra es manté.',
+    'eficiencia.ccr.resultado.puntos.sube':
+      'De la fase {base} a la fase {fin}, la xifra puja {pp} punts percentuals.',
+    'eficiencia.ccr.resultado.puntos.baja':
+      'De la fase {base} a la fase {fin}, la xifra baixa {pp} punts percentuals.',
+    'eficiencia.ccr.resultado.puntos.igual':
+      'De la fase {base} a la fase {fin}, la xifra es manté.',
+    'eficiencia.ccr.resultado.puntos.vuelve':
+      'La fase {fin} dona la mateixa xifra que la fase {base}, amb altres xifres entremig.',
+    'eficiencia.ccr.resultado.unaFase':
+      "La xifra és de la fase {fase}: no n'hi ha cap altra amb què comparar-la.",
+    'eficiencia.ccr.resultado.soloFase':
+      'La xifra és de la fase {fase}; esta fila només compara fases des de {base}.',
     'eficiencia.ccr.resultado.unAnio':
       'Només hi ha un any publicat ({periodo}): sense sèrie no hi ha direcció.',
     'eficiencia.ccr.resultado.pares':
       'El valor és major que el de {p} de cada 100 municipis semblants ({n} amb dada).',
     'eficiencia.ccr.resultado.sinSerieGrupo':
       "Dels municipis semblants només tenim l'últim any, no la seua evolució.",
-    'eficiencia.ccr.resultado.sinPares': 'Aquesta xifra no es compara amb altres municipis.',
+    'eficiencia.ccr.resultado.sinPares': 'Esta xifra no es compara amb altres municipis.',
     'eficiencia.ccr.resultado.serieGrupo':
       'La línia grisa és la mediana dels mateixos {n} municipis semblants tots els anys: els que tenen dada en cada un.',
     'eficiencia.ccr.responde.competencia': 'Competència delegada',
     'eficiencia.ccr.responde.loreg': 'Els noms no es publiquen durant el període electoral.',
-    'eficiencia.ccr.responde.sinAsignar': 'Cap delegació nomena este servei.',
+    'eficiencia.ccr.responde.sinAsignar': 'Cap delegació esmenta este servei.',
     'eficiencia.ccr.responde.antes':
-      'Abans del {desde}, quan va començar este mandat, no nomenem ningú: encara no hem incorporat el decret de delegació del mandat anterior.',
+      'Abans del {desde}, quan va començar este mandat, no donem el nom de ningú: encara no hem incorporat el decret de delegació del mandat anterior.',
     'eficiencia.ccr.responde.promesas': 'El que va prometre el govern municipal',
     'eficiencia.ccr.responde.sinPromesa': 'No consta cap promesa sobre este servei a /promesas.',
     'eficiencia.intro':
@@ -4172,6 +4272,22 @@ export const CATALOGUE = {
     'eficiencia.pares.atipico': 'a més de {n} vegades de la mediana',
     'eficiencia.competencia.eyebrow': 'Competència delegada',
     'eficiencia.competencia.editorial': "L'atribució la fem nosaltres — per què",
+    'eficiencia.competencia.nota.editorial':
+      "El salt de l'àrea al servei el fem nosaltres, no l'ajuntament amb les seues paraules.",
+    'eficiencia.competencia.nota.literal':
+      'El càrrec esmenta este servei amb les paraules del mateix ajuntament, així que la línia va tal qual.',
+    'eficiencia.competencia.nota.sirve': 'Servix per a saber',
+    'eficiencia.competencia.nota.aQuien': 'a qui preguntar',
+    'eficiencia.competencia.nota.cifra': ': no diu que la xifra siga de ningú.',
+    'eficiencia.competencia.nota.costeYEstado':
+      ": no diu que el cost ni l'estat declarat siguen de ningú.",
+    'eficiencia.competencia.nota.costeYCalidad':
+      ': no diu que el cost ni la qualitat declarada del servei siguen de ningú.',
+    'eficiencia.competencia.decreto.republicado': 'Republicat del',
+    'eficiencia.competencia.decreto.enlace': "decret de delegació d'àrees",
+    'eficiencia.competencia.decreto.fecha': ', de {fecha}',
+    'eficiencia.competencia.firmada': 'atribució signada el {fecha}',
+    'eficiencia.competencia.quien': "Qui respon d'esta àrea",
     'eficiencia.empty': 'Encara no hi ha indicadors calculats.',
     'eficiencia.subnav.aria': 'Seccions de la pàgina',
     'eficiencia.subnav.lectura': 'Lectura',
@@ -5105,6 +5221,7 @@ export const CATALOGUE = {
     'plenoDetail.resumen.votos': 'Hem transcrit {n} votacions d’esta sessió.',
     'plenoDetail.resumen.votos.una': 'Hem transcrit una votació d’esta sessió.',
     'plenoDetail.resumen.votos.retirado': 'desglossament per grups retirat',
+    'plenoDetail.resumen.votos.corregido': 'votació corregida',
     'plenoDetail.resumen.votos.ver': 'Qui va votar què, amb les seues fonts ↓',
     'plenos.indice.lede.celebradas': 'L’ajuntament ha celebrat {sesiones} des del {fecha}.',
     'plenos.indice.lede.celebradasSinFecha': 'L’ajuntament ha celebrat {sesiones}.',
@@ -5802,6 +5919,8 @@ export const CATALOGUE = {
     'plenoDetail.line.votes.varios': '{n} votacions transcrites ({aprobadas})',
     'plenoDetail.line.approved.uno': '{n} aprovada',
     'plenoDetail.line.approved.varios': '{n} aprovades',
+    'plenoDetail.line.corregidas.uno': '{n} d’estes votacions està corregida',
+    'plenoDetail.line.corregidas.varios': '{n} d’estes votacions estan corregides',
     'plenoDetail.line.declarations.uno': '{n} declaració acarada',
     'plenoDetail.line.declarations.varios': '{n} declaracions acarades',
     'plenoDetail.mix.cotejadas': 'acarades',
@@ -5832,6 +5951,8 @@ export const CATALOGUE = {
     'plenoDetail.hallazgos.informational': '{n} informatives',
     'plenoDetail.voto.desgloseRetirado': 'DESGLOSSAMENT PER GRUPS RETIRAT',
     'plenoDetail.voto.desgloseCorregido': 'DESGLOSSAMENT PER GRUPS CORREGIT',
+    'plenoDetail.voto.resultadoCorregido': 'Resultat corregit el {fecha}: abans deia «{anterior}».',
+    'plenoDetail.voto.tituloCorregido': 'Títol corregit el {fecha}: abans deia «{anterior}».',
     'pleno.desenlace.aprobado': 'Aprovat',
     'pleno.desenlace.rechazado': 'Rebutjat',
     'pleno.desenlace.retirado': 'Retirat',
@@ -6591,7 +6712,7 @@ export const CATALOGUE = {
     'metodologia.frase.relacion-quejas-contratos':
       'Si coincidix amb la queixa en zona i matèria, el contracte es mostra sense revisió; només en zona, o en matèria i dates, espera un curador, i cap coincidència no afirma que la resolga.',
     'metodologia.frase.eficiencia':
-      "Quan el que declara l'ajuntament ho permet, dividim el cost de cada servei entre les seues unitats, ho comparem amb municipis semblants del mateix mode de gestió i no publiquem cap nota.",
+      "Quan el que declara l'ajuntament ho permet, dividim el cost de cada servei entre les seues unitats, ho comparem amb municipis semblants del mateix mode de gestió i no publiquem cap nota nostra.",
     'metodologia.frase.opinion-editor':
       "Les dades no posen nota; l'opinió de l'editor sí que jutja, retolada com a opinió, signada per una persona, amb cada fet enllaçat i sense xifra, escala ni rànquing.",
     'metodologia.frase.frontera':

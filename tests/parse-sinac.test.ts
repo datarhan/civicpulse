@@ -20,7 +20,7 @@ import {
   serieParametro,
   tipoDeLeyenda,
 } from '../src/scraper/sinac'
-import { validarResultados } from '../src/scraper/resultados'
+import { ESCALAS, validarResultados } from '../src/scraper/resultados'
 import { OTRAS_LECTURAS_AGUA, cotejarLectura } from '../src/scraper/otras-lecturas-agua'
 
 /**
@@ -427,5 +427,128 @@ describe('releerArchivados: el archivo no arrastra la lectura vieja', () => {
     expect(a.calificacionTexto).toBe(FRASE_CONSEJERIA)
     expect(a.calificacion).toBe('gestionada-consejeria')
     expect(b).toBe(sano)
+  })
+})
+
+describe('resultados: absoluto, escala, contexto', () => {
+  /** Lo mínimo que el validador acepta hoy: sin serie, sin pares y sin campos nuevos. */
+  const B = {
+    id: 'prueba',
+    etiqueta: 'Un resultado de prueba',
+    valor: 5,
+    periodo: '2025',
+    comoSeLee: 'No mide el servicio municipal: es lo que declara la fuente citada.',
+    fuente: { url: 'https://example.org', atribucion: 'Fuente de prueba' },
+  }
+  const v = (extra: Record<string, unknown>) => () =>
+    validarResultados({ items: [{ ...B, ...extra }], ausencias: [] })
+  const CONTEXTO = 'c'.repeat(40)
+
+  it('la base es válida: lo que falle después falla por el campo nuevo', () => {
+    expect(v({})).not.toThrow()
+  })
+
+  it('la escala es una de las declaradas, y un porcentaje va de 0 a 100', () => {
+    for (const escala of ESCALAS) expect(v({ escala })).not.toThrow()
+    expect(v({ escala: 'indice' })).toThrow(/escala/)
+    expect(v({ escala: 'porcentaje', valor: 101 })).toThrow(/0.*100/)
+    expect(v({ escala: 'porcentaje', valor: 5, serie: [{ anio: 2021, valor: -1 }] })).toThrow(
+      /0.*100/,
+    )
+    // Sin escala, una cifra por encima de 100 sigue siendo legítima.
+    expect(v({ valor: 101 })).not.toThrow()
+  })
+
+  it('la cuenta que acompaña no puede ir vacía ni ser un párrafo', () => {
+    expect(v({ absoluto: '' })).toThrow(/absoluto/)
+    expect(v({ absoluto: '   ' })).toThrow(/absoluto/)
+    expect(v({ absoluto: 'x'.repeat(121) })).toThrow(/absoluto/)
+    expect(v({ absoluto: 'x'.repeat(120) })).not.toThrow()
+  })
+
+  it.each(['debido a la dana', 'por culpa del temporal', 'a raíz de las obras'.normalize('NFD')])(
+    'la cuenta tampoco afirma una causa: «%s» no pasa',
+    (giro) => {
+      expect(v({ absoluto: `16 de 129 zonas verdes, ${giro}` })).toThrow(/absoluto.*causa:/)
+      expect(v({ absoluto: '16 de 129 zonas verdes' })).not.toThrow()
+    },
+  )
+
+  it('el contexto exige escala, dice algo y nunca explica', () => {
+    expect(v({ escala: 'porcentaje', valor: 5, contexto: 'corto' })).toThrow(/contexto/)
+    expect(v({ contexto: CONTEXTO })).toThrow(/contexto/)
+    expect(
+      v({
+        escala: 'porcentaje',
+        valor: 5,
+        contexto: 'El cambio aparece en la fase 2025 debido a la dana.',
+      }),
+    ).toThrow(/causa/)
+  })
+
+  const conContexto = (contexto: string) => v({ escala: 'porcentaje', contexto })
+
+  it.each([
+    'porque',
+    'debido a',
+    'debido a la',
+    'debido al',
+    'a causa de',
+    'a causa del',
+    'a raíz de',
+    'a raíz del',
+    'como consecuencia de',
+    'como consecuencia del',
+    'se debe a',
+    'se debe al',
+    'se deben a',
+    'se deben al',
+    'provocado',
+    'provocada',
+    'provocados',
+    'provocadas',
+    'causado',
+    'causada',
+    'causados',
+    'causadas',
+    'por culpa de',
+    'por culpa del',
+    'gracias a',
+    'gracias al',
+  ])('un contexto con «%s» afirma una causa y no pasa', (giro) => {
+    expect(conContexto(`El último cambio aparece en la fase 2025 ${giro} temporal.`)).toThrow(
+      /causa:/,
+    )
+  })
+
+  it('la tilde descompuesta (NFD) no esconde «a raíz de»', () => {
+    const nfd = 'El último cambio aparece en la fase 2025 a raíz de obras.'.normalize('NFD')
+    expect(nfd).not.toContain('raíz')
+    expect(conContexto(nfd)).toThrow(/causa:/)
+  })
+
+  it.each([
+    'El último cambio de esta cifra aparece en la fase 2025. La encuesta no dice la causa de ningún cambio de estado ni la fecha en que se revisó cada sitio: puede reflejar un cambio real o una revisión del inventario.',
+    'La fase 2025 se publicó tras la de 2024 y está ordenada por municipio.',
+  ])('un contexto que no explica nada pasa: %s', (contexto) => {
+    expect(conContexto(contexto)).not.toThrow()
+  })
+
+  it('el contexto empieza a valer en 40 caracteres', () => {
+    expect(conContexto('c'.repeat(39))).toThrow(/contexto/)
+    expect(conContexto('c'.repeat(40))).not.toThrow()
+  })
+
+  it('un cero es un valor, también en la serie; y las mitades de cociente siguen prohibidas', () => {
+    expect(
+      v({
+        escala: 'porcentaje',
+        valor: 0,
+        serie: [{ anio: 2021, valor: 0 }],
+        absoluto: '0 de 129',
+        contexto: CONTEXTO,
+      }),
+    ).not.toThrow()
+    expect(v({ numerador: 1 })).toThrow(/numerador/)
   })
 })

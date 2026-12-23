@@ -25,6 +25,7 @@ import { spawnSync } from 'node:child_process'
 import {
   transcriptRefUrl,
   TRANSCRIPT_SOURCE_PUBLISHER,
+  validateSnapshot,
   validateVote,
   voteSourceKindForUrl,
   type PlenoVote,
@@ -35,6 +36,7 @@ import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 const SUGGESTIONS = resolve('public/data/pleno-votes-suggestions.json')
 const AGENDAS = resolve('public/data/plenos-agendas.json')
 const PLENOS = resolve('public/data/plenos.json')
+const VOTES = resolve('public/data/pleno-votes.json')
 
 interface AgendaPleno {
   id: string
@@ -219,6 +221,25 @@ function main() {
         `  npm run pleno-vote -- --file ${tmpPath}\n`,
     )
     return
+  }
+
+  // La sugerencia no sabe de cotejos: volver a promocionarla borraría el de una persona.
+  const publicada = existsSync(VOTES)
+    ? validateSnapshot(JSON.parse(readFileSync(VOTES, 'utf8'))).items.find(
+        (v) => v.id === candidate.id,
+      )
+    : undefined
+  const cotejadas = (['outcome', 'breakdown'] as const).filter(
+    (m) => publicada?.provenance?.[m]?.verification === 'verificado',
+  )
+  if (cotejadas.length > 0) {
+    process.stderr.write(
+      `[promote-vote] ${candidate.id} ya está publicado y cotejado (${cotejadas.join(', ')}): ` +
+        `promocionar la sugerencia lo dejaría «sin-verificar». Si hay que quitar esa marca, lo ` +
+        `firma una persona:\n` +
+        `  npm run pleno-vote -- --file <vote.json> --reason "…" --editor "…"\n`,
+    )
+    process.exit(1)
   }
 
   const tmpPath = `/tmp/vote-${plenoId}-${paddedItem}.json`

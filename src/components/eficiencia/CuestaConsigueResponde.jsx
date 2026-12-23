@@ -1,10 +1,17 @@
 import { Card, SectionHead } from '../Primitives'
 import { CompetenciaDelegada, fotoDeCompetencia } from './CompetenciaDelegada'
+import { ReplicaResultado } from './ReplicaResultado'
 import { useOfficials } from '../../hooks/useOfficials'
 import { usePromises } from '../../hooks/usePromises'
 import { estadoLlano } from '../../lib/estado-llano'
 import { useRevelado } from '../../hooks/useRevelado'
-import { ANIO_BASE_MINIMO, direccion, filasCuestaConsigue } from '../../scraper/cuesta-consigue'
+import {
+  ANIO_BASE_MINIMO,
+  direccion,
+  filasCuestaConsigue,
+  impreso,
+} from '../../scraper/cuesta-consigue'
+import { queDeclaran } from '../../scraper/resultados'
 import { rutaDeServicio } from '../../scraper/ruta-de-servicio'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { useLocale, useT } from '../../i18n'
@@ -288,10 +295,15 @@ function Cuesta({ coste, basePropia, t, mandatoDesde }) {
   )
 }
 
-function Consigue({ resultado, t, mandatoDesde }) {
+function Consigue({ servicioId, resultado, t, mandatoDesde }) {
   if (!resultado) return <p className="cp-ccr-nota">{t('eficiencia.ccr.resultado.sin')}</p>
   const r = resultado
-  const valor = `${r.valor.toLocaleString('es-ES', { maximumFractionDigits: r.decimales ?? 1 })} ${r.unidad}`
+  // Un porcentaje lleva siempre sus decimales («22,0 %»): así se lee junto a
+  // sus puntos, que también los llevan.
+  const cifra = r.escala
+    ? impreso(r.valor, r.decimales)
+    : r.valor.toLocaleString('es-ES', { maximumFractionDigits: r.decimales })
+  const valor = `${cifra} ${r.unidad}`
   const dir = r.nuestro ? direccion(r.nuestro.cambio) : null
   // La línea del grupo, sólo si la fuente da su serie (panel fijo): la misma
   // frase de dirección que la columna del coste.
@@ -311,30 +323,64 @@ function Consigue({ resultado, t, mandatoDesde }) {
         igual: rellena(t('eficiencia.ccr.grupo.igual'), { base: grupo.base, fin: grupo.ultimo }),
       }[direccion(grupo.cambio)]
     : ''
-  const frase = r.nuestro
+  const frase = r.puntos
     ? {
-        sube: rellena(t('eficiencia.ccr.resultado.sube'), {
-          base: r.nuestro.base,
-          fin: r.nuestro.ultimo,
-          pct: pct(r.nuestro.cambio),
+        sube: rellena(t('eficiencia.ccr.resultado.puntos.sube'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
+          pp: impreso(Math.abs(r.puntos.cambio), r.decimales),
         }),
-        baja: rellena(t('eficiencia.ccr.resultado.baja'), {
-          base: r.nuestro.base,
-          fin: r.nuestro.ultimo,
-          pct: pct(r.nuestro.cambio),
+        baja: rellena(t('eficiencia.ccr.resultado.puntos.baja'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
+          pp: impreso(Math.abs(r.puntos.cambio), r.decimales),
         }),
-        igual: rellena(t('eficiencia.ccr.resultado.igual'), {
-          base: r.nuestro.base,
-          fin: r.nuestro.ultimo,
+        igual: rellena(t('eficiencia.ccr.resultado.puntos.igual'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
         }),
-      }[dir]
-    : rellena(t('eficiencia.ccr.resultado.unAnio'), { periodo: r.periodo })
+        vuelve: rellena(t('eficiencia.ccr.resultado.puntos.vuelve'), {
+          base: r.puntos.base,
+          fin: r.puntos.ultimo,
+        }),
+      }[r.puntos.lectura]
+    : r.nuestro
+      ? {
+          sube: rellena(t('eficiencia.ccr.resultado.sube'), {
+            base: r.nuestro.base,
+            fin: r.nuestro.ultimo,
+            pct: pct(r.nuestro.cambio),
+          }),
+          baja: rellena(t('eficiencia.ccr.resultado.baja'), {
+            base: r.nuestro.base,
+            fin: r.nuestro.ultimo,
+            pct: pct(r.nuestro.cambio),
+          }),
+          igual: rellena(t('eficiencia.ccr.resultado.igual'), {
+            base: r.nuestro.base,
+            fin: r.nuestro.ultimo,
+          }),
+        }[dir]
+      : r.escala
+        ? // «No hay otra» sólo si es verdad: puede haberla antes de la base de la fila.
+          r.unica
+          ? rellena(t('eficiencia.ccr.resultado.unaFase'), { fase: r.anio })
+          : rellena(t('eficiencia.ccr.resultado.soloFase'), {
+              fase: r.anio,
+              base: ANIO_BASE_MINIMO,
+            })
+        : rellena(t('eficiencia.ccr.resultado.unAnio'), { periodo: r.periodo })
   return (
     <>
       <div>
         <span className="mono cp-ccr-cifra">{valor}</span>
         <span className="cp-ccr-nota"> · {r.etiqueta}</span>
       </div>
+      {r.absoluto && (
+        <p className="mono cp-ccr-nota" data-ccr="absoluto">
+          {r.absoluto}
+        </p>
+      )}
       {r.nuestro && (
         <FiguraIndice
           nuestra={r.nuestro}
@@ -354,11 +400,16 @@ function Consigue({ resultado, t, mandatoDesde }) {
           ? rellena(t('eficiencia.ccr.resultado.pares'), { p: r.percentil, n: r.nPares })
           : ''}
       </p>
+      {r.contexto && (
+        <p className="cp-ccr-salvedad" data-ccr="contexto">
+          {r.contexto}
+        </p>
+      )}
       {/* La nota sobre el grupo dice lo que hay, en tres casos: su serie (las
           bibliotecas: panel fijo, con su n), sólo su último año (la
           criminalidad), o ningún grupo (el agua). Decir «sólo el último año»
           de un resultado sin comparables, o de uno con su serie, era falso. */}
-      {r.nuestro && (
+      {(r.nuestro || r.escala) && (
         <p className="cp-ccr-nota" data-ccr="nota-grupo">
           {grupo && r.nGrupo != null
             ? rellena(t('eficiencia.ccr.resultado.serieGrupo'), { n: r.nGrupo })
@@ -370,17 +421,24 @@ function Consigue({ resultado, t, mandatoDesde }) {
       {/* La frase no-causal, en el cuerpo: sin ella, un coste que sube al lado
           de un resultado que sube se lee como causa. */}
       {r.comoSeLee && <p className="cp-ccr-salvedad">{r.comoSeLee}</p>}
+      <ReplicaResultado servicioId={servicioId} resultadoId={r.id} plegable />
     </>
   )
 }
 
-function Responde({ asignacion, foto, fuente, frozen, promesas, desde, t }) {
+function Responde({ asignacion, foto, fuente, declara, frozen, promesas, desde, t }) {
   const { locale } = useLocale()
   return (
     <>
       <div className="cp-ccr-subrotulo">{t('eficiencia.ccr.responde.competencia')}</div>
       {asignacion ? (
-        <CompetenciaDelegada asignacion={asignacion} conFoto foto={foto} fuente={fuente} />
+        <CompetenciaDelegada
+          asignacion={asignacion}
+          conFoto
+          foto={foto}
+          fuente={fuente}
+          declara={declara}
+        />
       ) : frozen ? (
         <p className="cp-ccr-nota">{t('eficiencia.ccr.responde.loreg')}</p>
       ) : (
@@ -443,7 +501,12 @@ export function CuestaConsigueResponde({ data, competencias, porClave, nombresOn
         </section>
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.consigue')}</div>
-          <Consigue resultado={f.resultado} t={t} mandatoDesde={mandatoDesde} />
+          <Consigue
+            servicioId={f.servicioId}
+            resultado={f.resultado}
+            t={t}
+            mandatoDesde={mandatoDesde}
+          />
         </section>
         <section>
           <div className="cp-ccr-col">{t('eficiencia.ccr.col.responde')}</div>
@@ -451,6 +514,7 @@ export function CuestaConsigueResponde({ data, competencias, porClave, nombresOn
             asignacion={porClave.get(f.servicioId)}
             foto={fotoDeCompetencia(porClave.get(f.servicioId), padron?.officials)}
             fuente={competencias?.fuente}
+            declara={queDeclaran([f.resultado])}
             frozen={!nombresOn}
             promesas={f.promesas.map((id) => porIdPromesa.get(id)).filter(Boolean)}
             desde={competencias?.mandato?.desde}

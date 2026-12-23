@@ -100,6 +100,8 @@ function main() {
     const hadBlocker = entry.checks.some((c) => c.level === 'blocker')
     finding.curatorName = `telegram:${d.telegram_user_id}`
     finding.publishedAt = new Date().toISOString()
+    // Una réplica sólo la publica `finding-reply`, que mira la veda.
+    delete finding.response
     if (!Array.isArray(finding.corrections)) finding.corrections = []
     // An approval over a machine blocker keeps its justification forever.
     if (hadBlocker || d.note) {

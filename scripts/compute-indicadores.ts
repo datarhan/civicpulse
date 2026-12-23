@@ -7,6 +7,7 @@
  *
  * Usage: npm run compute:indicadores
  */
+import { existsSync, readFileSync } from 'node:fs'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -15,14 +16,17 @@ import { validarResultados } from '../src/scraper/resultados'
 import { resultadoAgua } from '../src/scraper/sinac'
 import { INE_PROPIO } from '../src/scraper/dea-especificacion'
 import { resultadosBibliotecas } from '../src/scraper/bibliotecas'
+import { eielParaIndicadores } from '../src/scraper/eiel-resultados'
 import { construirIndicadoresMunicipales } from '../src/scraper/indicadores-friccion'
 import { SERVICIOS } from '../src/scraper/indicador-registry'
 import { startRun, NO_LLM_STATS } from '../src/scraper/run-manifest'
+import { PROMESAS, vedaActiva } from './lib/veda'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
 const IN = join(ROOT, 'public/data/coste-efectivo.json')
 const OUT = join(ROOT, 'public/data/indicadores.json')
+const EIEL = join(ROOT, 'public/data/eiel.json')
 
 const leer = async (rel: string) => JSON.parse(await readFile(join(ROOT, rel), 'utf8'))
 
@@ -186,6 +190,19 @@ async function main() {
   } catch (err) {
     console.warn(`[indicadores] sin resultado de biblioteca — ${(err as Error).message ?? err}`)
   }
+  // Sin `catch`, al revés que los de arriba: un eiel.json que está y no se puede
+  // leer tumba la pasada y deja el indicadores.json de antes. Sólo que no haya
+  // fichero es «sin resultado». En veda se arrastra lo publicado sin recalcular, y
+  // por la veda sólo se pregunta si hay algo de la EIEL que decidir.
+  const leerSync = (ruta: string) => JSON.parse(readFileSync(ruta, 'utf8'))
+  const eiel = eielParaIndicadores({
+    hayFichero: existsSync(EIEL),
+    snapshot: () => leerSync(EIEL),
+    indicadores: () => (existsSync(OUT) ? leerSync(OUT) : null),
+    veda: () => vedaActiva(join(ROOT, PROMESAS)),
+  })
+  for (const aviso of eiel.avisos) console.warn(`[indicadores] ${aviso}`)
+  resultados.items.push(...eiel.items)
   resultados.ausencias.push(
     {
       tema: 'Calidad del aire',

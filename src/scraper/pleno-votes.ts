@@ -20,6 +20,9 @@
  * new party must be added there first so the UI can render it.
  */
 
+import { CAMPOS_PROHIBIDOS } from './competencias'
+import type { BlocSeats } from './corporation-seats'
+import { rechazoDeFirma } from './firma-de-persona'
 import { esDocumentoDeSesionRegmeet } from './regmeet-documentos'
 
 /**
@@ -196,6 +199,14 @@ export const OUTCOME_SOURCE_KINDS: readonly VoteSourceKind[] = VOTE_SOURCE_KIND_
   (k) => VOTE_SOURCE_KINDS[k].publishesOutcome,
 )
 
+/**
+ * Las clases en que habla el Ayuntamiento —el acta y su portal—, y no una lectura
+ * nuestra del audio o del vídeo. Sólo ellas corrigen un resultado publicado.
+ */
+export const OFFICIAL_OUTCOME_KINDS: readonly VoteSourceKind[] = OUTCOME_SOURCE_KINDS.filter(
+  (k) => VOTE_SOURCE_KINDS[k].unverifiedNote === null,
+)
+
 /** The artefact `kind` is mechanically produced from, or null. Narrowing
  *  accessor for the `string | null` the capability table has to declare. */
 export function voteSourceDerivedFrom(kind: VoteSourceKind): VoteSourceKind | null {
@@ -263,6 +274,22 @@ export function isIndependentVerificationSource(
     up = voteSourceDerivedFrom(up)
   }
   return true
+}
+
+/**
+ * Con qué se coteja una mitad citada a `citada`: el resultado, con lo que publica el
+ * Ayuntamiento; el desglose, con el acta o el vídeo, y no con lo que una máquina sacó
+ * de otro. Nunca con otro documento de la misma clase.
+ */
+export function quienCoteja(
+  mitad: 'outcome' | 'breakdown',
+  citada: VoteSourceKind,
+): VoteSourceKind[] {
+  const valen =
+    mitad === 'outcome'
+      ? OFFICIAL_OUTCOME_KINDS
+      : BREAKDOWN_SOURCE_KINDS.filter((k) => voteSourceDerivedFrom(k) === null)
+  return valen.filter((k) => isIndependentVerificationSource(k, citada))
 }
 
 /**
@@ -480,6 +507,33 @@ export function voteSourceKindForUrl(url: string): VoteSourceKind | null {
 export interface VoteProvenance {
   outcome: VoteSourceRef
   breakdown: VoteSourceRef | null
+}
+
+/**
+ * La procedencia de un voto leído entero en UN documento: el mismo para el
+ * resultado y para el desglose, y sin cotejar. O por qué ese documento no la da:
+ * no se reconoce qué clase de fuente es, o no publica quién votó qué.
+ *
+ * La usan la forma corta de `npm run pleno-vote` y el formulario de GitHub. Quien
+ * tiene el resultado de un documento y el desglose de otro usa `--file`.
+ */
+export function procedenciaDeUnDocumento(doc: {
+  url: string
+  conDesglose: boolean
+  /** El día en que se consultó, AAAA-MM-DD. */
+  retrievedAt: string
+}): { provenance: VoteProvenance } | { rechazo: 'clase-desconocida' | 'sin-desglose' } {
+  const kind = voteSourceKindForUrl(doc.url)
+  if (kind == null) return { rechazo: 'clase-desconocida' }
+  if (doc.conDesglose && !BREAKDOWN_SOURCE_KINDS.includes(kind)) return { rechazo: 'sin-desglose' }
+  const ref: VoteSourceRef = {
+    kind,
+    url: doc.url,
+    publisher: 'Ayuntamiento de Riba-roja de Túria',
+    retrievedAt: doc.retrievedAt,
+    verification: 'sin-verificar',
+  }
+  return { provenance: { outcome: ref, breakdown: doc.conDesglose ? ref : null } }
 }
 
 /** Per-bloc vote tuple. Every bloc that existed on the date of the session
@@ -706,6 +760,90 @@ export interface VoteBreakdownCorrection {
   breakdownSource: VoteSourceRef
 }
 
+/**
+ * Lo que corrige una entrada de `corrections[]`. Las de desglose no llevan
+ * `scope`: son anteriores a que hubiera más de una clase, y un libro que se anota
+ * después no prueba nada. Así que sin `scope`, desglose.
+ */
+export const CORRECTION_SCOPES = ['resultado'] as const
+
+/**
+ * Una corrección firmada del resultado, del título o de los dos. Cada pareja
+ * (`originalOutcome`/`outcome`, `originalTitle`/`title`) está entera o no está.
+ */
+export interface VoteOutcomeCorrection {
+  scope: (typeof CORRECTION_SCOPES)[number]
+  voteId: string
+  /** ISO timestamp. */
+  correctedAt: string
+  /** Firma del curador. Nunca el nombre de un script. */
+  editor: string
+  /** ≥ RETRACTION_REASON_MIN. Se publica. */
+  reason: string
+  originalOutcome?: VoteOutcome
+  outcome?: VoteOutcome
+  originalTitle?: string
+  title?: string
+  /** La fuente que se citaba para el resultado al corregir. */
+  originalSource: VoteSourceRef
+  /** El documento que dice lo nuevo. */
+  source: VoteSourceRef
+}
+
+export type VoteCorrection = VoteBreakdownCorrection | VoteOutcomeCorrection
+
+export const esCorreccionDeResultado = (c: VoteCorrection): c is VoteOutcomeCorrection =>
+  'scope' in c
+
+/** Lo que se puede actualizar de una cita sin cambiar qué documento es. */
+const DE_UNA_CITA = [
+  'retrievedAt',
+  'locator',
+  'verification',
+  'quote',
+  'verifiedBy',
+  ...(['kind', 'url', 'publisher', 'retrievedAt', 'locator'] satisfies (keyof VoteCitation)[]).map(
+    (c) => `verifiedAgainst.${c}`,
+  ),
+]
+
+/**
+ * Lo que `npm run pleno-vote` cambia, con firma, en una votación publicada: lo que
+ * no es la afirmación, sino en qué área cuenta, cómo se cotejó y cuándo se
+ * consultó. La lista es de lo que SE PUEDE: un campo que se añada al esquema se
+ * rechaza hasta que alguien lo ponga aquí.
+ */
+export const CAMPOS_ACTUALIZABLES: ReadonlySet<string> = new Set([
+  'department',
+  'expediente',
+  'note',
+  'retrievedAt',
+  ...['outcome', 'breakdown'].flatMap((m) => DE_UNA_CITA.map((c) => `provenance.${m}.${c}`)),
+])
+
+/** Un campo, por su ruta, y lo que decía antes y después; `null` es que no estaba. */
+export interface VoteFieldChange {
+  field: string
+  before: string | null
+  after: string | null
+}
+
+/**
+ * Una actualización firmada de lo que no es la afirmación. Va en su propio libro y
+ * no en `corrections[]`: lo que hay allí se le enseña al lector como una
+ * corrección, y poner el área o cotejar un desglose no corrige lo publicado.
+ */
+export interface VoteUpdate {
+  voteId: string
+  /** ISO timestamp. */
+  updatedAt: string
+  /** Firma del curador. Nunca el nombre de un script. */
+  editor: string
+  /** ≥ RETRACTION_REASON_MIN. Se publica en el fichero. */
+  reason: string
+  changes: VoteFieldChange[]
+}
+
 export interface PlenoVotesSnapshot {
   generatedAt: string
   source: {
@@ -722,8 +860,10 @@ export interface PlenoVotesSnapshot {
   items: PlenoVote[]
   /** Append-only. Never pruned; see `VoteRetraction`. */
   retractions: VoteRetraction[]
-  /** Append-only. Never pruned; see `VoteBreakdownCorrection`. */
-  corrections: VoteBreakdownCorrection[]
+  /** Append-only. Never pruned; see `VoteBreakdownCorrection` and `VoteOutcomeCorrection`. */
+  corrections: VoteCorrection[]
+  /** Append-only, y ausente mientras no haya ninguna; see `VoteUpdate`. */
+  updates?: VoteUpdate[]
 }
 
 /** A retraction still in force — `revoke` has not lifted it. */
@@ -770,8 +910,8 @@ const ID_RE = /^[a-z0-9]+-\d{2,}$/
 
 export class PlenoVoteValidationError extends Error {}
 
-function must(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new PlenoVoteValidationError(msg)
+function must(cond: unknown, msg: string | null | undefined): asserts cond {
+  if (!cond) throw new PlenoVoteValidationError(msg ?? '')
 }
 
 /** True when `url` points at an artefact this site publishes itself, so a
@@ -898,7 +1038,8 @@ export function validateSourceRef(
           ? ` — two documents of the same kind share the way of knowing, so they share the ` +
             `error too`
           : ` — it is produced from the very source it claims to check`) +
-        `. Cotejar against a different kind of record that is not derived from this one${ctx}`,
+        `. Cotejar against a different kind of record that is not derived from this one. ` +
+        `Lo coteja: ${quienCoteja(claim, cite.kind).join(', ')}${ctx}`,
     )
   } else {
     must(
@@ -932,6 +1073,12 @@ export function validateVote(v: unknown, idx = -1): PlenoVote {
   must(
     Number.isInteger(o.itemNumber) && (o.itemNumber as number) > 0,
     `itemNumber must be positive int${ctx}`,
+  )
+  // El id dice de qué punto de qué sesión es: por él casan los libros y los enlaces.
+  const suId = `${o.plenoId}-${String(o.itemNumber).padStart(2, '0')}`
+  must(
+    o.id === suId,
+    `id "${o.id}" no es el del punto ${String(o.itemNumber)} de ${o.plenoId}: "${suId}"${ctx}`,
   )
   must(typeof o.title === 'string' && o.title.trim().length >= 20, `title must be ≥20 chars${ctx}`)
   must(
@@ -1284,7 +1431,172 @@ export function sameTally(a: readonly VoteByBloc[], b: readonly VoteByBloc[]): b
   return xs.length === ys.length && xs.every((x, i) => x === ys[i])
 }
 
-export function validateCorrection(raw: unknown, idx = -1): VoteBreakdownCorrection {
+/** Los escaños de cada grupo en una fecha, o `null` si no se saben. */
+export type EscanosEn = (fecha: string) => readonly BlocSeats[] | null
+
+const SIN_CORPORACION: EscanosEn = () => null
+
+/** Lo que suma un reparto que desmiente el resultado, en escaños. */
+export interface Desmentido {
+  aFavor: number
+  enContra: number
+  /** Los de la corporación que el reparto no recoge. */
+  sinListar: number
+}
+
+/**
+ * ¿Desmiente el reparto ese resultado? Sólo un «aprobado» con tantos votos en contra
+ * que ni con los escaños que el reparto no recoge, todos a favor, se igualarían.
+ * Lo que depende de saber más no se juzga, y es `null`: un grupo sin escaños dichos,
+ * una corporación que no conocemos, mayorías cualificadas, empates, ni un punto
+ * rechazado con más votos a favor.
+ */
+export function contradiceElReparto(
+  outcome: string,
+  votes: readonly VoteByBloc[],
+  corporacion: readonly BlocSeats[] | null,
+): Desmentido | null {
+  if (outcome !== 'aprobado' || !corporacion?.length) return null
+  if (votes.some((v) => v.seats === undefined)) return null
+  const suma = (filas: readonly { seats?: number }[]) =>
+    filas.reduce((n, v) => n + (v.seats ?? 0), 0)
+  const aFavor = suma(votes.filter((v) => v.direction === 'a_favor'))
+  const enContra = suma(votes.filter((v) => v.direction === 'en_contra'))
+  const sinListar = Math.max(0, suma(corporacion) - suma(votes))
+  return enContra > aFavor + sinListar ? { aFavor, enContra, sinListar } : null
+}
+
+/**
+ * Lo que falta para juzgar un «aprobado» frente a su reparto, o `null` si no falta nada.
+ * El `null` de `contradiceElReparto` no distingue «cuadra» de «no se ha mirado».
+ */
+export function porQueNoSeJuzga(
+  outcome: string,
+  votes: readonly VoteByBloc[],
+  corporacion: readonly BlocSeats[] | null,
+): string | null {
+  if (outcome !== 'aprobado' || votes.length === 0) return null
+  if (!corporacion?.length) return 'no consta la corporación de esa fecha'
+  const mudos = votes.filter((v) => v.seats === undefined)
+  return mudos.length > 0
+    ? `el reparto no dice los escaños de ${mudos.map((v) => v.bloc ?? 'un grupo sin identificar').join(', ')}`
+    : null
+}
+
+/** Las cuentas, para quien escribe un resultado que el reparto desmiente. */
+export const cuentasDe = ({ aFavor, enContra, sinListar }: Desmentido) =>
+  `menos votos a favor que en contra: ${aFavor} a favor, ${enContra} en contra y ` +
+  `${sinListar} de la corporación sin recoger`
+
+/** Las votaciones publicadas cuyo reparto desmiente su resultado, con sus cuentas. */
+export const desmentidas = (
+  snap: Pick<PlenoVotesSnapshot, 'items'>,
+  escanosEn: EscanosEn,
+): ({ id: string } & Desmentido)[] =>
+  snap.items.flatMap((v) => {
+    const d = contradiceElReparto(v.outcome, v.votes, escanosEn(v.plenoDate))
+    return d ? [{ id: v.id, ...d }] : []
+  })
+
+/**
+ * Una orden no deja desmentida la votación que escribe. Se juzga ésa y no el fichero
+ * entero: si la corporación cambia y desmiente otra, no puede impedir que se retire.
+ */
+export function exigirSuReparto(snap: PlenoVotesSnapshot, voteId: string, escanosEn: EscanosEn) {
+  const d = desmentidas(snap, escanosEn).find((v) => v.id === voteId)
+  must(d === undefined, d && DESMENTIDO(voteId, d))
+}
+
+export const DESMENTIDO = (id: string, d: Desmentido) =>
+  `el resultado de "${id}" es «aprobado» y su reparto tiene ${cuentasDe(d)}`
+
+const CAMPOS_DE_FUENTE: ReadonlySet<string> = new Set([
+  'kind',
+  'url',
+  'publisher',
+  'retrievedAt',
+  'locator',
+  'verification',
+  'quote',
+  'verifiedBy',
+  'verifiedAgainst',
+] satisfies (keyof VoteSourceRef)[])
+
+const CAMPOS_DE_RESULTADO: ReadonlySet<string> = new Set([
+  'scope',
+  'voteId',
+  'correctedAt',
+  'editor',
+  'reason',
+  'originalOutcome',
+  'outcome',
+  'originalTitle',
+  'title',
+  'originalSource',
+  'source',
+] satisfies (keyof VoteOutcomeCorrection)[])
+
+/** La mitad propia de una corrección de resultado o título; la firma ya está mirada. */
+function validarCorreccionDeResultado(
+  o: Record<string, unknown>,
+  idx: number,
+  ctx: string,
+): VoteOutcomeCorrection {
+  must(
+    (CORRECTION_SCOPES as readonly unknown[]).includes(o.scope),
+    `scope must be one of ${CORRECTION_SCOPES.join(',')}, or absent for a breakdown${ctx}`,
+  )
+  for (const k of Object.keys(o))
+    must(CAMPOS_DE_RESULTADO.has(k), `una corrección de resultado no lleva «${k}»${ctx}`)
+  const voteId = o.voteId as string
+  // Las reglas del resultado y del título son las de `validateVote`, sobre el portador.
+  const portador = syntheticTupleCarrier([{ bloc: null, direction: 'a_favor' }], voteId)
+  const pareja = <K extends 'outcome' | 'title'>(campo: K, antes: string) => {
+    must(
+      (o[antes] === undefined) === (o[campo] === undefined),
+      `${antes} y ${campo} van juntos${ctx}`,
+    )
+    if (o[campo] === undefined) return null
+    const lee = (v: unknown) => validateVote({ ...portador, [campo]: v }, idx)[campo]
+    const [original, nuevo] = [lee(o[antes]), lee(o[campo])]
+    must(original !== nuevo, `la corrección no cambia nada: ${campo} es el mismo${ctx}`)
+    return { [antes]: original, [campo]: nuevo }
+  }
+  const resultado = pareja('outcome', 'originalOutcome')
+  const titulo = pareja('title', 'originalTitle')
+  must(resultado || titulo, `una corrección de resultado corrige el resultado o el título${ctx}`)
+  const fuente = (raw: unknown) => {
+    const ref = validateSourceRef(raw, 'outcome', ctx)
+    for (const k of Object.keys(raw as object))
+      must(CAMPOS_DE_FUENTE.has(k), `la fuente de una corrección no lleva «${k}»${ctx}`)
+    return ref
+  }
+  const source = fuente(o.source)
+  const deLaUrl = voteSourceKindForUrl(source.url)
+  must(
+    deLaUrl === source.kind,
+    `la fuente dice ser "${source.kind}" pero su url (${source.url}) es ` +
+      `${deLaUrl == null ? 'de un sitio que no se reconoce' : `"${deLaUrl}"`}${ctx}`,
+  )
+  must(
+    OFFICIAL_OUTCOME_KINDS.includes(source.kind),
+    `la fuente "${source.kind}" no corrige un resultado publicado. ` +
+      `Admitidas: ${OFFICIAL_OUTCOME_KINDS.join(', ')}${ctx}`,
+  )
+  return {
+    scope: o.scope as VoteOutcomeCorrection['scope'],
+    voteId,
+    correctedAt: o.correctedAt as string,
+    editor: (o.editor as string).trim(),
+    reason: (o.reason as string).trim(),
+    ...resultado,
+    ...titulo,
+    originalSource: fuente(o.originalSource),
+    source,
+  }
+}
+
+export function validateCorrection(raw: unknown, idx = -1): VoteCorrection {
   const ctx = idx >= 0 ? ` (corrections[${idx}])` : ''
   must(typeof raw === 'object' && raw !== null, `correction must be an object${ctx}`)
   const o = raw as Record<string, unknown>
@@ -1304,6 +1616,7 @@ export function validateCorrection(raw: unknown, idx = -1): VoteBreakdownCorrect
     `reason must be ≥${RETRACTION_REASON_MIN} chars — una corrección sin motivo no ` +
       `deja constancia de nada${ctx}`,
   )
+  if (o.scope !== undefined) return validarCorreccionDeResultado(o, idx, ctx)
   // Las reglas de las tuplas (enum, deduplicado, el centinela `Otro` retirado)
   // son las de `validateVote`, aplicadas sobre el mismo portador sintético que
   // usa el libro de retiradas: nunca se reescriben aquí (DATA_INTEGRITY, regla 1).
@@ -1333,6 +1646,142 @@ export function validateCorrection(raw: unknown, idx = -1): VoteBreakdownCorrect
   }
 }
 
+const CAMPOS_DE_ACTUALIZACION: ReadonlySet<string> = new Set([
+  'voteId',
+  'updatedAt',
+  'editor',
+  'reason',
+  'changes',
+] satisfies (keyof VoteUpdate)[])
+const CAMPOS_DE_CAMBIO: ReadonlySet<string> = new Set([
+  'field',
+  'before',
+  'after',
+] satisfies (keyof VoteFieldChange)[])
+
+export function validateUpdate(raw: unknown, idx = -1): VoteUpdate {
+  const ctx = idx >= 0 ? ` (updates[${idx}])` : ''
+  const objeto = (v: unknown, campos: ReadonlySet<string>) => {
+    must(typeof v === 'object' && v !== null, `una actualización y sus cambios son objetos${ctx}`)
+    for (const k of Object.keys(v)) {
+      must(!CAMPOS_PROHIBIDOS.has(k), `una actualización no juzga ni nombra a nadie: «${k}»${ctx}`)
+      must(campos.has(k), `una actualización no lleva «${k}»${ctx}`)
+    }
+    return v as Record<string, unknown>
+  }
+  const o = objeto(raw, CAMPOS_DE_ACTUALIZACION)
+  must(
+    typeof o.voteId === 'string' && ID_RE.test(o.voteId),
+    `voteId must match /^[a-z0-9]+-\\d{2,}$/${ctx}`,
+  )
+  must(
+    typeof o.updatedAt === 'string' && ISO_DATETIME.test(o.updatedAt),
+    `updatedAt must be an ISO timestamp${ctx}`,
+  )
+  must(typeof o.editor === 'string' && o.editor.trim().length > 0, `editor required${ctx}`)
+  must(
+    typeof o.reason === 'string' && o.reason.trim().length >= RETRACTION_REASON_MIN,
+    `reason must be ≥${RETRACTION_REASON_MIN} chars${ctx}`,
+  )
+  must(
+    Array.isArray(o.changes) && o.changes.length > 0,
+    `una actualización dice qué cambia: changes está vacío${ctx}`,
+  )
+  const vistos = new Set<string>()
+  const changes = o.changes.map((c): VoteFieldChange => {
+    const { field, before, after } = objeto(c, CAMPOS_DE_CAMBIO)
+    must(
+      typeof field === 'string' && CAMPOS_ACTUALIZABLES.has(field),
+      `«${String(field)}» no se actualiza por esta vía${ctx}`,
+    )
+    must(!vistos.has(field), `${field} aparece dos veces en la misma actualización${ctx}`)
+    vistos.add(field)
+    const valor = (v: unknown): v is string | null =>
+      v === null || (typeof v === 'string' && v.length > 0)
+    must(valor(before) && valor(after), `${field}: before y after son un texto o null${ctx}`)
+    must(before !== after, `la actualización no cambia nada: ${field} es el mismo${ctx}`)
+    return { field, before, after }
+  })
+  return {
+    voteId: o.voteId,
+    updatedAt: o.updatedAt,
+    editor: o.editor.trim(),
+    reason: o.reason.trim(),
+    changes,
+  }
+}
+
+/**
+ * Las hojas de un objeto, por su ruta. Un `null` es como si no estuviera. El valor va
+ * con su tipo: pasar de `5` a `"5"` es un cambio, y `validateUpdate` no lo anota.
+ */
+function hojas(v: unknown, ruta = ''): [string, string][] {
+  if (v === undefined || v === null) return []
+  if (typeof v !== 'object') return [[ruta, v as string]]
+  return Object.entries(v).flatMap(([k, x]) => hojas(x, ruta ? `${ruta}.${k}` : k))
+}
+
+/** Lo que cambia entre dos filas, salvo el reparto, que juzga `sameTally`. */
+export function cambiosEntreFilas(publicada: PlenoVote, entrante: PlenoVote): VoteFieldChange[] {
+  const [a, b] = [publicada, entrante].map((f) => new Map(hojas({ ...f, votes: undefined })))
+  return [...new Set([...a.keys(), ...b.keys()])]
+    .map((field) => ({ field, before: a.get(field) ?? null, after: b.get(field) ?? null }))
+    .filter((c) => c.before !== c.after)
+}
+
+/**
+ * Cada «antes» de una actualización es lo que dejó el paso anterior por ese campo, y
+ * la fila dice lo que dejó el último. Un paso es otra actualización o una corrección
+ * que cambió la fuente entera, y con ella su cotejo. `item` falta si está retirada.
+ */
+function exigirCadena(
+  id: string,
+  suyas: readonly VoteUpdate[],
+  correcciones: readonly VoteCorrection[],
+  item: PlenoVote | undefined,
+) {
+  const pasos = [
+    ...correcciones.flatMap((c) => {
+      const [mitad, fuente] = !esCorreccionDeResultado(c)
+        ? ['breakdown', c.breakdownSource]
+        : ['outcome', c.outcome === undefined ? null : c.source]
+      if (fuente == null) return []
+      const deja = new Map(hojas({ provenance: { [mitad as string]: fuente } }))
+      if (mitad === 'outcome') deja.set('retrievedAt', (fuente as VoteSourceRef).retrievedAt)
+      return [{ at: c.correctedAt, mitad: `provenance.${String(mitad)}.`, deja, changes: null }]
+    }),
+    ...suyas.map((u) => ({ at: u.updatedAt, mitad: '', deja: null, changes: u.changes })),
+  ].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0))
+  const di = (v: string | null) => (v === null ? '(nada)' : `«${v}»`)
+  const deLaFila = item && new Map(hojas({ ...item, votes: undefined }))
+  for (const campo of new Set(suyas.flatMap((u) => u.changes.map((c) => c.field)))) {
+    let ultimo: string | null | undefined
+    for (const { at, mitad, deja, changes } of pasos) {
+      if (deja) {
+        if (campo.startsWith(mitad) || deja.has(campo)) ultimo = deja.get(campo) ?? null
+        continue
+      }
+      const cambio = changes.find((c) => c.field === campo)
+      if (!cambio) continue
+      must(
+        ultimo === undefined || cambio.before === ultimo,
+        `la actualización de ${id} (${at}) dice que ${campo} decía ${di(cambio.before)}, y lo ` +
+          `anterior dejó ${di(ultimo ?? null)}`,
+      )
+      ultimo = cambio.after
+    }
+    // Con el desglose retirado no hay fuente suya que comparar: está en su libro.
+    if (!deLaFila || (item?.votesRetracted && campo.startsWith('provenance.breakdown.'))) continue
+    must(
+      (deLaFila.get(campo) ?? null) === ultimo,
+      `${campo} de ${id} dice ${di(deLaFila.get(campo) ?? null)}, y su último cambio firmado dejó ` +
+        `${di(ultimo ?? null)}. En una votación publicada sólo cambia con npm run pleno-vote -- ` +
+        `--file <vote.json> --reason "…" --editor "…"; si vuelve de una retirada, publica la fila ` +
+        `de retractions[].original`,
+    )
+  }
+}
+
 /** Minimal well-formed vote wrapper so a bare tuple array can be pushed through
  *  the tuple half of `validateVote` without restating its rules here — the
  *  hand-copied-shape trap in docs/DATA_INTEGRITY.md rule 1. */
@@ -1341,7 +1790,7 @@ function syntheticTupleCarrier(votes: unknown[], voteId: string) {
     id: voteId,
     plenoId: voteId.split('-')[0],
     plenoDate: '1970-01-01',
-    itemNumber: 1,
+    itemNumber: Number(voteId.split('-')[1]),
     title: 'desglose retirado — portador sintético de validación',
     outcome: 'aprobado' as const,
     votes,
@@ -1351,6 +1800,64 @@ function syntheticTupleCarrier(votes: unknown[], voteId: string) {
   }
 }
 
+/**
+ * Una votación que ya tenía correcciones al retirarse vuelve como se retiró. Si
+ * no, cambiaría un campo que nadie ha corregido sin dejar constancia. Lo que se
+ * corrigió después de volver lo miran las guardas de su última corrección.
+ */
+function exigirQueVuelvaIgual(
+  item: PlenoVote,
+  { original, retractedAt }: VoteRetraction,
+  todas: readonly VoteCorrection[],
+  retiradas: readonly VoteRetraction[],
+) {
+  const suyas = todas.filter((c) => c.voteId === item.id)
+  if (original == null || !suyas.some((c) => c.correctedAt <= retractedAt)) return
+  const despues = suyas.filter((c) => c.correctedAt > retractedAt)
+  const deResultado = despues.filter(esCorreccionDeResultado)
+  // Una retirada parcial levantada después devuelve lo que ella archivó, y sólo eso.
+  const devuelto = (scope: VoteRetractionScope) =>
+    retiradas.findLast(
+      (r) =>
+        r.voteId === item.id &&
+        r.scope === scope &&
+        r.revokedAt !== undefined &&
+        r.revokedAt > retractedAt,
+    )
+  const plazo = devuelto('plazo')?.originalPlazo ?? original
+  const desglose = devuelto('breakdown')
+  const votos = desglose?.originalVotes ?? original.votes
+  const fuenteDeVotos = desglose?.originalBreakdownSource ?? original.provenance?.breakdown
+  const cita = (r?: VoteSourceRef | null) => `${r?.kind} ${r?.url}`
+  const resultadoLibre = deResultado.some((c) => c.outcome !== undefined)
+  const desgloseLibre = item.votesRetracted != null || despues.some((c) => !('scope' in c))
+  const distintos = [
+    item.plenoDate !== original.plenoDate && 'la fecha de la sesión',
+    !resultadoLibre && item.outcome !== original.outcome && 'el resultado',
+    !resultadoLibre &&
+      cita(item.provenance?.outcome) !== cita(original.provenance?.outcome) &&
+      'la fuente del resultado',
+    !deResultado.some((c) => c.title !== undefined) && item.title !== original.title && 'el título',
+    !desgloseLibre && !sameTally(item.votes, votos) && 'el desglose',
+    !desgloseLibre &&
+      cita(item.provenance?.breakdown) !== cita(fuenteDeVotos) &&
+      'la fuente del desglose',
+    item.dueByRetracted == null &&
+      (item.dueBy !== plazo.dueBy || item.dueBySource !== plazo.dueBySource) &&
+      'el plazo',
+  ].filter(Boolean)
+  must(
+    distintos.length === 0,
+    `la votación ${item.id} tiene correcciones firmadas y vuelve como se retiró, y no coincide en: ` +
+      `${distintos.join(', ')}. Publica la fila de retractions[].original; después, el resultado ` +
+      `y el título se cambian con npm run corregir-resultado, y el desglose con npm run corregir-voto`,
+  )
+}
+
+/**
+ * No juzga el reparto contra el resultado: eso depende de la corporación, que está en
+ * otro fichero y cambia sin que nadie toque éste (`desmentidas`, `exigirSuReparto`).
+ */
 export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
   must(typeof raw === 'object' && raw !== null, 'snapshot must be an object')
   const o = raw as Record<string, unknown>
@@ -1384,16 +1891,33 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
     return v
   })
 
-  const seenRetractions = new Set<string>()
+  // Lo retirado y devuelto se puede retirar otra vez: decir menos no se agota. En
+  // vigor sólo hay una por votación y parte, y es siempre la última del libro.
+  const seenRetractions = new Map<string, VoteRetraction>()
   const retractions: VoteRetraction[] = ((o.retractions as unknown[]) ?? []).map((r, i) => {
     const v = validateRetraction(r, i)
     const key = `${v.voteId}|${v.scope}`
-    must(!seenRetractions.has(key), `duplicate retraction ${key}`)
-    seenRetractions.add(key)
+    const anterior = seenRetractions.get(key)
+    must(anterior == null || !isLiveRetraction(anterior), `duplicate retraction ${key}`)
+    must(
+      anterior?.revokedAt == null || anterior.revokedAt <= v.retractedAt,
+      `las retiradas ${key} no están en orden: ${v.retractedAt} va detrás de una levantada el ` +
+        `${anterior?.revokedAt}`,
+    )
+    seenRetractions.set(key, v)
     return v
   })
 
   const byId = new Map(items.map((it) => [it.id, it]))
+  // Una retirada entera explica la ausencia también después de levantada: levantarla
+  // no republica nada, y lo que se publique luego tiene que casar con lo corregido y
+  // con las retiradas parciales, que siguen en vigor mientras tanto.
+  // Con varias, el `Map` se queda con la última.
+  const retiradasEnteras = new Map(
+    retractions.filter((r) => r.scope === 'record').map((r) => [r.voteId, r]),
+  )
+  const esSuSello = (sello: VoteBreakdownRetractionStamp | undefined, r: VoteRetraction) =>
+    sello?.reason === r.reason && sello.editor === r.editor && sello.retractedAt === r.retractedAt
   for (const r of retractions) {
     if (!isLiveRetraction(r)) continue
     if (r.scope === 'record') {
@@ -1410,6 +1934,7 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
       )
     } else if (r.scope === 'plazo') {
       const item = byId.get(r.voteId)
+      if (item == null && retiradasEnteras.has(r.voteId)) continue
       must(
         item != null,
         `plazo retraction ${r.voteId} has no vote in items[] — withdrawing a ` +
@@ -1421,8 +1946,13 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
           `Republishing it needs an explicit signed revocation: npm run retract-vote -- ` +
           `${r.voteId} --plazo --unretract --reason "…" --editor "…"`,
       )
+      must(
+        esSuSello(item.dueByRetracted, r),
+        `el sello dueByRetracted de ${r.voteId} no dice lo que su retirada en retractions[]`,
+      )
     } else {
       const item = byId.get(r.voteId)
+      if (item == null && retiradasEnteras.has(r.voteId)) continue
       must(
         item != null,
         `breakdown retraction ${r.voteId} has no vote in items[] — withdrawing a ` +
@@ -1431,6 +1961,10 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
       must(
         item.votes.length === 0 && item.votesRetracted != null,
         `vote ${r.voteId} has a live breakdown retraction but publishes a tally again`,
+      )
+      must(
+        esSuSello(item.votesRetracted, r),
+        `el sello votesRetracted de ${r.voteId} no dice lo que su retirada en retractions[]`,
       )
     }
   }
@@ -1460,11 +1994,9 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
   // El libro de correcciones, y la guarda que lo hace valer en el ESCRITOR: un
   // desglose publicado que no coincide con la última corrección de su voto ha
   // cambiado sin dejar rastro. `pleno-vote`, `promote-vote`, `retract-vote` y
-  // `corregir-voto` pasan todos por aquí.
-  const corrections: VoteBreakdownCorrection[] = ((o.corrections as unknown[]) ?? []).map(
-    validateCorrection,
-  )
-  const latestById = new Map<string, VoteBreakdownCorrection>()
+  // `corregir-voto` y `corregir-resultado` pasan todos por aquí.
+  const corrections: VoteCorrection[] = ((o.corrections as unknown[]) ?? []).map(validateCorrection)
+  const latestById = new Map<string, VoteCorrection>()
   for (const c of corrections) {
     const prev = latestById.get(c.voteId)
     must(
@@ -1474,19 +2006,50 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
     )
     latestById.set(c.voteId, c)
   }
-  const liveRecords = new Set(
-    retractions.filter((r) => isLiveRetraction(r) && r.scope === 'record').map((r) => r.voteId),
-  )
-  for (const [id, latest] of latestById) {
+  for (const [id, { correctedAt }] of latestById) {
     const item = byId.get(id)
     if (item == null) {
       must(
-        liveRecords.has(id),
-        `la corrección de ${id} (${latest.correctedAt}) no tiene voto en items[] ni una ` +
-          `retirada entera en vigor que explique su ausencia`,
+        retiradasEnteras.has(id),
+        `la corrección de ${id} (${correctedAt}) no tiene voto en items[] ni una ` +
+          `retirada entera que explique su ausencia`,
       )
       continue
     }
+    // Lo mismo para el resultado y el título, cada uno con SU última corrección.
+    const deResultado = correccionesDeResultado({ corrections }, id)
+    // Cada «antes» es lo que dejó la corrección anterior de ese campo.
+    for (const [antes, nuevo] of [
+      ['originalOutcome', 'outcome'],
+      ['originalTitle', 'title'],
+    ] as const) {
+      deResultado
+        .filter((c) => c[nuevo] !== undefined)
+        .forEach((c, i, cadena) =>
+          must(
+            i === 0 || c[antes] === cadena[i - 1][nuevo],
+            `la corrección de ${id} (${c.correctedAt}) dice que antes decía «${c[antes]}», y la ` +
+              `anterior dejó «${cadena[i - 1]?.[nuevo]}»`,
+          ),
+        )
+    }
+    const retirada = retiradasEnteras.get(id)
+    if (retirada != null) exigirQueVuelvaIgual(item, retirada, corrections, retractions)
+    const resultado = deResultado.filter((c) => c.outcome !== undefined).at(-1)
+    must(
+      resultado == null ||
+        (item.outcome === resultado.outcome && item.sourceUrl === resultado.source.url),
+      `el resultado de ${id}, o su fuente, difiere de su última corrección ` +
+        `(${resultado?.correctedAt}). Sólo cambia con npm run corregir-resultado`,
+    )
+    const titulo = deResultado.filter((c) => c.title !== undefined).at(-1)
+    must(
+      titulo == null || item.title === titulo.title,
+      `el título de ${id} difiere de su última corrección (${titulo?.correctedAt}). ` +
+        `Sólo cambia con npm run corregir-resultado`,
+    )
+    const latest = latestCorrection({ corrections }, id)
+    if (latest == null) continue
     // Un desglose retirado DESPUÉS de corregirse está en el libro de retiradas,
     // que guarda el corregido; aquí no hay tally que comparar. Retirar debilita, y
     // la corrección no puede bloquear la vía que debilita.
@@ -1496,6 +2059,30 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
         item.provenance?.breakdown?.url === latest.breakdownSource.url,
       `el desglose de ${id} difiere de su última corrección (${latest.correctedAt}). ` +
         `Un desglose publicado sólo cambia con npm run corregir-voto`,
+    )
+  }
+
+  must(o.updates === undefined || Array.isArray(o.updates), 'updates must be an array when present')
+  const updates = ((o.updates as unknown[]) ?? []).map(validateUpdate)
+  for (const id of new Set(updates.map((u) => u.voteId))) {
+    const suyas = updates.filter((u) => u.voteId === id)
+    suyas.forEach((u, i) =>
+      must(
+        i === 0 || suyas[i - 1].updatedAt <= u.updatedAt,
+        `las actualizaciones de ${id} no están en orden: el libro sólo se amplía al final`,
+      ),
+    )
+    const item = byId.get(id)
+    must(
+      item != null || retiradasEnteras.has(id),
+      `la actualización de ${id} no tiene voto en items[] ni una retirada entera que explique ` +
+        `su ausencia`,
+    )
+    exigirCadena(
+      id,
+      suyas,
+      corrections.filter((c) => c.voteId === id),
+      item,
     )
   }
 
@@ -1528,6 +2115,8 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
     items,
     retractions,
     corrections,
+    // Sólo cuando hay alguna: un fichero sin ellas se vuelve a escribir igual.
+    ...(updates.length > 0 ? { updates } : {}),
   }
 }
 
@@ -1542,8 +2131,8 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
 
 export class PlenoVoteRetractionError extends Error {}
 
-function refuse(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new PlenoVoteRetractionError(msg)
+function refuse(cond: unknown, msg: string | null): asserts cond {
+  if (!cond) throw new PlenoVoteRetractionError(msg ?? '')
 }
 
 export interface RetractionSignature {
@@ -1559,6 +2148,13 @@ function checkSignature({ reason, editor }: RetractionSignature) {
     `--reason must be ≥${RETRACTION_REASON_MIN} chars (got ${reason.trim().length})`,
   )
   refuse(editor.trim().length > 0, '--editor required: a retraction carries a curator signature')
+}
+
+/** Lo que vuelve al sitio o cambia en él lo firma una persona, y no una cuenta de rol. */
+function firmaUnaPersona(sig: RetractionSignature) {
+  checkSignature(sig)
+  const rechazo = rechazoDeFirma(sig.editor)
+  refuse(rechazo == null, `--editor: ${rechazo}`)
 }
 
 /** The live retraction for this id at this scope, if any. */
@@ -1712,6 +2308,10 @@ export function retractVoteDueBy(
   }
 }
 
+/** Lo que desmentiría al resultado si el desglose retirado en `r` volviera. */
+const elQueVolveria = (fila: PlenoVote, r: VoteRetraction, escanosEn: EscanosEn) =>
+  contradiceElReparto(fila.outcome, r.originalVotes ?? [], escanosEn(fila.plenoDate))
+
 /**
  * Lift a retraction so a corrected record can be published again.
  *
@@ -1726,10 +2326,20 @@ export function revokeRetraction(
   voteId: string,
   scope: VoteRetractionScope,
   sig: RetractionSignature,
+  escanosEn: EscanosEn = SIN_CORPORACION,
 ): PlenoVotesSnapshot {
-  checkSignature(sig)
+  firmaUnaPersona(sig)
   const live = findLiveRetraction(snap, voteId, scope)
   refuse(live != null, `no live ${scope} retraction for "${voteId}"`)
+  // Sin fila no hay adónde devolverlo: la entrada quedaría levantada, y la fila
+  // volvería con un sello sin retirada que lo respalde.
+  const publicada = snap.items.find((v) => v.id === voteId)
+  refuse(
+    scope === 'record' || publicada != null,
+    `la votación "${voteId}" está retirada entera: su ${scope === 'plazo' ? 'plazo' : 'desglose'} ` +
+      `sólo se devuelve con la votación publicada. Levanta antes la retirada entera con ` +
+      `retract-vote --unretract y publica la fila de retractions[].original`,
+  )
   // Restoring a tally re-asserts «this is how each group voted», so it has to
   // come back with the citation it was withdrawn with. The three entries
   // written before 2026-08-05 have none — they were retracted precisely
@@ -1740,8 +2350,8 @@ export function revokeRetraction(
       live.originalBreakdownSource != null,
       `the withdrawn tally for "${voteId}" was recorded without a breakdown source ` +
         `(retracted ${live.retractedAt}), so revoking would republish an uncited ` +
-        `breakdown — the defect this ledger exists to record. Publish it instead ` +
-        `with: npm run pleno-vote -- --file <vote.json>, stating provenance.breakdown.`,
+        `breakdown — the defect this ledger exists to record. It stays withdrawn: no ` +
+        `command publishes it, because pleno-vote refuses a tally whose retraction is live.`,
     )
   }
   // Simétrico con el desglose: sin la fecha archivada, revocar quitaría el
@@ -1755,8 +2365,17 @@ export function revokeRetraction(
       live.originalPlazo != null,
       `the withdrawn plazo for "${voteId}" was recorded without originalPlazo ` +
         `(retracted ${live.retractedAt}), so revoking would drop the stamp and restore ` +
-        `nothing. Republish the deadline with its verbatim clause instead: ` +
-        `npm run pleno-vote -- --file <vote.json>.`,
+        `nothing. It stays withdrawn: no command publishes it.`,
+    )
+  }
+  if (scope === 'breakdown' && publicada) {
+    const desmiente = elQueVolveria(publicada, live, escanosEn)
+    refuse(
+      desmiente == null,
+      desmiente &&
+        `con el desglose de vuelta, ${DESMENTIDO(voteId, desmiente)}. Si lo que está mal es el ` +
+          `resultado, corrígelo antes con npm run corregir-resultado; si es el desglose, se queda ` +
+          `retirado`,
     )
   }
   return {
@@ -1813,14 +2432,36 @@ export function revokeRetraction(
 // (`npm run corregir-voto`), nunca un proceso. Por eso no sustituye nada sin
 // dejar en el libro lo que había y de dónde sale lo nuevo.
 
-/** La última corrección de `voteId`, o null si nunca se corrigió. */
+/** Las correcciones del resultado o del título de `voteId`, de la primera a la última. */
+export const correccionesDeResultado = (
+  snap: Pick<PlenoVotesSnapshot, 'corrections'>,
+  voteId: string,
+): VoteOutcomeCorrection[] =>
+  (snap.corrections ?? []).filter(esCorreccionDeResultado).filter((c) => c.voteId === voteId)
+
+/** La última corrección del desglose de `voteId`, o null si nunca se corrigió. */
 export function latestCorrection(
   snap: Pick<PlenoVotesSnapshot, 'corrections'>,
   voteId: string,
 ): VoteBreakdownCorrection | null {
-  const propias = (snap.corrections ?? []).filter((c) => c.voteId === voteId)
-  return propias.length > 0 ? propias[propias.length - 1] : null
+  return (
+    (snap.corrections ?? [])
+      .filter((c): c is VoteBreakdownCorrection => !esCorreccionDeResultado(c))
+      .filter((c) => c.voteId === voteId)
+      .at(-1) ?? null
+  )
 }
+
+/**
+ * ¿Lleva la votación a la vista algo corregido? El resultado, el título o el
+ * desglose; éste, sólo mientras esté publicado.
+ */
+export const estaCorregida = (
+  snap: Pick<PlenoVotesSnapshot, 'corrections'>,
+  voto: { id: string; votesRetracted?: unknown },
+): boolean =>
+  correccionesDeResultado(snap, voto.id).length > 0 ||
+  (voto.votesRetracted == null && latestCorrection(snap, voto.id) != null)
 
 /**
  * Sustituir el desglose publicado de `voteId` por otro, citado a una fuente que
@@ -1834,15 +2475,27 @@ export function correctVoteBreakdown(
   voteId: string,
   input: { votes: VoteByBloc[]; breakdownSource: VoteSourceRef },
   sig: RetractionSignature,
+  escanosEn: EscanosEn = SIN_CORPORACION,
 ): PlenoVotesSnapshot {
   checkSignature(sig)
   const target = snap.items.find((v) => v.id === voteId)
   refuse(target != null, `el voto "${voteId}" no está publicado en items[] — nada que corregir`)
-  refuse(
-    findLiveRetraction(snap, voteId, 'breakdown') == null,
-    `el desglose de "${voteId}" está retirado — devuélvelo antes con retract-vote ` +
-      `--unretract --breakdown, y corrígelo después`,
-  )
+  const retirado = findLiveRetraction(snap, voteId, 'breakdown')
+  if (retirado != null) {
+    // El consejo tiene que servir: `revokeRetraction` no devuelve un desglose sin
+    // fuente, ni uno que desmienta el resultado publicado.
+    const noVuelve = elQueVolveria(target, retirado, escanosEn)
+    throw new PlenoVoteRetractionError(
+      `el desglose de "${voteId}" está retirado` +
+        (retirado.originalBreakdownSource == null
+          ? `, y se archivó sin fuente, así que ninguna orden lo devuelve ni lo corrige: se queda retirado`
+          : noVuelve != null
+            ? `, y no se puede devolver para corregirlo: con él, ${DESMENTIDO(voteId, noVuelve)}. Si lo ` +
+              `que está mal es el resultado, corrígelo con npm run corregir-resultado, y entonces ` +
+              `devuélvelo; si es el desglose, se queda retirado`
+            : ` — devuélvelo antes con retract-vote --unretract --breakdown, y corrígelo después`),
+    )
+  }
   // Un primer desglose no es una corrección: no hay nada que archivar en
   // `originalVotes`, y el libro diría que se corrigió lo que nunca se publicó.
   // `validateSnapshot` no deja publicar `votes: []` sin su retirada, pero esta
@@ -1871,6 +2524,13 @@ export function correctVoteBreakdown(
     !sameTally(input.votes, target.votes),
     `el desglose no cambia: "${voteId}" ya publica exactamente esas tuplas`,
   )
+  const desmiente = contradiceElReparto(target.outcome, input.votes, escanosEn(target.plenoDate))
+  refuse(
+    desmiente == null,
+    desmiente &&
+      `con ese desglose, ${DESMENTIDO(voteId, desmiente)}. Si el desglose es el que dice el acta, ` +
+        `corrige antes el resultado con npm run corregir-resultado`,
+  )
   const correction: VoteBreakdownCorrection = {
     voteId,
     correctedAt: sig.at,
@@ -1895,5 +2555,126 @@ export function correctVoteBreakdown(
         : v,
     ),
     corrections: [...(snap.corrections ?? []), correction],
+  }
+}
+
+/**
+ * Corregir el resultado publicado de `voteId`, su título o los dos, citado a un
+ * documento del Ayuntamiento, y anotarlo en `corrections[]`.
+ *
+ * El reparto, su fuente y el plazo no se tocan. Con el resultado cambia la fuente
+ * que se cita para él; con el título solo, no: la fila diría que el resultado se
+ * ha leído en un documento en el que nadie lo ha mirado. Quien llama revalida la
+ * instantánea entera antes de escribir.
+ */
+export function correctVoteOutcome(
+  snap: PlenoVotesSnapshot,
+  voteId: string,
+  input: { outcome?: VoteOutcome; title?: string; source: VoteSourceRef },
+  sig: RetractionSignature,
+  escanosEn: EscanosEn = SIN_CORPORACION,
+): PlenoVotesSnapshot {
+  checkSignature(sig)
+  const { outcome, source } = input
+  const title = input.title?.trim()
+  refuse(
+    findLiveRetraction(snap, voteId, 'record') == null,
+    `la votación "${voteId}" está retirada: no hay nada publicado que corregir`,
+  )
+  const target = snap.items.find((v) => v.id === voteId)
+  refuse(target != null, `la votación "${voteId}" no está publicada en items[]`)
+  refuse(target.provenance != null, `"${voteId}" no dice de dónde sale su resultado`)
+  refuse(
+    outcome !== undefined || title !== undefined,
+    'di qué se corrige: el resultado o el título',
+  )
+  refuse(outcome !== target.outcome, `no cambia nada: "${voteId}" ya dice «${target.outcome}»`)
+  refuse(title !== target.title, `no cambia nada: "${voteId}" ya lleva ese título`)
+  refuse(
+    OFFICIAL_OUTCOME_KINDS.includes(source.kind),
+    `la fuente "${source.kind}" no corrige un resultado publicado. ` +
+      `Admitidas: ${OFFICIAL_OUTCOME_KINDS.join(', ')}`,
+  )
+  const deLaUrl = voteSourceKindForUrl(source.url)
+  refuse(
+    deLaUrl === source.kind,
+    `la fuente dice ser "${source.kind}" pero su url (${source.url}) es ` +
+      `${deLaUrl == null ? 'de un sitio que no se reconoce' : `"${deLaUrl}"`}`,
+  )
+  const desmiente = outcome
+    ? contradiceElReparto(outcome, target.votes, escanosEn(target.plenoDate))
+    : null
+  refuse(
+    desmiente == null,
+    desmiente &&
+      `el reparto publicado de "${voteId}" tiene ${cuentasDe(desmiente)}. Si está mal, corrígelo ` +
+        `antes con npm run corregir-voto`,
+  )
+  const correction: VoteOutcomeCorrection = {
+    scope: 'resultado',
+    voteId,
+    correctedAt: sig.at,
+    editor: sig.editor.trim(),
+    reason: sig.reason.trim(),
+    ...(outcome !== undefined ? { originalOutcome: target.outcome, outcome } : {}),
+    ...(title !== undefined ? { originalTitle: target.title, title } : {}),
+    originalSource: target.provenance.outcome,
+    source,
+  }
+  const nueva: PlenoVote = {
+    ...target,
+    ...(title !== undefined ? { title } : {}),
+    ...(outcome !== undefined
+      ? {
+          outcome,
+          provenance: { outcome: source, breakdown: target.provenance.breakdown },
+          sourceUrl: source.url,
+          sourcePublisher: source.publisher,
+          retrievedAt: source.retrievedAt,
+        }
+      : {}),
+  }
+  return {
+    ...snap,
+    items: snap.items.map((v) => (v.id === voteId ? nueva : v)),
+    corrections: [...(snap.corrections ?? []), correction],
+  }
+}
+
+/**
+ * Sustituir la fila publicada de `entrante.id` por `entrante` cuando sólo cambian
+ * `CAMPOS_ACTUALIZABLES`, y anotar cada cambio en `updates[]`. Quien llama revalida
+ * la instantánea entera antes de escribir.
+ */
+export function updateVote(
+  snap: PlenoVotesSnapshot,
+  entrante: PlenoVote,
+  sig: RetractionSignature,
+): PlenoVotesSnapshot {
+  firmaUnaPersona(sig)
+  const target = snap.items.find((v) => v.id === entrante.id)
+  refuse(target != null, `la votación "${entrante.id}" no está publicada en items[]`)
+  refuse(sameTally(target.votes, entrante.votes), `el reparto de "${entrante.id}" no es el mismo`)
+  const changes = cambiosEntreFilas(target, entrante)
+  refuse(changes.length > 0, `no cambia nada en "${entrante.id}"`)
+  const ajeno = changes.find((c) => !CAMPOS_ACTUALIZABLES.has(c.field))
+  refuse(ajeno === undefined, `«${ajeno?.field}» no se actualiza por esta vía`)
+  for (const { field, after } of changes) {
+    const rechazo = field.endsWith('.verifiedBy') && after !== null ? rechazoDeFirma(after) : null
+    refuse(!rechazo, `${field}: ${rechazo}`)
+  }
+  return {
+    ...snap,
+    items: snap.items.map((v) => (v.id === entrante.id ? entrante : v)),
+    updates: [
+      ...(snap.updates ?? []),
+      {
+        voteId: entrante.id,
+        updatedAt: sig.at,
+        editor: sig.editor.trim(),
+        reason: sig.reason.trim(),
+        changes,
+      },
+    ],
   }
 }

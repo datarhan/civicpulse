@@ -36,10 +36,19 @@ describe('journalist-reply · parseArgs', () => {
     expect(() => parseArgs(['r-x', 'person', QUOTE, '--nombre', 'Alguien'])).toThrow(/--nombre/)
   })
 
+  it('una fecha en el campo del enlace no cambia el día: se rechaza', () => {
+    expect(() => parseArgs(['r-x', 'PSOE', QUOTE, '2020-01-01'])).toThrow(/no es un enlace/)
+    const bien = parseArgs(['r-x', 'PSOE', QUOTE, '', '2026-05-23'])
+    expect(bien).toMatchObject({ respondedAt: '2026-05-23' })
+    expect(bien).not.toHaveProperty('sourceUrl')
+    expect(() => parseArgs(['r-x', 'PSOE', QUOTE, '', '2026-02-30'])).toThrow(/no es una fecha/)
+  })
+
   it('lo demás se sigue rechazando igual', () => {
     expect(() => parseArgs(['r-x', 'Otro', QUOTE])).toThrow(/FROM must be one of/)
     expect(() => parseArgs(['r-x', 'PSOE', 'corta'])).toThrow(/≥20/)
-    expect(() => parseArgs(['r-x', 'PSOE', QUOTE, 'ni-url-ni-fecha'])).toThrow(/cannot interpret/)
+    expect(() => parseArgs(['r-x', 'PSOE', QUOTE, 'ni-url-ni-fecha'])).toThrow(/no es un enlace/)
+    expect(() => parseArgs(['r-x', 'PSOE', QUOTE, '', '2026-05-23', 'x'])).toThrow(/sobran/)
   })
 })
 

@@ -17,6 +17,7 @@ import { ClaimLedger } from '../components/ClaimLedger'
 import { VoteTallyBar, DirectionLegend } from '../components/plenos/VoteTallyBar'
 import { VoteBreakdownRetracted } from '../components/plenos/VoteBreakdownRetracted'
 import { VoteBreakdownCorrected } from '../components/plenos/VoteBreakdownCorrected'
+import { VoteOutcomeCorrected } from '../components/plenos/VoteOutcomeCorrected'
 import { VoteProvenance } from '../components/plenos/VoteProvenance'
 import { deptSlugToClaimTopics, promiseDeptSlug } from '../lib/department-claim-topics.js'
 import { useT, useLocale } from '../i18n'
@@ -83,6 +84,7 @@ function VotesSection({ slug, frozen }) {
               </Pill>
             )}
           </div>
+          <VoteOutcomeCorrected votos={votesSnap.data} voteId={v.id} />
           {v.votesRetracted ? (
             <VoteBreakdownRetracted retraction={v.votesRetracted} />
           ) : (

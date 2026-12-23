@@ -1,6 +1,9 @@
 import { Fragment } from 'react'
 import { Card, ExtLink, Pill, SectionHead } from '../Primitives'
 import { MARGEN_ANCLA } from './anclas'
+import { institucionDeReplica } from './institucionDeReplica'
+import { rellena } from '../../lib/formatters'
+import { useT } from '../../i18n'
 import { ROTULO_TEXTO_RETIRADO, rotuloTextoPuesto, sustitutas } from '../BitacoraCorrecciones'
 import { trozos } from '../../lib/texto-negrita.js'
 
@@ -117,6 +120,7 @@ function rotuloCampo(field) {
 }
 
 function FichaEficiencia({ ficha }) {
+  const t = useT()
   // Qué fila volvió a cambiar el campo de cada corrección: la regla de la
   // bitácora de /hallazgos, la misma pieza y no una copia.
   const despues = sustitutas(ficha.corrections ?? [])
@@ -202,7 +206,9 @@ function FichaEficiencia({ ficha }) {
                   color: 'var(--ink50)',
                 }}
               >
-                Réplica · {ficha.response.from}
+                {rellena(t('eficiencia.replica.rotulo'), {
+                  institucion: institucionDeReplica(t, ficha.response),
+                })}
               </div>
               <p style={{ margin: '4px 0 0', fontSize: 'var(--fs-aux)' }}>
                 «{ficha.response.quote}»

@@ -1,21 +1,33 @@
 name: Ingest pleno votes
 
 # Publicar exige APROBACIÓN. La plantilla del issue pone la etiqueta que lo
-# enruta; la que publica es `publicar`, que ninguna plantilla pone y que aplica
-# un mantenedor después de comprobar que el texto viene de quien dice venir.
+# enruta; la que cuenta es `publicar`, que ninguna plantilla pone y que aplica
+# un mantenedor después de comprobar que el texto viene de quien dice venir. Esa
+# etiqueta sólo enseña en un comentario lo que se publicaría; publica el
+# comentario «/publicar <código>» de un mantenedor, con el código que trae.
 # Hasta el 2026-09-25 la etiqueta de la propia plantilla bastaba para comitear en
 # main y desplegar, y `edited` volvía a publicar en cada edición: cualquiera con
 # cuenta de GitHub podía publicar un texto bajo el nombre de un grupo.
 # `tests/ingesta-aprobacion.test.js` lo sostiene.
+#
+# Todo dato del issue viaja por `env:` y se lee como variable de shell, nunca
+# interpolado en el `run:`: el cuerpo lo escribe cualquiera. No es una réplica:
+# aquí no se mira la veda electoral, porque `npm run pleno-vote` no la mira.
 
 on:
   issues:
     types: [labeled]
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       issue_number:
         description: Issue number to re-process
         required: true
+      confirmacion:
+        description: 'Vacío para ver el extracto; para publicarlo, las 16 cifras de su código'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -24,9 +36,24 @@ permissions:
 jobs:
   ingest:
     runs-on: ubuntu-latest
+    # Una cola por issue. Con una para todas, GitHub sólo guarda una pasada en
+    # espera y la siguiente la cancela: ese voto se perdía sin decirlo. Dos
+    # issues a la vez pueden chocar al empujar; lo resuelve `empujar-replica.sh`,
+    # o lo dice en el issue del que pierde.
+    concurrency:
+      group: ingesta-${{ github.workflow }}-${{ github.event.issue.number || inputs.issue_number }}
+      cancel-in-progress: false
+    # El comentario que confirma lo filtra aquí quien puede escribirlo, para que un
+    # desconocido no ocupe la cola del issue ni ponga pasadas en rojo; el permiso de
+    # verdad lo mira el primer paso. `issue_comment` llega también de los PR.
     if: >
       github.event_name == 'workflow_dispatch' ||
-      (github.event.label.name == 'publicar' &&
+      (((github.event_name == 'issues' && github.event.label.name == 'publicar') ||
+        (github.event_name == 'issue_comment' &&
+          !github.event.issue.pull_request &&
+          startsWith(github.event.comment.body, '/publicar') &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+          contains(github.event.issue.labels.*.name, 'publicar'))) &&
         contains(github.event.issue.labels.*.name, 'pleno-vote'))
     steps:
       # Publica sólo quien mantiene el repositorio. La etiqueta `publicar` no la
@@ -50,6 +77,11 @@ jobs:
       - uses: actions/checkout@v5
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
+          # La rama de hoy y no el commit del evento: al volver a lanzar una pasada
+          # vieja, ese commit no trae los votos publicados después.
+          ref: ${{ github.event.repository.default_branch }}
+          # Con historia: `empujar-replica.sh` rebasa si `main` se ha movido.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v5
         with:
@@ -58,99 +90,95 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      - name: Extract fields from issue body into vote.json
+      # El mismo guion en las seis. Con la etiqueta, prepara el extracto que se enseña
+      # (`paso=mostrar`); con «/publicar <código>», comprueba que ese extracto es lo
+      # que dice ahora el issue (`paso=publicar`). Sin `paso`, no hay nada que hacer.
+      # Los campos que son un dato sólo admiten ese dato (`scripts/lib/voto-formulario.ts`).
+      - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          CONFIRMACION: ${{ github.event.comment.body || inputs.confirmacion }}
         run: |
           set -euo pipefail
-          BODY=$(gh issue view "$ISSUE_NUMBER" --json body -q .body)
-
-          # Un opcional en blanco llega como «_No response_», que es lo que GitHub
-          # escribe en el cuerpo del issue, no lo que escribió quien envía: se descarta.
-          # tests/ingesta-sin-respuesta.test.js ejecuta esta función.
-          field() {
-            awk -v h="$1" 'BEGIN{cap=0} $0 == "### " h {cap=1; next} /^### /{cap=0} cap' <<< "$BODY" | sed '/^$/d' | awk '{$1=$1;print}' | sed '/^_No response_$/d' | head -n 20
-          }
-
-          PLENO_ID=$(field 'ID del pleno' | head -n1)
-          ITEM=$(field 'Número de punto en el orden del día' | head -n1)
-          OUTCOME=$(field 'Resultado de la votación' | head -n1)
-          TITLE=$(field 'Título del acuerdo (verbatim)' | tr '\n' ' ' | sed 's/  */ /g' | awk '{$1=$1;print}')
-          VOTES_RAW=$(field 'Votos por grupo')
-          URL=$(field 'URL del acta oficial' | head -n1)
-          DEPT=$(field 'Departamento / concejalía (opcional)' | head -n1)
-          EXP=$(field 'Expediente (opcional)' | head -n1)
-          DUE_BY=$(field 'Plazo de ejecución (opcional, ISO YYYY-MM-DD)' | head -n1)
-          DUE_BY_SOURCE=$(field 'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)' | tr '\n' ' ' | sed 's/  */ /g' | awk '{$1=$1;print}')
-          NOTE=$(field 'Nota editorial (opcional)' | tr '\n' ' ' | sed 's/  */ /g' | awk '{$1=$1;print}')
-
-          if [ -z "$PLENO_ID" ] || [ -z "$ITEM" ] || [ -z "$OUTCOME" ] || [ -z "$TITLE" ] || [ -z "$VOTES_RAW" ] || [ -z "$URL" ]; then
-            echo "::error::Missing required fields (pleno-id / item / outcome / title / votes / source url)"
-            gh issue comment "$ISSUE_NUMBER" --body ":warning: No se pudieron extraer todos los campos obligatorios. Revisa la plantilla y vuelve a enviar."
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          npm run --silent ingesta:replica -- pleno-vote || CODIGO=$?
+          echo "::${MARCA}::"
+          if [ "$CODIGO" -ne 0 ]; then
+            echo "::error::no se ha publicado: el motivo está en el issue #${ISSUE_NUMBER} y arriba"
             exit 1
           fi
 
-          PLENO_DATE=$(node -e "const d = JSON.parse(require('node:fs').readFileSync('public/data/plenos.json','utf8')).items.find(x => x.id === process.argv[1]); if(!d){process.exit(42)}; process.stdout.write(d.date)" "$PLENO_ID") || {
-            gh issue comment "$ISSUE_NUMBER" --body ":x: Pleno id \`$PLENO_ID\` no encontrado en \`public/data/plenos.json\`. Comprueba el id."
+      # En las dos pasadas: en la primera se prueba, y lo escrito se pierde con la
+      # máquina; así quien aprueba sabe antes de confirmar si se va a rechazar.
+      - name: Apply via pleno-vote CLI
+        if: steps.parse.outputs.paso != ''
+        env:
+          PLENO_ID: ${{ steps.parse.outputs.pleno_id }}
+          ITEM: ${{ steps.parse.outputs.item }}
+          OUTCOME: ${{ steps.parse.outputs.outcome }}
+          TITLE: ${{ steps.parse.outputs.title }}
+          VOTES: ${{ steps.parse.outputs.votes }}
+          SOURCE_URL: ${{ steps.parse.outputs.source_url }}
+          CONSULTADO: ${{ steps.parse.outputs.consultado }}
+          DEPARTMENT: ${{ steps.parse.outputs.department }}
+          EXPEDIENTE: ${{ steps.parse.outputs.expediente }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          set -euo pipefail
+          VOTO="$(mktemp)"
+          # Entre las dos marcas, Actions no obedece ninguna línea de la salida: el
+          # texto lo escribe cualquiera, y «::error::» en una línea sería una orden.
+          MARCA="fin-$(node -p 'crypto.randomUUID()')"
+          echo "::stop-commands::${MARCA}"
+          CODIGO=0
+          { npm run --silent voto:formulario > "$VOTO" && npm run --silent pleno-vote -- --file "$VOTO"; } || CODIGO=$?
+          echo "::${MARCA}::"
+          # 4 y 5: SALIDA_YA_PUBLICADA y SALIDA_FORMULARIO_RECHAZADO, de
+          # `scripts/lib/voto-formulario.ts`. Con 5, "$VOTO" trae el motivo.
+          if [ "$CODIGO" -eq 4 ]; then
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: esa votación ya está publicada, y este formulario sólo añade votaciones nuevas. Si lo publicado tiene un error, la corrección se pide en https://www.civicpulse.es/aviso-legal#rectificacion y la hace quien mantiene el sitio."
             exit 1
-          }
+          elif [ "$CODIGO" -eq 5 ]; then
+            MOTIVO="$(cat "$VOTO")"
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: ${MOTIVO}. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
+            exit 1
+          elif [ "$CODIGO" -ne 0 ]; then
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó el voto, y el motivo está en el registro de esta ejecución. Comprueba que el título tenga ≥20 caracteres. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
+            exit 1
+          fi
 
-          VOTE_JSON=$(node -e "
-            const raw = process.argv[1].trim().split(/[\r\n]+/).filter(Boolean)
-            const out = raw.map((line) => {
-              const parts = line.split(':').map((s) => s.trim())
-              const [bloc, direction, seats] = parts
-              const rec = { bloc, direction }
-              if (seats) rec.seats = Number(seats)
-              return rec
-            })
-            process.stdout.write(JSON.stringify(out))
-          " "$VOTES_RAW")
-
-          PADDED_ITEM=$(printf '%02d' "$ITEM")
-          node -e "
-            const fs = require('node:fs')
-            const rec = {
-              id: process.argv[1] + '-' + process.argv[2],
-              plenoId: process.argv[1],
-              plenoDate: process.argv[3],
-              itemNumber: Number(process.argv[4]),
-              title: process.argv[5],
-              outcome: process.argv[6],
-              votes: JSON.parse(process.argv[7]),
-              sourceUrl: process.argv[8],
-              sourcePublisher: 'Ayuntamiento de Riba-roja de Túria',
-              retrievedAt: new Date().toISOString().slice(0, 10),
-            }
-            if (process.argv[9]) rec.department = process.argv[9]
-            if (process.argv[10]) rec.expediente = process.argv[10]
-            if (process.argv[11]) rec.note = process.argv[11]
-            if (process.argv[12]) rec.dueBy = process.argv[12]
-            if (process.argv[13]) rec.dueBySource = process.argv[13]
-            fs.writeFileSync('/tmp/vote.json', JSON.stringify(rec, null, 2))
-          " "$PLENO_ID" "$PADDED_ITEM" "$PLENO_DATE" "$ITEM" "$TITLE" "$OUTCOME" "$VOTE_JSON" "$URL" "$DEPT" "$EXP" "$NOTE" "$DUE_BY" "$DUE_BY_SOURCE"
-
-          echo "pleno_id=$PLENO_ID" >> "$GITHUB_OUTPUT"
-          echo "item=$PADDED_ITEM" >> "$GITHUB_OUTPUT"
-
-      - name: Apply via curator CLI
+      # Aquí acaba la primera pasada. Sin la salida de `gh`, que podría repetir el texto.
+      - name: Show the extract
+        if: steps.parse.outputs.paso == 'mostrar'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
         run: |
           set -euo pipefail
-          if ! npm run pleno-vote -- --file /tmp/vote.json; then
-            gh issue comment "$ISSUE_NUMBER" --body ":x: CLI validación fallida. Verifica enums (outcome / direction / bloc) y formato de la URL."
+          if ! gh issue comment "$ISSUE_NUMBER" --body-file "${RUNNER_TEMP}/extracto.md" > /dev/null 2>&1; then
+            echo "::error::no se ha podido enseñar el extracto en el issue #${ISSUE_NUMBER}"
             exit 1
           fi
 
       - name: Commit + push if diff
+        if: steps.parse.outputs.paso == 'publicar'
+        id: empuja
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          HUELLA: ${{ steps.parse.outputs.huella }}
+          PLENO_ID: ${{ steps.parse.outputs.pleno_id }}
+          ITEM: ${{ steps.parse.outputs.item }}
         run: |
           set -euo pipefail
           if git diff --quiet public/data/pleno-votes.json; then
             echo "No diff to commit."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "civicpulse-bot"
@@ -162,18 +190,41 @@ jobs:
           # el pathspec no se ensancha más de lo que esta escritura obliga. Se
           # filtra a rutas que EXISTEN: una palabra que no es ruta en un pathspec
           # apaga la red de seguridad del commit entera.
-          REDERIVADOS="$(npm run --silent refresh -- --rebuilt-paths 2>/dev/null | while IFS= read -r p; do [ -e "$p" ] && printf '%s ' "$p"; done)" || REDERIVADOS=""
+          # Si falla, el voto sale igual sin ellos y se dice al cerrar el issue.
+          if RUTAS="$(npm run --silent refresh -- --rebuilt-paths 2>/dev/null)"; then
+            REDERIVADOS="$(while IFS= read -r p; do if [ -e "$p" ]; then printf '%s ' "$p"; fi; done <<< "$RUTAS")"
+          else
+            REDERIVADOS=""
+            echo "derivados=fallo" >> "$GITHUB_OUTPUT"
+            echo "::warning::no se han podido rehacer los ficheros derivados: el voto se publica sin ellos"
+          fi
           git add public/data/pleno-votes.json
           if [ -n "$REDERIVADOS" ]; then git add -- $REDERIVADOS; fi
-          git commit -m "feat(pleno-vote): ingest from #${{ github.event.issue.number || inputs.issue_number }}"
-          git push
+          # La huella en el mensaje es lo que dice, a la siguiente, que ya está publicado.
+          git commit -m "feat(pleno-vote): ingest from #${ISSUE_NUMBER}" -m "Extracto-SHA256: ${HUELLA}"
+          bash scripts/empujar-replica.sh voto
 
       - name: Close the issue
+        if: steps.parse.outputs.paso == 'publicar'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           PLENO_ID: ${{ steps.parse.outputs.pleno_id }}
           ITEM: ${{ steps.parse.outputs.item }}
+          DERIVADOS: ${{ steps.empuja.outputs.derivados }}
+          CAMBIO: ${{ steps.empuja.outputs.cambio }}
         run: |
-          gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Voto \`${PLENO_ID}-${ITEM}\` incorporado a \`public/data/pleno-votes.json\`. Visible en https://www.civicpulse.es/plenos"
+          # El voto ya está subido: si no se puede decir, la pasada sale en rojo.
+          set -euo pipefail
+          if [ "${CAMBIO:-}" = no ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Ya estaba publicada: no se ha cambiado nada."
+            gh issue close "$ISSUE_NUMBER" --reason completed
+            exit 0
+          fi
+          VOTO="$(printf '%s-%02d' "$PLENO_ID" "$ITEM")"
+          AVISO=""
+          if [ "${DERIVADOS:-}" = fallo ]; then
+            AVISO=" Los ficheros derivados no se han podido rehacer; lo hará la pasada de la noche."
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Voto \`${VOTO}\` incorporado a \`public/data/pleno-votes.json\`. Visible en https://www.civicpulse.es/plenos.${AVISO}"
           gh issue close "$ISSUE_NUMBER" --reason completed
