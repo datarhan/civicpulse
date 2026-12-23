@@ -47,13 +47,16 @@ export function cambiosDeFila(
   }
 }
 
+/** Lo que arregla `corregir-resultado`: con el resultado cambia también su fuente. */
+const DEL_RESULTADO = /^(outcome|title|sourceUrl|sourcePublisher|provenance\.outcome\..+)$/
+
 /**
  * Cómo publicar `entrante` dejando constancia, o por qué hoy no se puede.
  *
- * `corregir-voto` sólo cambia el reparto, y su fuente con él. Para lo demás la vía
- * es retirar la votación entera, levantar la retirada y publicarla otra vez; pero
- * el libro no la admite si ya tiene una corrección u otra retirada. En vez de
- * repetir aquí esas reglas, se ensaya en memoria con las funciones de verdad.
+ * El resultado y el título tienen su orden. Para lo demás la vía es retirar la
+ * votación entera, levantar la retirada y publicarla otra vez; pero el libro no
+ * siempre la admite. En vez de repetir aquí esas reglas, se ensaya en memoria con
+ * las funciones de verdad.
  */
 export function viaConRastro(
   snap: PlenoVotesSnapshot,
@@ -62,14 +65,30 @@ export function viaConRastro(
 ): string {
   const { id } = entrante
   const firma = '--reason "…" --editor "…"'
+  const cambia = (campo: string) => rechazados.some((c) => c.campo === campo)
+  const opciones = [
+    cambia('outcome') ? ` --resultado ${entrante.outcome}` : '',
+    cambia('title') ? ' --titulo "…"' : '',
+  ].join('')
+  const corregir = opciones
+    ? `Un resultado o un título se corrigen con firma, y la página dice qué decían antes:\n` +
+      `  npm run corregir-resultado -- ${id}${opciones} --fuente <acta o página de la sesión> ${firma}\n`
+    : ''
+  const resto = rechazados.filter(
+    (c) => !(cambia('outcome') ? DEL_RESULTADO.test(c.campo) : c.campo === 'title'),
+  )
+  if (resto.length === 0) return corregir
   const plazo =
-    rechazados.some((c) => c.campo.startsWith('dueBy')) &&
+    resto.some((c) => c.campo.startsWith('dueBy')) &&
     snap.items.some((v) => v.id === id && v.dueBy !== undefined)
       ? `Para quitar sólo el plazo: npm run retract-vote -- ${id} --plazo ${firma}\n`
       : ''
   const sola =
-    'No hay orden que corrija estos campos en una votación publicada: corregir-voto sólo ' +
-    'cambia el desglose, y su fuente con él.\n'
+    `${corregir}No hay orden que corrija ${resto.map((c) => c.campo).join(', ')} en una votación ` +
+    `publicada: corregir-voto cambia el desglose, y su fuente con él.\n`
+  // Si además cambian el resultado o el título, van antes por su orden.
+  const publicada = snap.items.find((v) => v.id === id)!
+  const candidata = { ...entrante, outcome: publicada.outcome, title: publicada.title }
   try {
     const sig = {
       reason: 'ensayo en memoria, no se escribe',
@@ -78,7 +97,7 @@ export function viaConRastro(
     }
     const retirada = validateSnapshot(retractVoteRecord(snap, id, sig))
     const levantada = validateSnapshot(revokeRetraction(retirada, id, 'record', sig))
-    validateSnapshot({ ...levantada, items: [...levantada.items, entrante] })
+    validateSnapshot({ ...levantada, items: [...levantada.items, candidata] })
   } catch (err) {
     return `${sola}Con esta votación tampoco sirve retirarla y volver a publicarla: ${(err as Error).message}\n${plazo}`
   }

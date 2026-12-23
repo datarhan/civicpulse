@@ -42,7 +42,7 @@ const PORTAL = ref('regmeet', 'https://regmeet.com/aytoribarroja/participaciones
 const TITULO = 'Aprobación del expediente de contratación, título corregido'
 const firma = (dia = '02') => ({
   reason: 'El acta de la sesión recoge otra cosa en este punto.',
-  editor: 'Nombre Apellido',
+  editor: 'María de la Fuente Llorens',
   at: `2026-12-${dia}T10:00:00.000Z`,
 })
 const PAREJO: VoteByBloc[] = [

@@ -594,6 +594,23 @@ const CERRADOS: Caso[] = [
     dryRun: true,
   },
   {
+    orden: 'corregir-resultado',
+    script: 'corregir-resultado-voto.ts',
+    argv: [
+      'un-voto-03',
+      '--resultado',
+      'rechazado',
+      '--fuente',
+      'https://ribarroja.es/acta.pdf',
+      '--reason',
+      MOTIVO,
+      '--editor',
+      PERSONA,
+    ],
+    datos: ['pleno-votes.json'],
+    dryRun: true,
+  },
+  {
     orden: 'corregir-rotulo-motor',
     script: 'corregir-rotulo-motor.ts',
     argv: ['--ids', 'ids.txt', '--reason', MOTIVO, '--editor', PERSONA],

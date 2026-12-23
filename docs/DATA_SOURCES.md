@@ -44,7 +44,7 @@ Everything produced by the convention above. Safe to delete and rebuild.
 | File                                                | Schema / CLI                                                                                                                                                                                                                                                                                                                      |
 | --------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `promises.json`                                     | `src/scraper/promises.ts` · `npm run reply`, `freeze:set`, `freeze:clear`, `aviso-promesas`, `corregir-promesa`                                                                                                                                                                                                                   |
-| `pleno-votes.json`                                  | `src/scraper/pleno-votes.ts` · `npm run pleno-vote`, `promote-vote`, `retract-vote`, `corregir-voto`                                                                                                                                                                                                                              |
+| `pleno-votes.json`                                  | `src/scraper/pleno-votes.ts` · `npm run pleno-vote`, `promote-vote`, `retract-vote`, `corregir-voto`, `corregir-resultado`                                                                                                                                                                                                        |
 | `pleno-findings.json`                               | `src/scraper/pleno-finding.ts` · `npm run promote-claim`, `finding-reply`, `correct-pleno-finding`                                                                                                                                                                                                                                |
 | `press-findings.json`                               | `src/scraper/press-finding.ts` · rows arrive only through `npm run auto-curate-press` (`informational` only) · `correct-press-finding`                                                                                                                                                                                            |
 | `journalist-reports.json` (+ `journalist-reports/`) | `src/scraper/journalist.ts` · `npm run promote-report`, `correct-journalist-report`, `journalist-reply`, `repoint-source-url`, `journalist:archive`, `journalist:archive-sources`                                                                                                                                                 |
@@ -920,7 +920,10 @@ overwrites it. Change the bot's SQLite instead.
   regmeet session's «Documentos» tab; `scripts/scrape-pleno-actas.ts` indexes
   them into `pleno-actas.json`, `npm run check:votos-acta` coteja each
   published tally against its acta, and `npm run corregir-voto` replaces a
-  wrong one with a signed record. A breakdown cited to the acta itself carries
+  wrong one with a signed record. `npm run corregir-resultado` does the same for
+  a wrong outcome or title, citing the session's acta or portal page; both write
+  `corrections[]`, where an entry with no `scope` is a breakdown one.
+  A breakdown cited to the acta itself carries
   no «sin cotejar» caveat; `breakdownNeedsCaveat` is the one predicate the vote
   card, `/datos` and `check:relations` read for it
 - **Withdrawal** — `npm run retract-vote` is the only way out. Three scopes, because the

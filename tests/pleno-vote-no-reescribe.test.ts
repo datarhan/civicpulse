@@ -110,9 +110,7 @@ describe('lo que se niega a cambiar', () => {
       ]),
       'fixa-06 ya está publicado',
       'outcome: «aprobado» → «rechazado»',
-      'No hay orden que corrija',
-      'npm run retract-vote -- fixa-06 --reason',
-      'npm run retract-vote -- fixa-06 --unretract',
+      'npm run corregir-resultado -- fixa-06 --resultado rechazado --fuente',
     )
   })
 
@@ -122,7 +120,7 @@ describe('lo que se niega a cambiar', () => {
       'el título',
       sinEscanos(),
       sinEscanos({ title: `${TITULO} y otra cosa` }),
-      [`title: «${TITULO}» → «${TITULO} y otra cosa»`],
+      [`title: «${TITULO}» → «${TITULO} y otra cosa»`, 'corregir-resultado -- fixa-06 --titulo'],
     ],
     [
       'la fuente',
@@ -161,14 +159,14 @@ describe('lo que se niega a cambiar', () => {
   })
 
   // Como qz6weg-14: el desglose retirado, y el resultado publicado.
-  it('una fila con el desglose retirado, y dice que ahí no hay salida', () => {
+  it('una fila con el desglose retirado, y el motivo de la retirada', () => {
     const snap = validateSnapshot(
       retractVoteBreakdown(makeSnapshot([sinEscanos()]), 'fixa-06', FIRMA),
     )
     const [fila] = snap.items
     const r = lanza(snap, { ...fila, outcome: 'rechazado', title: 'Un título que nadie ha leído' })
-    rechaza(r, 'outcome: «aprobado» → «rechazado»', 'title: ', 'tampoco sirve retirarla')
-    expect(r.stderr).not.toContain('--unretract')
+    rechaza(r, 'outcome: «aprobado» → «rechazado»', 'title: ', 'corregir-resultado')
+    expect(r.stderr).not.toContain('retract-vote')
     // Ni el motivo firmado de la retirada.
     rechaza(
       lanza(snap, {
@@ -176,6 +174,7 @@ describe('lo que se niega a cambiar', () => {
         votesRetracted: { ...fila.votesRetracted!, reason: 'otro motivo, escrito a mano' },
       }),
       'votesRetracted.reason',
+      'tampoco sirve retirarla',
     )
   })
 
@@ -191,9 +190,13 @@ describe('lo que se niega a cambiar', () => {
 })
 
 describe('la vía que indica es la que hay', () => {
-  it('retirar, levantar la retirada y publicar de nuevo deja el resultado nuevo y el rastro', () => {
-    const nueva = sinEscanos({ outcome: 'rechazado' })
-    rechaza(lanza(makeSnapshot([sinEscanos()]), nueva))
+  it('retirar, levantar la retirada y publicar de nuevo deja la fuente nueva y el rastro', () => {
+    const nueva = sinEscanos({ provenance: deUnDocumento(OTRA), sourceUrl: OTRA })
+    rechaza(
+      lanza(makeSnapshot([sinEscanos()]), nueva),
+      'npm run retract-vote -- fixa-06 --reason',
+      'npm run retract-vote -- fixa-06 --unretract',
+    )
     const firma = ['--reason', FIRMA.reason, '--editor', FIRMA.editor]
     for (const extra of [[], ['--unretract']]) {
       const r = orden('retract-pleno-vote.ts', ['fixa-06', ...extra, ...firma])
@@ -204,7 +207,7 @@ describe('la vía que indica es la que hay', () => {
     const snap = JSON.parse(readFileSync(fichero(), 'utf8')) as PlenoVotesSnapshot
     expect(snap.items).toEqual([nueva])
     expect(snap.retractions[0]).toMatchObject({
-      original: { outcome: 'aprobado' },
+      original: { sourceUrl: ACTA },
       revokedBy: FIRMA.editor,
     })
     // Una sola vez: el libro no admite otra retirada entera de la misma votación.
@@ -216,7 +219,7 @@ describe('la vía que indica es la que hay', () => {
   it('una votación con el plazo retirado no la admite, y lo dice', () => {
     const con = makeSnapshot([sinEscanos(conPlazo)])
     const snap = validateSnapshot(retractVoteDueBy(con, 'fixa-06', FIRMA))
-    const r = lanza(snap, { ...snap.items[0], outcome: 'rechazado' })
+    const r = lanza(snap, { ...snap.items[0], plenoDate: '2026-03-13' })
     rechaza(r, 'tampoco sirve retirarla')
     expect(r.stderr).not.toContain('--unretract')
   })

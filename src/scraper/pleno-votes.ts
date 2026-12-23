@@ -1606,7 +1606,7 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
   // El libro de correcciones, y la guarda que lo hace valer en el ESCRITOR: un
   // desglose publicado que no coincide con la última corrección de su voto ha
   // cambiado sin dejar rastro. `pleno-vote`, `promote-vote`, `retract-vote` y
-  // `corregir-voto` pasan todos por aquí.
+  // `corregir-voto` y `corregir-resultado` pasan todos por aquí.
   const corrections: VoteCorrection[] = ((o.corrections as unknown[]) ?? []).map(validateCorrection)
   const latestById = new Map<string, VoteCorrection>()
   for (const c of corrections) {
@@ -1903,8 +1903,8 @@ export function revokeRetraction(
       live.originalBreakdownSource != null,
       `the withdrawn tally for "${voteId}" was recorded without a breakdown source ` +
         `(retracted ${live.retractedAt}), so revoking would republish an uncited ` +
-        `breakdown — the defect this ledger exists to record. Publish it instead ` +
-        `with: npm run pleno-vote -- --file <vote.json>, stating provenance.breakdown.`,
+        `breakdown — the defect this ledger exists to record. It stays withdrawn: no ` +
+        `command publishes it, because pleno-vote refuses a tally whose retraction is live.`,
     )
   }
   // Simétrico con el desglose: sin la fecha archivada, revocar quitaría el
@@ -1918,8 +1918,7 @@ export function revokeRetraction(
       live.originalPlazo != null,
       `the withdrawn plazo for "${voteId}" was recorded without originalPlazo ` +
         `(retracted ${live.retractedAt}), so revoking would drop the stamp and restore ` +
-        `nothing. Republish the deadline with its verbatim clause instead: ` +
-        `npm run pleno-vote -- --file <vote.json>.`,
+        `nothing. It stays withdrawn: no command publishes it.`,
     )
   }
   return {
