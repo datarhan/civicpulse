@@ -8,28 +8,120 @@
  * una cifra copiada a mano siga siendo cierta en la fase siguiente, y que estas
  * cifras se actualicen solas o cambien en veda.
  *
+ * Y que nada de eso se diga mientras no haya ninguna cifra publicada: la página
+ * describiría algo que el lector no puede encontrar. Se prueban los dos estados.
+ *
  * Se lee el texto RENDERIZADO, como en metodologia-cargos-nombrados.
  */
+import { readFileSync } from 'node:fs'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { cleanup, render } from '@testing-library/react'
+import { cleanup, render, waitFor } from '@testing-library/react'
 
 import Metodologia from '../src/pages/Metodologia'
 import { CATALOGUE } from '../src/i18n'
+import { invalidateSnapshots } from '../src/lib/snapshot-store'
+import { parsePaginaEiel } from '../src/scraper/eiel'
+import { IDS_EIEL, construirEiel, resultadosEiel } from '../src/scraper/eiel-resultados'
+import { hayEstadoDeclarado } from '../src/scraper/eiel-servicios'
 import { CAUSAL } from '../src/scraper/resultados'
 import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
+import { installFetchMock } from './setup/mockFetch'
 
 const realFetch = globalThis.fetch
-let pagina
 const texto = (nodo) => nodo.textContent.replace(/\s+/g, ' ')
 
-beforeAll(() => {
-  globalThis.fetch = async () => new Response('not found', { status: 404 })
-  pagina = render(<Metodologia />).container.cloneNode(true)
+const RUTA = '/data/indicadores.json'
+const IND = JSON.parse(readFileSync('public/data/indicadores.json', 'utf8'))
+/** Los publicados que no son de la encuesta: hoy, todos. */
+const OTROS = IND.resultados.items.filter((r) => !IDS_EIEL.includes(r.id))
+const DE_LA_ENCUESTA = resultadosEiel(
+  construirEiel(
+    ['INFRAESTR_VIARIA', 'PARQUE', 'INSTAL_DEPORTIVA', 'ALUMBRADO'].map((tabla) =>
+      parsePaginaEiel(
+        JSON.parse(readFileSync(`tests/fixtures/eiel_${tabla}-2025_2026-12-22.json`, 'utf8')),
+        tabla,
+        2025,
+      ),
+    ),
+    { nombre: 'EIEL', url: 'https://ejemplo.test', atribucion: 'A', licencia: 'L' },
+    '2026-12-22T00:00:00Z',
+  ),
+).items
+const panel = (items) => ({ ...IND, resultados: { ...IND.resultados, items } })
+
+/** La página cuando ya ha llegado lo que pide, y cómo estaba antes. */
+async function pinta(datos) {
+  invalidateSnapshots()
+  const pedidas = installFetchMock(datos ? { [RUTA]: datos } : {})
+  const { container } = render(<Metodologia />)
+  const enElPrimerPintado = container.cloneNode(true)
+  await waitFor(() => expect(pedidas.mock.calls.map(([u]) => String(u))).toContain(RUTA))
+  await new Promise((r) => setTimeout(r, 20))
+  const pagina = container.cloneNode(true)
+  cleanup()
+  return { pagina, enElPrimerPintado }
+}
+
+/** Con las cifras de la encuesta publicadas. */
+let pagina
+beforeAll(async () => {
+  pagina = (await pinta(panel([...OTROS, ...DE_LA_ENCUESTA]))).pagina
 })
 
 afterAll(() => {
   globalThis.fetch = realFetch
   cleanup()
+})
+
+/** Todo lo que habla de la encuesta como de algo publicado. */
+const DE_LA_ENCUESTA_EN_PROSA =
+  /EIEL|encuesta de infraestructuras?|Encuesta de Infraestructura|El estado declarado|declarad[oa]s? en mal estado|Qué entra en cada porcentaje|Qué no se hace con esos grados/
+
+describe('sin ninguna cifra de la encuesta publicada', () => {
+  it('sabe distinguirlas: la regla mira lo publicado, no un fichero', () => {
+    expect(OTROS.length).toBeGreaterThan(0)
+    expect(DE_LA_ENCUESTA.map((r) => r.id)).toEqual(IDS_EIEL)
+    expect(hayEstadoDeclarado(OTROS)).toBe(false)
+    for (const r of DE_LA_ENCUESTA) expect(hayEstadoDeclarado([r]), r.id).toBe(true)
+    for (const nada of [null, undefined, []]) expect(hayEstadoDeclarado(nada)).toBe(false)
+  })
+
+  it.each([
+    ['con los demás resultados publicados', () => panel(OTROS)],
+    ['sin el fichero (404)', () => null],
+  ])('ni el bloque, ni sus dos enlaces, ni una frase suya: %s', async (_caso, datos) => {
+    const { pagina: p } = await pinta(datos())
+    expect(p.querySelector('#eficiencia')).not.toBeNull()
+    expect(p.querySelector('#estado-declarado')).toBeNull()
+    expect(p.querySelectorAll('a[href="#estado-declarado"]')).toHaveLength(0)
+    expect(texto(p)).not.toMatch(DE_LA_ENCUESTA_EN_PROSA)
+    // El párrafo acaba donde faltaría la frase del firme, y empieza el siguiente.
+    expect(texto(p.querySelector('#eficiencia'))).toContain(
+      'junto al coste y nunca divididos por él: es el bloque siguiente.Qué entregas hay',
+    )
+  })
+
+  it('mientras carga tampoco: no aparece un instante y se va', async () => {
+    const { enElPrimerPintado: p } = await pinta(panel([...OTROS, ...DE_LA_ENCUESTA]))
+    expect(p.querySelector('#estado-declarado')).toBeNull()
+    expect(texto(p)).not.toMatch(DE_LA_ENCUESTA_EN_PROSA)
+  })
+
+  it('la réplica a un resultado se sigue diciendo: la admiten todos, no sólo los de la encuesta', async () => {
+    const { pagina: p } = await pinta(panel(OTROS))
+    const t = texto(p.querySelector('#eficiencia'))
+    expect(t.split('un mantenedor publica su réplica íntegra')).toHaveLength(2)
+    expect(t).toContain('sus réplicas son institucionales')
+  })
+})
+
+describe('con ellas publicadas', () => {
+  it('están el bloque, una sola vez, y sus dos enlaces', () => {
+    expect(texto(pagina)).toMatch(DE_LA_ENCUESTA_EN_PROSA)
+    expect(pagina.querySelectorAll('#estado-declarado')).toHaveLength(1)
+    expect(pagina.querySelectorAll('a[href="#estado-declarado"]')).toHaveLength(2)
+    expect(texto(pagina).split('un mantenedor publica su réplica íntegra')).toHaveLength(2)
+  })
 })
 
 describe('/metodologia#estado-declarado', () => {

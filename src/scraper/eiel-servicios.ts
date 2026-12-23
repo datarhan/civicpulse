@@ -38,6 +38,17 @@ const claveDe = (servicioId: string): ClaveDeLista | undefined =>
 const esDeLaEncuesta = (r: ResultadoDeEncuesta, servicioId: string) =>
   r.servicioRelacionado === servicioId && !!r.declara
 
+/**
+ * ¿Hay publicada alguna cifra de la encuesta? Se mira en los resultados del panel,
+ * que es donde el lector la ve: un `eiel.json` escrito y sin recalcular no enseña
+ * ninguna. De ello depende que /metodologia explique el estado declarado.
+ */
+export function hayEstadoDeclarado(
+  resultados: readonly ResultadoDeEncuesta[] | null | undefined,
+): boolean {
+  return !!resultados?.some((r) => !!r.declara)
+}
+
 /** ¿Merece la pena pedir `eiel.json`? Sólo si el servicio tiene lista y resultado. */
 export function puedeTenerLista(
   servicioId: string,

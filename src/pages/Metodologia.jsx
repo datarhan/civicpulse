@@ -19,6 +19,7 @@ import { mailboxKinds } from '../lib/mailboxes'
 // dejaría esta página afirmando una regla que el código ya no aplica — y esta
 // página es el contrato editorial publicado, no una nota interna.
 import { ATIPICO_FACTOR } from '../scraper/indicadores'
+import { hayEstadoDeclarado } from '../scraper/eiel-servicios'
 import { authorshipBreakdown } from '../scraper/finding-authorship'
 import { STATUS_TIER } from '../scraper/promise-auto-curate'
 import { PROGRESS_STATUSES } from '../scraper/promises'
@@ -158,6 +159,28 @@ function useAtipicosDisclosure() {
     peor,
   }
 }
+
+/**
+ * ¿Se publica ya el estado que declara la EIEL? Mientras no haya ninguna cifra
+ * suya en el panel, esta página no puede describirla en presente: ni el bloque,
+ * ni los enlaces a él, ni ninguna otra frase suya. Cargando, con un 404 o con un
+ * error es que no: nada aparece un instante para irse después.
+ */
+function useHayEstadoDeclarado() {
+  const { data } = useIndicadores()
+  return hayEstadoDeclarado(data?.resultados?.items)
+}
+
+/**
+ * Cómo se publica la réplica a un resultado. Vale para todos —el nitrato, la
+ * biblioteca—, así que se dice haya o no cifras de la encuesta; con ellas, va al
+ * final de su bloque.
+ */
+const REPLICA_A_UN_RESULTADO =
+  'Si el Ayuntamiento, su Intervención, una concesionaria o un ministerio contesta a un ' +
+  'resultado, un mantenedor publica su réplica íntegra, con sus propias palabras, junto a la ' +
+  'cifra que contesta. Los resultados no nombran a ninguna persona: sus réplicas son ' +
+  'institucionales.'
 
 /**
  * How many published verbatims are still traceable to the transcript vigente,
@@ -430,6 +453,7 @@ function ContratoEditorial() {
   const claimProvenance = useClaimProvenanceDisclosure()
   const quoteContrast = useQuoteContrastDisclosure()
   const atipicos = useAtipicosDisclosure()
+  const conEstadoDeclarado = useHayEstadoDeclarado()
   return (
     <div
       className="cp-page"
@@ -716,21 +740,24 @@ function ContratoEditorial() {
           </p>
           {/* `decidirEscritura` y `eielParaIndicadores` (src/scraper/eiel-resultados.ts). No dice
               «en veda no escribe nada»: confirmar un avance sin cambios vuelve a fechar el fichero. */}
-          <p>
-            <strong>
-              Entre esas cifras, las de la encuesta de infraestructuras (EIEL) no se renuevan solas.
-            </strong>{' '}
-            El{' '}
-            <a href="#estado-declarado" style={{ color: 'var(--civic)' }}>
-              estado declarado
-            </a>{' '}
-            de calles, zonas verdes, instalaciones deportivas y alumbrado lo actualiza una persona
-            en dos pasos: el primero lee la fuente y enseña una vista previa de lo que cambiaría,
-            sin publicar nada; el segundo sólo puede confirmar esa misma vista previa. En veda
-            electoral, el programa no escribe nada que cambie esas cifras ni las listas de sitios
-            que las acompañan, tampoco una primera publicación, y el recálculo nocturno deja esas
-            cifras como estaban.
-          </p>
+          {conEstadoDeclarado && (
+            <p>
+              <strong>
+                Entre esas cifras, las de la encuesta de infraestructuras (EIEL) no se renuevan
+                solas.
+              </strong>{' '}
+              El{' '}
+              <a href="#estado-declarado" style={{ color: 'var(--civic)' }}>
+                estado declarado
+              </a>{' '}
+              de calles, zonas verdes, instalaciones deportivas y alumbrado lo actualiza una persona
+              en dos pasos: el primero lee la fuente y enseña una vista previa de lo que cambiaría,
+              sin publicar nada; el segundo sólo puede confirmar esa misma vista previa. En veda
+              electoral, el programa no escribe nada que cambie esas cifras ni las listas de sitios
+              que las acompañan, tampoco una primera publicación, y el recálculo nocturno deja esas
+              cifras como estaban.
+            </p>
+          )}
           <p style={{ marginBottom: 0 }}>
             La suspensión electoral (LOREG art. 50) prevalece sobre todo lo anterior: con{' '}
             <code>frozenUntil</code> activo no se publica ni se retracta nada de forma automática,
@@ -3447,12 +3474,17 @@ function ContratoEditorial() {
           ministerio no publica ningún indicador de resultado —ni tasa de reciclaje, ni estado del
           firme—, así que los cocientes de coste solos no dicen si el dinero se convirtió en algo
           bueno. Los resultados que sí existen vienen de OTRAS fuentes y se publican en su propio
-          escalón, junto al coste y nunca divididos por él: es el bloque siguiente. El estado
-          declarado del firme, en concreto, sale de una{' '}
-          <a href="#estado-declarado" style={{ color: 'var(--civic)' }}>
-            encuesta de infraestructuras
-          </a>
-          , no de esa entrega.
+          escalón, junto al coste y nunca divididos por él: es el bloque siguiente.
+          {conEstadoDeclarado && (
+            <>
+              {' '}
+              El estado declarado del firme, en concreto, sale de una{' '}
+              <a href="#estado-declarado" style={{ color: 'var(--civic)' }}>
+                encuesta de infraestructuras
+              </a>
+              , no de esa entrega.
+            </>
+          )}
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>Qué entregas hay, y por qué no están todas.</strong> El ministerio publica doce
@@ -3713,53 +3745,55 @@ function ContratoEditorial() {
         {/* Lo que hace `src/scraper/eiel-resultados.ts`. No dice «no es una inspección»: el manual
             de la encuesta cuenta que los datos los recogen técnicos en campo. Ni que una fase
             repita la anterior: ningún documento lo dice. Y no lleva cifras: las da la ficha. */}
-        <div id="estado-declarado" style={{ scrollMarginTop: 24, marginTop: 10 }}>
-          <p style={{ margin: 0, color: 'var(--ink70)' }}>
-            <strong>
-              El estado declarado es lo que anota una encuesta, no una medición ni una auditoría.
-            </strong>{' '}
-            El de las calles, las zonas verdes, las instalaciones deportivas y el alumbrado sale de
-            la Encuesta de Infraestructura y Equipamientos Locales (EIEL). Es el grado —bueno,
-            regular o malo— que anota la entidad que elabora la encuesta con los criterios de su
-            manual. En el alumbrado, ese grado valora la calidad del servicio, que no es sólo el
-            estado de las farolas. La encuesta se entrega al ministerio por fases y no dice cuándo
-            se anotó el estado de cada sitio ni la causa de ningún cambio: una cifra distinta de una
-            fase a otra puede reflejar un cambio real o una revisión del inventario. El cambio se
-            dice en puntos porcentuales, desde la primera fase que toma la fila de /eficiencia, que
-            se dice en ella, y a partir de las cifras tal como se imprimen en la página; si sólo una
-            fase trae la cifra, no se dice ninguna dirección.
-          </p>
-          <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
-            <strong>Qué entra en cada porcentaje.</strong> Publicamos la parte declarada en mal
-            estado —en el alumbrado, con mala calidad de servicio— de lo que entra en la cuenta. Las
-            calles pesan por metros, y las plazas entran con la longitud que les da la encuesta; el
-            alumbrado, por puntos de luz. Las travesías (tramos urbanos de carretera), los tramos
-            sin pavimentar y lo que está en ejecución se cuentan aparte, fuera del porcentaje; la
-            tabla no dice de quién es una travesía. Las zonas verdes y las instalaciones deportivas
-            pesan por la superficie propia de cada sitio, la cubierta más la que está al aire libre,
-            y no por su parcela; al lado se dice cuántos sitios son. En esas dos tablas sólo cuentan
-            las filas a las que la encuesta da titular municipal. La deportiva incluye, por regla
-            del manual, las instalaciones de los centros docentes públicos que pueden usarse fuera
-            del horario lectivo. La de zonas verdes se titula en la encuesta «Parques, jardines y
-            áreas naturales», y no quitamos ninguna fila por el tipo de espacio.
-          </p>
-          <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
-            <strong>Qué no se hace con esos grados.</strong> No se dividen por el coste, no se
-            comparan con los de otros municipios, no generan una ficha firmada y no se atribuyen a
-            ninguna persona. Las páginas de los servicios de zonas verdes y de instalaciones
-            deportivas listan por su nombre los sitios municipales que la última fase con datos
-            declara en mal estado. Si el Ayuntamiento o la entidad que elabora la encuesta
-            consideran que una declaración no refleja el estado actual, pueden pedir la
-            rectificación por el{' '}
-            <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
-              cauce del aviso legal
-            </a>
-            . Si el Ayuntamiento, su Intervención, una concesionaria o un ministerio contesta a un
-            resultado, un mantenedor publica su réplica íntegra, con sus propias palabras, junto a
-            la cifra que contesta. Los resultados no nombran a ninguna persona: sus réplicas son
-            institucionales.
-          </p>
-        </div>
+        {conEstadoDeclarado ? (
+          <div id="estado-declarado" style={{ scrollMarginTop: 24, marginTop: 10 }}>
+            <p style={{ margin: 0, color: 'var(--ink70)' }}>
+              <strong>
+                El estado declarado es lo que anota una encuesta, no una medición ni una auditoría.
+              </strong>{' '}
+              El de las calles, las zonas verdes, las instalaciones deportivas y el alumbrado sale
+              de la Encuesta de Infraestructura y Equipamientos Locales (EIEL). Es el grado —bueno,
+              regular o malo— que anota la entidad que elabora la encuesta con los criterios de su
+              manual. En el alumbrado, ese grado valora la calidad del servicio, que no es sólo el
+              estado de las farolas. La encuesta se entrega al ministerio por fases y no dice cuándo
+              se anotó el estado de cada sitio ni la causa de ningún cambio: una cifra distinta de
+              una fase a otra puede reflejar un cambio real o una revisión del inventario. El cambio
+              se dice en puntos porcentuales, desde la primera fase que toma la fila de /eficiencia,
+              que se dice en ella, y a partir de las cifras tal como se imprimen en la página; si
+              sólo una fase trae la cifra, no se dice ninguna dirección.
+            </p>
+            <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+              <strong>Qué entra en cada porcentaje.</strong> Publicamos la parte declarada en mal
+              estado —en el alumbrado, con mala calidad de servicio— de lo que entra en la cuenta.
+              Las calles pesan por metros, y las plazas entran con la longitud que les da la
+              encuesta; el alumbrado, por puntos de luz. Las travesías (tramos urbanos de
+              carretera), los tramos sin pavimentar y lo que está en ejecución se cuentan aparte,
+              fuera del porcentaje; la tabla no dice de quién es una travesía. Las zonas verdes y
+              las instalaciones deportivas pesan por la superficie propia de cada sitio, la cubierta
+              más la que está al aire libre, y no por su parcela; al lado se dice cuántos sitios
+              son. En esas dos tablas sólo cuentan las filas a las que la encuesta da titular
+              municipal. La deportiva incluye, por regla del manual, las instalaciones de los
+              centros docentes públicos que pueden usarse fuera del horario lectivo. La de zonas
+              verdes se titula en la encuesta «Parques, jardines y áreas naturales», y no quitamos
+              ninguna fila por el tipo de espacio.
+            </p>
+            <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+              <strong>Qué no se hace con esos grados.</strong> No se dividen por el coste, no se
+              comparan con los de otros municipios, no generan una ficha firmada y no se atribuyen a
+              ninguna persona. Las páginas de los servicios de zonas verdes y de instalaciones
+              deportivas listan por su nombre los sitios municipales que la última fase con datos
+              declara en mal estado. Si el Ayuntamiento o la entidad que elabora la encuesta
+              consideran que una declaración no refleja el estado actual, pueden pedir la
+              rectificación por el{' '}
+              <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
+                cauce del aviso legal
+              </a>
+              . {REPLICA_A_UN_RESULTADO}
+            </p>
+          </div>
+        ) : (
+          <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>{REPLICA_A_UN_RESULTADO}</p>
+        )}
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El plazo de pago es la única cifra del panel con umbral legal.</strong> El periodo
           medio de pago a proveedores lo calcula el Ministerio de Hacienda con la metodología del RD
