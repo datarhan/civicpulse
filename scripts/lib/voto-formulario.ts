@@ -10,6 +10,7 @@ import {
   ALLOWED_BLOCS,
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
+  contradiceElReparto,
   isLiveRetraction,
   procedenciaDeUnDocumento,
   type VoteBloc,
@@ -178,12 +179,7 @@ function deOtraSesion(
     : 'ese documento no es el acta de esa sesión'
 }
 
-/**
- * Por qué ese reparto no puede ser, o `null`. No juzga lo que depende de saber
- * más: ni las mayorías cualificadas, ni los empates, ni las abstenciones, ni un
- * punto rechazado con más votos a favor que en contra. Sin los escaños de todos
- * los grupos, tampoco compara el reparto con el resultado.
- */
+/** Por qué ese reparto no puede ser, o `null`. Contra el resultado lo mira `contradiceElReparto`. */
 function noCuadra(
   votos: readonly VoteByBloc[],
   resultado: string,
@@ -197,10 +193,7 @@ function noCuadra(
     if (seats !== undefined && seats > tenia)
       return `${bloc} aparece con más escaños de los que tenía: ${seats}, y tenía ${tenia}`
   }
-  if (resultado !== 'aprobado' || votos.some((v) => v.seats === undefined)) return null
-  const suma = (d: VoteDirection) =>
-    votos.filter((v) => v.direction === d).reduce((n, v) => n + (v.seats ?? 0), 0)
-  return suma('a_favor') < suma('en_contra')
+  return contradiceElReparto(resultado, votos)
     ? 'el resultado dice «aprobado» y hay menos votos a favor que en contra'
     : null
 }

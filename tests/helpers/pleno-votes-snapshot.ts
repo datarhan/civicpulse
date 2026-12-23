@@ -16,7 +16,7 @@ import {
   retractVoteBreakdown,
   type PlenoVote,
   type VoteRetraction,
-  type VoteBreakdownCorrection,
+  type VoteCorrection,
   type PlenoVotesSnapshot,
 } from '../../src/scraper/pleno-votes'
 
@@ -68,7 +68,7 @@ export function makeVote(id: string, over: Partial<PlenoVote> = {}): PlenoVote {
 export function makeSnapshot(
   items: PlenoVote[],
   retractions: VoteRetraction[] = [],
-  corrections: VoteBreakdownCorrection[] = [],
+  corrections: VoteCorrection[] = [],
 ): PlenoVotesSnapshot {
   return validateSnapshot({
     generatedAt: '2026-08-05T00:00:00.000Z',

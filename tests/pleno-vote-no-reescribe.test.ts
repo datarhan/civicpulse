@@ -12,7 +12,6 @@ import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
 import {
-  correctVoteBreakdown,
   procedenciaDeUnDocumento,
   retractVoteBreakdown,
   retractVoteDueBy,
@@ -20,7 +19,7 @@ import {
   type PlenoVote,
   type PlenoVotesSnapshot,
 } from '../src/scraper/pleno-votes'
-import { makeSnapshot, makeVote, rx4hb4Item11 } from './helpers/pleno-votes-snapshot'
+import { makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 
 const ACTA = 'https://www.ribarroja.es/actas/pleno.pdf'
@@ -214,25 +213,9 @@ describe('la vía que indica es la que hay', () => {
     expect(orden('retract-pleno-vote.ts', ['fixa-06', ...firma]).status).not.toBe(0)
   })
 
-  const corregida = () => {
-    const base = rx4hb4Item11()
-    const fuente = { ...base.provenance!.breakdown!, kind: 'acta' as const, url: ACTA }
-    const votes = [{ bloc: 'PSOE' as const, direction: 'a_favor' as const, seats: 11 }]
-    return correctVoteBreakdown(
-      makeSnapshot([base]),
-      base.id,
-      { votes, breakdownSource: fuente },
-      FIRMA,
-    )
-  }
-  it.each([
-    ['corregida', corregida],
-    [
-      'con el plazo retirado',
-      () => retractVoteDueBy(makeSnapshot([sinEscanos(conPlazo)]), 'fixa-06', FIRMA),
-    ],
-  ])('una votación %s no la admite, y lo dice', (_que, hacer) => {
-    const snap = validateSnapshot(hacer())
+  it('una votación con el plazo retirado no la admite, y lo dice', () => {
+    const con = makeSnapshot([sinEscanos(conPlazo)])
+    const snap = validateSnapshot(retractVoteDueBy(con, 'fixa-06', FIRMA))
     const r = lanza(snap, { ...snap.items[0], outcome: 'rechazado' })
     rechaza(r, 'tampoco sirve retirarla')
     expect(r.stderr).not.toContain('--unretract')
