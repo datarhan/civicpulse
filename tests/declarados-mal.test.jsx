@@ -385,6 +385,106 @@ describe('en la ficha del servicio', () => {
     expect(notas()[0].textContent.endsWith(fin)).toBe(true)
   })
 
+  describe('sin coste unitario, que es como están los parques', () => {
+    const COMP = JSON.parse(readFileSync('public/data/competencias.json', 'utf8'))
+    const FUENTE_Y_REPLICA = 'Fuente y réplica'
+    /** El panel con ese servicio sin cociente, lo traiga o no la entrega de hoy. */
+    const sinCociente = (id, items) => ({
+      ...IND,
+      indicadores: IND.indicadores.map((i) =>
+        i.id === id
+          ? {
+              ...i,
+              valor: null,
+              pares: null,
+              denominador: { ...i.denominador, valor: null, motivo: 'cero-sin-declarar' },
+            }
+          : i,
+      ),
+      resultados: { items, ausencias: [] },
+    })
+    const abre = async (id, items, panel = sinCociente(id, items)) => {
+      const { container, pedidas } = ficha(id, items, {
+        '/data/indicadores.json': panel,
+        '/data/competencias.json': COMP,
+        '/data/promises.json': { frozenUntil: null, items: [] },
+      })
+      await waitFor(() => expect(container.querySelector('h1')).not.toBeNull())
+      const pedido = () => pedidas.mock.calls.map(([u]) => String(u))
+      await waitFor(() => {
+        for (const r of ['/data/competencias.json', '/data/promises.json', '/data/officials.json'])
+          expect(pedido()).toContain(r)
+      })
+      await new Promise((r) => setTimeout(r, 20))
+      return container
+    }
+    const tarjeta = (c, titulo) =>
+      [...c.querySelectorAll('[data-tarjeta]')].find(
+        (x) => x.querySelector('h2')?.textContent === titulo,
+      )
+    const nombreDe = (id) => COMP.asignaciones.find((a) => a.clave === id).nombre
+    const conFuente = resultadosDe(ZONAS).map((r) => ({
+      ...r,
+      fuente: { ...r.fuente, atribucion: 'Atribución de prueba' },
+    }))
+
+    it('la lista de sitios no se queda sin fuente ni sin a dónde contestar', async () => {
+      const c = await abre(ZONAS, conFuente)
+      expect(c.textContent).toContain('Sin cociente posible.')
+      expect(bloque(c).querySelectorAll('li').length).toBeGreaterThan(0)
+      const t = tarjeta(c, FUENTE_Y_REPLICA)
+      expect(t, FUENTE_Y_REPLICA).toBeTruthy()
+      const [r] = conFuente
+      expect(t.textContent).toContain(r.etiqueta)
+      expect(t.textContent).toContain('Atribución de prueba')
+      expect(t.querySelector(`a[href="${FUENTE.url}"]`)?.textContent).toBe('EIEL (prueba) ↗')
+      expect(t.querySelector('a[href^="/aviso-legal"]')?.textContent).toBe('cómo responder')
+      // El coste declarado se sigue diciendo, y su documento también está.
+      const { citas } = IND.indicadores.find((i) => i.id === ZONAS)
+      expect(t.querySelector(`a[href="${citas[0].url}"]`)).not.toBeNull()
+      // Con el diseño de las dos columnas, que es quien las apila en el móvil.
+      expect(t.closest('.cp-ficha-rail')?.parentElement.className).toBe('cp-ficha-cols')
+    })
+
+    it('no nombra a nadie: la salvedad de la tarjeta habla de un precio, y no lo hay', async () => {
+      const c = await abre(ZONAS, conFuente)
+      expect(c.textContent).not.toContain(nombreDe(ZONAS))
+      expect(c.querySelector('a[href^="/cargos/"]')).toBeNull()
+      expect(tarjeta(c, CATALOGUE.es['eficiencia.competencia.quien'])).toBeUndefined()
+    })
+
+    it('vale para cualquier resultado, no sólo los de la encuesta', async () => {
+      const { declara: _d, ...otro } = conFuente[0]
+      const c = await abre(ZONAS, [otro])
+      expect(bloque(c)).toBeNull()
+      expect(tarjeta(c, FUENTE_Y_REPLICA)).toBeTruthy()
+    })
+
+    it('sin ningún resultado la ficha sigue como estaba', async () => {
+      const c = await abre(ZONAS, [])
+      expect(c.querySelector('[data-tarjeta]')).toBeNull()
+      expect(c.querySelector('.cp-ficha-cols')).toBeNull()
+    })
+
+    it('con coste unitario no cambia nada: fuente del coste, réplica y quién responde', async () => {
+      // Una entrega puede dejar sin cociente a cualquiera de los dos.
+      const id = [ZONAS, DEPORTES].find((s) =>
+        IND.indicadores.some((i) => i.id === s && i.valor !== null),
+      )
+      expect(id, 'ninguno de los dos servicios tiene cociente').toBeTruthy()
+      const c = await abre(id, resultadosDe(id), {
+        ...IND,
+        resultados: { items: resultadosDe(id), ausencias: [] },
+      })
+      expect(
+        [...c.querySelectorAll('[data-tarjeta]')].map((x) => x.querySelector('h2').textContent),
+      ).toEqual(expect.arrayContaining([FUENTE_Y_REPLICA, 'Quién responde de esta área']))
+      // La fuente del resultado la dice su propio bloque; aquí sólo va la del coste.
+      expect(tarjeta(c, FUENTE_Y_REPLICA).querySelector(`a[href="${FUENTE.url}"]`)).toBeNull()
+      expect(c.textContent).toContain(nombreDe(id))
+    })
+  })
+
   it('sin resultado de la encuesta, la ficha está entera y no pide eiel.json', async () => {
     const { container, pedidas } = ficha(ZONAS, [])
     await waitFor(() => expect(container.querySelector('h1')).not.toBeNull())
