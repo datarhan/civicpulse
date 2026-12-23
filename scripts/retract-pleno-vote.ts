@@ -9,7 +9,9 @@
  *   npm run retract-vote -- <voteId> --reason "<≥20 chars>" --editor "<name>"
  *       Withdraw the WHOLE vote. It leaves items[] (so it stops counting on
  *       /plenos, /departamentos and in the «plazos vencidos» flag) and its full
- *       content is tombstoned into retractions[].
+ *       content is tombstoned into retractions[]. A tally or deadline already
+ *       withdrawn stays withdrawn: the vote comes back with those stamps, and
+ *       only then can that partial retraction be lifted.
  *
  *   npm run retract-vote -- <voteId> --breakdown --reason "…" --editor "…"
  *       Withdraw ONLY the per-bloc tally. Item number, title, outcome, plazo
@@ -54,6 +56,7 @@ import {
   type VoteRetractionScope,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { corporacionPublicada } from './lib/corporacion'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 
@@ -133,10 +136,11 @@ function main() {
 
   if (!existsSync(DATA_PATH)) bail(`${DATA_PATH} not found`)
 
+  const escanosEn = corporacionPublicada()
   let snap: PlenoVotesSnapshot
   try {
     // Never write on top of a broken snapshot.
-    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
+    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
   } catch (err) {
     bail(`existing snapshot fails validation: ${(err as Error).message}`)
   }
@@ -148,7 +152,7 @@ function main() {
   let verb: string
   try {
     if (unretract) {
-      next = revokeRetraction(snap, voteId, scope, sig)
+      next = revokeRetraction(snap, voteId, scope, sig, escanosEn)
       verb = `revoked ${scope} retraction of`
     } else if (scope === 'breakdown') {
       if (findLiveRetraction(snap, voteId, 'breakdown')) {
@@ -178,7 +182,7 @@ function main() {
   // enforced, and a single broken record must refuse the write.
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
+    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() }, escanosEn)
   } catch (err) {
     bail(`refusing to write — snapshot would be invalid: ${(err as Error).message}`, 1)
   }

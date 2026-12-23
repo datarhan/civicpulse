@@ -178,10 +178,19 @@ describe('la cuenta de aprobadas dice cuántas votaciones se han corregido', () 
   it('el desglose corregido también cuenta, y la marca coincide con el resumen', async () => {
     const container = monta('/plenos/fixa', '/plenos/:id', PlenoDetalle, conDesglose(corregida()))
     await espera(container)
-    expect(texto(enlace(container))).toBe('Incluye 2 votaciones corregidas ↓')
+    expect(texto(enlace(container))).toBe('2 de estas votaciones están corregidas ↓')
     expect(enlace(container).getAttribute('href')).toBe('#pestana-votos')
     const marcas = [...container.querySelectorAll('.cp-plenos-votos-desenlace')]
     expect(marcas.filter((m) => m.textContent.includes('votación corregida'))).toHaveLength(2)
+  })
+
+  it('con una sola, en singular, y en los dos idiomas', async () => {
+    const container = monta('/plenos/fixa', '/plenos/:id', PlenoDetalle, corregida())
+    await espera(container)
+    expect(texto(enlace(container))).toBe('1 de estas votaciones está corregida ↓')
+    const ca = CATALOGUE.ca
+    expect(ca['plenoDetail.line.corregidas.uno']).toBe('{n} d’estes votacions està corregida')
+    expect(ca['plenoDetail.line.corregidas.varios']).toBe('{n} d’estes votacions estan corregides')
   })
 
   it('un desglose corregido y después retirado se dice sólo retirado', async () => {

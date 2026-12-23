@@ -17,7 +17,7 @@ import {
   validateSnapshot,
   type PlenoVotesSnapshot,
 } from '../src/scraper/pleno-votes'
-import { makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
+import { FICHEROS_DE_CORPORACION, makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 
 const ID = 'fixa-01'
@@ -49,6 +49,8 @@ function escribe(snap: PlenoVotesSnapshot, actas: { plenoId: string; url: string
 beforeEach(() => {
   d = mkdtempSync(join(tmpdir(), 'corregir-resultado-'))
   mkdirSync(join(d, 'public/data'), { recursive: true })
+  for (const [f, v] of Object.entries(FICHEROS_DE_CORPORACION))
+    writeFileSync(join(d, 'public/data', f), JSON.stringify(v))
 })
 afterEach(() => rmSync(d, { recursive: true, force: true }))
 

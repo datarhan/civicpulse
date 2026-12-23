@@ -21,6 +21,7 @@
  */
 
 import { CAMPOS_PROHIBIDOS } from './competencias'
+import type { BlocSeats } from './corporation-seats'
 import { esDocumentoDeSesionRegmeet } from './regmeet-documentos'
 
 /**
@@ -892,8 +893,8 @@ const ID_RE = /^[a-z0-9]+-\d{2,}$/
 
 export class PlenoVoteValidationError extends Error {}
 
-function must(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new PlenoVoteValidationError(msg)
+function must(cond: unknown, msg: string | null): asserts cond {
+  if (!cond) throw new PlenoVoteValidationError(msg ?? '')
 }
 
 /** True when `url` points at an artefact this site publishes itself, so a
@@ -1054,6 +1055,12 @@ export function validateVote(v: unknown, idx = -1): PlenoVote {
   must(
     Number.isInteger(o.itemNumber) && (o.itemNumber as number) > 0,
     `itemNumber must be positive int${ctx}`,
+  )
+  // El id dice de qué punto de qué sesión es: por él casan los libros y los enlaces.
+  const suId = `${o.plenoId}-${String(o.itemNumber).padStart(2, '0')}`
+  must(
+    o.id === suId,
+    `id "${o.id}" no es el del punto ${String(o.itemNumber)} de ${o.plenoId}: "${suId}"${ctx}`,
   )
   must(typeof o.title === 'string' && o.title.trim().length >= 20, `title must be ≥20 chars${ctx}`)
   must(
@@ -1406,22 +1413,48 @@ export function sameTally(a: readonly VoteByBloc[], b: readonly VoteByBloc[]): b
   return xs.length === ys.length && xs.every((x, i) => x === ys[i])
 }
 
-/**
- * ¿Desmiente el reparto ese resultado? Sólo un «aprobado» con menos escaños a favor
- * que en contra, y sólo si todos los grupos los dicen. Lo que depende de saber más
- * no se juzga: mayorías cualificadas, empates, abstenciones, ni un punto rechazado
- * con más votos a favor.
- */
-export function contradiceElReparto(outcome: string, votes: readonly VoteByBloc[]): boolean {
-  if (outcome !== 'aprobado' || votes.some((v) => v.seats === undefined)) return false
-  const suma = (d: VoteDirection) =>
-    votes.filter((v) => v.direction === d).reduce((n, v) => n + (v.seats ?? 0), 0)
-  return suma('a_favor') < suma('en_contra')
+/** Los escaños de cada grupo en una fecha, o `null` si no se saben. */
+export type EscanosEn = (fecha: string) => readonly BlocSeats[] | null
+
+const SIN_CORPORACION: EscanosEn = () => null
+
+/** Lo que suma un reparto que desmiente el resultado, en escaños. */
+export interface Desmentido {
+  aFavor: number
+  enContra: number
+  /** Los de la corporación que el reparto no recoge. */
+  sinListar: number
 }
 
-/** Lo que se le dice a quien escribe un resultado que el reparto desmiente. */
-const DESMENTIDO = (id: string) =>
-  `el resultado de "${id}" es «aprobado» y su reparto tiene menos votos a favor que en contra`
+/**
+ * ¿Desmiente el reparto ese resultado? Sólo un «aprobado» con tantos votos en contra
+ * que ni con los escaños que el reparto no recoge, todos a favor, se igualarían.
+ * Lo que depende de saber más no se juzga, y es `null`: un grupo sin escaños dichos,
+ * una corporación que no conocemos, mayorías cualificadas, empates, ni un punto
+ * rechazado con más votos a favor.
+ */
+export function contradiceElReparto(
+  outcome: string,
+  votes: readonly VoteByBloc[],
+  corporacion: readonly BlocSeats[] | null,
+): Desmentido | null {
+  if (outcome !== 'aprobado' || !corporacion?.length) return null
+  if (votes.some((v) => v.seats === undefined)) return null
+  const suma = (filas: readonly { seats?: number }[]) =>
+    filas.reduce((n, v) => n + (v.seats ?? 0), 0)
+  const aFavor = suma(votes.filter((v) => v.direction === 'a_favor'))
+  const enContra = suma(votes.filter((v) => v.direction === 'en_contra'))
+  const sinListar = Math.max(0, suma(corporacion) - suma(votes))
+  return enContra > aFavor + sinListar ? { aFavor, enContra, sinListar } : null
+}
+
+/** Las cuentas, para quien escribe un resultado que el reparto desmiente. */
+export const cuentasDe = ({ aFavor, enContra, sinListar }: Desmentido) =>
+  `menos votos a favor que en contra: ${aFavor} a favor, ${enContra} en contra y ` +
+  `${sinListar} de la corporación sin recoger`
+
+const DESMENTIDO = (id: string, d: Desmentido) =>
+  `el resultado de "${id}" es «aprobado» y su reparto tiene ${cuentasDe(d)}`
 
 const CAMPOS_DE_FUENTE: ReadonlySet<string> = new Set([
   'kind',
@@ -1700,7 +1733,7 @@ function syntheticTupleCarrier(votes: unknown[], voteId: string) {
     id: voteId,
     plenoId: voteId.split('-')[0],
     plenoDate: '1970-01-01',
-    itemNumber: 1,
+    itemNumber: Number(voteId.split('-')[1]),
     title: 'desglose retirado — portador sintético de validación',
     outcome: 'aprobado' as const,
     votes,
@@ -1728,6 +1761,9 @@ function exigirQueVuelvaIgual(
   const resultadoLibre = deResultado.some((c) => c.outcome !== undefined)
   const desgloseLibre = item.votesRetracted != null || despues.some((c) => !('scope' in c))
   const distintos = [
+    item.plenoId !== original.plenoId && 'la sesión',
+    item.itemNumber !== original.itemNumber && 'el punto',
+    item.plenoDate !== original.plenoDate && 'la fecha de la sesión',
     !resultadoLibre && item.outcome !== original.outcome && 'el resultado',
     !resultadoLibre &&
       cita(item.provenance?.outcome) !== cita(original.provenance?.outcome) &&
@@ -1749,7 +1785,14 @@ function exigirQueVuelvaIgual(
   )
 }
 
-export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
+/**
+ * `escanosEn` dice la corporación de cada sesión. Las órdenes que escriben la pasan
+ * (`scripts/lib/corporacion.ts`); sin ella no se juzga el reparto contra el resultado.
+ */
+export function validateSnapshot(
+  raw: unknown,
+  escanosEn: EscanosEn = SIN_CORPORACION,
+): PlenoVotesSnapshot {
   must(typeof raw === 'object' && raw !== null, 'snapshot must be an object')
   const o = raw as Record<string, unknown>
   must(typeof o.generatedAt === 'string', 'generatedAt required')
@@ -1781,10 +1824,8 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
     )
     // Aquí y no en cada orden: así lo sostienen todas, y también la vuelta de una
     // votación retirada.
-    must(
-      !contradiceElReparto(v.outcome, v.votes),
-      `${DESMENTIDO(v.id)}. Uno de los dos está mal (items[${i}])`,
-    )
+    const desmiente = contradiceElReparto(v.outcome, v.votes, escanosEn(v.plenoDate))
+    must(desmiente == null, desmiente && `${DESMENTIDO(v.id, desmiente)} (items[${i}])`)
     return v
   })
 
@@ -1798,6 +1839,14 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
   })
 
   const byId = new Map(items.map((it) => [it.id, it]))
+  // Una retirada entera explica la ausencia también después de levantada: levantarla
+  // no republica nada, y lo que se publique luego tiene que casar con lo corregido y
+  // con las retiradas parciales, que siguen en vigor mientras tanto.
+  const retiradasEnteras = new Map(
+    retractions.filter((r) => r.scope === 'record').map((r) => [r.voteId, r]),
+  )
+  const esSuSello = (sello: VoteBreakdownRetractionStamp | undefined, r: VoteRetraction) =>
+    sello?.reason === r.reason && sello.editor === r.editor && sello.retractedAt === r.retractedAt
   for (const r of retractions) {
     if (!isLiveRetraction(r)) continue
     if (r.scope === 'record') {
@@ -1814,6 +1863,7 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
       )
     } else if (r.scope === 'plazo') {
       const item = byId.get(r.voteId)
+      if (item == null && retiradasEnteras.has(r.voteId)) continue
       must(
         item != null,
         `plazo retraction ${r.voteId} has no vote in items[] — withdrawing a ` +
@@ -1825,8 +1875,13 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
           `Republishing it needs an explicit signed revocation: npm run retract-vote -- ` +
           `${r.voteId} --plazo --unretract --reason "…" --editor "…"`,
       )
+      must(
+        esSuSello(item.dueByRetracted, r),
+        `el sello dueByRetracted de ${r.voteId} no dice lo que su retirada en retractions[]`,
+      )
     } else {
       const item = byId.get(r.voteId)
+      if (item == null && retiradasEnteras.has(r.voteId)) continue
       must(
         item != null,
         `breakdown retraction ${r.voteId} has no vote in items[] — withdrawing a ` +
@@ -1835,6 +1890,10 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
       must(
         item.votes.length === 0 && item.votesRetracted != null,
         `vote ${r.voteId} has a live breakdown retraction but publishes a tally again`,
+      )
+      must(
+        esSuSello(item.votesRetracted, r),
+        `el sello votesRetracted de ${r.voteId} no dice lo que su retirada en retractions[]`,
       )
     }
   }
@@ -1876,11 +1935,6 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
     )
     latestById.set(c.voteId, c)
   }
-  // Una retirada entera explica la ausencia también después de levantada: levantarla
-  // no republica nada, y lo que se publique luego tiene que casar con lo corregido.
-  const retiradasEnteras = new Map(
-    retractions.filter((r) => r.scope === 'record').map((r) => [r.voteId, r]),
-  )
   for (const [id, { correctedAt }] of latestById) {
     const item = byId.get(id)
     if (item == null) {
@@ -2006,8 +2060,8 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
 
 export class PlenoVoteRetractionError extends Error {}
 
-function refuse(cond: unknown, msg: string): asserts cond {
-  if (!cond) throw new PlenoVoteRetractionError(msg)
+function refuse(cond: unknown, msg: string | null): asserts cond {
+  if (!cond) throw new PlenoVoteRetractionError(msg ?? '')
 }
 
 export interface RetractionSignature {
@@ -2176,6 +2230,10 @@ export function retractVoteDueBy(
   }
 }
 
+/** Lo que desmentiría al resultado si el desglose retirado en `r` volviera. */
+const elQueVolveria = (fila: PlenoVote, r: VoteRetraction, escanosEn: EscanosEn) =>
+  contradiceElReparto(fila.outcome, r.originalVotes ?? [], escanosEn(fila.plenoDate))
+
 /**
  * Lift a retraction so a corrected record can be published again.
  *
@@ -2190,10 +2248,20 @@ export function revokeRetraction(
   voteId: string,
   scope: VoteRetractionScope,
   sig: RetractionSignature,
+  escanosEn: EscanosEn = SIN_CORPORACION,
 ): PlenoVotesSnapshot {
   checkSignature(sig)
   const live = findLiveRetraction(snap, voteId, scope)
   refuse(live != null, `no live ${scope} retraction for "${voteId}"`)
+  // Sin fila no hay adónde devolverlo: la entrada quedaría levantada, y la fila
+  // volvería con un sello sin retirada que lo respalde.
+  const publicada = snap.items.find((v) => v.id === voteId)
+  refuse(
+    scope === 'record' || publicada != null,
+    `la votación "${voteId}" está retirada entera: su ${scope === 'plazo' ? 'plazo' : 'desglose'} ` +
+      `sólo se devuelve con la votación publicada. Levanta antes la retirada entera con ` +
+      `retract-vote --unretract y publica la fila de retractions[].original`,
+  )
   // Restoring a tally re-asserts «this is how each group voted», so it has to
   // come back with the citation it was withdrawn with. The three entries
   // written before 2026-08-05 have none — they were retracted precisely
@@ -2222,14 +2290,16 @@ export function revokeRetraction(
         `nothing. It stays withdrawn: no command publishes it.`,
     )
   }
-  const publicada = snap.items.find((v) => v.id === voteId)
-  refuse(
-    scope !== 'breakdown' ||
-      publicada == null ||
-      !contradiceElReparto(publicada.outcome, live.originalVotes ?? []),
-    `con el desglose de vuelta, ${DESMENTIDO(voteId)}. Si lo que está mal es el resultado, corrígelo ` +
-      `antes con npm run corregir-resultado; si es el desglose, se queda retirado`,
-  )
+  if (scope === 'breakdown' && publicada) {
+    const desmiente = elQueVolveria(publicada, live, escanosEn)
+    refuse(
+      desmiente == null,
+      desmiente &&
+        `con el desglose de vuelta, ${DESMENTIDO(voteId, desmiente)}. Si lo que está mal es el ` +
+          `resultado, corrígelo antes con npm run corregir-resultado; si es el desglose, se queda ` +
+          `retirado`,
+    )
+  }
   return {
     ...snap,
     items:
@@ -2327,15 +2397,27 @@ export function correctVoteBreakdown(
   voteId: string,
   input: { votes: VoteByBloc[]; breakdownSource: VoteSourceRef },
   sig: RetractionSignature,
+  escanosEn: EscanosEn = SIN_CORPORACION,
 ): PlenoVotesSnapshot {
   checkSignature(sig)
   const target = snap.items.find((v) => v.id === voteId)
   refuse(target != null, `el voto "${voteId}" no está publicado en items[] — nada que corregir`)
-  refuse(
-    findLiveRetraction(snap, voteId, 'breakdown') == null,
-    `el desglose de "${voteId}" está retirado — devuélvelo antes con retract-vote ` +
-      `--unretract --breakdown, y corrígelo después`,
-  )
+  const retirado = findLiveRetraction(snap, voteId, 'breakdown')
+  if (retirado != null) {
+    // El consejo tiene que servir: `revokeRetraction` no devuelve un desglose sin
+    // fuente, ni uno que desmienta el resultado publicado.
+    const noVuelve = elQueVolveria(target, retirado, escanosEn)
+    throw new PlenoVoteRetractionError(
+      `el desglose de "${voteId}" está retirado` +
+        (retirado.originalBreakdownSource == null
+          ? `, y se archivó sin fuente, así que ninguna orden lo devuelve ni lo corrige: se queda retirado`
+          : noVuelve != null
+            ? `, y no se puede devolver para corregirlo: con él, ${DESMENTIDO(voteId, noVuelve)}. Si lo ` +
+              `que está mal es el resultado, corrígelo con npm run corregir-resultado, y entonces ` +
+              `devuélvelo; si es el desglose, se queda retirado`
+            : ` — devuélvelo antes con retract-vote --unretract --breakdown, y corrígelo después`),
+    )
+  }
   // Un primer desglose no es una corrección: no hay nada que archivar en
   // `originalVotes`, y el libro diría que se corrigió lo que nunca se publicó.
   // `validateSnapshot` no deja publicar `votes: []` sin su retirada, pero esta
@@ -2364,10 +2446,12 @@ export function correctVoteBreakdown(
     !sameTally(input.votes, target.votes),
     `el desglose no cambia: "${voteId}" ya publica exactamente esas tuplas`,
   )
+  const desmiente = contradiceElReparto(target.outcome, input.votes, escanosEn(target.plenoDate))
   refuse(
-    !contradiceElReparto(target.outcome, input.votes),
-    `con ese desglose, ${DESMENTIDO(voteId)}. Si el desglose es el que dice el acta, corrige antes ` +
-      `el resultado con npm run corregir-resultado`,
+    desmiente == null,
+    desmiente &&
+      `con ese desglose, ${DESMENTIDO(voteId, desmiente)}. Si el desglose es el que dice el acta, ` +
+        `corrige antes el resultado con npm run corregir-resultado`,
   )
   const correction: VoteBreakdownCorrection = {
     voteId,
@@ -2410,6 +2494,7 @@ export function correctVoteOutcome(
   voteId: string,
   input: { outcome?: VoteOutcome; title?: string; source: VoteSourceRef },
   sig: RetractionSignature,
+  escanosEn: EscanosEn = SIN_CORPORACION,
 ): PlenoVotesSnapshot {
   checkSignature(sig)
   const { outcome, source } = input
@@ -2438,10 +2523,14 @@ export function correctVoteOutcome(
     `la fuente dice ser "${source.kind}" pero su url (${source.url}) es ` +
       `${deLaUrl == null ? 'de un sitio que no se reconoce' : `"${deLaUrl}"`}`,
   )
+  const desmiente = outcome
+    ? contradiceElReparto(outcome, target.votes, escanosEn(target.plenoDate))
+    : null
   refuse(
-    outcome === undefined || !contradiceElReparto(outcome, target.votes),
-    `el reparto publicado de "${voteId}" tiene menos votos a favor que en contra: si está mal, ` +
-      `corrígelo antes con npm run corregir-voto`,
+    desmiente == null,
+    desmiente &&
+      `el reparto publicado de "${voteId}" tiene ${cuentasDe(desmiente)}. Si está mal, corrígelo ` +
+        `antes con npm run corregir-voto`,
   )
   const correction: VoteOutcomeCorrection = {
     scope: 'resultado',

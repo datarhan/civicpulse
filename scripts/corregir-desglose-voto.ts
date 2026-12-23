@@ -57,6 +57,7 @@ import {
   type VoteSourceRef,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { corporacionPublicada } from './lib/corporacion'
 import {
   esDocumentoDeSesionRegmeet,
   porQueNoEsSuActa,
@@ -215,10 +216,11 @@ function main() {
   }
 
   if (!existsSync(DATA_PATH)) bail(`${DATA_PATH} no existe`)
+  const escanosEn = corporacionPublicada()
   let snap: PlenoVotesSnapshot
   try {
     // Nunca se escribe encima de una instantánea rota.
-    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
+    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
   } catch (err) {
     bail(`la instantánea actual no valida: ${(err as Error).message}`)
   }
@@ -235,6 +237,7 @@ function main() {
       voteId,
       { votes, breakdownSource },
       { reason, editor, at: new Date().toISOString() },
+      escanosEn,
     )
   } catch (err) {
     bail((err as Error).message)
@@ -244,7 +247,7 @@ function main() {
   // correcciones y la pareja desglose/fuente.
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
+    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() }, escanosEn)
   } catch (err) {
     bail(`no se escribe — la instantánea quedaría inválida: ${(err as Error).message}`, 1)
   }

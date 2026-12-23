@@ -12,12 +12,14 @@ import {
   CAMPOS_ACTUALIZABLES,
   cambiosEntreFilas,
   contradiceElReparto,
+  cuentasDe,
   OFFICIAL_OUTCOME_KINDS,
   retractVoteRecord,
   revokeRetraction,
   validateSnapshot,
   voteSourceDerivedFrom,
   voteSourceKindForUrl,
+  type EscanosEn,
   type PlenoVote,
   type PlenoVotesSnapshot,
   type VoteSourceKind,
@@ -108,17 +110,20 @@ export function viaConRastro(
   snap: PlenoVotesSnapshot,
   entrante: PlenoVote,
   rechazados: readonly Cambio[],
+  escanosEn: EscanosEn,
 ): string {
   const { id } = entrante
   const firma = '--reason "…" --editor "…"'
   const cambia = (campo: string) => rechazados.some((c) => c.campo === campo)
   const publicada = snap.items.find((v) => v.id === id)!
   // `corregir-resultado` no admite un «aprobado» que el reparto publicado desmiente.
-  const antesElReparto =
-    cambia('outcome') && contradiceElReparto(entrante.outcome, publicada.votes)
-      ? `El reparto publicado tiene menos votos a favor que en contra: si «${entrante.outcome}» es ` +
-        `lo que dice el acta, corrige antes el reparto con npm run corregir-voto.\n`
-      : ''
+  const desmiente = cambia('outcome')
+    ? contradiceElReparto(entrante.outcome, publicada.votes, escanosEn(publicada.plenoDate))
+    : null
+  const antesElReparto = desmiente
+    ? `El reparto publicado tiene ${cuentasDe(desmiente)}: si «${entrante.outcome}» es lo que dice ` +
+      `el acta, corrige antes el reparto con npm run corregir-voto.\n`
+    : ''
   const opciones = [
     cambia('outcome') ? ` --resultado ${entrante.outcome}` : '',
     cambia('title') ? ' --titulo "…"' : '',
@@ -147,9 +152,9 @@ export function viaConRastro(
       editor: 'ensayo',
       at: new Date().toISOString(),
     }
-    const retirada = validateSnapshot(retractVoteRecord(snap, id, sig))
-    const levantada = validateSnapshot(revokeRetraction(retirada, id, 'record', sig))
-    validateSnapshot({ ...levantada, items: [...levantada.items, candidata] })
+    const retirada = validateSnapshot(retractVoteRecord(snap, id, sig), escanosEn)
+    const levantada = validateSnapshot(revokeRetraction(retirada, id, 'record', sig), escanosEn)
+    validateSnapshot({ ...levantada, items: [...levantada.items, candidata] }, escanosEn)
   } catch (err) {
     return `${sola}Con esta votación tampoco sirve retirarla y volver a publicarla: ${(err as Error).message}\n${plazo}`
   }

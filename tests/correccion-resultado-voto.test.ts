@@ -22,11 +22,15 @@ import {
   retractVoteRecord,
   revokeRetraction,
   validateSnapshot,
+  type EscanosEn,
   type PlenoVotesSnapshot,
+  type SpeakerGroup,
   type VoteByBloc,
+  type VoteDirection,
+  type VoteOutcome,
   type VoteSourceRef,
 } from '../src/scraper/pleno-votes'
-import { makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
+import { CORPORACION, makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
 
 const ID = 'fixa-01'
 const PUBLICADOR = 'Ayuntamiento de Riba-roja de Túria'
@@ -180,14 +184,93 @@ describe('correctVoteOutcome', () => {
       { bloc: 'PP', direction: 'a_favor', seats: 7 },
     ]
     const s = makeSnapshot([makeVote(ID, { votes, outcome: 'rechazado' })])
-    expect(() => corrige(s, { outcome: 'aprobado' })).toThrow(/corregir-voto/)
-    expect(contradiceElReparto('aprobado', votes)).toBe(true)
-    // Lo que depende de saber más no se juzga: empates, grupos sin escaños, rechazos.
-    expect(contradiceElReparto('aprobado', PAREJO)).toBe(false)
-    expect(contradiceElReparto('aprobado', [{ ...votes[0], seats: undefined }, votes[1]])).toBe(
-      false,
+    const con = (escanosEn?: EscanosEn) =>
+      correctVoteOutcome(s, ID, { outcome: 'aprobado', source: ACTA }, firma(), escanosEn)
+    expect(() => con(() => CORPORACION)).toThrow(
+      /7 a favor, 11 en contra y 3 de la corporación sin recoger.*corregir-voto/,
     )
-    expect(contradiceElReparto('rechazado', [{ ...votes[1], seats: 11 }])).toBe(false)
+    // Sin saber quién se sentaba ese día, no se juzga.
+    expect(() => con()).not.toThrow()
+  })
+
+  const v = (bloc: SpeakerGroup, direction: VoteDirection, seats?: number): VoteByBloc => ({
+    bloc,
+    direction,
+    ...(seats === undefined ? {} : { seats }),
+  })
+  it.each<[string, string, VoteByBloc[], object | null]>([
+    [
+      '11 en contra y 7 a favor, con 3 sin recoger',
+      'aprobado',
+      [v('PSOE', 'en_contra', 11), v('PP', 'a_favor', 7)],
+      { aFavor: 7, enContra: 11, sinListar: 3 },
+    ],
+    ['sólo quien votó en contra', 'aprobado', [v('VOX', 'en_contra', 1)], null],
+    [
+      'justo lo que falta para igualar',
+      'aprobado',
+      [v('PP', 'en_contra', 7), v('PSOE', 'abstencion', 7)],
+      null,
+    ],
+    [
+      'uno menos de lo que haría falta',
+      'aprobado',
+      [v('PP', 'en_contra', 7), v('PSOE', 'abstencion', 8)],
+      { aFavor: 0, enContra: 7, sinListar: 6 },
+    ],
+    [
+      'un grupo sin escaños dichos',
+      'aprobado',
+      [v('PSOE', 'en_contra', 11), v('PP', 'a_favor')],
+      null,
+    ],
+    ['un empate', 'aprobado', PAREJO, null],
+    ['un rechazo con más votos a favor', 'rechazado', [v('PSOE', 'a_favor', 11)], null],
+  ])('el reparto frente al resultado: %s', (_que, resultado, votos, dice) => {
+    expect(contradiceElReparto(resultado, votos, CORPORACION)).toEqual(dice)
+    expect(contradiceElReparto(resultado, votos, null)).toBeNull()
+    expect(contradiceElReparto(resultado, votos, [])).toBeNull()
+  })
+
+  it('el consejo para un desglose retirado es uno que sirve', () => {
+    const contrario = [v('PSOE', 'en_contra', 11), v('PP', 'a_favor', 7)]
+    const retirada = (outcome: VoteOutcome) =>
+      retractVoteBreakdown(
+        makeSnapshot([makeVote(ID, { votes: contrario, outcome })]),
+        ID,
+        firma('01'),
+      )
+    const con = (s: PlenoVotesSnapshot) =>
+      correctVoteBreakdown(
+        s,
+        ID,
+        { votes: PAREJO, breakdownSource: ACTA },
+        firma(),
+        () => CORPORACION,
+      )
+    // Cabe: se devuelve y se corrige.
+    expect(() => con(retirada('rechazado'))).toThrow(
+      /devuélvelo antes con retract-vote --unretract/,
+    )
+    const vuelta = revokeRetraction(
+      retirada('rechazado'),
+      ID,
+      'breakdown',
+      firma(),
+      () => CORPORACION,
+    )
+    expect(() => con(vuelta)).not.toThrow()
+    // No cabe: devolverlo se niega, así que no se aconseja.
+    const noCabe = retirada('aprobado')
+    expect(() => revokeRetraction(noCabe, ID, 'breakdown', firma(), () => CORPORACION)).toThrow(
+      /11 en contra/,
+    )
+    expect(() => con(noCabe)).toThrow(/no se puede devolver.*corregir-resultado.*se queda retirado/)
+    // Sin fuente archivada, tampoco.
+    const sinFuente = structuredClone(retirada('rechazado'))
+    delete sinFuente.retractions[0].originalBreakdownSource
+    expect(() => revokeRetraction(sinFuente, ID, 'breakdown', firma())).toThrow(/stays withdrawn/)
+    expect(() => con(sinFuente)).toThrow(/sin fuente.*se queda retirado/)
   })
 })
 

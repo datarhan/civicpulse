@@ -199,19 +199,23 @@ describe('retractVoteRecord — the whole vote leaves the published surface', ()
     expect(() => retractVoteRecord(corpus(), 'nosuch-99', SIG)).toThrow(PlenoVoteRetractionError)
   })
 
-  it('refuses to publish a record retraction over a live breakdown retraction', () => {
-    // Not a hypothetical: the published qz6weg-14 is breakdown-retracted, and
-    // withdrawing its whole record would orphan that ledger entry. The pure
-    // step is deliberately permissive — it is a weakening — and the validator
-    // the CLI runs before EVERY write is what refuses, so the invalid
-    // combination cannot reach public/data/. Fail-closed, pinned.
+  it('withdraws the whole record over a live breakdown retraction, which stays live', () => {
+    // The published qz6weg-14 is breakdown-retracted. Until 2026-12 the validator
+    // refused this, so a weakening was blocked by an earlier, narrower one.
     const snap = corpus()
     const id = 'fixa-02'
     const withBreakdown = validateSnapshot(retractVoteBreakdown(snap, id, SIG))
     expect(withBreakdown.items.map((v) => v.id)).toContain(id) // ablation
-    expect(() => validateSnapshot(retractVoteRecord(withBreakdown, id, SIG))).toThrow(
-      PlenoVoteValidationError,
-    )
+    const gone = validateSnapshot(retractVoteRecord(withBreakdown, id, SIG))
+    expect(gone.items.map((v) => v.id)).not.toContain(id)
+    expect(findLiveRetraction(gone, id, 'breakdown')).toBeDefined()
+    // Without the whole withdrawal nothing explains the missing row.
+    expect(() =>
+      validateSnapshot({
+        ...gone,
+        retractions: gone.retractions.filter((r) => r.scope !== 'record'),
+      }),
+    ).toThrow(PlenoVoteValidationError)
   })
 })
 
@@ -554,7 +558,11 @@ describe('the published snapshot upholds the retraction invariants', () => {
   it('keeps every live breakdown-scoped item published with zero tuples', () => {
     const snap = published()
     const byId = new Map(snap.items.map((v) => [v.id, v]))
-    const breakdowns = live(snap).filter((r) => r.scope === 'breakdown')
+    // Withdrawn whole as well: then there is no row, and its record entry says why.
+    const whole = new Set(snap.retractions.filter((r) => r.scope === 'record').map((r) => r.voteId))
+    const breakdowns = live(snap).filter(
+      (r) => r.scope === 'breakdown' && (byId.has(r.voteId) || !whole.has(r.voteId)),
+    )
     let inspected = 0
     for (const r of breakdowns) {
       inspected += 1

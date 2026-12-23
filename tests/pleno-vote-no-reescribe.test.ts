@@ -216,12 +216,12 @@ describe('la vía que indica es la que hay', () => {
     expect(orden('retract-pleno-vote.ts', ['fixa-06', ...firma]).status).not.toBe(0)
   })
 
-  it('una votación con el plazo retirado no la admite, y lo dice', () => {
+  it('una votación con el plazo retirado también la admite', () => {
     const con = makeSnapshot([sinEscanos(conPlazo)])
     const snap = validateSnapshot(retractVoteDueBy(con, 'fixa-06', FIRMA))
     const r = lanza(snap, { ...snap.items[0], plenoDate: '2026-03-13' })
-    rechaza(r, 'tampoco sirve retirarla')
-    expect(r.stderr).not.toContain('--unretract')
+    rechaza(r, 'npm run retract-vote -- fixa-06 --unretract')
+    expect(r.stderr).not.toContain('tampoco sirve retirarla')
   })
 })
 

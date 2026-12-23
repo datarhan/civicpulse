@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
+import { corporacionPublicada } from '../scripts/lib/corporacion'
 import {
   correccionesDeResultado,
   validateSnapshot,
@@ -16,7 +17,7 @@ import {
   type PlenoVotesSnapshot,
   type VoteByBloc,
 } from '../src/scraper/pleno-votes'
-import { makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
+import { FICHEROS_DE_CORPORACION, makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 
 const ID = 'fixa-01'
@@ -58,6 +59,7 @@ beforeEach(() => {
   d = mkdtempSync(join(tmpdir(), 'vuelta-votacion-'))
   mkdirSync(join(d, 'public/data'), { recursive: true })
   dato('plenos.json', { items: [{ id: 'fixa', date: '2026-03-12' }] })
+  for (const [f, v] of Object.entries(FICHEROS_DE_CORPORACION)) dato(f, v)
   dato('pleno-actas.json', { items: [{ plenoId: 'fixa', url: ACTA }] })
 })
 afterEach(() => rmSync(d, { recursive: true, force: true }))
@@ -115,6 +117,18 @@ describe('un «aprobado» que el reparto desmiente no entra por ninguna orden', 
     seNiega([/menos votos a favor/], ...publica({ ...voto(), votes: CONTRARIO }))
   })
 
+  it('un reparto que sólo recoge a quien se opuso sí entra', () => {
+    dato('pleno-votes.json', makeSnapshot([makeVote('fixa-02')]))
+    va(...publica({ ...voto(), votes: [{ bloc: 'VOX', direction: 'en_contra', seats: 1 }] }))
+  })
+
+  it('sin los escaños de la corporación no se juzga, y lo avisa', () => {
+    rmSync(join(d, 'public/data/officials.json'))
+    dato('pleno-votes.json', makeSnapshot([makeVote('fixa-02')]))
+    const r = va(...publica({ ...voto(), votes: CONTRARIO }))
+    expect(r.stderr).toMatch(/sin los escaños de cada grupo/)
+  })
+
   it('y la negativa de pleno-vote no propone un resultado que no cabe', () => {
     dato('pleno-votes.json', makeSnapshot([voto({ outcome: 'rechazado', votes: CONTRARIO })]))
     const r = seNiega(
@@ -136,7 +150,7 @@ describe('una votación corregida vuelve como se retiró', () => {
     return fila
   }
 
-  it.each<[string, (f: PlenoVote) => unknown, RegExp[]]>([
+  it.each<[string, (f: PlenoVote) => unknown, RegExp[], 'suelto'?]>([
     ['el resultado', (f) => ({ ...f, outcome: 'rechazado' }), [/resultado/, /corregir-resultado/]],
     [
       'el título',
@@ -164,9 +178,21 @@ describe('una votación corregida vuelve como se retiró', () => {
       }),
       [/fuente del resultado/],
     ],
-  ])('no con %s de otra forma', (_que, cambia, dice) => {
+    [
+      'la sesión, el punto y la fecha',
+      (f) => ({ ...f, plenoId: 'fixb', itemNumber: 3, plenoDate: '2026-04-20' }),
+      [/id "fixa-01" no es el del punto 3 de fixb/],
+      'suelto',
+    ],
+    [
+      'la fecha de la sesión',
+      (f) => ({ ...f, plenoDate: '2026-04-20' }),
+      [/la fecha de la sesión/],
+    ],
+  ])('no con %s de otra forma', (_que, cambia, dice, suelto) => {
     const fila = deVuelta()
-    seNiega([/como se retiró/, ...dice], ...publica(cambia(fila)))
+    // El id que no casa lo para antes `validateVote`, vuelva de una retirada o no.
+    seNiega([...(suelto ? [] : [/como se retiró/]), ...dice], ...publica(cambia(fila)))
   })
 
   it('tal cual sí, y después se corrige dejando constancia', () => {
@@ -207,22 +233,31 @@ describe('corregir-resultado avisa de los hallazgos que habría que releer', () 
     expect(r.stdout).not.toContain('f-otra')
   })
 
-  it('sin poder leerlos, lo dice; no los da por ninguno', () => {
-    dato('pleno-votes.json', makeSnapshot([voto()]))
-    expect(va(...corrigeResultado('--resultado', 'rechazado')).stdout).toMatch(
-      /pleno-findings\.json no se puede leer/,
-    )
-  })
+  it.each([[undefined], [{}], [[]], [{ items: {} }], [null]])(
+    'sin poder leerlos (%j), lo dice; ni los da por ninguno ni revienta',
+    (roto) => {
+      dato('pleno-votes.json', makeSnapshot([voto()]))
+      if (roto !== undefined) dato('pleno-findings.json', roto)
+      const r = va(...corrigeResultado('--resultado', 'rechazado'))
+      expect(r.stdout).toMatch(/No se han podido leer las fichas de pleno-findings\.json/)
+      expect(r.stdout).not.toContain('Ningún hallazgo')
+      expect(r.stderr).toBe('')
+      expect(lee().items[0].outcome).toBe('rechazado')
+    },
+  )
 })
 
 it('los datos publicados pasan la regla del reparto', () => {
   const real = JSON.parse(readFileSync('public/data/pleno-votes.json', 'utf8'))
-  expect(real.items.length).toBeGreaterThan(0)
-  expect(real.items.some((v: PlenoVote) => v.outcome === 'aprobado' && v.votes.length)).toBe(true)
-  expect(() => validateSnapshot(real)).not.toThrow()
-  // Y la regla muerde: una sola fila desmentida lo tumba.
+  const escanosEn = corporacionPublicada()
+  const aprobadas = real.items.filter((v: PlenoVote) => v.outcome === 'aprobado' && v.votes.length)
+  expect(aprobadas.length).toBeGreaterThan(0)
+  // De todas las sesiones publicadas se sabe la corporación: la regla las juzga.
+  for (const v of real.items) expect(escanosEn(v.plenoDate), v.id).not.toBeNull()
+  expect(() => validateSnapshot(real, escanosEn)).not.toThrow()
+  // Y muerde: una sola fila desmentida lo tumba, y sin corporación no se juzga.
   const mala = { ...makeVote('fixa-01'), votes: CONTRARIO }
-  expect(() => validateSnapshot({ ...real, items: [...real.items, mala] })).toThrow(
-    /menos votos a favor/,
-  )
+  const con = { ...real, items: [...real.items, mala] }
+  expect(() => validateSnapshot(con, escanosEn)).toThrow(/menos votos a favor/)
+  expect(() => validateSnapshot(con)).not.toThrow()
 })

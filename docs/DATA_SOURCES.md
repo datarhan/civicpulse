@@ -927,6 +927,10 @@ overwrites it. Change the bot's SQLite instead.
   claim on a published vote — área, cotejo marks, expediente, note
   (`CAMPOS_ACTUALIZABLES`) — and records every field in `updates[]`, a separate
   ledger that no page renders and that is absent while empty.
+  «Aprobado» is refused only when the seats against exceed those for plus every seat
+  of the corporation the tally does not list (`contradiceElReparto`); the seats on the
+  session's date come from `officials.json` (`scripts/lib/corporacion.ts`), and with an
+  unknown corporation or a listed group without seats nothing is judged.
   A breakdown cited to the acta itself carries
   no «sin cotejar» caveat; `breakdownNeedsCaveat` is the one predicate the vote
   card, `/datos` and `check:relations` read for it
@@ -948,6 +952,9 @@ overwrites it. Change the bot's SQLite instead.
   — `pleno-vote` and `promote-vote` both run it, so a withdrawn vote cannot reappear
   without an explicit signed `--unretract`. Read-side twin: `check:relations`
   → `votes-retractions`
+  A vote with a tally or a deadline already withdrawn can still be withdrawn whole: the
+  partial entry stays live, the row comes back with its stamp, and the partial is lifted
+  only while the vote is published.
 - **Surfaces** — `/plenos` — `PlenoVotesBlock` (empty-state honest when no votes registered).
   A withdrawn breakdown renders `VoteBreakdownRetracted` in the tally's place on
   `/plenos/:id` and `/departamentos/:slug`; a withdrawn record simply is not there.

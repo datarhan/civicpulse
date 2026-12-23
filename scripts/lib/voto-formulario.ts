@@ -11,6 +11,7 @@ import {
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
   contradiceElReparto,
+  cuentasDe,
   procedenciaDeUnDocumento,
   type VoteBloc,
   type VoteByBloc,
@@ -193,9 +194,8 @@ function noCuadra(
     if (seats !== undefined && seats > tenia)
       return `${bloc} aparece con ${seats} escaños, y en nuestra lista consta ${tenia}`
   }
-  return contradiceElReparto(resultado, votos)
-    ? 'el resultado dice «aprobado» y hay menos votos a favor que en contra'
-    : null
+  const desmiente = contradiceElReparto(resultado, votos, escanos)
+  return desmiente && `el resultado dice «aprobado» y hay ${cuentasDe(desmiente)}`
 }
 
 /**

@@ -32,12 +32,14 @@ import {
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
   BREAKDOWN_SOURCE_KINDS,
+  type EscanosEn,
   type PlenoVote,
   type PlenoVotesSnapshot,
   type VoteDirection,
   type VoteBloc,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { corporacionPublicada } from './lib/corporacion'
 import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
 import {
   cambiosDeFila,
@@ -49,7 +51,7 @@ import {
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 const PLENOS_PATH = resolve('public/data/plenos.json')
 
-function loadSnapshot(): PlenoVotesSnapshot {
+function loadSnapshot(escanosEn: EscanosEn): PlenoVotesSnapshot {
   if (!existsSync(DATA_PATH)) {
     return {
       generatedAt: new Date().toISOString(),
@@ -69,7 +71,7 @@ function loadSnapshot(): PlenoVotesSnapshot {
       corrections: [],
     }
   }
-  return validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
+  return validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
 }
 
 /**
@@ -139,6 +141,15 @@ function bail(msg: string): never {
   process.exit(1)
 }
 
+/** Un voto mal escrito es un aviso para quien lo teclea, no una traza. */
+function valida(raw: unknown): PlenoVote {
+  try {
+    return validateVote(raw)
+  } catch (err) {
+    return bail(`no se escribe: ${(err as Error).message}`)
+  }
+}
+
 /** La firma de una actualización, mirada antes de leer nada; `null` si no la hay. */
 function leeFirma(reason: string | undefined, editor: string | undefined) {
   if (reason === undefined && editor === undefined) return null
@@ -165,7 +176,7 @@ function main() {
   if (file !== undefined) {
     if (!file || args.length > 0) usage()
     const raw = JSON.parse(readFileSync(resolve(file), 'utf8'))
-    incoming = validateVote(raw)
+    incoming = valida(raw)
   } else if (args.length === 6) {
     const [plenoId, itemStr, outcome, title, sourceUrl, voteSpec] = args
     const item = Number(itemStr)
@@ -197,7 +208,7 @@ function main() {
       )
       process.exit(1)
     }
-    incoming = validateVote({
+    incoming = valida({
       id: `${plenoId}-${String(item).padStart(2, '0')}`,
       plenoId,
       plenoDate: date,
@@ -231,7 +242,8 @@ function main() {
     process.exit(1)
   }
 
-  let snap = loadSnapshot()
+  const escanosEn = corporacionPublicada()
+  let snap = loadSnapshot(escanosEn)
   const existingIdx = snap.items.findIndex((v) => v.id === incoming.id)
   if (existingIdx >= 0) {
     // Sustituir la fila borraba el desglose publicado sin dejar rastro de qué
@@ -271,7 +283,7 @@ function main() {
           `[pleno-vote] ${incoming.id} ya está publicado, y esta orden no cambia sin dejar ` +
             `constancia lo que dice:\n` +
             rechazados.map((c) => `  ${c.texto}\n`).join('') +
-            viaConRastro(snap, incoming, rechazados),
+            viaConRastro(snap, incoming, rechazados, escanosEn),
         )
         process.exit(1)
       }
@@ -324,7 +336,7 @@ function main() {
   snap.generatedAt = new Date().toISOString()
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot(snap)
+    validated = validateSnapshot(snap, escanosEn)
   } catch (err) {
     process.stderr.write(`[pleno-vote] no se escribe: ${(err as Error).message}\n`)
     process.exit(1)

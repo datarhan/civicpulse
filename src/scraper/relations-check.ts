@@ -809,6 +809,11 @@ export function runRelationsChecks(inputs: RelationsCheckInputs): RelationCheckR
       )
       const liveBreakdowns = new Set<string>()
       const livePlazos = new Set<string>()
+      // Una retirada entera, en vigor o levantada, explica que no haya fila; las
+      // parciales siguen en vigor mientras tanto (`validateSnapshot`).
+      const retiradasEnteras = new Set(
+        (votes?.retractions ?? []).filter((r) => r?.scope === 'record').map((r) => r?.voteId),
+      )
       for (const r of votes?.retractions ?? []) {
         checked += 1
         const id = r?.voteId ?? '?'
@@ -822,7 +827,8 @@ export function runRelationsChecks(inputs: RelationsCheckInputs): RelationCheckR
           liveBreakdowns.add(id)
           const item = published.get(id)
           if (!item) {
-            broken.push(`${id} has a breakdown retraction but no vote in items[]`)
+            if (!retiradasEnteras.has(id))
+              broken.push(`${id} has a breakdown retraction but no vote in items[]`)
           } else if ((item.votes?.length ?? 0) > 0 || item.votesRetracted == null) {
             broken.push(`${id} has a live breakdown retraction but publishes a tally again`)
           }
@@ -830,7 +836,8 @@ export function runRelationsChecks(inputs: RelationsCheckInputs): RelationCheckR
           livePlazos.add(id)
           const item = published.get(id)
           if (!item) {
-            broken.push(`${id} has a plazo retraction but no vote in items[]`)
+            if (!retiradasEnteras.has(id))
+              broken.push(`${id} has a plazo retraction but no vote in items[]`)
           } else if (item.dueBy != null || item.dueByRetracted == null) {
             broken.push(`${id} has a live plazo retraction but publishes a deadline again`)
           }

@@ -42,6 +42,7 @@ import {
   type VoteSourceKind,
 } from '../src/scraper/pleno-votes'
 import { porQueNoEsSuActa } from '../src/scraper/regmeet-documentos'
+import { corporacionPublicada } from './lib/corporacion'
 
 const DATOS = resolve('public/data')
 const DATA_PATH = resolve(DATOS, 'pleno-votes.json')
@@ -110,8 +111,9 @@ function hallazgosParaReleer(voto: PlenoVote): string {
   let fichas: { id: string; plenoId?: string }[]
   try {
     fichas = JSON.parse(readFileSync(resolve(DATOS, 'pleno-findings.json'), 'utf8')).items
+    if (!Array.isArray(fichas)) throw new Error('items no es una lista')
   } catch (err) {
-    return `  pleno-findings.json no se puede leer (${(err as Error).message}): busca a mano los hallazgos que citen ${voto.id}\n`
+    return `  No se han podido leer las fichas de pleno-findings.json (${(err as Error).message}): busca a mano los hallazgos que citen ${voto.id}\n`
   }
   // `10yl550-06` también es el principio de la declaración `10yl550-062-acu-…`.
   const suId = new RegExp(`(?<![\\w-])${voto.id}(?![\\w-])`)
@@ -156,10 +158,11 @@ function main() {
   if (kind == null) bail(`--fuente "${fuente}": no se reconoce qué clase de documento es`)
 
   if (!existsSync(DATA_PATH)) bail(`${DATA_PATH} no existe`)
+  const escanosEn = corporacionPublicada()
   let snap: PlenoVotesSnapshot
   try {
     // Nunca se escribe encima de una instantánea rota.
-    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
+    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
   } catch (err) {
     bail(`la instantánea actual no valida: ${(err as Error).message}`)
   }
@@ -186,6 +189,7 @@ function main() {
         },
       },
       { reason, editor, at },
+      escanosEn,
     )
   } catch (err) {
     bail((err as Error).message)
@@ -193,7 +197,7 @@ function main() {
 
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot({ ...next, generatedAt: at })
+    validated = validateSnapshot({ ...next, generatedAt: at }, escanosEn)
   } catch (err) {
     bail(`no se escribe — la instantánea quedaría inválida: ${(err as Error).message}`, 1)
   }
