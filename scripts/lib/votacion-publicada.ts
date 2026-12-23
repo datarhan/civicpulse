@@ -8,6 +8,7 @@
  * PUEDE: un campo que se añada al esquema se rechaza hasta que alguien lo ponga aquí.
  */
 import {
+  contradiceElReparto,
   retractVoteRecord,
   revokeRetraction,
   validateSnapshot,
@@ -66,12 +67,19 @@ export function viaConRastro(
   const { id } = entrante
   const firma = '--reason "…" --editor "…"'
   const cambia = (campo: string) => rechazados.some((c) => c.campo === campo)
+  const publicada = snap.items.find((v) => v.id === id)!
+  // `corregir-resultado` no admite un «aprobado» que el reparto publicado desmiente.
+  const antesElReparto =
+    cambia('outcome') && contradiceElReparto(entrante.outcome, publicada.votes)
+      ? `El reparto publicado tiene menos votos a favor que en contra: si «${entrante.outcome}» es ` +
+        `lo que dice el acta, corrige antes el reparto con npm run corregir-voto.\n`
+      : ''
   const opciones = [
     cambia('outcome') ? ` --resultado ${entrante.outcome}` : '',
     cambia('title') ? ' --titulo "…"' : '',
   ].join('')
   const corregir = opciones
-    ? `Un resultado o un título se corrigen con firma, y la página dice qué decían antes:\n` +
+    ? `${antesElReparto}Un resultado o un título se corrigen con firma, y la página dice qué decían antes:\n` +
       `  npm run corregir-resultado -- ${id}${opciones} --fuente <acta o página de la sesión> ${firma}\n`
     : ''
   const resto = rechazados.filter(
@@ -87,7 +95,6 @@ export function viaConRastro(
     `${corregir}No hay orden que corrija ${resto.map((c) => c.campo).join(', ')} en una votación ` +
     `publicada: corregir-voto cambia el desglose, y su fuente con él.\n`
   // Si además cambian el resultado o el título, van antes por su orden.
-  const publicada = snap.items.find((v) => v.id === id)!
   const candidata = { ...entrante, outcome: publicada.outcome, title: publicada.title }
   try {
     const sig = {

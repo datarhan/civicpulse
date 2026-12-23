@@ -26,7 +26,12 @@ import {
 import { usePlenoFindings } from '../hooks/usePlenoFindings'
 import { fmtDateLong, fmtDateShort, rellena } from '../lib/formatters'
 import { conHuecos } from '../lib/huecos'
-import { breakdownNeedsCaveat, latestCorrection, VOTE_SOURCE_KINDS } from '../scraper/pleno-votes'
+import {
+  breakdownNeedsCaveat,
+  estaCorregida,
+  latestCorrection,
+  VOTE_SOURCE_KINDS,
+} from '../scraper/pleno-votes'
 import { rutaDeSesion, sesionDeParametro } from '../scraper/ruta-de-sesion'
 import { hallazgosPorTema } from '../scraper/hallazgos-por-tema'
 import { rotuloDe, useLocale, useT } from '../i18n'
@@ -518,6 +523,7 @@ function DetalleDeSesion({ id }) {
   )
   const groundedCount = cotejadas.total
   const aprobados = votes.filter((v) => v.outcome === 'aprobado').length
+  const corregidas = votesData ? votes.filter((v) => estaCorregida(votesData, v)).length : 0
 
   if (plenosLoading) {
     return <div style={{ padding: 32, color: 'var(--ink50)', fontSize: 'var(--fs-aux)' }}>…</div>
@@ -820,6 +826,29 @@ function DetalleDeSesion({ id }) {
                 {'. '}
                 {t('plenos.indice.lede.aviso')}
               </p>
+              {corregidas > 0 && (
+                <a
+                  data-votaciones-corregidas
+                  href="#pestana-votos"
+                  style={{
+                    display: 'block',
+                    marginTop: -16,
+                    fontSize: 'var(--fs-aux)',
+                    color: 'var(--civic)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  {rellena(
+                    t(
+                      corregidas === 1
+                        ? 'plenoDetail.line.corregidas.uno'
+                        : 'plenoDetail.line.corregidas.varios',
+                    ),
+                    { n: corregidas },
+                  )}{' '}
+                  ↓
+                </a>
+              )}
 
               {claimItems.length > 0 && (
                 <div>

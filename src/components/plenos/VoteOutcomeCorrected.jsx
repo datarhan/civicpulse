@@ -23,12 +23,13 @@ import { ExtLink } from '../Primitives'
 export function VoteOutcomeCorrected({ votos, voteId }) {
   const { t, locale } = useLocale()
   if (!votos) return null
-  return correccionesDeResultado(votos, voteId).map((c) => {
+  return correccionesDeResultado(votos, voteId).map((c, i) => {
     const fecha = fmtDateShort(c.correctedAt, locale)
     const { kind, url } = c.source
     return (
       <div
-        key={c.correctedAt}
+        // Dos correcciones pueden llevar la misma marca de tiempo.
+        key={`${i}-${c.correctedAt}`}
         data-resultado-corregido
         style={{
           margin: '8px 0',

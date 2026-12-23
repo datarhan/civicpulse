@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 
@@ -9,6 +9,7 @@ import { VoteOutcomeCorrected } from '../../src/components/plenos/VoteOutcomeCor
 import { CATALOGUE } from '../../src/i18n'
 import {
   correctVoteOutcome,
+  correctVoteBreakdown,
   retractVoteBreakdown,
   validateSnapshot,
 } from '../../src/scraper/pleno-votes'
@@ -81,6 +82,17 @@ describe('VoteOutcomeCorrected', () => {
     }
   })
 
+  it('dos correcciones con la misma hora se pintan las dos, sin claves repetidas', () => {
+    const una = corregida(undefined, { outcome: 'rechazado' })
+    const snap = corregida(una, { outcome: 'aplazado' })
+    expect(new Set(snap.corrections.map((c) => c.correctedAt)).size).toBe(1)
+    const avisos = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { container } = render(<VoteOutcomeCorrected votos={snap} voteId={ID} />)
+    expect(notas(container)).toHaveLength(2)
+    expect(avisos).not.toHaveBeenCalled()
+    avisos.mockRestore()
+  })
+
   it('las frases están en los dos idiomas, con sus huecos', () => {
     for (const clave of ['resultadoCorregido', 'tituloCorregido'])
       for (const idioma of ['es', 'ca']) {
@@ -140,6 +152,55 @@ describe('las páginas que pintan el resultado', () => {
         [...container.querySelectorAll('.cp-plenos-votos-desenlace')].map((e) => e.textContent),
       ).toEqual(['Rechazado · votación corregida · reparto por grupos retirado', 'Aprobado']),
     )
+  })
+})
+
+describe('la cuenta de aprobadas dice cuántas votaciones se han corregido', () => {
+  const enlace = (c) => c.querySelector('[data-votaciones-corregidas]')
+  const firma = { reason: MOTIVO, editor: EDITOR, at: '2026-12-03T10:00:00.000Z' }
+  const conDesglose = (snap) => {
+    const { provenance } = corregida().items[0]
+    return validateSnapshot(
+      correctVoteBreakdown(
+        snap,
+        'fixa-02',
+        {
+          votes: [{ bloc: 'PSOE', direction: 'a_favor', seats: 11 }],
+          breakdownSource: provenance.outcome,
+        },
+        firma,
+      ),
+    )
+  }
+  const espera = (c) =>
+    waitFor(() => expect(c.querySelectorAll('.cp-plenos-votos li')).toHaveLength(2))
+
+  it('el desglose corregido también cuenta, y la marca coincide con el resumen', async () => {
+    const container = monta('/plenos/fixa', '/plenos/:id', PlenoDetalle, conDesglose(corregida()))
+    await espera(container)
+    expect(texto(enlace(container))).toBe('Incluye 2 votaciones corregidas ↓')
+    expect(enlace(container).getAttribute('href')).toBe('#pestana-votos')
+    const marcas = [...container.querySelectorAll('.cp-plenos-votos-desenlace')]
+    expect(marcas.filter((m) => m.textContent.includes('votación corregida'))).toHaveLength(2)
+  })
+
+  it('un desglose corregido y después retirado se dice sólo retirado', async () => {
+    const snap = validateSnapshot(
+      retractVoteBreakdown(conDesglose(publicada()), 'fixa-02', {
+        ...firma,
+        at: '2026-12-04T10:00:00.000Z',
+      }),
+    )
+    const container = monta('/plenos/fixa', '/plenos/:id', PlenoDetalle, snap)
+    await espera(container)
+    expect(enlace(container)).toBeNull()
+    expect(container.textContent).not.toContain('votación corregida')
+  })
+
+  it('sin correcciones no hay línea', async () => {
+    const container = monta('/plenos/fixa', '/plenos/:id', PlenoDetalle, publicada())
+    await espera(container)
+    expect(enlace(container)).toBeNull()
   })
 })
 

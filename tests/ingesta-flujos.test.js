@@ -613,10 +613,10 @@ describe('un voto de pleno', () => {
       { actas: [] },
     ],
     [
-      'más escaños de los que tenía un grupo',
+      'más escaños de los que nos constan de un grupo',
       { votes: 'PSOE:en_contra:99' },
-      /más escaños de los que tenía/,
-      'más escaños de los que tenía',
+      /en nuestra lista consta/,
+      'en nuestra lista consta',
     ],
     [
       'un aprobado con más votos en contra',
@@ -632,7 +632,7 @@ describe('un voto de pleno', () => {
         consultado: PLENO.date,
       },
       /esa votación fue retirada/,
-      'esa votación fue retirada; no se vuelve a publicar por formulario',
+      'esa votación fue retirada; su vuelta la publica quien mantiene el sitio',
     ],
   ])(
     '%s: se rechaza, se dice en el issue y no se escribe',
@@ -654,7 +654,10 @@ describe('un voto de pleno', () => {
       const viejo = (rotulo, v) => `${cuerpo(VOTOS)}\n\n### ${rotulo}\n\n${v}`
       for (const [texto, motivo] of [
         [cuerpo(VOTOS, { department: 'El concejal Fulano' }), 'no es una de las áreas del sitio'],
-        [viejo('Plazo de ejecución (opcional, ISO YYYY-MM-DD)', '2027-10-20'), 'un plazo necesita'],
+        [
+          viejo('Plazo de ejecución (opcional, ISO YYYY-MM-DD)', '2027-10-20'),
+          'un plazo sólo entra',
+        ],
         [viejo('Nota editorial (opcional)', 'Lo pidió la concejala Mengana.'), 'nota'],
       ]) {
         const r = ingesta(VOTOS, texto)

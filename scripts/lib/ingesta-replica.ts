@@ -151,7 +151,7 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
 }
 
 const PLAZO =
-  'este formulario ya no recoge plazos: un plazo necesita su cláusula, copiada del acta, y lo añade quien mantiene el sitio'
+  'este formulario ya no recoge plazos: un plazo sólo entra cuando quien mantiene el sitio publica la votación a mano, con su cláusula copiada del acta'
 /** Rótulos que tuvo una plantilla y ya no: por qué, si llega uno en un issue de entonces. */
 const RETIRADOS: Record<string, Readonly<Record<string, string>>> = {
   'pleno-vote': {

@@ -265,7 +265,13 @@ function main() {
   )
 
   snap.generatedAt = new Date().toISOString()
-  const validated = validateSnapshot(snap)
+  let validated: PlenoVotesSnapshot
+  try {
+    validated = validateSnapshot(snap)
+  } catch (err) {
+    process.stderr.write(`[pleno-vote] no se escribe: ${(err as Error).message}\n`)
+    process.exit(1)
+  }
   writeFileSync(DATA_PATH, JSON.stringify(validated, null, 2) + '\n', 'utf8')
   process.stdout.write(`[pleno-vote] wrote ${validated.items.length} record(s) → ${DATA_PATH}\n`)
 }

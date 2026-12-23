@@ -101,6 +101,31 @@ function rechazoDeSesion(kind: VoteSourceKind, url: string, voto: PlenoVote): st
     : `--fuente no es el acta de la sesión de ${voto.id}: pleno-actas.json lista ${listada.url}`
 }
 
+/**
+ * Los hallazgos publicados que habría que releer. Una ficha no guarda a qué
+ * votación se refiere, sólo su sesión: se separan las que escriben su id de las
+ * demás de la misma sesión, y no se dice que éstas dependan de ella.
+ */
+function hallazgosParaReleer(voto: PlenoVote): string {
+  let fichas: { id: string; plenoId?: string }[]
+  try {
+    fichas = JSON.parse(readFileSync(resolve(DATOS, 'pleno-findings.json'), 'utf8')).items
+  } catch (err) {
+    return `  pleno-findings.json no se puede leer (${(err as Error).message}): busca a mano los hallazgos que citen ${voto.id}\n`
+  }
+  // `10yl550-06` también es el principio de la declaración `10yl550-062-acu-…`.
+  const suId = new RegExp(`(?<![\\w-])${voto.id}(?![\\w-])`)
+  const citan = fichas.filter((f) => suId.test(JSON.stringify(f)))
+  const sesion = fichas.filter((f) => f.plenoId === voto.plenoId && !citan.includes(f))
+  const linea = (que: string, fs: typeof fichas) =>
+    fs.length > 0 ? `  ${que}: ${fs.map((f) => f.id).join(', ')}\n` : ''
+  return (
+    linea('Relee los hallazgos que citan esta votación', citan) +
+      linea('Relee los hallazgos de la misma sesión, por si alguno se apoya en ella', sesion) ||
+    '  Ningún hallazgo publicado es de esta sesión ni cita esta votación\n'
+  )
+}
+
 function main() {
   // Antes de leer nada: una opción que este CLI no conoce no se ignora
   // (src/scraper/opciones-cli.ts).
@@ -194,7 +219,8 @@ function main() {
   writeFileSync(DATA_PATH, JSON.stringify(validated, null, 2) + '\n', 'utf8')
   process.stdout.write(
     `[corregir-resultado] escrito ${DATA_PATH}\n` +
-      `  Falta rehacer los ficheros que cuentan votaciones por resultado: npm run refresh\n`,
+      `  Falta rehacer los ficheros que cuentan votaciones por resultado: npm run refresh\n` +
+      hallazgosParaReleer(despues),
   )
 }
 

@@ -11,7 +11,6 @@ import {
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
   contradiceElReparto,
-  isLiveRetraction,
   procedenciaDeUnDocumento,
   type VoteBloc,
   type VoteByBloc,
@@ -189,9 +188,10 @@ function noCuadra(
     return 'no tenemos la composición de la corporación en la fecha de ese pleno, así que no se pueden comprobar los votos'
   for (const { bloc, seats } of votos) {
     const tenia = escanos.find((e) => e.bloc === bloc)?.seats ?? 0
-    if (tenia === 0) return `${bloc} no tenía escaños en la corporación en la fecha de ese pleno`
+    if (tenia === 0)
+      return `en nuestra lista, ${bloc} no consta con escaños en la corporación en la fecha de ese pleno`
     if (seats !== undefined && seats > tenia)
-      return `${bloc} aparece con más escaños de los que tenía: ${seats}, y tenía ${tenia}`
+      return `${bloc} aparece con ${seats} escaños, y en nuestra lista consta ${tenia}`
   }
   return contradiceElReparto(resultado, votos)
     ? 'el resultado dice «aprobado» y hay menos votos a favor que en contra'
@@ -215,9 +215,9 @@ export function votoDelFormulario(
   if (yaPublicada(sitio.votos, campos.pleno_id, campos.item))
     throw new YaPublicada(`${campos.pleno_id}, punto ${campos.item}: ya está publicada`)
   const id = `${campos.pleno_id}-${campos.item.padStart(2, '0')}`
-  if (sitio.retiradas.some((r) => r.scope === 'record' && r.voteId === id && isLiveRetraction(r)))
+  if (sitio.retiradas.some((r) => r.scope === 'record' && r.voteId === id))
     throw new FormularioRechazado(
-      'esa votación fue retirada; no se vuelve a publicar por formulario',
+      'esa votación fue retirada; su vuelta la publica quien mantiene el sitio',
     )
   const pleno = sitio.plenos.find((p) => p.id === campos.pleno_id)
   if (!pleno) throw new FormularioRechazado(`el pleno «${campos.pleno_id}» no está en plenos.json`)

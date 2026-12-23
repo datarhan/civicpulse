@@ -227,6 +227,29 @@ describe('el validador', () => {
       /Admitidas/,
     ],
     [
+      'una clase que no es la de la dirección',
+      (s) => (s.corrections[0].source.kind = 'regmeet'),
+      /dice ser "regmeet"/,
+    ],
+    [
+      'un campo de más en la fuente',
+      (s) => (s.corrections[0].source.concejal = 'Fulano'),
+      /concejal/,
+    ],
+    [
+      'un «antes» que no es lo que dejó la anterior',
+      (s) => {
+        s.corrections.push({
+          ...s.corrections[0],
+          correctedAt: '2026-12-09T00:00:00.000Z',
+          originalOutcome: 'retirado',
+          outcome: 'aplazado',
+        })
+        s.items[0].outcome = 'aplazado'
+      },
+      /antes decía «retirado».*dejó «rechazado»/,
+    ],
+    [
       'un voto que no está ni se retiró',
       (s) => (s.items = s.items.filter((v: { id: string }) => v.id !== ID)),
       /no tiene voto/,
@@ -244,6 +267,14 @@ describe('el validador', () => {
     expect(() => validateSnapshot(s)).toThrow(dice)
   })
 
+  it('el «antes» del título también sigue la cadena', () => {
+    const s = corrige(corrige(base(), { title: TITULO }), { title: `${TITULO} (2)` }, '03')
+    expect(() => validateSnapshot(s)).not.toThrow()
+    const c = s.corrections[1] as { originalTitle: string }
+    c.originalTitle = 'Un título que nadie llegó a publicar aquí'
+    expect(() => validateSnapshot(s)).toThrow(/antes decía/)
+  })
+
   it('y un título corregido que se cambia por otra vía', () => {
     const s = validateSnapshot(corrige(base(), { title: TITULO }))
     fila(s).title = 'Otro título que nadie ha firmado en ninguna parte'
@@ -258,7 +289,7 @@ describe('el validador', () => {
     const levantada = validateSnapshot(revokeRetraction(retirada, ID, 'record', firma('06')))
     const con = (v: typeof nueva) =>
       validateSnapshot({ ...levantada, items: [...levantada.items, v] })
-    expect(() => con(fila(base()))).toThrow(/última corrección/)
+    expect(() => con(fila(base()))).toThrow(/como se retiró/)
     expect(fila(con(nueva)).outcome).toBe('rechazado')
   })
 

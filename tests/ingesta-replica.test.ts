@@ -538,9 +538,9 @@ describe('el formulario de votos de pleno', () => {
   })
 
   it.each([
-    ['PSOE:en_contra:99', /PSOE.*más escaños de los que tenía/],
-    ['Ciudadanos:en_contra:5', /Ciudadanos no tenía escaños/],
-    ['Ciudadanos:en_contra', /Ciudadanos no tenía escaños/],
+    ['PSOE:en_contra:99', /PSOE.*con 99 escaños, y en nuestra lista consta 11/],
+    ['Ciudadanos:en_contra:5', /en nuestra lista, Ciudadanos no consta con escaños/],
+    ['Ciudadanos:en_contra', /en nuestra lista, Ciudadanos no consta con escaños/],
     ['PSOE:en_contra:11\nPP:a_favor:7', /aprobado.*menos votos a favor que en contra/],
   ])('los votos «%s» no cuadran con la corporación o con el resultado', (votes, motivo) => {
     expect(() => votoDelFormulario(campos({ votes }), { ...SITIO }, HOY)).toThrow(motivo)
@@ -565,12 +565,19 @@ describe('el formulario de votos de pleno', () => {
     const con = (r: object) =>
       votoDelFormulario(campos(), { ...SITIO, retiradas: [r as VoteRetraction] }, HOY)
     expect(() => con(retirada)).toThrow(/esa votación fue retirada/)
+    // Levantada, tampoco: con qué contenido vuelve no lo decide el formulario.
+    expect(() => con({ ...retirada, revokedAt: '2026-05-01T00:00:00.000Z' })).toThrow(
+      /esa votación fue retirada; su vuelta la publica quien mantiene el sitio/,
+    )
     expect(() => con({ ...retirada, voteId: 'k4olcs-04' })).not.toThrow()
     expect(() => con({ ...retirada, scope: 'breakdown' })).not.toThrow()
   })
 
   it.each([
-    ['Plazo de ejecución (opcional, ISO YYYY-MM-DD)', /plazo.*copiada del acta.*mantiene el sitio/],
+    [
+      'Plazo de ejecución (opcional, ISO YYYY-MM-DD)',
+      /plazo.*mantiene el sitio publica la votación a mano.*copiada del acta/,
+    ],
     [
       'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)',
       /plazo.*copiada del acta/,
