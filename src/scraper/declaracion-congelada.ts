@@ -79,6 +79,8 @@ export interface SerieDeclarada {
   /** Primera y última entrega en las que aparece. */
   desde: number
   hasta: number
+  /** La última entrega que presentó el municipio, traiga o no esta magnitud. */
+  ultimaEntrega: number
 }
 
 export interface ResumenDeclaracion {
@@ -116,6 +118,12 @@ export function medirDeclaracionCongelada(
 
   for (const ine of [...porIne.keys()].sort()) {
     const rows = porIne.get(ine)!
+    // Repetida HOY: el tramo tiene que llegar a la última entrega del municipio.
+    // La serie salta las casillas a cero, así que los parques de Riba-roja
+    // —740.046 m² hasta 2024 y 0 en 2025— seguían saliendo como «la misma cifra
+    // desde 2019». Se mira la entrega del municipio y no la del servicio: uno que
+    // deja de declararse tampoco repite nada.
+    const ultimaEntrega = rows.reduce((max, f) => (f.anio > max ? f.anio : max), 0)
     for (const programa of programas) {
       const def = SERVICIOS[programa]
       if (!def) continue
@@ -138,7 +146,8 @@ export function medirDeclaracionCongelada(
           if (redondea(puntos[i].valor) !== ultimo) break
           repeticionesFinales++
         }
-        const congelada = repeticionesFinales >= minEntregas
+        const hasta = puntos[puntos.length - 1].anio
+        const congelada = repeticionesFinales >= minEntregas && hasta === ultimaEntrega
         series.push({
           ine,
           programa,
@@ -150,7 +159,8 @@ export function medirDeclaracionCongelada(
           valor: puntos[puntos.length - 1].valor,
           congeladaDesde: congelada ? puntos[puntos.length - repeticionesFinales].anio : null,
           desde: puntos[0].anio,
-          hasta: puntos[puntos.length - 1].anio,
+          hasta,
+          ultimaEntrega,
         })
       }
     }

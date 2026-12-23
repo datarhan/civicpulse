@@ -1541,9 +1541,10 @@ function ContratoEditorial() {
                 registro» no puede leerse como que nada la sostiene cuando la fuente que podría
                 sostenerla no se miró. Cuando la cifra citada se cotejó con los contratos y el
                 título de uno coincide en parte con lo citado, la tarjeta enseña ese expediente y
-                dice que su importe no es la cifra: se miró, y ni la sostiene ni la desmiente. A una
-                cita sin cifra no se le enseña ninguno, porque no hubo importe que cotejar. Los
-                recuentos de <code>/declaraciones</code>, <code>/plenos</code> y{' '}
+                dice que su importe no es la cifra: se miró, y ni la sostiene ni la desmiente. Si
+                coinciden varios por igual, enseña el del importe más cercano a la cifra. A una cita
+                sin cifra no se le enseña ninguno, porque no hubo importe que cotejar. Los recuentos
+                de <code>/declaraciones</code>, <code>/plenos</code> y{' '}
                 <code>/laboratorio/cobertura</code> las reparten en tres, con la misma regla que esa
                 línea: <strong>comprobadas sin hallar nada</strong>, porque consta alguna base
                 consultada; <strong>ningún comparador lanzado</strong>, porque no hay nada anotado
@@ -3306,11 +3307,12 @@ function ContratoEditorial() {
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>La mitad de abajo de esa división casi nunca se vuelve a medir.</strong> Al
-          recorrer las diez entregas publicadas aparece que la mayoría de las unidades físicas
-          repiten exactamente el mismo valor entrega tras entrega, mientras que prácticamente ningún
-          coste se queda quieto. Riba-roja declara las mismas toneladas de residuos, los mismos
-          metros cuadrados de limpieza y los mismos puntos de luz desde 2018-2019, con el coste
-          actualizado cada año. Un cociente así{' '}
+          recorrer las entregas publicadas aparece que la mayoría de las unidades físicas repiten
+          exactamente el mismo valor entrega tras entrega, mientras que prácticamente ningún coste
+          se queda quieto. Riba-roja declaró las mismas toneladas de residuos y los mismos puntos de
+          luz de 2019 a 2024, con un coste distinto en cada entrega; en la de 2025 las dos
+          cantidades cambian, y los metros cuadrados de limpieza siguen siendo los de 2018. Un
+          cociente con la cantidad repetida{' '}
           {/* Decía «puede subir sin que el servicio haya cambiado»: una
               dirección que el dato no tiene —el €/t de la basura baja de 78,22
               a 66,94 con las mismas toneladas—. Verificación del barrido lector
@@ -3319,12 +3321,12 @@ function ContratoEditorial() {
           <em>puede moverse sin que el servicio haya cambiado</em> —sigue al coste, sube y baja con
           él—, y su serie no se puede leer como gestión: mide el precio, no el rendimiento. El libro
           de servicios lo dice una vez sobre la tabla —cuántas filas dividen entre una cantidad que
-          nadie vuelve a medir— y cada fila lleva el año desde el que su cifra no se mueve; cuántos
-          municipios comparables hacen lo mismo va en la ficha del servicio, porque no es una rareza
-          local. Toda esa salvedad se deriva del dato: si el ayuntamiento vuelve a medir, desaparece
-          sola, y si dos filas se quedaron paradas por motivos distintos la frase baja otra vez a
-          cada una. <code>check:indicadores</code> falla si el aviso y el dato dejan de ir juntos,
-          en cualquiera de las dos direcciones. La medición completa está en{' '}
+          se repite— y cada fila lleva el año desde el que su cifra no se mueve; cuántos municipios
+          comparables hacen lo mismo va en la ficha del servicio, porque no es una rareza local.
+          Toda esa salvedad se deriva del dato: si el ayuntamiento vuelve a medir, desaparece sola,
+          y si dos filas se quedaron paradas por motivos distintos la frase baja otra vez a cada
+          una. <code>check:indicadores</code> falla si el aviso y el dato dejan de ir juntos, en
+          cualquiera de las dos direcciones. La medición completa está en{' '}
           <a href="/laboratorio/frontera" style={{ color: 'var(--civic)' }}>
             /laboratorio/frontera
           </a>
@@ -3453,8 +3455,8 @@ function ContratoEditorial() {
           , no de esa entrega.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
-          <strong>Qué entregas hay, y por qué no están todas.</strong> El ministerio publica once
-          ejercicios (2014–2024) pero sólo vuelca uno entero en abierto. Los demás salen de su
+          <strong>Qué entregas hay, y por qué no están todas.</strong> El ministerio publica doce
+          ejercicios (2014–2025) pero sólo vuelca uno entero en abierto. Los demás salen de su
           aplicación de consulta, en un fichero por comunidad autónoma que hay que pedir desde un
           navegador. Cada tarjeta titula con la entrega <strong>más reciente</strong> de la que hay
           datos y se compara con los municipios de <strong>esa misma entrega</strong>: enfrentar la
@@ -3492,22 +3494,23 @@ function ContratoEditorial() {
           coste unitario de 2014 y otro de 2024 no son la misma unidad de cuenta, así que la serie
           se deflacta con el índice de precios de consumo del INE y se rotula con el año base. Sin
           eso, un servicio que costara exactamente lo mismo en términos reales aparecía subiendo:
-          pavimentación de vías públicas se leía como un 29 % más cara y en euros constantes sube un
-          5 %. La comparación con otros municipios se queda <em>sin deflactar</em> y a propósito,
-          porque enfrenta un año contra ese mismo año: corregirla movería todas las cifras por el
-          mismo factor sin cambiar ninguna posición, y sólo conseguiría que lo publicado dejara de
-          coincidir con la celda del ministerio que cita. El índice de manual para gasto público
-          sería el deflactor implícito del PIB; se usa el IPC porque la API abierta del INE no sirve
-          aquél como serie anual, y la diferencia entre ambos no cambia ninguna de las lecturas de
-          esta página.
+          pavimentación de vías públicas se leía, de 2014 a 2024, como un 29 % más cara y en euros
+          constantes subía un 5 %. La comparación con otros municipios se queda{' '}
+          <em>sin deflactar</em> y a propósito, porque enfrenta un año contra ese mismo año:
+          corregirla movería todas las cifras por el mismo factor sin cambiar ninguna posición, y
+          sólo conseguiría que lo publicado dejara de coincidir con la celda del ministerio que
+          cita. El índice de manual para gasto público sería el deflactor implícito del PIB; se usa
+          el IPC porque la API abierta del INE no sirve aquél como serie anual, y la diferencia
+          entre ambos no cambia ninguna de las lecturas de esta página.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           Comparar entregas entre sí sirve además para detectar cuándo una viene mal. El alumbrado
           público pasa de 21,76 a 147,25 € por punto de luz entre 2021 y 2024, y el salto no está en
-          el denominador: el ayuntamiento declara los mismos 4.514 puntos de luz desde 2019 sin
-          volver a contarlos. Lo que se multiplica es el coste declarado — 98 mil euros en 2021, 664
-          mil en 2024. Lo llamativo no es la cifra de ahora, sino las de antes: entre 2014 y 2021 el
-          ayuntamiento declaró entre 1 y 22 € por punto de luz mientras la mediana de sus
+          el denominador: el ayuntamiento declaró los mismos 4.514 puntos de luz en todas las
+          entregas de 2019 a 2024. Lo que se multiplica es el coste declarado — 98 mil euros en
+          2021, 664 mil en 2024. En 2025 cambian las dos mitades: 490 mil euros entre 6.613 puntos,
+          74,11 € por punto. Lo llamativo no es la cifra de 2024, sino las de antes: entre 2014 y
+          2021 el ayuntamiento declaró entre 1 y 22 € por punto de luz mientras la mediana de sus
           comparables iba de 89 a 128, y la serie sólo entra en el rango de sus pares en 2023. Cuál
           de las dos mitades viene mal no lo decidimos nosotros; lo que se publica es que no
           coinciden. La salvedad automática que avisa cuando una cifra se aleja más del doble de la
@@ -3667,6 +3670,14 @@ function ContratoEditorial() {
           un panel sin descarga reconstruible.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Desde qué año se compara.</strong> En «Cuesta · Consigue · Responde», cada
+          porcentaje parte de 2021 o del primer año posterior con dato: en 2020 el ayuntamiento no
+          rindió la entrega, y fue el año de la pandemia. La policía local es la excepción y parte
+          de 2019, en el coste y en las infracciones a la vez, porque en las dos series 2021 está
+          por debajo de 2019 y empezar en él haría parecer mayores las dos subidas. Donde falta un
+          año, la línea se corta y la leyenda dice cuál es.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El agua se archiva porque la fuente olvida.</strong> El resultado del
           abastecimiento sale de SINAC, el sistema del Ministerio de Sanidad al que el gestor
           notifica cada análisis del agua de consumo. Su consulta pública sólo enseña los últimos
@@ -3757,8 +3768,9 @@ function ContratoEditorial() {
           ponemos nosotros, serie trimestral desde 2018, y una comparación respaldada por una fuente
           que aplica la misma norma a todos. Riba-roja reporta por trimestres, como corresponde a
           los municipios fuera del modelo de cesión; sus columnas mensuales vienen vacías y se dejan
-          vacías. Superar el plazo no es una sanción automática: obliga a la entidad a publicar un
-          plan de tesorería.
+          vacías. Superar el plazo no es una sanción automática: obliga a la entidad a detallar en
+          su plan de tesorería cuánto dedicará cada mes a pagar a proveedores y con qué medidas
+          volverá al plazo (Ley Orgánica 2/2012, art. 13.6).
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El gasto por habitante es una entrada, no una nota.</strong> El presupuesto de
@@ -3926,11 +3938,12 @@ function ContratoEditorial() {
           </li>
           <li>
             <strong>Nada se reescribe en silencio:</strong> una corrección guarda el texto anterior
-            y una retirada deja su motivo.
+            y una retirada deja su motivo; si ese motivo se corrige, el anterior se queda debajo.
           </li>
           <li>
             <strong>En periodo electoral</strong> no se publica ninguna opinión que nombre a una
-            persona, y las publicadas que nombran a alguien dejan de mostrarse (
+            persona, y las publicadas que nombran a alguien dejan de mostrarse. Tampoco se muestran
+            los motivos de las retiradas, porque son texto libre y pueden nombrar a alguien (
             <a href="/aviso-legal#opinion" style={{ color: 'var(--civic)' }}>
               aviso legal
             </a>
@@ -4000,11 +4013,12 @@ function ContratoEditorial() {
           recorte como si fuera el dato.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
-          <strong>Lo más útil del experimento no es una puntuación.</strong> Al recorrer las diez
+          <strong>Lo más útil del experimento no es una puntuación.</strong> Al recorrer las
           entregas del coste efectivo aparece que la mayoría de las series de unidad física repiten
           exactamente el mismo valor entrega tras entrega, mientras que prácticamente ninguna serie
-          de coste se queda quieta. Los cinco denominadores de Riba-roja llevan desde 2018 o 2019
-          sin cambiar.{' '}
+          de coste se queda quieta. Los cinco denominadores de Riba-roja se repitieron desde 2018 o
+          2019 hasta la entrega de 2024; en la de 2025 dos cambian, dos siguen iguales y el de los
+          parques viene a cero.{' '}
           {/* Decía «Eso invalida cualquier lectura temporal de un coste
               unitario: … el cociente sólo puede subir». Falso: con el
               denominador congelado el cociente sigue al coste, que también

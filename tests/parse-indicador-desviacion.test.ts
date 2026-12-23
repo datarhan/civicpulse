@@ -82,14 +82,17 @@ describe('scraper/indicador-desviacion', () => {
     // comprobando una forma que producción no tenía.
     expect(legal.referencia).toBe(fuente.referencia!.valor)
     expect(legal.etiquetaReferencia).toBe(fuente.referencia!.etiqueta)
-    expect(legal.veces).toBeGreaterThan(2)
+    // Cuántas veces, del propio panel: «más del doble» era la cifra de un
+    // trimestre, y caducó en cuanto el ministerio publicó el siguiente.
+    expect(legal.veces).toBeCloseTo(fuente.valor! / fuente.referencia!.valor, 10)
+    expect(legal.veces).toBeGreaterThan(1)
     // Y el candidato lleva la norma enlazable: un hallazgo que dice «supera el
     // límite legal» tiene que poder enseñar el límite.
     expect(pmp.citas.map((c) => c.url)).toContain(fuente.referencia!.fuente)
   })
 
   it('un precio no es un rendimiento: el escalón input nunca es desviación', () => {
-    // Coste por efectivo de policía queda en el percentil 85 y sube. Publicarlo
+    // Coste por efectivo de policía llegó al percentil 85 y subía. Publicarlo
     // como desviación diría «la policía es cara» cuando lo que mide es cuánto
     // cobra un policía. Es exactamente la mentira por vecindad que el escalón
     // existe para impedir, así que se descarta ANTES de comparar.
@@ -102,8 +105,18 @@ describe('scraper/indicador-desviacion', () => {
     const policia = indicadores.find((i) => i.id.startsWith('b132-130p'))!
     expect(policia.tier).toBe('input')
     expect(policia.valor).not.toBeNull()
-    expect(policia.pares!.percentil).toBeGreaterThan(75) // se saldría si se comparara
     expect(cand(policia.id)).toBeUndefined()
+    // Con la entrega de 2025 baja al percentil 63 y ya no se saldría de la
+    // banda, así que el caso se lleva al extremo: ni en el 95 es candidata, y
+    // el mismo puesto en otro escalón sí lo es.
+    const enElExtremo = (tier: Indicador['tier']) =>
+      detectarDesviaciones({
+        indicadores: [{ ...policia, tier, pares: { ...policia.pares!, percentil: 95 } }],
+        municipales: [],
+        anioBase: pub.anioBase,
+      }).candidatos.length
+    expect(enElExtremo('input')).toBe(0)
+    expect(enElExtremo('output')).toBe(1)
 
     // Y la regla vale para TODOS los de su escalón, no sólo para el que se mira
     // aquí: ninguno llega a candidato, sea cual sea su percentil.

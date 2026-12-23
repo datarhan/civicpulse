@@ -97,8 +97,13 @@ const fecha = (iso) => String(iso ?? '').slice(0, 10)
 /**
  * ¿Nombra el campo un elemento por su POSICIÓN en una lista? `quote.1.text`,
  * `crossChecked.0`, `warnings[1]`, `portrait.portfolios[6]`.
+ *
+ * `caveat.1` y `cita.1` (fichas de /eficiencia) no cuentan: `correct-indicador`
+ * sólo sustituye o añade al final, así que su posición nunca se renumera y vale
+ * como nombre fijo.
  */
 const conPosicion = (campo) =>
+  !/^(?:caveat|cita)\.\d+$/.test(String(campo)) &&
   String(campo)
     .split(/[.[\]]/)
     .some((s) => /^\d+$/.test(s))

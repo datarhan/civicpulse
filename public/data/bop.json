@@ -1,18 +1,28 @@
 {
-  "generatedAt": "2026-12-21T12:16:27.729Z",
+  "generatedAt": "2026-12-23T11:47:54.266Z",
   "source": {
     "name": "Boletín Oficial de la Provincia de València",
     "home": "https://bop.dival.es/bop/",
     "note": "Last 30 days · anuncios del Ayuntamiento de Riba-roja de Túria"
   },
   "stats": {
-    "total": 10,
-    "daysCovered": 20,
+    "total": 11,
+    "daysCovered": 21,
     "daysRequested": 30,
     "fetchFailures": 0,
-    "latestDate": "2026-12-21"
+    "latestDate": "2026-12-22"
   },
   "anuncios": [
+    {
+      "id": "4a301f34fe47",
+      "regNumber": "2026/15758",
+      "title": "Anuncio del Ayuntamiento de Riba-roja de Túria sobre el nombramiento de personal funcionario de carrera, subgrupo C1, por promoción interna restringida",
+      "entity": "Ayuntamiento de Riba-roja de Túria",
+      "date": "2026-12-22",
+      "bulletinDate": "22/12/2026",
+      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F15758",
+      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=22%2F12%2F2026"
+    },
     {
       "id": "83352c255e35",
       "regNumber": "2026/15501",

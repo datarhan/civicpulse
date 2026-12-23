@@ -9,7 +9,7 @@ import type { OrigenEntrega } from '../src/scraper/cesel-procedencia'
 /**
  * Lo que la ficha afirma de la SERIE: la tendencia, su lectura contra los
  * pares y las salvedades de los años raros. Sobre la serie real entera
- * (coste-efectivo.json, 2014–2024), porque es la única que tiene a la vez un
+ * (coste-efectivo.json, desde 2014), porque es la única que tiene a la vez un
  * año de otro régimen, un año que titula sin banda de su modo y un salto
  * relativo que no viene del divisor.
  *
@@ -32,13 +32,22 @@ const anios: number[] = [
 const origenes: Record<number, OrigenEntrega> = Object.fromEntries(
   anios.map((a) => [a, { documento: 'informe-ccaa', url: MAPA_URL, ccaa: 17 }]),
 )
-const snap = construirIndicadores({
-  municipio: fuente.municipio,
-  pares: fuente.pares,
-  ipc,
-  origenes,
-  supramunicipal: fuente.supramunicipal?.filas ?? [],
-})
+const hasta = (anio: number) => {
+  const recorta = <T extends { filas: { anio: number }[] }>(x: T): T => ({
+    ...x,
+    filas: x.filas.filter((f) => f.anio <= anio),
+  })
+  return construirIndicadores({
+    municipio: recorta(fuente.municipio),
+    pares: recorta(fuente.pares),
+    ipc,
+    origenes,
+    supramunicipal: (fuente.supramunicipal?.filas ?? []).filter(
+      (f: { anio: number }) => f.anio <= anio,
+    ),
+  })
+}
+const snap = hasta(Math.max(...anios))
 const byId = (id: string) => snap.indicadores.find((i) => i.id === id)!
 const tendencia = (i: Indicador) =>
   leerIndicador(i).avisos.find((a) => /^Entre \d{4} y \d{4}/.test(a))
@@ -75,7 +84,9 @@ describe('la tendencia no ancla en un año de otro régimen', () => {
 
 describe('el año que titula entra en la tendencia si pasó la comprobación', () => {
   it('transporte: la tendencia llega a 2024, la cifra de arriba', () => {
-    const t = byId('a4411-440p-coste-unitario')
+    // La serie, cortada en 2024: es la entrega que tituló sin banda de su modo.
+    // En la de 2025 vuelve a haber quince comparables y el caso no se da.
+    const t = hasta(2024).indicadores.find((i) => i.id === 'a4411-440p-coste-unitario')!
     const p24 = t.serie.find((p) => p.anio === 2024)!
     expect(p24.medianaPares).toBeUndefined() // sin banda de su modo…
     expect(p24.contrastado).toBe(true) // …pero comprobada contra todos
@@ -106,7 +117,7 @@ describe('«cuánto se declara» sólo cuando el divisor lo explica', () => {
     expect(rel).not.toMatch(SE_DECLARA)
     expect(rel).toMatch(/coste/)
     expect(rel).toMatch(/505\.554/)
-    expect(rel).toMatch(/3\.210\.292/)
+    expect(rel).toMatch(/3\.420\.861/)
   })
 
   it('urbanismo: la superficie pasa de 4,54 a 58,01 km² — ahí sí se declara', () => {

@@ -46,15 +46,15 @@ describe('serie[] — cada entrega dice de qué dos cifras sale', () => {
     }
   })
 
-  it('en colegios el denominador se repite cinco entregas mientras el coste cambia en todas', () => {
+  it('en colegios el denominador se repite seis entregas mientras el coste cambia en todas', () => {
     const i = indicadores.find((x) => x.id === 'b323-324-320p-coste-unitario')!
     const dec = (i.serie ?? []).filter((p) => p.estado === 'declarado')
-    const ultimas = dec.slice(-5)
-    expect(ultimas).toHaveLength(5)
+    const ultimas = dec.slice(-6)
+    expect(ultimas).toHaveLength(6)
     expect(new Set(ultimas.map((p) => p.denominador)).size).toBe(1)
-    expect(new Set(ultimas.map((p) => p.numerador)).size).toBe(5)
+    expect(new Set(ultimas.map((p) => p.numerador)).size).toBe(6)
     // Y coincide con lo que el propio bloque `declaracion` cuenta, que es la
     // cifra que la prosa usa: dos caminos al mismo hecho.
-    expect(i.declaracion.denominador.repeticionesFinales).toBe(5)
+    expect(i.declaracion.denominador.repeticionesFinales).toBe(6)
   })
 })

@@ -34,6 +34,16 @@ const MOTIVO_ETIQUETA = {
   movimiento: 'se aleja de sus pares con los años',
 }
 
+/**
+ * La posición entre los pares es de UNA entrega, y la etiqueta la nombra: el
+ * panel de la misma página sigue adelante y puede decir otra cosa del periodo
+ * siguiente. Las demás etiquetas no comparan con una foto.
+ */
+const etiquetaDeMotivo = (m, periodo) => {
+  const texto = MOTIVO_ETIQUETA[m] ?? m
+  return m.startsWith('posicion-') ? `${texto} en ${periodo}` : texto
+}
+
 const num = (v, max = 2) => v.toLocaleString('es-ES', { maximumFractionDigits: max })
 
 /**
@@ -102,6 +112,13 @@ function Medicion({ medicion }) {
   )
 }
 
+/** «caveat.1» es la segunda salvedad: se lee así, no con la clave del fichero. */
+function rotuloCampo(field) {
+  const m = /^(caveat|cita)\.(\d+)$/.exec(field)
+  if (!m) return field
+  return `${m[1] === 'cita' ? 'enlace' : 'salvedad'} ${Number(m[2]) + 1}`
+}
+
 function FichaEficiencia({ ficha }) {
   const t = useT()
   // Qué fila volvió a cambiar el campo de cada corrección: la regla de la
@@ -112,7 +129,7 @@ function FichaEficiencia({ ficha }) {
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         {ficha.motivos.map((m) => (
           <Pill key={m} tone={m === 'umbral-legal' ? 'warn' : 'civic'}>
-            {MOTIVO_ETIQUETA[m] ?? m}
+            {etiquetaDeMotivo(m, ficha.medicion.periodo)}
           </Pill>
         ))}
         {/* Una comparación floja se dice en la ficha, no en otra página. */}
@@ -216,9 +233,13 @@ function FichaEficiencia({ ficha }) {
                   repetidas puede duplicar u omitir filas. La bitácora sólo
                   crece por el final, así que la posición no cambia. */}
               {ficha.corrections.map((c, i) => (
-                <p key={`${c.field}-${i}`} style={{ margin: '4px 0 0' }}>
-                  <strong>Corregido el {c.correctedAt}</strong> ({c.field}): {ROTULO_TEXTO_RETIRADO}
-                  :{' '}
+                <p
+                  key={`${c.field}-${i}`}
+                  // Una dirección de enlace no tiene dónde partirse a 375 px.
+                  style={{ margin: '4px 0 0', overflowWrap: 'anywhere' }}
+                >
+                  <strong>Corregido el {c.correctedAt}</strong> ({rotuloCampo(c.field)}):{' '}
+                  {ROTULO_TEXTO_RETIRADO}:{' '}
                   <del>
                     <EnLinea texto={c.original} />
                   </del>{' '}

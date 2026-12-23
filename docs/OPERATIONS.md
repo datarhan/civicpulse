@@ -273,6 +273,12 @@ Two properties worth keeping:
   the PR body — including when they are red, because a red guard is precisely
   what a human needs to see. Deciding between refreshing the measurement and
   retracting the ficha stays human, as the nightly already declares.
+- **GitHub has to let it.** Opening the PR needs the repository setting "Allow
+  GitHub Actions to create and approve pull requests" (Settings → Actions →
+  General); without it the branch is pushed and the PR is not. The run then goes
+  red with the link to open it by hand, the guards' verdict stays in the run
+  summary, and later Mondays stop at the leftover branch before downloading
+  anything. That is what happened to the 2025 entrega on 2026-12-14.
 
 Year-round cover comes from the same check running in `scrape:all`, which
 notices an off-season publication but does not fetch it.

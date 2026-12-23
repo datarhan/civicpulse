@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T12:27:59.336Z",
+  "generatedAt": "2026-12-23T11:57:36.188Z",
   "source": {
-    "tenders": "2026-12-21T12:15:04.184Z",
-    "geo": "2026-12-20T10:24:42.180Z"
+    "tenders": "2026-12-23T11:47:05.085Z",
+    "geo": "2026-12-23T11:48:11.857Z"
   },
   "universe": {
     "totalContracts": 715,
@@ -1090,31 +1090,6 @@
       }
     },
     {
-      "id": "695744",
-      "zones": [
-        "el-molinet"
-      ],
-      "matchedAlias": {
-        "el-molinet": "molinet"
-      },
-      "dana": false,
-      "amount": 10807.16,
-      "amountKind": "final",
-      "date": "2019-08-05",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5544196,
-        -0.5510476
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "el Molinet",
-        "matchedText": "el Molinet",
-        "sourceId": "el-molinet"
-      }
-    },
-    {
       "id": "555312",
       "zones": [],
       "matchedAlias": {},
@@ -1371,6 +1346,27 @@
       }
     },
     {
+      "id": "1889876#4192555",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 12201,
+      "amountKind": "final",
+      "date": "2023-02-03",
+      "contractType": "supplies",
+      "categoryTitle": "industry",
+      "point": [
+        39.5484923,
+        -0.5816335
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carretera de Vilamarxant",
+        "matchedText": "Carretera de Vilamarxant",
+        "sourceId": "carretera-de-vilamarxant"
+      }
+    },
+    {
       "id": "1892105#5071444",
       "zones": [],
       "matchedAlias": {},
@@ -1392,24 +1388,28 @@
       }
     },
     {
-      "id": "1889876#4192555",
-      "zones": [],
-      "matchedAlias": {},
+      "id": "695744",
+      "zones": [
+        "el-molinet"
+      ],
+      "matchedAlias": {
+        "el-molinet": "molinet"
+      },
       "dana": false,
-      "amount": 12201,
+      "amount": 10807.16,
       "amountKind": "final",
-      "date": "2023-02-03",
-      "contractType": "supplies",
-      "categoryTitle": "industry",
+      "date": "2019-08-05",
+      "contractType": "construction",
+      "categoryTitle": "other",
       "point": [
-        39.5484923,
-        -0.5816335
+        39.5544196,
+        -0.5510476
       ],
       "place": {
-        "kind": "street",
-        "name": "Carretera de Vilamarxant",
-        "matchedText": "Carretera de Vilamarxant",
-        "sourceId": "carretera-de-vilamarxant"
+        "kind": "urbanizacion",
+        "name": "el Molinet",
+        "matchedText": "el Molinet",
+        "sourceId": "el-molinet"
       }
     },
     {
@@ -1649,6 +1649,31 @@
         "name": "Carrer Major",
         "matchedText": "Carrer Major",
         "sourceId": "carrer-major"
+      }
+    },
+    {
+      "id": "7482558",
+      "zones": [
+        "urbanitzacio-els-pous"
+      ],
+      "matchedAlias": {
+        "urbanitzacio-els-pous": "els pous"
+      },
+      "dana": false,
+      "amount": 7062.52,
+      "amountKind": "final",
+      "date": "2025-02-20",
+      "contractType": "services",
+      "categoryTitle": "agriculture",
+      "point": [
+        39.5233167,
+        -0.5191743
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Urbanització Els Pous",
+        "matchedText": "Urbanització Els Pous",
+        "sourceId": "urbanitzacio-els-pous"
       }
     },
     {
@@ -1962,31 +1987,6 @@
       }
     },
     {
-      "id": "7482558",
-      "zones": [
-        "urbanitzacio-els-pous"
-      ],
-      "matchedAlias": {
-        "urbanitzacio-els-pous": "els pous"
-      },
-      "dana": false,
-      "amount": 7062.52,
-      "amountKind": "final",
-      "date": "2025-02-20",
-      "contractType": "services",
-      "categoryTitle": "agriculture",
-      "point": [
-        39.5233167,
-        -0.5191743
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Urbanització Els Pous",
-        "matchedText": "Urbanització Els Pous",
-        "sourceId": "urbanitzacio-els-pous"
-      }
-    },
-    {
       "id": "1562430",
       "zones": [],
       "matchedAlias": {},
@@ -2029,15 +2029,15 @@
       }
     },
     {
-      "id": "24098",
+      "id": "2460010",
       "zones": [],
       "matchedAlias": {},
       "dana": false,
-      "amount": 377848.8,
+      "amount": 36990,
       "amountKind": "final",
-      "date": "2020-01-15",
+      "date": "2021-10-06",
       "contractType": "construction",
-      "categoryTitle": "construction",
+      "categoryTitle": "other",
       "point": [
         39.4767673,
         -0.585373
@@ -2050,15 +2050,15 @@
       }
     },
     {
-      "id": "2460010",
+      "id": "24098",
       "zones": [],
       "matchedAlias": {},
       "dana": false,
-      "amount": 36990,
+      "amount": 377848.8,
       "amountKind": "final",
-      "date": "2021-10-06",
+      "date": "2020-01-15",
       "contractType": "construction",
-      "categoryTitle": "other",
+      "categoryTitle": "construction",
       "point": [
         39.4767673,
         -0.585373
@@ -2293,6 +2293,27 @@
       }
     },
     {
+      "id": "554861",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 6500,
+      "amountKind": "final",
+      "date": "2018-04-11",
+      "contractType": "services",
+      "categoryTitle": "other",
+      "point": [
+        39.47822,
+        -0.58302
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Polígono Industrial Masía Baló",
+        "matchedText": "Polígono Industrial Masía Baló",
+        "sourceId": "poligon-industrial-masia-balo"
+      }
+    },
+    {
       "id": "86822",
       "zones": [],
       "matchedAlias": {},
@@ -2418,27 +2439,6 @@
         "name": "Col·legi d'Educació Infantil i Primària Cervantes",
         "matchedText": "Col·legi d'Educació Infantil i Primària Cervantes",
         "sourceId": "way-1097452806"
-      }
-    },
-    {
-      "id": "554861",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 6500,
-      "amountKind": "final",
-      "date": "2018-04-11",
-      "contractType": "services",
-      "categoryTitle": "other",
-      "point": [
-        39.47822,
-        -0.58302
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Polígono Industrial Masía Baló",
-        "matchedText": "Polígono Industrial Masía Baló",
-        "sourceId": "poligon-industrial-masia-balo"
       }
     },
     {
@@ -2769,6 +2769,31 @@
       }
     },
     {
+      "id": "1705904",
+      "zones": [
+        "urbanitzacio-entretarongers"
+      ],
+      "matchedAlias": {
+        "urbanitzacio-entretarongers": "entrenaranjos"
+      },
+      "dana": false,
+      "amount": 103920,
+      "amountKind": "final",
+      "date": "2022-06-07",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5533441,
+        -0.5383653
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Urbanització Entretarongers",
+        "matchedText": "Urbanització Entretarongers",
+        "sourceId": "urbanitzacio-entretarongers"
+      }
+    },
+    {
       "id": "310978",
       "zones": [],
       "matchedAlias": {},
@@ -2808,31 +2833,6 @@
         "name": "Cementerio de San Jaime",
         "matchedText": "Cementerio de San Jaime",
         "sourceId": "way-740051593"
-      }
-    },
-    {
-      "id": "1705904",
-      "zones": [
-        "urbanitzacio-entretarongers"
-      ],
-      "matchedAlias": {
-        "urbanitzacio-entretarongers": "entrenaranjos"
-      },
-      "dana": false,
-      "amount": 103920,
-      "amountKind": "final",
-      "date": "2022-06-07",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5533441,
-        -0.5383653
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Urbanització Entretarongers",
-        "matchedText": "Urbanització Entretarongers",
-        "sourceId": "urbanitzacio-entretarongers"
       }
     },
     {
@@ -3296,27 +3296,6 @@
       }
     },
     {
-      "id": "649191",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 7997,
-      "amountKind": "final",
-      "date": "2019-03-30",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5465928,
-        -0.572529
-      ],
-      "place": {
-        "kind": "street",
-        "name": "Carrer del Cronista Cerveró",
-        "matchedText": "Carrer del Cronista Cerveró",
-        "sourceId": "carrer-del-cronista-cervero"
-      }
-    },
-    {
       "id": "4863213",
       "zones": [],
       "matchedAlias": {},
@@ -3508,6 +3487,27 @@
       }
     },
     {
+      "id": "649191",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 7997,
+      "amountKind": "final",
+      "date": "2019-03-30",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.5465928,
+        -0.572529
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carrer del Cronista Cerveró",
+        "matchedText": "Carrer del Cronista Cerveró",
+        "sourceId": "carrer-del-cronista-cervero"
+      }
+    },
+    {
       "id": "4811930",
       "zones": [
         "el-molinet"
@@ -3593,11 +3593,11 @@
     }
   ],
   "builtFrom": {
-    "civic-poi.json": "5f5589b39b62",
+    "civic-poi.json": "6d6357c554ae",
     "gazetteer-supplement.json": "b3013a1e0efe",
-    "geo.json": "948cb1436e6b",
+    "geo.json": "99b3f03b5bb4",
     "place-overrides.json": "5878849f1684",
     "streets.json": "8d674695e103",
-    "tenders.json": "c4c1c10d1d44"
+    "tenders.json": "19488dca8b50"
   }
 }

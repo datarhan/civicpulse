@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T08:17:49.754Z",
+  "generatedAt": "2026-12-23T11:57:37.771Z",
   "clusters": [
     {
       "clusterId": "106jgdk",
@@ -8,25 +8,23 @@
         "1jyax7s",
         "44du5s",
         "6ag2pr",
-        "7vbbng",
         "7x2o0w",
-        "n1iok",
         "rsptzo",
+        "sw7lzz",
         "tn8njk"
       ],
       "outlets": [
         "ABC",
+        "Diario Sur",
         "Diario de Sevilla",
-        "EL PAÍS",
         "El Periódico de Aquí",
         "LaSexta",
-        "Leonoticias",
         "Levante-EMV",
         "Mundo Deportivo"
       ],
       "fuentesOficiales": [],
       "earliestDate": "2026-11-25T08:00:00.000Z",
-      "latestDate": "2026-12-18T04:53:11.000Z",
+      "latestDate": "2026-12-21T15:07:31.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -78,6 +76,27 @@
       }
     },
     {
+      "clusterId": "1no1xno",
+      "articleIds": [
+        "1mtw29o",
+        "llcrey"
+      ],
+      "outlets": [
+        "El Periódico de Aquí",
+        "Levante-EMV"
+      ],
+      "fuentesOficiales": [],
+      "earliestDate": "2026-12-02T08:00:00.000Z",
+      "latestDate": "2026-12-05T07:00:00.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      }
+    },
+    {
       "clusterId": "6z1o74",
       "articleIds": [
         "139t7yw",
@@ -100,16 +119,37 @@
         "sin-datos": 0,
         "promesa-repetida": 0
       }
+    },
+    {
+      "clusterId": "t7tlk",
+      "articleIds": [
+        "1enz6sn",
+        "pb4fem"
+      ],
+      "outlets": [
+        "El Debate",
+        "El Periódico de Aquí"
+      ],
+      "fuentesOficiales": [],
+      "earliestDate": "2026-12-23T10:05:07.000Z",
+      "latestDate": "2026-12-23T10:57:54.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      }
     }
   ],
   "stats": {
-    "totalClusters": 4,
+    "totalClusters": 6,
     "triangulated3Plus": 1
   },
   "builtFrom": {
-    "plenos-agendas.json": "565f53b85bf5",
+    "plenos-agendas.json": "1d9fdd38f088",
     "press-claims-verified.json": "80351f65351f",
-    "press.json": "e95edacddbca",
+    "press.json": "3784cb8dcdc8",
     "promises.json": "fea8947324ef"
   }
 }

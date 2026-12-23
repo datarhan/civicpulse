@@ -124,7 +124,7 @@ test.describe('Reportaje · conteo de visitantes (/reportajes/conteo-visitantes)
     ).toBeVisible()
     await expect(
       page.getByText(
-        /con registro GVRTE\/2026\/4309357\. El 25 de noviembre de 2026 lo concedieron/,
+        /con registro GVRTE\/2026\/4309357\. El 25 de noviembre de 2026 estimaron la solicitud\./,
       ),
     ).toBeVisible()
     // Hubo DOS filas remitidas —ésta y la de la Secretaría de Estado que remitió

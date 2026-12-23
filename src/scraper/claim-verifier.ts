@@ -616,28 +616,71 @@ function tenderCouldRefute(
  * `r?.findings ?? []`, y aquí sale publicada en /hallazgos.
  *
  * Mide con la regla mutua —la misma que el camino de sólo-objeto usa con su
- * suelo de 0,34—, y NO mira el importe: una fila sin importe publicado también
- * cuenta, porque lo que separa «no hay ninguno» de «hay uno y su importe no es
- * la cifra» no es el importe. No funda nada: quien la use la marca como
- * no-fundante.
+ * suelo de 0,34—, y el importe NO decide quién entra: una fila sin importe
+ * publicado también cuenta, porque lo que separa «no hay ninguno» de «hay uno y
+ * su importe no es la cifra» no es el importe. No funda nada: quien la use la
+ * marca como no-fundante.
  *
  * Y sólo tiene sentido donde ese camino corrió: el que la llama lo pide con
  * `leyoContratos`. Sin cifra que cotejar no hubo fila que se cayera, y lo que
  * el barrido encontraba entonces era un parecido de dos palabras en un título
  * —«la Comunidad Valenciana cuenta con … 5 millones de personas» colgada del
  * Plan de Movilidad—, enseñado sobre «Fuentes comprobadas: ninguna».
+ *
+ * Los empates son lo normal: todo título que contiene el objeto ENTERO puntúa 1.
+ * Ganaba el primero del fichero, que lo ordena el origen, y el 22-12-2026 un
+ * reordenamiento cambió el expediente y la frase de la cita del canon sin que
+ * cambiara ninguna de las filas que empataban. Ahora, entre ellas (`ganaElEmpate`),
+ * la del importe más cercano a la cifra citada; las que no lo publican, al final.
+ * Con las filas de ese día, en la del canon es la concesión, el caso para el que
+ * nació esto; la regla no la reconoce, sólo la encuentra más cerca. No la de mayor
+ * Jaccard: premia el título corto, y ahí ponía el agua embotellada de una feria.
  */
 function mejorCasiPorObjeto(
   entity: string | undefined,
   rows: TenderRow[],
+  citado: number | undefined,
 ): { row: TenderRow; sim: number } | null {
   if (!entity) return null
   let mejor: { row: TenderRow; sim: number } | null = null
   for (const t of rows) {
     const sim = puntuacionObjeto(solapamientoMutuo(entity, tenderTitle(t)))
-    if (sim >= 0.34 && (mejor === null || sim > mejor.sim)) mejor = { row: t, sim }
+    if (sim < 0.34) continue
+    if (
+      mejor === null ||
+      sim > mejor.sim ||
+      (sim === mejor.sim && ganaElEmpate(t, mejor.row, citado))
+    ) {
+      mejor = { row: t, sim }
+    }
   }
   return mejor
+}
+
+/**
+ * Cuántas veces cabe una cifra en la otra: 1 es la misma. Sin importe publicado,
+ * infinito; sin cifra citada, todas las que lo publican quedan a la misma distancia.
+ */
+function vecesDeDistancia(citado: number | undefined, t: TenderRow): number {
+  const importe = tenderAmount(t)
+  if (importe == null) return Infinity
+  if (!citado || citado <= 0) return Number.MAX_VALUE
+  return Math.max(citado, importe) / Math.min(citado, importe)
+}
+
+/**
+ * ¿Va `a` delante de `b`, si sus títulos se parecen lo mismo a lo citado? Con el
+ * importe también igual (el mismo expediente está en contratos y en
+ * licitaciones), decide el texto y, al final, el propio importe: cualquier orden
+ * vale si no es el del fichero.
+ */
+function ganaElEmpate(a: TenderRow, b: TenderRow, citado: number | undefined): boolean {
+  const da = vecesDeDistancia(citado, a)
+  const db = vecesDeDistancia(citado, b)
+  if (da !== db) return da < db
+  const clave = (t: TenderRow) =>
+    `${tenderTitle(t)}\n${t.permalink ?? ''}\n${tenderAmount(t) ?? ''}`
+  return clave(a) < clave(b)
 }
 
 // El parecido de dos importes y su umbral de «prácticamente exacto» viven con
@@ -1370,7 +1413,11 @@ export function verifyClaim(inputs: VerifierInputs): ClaimVerification {
   const casi =
     evidence.some((e) => e.kind === 'tender') || !importeLeyoContratos || !leyoContratos(checked)
       ? null
-      : mejorCasiPorObjeto(claim.entities.referencedEntity, tenderList)
+      : mejorCasiPorObjeto(
+          claim.entities.referencedEntity,
+          tenderList,
+          claim.entities.amountEuros ?? undefined,
+        )
   if (casi) {
     const importe = tenderAmount(casi.row)
     evidence.push({

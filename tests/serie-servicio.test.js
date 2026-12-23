@@ -166,7 +166,9 @@ describe('el hueco del calendario se marca, no sólo se deja en blanco', () => {
     // clases —un hueco tapa siempre 2020, porque 2020 le falta a todo el
     // mundo— y que las dos clases EXISTEN. Rebajarla a «hay algún hueco» sería
     // dejar de medir lo que esto medía.
-    const conSerie = indicadores.filter((i) => i.valor !== null && declarados(i).length >= 2)
+    // Con toda serie publicada, titule o no: el agua y el alcantarillado, los del
+    // hueco largo, se quedan sin cociente en la entrega de 2025.
+    const conSerie = indicadores.filter((i) => declarados(i).length >= 2)
     expect(conSerie.length).toBeGreaterThan(0)
     let soloCalendario = 0
     let deDeclaracion = 0
@@ -315,7 +317,9 @@ describe('el puente punteado sobre el año que falta', () => {
     // a cero por medio—, así que lo que se exige no es el año concreto sino la
     // propiedad: el puente cruza 2020, se apoya en entregas que EXISTEN, y
     // ninguna de las dos es una cifra que la propia tarjeta declara ilegible.
-    const conSerie = indicadores.filter((i) => i.valor !== null && declarados(i).length >= 2)
+    // Con toda serie publicada, titule o no: el agua y el alcantarillado, los del
+    // hueco largo, se quedan sin cociente en la entrega de 2025.
+    const conSerie = indicadores.filter((i) => declarados(i).length >= 2)
     expect(conSerie.length).toBeGreaterThan(0)
     let largos = 0
     for (const i of conSerie) {

@@ -8,6 +8,7 @@
  *   npm run opinion -- replica <id> --autor "<quien>" --texto-de <fichero> [--url <url>]
  *   npm run opinion -- corregir <id> --de <fichero con {titulo, cuerpo}> --motivo "<por qué>"
  *   npm run opinion -- retirar <id> --motivo "<por qué>"
+ *   npm run opinion -- corregir-retirada <id> --texto-de <fichero> --motivo "<por qué>"
  *   npm run opinion -- validar
  *
  * El borrador vive en `editorial/` (no se versiona, y `check:editorial` se
@@ -23,6 +24,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   corregirOpinion,
+  corregirRetirada,
   opinionesVacias,
   publicarOpinion,
   replicarOpinion,
@@ -151,8 +153,23 @@ function main(): void {
         process.stdout.write(`[opinion] «${id}» retirada, con su motivo\n`)
         return
       }
+      case 'corregir-retirada': {
+        const textoDe = opcion('--texto-de')
+        const motivo = opcion('--motivo')
+        if (!id || !textoDe || !motivo)
+          falla('uso: corregir-retirada <id> --texto-de <fichero> --motivo "<por qué>"', 2)
+        const texto = readFileSync(resolve(textoDe), 'utf8').trim()
+        escribir(corregirRetirada(leer(), id, texto, motivo, hoy()))
+        process.stdout.write(
+          `[opinion] motivo de retirada de «${id}» corregido; el anterior queda en su registro\n`,
+        )
+        return
+      }
       default:
-        falla('órdenes: init · validar · publicar · replica · corregir · retirar', 2)
+        falla(
+          'órdenes: init · validar · publicar · replica · corregir · retirar · corregir-retirada',
+          2,
+        )
     }
   } catch (e) {
     falla((e as Error).message)

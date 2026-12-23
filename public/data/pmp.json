@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-08-12T08:04:57.339Z",
+  "generatedAt": "2026-12-22T19:40:01.998Z",
   "source": {
     "serie": "https://www.hacienda.gob.es/cdi/pmp/pmp-series-rd-1040-2017.xlsx",
-    "norma": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-15446",
+    "norma": "https://www.boe.es/buscar/act.php?id=BOE-A-2017-15364",
     "hoja": "Tabla 6.3"
   },
   "plazoLegalDias": 30,
@@ -11,15 +11,15 @@
     "nombre": "Riba-roja de Túria"
   },
   "ultimo": {
-    "periodo": "2026-T1",
-    "dias": 62.68,
-    "percentil": 94,
+    "periodo": "2026-T3",
+    "dias": 53.01,
+    "percentil": 93,
     "distribucion": {
-      "periodo": "2026-T1",
-      "n": 6013,
-      "p25": 7.69,
-      "mediana": 15.47,
-      "p75": 27.14
+      "periodo": "2026-T3",
+      "n": 6343,
+      "p25": 5.025,
+      "mediana": 12.12,
+      "p75": 23.505000000000003
     }
   },
   "serie": [
@@ -365,10 +365,10 @@
       "percentil": 95,
       "distribucion": {
         "periodo": "2025-T2",
-        "n": 5831,
-        "p25": 6.465,
-        "mediana": 13.95,
-        "p75": 25.1
+        "n": 6302,
+        "p25": 5.47,
+        "mediana": 13.094999999999999,
+        "p75": 24.2075
       }
     },
     {
@@ -406,12 +406,36 @@
         "mediana": 15.47,
         "p75": 27.14
       }
+    },
+    {
+      "periodo": "2026-T2",
+      "dias": 56.96,
+      "percentil": 93,
+      "distribucion": {
+        "periodo": "2026-T2",
+        "n": 6328,
+        "p25": 5.3975,
+        "mediana": 12.934999999999999,
+        "p75": 23.77
+      }
+    },
+    {
+      "periodo": "2026-T3",
+      "dias": 53.01,
+      "percentil": 93,
+      "distribucion": {
+        "periodo": "2026-T3",
+        "n": 6343,
+        "p25": 5.025,
+        "mediana": 12.12,
+        "p75": 23.505000000000003
+      }
     }
   ],
   "stats": {
-    "puntos": 32,
+    "puntos": 34,
     "desde": "2018-T2",
-    "hasta": "2026-T1",
-    "universo": 6013
+    "hasta": "2026-T3",
+    "universo": 6343
   }
 }

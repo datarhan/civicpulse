@@ -356,7 +356,13 @@ describe('en la ficha del servicio', () => {
     ['ca', 'sin estado', ': no diu que la xifra siga de ningú.'],
   ])('la nota de quién responde, %s y %s al lado', async (lang, caso, fin) => {
     localStorage.setItem('cp:lang', lang)
-    const [conEstado] = resultadosDe(ZONAS)
+    // «Quién responde» sólo está en la ficha con cociente, y una entrega puede
+    // dejar a un servicio sin él: en la de 2025 los parques vienen con cero m².
+    const id = [ZONAS, DEPORTES].find((s) =>
+      IND.indicadores.some((i) => i.id === s && i.valor !== null),
+    )
+    expect(id, 'ninguno de los dos servicios tiene cociente').toBeTruthy()
+    const [conEstado] = resultadosDe(id)
     expect(conEstado.declara).toBe('estado')
     const { declara: _d, ...sinEstado } = conEstado
     const RESULTADO = {
@@ -365,8 +371,8 @@ describe('en la ficha del servicio', () => {
       'sin estado': sinEstado,
     }
     const COMP = JSON.parse(readFileSync('public/data/competencias.json', 'utf8'))
-    expect(COMP.asignaciones.some((a) => a.clave === ZONAS)).toBe(true)
-    const { container } = ficha(ZONAS, [RESULTADO[caso]], {
+    expect(COMP.asignaciones.some((a) => a.clave === id)).toBe(true)
+    const { container } = ficha(id, [RESULTADO[caso]], {
       '/data/competencias.json': COMP,
       // Sin veda: con ella no hay nombre ni nota.
       '/data/promises.json': { frozenUntil: null, items: [] },

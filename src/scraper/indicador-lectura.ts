@@ -126,7 +126,7 @@ export function lecturaVisible(lectura: Lectura, ya: YaEnPantalla): LecturaVisib
  */
 export const SALVEDAD_DENOMINADOR_CONGELADO =
   'El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque ' +
-  'nadie ha vuelto a medir el denominador.'
+  'la cantidad entre la que se divide se repite de una entrega a otra.'
 
 /**
  * El «X de Y» de la declaración congelada, con su grupo dicho en palabras.
@@ -517,7 +517,7 @@ export function leerIndicador(i: Indicador): Lectura {
 
 const COMO_MUNICIPAL: Record<string, string> = {
   'periodo-medio-pago':
-    'El plazo lo fija la ley, no esta página: superarlo obliga al ayuntamiento a publicar un plan de tesorería.',
+    'El plazo lo fija la ley, no esta página: superarlo obliga al ayuntamiento a detallar en su plan de tesorería cómo volverá a cumplirlo.',
   'gasto-por-habitante':
     'Es cuánto se dedica por vecino, no lo que se consigue: gastar más puede ser más servicio o menos eficiencia, y la cifra sola no distingue las dos cosas.',
   'licitador-unico':

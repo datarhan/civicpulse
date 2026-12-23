@@ -264,7 +264,7 @@ export interface DeclaracionMagnitud {
  * Es la pregunta que ninguna guarda de datos puede hacer, porque la cifra
  * publicada resuelve perfectamente a la celda que cita y la celda dice justo
  * eso. Lo que falla es lo que la tarjeta deja entender: si el coste se actualiza
- * cada entrega y la unidad física no, el €/t sube sin que el servicio haya
+ * cada entrega y la unidad física no, el €/t cambia sin que el servicio haya
  * cambiado.
  *
  * `paresCongelados` no es decoración. Sin él la salvedad se lee como «este

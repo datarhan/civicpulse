@@ -107,6 +107,17 @@ describe('scraper/indicadores — declaración congelada', () => {
     expect(residuos.declaracion!.numerador.congelada).toBe(false)
   })
 
+  it('con la casilla a cero en la última entrega ya no dice que la cifra se repite', () => {
+    // Los parques: 740.046 m² de 2019 a 2024 y 0 en 2025. La serie salta el
+    // cero, y la ficha seguía diciendo «declara la misma cifra» en presente.
+    const conCero = [...propias.slice(0, -1), fila('46214', 2024, 1250000, 0)]
+    const i = byId(construir(conCero), 'a1621-coste-unitario')
+    expect(i.denominador.estado).toBe('no-declarado')
+    expect(i.declaracion!.denominador.congelada).toBe(false)
+    expect(i.declaracion!.denominador.desde).toBeNull()
+    expect(i.caveats.join(' ')).not.toMatch(/declara la misma cifra/)
+  })
+
   it('cuenta cuántos comparables hacen lo mismo, para no señalar a uno solo', () => {
     // Sin esto la salvedad se lee como «este ayuntamiento es especialmente
     // descuidado», cuando la mitad de la banda hace exactamente igual. La

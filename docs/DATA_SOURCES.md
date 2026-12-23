@@ -60,7 +60,7 @@ Everything produced by the convention above. Safe to delete and rebuild.
 | `eficiencia-preguntas.json`                         | `src/scraper/eficiencia-preguntas.ts` · curated · hand-edit via PR                                                                                                                                                                                                                                                                |
 | `resultados-replicas.json`                          | `src/scraper/resultado-replica.ts` · `npm run resultado-reply` · `check:resultados-replicas` · absent until the first reply                                                                                                                                                                                                       |
 | `competencias.json`                                 | `src/scraper/competencias.ts` · curated · hand-edit via PR · `npm run competencia-reply` · `check:competencias`                                                                                                                                                                                                                   |
-| `opiniones-editor.json`                             | `src/scraper/opinion-editor.ts` · `npm run opinion -- publicar / replica / corregir / retirar` · `check:opiniones` · drafts in `editorial/opiniones/`                                                                                                                                                                             |
+| `opiniones-editor.json`                             | `src/scraper/opinion-editor.ts` · `npm run opinion -- publicar / replica / corregir / retirar / corregir-retirada` · `check:opiniones` · drafts in `editorial/opiniones/`                                                                                                                                                         |
 | `officials-corrections.json`                        | `src/scraper/officials-corrections.ts` · `npm run roster-correction` (`--alta` / `--baja` / `--retirar` / `--reply` / `--apply`) · `check:officials-corrections`                                                                                                                                                                  |
 | `contract-corrections.json`                         | `src/scraper/contract-corrections.ts` · `npm run contract-correction` (`--add` / `--add-repeticion` / `--retirar`) · `check:contract-corrections`                                                                                                                                                                                 |
 | `temas-cargos.json`                                 | `src/scraper/temas-cargos.ts` · `npm run tema-cargo` (`--add` / `--retirar` / `--list`) · word → delegated area, names nobody; drift (an area nobody holds today) reds `tests/temas-cargos.test.ts`                                                                                                                               |
@@ -440,7 +440,8 @@ overwrites it. Change the bot's SQLite instead.
   Criminalidad» travels in the snapshot and the card.
 - **Surfaces** — `/eficiencia` (police card result block), `/datos`
 - **Gotchas** — era joins are BY NORMALIZED NAME (INE-keyed joins silently
-  dropped 2020–2022); T4 = full year; each file also carries the prior year.
+  dropped 2020–2022); T4 = full year; which other years a
+  file carries is read from its header (the 2022 one has 2019 and 2021).
   Cadence `manual` 420d.
 
 ### Calidad del agua de consumo (outcome beside the water-supply card)

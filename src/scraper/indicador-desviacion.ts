@@ -16,7 +16,7 @@
  *
  * ## Las cuatro reglas, y por qué son las que son
  *
- *  · **umbral-legal** — la norma fija el número (PMP: 30 días, RD 1040/2017).
+ *  · **umbral-legal** — la norma fija el número (PMP: 30 días, Ley 3/2004).
  *    Es la más fuerte de las cuatro porque no compara con nadie ni juzga nada:
  *    la ley dice 30 y la fuente dice 62,7.
  *  · **posicion-alta / posicion-baja** — fuera del p10–p90 de municipios que

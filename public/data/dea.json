@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-21T12:28:20.999Z",
+  "generatedAt": "2026-12-23T11:58:01.116Z",
   "fuente": {
     "snapshot": "coste-efectivo.json",
-    "entrega": 2024,
+    "entrega": 2025,
     "volcado": "https://www.hacienda.gob.es/cdi/power%20bi/cesel-2021.xlsx",
     "conjunto": "cv-15k-40k"
   },
@@ -17,24 +17,25 @@
   },
   "declaracion": {
     "minEntregas": 4,
-    "entregas": 10,
+    "entregas": 11,
     "unidadSeries": 280,
-    "unidadCongeladas": 174,
-    "costeSeries": 265,
-    "costeCongeladas": 2,
+    "unidadCongeladas": 163,
+    "costeSeries": 266,
+    "costeCongeladas": 0,
     "propias": [
       {
         "programa": "a1621",
         "label": "Recogida de residuos",
         "unidad": "€/t",
         "magnitud": "unidad",
-        "congelada": true,
-        "entregas": 10,
-        "valor": 11059.41,
-        "repeticionesFinales": 5,
-        "congeladaDesde": 2019,
+        "congelada": false,
+        "entregas": 11,
+        "valor": 9451.2,
+        "repeticionesFinales": 1,
+        "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a1621",
@@ -42,12 +43,13 @@
         "unidad": "€/t",
         "magnitud": "coste",
         "congelada": false,
-        "entregas": 10,
-        "valor": 740272.16,
+        "entregas": 11,
+        "valor": 1434773.17,
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a163",
@@ -55,12 +57,13 @@
         "unidad": "€/m²",
         "magnitud": "unidad",
         "congelada": true,
-        "entregas": 8,
+        "entregas": 9,
         "valor": 700000,
-        "repeticionesFinales": 6,
+        "repeticionesFinales": 7,
         "congeladaDesde": 2018,
         "desde": 2016,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a163",
@@ -68,25 +71,27 @@
         "unidad": "€/m²",
         "magnitud": "coste",
         "congelada": false,
-        "entregas": 10,
-        "valor": 1110650.84,
+        "entregas": 11,
+        "valor": 1491848.54,
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a165",
         "label": "Alumbrado público",
         "unidad": "€/punto de luz",
         "magnitud": "unidad",
-        "congelada": true,
-        "entregas": 10,
-        "valor": 4514,
-        "repeticionesFinales": 5,
-        "congeladaDesde": 2019,
+        "congelada": false,
+        "entregas": 11,
+        "valor": 6613,
+        "repeticionesFinales": 1,
+        "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a165",
@@ -94,25 +99,27 @@
         "unidad": "€/punto de luz",
         "magnitud": "coste",
         "congelada": false,
-        "entregas": 10,
-        "valor": 664679.12,
+        "entregas": 11,
+        "valor": 490102.79,
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a171/170P",
         "label": "Parques y jardines",
         "unidad": "€/m²",
         "magnitud": "unidad",
-        "congelada": true,
+        "congelada": false,
         "entregas": 10,
         "valor": 740046,
         "repeticionesFinales": 5,
-        "congeladaDesde": 2019,
+        "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2024,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a171/170P",
@@ -120,12 +127,13 @@
         "unidad": "€/m²",
         "magnitud": "coste",
         "congelada": false,
-        "entregas": 8,
-        "valor": 1496512.27,
+        "entregas": 9,
+        "valor": 1560336.17,
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2016,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a164",
@@ -133,12 +141,13 @@
         "unidad": "€/m²",
         "magnitud": "unidad",
         "congelada": true,
-        "entregas": 10,
+        "entregas": 11,
         "valor": 9911,
-        "repeticionesFinales": 5,
+        "repeticionesFinales": 6,
         "congeladaDesde": 2019,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       },
       {
         "programa": "a164",
@@ -146,12 +155,13 @@
         "unidad": "€/m²",
         "magnitud": "coste",
         "congelada": false,
-        "entregas": 10,
-        "valor": 45053.27,
+        "entregas": 11,
+        "valor": 47282.74,
         "repeticionesFinales": 1,
         "congeladaDesde": null,
         "desde": 2014,
-        "hasta": 2024
+        "hasta": 2025,
+        "ultimaEntrega": 2025
       }
     ]
   },
@@ -160,7 +170,7 @@
       "id": "residuos-limpieza-alumbrado",
       "titulo": "Residuos, limpieza viaria y alumbrado",
       "porQue": "Recogida de residuos, limpieza viaria y alumbrado público: tres servicios que la ley obliga a prestar en todos los municipios (artículo 26.1.a de la Ley de Bases de Régimen Local), medidos en unidades físicas —toneladas, metros cuadrados, puntos de luz—. Es la cesta que tomamos como lectura principal; las demás sirven para ver cuánto cambia el resultado al quitar o añadir servicios, y hasta dónde llega la fuente.",
-      "anio": 2024,
+      "anio": 2025,
       "rendimientos": "vrs",
       "programas": [
         {
@@ -184,17 +194,17 @@
       ],
       "cobertura": {
         "banda": 56,
-        "incluidas": 24,
+        "incluidas": 27,
         "excluidas": {
           "sin-filas": 0,
           "no-se-presta": 0,
-          "modo-no-directa": 21,
-          "coste-no-declarado": 10,
+          "modo-no-directa": 19,
+          "coste-no-declarado": 9,
           "unidad-no-declarada": 1
         }
       },
       "gradosLibertad": {
-        "n": 24,
+        "n": 27,
         "entradas": 1,
         "salidas": 3,
         "minimo": 12,
@@ -206,39 +216,39 @@
         "replicas": 2000,
         "replicasResueltas": 2000,
         "alfa": 0.05,
-        "banda": 0.10770373426734574,
-        "semilla": 2372759162
+        "banda": 0.0706060584346376,
+        "semilla": 2389536781
       },
       "propia": {
-        "theta": 0.5277107886707897,
-        "thetaCorregido": 0.4527497637865937,
-        "sesgo": 0.07496102488419598,
-        "errorEstandar": 0.06686228780678785,
+        "theta": 0.7689243716189317,
+        "thetaCorregido": 0.6097906373172266,
+        "sesgo": 0.15913373430170508,
+        "errorEstandar": 0.11508463483573833,
         "ic": {
-          "inferior": 0.2831840648581373,
-          "superior": 0.5237632341086587,
+          "inferior": 0.34309813400312583,
+          "superior": 0.7629458197832212,
           "alfa": 0.05,
           "truncadoInferior": false,
           "truncadoSuperior": false
         },
-        "razonSesgo": 1.1211256351384666,
+        "razonSesgo": 1.3827539578053887,
         "correccionRecomendada": true,
         "intervaloAcotaPorAbajo": true,
-        "thetaCrs": 0.5025164160894564,
-        "escala": 0.9522572342233263,
-        "referencias": 3,
+        "thetaCrs": 0.7079000968213764,
+        "escala": 0.9206368310721226,
+        "referencias": 2,
         "autorreferente": false,
-        "percentil": 16.666666666666664
+        "percentil": 74.07407407407408
       },
       "distribucion": {
-        "n": 24,
-        "eficientes": 9,
+        "n": 27,
+        "eficientes": 4,
         "autorreferentes": 2,
-        "p10": 0.5170171279119424,
-        "p25": 0.5740202240388981,
-        "mediana": 0.8450100027721298,
-        "p75": 0.9999999999999998,
-        "p90": 1,
+        "p10": 0.4696622759792064,
+        "p25": 0.5639839821167609,
+        "mediana": 0.703532928068314,
+        "p75": 0.768573868355706,
+        "p90": 0.9999999999999892,
         "histograma": [
           {
             "desde": 0,
@@ -258,12 +268,12 @@
           {
             "desde": 0.3,
             "hasta": 0.4,
-            "n": 1
+            "n": 2
           },
           {
             "desde": 0.4,
             "hasta": 0.5,
-            "n": 1
+            "n": 2
           },
           {
             "desde": 0.5,
@@ -273,22 +283,22 @@
           {
             "desde": 0.6,
             "hasta": 0.7,
-            "n": 2
+            "n": 4
           },
           {
             "desde": 0.7,
             "hasta": 0.8,
-            "n": 1
+            "n": 10
           },
           {
             "desde": 0.8,
             "hasta": 0.9,
-            "n": 4
+            "n": 0
           },
           {
             "desde": 0.9,
             "hasta": 1,
-            "n": 10
+            "n": 4
           }
         ]
       },
@@ -372,6 +382,14 @@
           "theta": 0.5277107886707897,
           "thetaCorregido": 0.4527497637865937,
           "eficientes": 9
+        },
+        {
+          "anio": 2025,
+          "n": 27,
+          "estado": "publicada",
+          "theta": 0.7689243716189317,
+          "thetaCorregido": 0.6097906373172266,
+          "eficientes": 4
         }
       ],
       "panel": {
@@ -384,7 +402,7 @@
       "id": "residuos-limpieza",
       "titulo": "Residuos y limpieza viaria",
       "porQue": "La misma muestra con una salida menos. Sirve para ver cuánto de la puntuación depende de añadir dimensiones: cada salida nueva da una vía más de ser extremo en algo.",
-      "anio": 2024,
+      "anio": 2025,
       "rendimientos": "vrs",
       "programas": [
         {
@@ -402,17 +420,17 @@
       ],
       "cobertura": {
         "banda": 56,
-        "incluidas": 24,
+        "incluidas": 27,
         "excluidas": {
           "sin-filas": 0,
           "no-se-presta": 0,
-          "modo-no-directa": 21,
-          "coste-no-declarado": 10,
+          "modo-no-directa": 19,
+          "coste-no-declarado": 9,
           "unidad-no-declarada": 1
         }
       },
       "gradosLibertad": {
-        "n": 24,
+        "n": 27,
         "entradas": 1,
         "salidas": 2,
         "minimo": 9,
@@ -422,51 +440,51 @@
       "motivoEstado": null,
       "bootstrap": {
         "replicas": 2000,
-        "replicasResueltas": 1981,
+        "replicasResueltas": 1999,
         "alfa": 0.05,
-        "banda": 0.15975930524439608,
-        "semilla": 94158220
+        "banda": 0.0801020664242387,
+        "semilla": 110935839
       },
       "propia": {
-        "theta": 0.42648676586998324,
-        "thetaCorregido": 0.3317791972487233,
-        "sesgo": 0.09470756862125995,
-        "errorEstandar": 0.08655774992357548,
+        "theta": 0.34661356602154425,
+        "thetaCorregido": 0.28349826934359595,
+        "sesgo": 0.0631152966779483,
+        "errorEstandar": 0.05744109160750577,
         "ic": {
-          "inferior": 0.09020088563060907,
-          "superior": 0.4224994158031965,
+          "inferior": 0.14679598758383636,
+          "superior": 0.3438325934399932,
           "alfa": 0.05,
           "truncadoInferior": false,
           "truncadoSuperior": false
         },
-        "razonSesgo": 1.0941546967762008,
+        "razonSesgo": 1.0987830299120063,
         "correccionRecomendada": true,
         "intervaloAcotaPorAbajo": true,
-        "thetaCrs": 0.19950093483796996,
-        "escala": 0.46777755091886924,
+        "thetaCrs": 0.22059898611068784,
+        "escala": 0.6364407159325559,
         "referencias": 2,
         "autorreferente": false,
-        "percentil": 41.66666666666667
+        "percentil": 29.629629629629626
       },
       "distribucion": {
-        "n": 24,
-        "eficientes": 7,
+        "n": 27,
+        "eficientes": 2,
         "autorreferentes": 0,
-        "p10": 0.191270605167888,
-        "p25": 0.27121754356880423,
-        "mediana": 0.5933915665137093,
-        "p75": 0.9999999999999997,
-        "p90": 1,
+        "p10": 0.1987354443747487,
+        "p25": 0.29023570612783534,
+        "mediana": 0.43224943732253396,
+        "p75": 0.5223414633471029,
+        "p90": 0.6413032831063042,
         "histograma": [
           {
             "desde": 0,
             "hasta": 0.1,
-            "n": 0
+            "n": 1
           },
           {
             "desde": 0.1,
             "hasta": 0.2,
-            "n": 3
+            "n": 2
           },
           {
             "desde": 0.2,
@@ -481,22 +499,22 @@
           {
             "desde": 0.4,
             "hasta": 0.5,
-            "n": 1
+            "n": 8
           },
           {
             "desde": 0.5,
             "hasta": 0.6,
-            "n": 2
+            "n": 5
           },
           {
             "desde": 0.6,
             "hasta": 0.7,
-            "n": 1
+            "n": 2
           },
           {
             "desde": 0.7,
             "hasta": 0.8,
-            "n": 2
+            "n": 0
           },
           {
             "desde": 0.8,
@@ -506,7 +524,7 @@
           {
             "desde": 0.9,
             "hasta": 1,
-            "n": 8
+            "n": 2
           }
         ]
       },
@@ -590,6 +608,14 @@
           "theta": 0.42648676586998324,
           "thetaCorregido": 0.3317791972487233,
           "eficientes": 7
+        },
+        {
+          "anio": 2025,
+          "n": 27,
+          "estado": "publicada",
+          "theta": 0.34661356602154425,
+          "thetaCorregido": 0.28349826934359595,
+          "eficientes": 2
         }
       ],
       "panel": {
@@ -601,8 +627,8 @@
     {
       "id": "cuatro-servicios",
       "titulo": "Residuos, limpieza, parques y alumbrado",
-      "porQue": "Añade parques y jardines, que muchos municipios de la banda no declaran completo: la muestra se parte casi por la mitad para ganar una dimensión.",
-      "anio": 2024,
+      "porQue": "Añade parques y jardines, que muchos municipios de la banda no declaran completo: ganar una dimensión deja fuera a buena parte de la muestra.",
+      "anio": 2025,
       "rendimientos": "vrs",
       "programas": [
         {
@@ -632,24 +658,24 @@
       ],
       "cobertura": {
         "banda": 56,
-        "incluidas": 11,
+        "incluidas": 9,
         "excluidas": {
           "sin-filas": 0,
           "no-se-presta": 0,
-          "modo-no-directa": 25,
-          "coste-no-declarado": 18,
+          "modo-no-directa": 24,
+          "coste-no-declarado": 21,
           "unidad-no-declarada": 2
         }
       },
       "gradosLibertad": {
-        "n": 11,
+        "n": 9,
         "entradas": 1,
         "salidas": 4,
         "minimo": 15,
         "cumple": false
       },
       "estado": "insuficiente",
-      "motivoEstado": "Grados de libertad: 11 unidades comparables para 4 salidas, y la regla pide 15. Con menos, casi todo el mundo sale en la frontera y la puntuación mide el tamaño de la muestra en vez de la gestión.",
+      "motivoEstado": "Grados de libertad: 9 unidades comparables para 4 salidas, y la regla pide 15. Con menos, casi todo el mundo sale en la frontera y la puntuación mide el tamaño de la muestra en vez de la gestión.",
       "bootstrap": null,
       "propia": null,
       "distribucion": null,
@@ -733,6 +759,14 @@
           "theta": null,
           "thetaCorregido": null,
           "eficientes": null
+        },
+        {
+          "anio": 2025,
+          "n": 9,
+          "estado": "insuficiente",
+          "theta": null,
+          "thetaCorregido": null,
+          "eficientes": null
         }
       ],
       "panel": {
@@ -745,7 +779,7 @@
       "id": "cinco-servicios",
       "titulo": "Los cuatro anteriores más cementerio",
       "porQue": "Se incluye a propósito aunque no pueda publicarse. Con cinco salidas harían falta 18 unidades y la exigencia de declaración completa deja bastantes menos: es el límite real de la fuente, y esconderlo daría una idea falsa de hasta dónde llega este método.",
-      "anio": 2024,
+      "anio": 2025,
       "rendimientos": "vrs",
       "programas": [
         {
@@ -781,24 +815,24 @@
       ],
       "cobertura": {
         "banda": 56,
-        "incluidas": 10,
+        "incluidas": 8,
         "excluidas": {
           "sin-filas": 0,
           "no-se-presta": 0,
-          "modo-no-directa": 26,
-          "coste-no-declarado": 18,
+          "modo-no-directa": 25,
+          "coste-no-declarado": 21,
           "unidad-no-declarada": 2
         }
       },
       "gradosLibertad": {
-        "n": 10,
+        "n": 8,
         "entradas": 1,
         "salidas": 5,
         "minimo": 18,
         "cumple": false
       },
       "estado": "insuficiente",
-      "motivoEstado": "Grados de libertad: 10 unidades comparables para 5 salidas, y la regla pide 18. Con menos, casi todo el mundo sale en la frontera y la puntuación mide el tamaño de la muestra en vez de la gestión.",
+      "motivoEstado": "Grados de libertad: 8 unidades comparables para 5 salidas, y la regla pide 18. Con menos, casi todo el mundo sale en la frontera y la puntuación mide el tamaño de la muestra en vez de la gestión.",
       "bootstrap": null,
       "propia": null,
       "distribucion": null,
@@ -882,6 +916,14 @@
           "theta": null,
           "thetaCorregido": null,
           "eficientes": null
+        },
+        {
+          "anio": 2025,
+          "n": 8,
+          "estado": "insuficiente",
+          "theta": null,
+          "thetaCorregido": null,
+          "eficientes": null
         }
       ],
       "panel": {
@@ -896,6 +938,6 @@
     "publicadas": 2,
     "insuficientes": 2,
     "banda": 56,
-    "entrega": 2024
+    "entrega": 2025
   }
 }

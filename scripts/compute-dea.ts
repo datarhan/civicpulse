@@ -143,6 +143,7 @@ async function main() {
         congeladaDesde: s.congeladaDesde,
         desde: s.desde,
         hasta: s.hasta,
+        ultimaEntrega: s.ultimaEntrega,
       })),
     },
     especificaciones,

@@ -116,9 +116,9 @@ describe('DeclaracionEntregas — la frase de la cifra repetida sale del dato', 
     const i = congeladas.find((x) => x.id === 'a1532-150p-coste-unitario')
     const texto = parrafo(i)
     expect(texto).toMatch(/1\.066\.694/)
-    expect(texto).toMatch(/5 entregas/)
+    expect(texto).toMatch(/6 entregas/)
     expect(texto).toMatch(/1\.657\.441 en 4 entregas \(2015–2018\)/)
-    // El coste de esas cinco entregas es distinto en cada una.
+    // El coste de esas seis entregas es distinto en cada una.
     expect(texto).toMatch(/cambia en cada una/)
   })
 
@@ -137,7 +137,7 @@ describe('DeclaracionEntregas — la frase de la cifra repetida sale del dato', 
     const serie = i.serie.map((p) => (p.anio >= 2022 ? { ...p, numerador: 300_000 } : p))
     const texto = parrafo({ ...i, serie })
     expect(texto).not.toMatch(/cambia en cada una/)
-    expect(texto).toMatch(/toma 3 valores distintos en esas 5/)
+    expect(texto).toMatch(/toma 3 valores distintos en esas 6/)
   })
 
   it('si el coste no viene declarado en el tramo, no lo cuenta como cero valores', () => {
@@ -162,7 +162,8 @@ describe('DeclaracionEntregas — la frase de la cifra repetida sale del dato', 
       />,
     )
     expect(container.textContent).toContain('0,01')
-    const basura = publicado.indicadores.find((x) => x.id === 'a1621-coste-unitario')
-    expect(parrafo(basura)).toContain('11.059,41')
+    // La basura era el ejemplo hasta la entrega de 2025, que trae otra cifra.
+    const urbanismo = congeladas.find((x) => x.id === 'b151-150p-coste-unitario')
+    expect(parrafo(urbanismo)).toContain('58,01')
   })
 })

@@ -469,7 +469,8 @@ export default function AvisoLegal() {
           </li>
           <li>
             No se publica ninguna opinión del editor que nombre a una persona. Las ya publicadas que
-            nombran a alguien dejan de mostrarse hasta que termina el periodo.
+            nombran a alguien, y los motivos de las retiradas, dejan de mostrarse hasta que termina
+            el periodo.
           </li>
           <li>
             Las solicitudes de rectificación siguen atendiéndose en el mismo plazo de 24/72 h.

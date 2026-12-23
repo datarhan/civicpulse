@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:28:01.323Z",
+  "generatedAt": "2026-12-23T11:57:38.475Z",
   "source": "queja-contract-relations engine v1 (deterministic)",
   "stats": {
     "frozen": false,
@@ -24,6 +24,27 @@
         },
         "temporal": {
           "monthsAfter": 5.0516604938271605
+        }
+      },
+      "tier": "B",
+      "score": 0.55,
+      "relationLabel": "misma materia y fechas próximas",
+      "requiresHumanApproval": true
+    },
+    {
+      "quejaId": "Q-KJY6XSVG",
+      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YP1ieDIXdCVrhBlEHQFSKA%3D%3D",
+      "tenderId": "4889055#11177396",
+      "tenderTitle": "Servicio de consultoría y auditoría interna para el seguimiento anual de la Carta de Servicios municipal con el fin de garantizar la mejora continua y el cumplimiento de la norma UNE 93200:2008 sobre Cartas de Servicios como Contrato Derivado SDA servicios de arquitectura e ingeniería, consultoría y asistencia técnica (Ctto 81/2026 - ESDA1/2025).",
+      "tenderAwardDate": "2026-12-14",
+      "tenderAmount": 3400,
+      "via": "deterministic",
+      "signals": {
+        "department": {
+          "slug": "urbanismo"
+        },
+        "temporal": {
+          "monthsAfter": 5.484993827160494
         }
       },
       "tier": "B",
@@ -542,27 +563,6 @@
     },
     {
       "quejaId": "Q-KJY6XSVG",
-      "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=YP1ieDIXdCVrhBlEHQFSKA%3D%3D",
-      "tenderId": "4889055#11177396",
-      "tenderTitle": "Servicio de consultoría y auditoría interna para el seguimiento anual de la Carta de Servicios municipal con el fin de garantizar la mejora continua y el cumplimiento de la norma UNE 93200:2008 sobre Cartas de Servicios como Contrato Derivado SDA servicios de arquitectura e ingeniería, consultoría y asistencia técnica (Ctto 81/2026 - ESDA1/2025).",
-      "tenderAwardDate": "2026-12-14",
-      "tenderAmount": 3400,
-      "via": "deterministic",
-      "signals": {
-        "department": {
-          "slug": "urbanismo"
-        },
-        "temporal": {
-          "monthsAfter": 5.484993827160494
-        }
-      },
-      "tier": "B",
-      "score": 0.55,
-      "relationLabel": "misma materia y fechas próximas",
-      "requiresHumanApproval": true
-    },
-    {
-      "quejaId": "Q-KJY6XSVG",
       "tenderPermalink": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=wnCfM9ufBvL9pbnDwlaUlg%3D%3D",
       "tenderId": "4889055#11042705",
       "tenderTitle": "71000000-Servicios de arquitectura, construcción, ingeniería e inspección.",
@@ -838,8 +838,8 @@
   ],
   "builtFrom": {
     "promises.json": "fea8947324ef",
-    "quejas.json": "aeb176781096",
-    "tender-geo.json": "f0c4d23f72c6",
-    "tenders.json": "c4c1c10d1d44"
+    "quejas.json": "52ab9fc195e7",
+    "tender-geo.json": "02f8d85b0687",
+    "tenders.json": "19488dca8b50"
   }
 }

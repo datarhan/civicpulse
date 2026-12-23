@@ -12,6 +12,7 @@ import {
   opinionesVisibles,
   publicarOpinion,
   retirarOpinion,
+  corregirRetirada,
   validarOpinionesSnapshot,
 } from '../src/scraper/opinion-editor'
 import { OpinionEditor } from '../src/components/eficiencia/OpinionEditor'
@@ -198,6 +199,37 @@ describe('publicar, corregir, retirar', () => {
     ).toThrow()
   })
 
+  it('corregir el motivo de una retirada conserva el que había', () => {
+    const antes = JSON.parse(
+      snap([], [{ id: 'x', fecha: '2026-12-22', motivo: 'El motivo que había antes.' }]),
+    )
+    const porque = 'faltaba decir de qué entrega era'
+    const s = corregirRetirada(antes, 'x', 'El motivo que hay ahora.', porque, '2026-12-23')
+    expect(s.retiradas[0]).toEqual({
+      id: 'x',
+      fecha: '2026-12-22',
+      motivo: 'El motivo que hay ahora.',
+      correcciones: [{ fecha: '2026-12-23', motivo: porque, antes: 'El motivo que había antes.' }],
+    })
+    expect(() => corregirRetirada(antes, 'y', 'Otro motivo.', porque, '2026-12-23')).toThrow(
+      /no hay opinión retirada/,
+    )
+    expect(() =>
+      corregirRetirada(antes, 'x', 'El motivo que había antes.', porque, '2026-12-23'),
+    ).toThrow(/ya había/)
+    const con = (cambio) => {
+      const c = structuredClone(s)
+      Object.assign(c.retiradas[0].correcciones[0], cambio)
+      return () => validarOpinionesSnapshot(JSON.stringify(c))
+    }
+    expect(con({})).not.toThrow()
+    expect(con({ antes: 'El motivo que hay ahora.' })).toThrow(/motivo vigente/)
+    expect(con({ fecha: '2026-12-21' })).toThrow(/anterior a la retirada/)
+    // Un registro que ha perdido el texto anterior no se publica.
+    delete s.retiradas[0].correcciones[0].antes
+    expect(() => validarOpinionesSnapshot(JSON.stringify(s))).toThrow(/antes/)
+  })
+
   it('corregir guarda lo que decía; retirar deja motivo', () => {
     let s = publicarOpinion(vacio, base(), 'Firmante Ficticio', '2026-11-20', COMP)
     s = corregirOpinion(
@@ -297,6 +329,38 @@ describe('lo que lee el vecino', () => {
 
   it('en la ventana LOREG, una opinión que nombra no se pinta', () => {
     expect(pinta(conNombre(), false).textContent).toBe('')
+  })
+
+  it('una opinión retirada deja su fecha y su motivo en la página, también sin otras', () => {
+    const conRetirada = (nombresOn) =>
+      render(
+        <LocaleProvider>
+          <OpinionEditor
+            opiniones={{
+              items: [],
+              retiradas: [
+                {
+                  id: 'x',
+                  fecha: '2026-12-22',
+                  motivo: 'Motivo de prueba publicado.',
+                  correcciones: [
+                    { fecha: '2026-12-23', motivo: 'Por esto.', antes: 'El motivo de antes.' },
+                  ],
+                },
+              ],
+            }}
+            panel="coste-efectivo"
+            nombresOn={nombresOn}
+            data={IND}
+          />
+        </LocaleProvider>,
+      ).container
+    const texto = conRetirada(true).textContent
+    expect(texto).toMatch(/Opinión retirada el 22 de diciembre de 2026/)
+    expect(texto).toMatch(/Motivo corregido el 23 de diciembre de 2026.*«El motivo de antes.»/)
+    expect(texto).toContain('Motivo de prueba publicado.')
+    // El motivo es texto libre y puede nombrar a alguien: en la ventana LOREG, no.
+    expect(conRetirada(false).textContent).toBe('')
   })
 
   it('el registro de correcciones cuenta en castellano, no con un plural de máquina', () => {

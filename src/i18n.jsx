@@ -95,6 +95,8 @@ export const CATALOGUE = {
     'opinion.correcciones': 'Corregida {n} veces · ver qué cambió',
     'opinion.correcciones.una': 'Corregida una vez · ver qué cambió',
     'opinion.antes': 'Antes decía:',
+    'opinion.retirada.corregida': 'Motivo corregido el {fecha}.',
+    'opinion.retirada': 'Opinión retirada el {fecha} · ver por qué',
     'opinion.replicaVia': 'Derecho de réplica:',
     'opinion.avisoLegal': 'aviso legal',
     // El recuadro de arriba de /aviso-legal (plan de las dos lecturas, 4a.9):
@@ -160,6 +162,9 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.grupo': 'Mediana de municipios parecidos',
     'eficiencia.ccr.rotulo.mandato': 'Mandato actual',
     'eficiencia.ccr.rotulo.base': 'Índice: {base} = 100',
+    'eficiencia.ccr.rotulo.sinDato': 'Sin dato',
+    'eficiencia.ccr.basePropia':
+      'Esta fila compara desde {base}, y las demás desde {resto} o después: aquí {resto} fue un año bajo, en el coste y en las infracciones, y empezar en él haría parecer mayores las dos subidas.',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el coste por unidad sube un {pct} % en euros constantes.',
     'eficiencia.ccr.coste.baja':
@@ -170,6 +175,8 @@ export const CATALOGUE = {
     'eficiencia.ccr.grupo.baja': 'En los municipios parecidos, de {base} a {fin}, baja un {pct} %.',
     'eficiencia.ccr.grupo.igual': 'En los municipios parecidos, de {base} a {fin}, se mantiene.',
     'eficiencia.ccr.coste.sinSerie': 'No hay serie de coste suficiente desde 2021.',
+    'eficiencia.ccr.coste.cantidad':
+      'La cantidad entre la que se divide no es la misma los dos años: el Ayuntamiento declaró {a} en {base} y {b} en {fin}.',
     'eficiencia.ccr.coste.precio':
       'Es un precio, no un rendimiento: que suba no dice si el servicio es mejor o peor.',
     'eficiencia.ccr.coste.congelado':
@@ -228,7 +235,7 @@ export const CATALOGUE = {
     'eficiencia.tier.carga': 'carga de trabajo',
     'eficiencia.tier.output': 'producto',
     'eficiencia.tier.outcome': 'resultado',
-    'eficiencia.pares.atipico': 'fuera de un orden de magnitud',
+    'eficiencia.pares.atipico': 'a más de {n} veces de la mediana',
     'eficiencia.competencia.eyebrow': 'Competencia delegada',
     'eficiencia.competencia.editorial': 'La atribución la hacemos nosotros — por qué',
     'eficiencia.competencia.nota.editorial':
@@ -4130,6 +4137,8 @@ export const CATALOGUE = {
     'opinion.correcciones': 'Corregida {n} vegades · vore què va canviar',
     'opinion.correcciones.una': 'Corregida una vegada · vore què va canviar',
     'opinion.antes': 'Abans deia:',
+    'opinion.retirada.corregida': 'Motiu corregit el {fecha}.',
+    'opinion.retirada': 'Opinió retirada el {fecha} · vore per què',
     'opinion.replicaVia': 'Dret de rèplica:',
     'opinion.avisoLegal': 'avís legal',
     'avisoLegal.enBreve.titulo': 'En breu',
@@ -4188,6 +4197,9 @@ export const CATALOGUE = {
     'eficiencia.ccr.rotulo.grupo': 'Mediana de municipis semblants',
     'eficiencia.ccr.rotulo.mandato': 'Mandat actual',
     'eficiencia.ccr.rotulo.base': 'Índex: {base} = 100',
+    'eficiencia.ccr.rotulo.sinDato': 'Sense dada',
+    'eficiencia.ccr.basePropia':
+      'Esta fila compara des de {base}, i les altres des de {resto} o després: ací {resto} va ser un any baix, en el cost i en les infraccions, i començar-hi faria paréixer majors les dos pujades.',
     'eficiencia.ccr.coste.sube':
       'De {base} a {fin}, el cost per unitat puja un {pct} % en euros constants.',
     'eficiencia.ccr.coste.baja':
@@ -4198,6 +4210,8 @@ export const CATALOGUE = {
     'eficiencia.ccr.grupo.baja': 'En els municipis semblants, de {base} a {fin}, baixa un {pct} %.',
     'eficiencia.ccr.grupo.igual': 'En els municipis semblants, de {base} a {fin}, es manté.',
     'eficiencia.ccr.coste.sinSerie': 'No hi ha prou sèrie de cost des de 2021.',
+    'eficiencia.ccr.coste.cantidad':
+      "La quantitat entre la qual es dividix no és la mateixa els dos anys: l'Ajuntament va declarar {a} en {base} i {b} en {fin}.",
     'eficiencia.ccr.coste.precio':
       'És un preu, no un rendiment: que puge no diu si el servei és millor o pitjor.',
     'eficiencia.ccr.coste.congelado':
@@ -4255,7 +4269,7 @@ export const CATALOGUE = {
     'eficiencia.tier.carga': 'càrrega de treball',
     'eficiencia.tier.output': 'producte',
     'eficiencia.tier.outcome': 'resultat',
-    'eficiencia.pares.atipico': "fora d'un ordre de magnitud",
+    'eficiencia.pares.atipico': 'a més de {n} vegades de la mediana',
     'eficiencia.competencia.eyebrow': 'Competència delegada',
     'eficiencia.competencia.editorial': "L'atribució la fem nosaltres — per què",
     'eficiencia.competencia.nota.editorial':

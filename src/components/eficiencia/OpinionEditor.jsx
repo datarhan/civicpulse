@@ -155,11 +155,42 @@ function Opinion({ o, etiquetas, resultados }) {
 }
 
 /**
+ * Las opiniones retiradas, con su fecha y su motivo: sin esto, una retirada
+ * desaparecía de la página sin rastro, y `/metodologia#opinion-editor` promete
+ * lo contrario. El registro no guarda de qué panel era cada una ni si nombraba
+ * a alguien, así que se listan todas en `/eficiencia`, la única página que pinta
+ * opiniones, y ninguna durante la ventana LOREG.
+ */
+function Retiradas({ retiradas }) {
+  const t = useT()
+  const { locale } = useLocale()
+  return (
+    <div data-opiniones-retiradas="">
+      {retiradas.map((r) => (
+        <details key={r.id} className="cp-opinion-correcciones">
+          <summary>
+            {rellena(t('opinion.retirada'), { fecha: fmtDateLong(r.fecha, locale) })}
+          </summary>
+          <p>{r.motivo}</p>
+          {(r.correcciones ?? []).map((k, i) => (
+            <p key={i} className="cp-opinion-meta" data-retirada-correccion="">
+              {rellena(t('opinion.retirada.corregida'), { fecha: fmtDateLong(k.fecha, locale) })}{' '}
+              {k.motivo} {t('opinion.antes')} «{k.antes}»
+            </p>
+          ))}
+        </details>
+      ))}
+    </div>
+  )
+}
+
+/**
  * @param {{ opiniones: any, panel: 'coste-efectivo' | 'gestion', nombresOn: boolean, data: any }} props
  */
 export function OpinionEditor({ opiniones, panel, nombresOn, data }) {
   const visibles = opinionesVisibles(opiniones, panel, nombresOn)
-  if (visibles.length === 0) return null
+  const retiradas = nombresOn ? (opiniones?.retiradas ?? []) : []
+  if (visibles.length === 0 && retiradas.length === 0) return null
   const etiquetas = new Map([
     ...(data?.indicadores ?? []).map((i) => [i.id, i.etiqueta]),
     ...(data?.resultados?.items ?? []).map((r) => [r.id, r.etiqueta]),
@@ -170,6 +201,7 @@ export function OpinionEditor({ opiniones, panel, nombresOn, data }) {
       {visibles.map((o) => (
         <Opinion key={o.id} o={o} etiquetas={etiquetas} resultados={resultados} />
       ))}
+      {retiradas.length > 0 && <Retiradas retiradas={retiradas} />}
     </div>
   )
 }
