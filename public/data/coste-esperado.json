@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:08:09.903Z",
+  "generatedAt": "2026-12-23T08:38:58.489Z",
   "fuente": {
     "libro": "cesel-ccaa17-2025.xlsx",
     "entrega": 2025,
@@ -27,8 +27,8 @@
         "incluidas": 196,
         "excluidas": {
           "otro-modo": 252,
-          "sin-coste": 27,
-          "cifra-inverosimil": 4
+          "sin-coste": 28,
+          "cifra-inverosimil": 3
         }
       },
       "estado": "publicada",
@@ -849,9 +849,9 @@
         "declarantes": 479,
         "incluidas": 264,
         "excluidas": {
-          "sin-coste": 115,
+          "sin-coste": 124,
           "otro-modo": 61,
-          "cifra-inverosimil": 39
+          "cifra-inverosimil": 30
         }
       },
       "estado": "publicada",
@@ -1942,25 +1942,25 @@
       "cobertura": {
         "filas": 958,
         "declarantes": 479,
-        "incluidas": 253,
+        "incluidas": 258,
         "excluidas": {
-          "sin-coste": 38,
-          "filas-duplicadas": 141,
+          "sin-coste": 40,
+          "filas-duplicadas": 134,
           "otro-modo": 37,
           "cifra-inverosimil": 10
         }
       },
-      "estado": "sin-declaracion-propia",
-      "motivoEstado": "El municipio publica más de un coste para este servicio (regla 1): no hay un punto que dibujar.",
+      "estado": "publicada",
+      "motivoEstado": null,
       "modelo": {
-        "n": 253,
-        "alfa": 4.194586853690719,
-        "beta": 0.8913977414304094,
-        "r2": 0.6152493904680251,
-        "sigma2": 1.1758618329983173,
-        "xMedia": 7.4714711333521855,
-        "sxx": 593.9622343396846,
-        "tCrit": 1.9694602284233294,
+        "n": 258,
+        "alfa": 4.1040039048745625,
+        "beta": 0.9047204579609813,
+        "r2": 0.6421405926189152,
+        "sigma2": 1.1612865076437027,
+        "xMedia": 7.534260291648076,
+        "sxx": 651.73074620901,
+        "tCrit": 1.9692738908845346,
         "nivelAlfa": 0.05
       },
       "muestra": [
@@ -2901,6 +2901,10 @@
           "coste": 424762.06
         },
         {
+          "poblacion": 16857,
+          "coste": 380108.49
+        },
+        {
           "poblacion": 17652,
           "coste": 564713.52
         },
@@ -2921,8 +2925,16 @@
           "coste": 443379.44
         },
         {
+          "poblacion": 21659,
+          "coste": 962912.28
+        },
+        {
           "poblacion": 22270,
           "coste": 376189.95
+        },
+        {
+          "poblacion": 24616,
+          "coste": 1560336.17
         },
         {
           "poblacion": 24702,
@@ -2965,6 +2977,10 @@
           "coste": 1864199.28
         },
         {
+          "poblacion": 55222,
+          "coste": 1084578.68
+        },
+        {
           "poblacion": 83135,
           "coste": 5512233.14
         },
@@ -2975,9 +2991,22 @@
         {
           "poblacion": 90928,
           "coste": 1832195.05
+        },
+        {
+          "poblacion": 366221,
+          "coste": 14037737.24
         }
       ],
-      "propia": null,
+      "propia": {
+        "esperado": 569076.3561767496,
+        "inferior": 67154.38550640333,
+        "superior": 4822438.57519219,
+        "poblacion": 24616,
+        "costeObservado": 1560336.17,
+        "razon": 2.7418748873751744,
+        "residuoLog": 1.008641951862499,
+        "dentroDeLoEsperado": true
+      },
       "label": "Parques y jardines"
     },
     {
@@ -2987,9 +3016,9 @@
         "declarantes": 479,
         "incluidas": 366,
         "excluidas": {
-          "sin-coste": 40,
+          "sin-coste": 42,
           "otro-modo": 63,
-          "cifra-inverosimil": 10
+          "cifra-inverosimil": 8
         }
       },
       "estado": "publicada",
@@ -4490,9 +4519,9 @@
         "declarantes": 479,
         "incluidas": 327,
         "excluidas": {
-          "sin-coste": 70,
+          "sin-coste": 75,
           "otro-modo": 69,
-          "cifra-inverosimil": 13
+          "cifra-inverosimil": 8
         }
       },
       "estado": "publicada",
@@ -5835,24 +5864,24 @@
       "cobertura": {
         "filas": 479,
         "declarantes": 479,
-        "incluidas": 322,
+        "incluidas": 321,
         "excluidas": {
-          "sin-coste": 100,
+          "sin-coste": 112,
           "otro-modo": 14,
-          "cifra-inverosimil": 43
+          "cifra-inverosimil": 32
         }
       },
       "estado": "publicada",
       "motivoEstado": null,
       "modelo": {
-        "n": 322,
-        "alfa": 4.856985873266419,
-        "beta": 0.8069464744041179,
-        "r2": 0.5942353523924809,
-        "sigma2": 1.5632777435482792,
-        "xMedia": 7.750684452602359,
-        "sxx": 1125.0736293033779,
-        "tCrit": 1.9674049751918155,
+        "n": 321,
+        "alfa": 4.900272245377852,
+        "beta": 0.802700296517774,
+        "r2": 0.5966626595168267,
+        "sigma2": 1.5333603553441983,
+        "xMedia": 7.75513902007386,
+        "sxx": 1123.0225994254556,
+        "tCrit": 1.967428388344391,
         "nivelAlfa": 0.05
       },
       "muestra": [
@@ -6155,10 +6184,6 @@
         {
           "poblacion": 548,
           "coste": 23887.62
-        },
-        {
-          "poblacion": 556,
-          "coste": 759.77
         },
         {
           "poblacion": 565,
@@ -7146,13 +7171,13 @@
         }
       ],
       "propia": {
-        "esperado": 449613.7972190381,
-        "inferior": 38039.68228878039,
-        "superior": 5314254.864566684,
+        "esperado": 449772.3690878269,
+        "inferior": 38966.41739542716,
+        "superior": 5191526.383911712,
         "poblacion": 24616,
         "costeObservado": 200030.58,
-        "razon": 0.44489422085628566,
-        "residuoLog": -0.8099187310133633,
+        "razon": 0.4447373688287643,
+        "residuoLog": -0.8102713534493589,
         "dentroDeLoEsperado": true
       },
       "label": "Pavimentación de vías públicas"
@@ -7164,9 +7189,9 @@
         "declarantes": 479,
         "incluidas": 257,
         "excluidas": {
-          "sin-coste": 92,
+          "sin-coste": 93,
           "otro-modo": 114,
-          "cifra-inverosimil": 16
+          "cifra-inverosimil": 15
         }
       },
       "estado": "publicada",
@@ -8232,8 +8257,8 @@
         "incluidas": 450,
         "excluidas": {
           "otro-modo": 19,
-          "sin-coste": 3,
-          "cifra-inverosimil": 7
+          "sin-coste": 6,
+          "cifra-inverosimil": 4
         }
       },
       "estado": "publicada",
@@ -10071,8 +10096,8 @@
         "incluidas": 303,
         "excluidas": {
           "otro-modo": 57,
-          "sin-coste": 96,
-          "cifra-inverosimil": 23
+          "sin-coste": 100,
+          "cifra-inverosimil": 19
         }
       },
       "estado": "publicada",
@@ -11322,8 +11347,8 @@
         "incluidas": 330,
         "excluidas": {
           "otro-modo": 46,
-          "sin-coste": 81,
-          "cifra-inverosimil": 22
+          "sin-coste": 84,
+          "cifra-inverosimil": 19
         }
       },
       "estado": "publicada",
@@ -12681,16 +12706,16 @@
         "incluidas": 322,
         "excluidas": {
           "otro-modo": 84,
-          "sin-coste": 59,
-          "cifra-inverosimil": 14
+          "sin-coste": 60,
+          "cifra-inverosimil": 13
         }
       },
       "estado": "publicada",
       "motivoEstado": null,
       "modelo": {
         "n": 322,
-        "alfa": 3.5400988442540307,
-        "beta": 0.9843687261041495,
+        "alfa": 3.5400988442540298,
+        "beta": 0.9843687261041496,
         "r2": 0.6979172401828149,
         "sigma2": 1.089573343282184,
         "xMedia": 8.030177181812912,
@@ -15318,8 +15343,8 @@
         "incluidas": 188,
         "excluidas": {
           "otro-modo": 261,
-          "sin-coste": 13,
-          "cifra-inverosimil": 17
+          "sin-coste": 16,
+          "cifra-inverosimil": 14
         }
       },
       "estado": "sin-declaracion-propia",
@@ -16097,24 +16122,24 @@
       "cobertura": {
         "filas": 479,
         "declarantes": 479,
-        "incluidas": 184,
+        "incluidas": 182,
         "excluidas": {
-          "sin-coste": 72,
+          "sin-coste": 85,
           "otro-modo": 202,
-          "cifra-inverosimil": 21
+          "cifra-inverosimil": 10
         }
       },
       "estado": "sin-declaracion-propia",
       "motivoEstado": "El municipio presta este servicio en concesión u otro modo: el coste que declara no es lo que cuesta el servicio (regla 4) y no se puede situar sobre una recta de gestión directa.",
       "modelo": {
-        "n": 184,
-        "alfa": 2.4414113899506242,
-        "beta": 0.8896777531599469,
-        "r2": 0.5855204100563358,
-        "sigma2": 1.6681913512655644,
-        "xMedia": 7.3161509620242535,
-        "sxx": 541.8644758978736,
-        "tCrit": 1.9730840774911,
+        "n": 182,
+        "alfa": 2.368385713172948,
+        "beta": 0.9038394057074642,
+        "r2": 0.6037127945342662,
+        "sigma2": 1.6002758434289268,
+        "xMedia": 7.300996712884485,
+        "sxx": 537.1618241775784,
+        "tCrit": 1.9732308231613724,
         "nivelAlfa": 0.05
       },
       "muestra": [
@@ -16627,10 +16652,6 @@
           "coste": 30406.33
         },
         {
-          "poblacion": 3104,
-          "coste": 859.13
-        },
-        {
           "poblacion": 3218,
           "coste": 5731.97
         },
@@ -16751,10 +16772,6 @@
           "coste": 135810.1
         },
         {
-          "poblacion": 11498,
-          "coste": 3202.43
-        },
-        {
           "poblacion": 11908,
           "coste": 113131.76
         },
@@ -16861,9 +16878,9 @@
   ],
   "stats": {
     "especificaciones": 15,
-    "publicadas": 12,
+    "publicadas": 13,
     "insuficientes": 0,
-    "sinDeclaracionPropia": 3,
+    "sinDeclaracionPropia": 2,
     "entrega": 2025
   }
 }

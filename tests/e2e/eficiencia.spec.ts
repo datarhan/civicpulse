@@ -10,9 +10,10 @@ import {
   fraseParticion,
 } from '../../src/scraper/indicador-areas'
 import { rutaDeServicio } from '../../src/scraper/ruta-de-servicio'
-import { construirIndicadores, type Indicador } from '../../src/scraper/indicadores'
+import type { Indicador } from '../../src/scraper/indicadores'
 import type { IndicadorMunicipal } from '../../src/scraper/indicadores-friccion'
 import { collectErrors, appErrors } from './_console'
+import { fichaDe2024 } from './_ficha-2024'
 
 type MunicipalLike = Pick<IndicadorMunicipal, 'id' | 'panel' | 'valor' | 'etiqueta' | 'periodo'>
 
@@ -70,27 +71,6 @@ const AJENAS = FICHAS.items.filter(
  * el primer render, y un `waitForSelector` a secas pasaría sin que la pestaña
  * se hubiera abierto — que es la puerta hueca de siempre.
  */
-/** Una ficha construida con las filas del ministerio cortadas en la entrega de 2024. */
-function fichaDe2024(id: string) {
-  const ce = JSON.parse(readFileSync('public/data/coste-efectivo.json', 'utf8'))
-  const corta = <T extends { filas: { anio: number }[] }>(x: T): T => ({
-    ...x,
-    filas: x.filas.filter((f) => f.anio <= 2024),
-  })
-  const origenes = Object.fromEntries(
-    [...new Set<number>(ce.municipio.filas.map((f: { anio: number }) => f.anio))].map((a) => [
-      a,
-      { documento: 'informe-ccaa' as const, url: 'https://www.hacienda.gob.es/', ccaa: 17 },
-    ]),
-  )
-  const { indicadores } = construirIndicadores({
-    municipio: corta(ce.municipio),
-    pares: corta(ce.pares),
-    origenes,
-  })
-  return indicadores.find((i) => i.id === id)!
-}
-
 async function abrir(page: import('@playwright/test').Page, seccion: string) {
   await page.goto(`/eficiencia#${seccion}`, { waitUntil: 'domcontentloaded' })
   await expect(page.locator(`#${seccion}`)).toBeVisible({ timeout: 8000 })

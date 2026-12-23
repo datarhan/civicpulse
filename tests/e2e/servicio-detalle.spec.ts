@@ -6,6 +6,7 @@ import { cruzaMediana } from '../../src/scraper/indicador-areas'
 import { rutaDeServicio } from '../../src/scraper/ruta-de-servicio'
 import { COMO_SE_LEE } from '../../src/scraper/indicador-lectura'
 import { collectErrors, appErrors } from './_console'
+import { fichaDe2024 } from './_ficha-2024'
 
 /**
  * La ficha de un servicio, /eficiencia/:id.
@@ -21,11 +22,6 @@ const CON_RATIO: Indicador[] = SNAP.indicadores.filter((i: Indicador) => i.valor
 const COMPARABLE: Indicador = [...CON_RATIO]
   .sort((a, b) => (b.numerador.valor ?? 0) - (a.numerador.valor ?? 0))
   .find((i) => i.pares)!
-// Ver la nota del mismo selector en eficiencia.spec.ts: `motivo === 'concesion'`
-// dejó de nombrar a las fichas de concesión cuando dejaron de estar bloqueadas.
-const CONCESION: Indicador[] = SNAP.indicadores.filter(
-  (i: Indicador) => i.modoGestion === 'concesion' && i.valor !== null,
-)
 const CONGELADO: Indicador | undefined = CON_RATIO.find(
   (i) => i.declaracion?.denominador?.congelada,
 )
@@ -150,7 +146,9 @@ test.describe('Ficha de servicio (/eficiencia/:id)', () => {
 
     // Y la banda dice si la posición se sostiene o no, sin ambigüedad.
     const cruza = cruzaMediana(p)
-    await expect(page.getByText(cruza ? /no se distingue/ : /sí se distingue/)).toBeVisible()
+    await expect(
+      page.getByText(cruza ? /esta posición no se distingue/ : /sí se distingue/),
+    ).toBeVisible()
   })
 
   test('la declaración, entrega a entrega, con la cantidad SIN abreviar', async ({ page }) => {
@@ -299,8 +297,17 @@ test.describe('Ficha de servicio (/eficiencia/:id)', () => {
   })
 
   test('un servicio concedido publica su cociente y dice quién lo paga', async ({ page }) => {
-    expect(CONCESION.length).toBeGreaterThan(0)
-    const c = CONCESION[0]
+    const c = fichaDe2024('a161-coste-unitario')
+    expect(c.valor, 'el agua de 2024 no trae cociente').toBeGreaterThan(0)
+    expect(c.modoGestion).toBe('concesion')
+    await page.route('**/data/indicadores.json*', (r) =>
+      r.fulfill({
+        json: {
+          ...SNAP,
+          indicadores: SNAP.indicadores.map((i: Indicador) => (i.id === c.id ? c : i)),
+        },
+      }),
+    )
     await page.goto(`/eficiencia/${c.id}`, { waitUntil: 'domcontentloaded' })
     // La ficha decía «Sin cociente posible» hasta el 2026-09-02. Ahora hay
     // cifra, y con ella el eje que la sitúa — contra concesiones, nunca contra
