@@ -53,8 +53,8 @@ function monta() {
     `#!/bin/sh\nshift\nexec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$@"\n`,
     { mode: 0o755 },
   )
-  const empuja = (extra: NodeJS.ProcessEnv = {}) => {
-    const r = spawnSync('bash', [GUION], {
+  const empuja = (extra: NodeJS.ProcessEnv = {}, ...args: string[]) => {
+    const r = spawnSync('bash', [GUION, ...args], {
       cwd: join(d, 'ingesta'),
       encoding: 'utf8',
       env: {
@@ -116,6 +116,27 @@ describe('empujar-replica.sh', () => {
       codigo === SALIDA_VEDA,
     )
     expect(r.comentarios).toMatch(/le(er|erla) otra vez/)
+  })
+
+  // `npm run pleno-vote` no mira la veda, y el empujón no añade una regla que no hay.
+  it('con «voto», la veda de main no lo para, y si choca habla del formulario', () => {
+    const m = monta()
+    m.comitea('otro', PROMESAS, JSON.stringify({ frozenUntil: '2999-06-06' }))
+    m.git('otro', 'push', '-q', 'origin', 'main')
+    const r = m.empuja({}, 'voto')
+    expect(r.codigo, r.salida).toBe(0)
+    expect(m.publicado('replicas.json')).toBe('la réplica')
+    expect(r.comentarios).toBe('')
+
+    const n = monta()
+    n.comitea('otro', 'replicas.json', 'otra cosa\n')
+    n.git('otro', 'push', '-q', 'origin', 'main')
+    const choca = n.empuja({}, 'voto')
+    expect(choca.codigo).toBe(1)
+    expect(choca.comentarios).toContain('No se ha publicado: otro cambio')
+    expect(choca.comentarios).toContain('leerlo otra vez entero')
+    expect(choca.comentarios).not.toContain('réplica')
+    expect(n.empuja({}, 'otra').codigo).toBe(2)
   })
 
   it('empuja la rama que tiene puesta, y no la del evento', () => {

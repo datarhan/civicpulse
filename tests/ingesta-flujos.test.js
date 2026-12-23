@@ -20,10 +20,10 @@ import { SPEAKER_GROUPS } from '../src/scraper/pleno-votes'
 import { validarReplicas } from '../src/scraper/resultado-replica'
 import { MARCA_CAMBIO } from '../scripts/lib/ingesta-replica'
 import { TSX_DIRECTO } from './setup/tsx-directo'
-import { leer } from './setup/workflows.js'
+import { ficheros, leer } from './setup/workflows.js'
 
 /**
- * Del formulario a la réplica publicada, con los pasos DE CADA WORKFLOW
+ * Del formulario a la réplica publicada —o al voto de pleno—, con los pasos DE CADA WORKFLOW
  * ejecutados: el entorno sale de su `env:` y los guiones de su `run:`.
  *
  * El cuerpo del issue se monta con los rótulos de la propia plantilla. `gh` es de
@@ -80,6 +80,22 @@ const FLUJOS = {
       rol: 'Concejalía responsable',
       firmante: "Concejalía de l'Obra",
     },
+  },
+}
+
+/** Un voto de pleno no es una réplica: sus campos, y qué pasa al aplicarlo, abajo. */
+const VOTOS = 'ingest-pleno-votes.yml'
+const REPLICAS = Object.keys(FLUJOS)
+FLUJOS[VOTOS] = {
+  plantilla: 'pleno-vote',
+  escribe: 'pleno-votes.json',
+  texto: 'title',
+  valores: {
+    'pleno-id': datos('plenos.json').items[0].id,
+    'item-number': '99',
+    outcome: 'aprobado',
+    votes: 'PSOE:a_favor:11\nPP:en_contra:7',
+    'source-url': 'https://www.ribarroja.es/acta.pdf',
   },
 }
 
@@ -149,7 +165,7 @@ function ingesta(
   mkdirSync(join(d, 'bin'))
   mkdirSync(join(d, 'public/data'), { recursive: true })
   const { escribe } = FLUJOS[wf]
-  for (const f of new Set([escribe, 'indicadores.json']))
+  for (const f of new Set([escribe, 'indicadores.json', 'plenos.json']))
     if (existsSync(resolve('public/data', f)))
       writeFileSync(join(d, 'public/data', f), readFileSync(resolve('public/data', f)))
   writeFileSync(join(d, 'public/data/promises.json'), JSON.stringify({ frozenUntil }))
@@ -193,7 +209,7 @@ fi
   const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
   // npm run [--silent] <orden> -- <args…>, con la orden que dice package.json.
   const casos = Object.entries(scripts)
-    .filter(([k]) => /-reply$|^ingesta:replica$/.test(k))
+    .filter(([k]) => /-reply$|^ingesta:replica$|^voto:formulario$|^pleno-vote$/.test(k))
     .map(([k, v]) => `  ${k}) g="${resolve(v.match(/scripts\/\S+\.ts/)[0])}" ;;`)
   guion(
     'npm',
@@ -251,6 +267,17 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\
 const T = 60_000
 const bien = (r) => expect(r.aplicar?.codigo, r.leido.salida + r.aplicar?.salida).toBe(0)
 
+/** Lo aprobado llega a la orden y, si es una réplica, se publica. */
+const pasa = (wf, r) => {
+  if (wf !== VOTOS) bien(r)
+  expect(r.leido.codigo, r.leido.salida).toBe(0)
+  expect(wf === VOTOS ? r.campos[FLUJOS[wf].texto] : r.publicado).toContain(CITA)
+}
+
+it('se prueban todas las ingestas que hay', () => {
+  expect(Object.keys(FLUJOS).sort()).toEqual(ficheros().filter((f) => /^ingest-/.test(f)))
+})
+
 describe.each(Object.keys(FLUJOS))('%s', (wf) => {
   it(
     'publica lo aprobado y deja constancia, al etiquetar y a mano, también con CRLF',
@@ -260,9 +287,8 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         [cuerpo(wf).replaceAll('\n', '\r\n'), false],
       ]) {
         const r = ingesta(wf, texto, { evento, editado: '2026-12-05T09:59:59Z' })
-        bien(r)
-        expect(r.publicado).toContain(CITA)
-        expect(r.publicado).not.toContain('_No response_')
+        pasa(wf, r)
+        expect(`${r.publicado}${JSON.stringify(r.campos)}`).not.toContain('_No response_')
         for (const v of Object.values(FLUJOS[wf].valores))
           if (v !== 'no aplica') expect(r.comentarios).toContain(v)
         expect(r.comentarios).toContain('lo que se intenta publicar')
@@ -325,6 +351,64 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
   )
 
   it(
+    'editado entre dos aprobaciones: avisa una vez, y la siguiente etiqueta publica',
+    () => {
+      const editado = '2026-12-05T11:00:00Z'
+      const segunda = '2026-12-05T12:00:00Z'
+      const una = ingesta(wf, cuerpo(wf), { editado, otraVez: [segunda] })
+      expect(una.leido.codigo).toBe(1)
+      expect(una.comentarios).toContain('ha cambiado desde la primera vez que se aprobó')
+      expect(una.comentarios.trimEnd().endsWith(MARCA_CAMBIO)).toBe(true)
+      expect(una.comentarios).not.toContain(CITA)
+      expect(una.intacto).toBe(true)
+
+      const aviso = { createdAt: '2026-12-05T12:00:40Z', body: una.comentarios }
+      const otraVez = [segunda, '2026-12-05T13:00:00Z']
+      const con = (c) => ingesta(wf, cuerpo(wf), { editado, otraVez, comentados: [c] })
+      const dos = con({ ...aviso, viewerDidAuthor: true })
+      pasa(wf, dos)
+      // El aviso imitado por otro, o la marca citada dentro de otro comentario, no.
+      for (const falso of [
+        { ...aviso, viewerDidAuthor: false },
+        { ...aviso, viewerDidAuthor: true, body: `${MARCA_CAMBIO}\n\nVuelve a enviarlo.` },
+      ])
+        expect(con(falso).intacto).toBe(true)
+    },
+    T,
+  )
+
+  it(
+    'el texto no llega a la consola al leerlo, tampoco si `gh` falla y lo repite',
+    () => {
+      const { texto } = FLUJOS[wf]
+      const hostil = `${CITA}\n::error file=x::falso\nx ##[error]falso`
+      const separador = `${CITA}\u2028::error::falso\u2029##[error]falso`
+      for (const [mal, extra] of [
+        [hostil, {}],
+        [hostil, { ghRoto: true }],
+        [separador, {}],
+        [CITA, { api: `${hostil}{` }],
+      ]) {
+        const { leido } = ingesta(wf, cuerpo(wf, { [texto]: mal }), extra)
+        expect(leido.salida).not.toContain('falso')
+        expect(leido.salida).not.toContain(CITA)
+        const [, marca] = leido.salida.match(/^::stop-commands::(\S+)$/m)
+        const ordenes = leido.salida.split('\n').filter((l) => /::|##\[/.test(l))
+        expect(ordenes.slice(0, 2)).toEqual([`::stop-commands::${marca}`, `::${marca}::`])
+        if (extra.ghRoto) expect(leido.salida).toContain('| gh issue comment ha salido con 4')
+        expect(ordenes.slice(2).every((l) => l.startsWith('::error::no se ha publicado'))).toBe(
+          true,
+        )
+        expect(leido.codigo).toBe(mal === hostil && !extra.ghRoto ? 0 : 1)
+      }
+    },
+    T,
+  )
+})
+
+// Un voto de pleno no para por la veda: `npm run pleno-vote` no la mira.
+describe.each(REPLICAS)('%s, en veda', (wf) => {
+  it(
     'al volver a lanzar una pasada vieja, con main ya en veda: no publica',
     () => {
       const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-main-')))
@@ -363,62 +447,6 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
   )
 
   it(
-    'editado entre dos aprobaciones: avisa una vez, y la siguiente etiqueta publica',
-    () => {
-      const editado = '2026-12-05T11:00:00Z'
-      const segunda = '2026-12-05T12:00:00Z'
-      const una = ingesta(wf, cuerpo(wf), { editado, otraVez: [segunda] })
-      expect(una.leido.codigo).toBe(1)
-      expect(una.comentarios).toContain('ha cambiado desde la primera vez que se aprobó')
-      expect(una.comentarios.trimEnd().endsWith(MARCA_CAMBIO)).toBe(true)
-      expect(una.comentarios).not.toContain(CITA)
-      expect(una.intacto).toBe(true)
-
-      const aviso = { createdAt: '2026-12-05T12:00:40Z', body: una.comentarios }
-      const otraVez = [segunda, '2026-12-05T13:00:00Z']
-      const con = (c) => ingesta(wf, cuerpo(wf), { editado, otraVez, comentados: [c] })
-      const dos = con({ ...aviso, viewerDidAuthor: true })
-      bien(dos)
-      expect(dos.publicado).toContain(CITA)
-      // El aviso imitado por otro, o la marca citada dentro de otro comentario, no.
-      for (const falso of [
-        { ...aviso, viewerDidAuthor: false },
-        { ...aviso, viewerDidAuthor: true, body: `${MARCA_CAMBIO}\n\nVuelve a enviarlo.` },
-      ])
-        expect(con(falso).intacto).toBe(true)
-    },
-    T,
-  )
-
-  it(
-    'el texto no llega a la consola al leerlo, tampoco si `gh` falla y lo repite',
-    () => {
-      const { texto } = FLUJOS[wf]
-      const hostil = `${CITA}\n::error file=x::falso\nx ##[error]falso`
-      const separador = `${CITA}\u2028::error::falso\u2029##[error]falso`
-      for (const [mal, extra] of [
-        [hostil, {}],
-        [hostil, { ghRoto: true }],
-        [separador, {}],
-        [CITA, { api: `${hostil}{` }],
-      ]) {
-        const { leido } = ingesta(wf, cuerpo(wf, { [texto]: mal }), extra)
-        expect(leido.salida).not.toContain('falso')
-        expect(leido.salida).not.toContain(CITA)
-        const [, marca] = leido.salida.match(/^::stop-commands::(\S+)$/m)
-        const ordenes = leido.salida.split('\n').filter((l) => /::|##\[/.test(l))
-        expect(ordenes.slice(0, 2)).toEqual([`::stop-commands::${marca}`, `::${marca}::`])
-        if (extra.ghRoto) expect(leido.salida).toContain('| gh issue comment ha salido con 4')
-        expect(ordenes.slice(2).every((l) => l.startsWith('::error::no se ha publicado'))).toBe(
-          true,
-        )
-        expect(leido.codigo).toBe(mal === hostil && !extra.ghRoto ? 0 : 1)
-      }
-    },
-    T,
-  )
-
-  it(
     'en veda dice que espera, con palabras, y no escribe',
     () => {
       const r = ingesta(wf, cuerpo(wf), { frozenUntil: '2999-06-06' })
@@ -430,6 +458,70 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
     },
     T,
   )
+})
+
+describe('un voto de pleno', () => {
+  const fila = (r) => JSON.parse(r.publicado).items.find((v) => v.itemNumber === 99)
+
+  it(
+    'un campo que no es el dato que pide: no publica y dice cuál',
+    () => {
+      for (const [campo, malo, motivo] of [
+        ['votes', 'PSOE:a_favor\n$(touch colado)', /«Votos por grupo» no es una línea por grupo/],
+        ['item-number', '3; touch colado', /«Número de punto en el orden del día» no es/],
+        ['source-url', 'https://ejemplo.test/acta.pdf', /«URL del acta oficial» no es un enlace/],
+      ]) {
+        const r = ingesta(VOTOS, cuerpo(VOTOS, { [campo]: malo }))
+        expect(r.leido.codigo).toBe(1)
+        expect(r.comentarios).toMatch(motivo)
+        expect(r.comentarios).toContain(malo)
+        expect(r.campos).toEqual({})
+        expect(r.intacto).toBe(true)
+        expect(existsSync(join(r.d, 'colado'))).toBe(false)
+      }
+    },
+    T,
+  )
+
+  // Así desde el 05-08-2026 (f7d495fe9), con cualquier envío: el formulario no
+  // pregunta de dónde sale el desglose y la orden no publica un voto que no lo
+  // diga. Si se decide de dónde sacarlo, esta prueba cambia.
+  it(
+    'hoy la orden lo rechaza por no llevar `provenance`: se dice en el issue y no se escribe',
+    () => {
+      const r = ingesta(VOTOS, cuerpo(VOTOS))
+      expect(r.aplicar.codigo).toBe(1)
+      expect(r.aplicar.salida).toContain('has no provenance')
+      expect(r.comentarios).toContain(':x: No se ha publicado')
+      expect(fila(r)).toBeUndefined()
+      expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+
+  it(
+    'un pleno que no está en plenos.json, y órdenes para Actions en el título: nada sale por la consola',
+    () => {
+      const title = `${CITA}\n::error::falso ##[error]falso`
+      const r = ingesta(VOTOS, cuerpo(VOTOS, { 'pleno-id': 'noexiste', title }))
+      expect(r.aplicar.codigo).toBe(1)
+      expect(r.aplicar.salida).toContain('| el pleno «noexiste» no está en plenos.json')
+      expect(r.aplicar.salida).not.toContain('falso')
+      const [, marca] = r.aplicar.salida.match(/^::stop-commands::(\S+)$/m)
+      expect(r.aplicar.salida).toContain(`::${marca}::`)
+      expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+
+  it('el paso que cierra nombra el voto con el punto en dos cifras', () => {
+    const { run } = paso(VOTOS, 'Close')
+    const r = spawnSync('bash', ['-c', `gh() { echo "$@"; }\n${run}`], {
+      encoding: 'utf8',
+      env: { ...process.env, PLENO_ID: 'k4olcs', ITEM: '8', ISSUE_NUMBER: '7' },
+    })
+    expect(r.stdout).toContain('Voto `k4olcs-08` incorporado')
+  })
 })
 
 describe('la réplica a un resultado', () => {

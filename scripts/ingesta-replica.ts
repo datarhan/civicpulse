@@ -1,5 +1,6 @@
 /**
- * El paso «Extract fields» de las cinco ingestas de réplicas (`ingest-*.yml`).
+ * El paso «Extract fields» de todas las ingestas (`ingest-*.yml`): las cinco de
+ * réplicas y la de votos de pleno.
  *
  *   npm run --silent ingesta:replica -- <plantilla>
  *
@@ -145,7 +146,7 @@ function main(): void {
         : ''
       comenta(
         numero,
-        `:warning: No se ha publicado: ${e.message}.${donde}\n\nVuelve a enviar el formulario con la réplica en texto corriente: sin formato, sin HTML, con los enlaces escritos tal cual (https://…) y sin tocar los rótulos.`,
+        `:warning: No se ha publicado: ${e.message}.${donde}\n\nVuelve a enviar el formulario en texto corriente: sin formato, sin HTML, con los enlaces escritos tal cual (https://…) y sin tocar los rótulos.`,
       )
     }
     throw e

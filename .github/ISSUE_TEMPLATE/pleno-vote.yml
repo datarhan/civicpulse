@@ -13,6 +13,12 @@ body:
         aprueba, no al enviar este formulario. No aceptamos interpretaciones,
         sólo la cita literal del acta.
 
+        Escribe en texto corriente: sin formato, sin HTML y con los enlaces tal
+        cual (https://…). En los campos que piden un número, una fecha o una
+        lista de votos, sólo eso. Lo que no se pueda leer así no se publica, y te
+        lo diremos en este issue. Si editas el texto después de que se apruebe,
+        hay que volver a aprobarlo.
+
   - type: input
     id: pleno-id
     attributes:
@@ -26,6 +32,7 @@ body:
     id: item-number
     attributes:
       label: 'Número de punto en el orden del día'
+      description: 'Sólo la cifra, sin ceros delante.'
       placeholder: '3'
     validations:
       required: true
@@ -73,7 +80,7 @@ body:
       # No pongas aquí una URL de ejemplo: el portal municipal se ha reorganizado
       # dos veces y la que había (…/plenos/2026/acta-20-abril.pdf) devuelve 404,
       # así que hacía de modelo de una ruta que ya no existe. El texto de esta
-      # etiqueta lo lee ingest-pleno-votes.yml por su literal — cámbialo allí a la vez.
+      # etiqueta lo lee scripts/lib/ingesta-replica.ts por su literal — cámbialo allí a la vez.
       label: 'URL del acta oficial'
       description: |
         Enlace al documento donde consta el acuerdo. Preferiblemente el acta;

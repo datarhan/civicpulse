@@ -1,5 +1,6 @@
 /**
- * Leer una réplica del cuerpo de su issue, para las cinco ingestas de réplicas.
+ * Leer una réplica del cuerpo de su issue, para las cinco ingestas de réplicas y
+ * la de votos de pleno, que lee su formulario con las mismas reglas.
  *
  * Quien aprueba lee el issue como lo pinta GitHub; esto lee el texto en crudo.
  * Donde las dos lecturas pueden diferir, no se publica: sólo pasa el texto
@@ -13,6 +14,7 @@
  *
  * Sin red y sin escribir nada: eso es de `scripts/ingesta-replica.ts`.
  */
+import { VALE, type Vale } from './voto-formulario'
 
 /**
  * Se enseña a quien envió la réplica. La línea va aparte y no en el mensaje: el
@@ -40,6 +42,8 @@ interface Campo {
    */
   forma?: 'parrafos' | 'seguido' | 'lineas'
   obligatorio?: true
+  /** Si es un dato y no prosa, qué dato: cualquier otra cosa se rechaza. */
+  vale?: Vale
 }
 
 const URL_FUENTE: Campo = { rotulo: 'URL de la fuente (opcional)', salida: 'source_url' }
@@ -101,6 +105,53 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
         'El firmante asume la responsabilidad sobre la veracidad de los hechos.',
       ],
     },
+  ],
+  'pleno-vote': [
+    { rotulo: 'ID del pleno', salida: 'pleno_id', vale: VALE.pleno, obligatorio: true },
+    {
+      rotulo: 'Número de punto en el orden del día',
+      salida: 'item',
+      vale: VALE.punto,
+      obligatorio: true,
+    },
+    {
+      rotulo: 'Resultado de la votación',
+      salida: 'outcome',
+      vale: VALE.resultado,
+      obligatorio: true,
+    },
+    {
+      rotulo: 'Título del acuerdo (verbatim)',
+      salida: 'title',
+      forma: 'seguido',
+      obligatorio: true,
+    },
+    {
+      rotulo: 'Votos por grupo',
+      salida: 'votes',
+      forma: 'lineas',
+      vale: VALE.votos,
+      obligatorio: true,
+    },
+    {
+      rotulo: 'URL del acta oficial',
+      salida: 'source_url',
+      vale: VALE.fuente,
+      obligatorio: true,
+    },
+    { rotulo: 'Departamento / concejalía (opcional)', salida: 'department' },
+    { rotulo: 'Expediente (opcional)', salida: 'expediente', vale: VALE.expediente },
+    {
+      rotulo: 'Plazo de ejecución (opcional, ISO YYYY-MM-DD)',
+      salida: 'due_by',
+      vale: VALE.dia,
+    },
+    {
+      rotulo: 'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)',
+      salida: 'due_by_source',
+      forma: 'seguido',
+    },
+    { rotulo: 'Nota editorial (opcional)', salida: 'note', forma: 'seguido' },
   ],
 }
 
@@ -324,6 +375,11 @@ export function leerReplica(cuerpo: string, plantilla: string): Record<string, s
             campo.forma,
           )
         : lineas[escritas[0]].replace(/\s+/g, ' ').trim()
+    if (!vacio && campo.vale && !campo.vale.es(valor))
+      throw new ReplicaIlegible(`el campo «${campo.rotulo}» no es ${campo.vale.que}`, {
+        numero: escritas[0] + 1,
+        texto: escritas.map((i) => lineas[i]).join('\n'),
+      })
     salidas[campo.salida] = campo === MINISTERIO && valor === 'no aplica' ? '' : valor
   })
   if (faltan.length > 0)

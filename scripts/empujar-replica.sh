@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Empuja el commit de una réplica, para los workflows `ingest-*-responses.yml`.
+# Empuja el commit de una ingesta, para los workflows `ingest-*.yml`.
 #
-#   GH_TOKEN=… ISSUE_NUMBER=… bash scripts/empujar-replica.sh
+#   GH_TOKEN=… ISSUE_NUMBER=… bash scripts/empujar-replica.sh [voto]
+#
+# Con `voto`, lo que se empuja es un voto de pleno y no una réplica: no se mira la
+# veda, porque `npm run pleno-vote` tampoco la mira.
 #
 # Si `main` se ha movido —la nocturna, una tarea local, otra réplica—, rebasa y
 # vuelve a probar, hasta cinco veces. No fuerza nada: si choca o no llega, lo dice
@@ -10,6 +13,12 @@
 # en ella, no empuja y sale con 3 (SALIDA_VEDA). Hasta el 23-12-2026 un empujón rechazado perdía la réplica
 # sin decírselo a nadie. Lo ejecuta `tests/empujar-replica.test.ts`.
 set -euo pipefail
+
+case "${1:-}" in
+  '') GUARDADO='La réplica sigue guardada en este issue. Quien mantiene el sitio tiene que leerla otra vez entera' ;;
+  voto) GUARDADO='El formulario sigue en este issue. Quien mantiene el sitio tiene que leerlo otra vez entero' ;;
+  *) echo "uso: empujar-replica.sh [voto]" >&2; exit 2 ;;
+esac
 
 # La rama puesta, que es la que baja el checkout, y no la del evento.
 RAMA="$(git branch --show-current)"
@@ -27,7 +36,7 @@ for INTENTO in 1 2 3 4 5; do
     git rebase --abort || true
     MOTIVO='otro cambio publicado mientras tanto toca el mismo fichero'
     break
-  else
+  elif [ "${1:-}" != voto ]; then
     # Lo comiteado en `main`, no la copia de trabajo.
     git show FETCH_HEAD:public/data/promises.json > "$PROMESAS" || true
     VEDA=0
@@ -44,5 +53,5 @@ for INTENTO in 1 2 3 4 5; do
 done
 
 echo "::error::no se ha publicado: ${MOTIVO}"
-gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: ${MOTIVO}. La réplica sigue guardada en este issue. Quien mantiene el sitio tiene que leerla otra vez entera y, después, quitar la etiqueta «publicar» y volver a ponerla."
+gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: ${MOTIVO}. ${GUARDADO} y, después, quitar la etiqueta «publicar» y volver a ponerla."
 exit 1

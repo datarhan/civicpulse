@@ -11,18 +11,37 @@ import {
   motivoParaNoFiarse,
   type EstadoDelIssue,
 } from '../scripts/lib/ingesta-replica'
+import { votoDelFormulario } from '../scripts/lib/voto-formulario'
+import { validateVote } from '../src/scraper/pleno-votes'
 
 /** Leer la réplica de un issue: lo que se publica es lo que GitHub enseña a quien aprueba. */
 const NOMBRES = Object.keys(FORMULARIOS)
 const TEXTO = 'Una respuesta literal de prueba, con más de veinte caracteres.'
 
+/** Lo que se escribe en los campos que sólo admiten un dato. */
+const DATOS: Record<string, string> = {
+  pleno_id: 'k4olcs',
+  item: '3',
+  outcome: 'aprobado',
+  votes: 'PSOE:a_favor:11\nPP:en_contra',
+  source_url: 'https://www.ribarroja.es/acta.pdf',
+}
+type Campo = (typeof FORMULARIOS)[string][number]
+const defecto = (c: Campo) =>
+  c.vale
+    ? c.obligatorio
+      ? DATOS[c.salida!]
+      : '_No response_'
+    : c.forma
+      ? TEXTO
+      : c.obligatorio
+        ? 'valor'
+        : '_No response_'
+
 /** El cuerpo que escribe GitHub; `cambios`, por rótulo. */
 function cuerpo(f: string, cambios: Record<string, string> = {}): string {
   return FORMULARIOS[f]
-    .map((c) => {
-      const defecto = c.forma ? TEXTO : c.obligatorio ? 'valor' : '_No response_'
-      return `### ${c.rotulo}\n\n${cambios[c.rotulo] ?? defecto}`
-    })
+    .map((c) => `### ${c.rotulo}\n\n${cambios[c.rotulo] ?? defecto(c)}`)
     .join('\n\n')
 }
 const texto = (f: string) => FORMULARIOS[f].find((c) => c.forma)!
@@ -51,7 +70,7 @@ describe.each(NOMBRES)('%s', (f) => {
   it('lee un cuerpo normal, igual con saltos de Windows, y los blancos salen vacíos', () => {
     const campos = leerReplica(cuerpo(f), f)
     for (const c of FORMULARIOS[f].filter((x) => x.salida))
-      expect(campos[c.salida!], c.rotulo).toBe(c.forma ? TEXTO : c.obligatorio ? 'valor' : '')
+      expect(campos[c.salida!], c.rotulo).toBe(defecto(c).replace('_No response_', ''))
     expect(leerReplica(cuerpo(f).replaceAll('\n', '\r\n'), f)).toEqual(campos)
   })
 
@@ -294,6 +313,112 @@ describe('leerReplica', () => {
       expect(() => leerReplica('', f)).toThrow(/formulario desconocido/)
       expect(() => leerReplica('', f)).not.toThrow(ReplicaIlegible)
     }
+  })
+})
+
+describe('el formulario de votos de pleno', () => {
+  const f = 'pleno-vote'
+  const rotulo = (salida: string) => FORMULARIOS[f].find((c) => c.salida === salida)!.rotulo
+  const lee = (salida: string, v: string) =>
+    leerReplica(cuerpo(f, { [rotulo(salida)]: v }), f)[salida]
+
+  // Sólo queda como prosa lo que lo es: un campo nuevo tiene que decir cuál de las dos cosas es.
+  it('todo lo que no es prosa dice qué dato admite', () => {
+    expect(
+      FORMULARIOS[f]
+        .filter((c) => !c.vale)
+        .map((c) => c.salida)
+        .sort(),
+    ).toEqual(['department', 'due_by_source', 'note', 'title'])
+  })
+
+  it.each([
+    ['pleno_id', '10yl550'],
+    ['item', '14'],
+    ['outcome', 'retirado'],
+    ['votes', 'PSOE:a_favor:11\nPP:en_contra:7\nVOX: abstencion\nCompromís:ausente:0'],
+    ['source_url', 'https://regmeet.com/aytoribarroja/participaciones/7479?idioma=castellano'],
+    ['source_url', 'https://www.youtube.com/watch?v=abc_1'],
+    ['expediente', '4305/2026/GEN'],
+    ['expediente', '3539/2026'],
+    ['due_by', '2026-10-20'],
+  ])('%s admite «%s»', (salida, v) => {
+    expect(lee(salida, v)).toBe(v)
+  })
+
+  it.each([
+    ['pleno_id', '../k4olcs'],
+    ['pleno_id', 'k4olcs x'],
+    ['item', '03'],
+    ['item', '0'],
+    ['item', '3.5'],
+    ['item', '-1'],
+    ['item', 'tres'],
+    ['item', '3; id'],
+    ['outcome', 'Aprobado'],
+    ['outcome', 'aprobado por unanimidad'],
+    ['votes', 'PSOE'],
+    ['votes', 'Otro:a_favor'],
+    ['votes', 'null:a_favor'],
+    ['votes', 'PSOE:si'],
+    ['votes', 'PSOE:a_favor:once'],
+    ['votes', 'PSOE:a_favor:11:x'],
+    ['votes', 'PSOE:a_favor:'],
+    ['votes', 'PSOE:a_favor\nPSOE:en_contra'],
+    ['votes', 'PSOE:a_favor\nY una explicación.'],
+    ['votes', 'PSOE:a_favor, PP:en_contra'],
+    ['source_url', 'https://ejemplo.test/acta.pdf'],
+    ['source_url', 'https://ribarroja.es@ejemplo.test/acta.pdf'],
+    ['source_url', 'http://ribarroja.es.ejemplo.test/'],
+    ['source_url', '/data/pleno-transcripts/k4olcs.txt'],
+    ['source_url', 'el acta'],
+    ['expediente', 'GEN 4305'],
+    ['due_by', '20/10/2026'],
+    ['due_by', '2026-02-30'],
+    ['due_by', 'seis meses'],
+  ])('%s rechaza «%s», con su línea y sin repetirlo en el mensaje', (salida, v) => {
+    try {
+      lee(salida, v)
+      expect.unreachable()
+    } catch (e) {
+      expect(e).toBeInstanceOf(ReplicaIlegible)
+      expect((e as Error).message).toContain(`«${rotulo(salida)}» no es `)
+      expect((e as ReplicaIlegible).linea?.texto).toBe(v)
+    }
+  })
+
+  it('el voto que sale es el que se escribía, campo a campo, y su esquema lo admite', () => {
+    const campos = leerReplica(
+      cuerpo(f, {
+        [rotulo('department')]: 'Hacienda',
+        [rotulo('expediente')]: '4305/2026/GEN',
+        [rotulo('due_by')]: '2026-10-20',
+      }),
+      f,
+    )
+    const voto = votoDelFormulario(campos, [{ id: 'k4olcs', date: '2026-04-20' }], '2026-12-23')
+    expect(voto).toEqual({
+      id: 'k4olcs-03',
+      plenoId: 'k4olcs',
+      plenoDate: '2026-04-20',
+      itemNumber: 3,
+      title: TEXTO,
+      outcome: 'aprobado',
+      votes: [
+        { bloc: 'PSOE', direction: 'a_favor', seats: 11 },
+        { bloc: 'PP', direction: 'en_contra' },
+      ],
+      sourceUrl: DATOS.source_url,
+      sourcePublisher: 'Ayuntamiento de Riba-roja de Túria',
+      retrievedAt: '2026-12-23',
+      department: 'Hacienda',
+      expediente: '4305/2026/GEN',
+      note: TEXTO,
+      dueBy: '2026-10-20',
+      dueBySource: TEXTO,
+    })
+    expect(validateVote(voto)).toEqual(voto)
+    expect(() => votoDelFormulario(campos, [], '2026-12-23')).toThrow(/no está en plenos.json/)
   })
 })
 

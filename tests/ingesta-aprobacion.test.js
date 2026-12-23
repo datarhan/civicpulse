@@ -22,8 +22,9 @@ import { EMPUJA_REPLICA, ficheros, leer, sinComentarios, empujaAMain } from './s
  * comprueba antes de empujar, porque «sólo un mantenedor puede etiquetar» es
  * una propiedad de la configuración de GitHub que nadie de aquí controla.
  *
- * La lista de ingestas se DERIVA del disco —workflow que escucha issues y
- * empuja a main—, no se escribe a mano.
+ * La lista de ingestas se DERIVA del disco —los `ingest-*.yml`, que son también
+ * los que escuchan issues y empujan a main—, no se escribe a mano: una nueva
+ * tiene que cumplir todo lo de abajo.
  */
 
 const APROBACION = 'publicar'
@@ -34,8 +35,18 @@ const escuchaIssues = (texto) => /^ {2}issues:\s*$/m.test(texto)
 
 const ingestas = () =>
   ficheros()
+    .filter((f) => /^ingest-.*\.yml$/.test(f))
     .map((f) => ({ fichero: f, texto: sinComentarios(leer(f)) }))
-    .filter((w) => escuchaIssues(w.texto) && empujaAMain(w.texto))
+
+/**
+ * La que no ingiere una réplica sino un voto de pleno. No para por la veda —`npm
+ * run pleno-vote` no la mira—, así que no tiene el comentario que lo dice, y su
+ * plantilla no lleva `derecho-replica`. Todo lo demás se le exige igual.
+ */
+const SIN_VEDA = 'ingest-pleno-votes.yml'
+
+/** La orden que escribe el fichero publicado: `…-reply` o `pleno-vote`. */
+const APLICA = /npm run --silent (?:\S+-reply|pleno-vote) --/
 
 /** Los `types:` del disparador `issues:`. */
 const tiposDeIssue = (texto) => {
@@ -71,7 +82,14 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
   // Regla 2 de DATA_INTEGRITY: si el detector dejara de encontrar ingestas,
   // todo lo de abajo aprobaría sin haber mirado nada.
   it('encuentra las ingestas y las plantillas', () => {
-    expect(todas.length).toBeGreaterThanOrEqual(5)
+    expect(todas.length).toBeGreaterThanOrEqual(6)
+    expect(todas.map((w) => w.fichero)).toContain(SIN_VEDA)
+    // Una con otro nombre se escaparía de todo lo de abajo.
+    const porLoQueHacen = ficheros().filter((f) => {
+      const texto = sinComentarios(leer(f))
+      return escuchaIssues(texto) && empujaAMain(texto)
+    })
+    expect(porLoQueHacen).toEqual(todas.map((w) => w.fichero))
     expect(etiquetasDePlantillas().length).toBeGreaterThanOrEqual(5)
   })
 
@@ -138,16 +156,17 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
    * Lo que se aprobó es lo que se publica. EL FALLO, visto el 2026-12-22: tras la
    * aprobación, el workflow volvía a pedir el cuerpo del issue, y quien lo abrió
    * podía cambiarlo entre medias; y lo cortaba con un `awk` que no leía lo mismo
-   * que GitHub pinta. Las reglas viven en un solo guion; aquí se fija que las
-   * cinco pasan por él, y `ingesta-flujos.test.js` ejecuta los pasos de cada una.
+   * que GitHub pinta. Las reglas viven en un solo guion; aquí se fija que
+   * todas pasan por él, y `ingesta-flujos.test.js` ejecuta los pasos de cada una.
    */
-  describe('las réplicas publican el texto aprobado', () => {
-    const replicas = todas.filter((w) => /npm run --silent \S*reply --/.test(w.texto))
+  describe('publican el texto aprobado', () => {
     const guion = readFileSync('scripts/ingesta-replica.ts', 'utf8')
 
-    it('son cinco, y cada una lee la plantilla que enruta', () => {
-      expect(replicas.length).toBeGreaterThanOrEqual(5)
-      for (const { fichero, texto } of replicas) {
+    it('cada una lee la plantilla que enruta, y aplica una sola orden', () => {
+      for (const { fichero, texto } of todas) {
+        // `queja-reply` y otra se llaman en dos ramas, con enlace y sin él: es la misma orden.
+        const ordenes = [...texto.matchAll(new RegExp(APLICA, 'g'))].map((m) => m[0])
+        expect(new Set(ordenes).size, fichero).toBe(1)
         const [, plantilla] = texto.match(/^ +npm run --silent ingesta:replica -- (\S+) /m) ?? []
         const p = plantillas().find((x) => x.fichero === `${plantilla}.yml`)
         expect(p, `${fichero}: lee «${plantilla}»`).toBeTruthy()
@@ -155,16 +174,15 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       }
     })
 
-    it.each(replicas.map((w) => [w.fichero, w.texto]))(
+    it.each(todas.map((w) => [w.fichero, w.texto]))(
       '%s toma el cuerpo del evento, por el entorno, y no lo vuelve a pedir',
       (_f, texto) => {
         expect(texto).toMatch(/^ {10}BODY_EVENTO: \$\{\{ github\.event\.issue\.body \}\}$/m)
         expect(texto.match(/github\.event\.issue\.body/g)).toHaveLength(1)
         expect(texto).not.toMatch(/gh issue view|gh api [^\n]*issues/)
         // Leer, y con ello negarse, va antes de la orden que escribe.
-        expect(texto.indexOf('ingesta:replica')).toBeLessThan(
-          texto.search(/npm run --silent \S*reply --/),
-        )
+        expect(texto.indexOf('ingesta:replica')).toBeGreaterThan(0)
+        expect(texto.indexOf('ingesta:replica')).toBeLessThan(texto.search(APLICA))
         expect(texto).not.toMatch(/continue-on-error|if: always/)
       },
     )
@@ -181,18 +199,16 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     })
   })
 
-  it('ninguna réplica interpola nada del issue ni de `inputs` en su guion', () => {
-    const replicas = todas.filter((w) => /ingesta:replica/.test(w.texto))
-    expect(replicas.length).toBeGreaterThanOrEqual(5)
-    for (const { fichero } of replicas)
+  it('ninguna interpola nada del issue ni de `inputs` en su guion', () => {
+    for (const { fichero } of todas)
       for (const { run } of load(leer(fichero)).jobs.ingest.steps.filter((s) => s.run))
         expect(run, fichero).not.toMatch(/\$\{\{/)
   })
 
-  it('cada réplica tiene su cola: ninguna cancela a la de otro issue', () => {
+  it('cada issue tiene su cola: ninguna cancela a la de otro issue', () => {
     const grupo = (doc) => [doc.concurrency, ...Object.values(doc.jobs).map((j) => j.concurrency)]
-    const deReplicas = todas.filter((w) => /ingesta:replica/.test(w.texto)).map((w) => w.fichero)
-    for (const f of deReplicas) {
+    const suyos = todas.map((w) => w.fichero)
+    for (const f of suyos) {
       const doc = load(leer(f))
       // En el trabajo: arriba, las pasadas que el `if` salta cancelarían la que espera.
       expect(doc.concurrency, f).toBeUndefined()
@@ -204,22 +220,20 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       expect(sinComentarios(leer(f)), f).toMatch(EMPUJA_REPLICA)
     }
     const ajenos = ficheros()
-      .filter((f) => !deReplicas.includes(f))
+      .filter((f) => !suyos.includes(f))
       .flatMap((f) => grupo(load(leer(f))).filter(Boolean))
       .map((c) => c.group ?? c)
     expect(ajenos).toContain('scrape')
     expect(ajenos.filter((g) => g.startsWith('ingesta-'))).toEqual([])
     // El nombre del workflow va en el grupo: tiene que haberlo, y no repetirse.
-    const nombres = deReplicas.map((f) => load(leer(f)).name)
+    const nombres = suyos.map((f) => load(leer(f)).name)
     expect(nombres.every(Boolean)).toBe(true)
-    expect(new Set(nombres).size).toBe(deReplicas.length)
+    expect(new Set(nombres).size).toBe(suyos.length)
   })
 
   // Sin `ref`, volver a lanzar una pasada lee la veda del commit de aquel día.
-  it('cada réplica se aplica sobre la rama por defecto de hoy, no sobre la del evento', () => {
-    const replicas = todas.filter((w) => /ingesta:replica/.test(w.texto))
-    expect(replicas).toHaveLength(5)
-    for (const { fichero } of replicas) {
+  it('cada una se aplica sobre la rama por defecto de hoy, no sobre la del evento', () => {
+    for (const { fichero } of todas) {
       const bajan = load(leer(fichero)).jobs.ingest.steps.filter((s) =>
         s.uses?.startsWith('actions/checkout@'),
       )
@@ -229,9 +243,9 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
   })
 
   it('lo que imprimen los pasos que leen el texto no puede dar órdenes a Actions', () => {
-    for (const { fichero } of todas.filter((w) => /ingesta:replica/.test(w.texto))) {
-      const pasos = load(leer(fichero)).jobs.ingest.steps.filter((s) =>
-        /npm run .*(ingesta:replica|-reply) --/.test(s.run ?? ''),
+    for (const { fichero } of todas) {
+      const pasos = load(leer(fichero)).jobs.ingest.steps.filter(
+        (s) => /npm run .*ingesta:replica --/.test(s.run ?? '') || APLICA.test(s.run ?? ''),
       )
       expect(pasos, fichero).toHaveLength(2)
       for (const { run } of pasos) {
@@ -250,14 +264,15 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
   })
 
   it('una negativa dice que no se ha publicado y pide leer otra vez', () => {
-    for (const { fichero, texto } of todas.filter((w) => /ingesta:replica/.test(w.texto))) {
+    for (const { fichero, texto } of todas) {
       const negativas = [...texto.matchAll(/--body "([^"]*)"/g)]
         .map((m) => m[1])
         .filter((c) => !c.startsWith(':white_check_mark:'))
-      expect(negativas, fichero).toHaveLength(2)
+      // El rechazo y la veda.
+      expect(negativas, fichero).toHaveLength(fichero === SIN_VEDA ? 1 : 2)
       for (const c of negativas) {
         expect(c, fichero).toContain('No se ha publicado')
-        expect(c, fichero).toContain('leer otra vez la réplica entera')
+        expect(c, fichero).toMatch(/leer otra vez (la réplica entera|el formulario entero)/)
       }
     }
   })
@@ -274,6 +289,12 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       for (const [frase] of intro.attributes.value.matchAll(/(72 h|7 días naturales)[^.]*\./g))
         expect(frase, fichero).toContain('salvo en periodo electoral')
     }
+  })
+
+  it('el formulario de votos avisa de lo que se rechaza', () => {
+    const [intro] = load(readFileSync(join(PLANTILLAS, 'pleno-vote.yml'), 'utf8')).body
+    expect(intro.attributes.value).toContain('en texto corriente')
+    expect(intro.attributes.value).toContain('hay que volver a aprobarlo')
   })
 
   it('ningún paso interpola el issue dentro de su guion', () => {
