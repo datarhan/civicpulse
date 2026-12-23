@@ -1,13 +1,18 @@
 /**
  * Los escaños de cada grupo en la fecha de una sesión, para las órdenes que
- * escriben votaciones: con ellos `validateSnapshot` sabe si un reparto parcial
- * puede desmentir el resultado (`contradiceElReparto`).
+ * escriben votaciones: con ellos se sabe si un reparto parcial puede desmentir el
+ * resultado (`contradiceElReparto`).
  */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { escanosEnFecha } from '../../src/scraper/corporation-seats'
-import type { EscanosEn } from '../../src/scraper/pleno-votes'
+import {
+  desmentidas,
+  DESMENTIDO,
+  type EscanosEn,
+  type PlenoVotesSnapshot,
+} from '../../src/scraper/pleno-votes'
 
 /**
  * Si no se pueden leer, no se juzga y se avisa: negarse aquí impediría también
@@ -26,4 +31,17 @@ export function corporacionPublicada(): EscanosEn {
     )
     return () => null
   }
+}
+
+/**
+ * Avisa de las votaciones ya desmentidas, sin parar la orden: se arreglan o se retiran
+ * con estas mismas órdenes. La que se escribe la juzga `exigirSuReparto`.
+ */
+export function avisaDeDesmentidas(
+  orden: string,
+  snap: PlenoVotesSnapshot,
+  escanosEn: EscanosEn,
+): void {
+  for (const { id, ...d } of desmentidas(snap, escanosEn))
+    process.stderr.write(`[${orden}] aviso: ${DESMENTIDO(id, d)}\n`)
 }

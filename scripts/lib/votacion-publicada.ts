@@ -8,24 +8,23 @@
  * al lector una salvedad.
  */
 import {
-  BREAKDOWN_SOURCE_KINDS,
   CAMPOS_ACTUALIZABLES,
   cambiosEntreFilas,
   contradiceElReparto,
   cuentasDe,
-  OFFICIAL_OUTCOME_KINDS,
+  exigirSuReparto,
+  quienCoteja,
   retractVoteRecord,
   revokeRetraction,
   validateSnapshot,
-  voteSourceDerivedFrom,
   voteSourceKindForUrl,
   type EscanosEn,
   type PlenoVote,
   type PlenoVotesSnapshot,
-  type VoteSourceKind,
 } from '../../src/scraper/pleno-votes'
 import { ALLOWED_DEPARTMENT_SLUGS, DEPARTMENT_LABEL } from '../../src/scraper/departments'
 import { rechazoDeFirma } from '../../src/scraper/firma-de-persona'
+import { deOtraSesion, type DocumentosDelSitio } from './documento-de-sesion'
 
 export interface Cambio {
   campo: string
@@ -60,20 +59,13 @@ export function rechazoDeArea(area: string | undefined): string | null {
 }
 
 /**
- * Contra qué se coteja cada mitad: el resultado, con lo que publica el Ayuntamiento;
- * el desglose, con el acta o el vídeo, y no con lo que una máquina sacó de otro.
- */
-const COTEJAN: Record<'outcome' | 'breakdown', readonly VoteSourceKind[]> = {
-  outcome: OFFICIAL_OUTCOME_KINDS,
-  breakdown: BREAKDOWN_SOURCE_KINDS.filter((k) => voteSourceDerivedFrom(k) === null),
-}
-
-/**
  * Por qué no se puede dar por cotejada una mitad de `voto`, o `null`. Lo mira la
- * orden y no el validador, que juzga también lo ya escrito.
+ * orden y no el validador, que juzga también lo ya escrito. El documento tiene que ser
+ * de esa sesión; `sitio` se lee sólo si hay algo cotejado que mirar.
  */
 export function rechazoDeCotejo(
   voto: PlenoVote,
+  sitio: () => DocumentosDelSitio,
   mitades: readonly ('outcome' | 'breakdown')[] = ['outcome', 'breakdown'],
 ): string | null {
   for (const mitad of mitades) {
@@ -89,8 +81,18 @@ export function rechazoDeCotejo(
         `${donde}.verifiedAgainst dice ser "${contra?.kind}" pero su url (${contra?.url}) es ` +
         `${deLaUrl == null ? 'de un sitio que no se reconoce' : `"${deLaUrl}"`}`
       )
-    if (!COTEJAN[mitad].includes(contra.kind))
-      return `${donde}.verifiedAgainst: "${contra.kind}" no coteja esta mitad. Admitidas: ${COTEJAN[mitad].join(', ')}`
+    const cotejan = quienCoteja(mitad, ref.kind)
+    if (!cotejan.includes(contra.kind))
+      return `${donde}.verifiedAgainst: "${contra.kind}" no coteja esta mitad. Lo coteja: ${cotejan.join(', ')}`
+    let documentos: DocumentosDelSitio
+    try {
+      documentos = sitio()
+    } catch (err) {
+      return `${donde}.verifiedAgainst: no se puede comprobar de qué sesión es (${(err as Error).message})`
+    }
+    const pleno = { id: voto.plenoId, date: voto.plenoDate }
+    const ajeno = deOtraSesion(contra, pleno, documentos)
+    if (ajeno) return `${donde}.verifiedAgainst (${contra.url}): ${ajeno}`
   }
   return null
 }
@@ -149,18 +151,20 @@ export function viaConRastro(
   try {
     const sig = {
       reason: 'ensayo en memoria, no se escribe',
-      editor: 'ensayo',
+      // Con forma de persona, que es lo que pide levantarla.
+      editor: 'Ana Ensayo',
       at: new Date().toISOString(),
     }
-    const retirada = validateSnapshot(retractVoteRecord(snap, id, sig), escanosEn)
-    const levantada = validateSnapshot(revokeRetraction(retirada, id, 'record', sig), escanosEn)
-    validateSnapshot({ ...levantada, items: [...levantada.items, candidata] }, escanosEn)
+    const retirada = validateSnapshot(retractVoteRecord(snap, id, sig))
+    const levantada = validateSnapshot(revokeRetraction(retirada, id, 'record', sig))
+    const vuelta = validateSnapshot({ ...levantada, items: [...levantada.items, candidata] })
+    exigirSuReparto(vuelta, id, escanosEn)
   } catch (err) {
     return `${sola}Con esta votación tampoco sirve retirarla y volver a publicarla: ${(err as Error).message}\n${plazo}`
   }
   return (
     `${sola}Con rastro, retírala entera, levanta la retirada y publícala de nuevo ` +
-    `(una sola vez por votación; entretanto no se ve en el sitio):\n` +
+    `(entretanto no se ve en el sitio):\n` +
     `  npm run retract-vote -- ${id} ${firma}\n` +
     `  npm run retract-vote -- ${id} --unretract ${firma}\n` +
     `  npm run pleno-vote -- --file <vote.json>\n${plazo}`

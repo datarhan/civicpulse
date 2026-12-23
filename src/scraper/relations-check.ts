@@ -814,6 +814,8 @@ export function runRelationsChecks(inputs: RelationsCheckInputs): RelationCheckR
       const retiradasEnteras = new Set(
         (votes?.retractions ?? []).filter((r) => r?.scope === 'record').map((r) => r?.voteId),
       )
+      // Una parte se puede retirar varias veces, pero en vigor sólo hay una.
+      const vivas = new Set<string>()
       for (const r of votes?.retractions ?? []) {
         checked += 1
         const id = r?.voteId ?? '?'
@@ -821,6 +823,9 @@ export function runRelationsChecks(inputs: RelationsCheckInputs): RelationCheckR
           broken.push(`${id} retraction has no editor/retractedAt signature`)
         }
         if (r?.revokedAt) continue // lifted, deliberately and on the record
+        const clave = `${id}|${String(r?.scope)}`
+        if (vivas.has(clave)) broken.push(`${id} has two live "${String(r?.scope)}" retractions`)
+        vivas.add(clave)
         if (r?.scope === 'record') {
           if (published.has(id)) broken.push(`${id} is retracted but published again in items[]`)
         } else if (r?.scope === 'breakdown') {

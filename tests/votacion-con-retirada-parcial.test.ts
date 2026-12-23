@@ -26,7 +26,7 @@ import { runRelationsChecks } from '../src/scraper/relations-check'
 import { makeVote } from './helpers/pleno-votes-snapshot'
 
 const escanosEn = corporacionPublicada()
-const valida = (s: unknown) => validateSnapshot(s, escanosEn)
+const valida = (s: unknown) => validateSnapshot(s)
 const firma = (dia: string) => ({
   reason: 'La votación se retira entera para releerla con el acta delante.',
   editor: 'María de la Fuente Llorens',

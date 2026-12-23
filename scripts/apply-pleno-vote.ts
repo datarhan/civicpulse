@@ -26,20 +26,21 @@ import {
   RETRACTION_REASON_MIN,
   sameTally,
   updateVote,
+  exigirSuReparto,
   validateSnapshot,
   validateVote,
   ALLOWED_BLOCS,
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
   BREAKDOWN_SOURCE_KINDS,
-  type EscanosEn,
   type PlenoVote,
   type PlenoVotesSnapshot,
   type VoteDirection,
   type VoteBloc,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
+import { documentosDelSitio } from './lib/documento-de-sesion'
 import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
 import {
   cambiosDeFila,
@@ -51,7 +52,7 @@ import {
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 const PLENOS_PATH = resolve('public/data/plenos.json')
 
-function loadSnapshot(escanosEn: EscanosEn): PlenoVotesSnapshot {
+function loadSnapshot(): PlenoVotesSnapshot {
   if (!existsSync(DATA_PATH)) {
     return {
       generatedAt: new Date().toISOString(),
@@ -71,7 +72,7 @@ function loadSnapshot(escanosEn: EscanosEn): PlenoVotesSnapshot {
       corrections: [],
     }
   }
-  return validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
+  return validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
 }
 
 /**
@@ -243,7 +244,8 @@ function main() {
   }
 
   const escanosEn = corporacionPublicada()
-  let snap = loadSnapshot(escanosEn)
+  let snap = loadSnapshot()
+  avisaDeDesmentidas('pleno-vote', snap, escanosEn)
   const existingIdx = snap.items.findIndex((v) => v.id === incoming.id)
   if (existingIdx >= 0) {
     // Sustituir la fila borraba el desglose publicado sin dejar rastro de qué
@@ -274,54 +276,54 @@ function main() {
       )
       process.exit(1)
     }
-    // Un primer reparto sobre uno retirado sigue hasta `validateSnapshot`, que lo
-    // rechaza con su propio motivo. Lo demás tiene ya el mismo reparto.
-    if (sameTally(existing.votes, incoming.votes)) {
-      const { rechazados, actualizados } = cambiosDeFila(existing, incoming)
-      if (rechazados.length > 0) {
-        process.stderr.write(
-          `[pleno-vote] ${incoming.id} ya está publicado, y esta orden no cambia sin dejar ` +
-            `constancia lo que dice:\n` +
-            rechazados.map((c) => `  ${c.texto}\n`).join('') +
-            viaConRastro(snap, incoming, rechazados, escanosEn),
-        )
-        process.exit(1)
-      }
-      if (actualizados.length === 0) {
-        process.stdout.write(`[pleno-vote] ${incoming.id} ya está publicado así: no cambia nada\n`)
-        return
-      }
-      const lista = actualizados.map((c) => `  ${c.texto}`).join('\n')
-      if (!firma)
-        bail(
-          `${incoming.id} ya está publicado, y estos cambios los firma una persona, con su motivo:\n` +
-            `${lista}\n  npm run pleno-vote -- --file <vote.json> --reason "…" --editor "…"`,
-        )
-      const cambia = (campo: string) => actualizados.some((c) => c.campo.startsWith(campo))
-      const mal =
-        (cambia('department') ? rechazoDeArea(incoming.department) : null) ??
-        rechazoDeCotejo(
-          incoming,
-          (['outcome', 'breakdown'] as const).filter((m) => cambia(`provenance.${m}.`)),
-        )
-      if (mal) bail(mal)
-      snap = updateVote(snap, incoming, { ...firma, at: new Date().toISOString() })
-      process.stdout.write(
-        `[pleno-vote] ${incoming.id} actualiza:\n${lista}\n` +
-          (cambia('department')
-            ? '  Falta rehacer los ficheros que cuentan votaciones por área: npm run refresh\n'
-            : ''),
+    // Queda el mismo reparto, o un primero sobre uno retirado: ése trae siempre
+    // cambios rechazados (su sello y su fuente), y no se sustituye la fila.
+    const { rechazados, actualizados } = cambiosDeFila(existing, incoming)
+    if (rechazados.length > 0) {
+      process.stderr.write(
+        `[pleno-vote] ${incoming.id} ya está publicado, y esta orden no cambia sin dejar ` +
+          `constancia lo que dice:\n` +
+          rechazados.map((c) => `  ${c.texto}\n`).join('') +
+          (sameTally(existing.votes, incoming.votes)
+            ? viaConRastro(snap, incoming, rechazados, escanosEn)
+            : `Su desglose está retirado, y publicarlo otra vez lo firma una persona: ` +
+              `npm run retract-vote -- ${incoming.id} --unretract --breakdown --reason … --editor …\n`),
       )
-    } else {
-      snap.items[existingIdx] = incoming
+      process.exit(1)
     }
+    if (actualizados.length === 0) {
+      process.stdout.write(`[pleno-vote] ${incoming.id} ya está publicado así: no cambia nada\n`)
+      return
+    }
+    const lista = actualizados.map((c) => `  ${c.texto}`).join('\n')
+    if (!firma)
+      bail(
+        `${incoming.id} ya está publicado, y estos cambios los firma una persona, con su motivo:\n` +
+          `${lista}\n  npm run pleno-vote -- --file <vote.json> --reason "…" --editor "…"`,
+      )
+    const cambia = (campo: string) => actualizados.some((c) => c.campo.startsWith(campo))
+    const mal =
+      (cambia('department') ? rechazoDeArea(incoming.department) : null) ??
+      rechazoDeCotejo(
+        incoming,
+        documentosDelSitio,
+        (['outcome', 'breakdown'] as const).filter((m) => cambia(`provenance.${m}.`)),
+      )
+    if (mal) bail(mal)
+    snap = updateVote(snap, incoming, { ...firma, at: new Date().toISOString() })
+    process.stdout.write(
+      `[pleno-vote] ${incoming.id} actualiza:\n${lista}\n` +
+        (cambia('department')
+          ? '  Falta rehacer los ficheros que cuentan votaciones por área: npm run refresh\n'
+          : ''),
+    )
   } else {
     if (firma)
       bail(
         `${incoming.id} no está publicado: --reason y --editor firman un cambio en una votación ` +
           `publicada, y aquí no quedarían en ningún sitio`,
       )
-    const mal = rechazoDeCotejo(incoming)
+    const mal = rechazoDeCotejo(incoming, documentosDelSitio)
     if (mal) bail(mal)
     snap.items.push(incoming)
   }
@@ -336,7 +338,8 @@ function main() {
   snap.generatedAt = new Date().toISOString()
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot(snap, escanosEn)
+    validated = validateSnapshot(snap)
+    exigirSuReparto(validated, incoming.id, escanosEn)
   } catch (err) {
     process.stderr.write(`[pleno-vote] no se escribe: ${(err as Error).message}\n`)
     process.exit(1)

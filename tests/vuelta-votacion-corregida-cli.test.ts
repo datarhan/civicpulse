@@ -12,6 +12,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { corporacionPublicada } from '../scripts/lib/corporacion'
 import {
   correccionesDeResultado,
+  desmentidas,
   validateSnapshot,
   type PlenoVote,
   type PlenoVotesSnapshot,
@@ -254,10 +255,9 @@ it('los datos publicados pasan la regla del reparto', () => {
   expect(aprobadas.length).toBeGreaterThan(0)
   // De todas las sesiones publicadas se sabe la corporación: la regla las juzga.
   for (const v of real.items) expect(escanosEn(v.plenoDate), v.id).not.toBeNull()
-  expect(() => validateSnapshot(real, escanosEn)).not.toThrow()
-  // Y muerde: una sola fila desmentida lo tumba, y sin corporación no se juzga.
+  expect(desmentidas(real, escanosEn)).toEqual([])
+  // Y muerde con una sola fila desmentida.
   const mala = { ...makeVote('fixa-01'), votes: CONTRARIO }
   const con = { ...real, items: [...real.items, mala] }
-  expect(() => validateSnapshot(con, escanosEn)).toThrow(/menos votos a favor/)
-  expect(() => validateSnapshot(con)).not.toThrow()
+  expect(desmentidas(con, escanosEn).map((v) => v.id)).toEqual(['fixa-01'])
 })

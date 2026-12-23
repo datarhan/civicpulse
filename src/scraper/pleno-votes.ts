@@ -22,6 +22,7 @@
 
 import { CAMPOS_PROHIBIDOS } from './competencias'
 import type { BlocSeats } from './corporation-seats'
+import { rechazoDeFirma } from './firma-de-persona'
 import { esDocumentoDeSesionRegmeet } from './regmeet-documentos'
 
 /**
@@ -273,6 +274,22 @@ export function isIndependentVerificationSource(
     up = voteSourceDerivedFrom(up)
   }
   return true
+}
+
+/**
+ * Con qué se coteja una mitad citada a `citada`: el resultado, con lo que publica el
+ * Ayuntamiento; el desglose, con el acta o el vídeo, y no con lo que una máquina sacó
+ * de otro. Nunca con otro documento de la misma clase.
+ */
+export function quienCoteja(
+  mitad: 'outcome' | 'breakdown',
+  citada: VoteSourceKind,
+): VoteSourceKind[] {
+  const valen =
+    mitad === 'outcome'
+      ? OFFICIAL_OUTCOME_KINDS
+      : BREAKDOWN_SOURCE_KINDS.filter((k) => voteSourceDerivedFrom(k) === null)
+  return valen.filter((k) => isIndependentVerificationSource(k, citada))
 }
 
 /**
@@ -893,7 +910,7 @@ const ID_RE = /^[a-z0-9]+-\d{2,}$/
 
 export class PlenoVoteValidationError extends Error {}
 
-function must(cond: unknown, msg: string | null): asserts cond {
+function must(cond: unknown, msg: string | null | undefined): asserts cond {
   if (!cond) throw new PlenoVoteValidationError(msg ?? '')
 }
 
@@ -1021,7 +1038,8 @@ export function validateSourceRef(
           ? ` — two documents of the same kind share the way of knowing, so they share the ` +
             `error too`
           : ` — it is produced from the very source it claims to check`) +
-        `. Cotejar against a different kind of record that is not derived from this one${ctx}`,
+        `. Cotejar against a different kind of record that is not derived from this one. ` +
+        `Lo coteja: ${quienCoteja(claim, cite.kind).join(', ')}${ctx}`,
     )
   } else {
     must(
@@ -1453,7 +1471,26 @@ export const cuentasDe = ({ aFavor, enContra, sinListar }: Desmentido) =>
   `menos votos a favor que en contra: ${aFavor} a favor, ${enContra} en contra y ` +
   `${sinListar} de la corporación sin recoger`
 
-const DESMENTIDO = (id: string, d: Desmentido) =>
+/** Las votaciones publicadas cuyo reparto desmiente su resultado, con sus cuentas. */
+export const desmentidas = (
+  snap: Pick<PlenoVotesSnapshot, 'items'>,
+  escanosEn: EscanosEn,
+): ({ id: string } & Desmentido)[] =>
+  snap.items.flatMap((v) => {
+    const d = contradiceElReparto(v.outcome, v.votes, escanosEn(v.plenoDate))
+    return d ? [{ id: v.id, ...d }] : []
+  })
+
+/**
+ * Una orden no deja desmentida la votación que escribe. Se juzga ésa y no el fichero
+ * entero: si la corporación cambia y desmiente otra, no puede impedir que se retire.
+ */
+export function exigirSuReparto(snap: PlenoVotesSnapshot, voteId: string, escanosEn: EscanosEn) {
+  const d = desmentidas(snap, escanosEn).find((v) => v.id === voteId)
+  must(d === undefined, d && DESMENTIDO(voteId, d))
+}
+
+export const DESMENTIDO = (id: string, d: Desmentido) =>
   `el resultado de "${id}" es «aprobado» y su reparto tiene ${cuentasDe(d)}`
 
 const CAMPOS_DE_FUENTE: ReadonlySet<string> = new Set([
@@ -1657,10 +1694,13 @@ export function validateUpdate(raw: unknown, idx = -1): VoteUpdate {
   }
 }
 
-/** Las hojas de un objeto, por su ruta. Un `null` es como si no estuviera. */
+/**
+ * Las hojas de un objeto, por su ruta. Un `null` es como si no estuviera. El valor va
+ * con su tipo: pasar de `5` a `"5"` es un cambio, y `validateUpdate` no lo anota.
+ */
 function hojas(v: unknown, ruta = ''): [string, string][] {
   if (v === undefined || v === null) return []
-  if (typeof v !== 'object') return [[ruta, String(v)]]
+  if (typeof v !== 'object') return [[ruta, v as string]]
   return Object.entries(v).flatMap(([k, x]) => hojas(x, ruta ? `${ruta}.${k}` : k))
 }
 
@@ -1752,29 +1792,41 @@ function exigirQueVuelvaIgual(
   item: PlenoVote,
   { original, retractedAt }: VoteRetraction,
   todas: readonly VoteCorrection[],
+  retiradas: readonly VoteRetraction[],
 ) {
   const suyas = todas.filter((c) => c.voteId === item.id)
   if (original == null || !suyas.some((c) => c.correctedAt <= retractedAt)) return
   const despues = suyas.filter((c) => c.correctedAt > retractedAt)
   const deResultado = despues.filter(esCorreccionDeResultado)
+  // Una retirada parcial levantada después devuelve lo que ella archivó, y sólo eso.
+  const devuelto = (scope: VoteRetractionScope) =>
+    retiradas.findLast(
+      (r) =>
+        r.voteId === item.id &&
+        r.scope === scope &&
+        r.revokedAt !== undefined &&
+        r.revokedAt > retractedAt,
+    )
+  const plazo = devuelto('plazo')?.originalPlazo ?? original
+  const desglose = devuelto('breakdown')
+  const votos = desglose?.originalVotes ?? original.votes
+  const fuenteDeVotos = desglose?.originalBreakdownSource ?? original.provenance?.breakdown
   const cita = (r?: VoteSourceRef | null) => `${r?.kind} ${r?.url}`
   const resultadoLibre = deResultado.some((c) => c.outcome !== undefined)
   const desgloseLibre = item.votesRetracted != null || despues.some((c) => !('scope' in c))
   const distintos = [
-    item.plenoId !== original.plenoId && 'la sesión',
-    item.itemNumber !== original.itemNumber && 'el punto',
     item.plenoDate !== original.plenoDate && 'la fecha de la sesión',
     !resultadoLibre && item.outcome !== original.outcome && 'el resultado',
     !resultadoLibre &&
       cita(item.provenance?.outcome) !== cita(original.provenance?.outcome) &&
       'la fuente del resultado',
     !deResultado.some((c) => c.title !== undefined) && item.title !== original.title && 'el título',
-    !desgloseLibre && !sameTally(item.votes, original.votes) && 'el desglose',
+    !desgloseLibre && !sameTally(item.votes, votos) && 'el desglose',
     !desgloseLibre &&
-      cita(item.provenance?.breakdown) !== cita(original.provenance?.breakdown) &&
+      cita(item.provenance?.breakdown) !== cita(fuenteDeVotos) &&
       'la fuente del desglose',
     item.dueByRetracted == null &&
-      (item.dueBy !== original.dueBy || item.dueBySource !== original.dueBySource) &&
+      (item.dueBy !== plazo.dueBy || item.dueBySource !== plazo.dueBySource) &&
       'el plazo',
   ].filter(Boolean)
   must(
@@ -1786,13 +1838,10 @@ function exigirQueVuelvaIgual(
 }
 
 /**
- * `escanosEn` dice la corporación de cada sesión. Las órdenes que escriben la pasan
- * (`scripts/lib/corporacion.ts`); sin ella no se juzga el reparto contra el resultado.
+ * No juzga el reparto contra el resultado: eso depende de la corporación, que está en
+ * otro fichero y cambia sin que nadie toque éste (`desmentidas`, `exigirSuReparto`).
  */
-export function validateSnapshot(
-  raw: unknown,
-  escanosEn: EscanosEn = SIN_CORPORACION,
-): PlenoVotesSnapshot {
+export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
   must(typeof raw === 'object' && raw !== null, 'snapshot must be an object')
   const o = raw as Record<string, unknown>
   must(typeof o.generatedAt === 'string', 'generatedAt required')
@@ -1822,19 +1871,23 @@ export function validateSnapshot(
         `and, if a per-bloc tally is published, where THAT comes from. ` +
         `Migrate with npx tsx scripts/migrate-vote-provenance.ts (items[${i}])`,
     )
-    // Aquí y no en cada orden: así lo sostienen todas, y también la vuelta de una
-    // votación retirada.
-    const desmiente = contradiceElReparto(v.outcome, v.votes, escanosEn(v.plenoDate))
-    must(desmiente == null, desmiente && `${DESMENTIDO(v.id, desmiente)} (items[${i}])`)
     return v
   })
 
-  const seenRetractions = new Set<string>()
+  // Lo retirado y devuelto se puede retirar otra vez: decir menos no se agota. En
+  // vigor sólo hay una por votación y parte, y es siempre la última del libro.
+  const seenRetractions = new Map<string, VoteRetraction>()
   const retractions: VoteRetraction[] = ((o.retractions as unknown[]) ?? []).map((r, i) => {
     const v = validateRetraction(r, i)
     const key = `${v.voteId}|${v.scope}`
-    must(!seenRetractions.has(key), `duplicate retraction ${key}`)
-    seenRetractions.add(key)
+    const anterior = seenRetractions.get(key)
+    must(anterior == null || !isLiveRetraction(anterior), `duplicate retraction ${key}`)
+    must(
+      anterior?.revokedAt == null || anterior.revokedAt <= v.retractedAt,
+      `las retiradas ${key} no están en orden: ${v.retractedAt} va detrás de una levantada el ` +
+        `${anterior?.revokedAt}`,
+    )
+    seenRetractions.set(key, v)
     return v
   })
 
@@ -1842,6 +1895,7 @@ export function validateSnapshot(
   // Una retirada entera explica la ausencia también después de levantada: levantarla
   // no republica nada, y lo que se publique luego tiene que casar con lo corregido y
   // con las retiradas parciales, que siguen en vigor mientras tanto.
+  // Con varias, el `Map` se queda con la última.
   const retiradasEnteras = new Map(
     retractions.filter((r) => r.scope === 'record').map((r) => [r.voteId, r]),
   )
@@ -1963,7 +2017,7 @@ export function validateSnapshot(
         )
     }
     const retirada = retiradasEnteras.get(id)
-    if (retirada != null) exigirQueVuelvaIgual(item, retirada, corrections)
+    if (retirada != null) exigirQueVuelvaIgual(item, retirada, corrections, retractions)
     const resultado = deResultado.filter((c) => c.outcome !== undefined).at(-1)
     must(
       resultado == null ||
@@ -2077,6 +2131,13 @@ function checkSignature({ reason, editor }: RetractionSignature) {
     `--reason must be ≥${RETRACTION_REASON_MIN} chars (got ${reason.trim().length})`,
   )
   refuse(editor.trim().length > 0, '--editor required: a retraction carries a curator signature')
+}
+
+/** Lo que vuelve al sitio o cambia en él lo firma una persona, y no una cuenta de rol. */
+function firmaUnaPersona(sig: RetractionSignature) {
+  checkSignature(sig)
+  const rechazo = rechazoDeFirma(sig.editor)
+  refuse(rechazo == null, `--editor: ${rechazo}`)
 }
 
 /** The live retraction for this id at this scope, if any. */
@@ -2250,7 +2311,7 @@ export function revokeRetraction(
   sig: RetractionSignature,
   escanosEn: EscanosEn = SIN_CORPORACION,
 ): PlenoVotesSnapshot {
-  checkSignature(sig)
+  firmaUnaPersona(sig)
   const live = findLiveRetraction(snap, voteId, scope)
   refuse(live != null, `no live ${scope} retraction for "${voteId}"`)
   // Sin fila no hay adónde devolverlo: la entrada quedaría levantada, y la fila
@@ -2573,7 +2634,7 @@ export function updateVote(
   entrante: PlenoVote,
   sig: RetractionSignature,
 ): PlenoVotesSnapshot {
-  checkSignature(sig)
+  firmaUnaPersona(sig)
   const target = snap.items.find((v) => v.id === entrante.id)
   refuse(target != null, `la votación "${entrante.id}" no está publicada en items[]`)
   refuse(sameTally(target.votes, entrante.votes), `el reparto de "${entrante.id}" no es el mismo`)
@@ -2581,6 +2642,10 @@ export function updateVote(
   refuse(changes.length > 0, `no cambia nada en "${entrante.id}"`)
   const ajeno = changes.find((c) => !CAMPOS_ACTUALIZABLES.has(c.field))
   refuse(ajeno === undefined, `«${ajeno?.field}» no se actualiza por esta vía`)
+  for (const { field, after } of changes) {
+    const rechazo = field.endsWith('.verifiedBy') && after !== null ? rechazoDeFirma(after) : null
+    refuse(!rechazo, `${field}: ${rechazo}`)
+  }
   return {
     ...snap,
     items: snap.items.map((v) => (v.id === entrante.id ? entrante : v)),

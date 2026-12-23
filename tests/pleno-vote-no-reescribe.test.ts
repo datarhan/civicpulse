@@ -20,6 +20,7 @@ import {
   type PlenoVotesSnapshot,
 } from '../src/scraper/pleno-votes'
 import { makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
+import { FICHEROS_DE_SESION } from './helpers/ordenes-de-votos'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 
 const ACTA = 'https://www.ribarroja.es/actas/pleno.pdf'
@@ -57,10 +58,8 @@ const fichero = () => join(d, 'public/data/pleno-votes.json')
 beforeEach(() => {
   d = mkdtempSync(join(tmpdir(), 'pleno-vote-'))
   mkdirSync(join(d, 'public/data'), { recursive: true })
-  writeFileSync(
-    join(d, 'public/data/plenos.json'),
-    JSON.stringify({ items: [{ id: 'fixa', date: '2026-03-12' }] }),
-  )
+  for (const [f, v] of Object.entries(FICHEROS_DE_SESION))
+    writeFileSync(join(d, 'public/data', f), JSON.stringify(v))
 })
 afterEach(() => rmSync(d, { recursive: true, force: true }))
 
@@ -185,7 +184,7 @@ describe('lo que se niega a cambiar', () => {
       'ya está publicado con otro desglose',
     )
     const retirado = retractVoteBreakdown(makeSnapshot([sinEscanos()]), 'fixa-06', FIRMA)
-    rechaza(lanza(validateSnapshot(retirado), sinEscanos()), 'publishes a tally again')
+    rechaza(lanza(validateSnapshot(retirado), sinEscanos()), '--unretract --breakdown')
   })
 })
 
@@ -210,10 +209,9 @@ describe('la vía que indica es la que hay', () => {
       original: { sourceUrl: ACTA },
       revokedBy: FIRMA.editor,
     })
-    // Una sola vez: el libro no admite otra retirada entera de la misma votación.
-    const otra = lanza(snap, sinEscanos())
-    rechaza(otra, 'tampoco sirve retirarla')
-    expect(orden('retract-pleno-vote.ts', ['fixa-06', ...firma]).status).not.toBe(0)
+    // Y otra vez: lo que se devolvió se puede volver a retirar.
+    expect(lanza(snap, sinEscanos()).stderr).not.toContain('tampoco sirve retirarla')
+    expect(orden('retract-pleno-vote.ts', ['fixa-06', ...firma]).status).toBe(0)
   })
 
   it('una votación con el plazo retirado también la admite', () => {

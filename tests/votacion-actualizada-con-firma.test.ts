@@ -11,7 +11,7 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 
-import { rechazoDeArea, rechazoDeCotejo } from '../scripts/lib/votacion-publicada'
+import { rechazoDeArea } from '../scripts/lib/votacion-publicada'
 import { CAMPOS_PROHIBIDOS } from '../src/scraper/competencias'
 import {
   ALLOWED_DEPARTMENT_SLUGS,
@@ -23,6 +23,7 @@ import {
   correctVoteBreakdown,
   correctVoteOutcome,
   procedenciaDeUnDocumento,
+  quienCoteja,
   retractVoteBreakdown,
   retractVoteRecord,
   revokeRetraction,
@@ -34,15 +35,21 @@ import {
   type VoteSourceKind,
   type VoteSourceRef,
 } from '../src/scraper/pleno-votes'
+import {
+  ACTA_DE_SESION,
+  FICHEROS_DE_SESION,
+  PAGINA_DE_SESION,
+  VIDEO_DE_SESION,
+} from './helpers/ordenes-de-votos'
 import { makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 
 const ID = 'fixa-01'
 const URL_DE: Record<VoteSourceKind, string> = {
-  acta: 'https://www.ribarroja.es/actas/pleno.pdf',
-  regmeet: 'https://regmeet.com/aytoribarroja/participaciones/abc',
+  acta: ACTA_DE_SESION,
+  regmeet: PAGINA_DE_SESION,
   transcripcion: '/data/pleno-transcripts/fixa.txt',
-  video: 'https://www.youtube.com/watch?v=C5ZVIzmEK4U',
+  video: VIDEO_DE_SESION,
 }
 const cita = (kind: VoteSourceKind) => ({
   kind,
@@ -240,16 +247,14 @@ describe('qué área y qué cotejo valen', () => {
   })
 
   it('el resultado, contra el acta o el portal; el desglose, contra el acta o el vídeo', () => {
-    const vale = (mitad: 'outcome' | 'breakdown') =>
-      VOTE_SOURCE_KIND_IDS.filter((contra) => {
-        const p = { outcome: ref('regmeet'), breakdown: ref('transcripcion') }
-        return !rechazoDeCotejo({
-          ...voto(),
-          provenance: { ...p, [mitad]: cotejado('acta', contra) },
-        })
-      })
-    expect(vale('outcome')).toEqual(['acta', 'regmeet'])
-    expect(vale('breakdown')).toEqual(['acta', 'video'])
+    // Y nunca contra otro documento de la clase que ya se cita.
+    expect(quienCoteja('outcome', 'transcripcion')).toEqual(['acta', 'regmeet'])
+    expect(quienCoteja('outcome', 'regmeet')).toEqual(['acta'])
+    expect(quienCoteja('breakdown', 'transcripcion')).toEqual(['acta', 'video'])
+    expect(quienCoteja('breakdown', 'acta')).toEqual(['video'])
+    for (const mitad of ['outcome', 'breakdown'] as const)
+      for (const citada of VOTE_SOURCE_KIND_IDS)
+        expect(quienCoteja(mitad, citada), `${mitad} ${citada}`).not.toEqual([])
   })
 })
 
@@ -280,6 +285,7 @@ const dato = (f: string, v: unknown) =>
 beforeEach(() => {
   d = mkdtempSync(join(tmpdir(), 'voto-actualizado-'))
   mkdirSync(join(d, 'public/data/pleno-transcripts'), { recursive: true })
+  for (const [f, v] of Object.entries(FICHEROS_DE_SESION)) dato(f, v)
 })
 afterEach(() => rmSync(d, { recursive: true, force: true }))
 
@@ -354,13 +360,13 @@ describe('npm run pleno-vote', () => {
         ref('acta'),
       ),
       FIRMADO,
-      /Admitidas: acta, video/,
+      /Lo coteja: video/,
     ],
     [
       'un resultado cotejado contra el vídeo',
       otraMitad('outcome', cotejado('regmeet', 'video')),
       FIRMADO,
-      /Admitidas: acta, regmeet/,
+      /Lo coteja: acta/,
     ],
     [
       'un cotejo cuya clase no es la de su dirección',

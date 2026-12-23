@@ -45,6 +45,7 @@ import { resolve } from 'node:path'
 import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
 import {
   correctVoteBreakdown,
+  exigirSuReparto,
   validateSnapshot,
   voteSourceKindForUrl,
   ALLOWED_BLOCS,
@@ -57,7 +58,7 @@ import {
   type VoteSourceRef,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
 import {
   esDocumentoDeSesionRegmeet,
   porQueNoEsSuActa,
@@ -220,10 +221,12 @@ function main() {
   let snap: PlenoVotesSnapshot
   try {
     // Nunca se escribe encima de una instantánea rota.
-    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
+    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
   } catch (err) {
     bail(`la instantánea actual no valida: ${(err as Error).message}`)
   }
+
+  avisaDeDesmentidas('corregir-voto', snap, escanosEn)
 
   const antes = snap.items.find((v) => v.id === voteId)
   if (antes) {
@@ -247,7 +250,8 @@ function main() {
   // correcciones y la pareja desglose/fuente.
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() }, escanosEn)
+    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
+    exigirSuReparto(validated, voteId, escanosEn)
   } catch (err) {
     bail(`no se escribe — la instantánea quedaría inválida: ${(err as Error).message}`, 1)
   }

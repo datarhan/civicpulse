@@ -46,7 +46,7 @@ const SIG = {
 }
 const REVOKE = {
   reason: 'el acta publicada fija ese plazo con estas mismas palabras',
-  editor: 'Test Curator',
+  editor: 'María de la Fuente Llorens',
   at: '2026-09-11T10:00:00.000Z',
 }
 const OVERDUE_BY = '2026-01-15'

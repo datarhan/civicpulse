@@ -817,9 +817,12 @@ describe('retract-vote', () => {
   it('una retirada ya levantada por la cuenta de rol sigue validando', () => {
     const levantada = revokeRetraction(snap, viva!.voteId, 'record', {
       reason: MOTIVO,
-      editor: FIRMAS[0],
+      editor: 'María de la Fuente Llorens',
       at: '2026-10-05T00:00:00.000Z',
     })
+    // Hoy la orden no la admite; lo escrito antes, sí.
+    const entrada = levantada.retractions!.find((r) => r.voteId === viva!.voteId && r.revokedAt)!
+    entrada.revokedBy = FIRMAS[0]
     expect(() => validateSnapshot(levantada)).not.toThrow()
   })
 })

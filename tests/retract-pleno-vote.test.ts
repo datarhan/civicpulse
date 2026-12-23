@@ -53,7 +53,7 @@ import { runRelationsChecks } from '../src/scraper/relations-check'
 
 const SIG = {
   reason: 'la fuente citada no publica este desglose por grupos',
-  editor: 'Test Curator',
+  editor: 'María de la Fuente Llorens',
   at: '2026-08-05T10:00:00.000Z',
 }
 
@@ -430,7 +430,7 @@ describe('a retracted vote cannot silently reappear', () => {
 describe('revoking a retraction is explicit, signed and recorded', () => {
   const REVOKE = {
     reason: 'se publica el registro corregido tras cotejar el acta oficial',
-    editor: 'Test Curator',
+    editor: 'María de la Fuente Llorens',
     at: '2026-09-01T10:00:00.000Z',
   }
 
@@ -667,7 +667,7 @@ describe('retracting a breakdown moves its citation to the ledger', () => {
     const revoked = validateSnapshot(
       revokeRetraction(retracted, target.id, 'breakdown', {
         reason: 'cotejado con el acta publicada; el desglose original era correcto',
-        editor: 'Curator',
+        editor: 'María de la Fuente Llorens',
         at: '2026-08-06T00:00:00.000Z',
       }),
     )
@@ -695,7 +695,7 @@ describe('retracting a breakdown moves its citation to the ledger', () => {
     expect(() =>
       revokeRetraction(legacy, target.id, 'breakdown', {
         reason: 'intento de republicar un desglose sin fuente que lo sostenga',
-        editor: 'Curator',
+        editor: 'María de la Fuente Llorens',
         at: '2026-08-06T00:00:00.000Z',
       }),
     ).toThrow(/without a breakdown source/)

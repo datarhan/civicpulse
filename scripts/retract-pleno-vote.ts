@@ -45,6 +45,7 @@ import { resolve } from 'node:path'
 
 import { rechazoDeFirma, rechazoDeMarcador } from '../src/scraper/firma-de-persona'
 import {
+  exigirSuReparto,
   validateSnapshot,
   retractVoteRecord,
   retractVoteBreakdown,
@@ -56,7 +57,7 @@ import {
   type VoteRetractionScope,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 
@@ -140,10 +141,12 @@ function main() {
   let snap: PlenoVotesSnapshot
   try {
     // Never write on top of a broken snapshot.
-    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
+    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
   } catch (err) {
     bail(`existing snapshot fails validation: ${(err as Error).message}`)
   }
+
+  avisaDeDesmentidas('retract-vote', snap, escanosEn)
 
   const before = summarise(snap, voteId)
   const sig = { reason, editor, at: new Date().toISOString() }
@@ -182,7 +185,9 @@ function main() {
   // enforced, and a single broken record must refuse the write.
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() }, escanosEn)
+    validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
+    // Retirar cabe siempre, también lo que su reparto desmiente.
+    if (unretract) exigirSuReparto(validated, voteId, escanosEn)
   } catch (err) {
     bail(`refusing to write — snapshot would be invalid: ${(err as Error).message}`, 1)
   }

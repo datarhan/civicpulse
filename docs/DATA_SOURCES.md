@@ -930,7 +930,15 @@ overwrites it. Change the bot's SQLite instead.
   «Aprobado» is refused only when the seats against exceed those for plus every seat
   of the corporation the tally does not list (`contradiceElReparto`); the seats on the
   session's date come from `officials.json` (`scripts/lib/corporacion.ts`), and with an
-  unknown corporation or a listed group without seats nothing is judged.
+  unknown corporation or a listed group without seats nothing is judged. The commands
+  refuse only when **their own row** would be left contradicted, and never refuse a
+  withdrawal; any other contradicted row is a warning naming it, because a change in the
+  roster can contradict a row nobody touched. `check:votos-acta` reports each one as
+  `desmentida` and exits 1.
+  A half marked `verificado` must cite a document of **that session** — the indexed acta
+  or the session's video (`scripts/lib/documento-de-sesion.ts`), never one of the kind it
+  already cites, so an outcome cited to regmeet is verified only by the acta — and a
+  person signs it.
   A breakdown cited to the acta itself carries
   no «sin cotejar» caveat; `breakdownNeedsCaveat` is the one predicate the vote
   card, `/datos` and `check:relations` read for it
@@ -955,6 +963,8 @@ overwrites it. Change the bot's SQLite instead.
   A vote with a tally or a deadline already withdrawn can still be withdrawn whole: the
   partial entry stays live, the row comes back with its stamp, and the partial is lifted
   only while the vote is published.
+  A scope can be withdrawn again once its previous withdrawal is lifted: only one entry
+  per vote and scope is live, and it is always the last one.
 - **Surfaces** — `/plenos` — `PlenoVotesBlock` (empty-state honest when no votes registered).
   A withdrawn breakdown renders `VoteBreakdownRetracted` in the tally's place on
   `/plenos/:id` and `/departamentos/:slug`; a withdrawn record simply is not there.

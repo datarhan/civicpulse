@@ -7,7 +7,10 @@
  * persona con `npm run corregir-voto`, que deja constancia firmada; nada
  * automático reescribe un desglose publicado (CLAUDE.md, regla 4).
  *
- * Sale 1 cuando `resumenCotejo` falla: hay una contradicción, había actas y no
+ * Mira también si el reparto publicado da el resultado publicado: depende de la
+ * corporación, que cambia en otro fichero, y las órdenes sólo juzgan lo que escriben.
+ *
+ * Sale 1 cuando `resumenCotejo` falla: hay una contradicción o una desmentida, había actas y no
  * se pudo cotejar nada, o «no-encontrada» pasa del 20 % de lo evaluado. Un
  * cotejo que no evaluó nada no puede salir en verde (regla 2).
  *
@@ -16,17 +19,15 @@
  * Uso: npm run check:votos-acta
  */
 import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join, resolve } from 'node:path'
 import { parseVotacionesActa, type VotacionActa } from '../src/scraper/acta-votos'
 import { cotejarVoto, resumenCotejo, type Cotejo } from '../src/scraper/cotejo-votos-acta'
-import { validateSnapshot } from '../src/scraper/pleno-votes'
+import { cuentasDe, desmentidas, validateSnapshot } from '../src/scraper/pleno-votes'
+import { corporacionPublicada } from './lib/corporacion'
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const PROJECT_ROOT = join(__dirname, '..')
-const VOTOS = join(PROJECT_ROOT, 'public/data/pleno-votes.json')
-const ACTAS = join(PROJECT_ROOT, 'public/data/pleno-actas.json')
-const CACHE = join(PROJECT_ROOT, '.cache/pleno-actas')
+const VOTOS = resolve('public/data/pleno-votes.json')
+const ACTAS = resolve('public/data/pleno-actas.json')
+const CACHE = resolve('.cache/pleno-actas')
 
 function main(): number {
   const votos = validateSnapshot(JSON.parse(readFileSync(VOTOS, 'utf8')))
@@ -72,6 +73,17 @@ function main(): number {
     )
   }
 
+  const escanosEn = corporacionPublicada()
+  const mal = new Map(desmentidas(votos, escanosEn).map(({ id, ...d }) => [id, d]))
+  for (const c of cotejos) {
+    const d = mal.get(c.voteId)
+    if (!d) continue
+    c.detalle = `«aprobado» con ${cuentasDe(d)} · frente al acta: ${c.resultado}, ${c.detalle}`
+    c.resultado = 'desmentida'
+  }
+  const conReparto = votos.items.filter((v) => v.votes.length > 0)
+  const juzgados = conReparto.filter((v) => escanosEn(v.plenoDate)?.length).length
+
   for (const c of cotejos) {
     if (c.resultado !== 'coincide')
       console.log(`${c.resultado.padEnd(13)} ${c.voteId}  ${c.detalle}`)
@@ -84,6 +96,14 @@ function main(): number {
     `[votos-acta] ${cotejos.length} desgloses publicados · evaluados ${r.evaluados} · ${cuenta}` +
       ` · sin desglose (no se cotejan) ${sinDesglose}`,
   )
+  console.log(
+    `[votos-acta] resultado frente a su reparto: ${juzgados} juzgados de ${conReparto.length}` +
+      ` (los demás, sin corporación conocida en su fecha)`,
+  )
+  if (conReparto.length > 0 && juzgados === 0) {
+    console.error('[votos-acta] FALLA: no se sabe la corporación de ninguna sesión')
+    return 1
+  }
   if (r.falla) {
     console.error(`[votos-acta] FALLA: ${r.motivo}`)
     return 1

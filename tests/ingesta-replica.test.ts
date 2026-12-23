@@ -13,7 +13,8 @@ import {
   leerReplica,
   motivoParaNoConfirmar,
 } from '../scripts/lib/ingesta-replica'
-import { votoDelFormulario, YaPublicada, type VideoDeSesion } from '../scripts/lib/voto-formulario'
+import type { VideoDeSesion } from '../scripts/lib/documento-de-sesion'
+import { votoDelFormulario, YaPublicada } from '../scripts/lib/voto-formulario'
 import { seatsFromOfficials } from '../src/scraper/corporation-seats'
 import { DEPARTMENT_LABEL } from '../src/scraper/departments'
 import { validateVote, type VoteRetraction } from '../src/scraper/pleno-votes'

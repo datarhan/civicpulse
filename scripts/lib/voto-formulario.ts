@@ -21,8 +21,8 @@ import {
 } from '../../src/scraper/pleno-votes'
 import type { BlocSeats } from '../../src/scraper/corporation-seats'
 import { DEPARTMENT_LABEL } from '../../src/scraper/departments'
-import { porQueNoEsSuActa, type FilaDeActa } from '../../src/scraper/regmeet-documentos'
 import { esDia, esEnlace } from '../../src/scraper/resultado-replica'
+import { deOtraSesion, idDeVideo, type DocumentosDelSitio } from './documento-de-sesion'
 
 /** «PSOE:a_favor:11», una por línea; `null` si alguna no lo es o un grupo se repite. */
 export function votosDelCampo(texto: string): VoteByBloc[] | null {
@@ -51,22 +51,6 @@ export function votosDelCampo(texto: string): VoteByBloc[] | null {
 /** Las fuentes que sostienen un voto entero: el formulario siempre pide los votos por grupo. */
 const FUENTES =
   'el PDF del acta en la pestaña «Documentos» de la sesión en regmeet.com, o el vídeo de la sesión en YouTube (youtube.com/watch?v=…, youtube.com/live/… o youtu.be/…)'
-
-/**
- * El id del vídeo en una dirección de YouTube, o `null`. Sólo las tres formas que
- * dicen un id y uno solo: `/watch?v=`, `/live/` y `youtu.be/`.
- */
-function idDeVideo(url: string): string | null {
-  const { host, pathname, searchParams } = new URL(url)
-  const v = searchParams.getAll('v')
-  let id: string | undefined
-  if (host === 'youtu.be' && v.length === 0) id = pathname.slice(1)
-  else if (host === 'youtube.com' || host === 'www.youtube.com') {
-    if (pathname === '/watch' && v.length === 1) id = v[0]
-    else if (v.length === 0) id = /^\/live\/([^/]+)$/.exec(pathname)?.[1]
-  }
-  return id && /^[\w-]{11}$/.test(id) ? id : null
-}
 
 /** La procedencia que sale de la dirección, con la regla de la orden, o `null`. */
 function procedencia(url: string, retrievedAt: string): VoteProvenance | null {
@@ -122,18 +106,8 @@ export const VALE = {
   dia: { es: esDia, que: 'una fecha AAAA-MM-DD' },
 } as const satisfies Record<string, Vale>
 
-/** Un vídeo que el sitio ya tiene por el de una sesión, por su fecha o por su id. */
-export interface VideoDeSesion {
-  ytId?: string | null
-  plenoDate?: string
-  plenoId?: string
-}
-
 /** Lo que ya hay en el sitio y con lo que se coteja el formulario. */
-export interface Sitio {
-  plenos: readonly { id: string; date: string }[]
-  videos: readonly VideoDeSesion[]
-  actas: readonly FilaDeActa[]
+export interface Sitio extends DocumentosDelSitio {
   votos: readonly { plenoId: string; itemNumber: number }[]
   retiradas: readonly VoteRetraction[]
   /** Los escaños de cada grupo el día de ese pleno; `null` si no se sabe. */
@@ -150,34 +124,6 @@ export const SALIDA_FORMULARIO_RECHAZADO = 5
 
 export const yaPublicada = (votos: Sitio['votos'], plenoId: string, punto: string): boolean =>
   votos.some((v) => v.plenoId === plenoId && v.itemNumber === Number(punto))
-
-/** Por qué ese documento no es de ese pleno, o `null`. */
-function deOtraSesion(
-  { kind, url }: VoteProvenance['outcome'],
-  pleno: Sitio['plenos'][number],
-  sitio: Sitio,
-): string | null {
-  if (kind === 'video') {
-    const id = idDeVideo(url)
-    // Manda el que incrusta la página de esa sesión. El del canal se empareja por
-    // la fecha de su título, y sólo cuenta si de la página no hay nada leído.
-    const suyos = sitio.videos.filter((v) => v.plenoId === pleno.id)
-    const valen =
-      suyos.length > 0
-        ? suyos
-        : sitio.videos.filter((v) => v.plenoId === undefined && v.plenoDate === pleno.date)
-    return valen.some((v) => v.ytId === id)
-      ? null
-      : 'ese vídeo no consta como el vídeo de esa sesión en nuestras listas'
-  }
-  // La fecha de la carpeta, que a `corregir-voto` le vale a falta de fila, aquí no:
-  // la dirección la escribe cualquiera, y se publicaría como «Acta oficial».
-  if (!sitio.actas.some((a) => a.plenoId === pleno.id))
-    return 'el acta de esa sesión todavía no está en nuestra lista, así que no se puede comprobar que ese documento lo sea'
-  return porQueNoEsSuActa(url, pleno, sitio.actas) === null
-    ? null
-    : 'ese documento no es el acta de esa sesión'
-}
 
 /** Por qué ese reparto no puede ser, o `null`. Contra el resultado lo mira `contradiceElReparto`. */
 function noCuadra(

@@ -34,6 +34,7 @@ import {
   correccionesDeResultado,
   correctVoteOutcome,
   RETRACTION_REASON_MIN,
+  exigirSuReparto,
   validateSnapshot,
   voteSourceKindForUrl,
   type PlenoVote,
@@ -42,7 +43,7 @@ import {
   type VoteSourceKind,
 } from '../src/scraper/pleno-votes'
 import { porQueNoEsSuActa } from '../src/scraper/regmeet-documentos'
-import { corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
 
 const DATOS = resolve('public/data')
 const DATA_PATH = resolve(DATOS, 'pleno-votes.json')
@@ -162,10 +163,12 @@ function main() {
   let snap: PlenoVotesSnapshot
   try {
     // Nunca se escribe encima de una instantánea rota.
-    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')), escanosEn)
+    snap = validateSnapshot(JSON.parse(readFileSync(DATA_PATH, 'utf8')))
   } catch (err) {
     bail(`la instantánea actual no valida: ${(err as Error).message}`)
   }
+
+  avisaDeDesmentidas('corregir-resultado', snap, escanosEn)
 
   const antes = snap.items.find((v) => v.id === voteId)
   const sesion = antes && rechazoDeSesion(kind, fuente, antes)
@@ -197,7 +200,8 @@ function main() {
 
   let validated: PlenoVotesSnapshot
   try {
-    validated = validateSnapshot({ ...next, generatedAt: at }, escanosEn)
+    validated = validateSnapshot({ ...next, generatedAt: at })
+    exigirSuReparto(validated, voteId, escanosEn)
   } catch (err) {
     bail(`no se escribe — la instantánea quedaría inválida: ${(err as Error).message}`, 1)
   }
