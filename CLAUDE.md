@@ -352,6 +352,15 @@ has the reasoning):
   (`indicador-registry.ts`), never by concejalía — grouping by cargo would make
   the page a scoreboard of people.
 
+**A result beside a cost has its own reply slot.** A result (what a service
+achieves, published next to what it costs and never divided by it) names no
+person, so its reply is institutional: `npm run resultado-reply` writes
+`resultados-replicas.json` — `from` is one of `RESPONDENTES`, a ministry says
+which one from the closed list in `ministerios.ts`, the period answered is
+stated by whoever enters it and never filled in — and the page prints it whole
+beside the figure. `check:resultados-replicas` keeps «no replies yet», «reply
+whose result is gone» and «could not read» apart.
+
 `eficiencia-preguntas.json` is hand-curated (its validator rejects person-shaped
 fields and any «pregunta» that is not interrogative). The reportaje's
 infographic is served frozen from `public/infografias/`, figure-synced to the
@@ -474,13 +483,21 @@ Beyond those:
   promotions, the journalist agent, relation engines, overdue flags, the
   competencia and area-fit layers, the bot's broadcasts. Grep `frozenUntil` for
   the full set; `bot-deploy.yml` redeploys the bot when it changes. Toggle only
-  via `npm run freeze:set -- YYYY-MM-DD` / `freeze:clear`.
+  via `npm run freeze:set -- YYYY-MM-DD` / `freeze:clear`. It also holds every
+  reply: each reply command refuses through `pararReplicaEnVeda` before it
+  touches its file, and the reply waits for the freeze to end. A new reply
+  path goes through that guard — `tests/replicas-en-veda.test.ts` reds on a
+  reply command that does not.
 - **Right of reply is end-to-end, and a maintainer publishes it.** Replies
   arrive by GitHub Issue form or by email (`/aviso-legal#rectificacion`); filing
   only routes one. An `ingest-*` workflow publishes it when someone with write
   permission adds `publicar` — a label no template applies — re-checking that
-  permission, then running the validator-fronted CLI and committing. Promise and
-  competencia replies have no workflow: a maintainer runs `npm run reply` /
+  permission, reading the text as it was approved (`scripts/ingesta-replica.ts`
+  refuses one edited since, and anything that is not plain text, because
+  GitHub would not have shown the maintainer what gets published), then
+  running the validator-fronted CLI and committing. That plain-text check is a
+  list of refusals, not a proof: read the extract the workflow posts. Promise
+  and competencia replies have no workflow: a maintainer runs `npm run reply` /
   `competencia-reply`. `tests/ingesta-aprobacion.test.js` pins the gate. Keep
   new claim types wired the same way.
 
