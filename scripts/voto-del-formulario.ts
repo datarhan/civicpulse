@@ -23,9 +23,14 @@ try {
       return [[salida, v]]
     }),
   )
-  const { items } = JSON.parse(readFileSync(resolve('public/data/plenos.json'), 'utf8'))
-  const hoy = new Date().toISOString().slice(0, 10)
-  process.stdout.write(`${JSON.stringify(votoDelFormulario(campos, items, hoy), null, 2)}\n`)
+  const filas = (f: string) =>
+    JSON.parse(readFileSync(resolve('public/data', f), 'utf8')).items as never[]
+  const sitio = {
+    plenos: filas('plenos.json'),
+    videos: [...filas('pleno-videos.json'), ...filas('pleno-videos-regmeet.json')],
+  }
+  const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
+  process.stdout.write(`${JSON.stringify(votoDelFormulario(campos, sitio, hoy), null, 2)}\n`)
 } catch (e) {
   process.stderr.write(`[voto:formulario]\n${renglones((e as Error).message)}\n`)
   process.exit(1)

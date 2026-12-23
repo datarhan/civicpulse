@@ -104,6 +104,7 @@ jobs:
           TITLE: ${{ steps.parse.outputs.title }}
           VOTES: ${{ steps.parse.outputs.votes }}
           SOURCE_URL: ${{ steps.parse.outputs.source_url }}
+          CONSULTADO: ${{ steps.parse.outputs.consultado }}
           DEPARTMENT: ${{ steps.parse.outputs.department }}
           EXPEDIENTE: ${{ steps.parse.outputs.expediente }}
           DUE_BY: ${{ steps.parse.outputs.due_by }}
@@ -122,7 +123,7 @@ jobs:
           { npm run --silent voto:formulario > "$VOTO" && npm run --silent pleno-vote -- --file "$VOTO"; } || CODIGO=$?
           echo "::${MARCA}::"
           if [ "$CODIGO" -ne 0 ]; then
-            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó el voto, y el motivo está en el registro de esta ejecución. Comprueba que el ID del pleno esté en \`public/data/plenos.json\`, que el título y la cita del plazo tengan ≥20 caracteres, que un plazo lleve su cita y que ese punto no esté ya publicado con otro desglose. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó el voto, y el motivo está en el registro de esta ejecución. Comprueba que el ID del pleno esté en \`public/data/plenos.json\`, que el título y la cita del plazo tengan ≥20 caracteres, que un plazo lleve su cita, que la fecha de consulta no sea futura ni anterior al pleno, que el vídeo sea el de esa sesión y que ese punto no esté ya publicado con otro desglose. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
             exit 1
           fi
 

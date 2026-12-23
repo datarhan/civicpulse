@@ -11,6 +11,7 @@ import {
   OUTCOME_SOURCE_KINDS,
   VOTE_SOURCE_KINDS,
   VOTE_SOURCE_KIND_IDS,
+  procedenciaDeUnDocumento,
   voteSourceKindForUrl,
 } from '../src/scraper/pleno-votes'
 
@@ -573,5 +574,37 @@ describe('voteSourceKindForUrl — actas alojadas en regmeet', () => {
       'https://regmeet.com/aytoribarroja/participaciones/c5b270a763686e776039618cc709f3a6?idioma=castellano'
     expect(voteSourceKindForUrl(sesion)).toBe('regmeet')
     expect(BREAKDOWN_SOURCE_KINDS).not.toContain('regmeet')
+  })
+})
+
+describe('procedenciaDeUnDocumento', () => {
+  const con = (url: string, conDesglose = true) =>
+    procedenciaDeUnDocumento({ url, conDesglose, retrievedAt: '2026-05-02' })
+
+  it.each([
+    ['https://www.ribarroja.es/acta.pdf', 'acta'],
+    ['https://www.youtube.com/watch?v=abc', 'video'],
+  ])('%s sostiene las dos mitades, sin cotejar', (url, kind) => {
+    const ref = {
+      kind,
+      url,
+      publisher: 'Ayuntamiento de Riba-roja de Túria',
+      retrievedAt: '2026-05-02',
+      verification: 'sin-verificar',
+    }
+    expect(con(url)).toEqual({ provenance: { outcome: ref, breakdown: ref } })
+    expect(con(url, false)).toEqual({ provenance: { outcome: ref, breakdown: null } })
+  })
+
+  it('el portal de sesiones sostiene el resultado y no un desglose', () => {
+    expect(con('https://regmeet.com/x')).toEqual({ rechazo: 'sin-desglose' })
+    expect(con('https://regmeet.com/x', false)).toMatchObject({
+      provenance: { outcome: { kind: 'regmeet' }, breakdown: null },
+    })
+  })
+
+  it('una dirección que no se reconoce no recibe ninguna clase', () => {
+    expect(con('https://ejemplo.test/acta.pdf')).toEqual({ rechazo: 'clase-desconocida' })
+    expect(con('https://ejemplo.test/acta.pdf', false)).toEqual({ rechazo: 'clase-desconocida' })
   })
 })

@@ -482,6 +482,33 @@ export interface VoteProvenance {
   breakdown: VoteSourceRef | null
 }
 
+/**
+ * La procedencia de un voto leído entero en UN documento: el mismo para el
+ * resultado y para el desglose, y sin cotejar. O por qué ese documento no la da:
+ * no se reconoce qué clase de fuente es, o no publica quién votó qué.
+ *
+ * La usan la forma corta de `npm run pleno-vote` y el formulario de GitHub. Quien
+ * tiene el resultado de un documento y el desglose de otro usa `--file`.
+ */
+export function procedenciaDeUnDocumento(doc: {
+  url: string
+  conDesglose: boolean
+  /** El día en que se consultó, AAAA-MM-DD. */
+  retrievedAt: string
+}): { provenance: VoteProvenance } | { rechazo: 'clase-desconocida' | 'sin-desglose' } {
+  const kind = voteSourceKindForUrl(doc.url)
+  if (kind == null) return { rechazo: 'clase-desconocida' }
+  if (doc.conDesglose && !BREAKDOWN_SOURCE_KINDS.includes(kind)) return { rechazo: 'sin-desglose' }
+  const ref: VoteSourceRef = {
+    kind,
+    url: doc.url,
+    publisher: 'Ayuntamiento de Riba-roja de Túria',
+    retrievedAt: doc.retrievedAt,
+    verification: 'sin-verificar',
+  }
+  return { provenance: { outcome: ref, breakdown: doc.conDesglose ? ref : null } }
+}
+
 /** Per-bloc vote tuple. Every bloc that existed on the date of the session
  *  must appear exactly once (no duplicates, no gaps) — enforced at validate().
  *

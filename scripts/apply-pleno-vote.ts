@@ -17,10 +17,10 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  procedenciaDeUnDocumento,
   sameTally,
   validateSnapshot,
   validateVote,
-  voteSourceKindForUrl,
   ALLOWED_BLOCS,
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
@@ -29,7 +29,6 @@ import {
   type PlenoVotesSnapshot,
   type VoteDirection,
   type VoteBloc,
-  type VoteProvenance,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
 
@@ -143,35 +142,24 @@ function main() {
     // tally attributed to a source that publishes no tally. To enter a vote
     // whose outcome and breakdown come from DIFFERENT documents (a regmeet
     // outcome with a transcript breakdown, the ordinary case), use --file.
-    const kind = voteSourceKindForUrl(sourceUrl)
-    if (kind == null) {
-      process.stderr.write(
-        `[pleno-vote] unrecognised source url "${sourceUrl}" — cannot tell what kind of ` +
-          `document it is, and guessing is how a breakdown ends up cited to something ` +
-          `that does not publish one. Use --file and state provenance explicitly.\n`,
-      )
-      process.exit(1)
-    }
-    if (votes.length > 0 && !(BREAKDOWN_SOURCE_KINDS as readonly string[]).includes(kind)) {
-      process.stderr.write(
-        `[pleno-vote] ${sourceUrl} publishes no per-bloc breakdown, so it cannot be the ` +
-          `source of one. Record the outcome from it and the tally from the document that ` +
-          `does carry it (the session transcript, or the acta) via:\n` +
-          `  npm run pleno-vote -- --file <vote.json>\n`,
-      )
-      process.exit(1)
-    }
     const today = new Date().toISOString().slice(0, 10)
-    const ref = {
-      kind,
+    const procedencia = procedenciaDeUnDocumento({
       url: sourceUrl,
-      publisher: 'Ayuntamiento de Riba-roja de Túria',
+      conDesglose: votes.length > 0,
       retrievedAt: today,
-      verification: 'sin-verificar' as const,
-    }
-    const provenance: VoteProvenance = {
-      outcome: ref,
-      breakdown: votes.length > 0 ? ref : null,
+    })
+    if ('rechazo' in procedencia) {
+      process.stderr.write(
+        procedencia.rechazo === 'clase-desconocida'
+          ? `[pleno-vote] unrecognised source url "${sourceUrl}" — cannot tell what kind of ` +
+              `document it is, and guessing is how a breakdown ends up cited to something ` +
+              `that does not publish one. Use --file and state provenance explicitly.\n`
+          : `[pleno-vote] ${sourceUrl} publishes no per-bloc breakdown, so it cannot be the ` +
+              `source of one. Record the outcome from it and the tally from the document that ` +
+              `does carry it (the session transcript, or the acta) via:\n` +
+              `  npm run pleno-vote -- --file <vote.json>\n`,
+      )
+      process.exit(1)
     }
     incoming = validateVote({
       id: `${plenoId}-${String(item).padStart(2, '0')}`,
@@ -181,7 +169,7 @@ function main() {
       title,
       outcome,
       votes,
-      provenance,
+      provenance: procedencia.provenance,
       sourceUrl,
       sourcePublisher: 'Ayuntamiento de Riba-roja de Túria',
       retrievedAt: today,

@@ -16,7 +16,7 @@ import { load } from 'js-yaml'
 
 import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { RESPONSE_BLOCS } from '../src/scraper/journalist'
-import { SPEAKER_GROUPS } from '../src/scraper/pleno-votes'
+import { SPEAKER_GROUPS, validateSnapshot } from '../src/scraper/pleno-votes'
 import { validarReplicas } from '../src/scraper/resultado-replica'
 import { MARCA_CAMBIO } from '../scripts/lib/ingesta-replica'
 import { TSX_DIRECTO } from './setup/tsx-directo'
@@ -84,6 +84,10 @@ const FLUJOS = {
 }
 
 /** Un voto de pleno no es una réplica: sus campos, y qué pasa al aplicarlo, abajo. */
+const VIDEOS = datos('pleno-videos.json').items
+const videoDe = (p) => VIDEOS.find((v) => v.plenoDate === p.date)
+// Con vídeo: ya se ha celebrado, y se puede citar.
+const PLENO = datos('plenos.json').items.find(videoDe)
 const VOTOS = 'ingest-pleno-votes.yml'
 const REPLICAS = Object.keys(FLUJOS)
 FLUJOS[VOTOS] = {
@@ -91,11 +95,12 @@ FLUJOS[VOTOS] = {
   escribe: 'pleno-votes.json',
   texto: 'title',
   valores: {
-    'pleno-id': datos('plenos.json').items[0].id,
+    'pleno-id': PLENO.id,
     'item-number': '99',
     outcome: 'aprobado',
     votes: 'PSOE:a_favor:11\nPP:en_contra:7',
     'source-url': 'https://www.ribarroja.es/acta.pdf',
+    consultado: PLENO.date,
   },
 }
 
@@ -165,7 +170,13 @@ function ingesta(
   mkdirSync(join(d, 'bin'))
   mkdirSync(join(d, 'public/data'), { recursive: true })
   const { escribe } = FLUJOS[wf]
-  for (const f of new Set([escribe, 'indicadores.json', 'plenos.json']))
+  for (const f of new Set([
+    escribe,
+    'indicadores.json',
+    'plenos.json',
+    'pleno-videos.json',
+    'pleno-videos-regmeet.json',
+  ]))
     if (existsSync(resolve('public/data', f)))
       writeFileSync(join(d, 'public/data', f), readFileSync(resolve('public/data', f)))
   writeFileSync(join(d, 'public/data/promises.json'), JSON.stringify({ frozenUntil }))
@@ -229,7 +240,7 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\
     if (expr === 'secrets.GITHUB_TOKEN') return 'x'
     throw new Error(`expresión sin simular: ${expr}`)
   }
-  const corre = ({ run, env }, campos = {}) => {
+  const corre = ({ run, env = {} }, campos = {}, extra = {}) => {
     const vale = contexto(campos)
     const suyo = Object.fromEntries(
       Object.entries(env).map(([k, v]) => [
@@ -247,6 +258,7 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\
         GITHUB_REPOSITORY: 'x/y',
         GITHUB_OUTPUT: join(d, 'salida'),
         ...suyo,
+        ...extra,
       },
     })
     return { codigo: r.status, salida: `${r.stdout}${r.stderr}` }
@@ -256,6 +268,9 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\
   const aplicar = leido.codigo === 0 ? corre(paso(wf, 'Apply'), campos) : null
   return {
     d,
+    antes,
+    corre,
+    diario: () => readFileSync(join(d, 'gh.log'), 'utf8'),
     leido,
     campos,
     aplicar,
@@ -267,11 +282,10 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\
 const T = 60_000
 const bien = (r) => expect(r.aplicar?.codigo, r.leido.salida + r.aplicar?.salida).toBe(0)
 
-/** Lo aprobado llega a la orden y, si es una réplica, se publica. */
-const pasa = (wf, r) => {
-  if (wf !== VOTOS) bien(r)
-  expect(r.leido.codigo, r.leido.salida).toBe(0)
-  expect(wf === VOTOS ? r.campos[FLUJOS[wf].texto] : r.publicado).toContain(CITA)
+/** Lo aprobado se publica. */
+const pasa = (r) => {
+  bien(r)
+  expect(r.publicado).toContain(CITA)
 }
 
 it('se prueban todas las ingestas que hay', () => {
@@ -287,7 +301,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         [cuerpo(wf).replaceAll('\n', '\r\n'), false],
       ]) {
         const r = ingesta(wf, texto, { evento, editado: '2026-12-05T09:59:59Z' })
-        pasa(wf, r)
+        pasa(r)
         expect(`${r.publicado}${JSON.stringify(r.campos)}`).not.toContain('_No response_')
         for (const v of Object.values(FLUJOS[wf].valores))
           if (v !== 'no aplica') expect(r.comentarios).toContain(v)
@@ -366,7 +380,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
       const otraVez = [segunda, '2026-12-05T13:00:00Z']
       const con = (c) => ingesta(wf, cuerpo(wf), { editado, otraVez, comentados: [c] })
       const dos = con({ ...aviso, viewerDidAuthor: true })
-      pasa(wf, dos)
+      pasa(dos)
       // El aviso imitado por otro, o la marca citada dentro de otro comentario, no.
       for (const falso of [
         { ...aviso, viewerDidAuthor: false },
@@ -483,21 +497,188 @@ describe('un voto de pleno', () => {
     T,
   )
 
-  // Así desde el 05-08-2026 (f7d495fe9), con cualquier envío: el formulario no
-  // pregunta de dónde sale el desglose y la orden no publica un voto que no lo
-  // diga. Si se decide de dónde sacarlo, esta prueba cambia.
+  const ACTA_REGMEET = datos('pleno-actas.json').items[0].url
+
+  it.each([
+    ['un documento del Ayuntamiento', 'acta', 'https://www.ribarroja.es/acta.pdf'],
+    ['un PDF de «Documentos» de regmeet', 'acta', ACTA_REGMEET],
+    ['el vídeo de la sesión', 'video', videoDe(PLENO).url],
+  ])(
+    'con %s: se publica citándolo, sin cotejar, con el día en que se consultó',
+    (_que, kind, url) => {
+      const r = ingesta(VOTOS, cuerpo(VOTOS, { 'source-url': url }))
+      bien(r)
+      const ref = {
+        kind,
+        url,
+        publisher: 'Ayuntamiento de Riba-roja de Túria',
+        retrievedAt: PLENO.date,
+        verification: 'sin-verificar',
+      }
+      expect(fila(r)).toMatchObject({
+        id: `${PLENO.id}-99`,
+        plenoDate: PLENO.date,
+        provenance: { outcome: ref, breakdown: ref },
+        sourceUrl: url,
+        retrievedAt: PLENO.date,
+      })
+      expect(() => validateSnapshot(JSON.parse(r.publicado))).not.toThrow()
+      expect(r.comentarios).not.toContain(':x:')
+    },
+    T,
+  )
+
   it(
-    'hoy la orden lo rechaza por no llevar `provenance`: se dice en el issue y no se escribe',
+    'con un enlace que no sostiene los votos: no se publica y se dice qué fuentes valen',
     () => {
-      const r = ingesta(VOTOS, cuerpo(VOTOS))
+      for (const url of ['https://ejemplo.test/acta.pdf', PLENO.link]) {
+        const r = ingesta(VOTOS, cuerpo(VOTOS, { 'source-url': url }))
+        expect(r.leido.codigo).toBe(1)
+        expect(r.comentarios).toContain('un documento de ribarroja.es')
+        expect(r.comentarios).toContain('el PDF del acta')
+        expect(r.comentarios).toContain('el vídeo de la sesión en YouTube')
+        expect(r.intacto).toBe(true)
+      }
+    },
+    T,
+  )
+
+  it.each([
+    [
+      'un vídeo que no es el de esa sesión',
+      { 'source-url': 'https://www.youtube.com/watch?v=noes' },
+      /no consta como el vídeo de esa sesión/,
+      'el vídeo sea el de esa sesión',
+    ],
+    [
+      'una consulta anterior al pleno',
+      { consultado: '2020-01-01' },
+      /anterior al pleno/,
+      'la fecha de consulta',
+    ],
+    [
+      'un plazo sin su cita',
+      { 'due-by': '2027-10-20' },
+      /dueBySource/,
+      'que un plazo lleve su cita',
+    ],
+  ])(
+    '%s: se rechaza, se dice en el issue y no se escribe',
+    (_que, extra, enElRegistro, enElIssue) => {
+      const r = ingesta(VOTOS, cuerpo(VOTOS, extra))
+      expect(r.leido.codigo, r.leido.salida).toBe(0)
       expect(r.aplicar.codigo).toBe(1)
-      expect(r.aplicar.salida).toContain('has no provenance')
+      expect(r.aplicar.salida).toMatch(enElRegistro)
       expect(r.comentarios).toContain(':x: No se ha publicado')
-      expect(fila(r)).toBeUndefined()
+      expect(r.comentarios).toContain(enElIssue)
       expect(r.intacto).toBe(true)
     },
     T,
   )
+
+  describe('comitear, empujar y cerrar', () => {
+    const FICHERO = 'public/data/pleno-votes.json'
+
+    /** El voto ya aplicado, en un clon de un remoto de verdad; `ajeno` empuja antes que él. */
+    function empuja(ajeno) {
+      const r = ingesta(VOTOS, cuerpo(VOTOS))
+      bien(r)
+      const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' }
+      for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete env[k]
+      const git = (...a) =>
+        execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], {
+          cwd: r.d,
+          env,
+          encoding: 'utf8',
+          stdio: 'pipe',
+        })
+      const remoto = join(r.d, 'remoto.git')
+      git('init', '-q', '--bare', '-b', 'main', remoto)
+      git('init', '-q', '-b', 'main')
+      git('remote', 'add', 'origin', remoto)
+      // `main` como estaba antes de aplicar el voto.
+      writeFileSync(join(r.d, FICHERO), r.antes)
+      mkdirSync(join(r.d, 'scripts'))
+      copyFileSync('scripts/empujar-replica.sh', join(r.d, 'scripts/empujar-replica.sh'))
+      git('add', 'public/data', 'scripts')
+      git('commit', '-q', '-m', 'x')
+      git('push', '-q', '-u', 'origin', 'main')
+      writeFileSync(join(r.d, FICHERO), r.publicado)
+      if (ajeno) {
+        const otro = join(r.d, 'otro')
+        git('clone', '-q', remoto, otro)
+        ajeno(otro)
+        git('-C', otro, 'add', '.')
+        git('-C', otro, 'commit', '-q', '-m', 'ajeno')
+        git('-C', otro, 'push', '-q')
+      }
+      // `refresh` rehace un derivado y dice cuál.
+      writeFileSync(
+        join(r.d, 'bin/npm'),
+        `#!/bin/bash\n[ "$3" = refresh ] || exit 9\necho '{}' > public/data/derivado.json\necho public/data/derivado.json\n`,
+        { mode: 0o755 },
+      )
+      const limpio = { GIT_CONFIG_GLOBAL: '/dev/null', ESPERA: '0' }
+      for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) limpio[k] = undefined
+      const hecho = r.corre(paso(VOTOS, 'Commit'), r.campos, limpio)
+      const enMain = (f) => git('--git-dir', remoto, 'show', `main:${f}`)
+      const historia = git('--git-dir', remoto, 'log', '--format=%s', 'main').trim().split('\n')
+      return { r, hecho, enMain, historia, git, remoto }
+    }
+
+    it(
+      'sube el voto con sus derivados y nada más, y cierra el issue',
+      () => {
+        const { r, hecho, enMain, historia, git, remoto } = empuja()
+        expect(hecho.codigo, hecho.salida).toBe(0)
+        expect(historia).toEqual(['feat(pleno-vote): ingest from #7', 'x'])
+        expect(enMain(FICHERO)).toBe(r.publicado)
+        expect(
+          git('--git-dir', remoto, 'show', '--name-only', '--format=', 'main').trim().split('\n'),
+        ).toEqual(['public/data/derivado.json', FICHERO])
+
+        const cierre = r.corre(paso(VOTOS, 'Close'), r.campos)
+        expect(cierre.codigo, cierre.salida).toBe(0)
+        expect(r.diario()).toContain(`Voto \`${PLENO.id}-99\` incorporado`)
+        expect(r.diario()).toContain('issue close 7')
+      },
+      T,
+    )
+
+    it(
+      'si `main` se movió mientras tanto, rebasa y sube los dos cambios',
+      () => {
+        const { r, hecho, enMain, historia } = empuja((otro) =>
+          writeFileSync(join(otro, 'nota.txt'), 'x'),
+        )
+        expect(hecho.codigo, hecho.salida).toBe(0)
+        expect(hecho.salida).toContain('empujón 1 rechazado')
+        expect(historia).toEqual(['feat(pleno-vote): ingest from #7', 'ajeno', 'x'])
+        expect(enMain(FICHERO)).toBe(r.publicado)
+        expect(r.diario()).not.toContain(':x:')
+      },
+      T,
+    )
+
+    it(
+      'si otro voto entró antes en el mismo fichero: no sube, lo dice y no se da por hecho',
+      () => {
+        const { r, hecho, enMain, historia } = empuja((otro) => {
+          const f = join(otro, FICHERO)
+          const v = JSON.parse(readFileSync(f, 'utf8'))
+          writeFileSync(f, `${JSON.stringify({ ...v, generatedAt: '2999-01-01' }, null, 2)}\n`)
+        })
+        expect(hecho.codigo).toBe(1)
+        expect(historia).toEqual(['ajeno', 'x'])
+        expect(enMain(FICHERO)).not.toContain(CITA)
+        expect(r.diario()).toContain('otro cambio publicado mientras tanto toca el mismo fichero')
+        expect(r.diario()).toContain('El formulario sigue en este issue')
+        // Con el paso en rojo, Actions no llega a «Close»: no lleva ningún `if:`.
+        expect(paso(VOTOS, 'Close').if).toBeUndefined()
+      },
+      T,
+    )
+  })
 
   it(
     'un pleno que no está en plenos.json, y órdenes para Actions en el título: nada sale por la consola',

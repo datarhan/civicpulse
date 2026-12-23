@@ -25,6 +25,7 @@ const DATOS: Record<string, string> = {
   outcome: 'aprobado',
   votes: 'PSOE:a_favor:11\nPP:en_contra',
   source_url: 'https://www.ribarroja.es/acta.pdf',
+  consultado: '2026-05-02',
 }
 type Campo = (typeof FORMULARIOS)[string][number]
 const defecto = (c: Campo) =>
@@ -337,7 +338,10 @@ describe('el formulario de votos de pleno', () => {
     ['item', '14'],
     ['outcome', 'retirado'],
     ['votes', 'PSOE:a_favor:11\nPP:en_contra:7\nVOX: abstencion\nCompromís:ausente:0'],
-    ['source_url', 'https://regmeet.com/aytoribarroja/participaciones/7479?idioma=castellano'],
+    [
+      'source_url',
+      'https://regmeet.com/files/uploads/aytoribarroja/09-02-2026.Pleno2026-02-10_20-43-39/documentos/2026-07-30_13-45-56_0.pdf',
+    ],
     ['source_url', 'https://www.youtube.com/watch?v=abc_1'],
     ['expediente', '4305/2026/GEN'],
     ['expediente', '3539/2026'],
@@ -367,6 +371,8 @@ describe('el formulario de votos de pleno', () => {
     ['votes', 'PSOE:a_favor\nPSOE:en_contra'],
     ['votes', 'PSOE:a_favor\nY una explicación.'],
     ['votes', 'PSOE:a_favor, PP:en_contra'],
+    // El portal no publica quién votó qué, y el formulario siempre lo pide.
+    ['source_url', 'https://regmeet.com/aytoribarroja/participaciones/7479?idioma=castellano'],
     ['source_url', 'https://ejemplo.test/acta.pdf'],
     ['source_url', 'https://ribarroja.es@ejemplo.test/acta.pdf'],
     ['source_url', 'http://ribarroja.es.ejemplo.test/'],
@@ -376,6 +382,8 @@ describe('el formulario de votos de pleno', () => {
     ['due_by', '20/10/2026'],
     ['due_by', '2026-02-30'],
     ['due_by', 'seis meses'],
+    ['consultado', 'ayer'],
+    ['consultado', '2026-02-30'],
   ])('%s rechaza «%s», con su línea y sin repetirlo en el mensaje', (salida, v) => {
     try {
       lee(salida, v)
@@ -387,16 +395,27 @@ describe('el formulario de votos de pleno', () => {
     }
   })
 
-  it('el voto que sale es el que se escribía, campo a campo, y su esquema lo admite', () => {
-    const campos = leerReplica(
-      cuerpo(f, {
-        [rotulo('department')]: 'Hacienda',
-        [rotulo('expediente')]: '4305/2026/GEN',
-        [rotulo('due_by')]: '2026-10-20',
-      }),
+  const PLENOS = [{ id: 'k4olcs', date: '2026-04-20' }]
+  const HOY = '2026-12-23'
+  const campos = (cambios: Record<string, string> = {}) =>
+    leerReplica(
+      cuerpo(f, Object.fromEntries(Object.entries(cambios).map(([k, v]) => [rotulo(k), v]))),
       f,
     )
-    const voto = votoDelFormulario(campos, [{ id: 'k4olcs', date: '2026-04-20' }], '2026-12-23')
+
+  it('el voto sale campo a campo, con su procedencia, y su esquema lo admite', () => {
+    const voto = votoDelFormulario(
+      campos({ department: 'Hacienda', expediente: '4305/2026/GEN', due_by: '2026-10-20' }),
+      { plenos: PLENOS, videos: [] },
+      HOY,
+    )
+    const ref = {
+      kind: 'acta',
+      url: DATOS.source_url,
+      publisher: 'Ayuntamiento de Riba-roja de Túria',
+      retrievedAt: '2026-05-02',
+      verification: 'sin-verificar',
+    }
     expect(voto).toEqual({
       id: 'k4olcs-03',
       plenoId: 'k4olcs',
@@ -408,9 +427,10 @@ describe('el formulario de votos de pleno', () => {
         { bloc: 'PSOE', direction: 'a_favor', seats: 11 },
         { bloc: 'PP', direction: 'en_contra' },
       ],
+      provenance: { outcome: ref, breakdown: ref },
       sourceUrl: DATOS.source_url,
       sourcePublisher: 'Ayuntamiento de Riba-roja de Túria',
-      retrievedAt: '2026-12-23',
+      retrievedAt: '2026-05-02',
       department: 'Hacienda',
       expediente: '4305/2026/GEN',
       note: TEXTO,
@@ -418,7 +438,38 @@ describe('el formulario de votos de pleno', () => {
       dueBySource: TEXTO,
     })
     expect(validateVote(voto)).toEqual(voto)
-    expect(() => votoDelFormulario(campos, [], '2026-12-23')).toThrow(/no está en plenos.json/)
+    expect(() => votoDelFormulario(campos(), { plenos: [], videos: [] }, HOY)).toThrow(
+      /no está en plenos.json/,
+    )
+  })
+
+  it.each([
+    ['https://www.youtube.com/watch?v=abc_1&t=60', { ytId: 'abc_1', plenoDate: '2026-04-20' }],
+    ['https://youtu.be/abc_1?t=60', { ytId: 'abc_1', plenoId: 'k4olcs' }],
+    ['https://www.youtube.com/live/abc_1', { ytId: 'abc_1', plenoId: 'k4olcs' }],
+  ])('el vídeo %s vale si consta como el de esa sesión', (source_url, video) => {
+    const con = (videos: object[]) =>
+      votoDelFormulario(
+        campos({ source_url }),
+        { plenos: PLENOS, videos: videos as (typeof video)[] },
+        HOY,
+      )
+    expect(con([video])).toMatchObject({
+      provenance: { outcome: { kind: 'video' }, breakdown: { kind: 'video', url: source_url } },
+    })
+    expect(() => con([])).toThrow(/no consta como el vídeo de esa sesión/)
+    expect(() => con([{ ytId: 'abc_1', plenoDate: '2026-04-21', plenoId: 'otro' }])).toThrow(
+      /no consta como el vídeo de esa sesión/,
+    )
+  })
+
+  it.each([
+    ['2026-04-19', /anterior al pleno/],
+    ['2026-12-24', /todavía no ha llegado/],
+  ])('no se pudo consultar el %s', (consultado, motivo) => {
+    expect(() =>
+      votoDelFormulario(campos({ consultado }), { plenos: PLENOS, videos: [] }, HOY),
+    ).toThrow(motivo)
   })
 })
 

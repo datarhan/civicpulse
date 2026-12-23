@@ -139,6 +139,12 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
       vale: VALE.fuente,
       obligatorio: true,
     },
+    {
+      rotulo: 'Día en que consultaste ese documento (AAAA-MM-DD)',
+      salida: 'consultado',
+      vale: VALE.dia,
+      obligatorio: true,
+    },
     { rotulo: 'Departamento / concejalía (opcional)', salida: 'department' },
     { rotulo: 'Expediente (opcional)', salida: 'expediente', vale: VALE.expediente },
     {

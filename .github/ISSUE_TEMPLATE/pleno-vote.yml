@@ -83,11 +83,20 @@ body:
       # etiqueta lo lee scripts/lib/ingesta-replica.ts por su literal — cámbialo allí a la vez.
       label: 'URL del acta oficial'
       description: |
-        Enlace al documento donde consta el acuerdo. Preferiblemente el acta;
-        si no está publicada, el portal de sesiones (regmeet.com) o el vídeo de
-        la sesión. El esquema rechaza una URL cuyo tipo de documento no pueda
-        reconocer, y rechaza atribuir el desglose por grupos a una fuente que
-        no lo publica.
+        Enlace al documento donde constan el resultado y los votos por grupo: se
+        citará para las dos cosas. Se admiten un documento de ribarroja.es, el
+        PDF del acta en la pestaña «Documentos» de la sesión en regmeet.com o, si
+        el acta no está publicada, el vídeo de esa sesión en YouTube. La página
+        de la sesión en regmeet.com no vale: no publica quién votó qué.
+    validations:
+      required: true
+
+  - type: input
+    id: consultado
+    attributes:
+      label: 'Día en que consultaste ese documento (AAAA-MM-DD)'
+      description: 'El día en que abriste el enlace y leíste en él la votación. Se publica junto a la fuente.'
+      placeholder: '2026-05-02'
     validations:
       required: true
 
