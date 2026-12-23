@@ -6,6 +6,7 @@ import { AgendaRow } from '../components/plenos/AgendaRow'
 import { VoteTallyBar, DirectionLegend } from '../components/plenos/VoteTallyBar'
 import { VoteBreakdownRetracted } from '../components/plenos/VoteBreakdownRetracted'
 import { VoteBreakdownCorrected } from '../components/plenos/VoteBreakdownCorrected'
+import { VoteOutcomeCorrected } from '../components/plenos/VoteOutcomeCorrected'
 import { VoteProvenance } from '../components/plenos/VoteProvenance'
 import { ResumenSesion } from '../components/plenos/ResumenSesion'
 import DivisorLecturas from '../components/DivisorLecturas'
@@ -684,7 +685,9 @@ function DetalleDeSesion({ id }) {
               hallazgos— sigue debajo del divisor. La barra de resultados y la
               lista de títulos literales se han ido: las votaciones van en su
               tarjeta, y los títulos, en su pestaña. */}
-          {agendasData && votesData && <ResumenSesion agenda={agenda} votos={votes} />}
+          {agendasData && votesData && (
+            <ResumenSesion agenda={agenda} votos={votes} registro={votesData} />
+          )}
           <DivisorLecturas />
           {/* Lo que pliega «Ver: lo esencial» (components/Lecturas.jsx). */}
           <SeccionExperta
@@ -920,6 +923,7 @@ function DetalleDeSesion({ id }) {
                   <div style={{ fontSize: 'var(--fs-body)', fontWeight: 600, marginBottom: 8 }}>
                     {rec.itemNumber}. {rec.title}
                   </div>
+                  <VoteOutcomeCorrected votos={votesData} voteId={rec.id} />
                   {rec.votesRetracted ? (
                     <VoteBreakdownRetracted retraction={rec.votesRetracted} />
                   ) : (

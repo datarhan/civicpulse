@@ -2661,7 +2661,10 @@ function ContratoEditorial() {
             verificable que publica este sitio: varios desgloses leídos de ella resultaron erróneos.
             Los que se retiraron constan como retirados, y los que el acta corrigió se publican con
             la marca <strong>«desglose corregido»</strong>, la fecha y el motivo; el desglose
-            anterior queda en el registro de correcciones de <code>/data/pleno-votes.json</code>.
+            anterior queda en el registro de correcciones de <code>/data/pleno-votes.json</code>. El
+            resultado y el título de una votación se corrigen igual, con la firma de una persona y
+            citando el acta o la página de la sesión en el portal. En ese caso lo que decían antes
+            sigue a la vista junto a la votación, con la fecha, el motivo y el documento.
           </li>
           <li>
             <strong>Un desglose no cotejado se declara como tal.</strong> Mientras no se haya

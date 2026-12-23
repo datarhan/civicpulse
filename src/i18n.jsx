@@ -1303,6 +1303,7 @@ export const CATALOGUE = {
     'plenoDetail.resumen.votos': 'Hemos transcrito {n} votaciones de esta sesión.',
     'plenoDetail.resumen.votos.una': 'Hemos transcrito una votación de esta sesión.',
     'plenoDetail.resumen.votos.retirado': 'reparto por grupos retirado',
+    'plenoDetail.resumen.votos.corregido': 'votación corregida',
     'plenoDetail.resumen.votos.ver': 'Quién votó qué, con sus fuentes ↓',
     // El índice de sesiones (/plenos): la entradilla, la escalera de cobertura, la
     // tabla con sus filtros, las tarjetas de votaciones y declaraciones y el reparto
@@ -2106,6 +2107,9 @@ export const CATALOGUE = {
     'plenoDetail.hallazgos.informational': '{n} informativos',
     'plenoDetail.voto.desgloseRetirado': 'DESGLOSE POR GRUPOS RETIRADO',
     'plenoDetail.voto.desgloseCorregido': 'DESGLOSE POR GRUPOS CORREGIDO',
+    'plenoDetail.voto.resultadoCorregido':
+      'Resultado corregido el {fecha}: antes decía «{anterior}».',
+    'plenoDetail.voto.tituloCorregido': 'Título corregido el {fecha}: antes decía «{anterior}».',
     'pleno.desenlace.aprobado': 'Aprobado',
     'pleno.desenlace.rechazado': 'Rechazado',
     'pleno.desenlace.retirado': 'Retirado',
@@ -5201,6 +5205,7 @@ export const CATALOGUE = {
     'plenoDetail.resumen.votos': 'Hem transcrit {n} votacions d’esta sessió.',
     'plenoDetail.resumen.votos.una': 'Hem transcrit una votació d’esta sessió.',
     'plenoDetail.resumen.votos.retirado': 'desglossament per grups retirat',
+    'plenoDetail.resumen.votos.corregido': 'votació corregida',
     'plenoDetail.resumen.votos.ver': 'Qui va votar què, amb les seues fonts ↓',
     'plenos.indice.lede.celebradas': 'L’ajuntament ha celebrat {sesiones} des del {fecha}.',
     'plenos.indice.lede.celebradasSinFecha': 'L’ajuntament ha celebrat {sesiones}.',
@@ -5928,6 +5933,8 @@ export const CATALOGUE = {
     'plenoDetail.hallazgos.informational': '{n} informatives',
     'plenoDetail.voto.desgloseRetirado': 'DESGLOSSAMENT PER GRUPS RETIRAT',
     'plenoDetail.voto.desgloseCorregido': 'DESGLOSSAMENT PER GRUPS CORREGIT',
+    'plenoDetail.voto.resultadoCorregido': 'Resultat corregit el {fecha}: abans deia «{anterior}».',
+    'plenoDetail.voto.tituloCorregido': 'Títol corregit el {fecha}: abans deia «{anterior}».',
     'pleno.desenlace.aprobado': 'Aprovat',
     'pleno.desenlace.rechazado': 'Rebutjat',
     'pleno.desenlace.retirado': 'Retirat',

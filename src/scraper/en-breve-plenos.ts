@@ -170,6 +170,7 @@ export function vocabularioDelOrdenDelDia(
 }
 
 export interface VotoDeLaSesion {
+  id: string
   numero: number
   /** La etiqueta llana del punto votado. */
   texto: string
@@ -183,6 +184,7 @@ export interface VotoDeLaSesion {
 /** Las votaciones transcritas de una sesión, en el orden del día. */
 export function votosDeLaSesion(
   votos: readonly (VotoPublicado & {
+    id: string
     itemNumber: number
     title: string
     votesRetracted?: unknown
@@ -191,6 +193,7 @@ export function votosDeLaSesion(
   return [...votos]
     .sort((a, b) => a.itemNumber - b.itemNumber)
     .map((v) => ({
+      id: v.id,
       numero: v.itemNumber,
       texto: etiquetaDelPunto(v.title).texto,
       titulo: v.title,

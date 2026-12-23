@@ -37,6 +37,7 @@ import { OUTCOME_LABEL } from '../../src/hooks/usePlenoVotes'
 import { SECTION_LABEL } from '../../src/hooks/usePlenoAgendas'
 import { SEVERITY_LABEL } from '../../src/hooks/usePlenoFindings'
 import { DEPARTMENT_LABEL } from '../../src/scraper/departments'
+import { ALLOWED_OUTCOMES, correctVoteOutcome } from '../../src/scraper/pleno-votes'
 import { REAL_BLOCS } from '../../src/lib/party-label'
 import { resumenSegunFuentes } from '../../src/lib/claim-provenance.js'
 import { resumenPublicable } from '../../src/lib/resumenes-retirados.js'
@@ -278,7 +279,8 @@ const escenario = (nombre, mapa, transcripcion) => ({
 })
 
 /**
- * La sesión con una sola de sus votaciones, para el singular del resumen. Y sus
+ * La sesión con una sola de sus votaciones, para el singular del resumen, y con el
+ * resultado y el título corregidos, que ninguna publicada tiene. Y sus
  * hallazgos con las gravedades que la sesión publicada no reparte —uno
  * informativo, dos relevantes, dos críticos—, más uno de otra sesión: las
  * declaraciones que cita no están en el fragmento de ésta, así que cae en el
@@ -289,6 +291,20 @@ function unaVotacion() {
   const votos = mapa['/data/pleno-votes.json']
   const una = votos.items.find((v) => v.plenoId === ID && !v.votesRetracted)
   votos.items = votos.items.filter((v) => v.plenoId !== ID || v === una)
+  mapa['/data/pleno-votes.json'] = correctVoteOutcome(
+    votos,
+    una.id,
+    {
+      outcome: ALLOWED_OUTCOMES.find((o) => o !== una.outcome && o !== 'aprobado'),
+      title: `${una.title} (bis)`,
+      source: { ...una.provenance.outcome },
+    },
+    {
+      reason: 'Motivo firmado de la corrección, tal como se publica.',
+      editor: 'María de la Fuente Llorens',
+      at: '2026-12-02T10:00:00.000Z',
+    },
+  )
   const hallazgos = mapa['/data/pleno-findings.json']
   const ajeno = hallazgos.items.find((f) => f.plenoId !== ID)
   hallazgos.items.push({ ...ajeno, id: `${ajeno.id}-forma`, plenoId: ID })
@@ -556,6 +572,8 @@ describe(`/plenos/${ID}: cobertura de la guarda`, () => {
         k.startsWith('plenoDetail.hallazgos.') ||
         k === 'plenos.vocabulario' ||
         k.startsWith('plenos.palabra.') ||
+        k === 'plenoDetail.voto.resultadoCorregido' ||
+        k === 'plenoDetail.voto.tituloCorregido' ||
         k === 'plenoDetail.voto.salvedadReparto',
     )
     expect(claves.length, 'el catálogo no tiene cadenas del resumen').toBeGreaterThan(10)

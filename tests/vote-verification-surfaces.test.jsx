@@ -6,7 +6,11 @@ import { render } from '@testing-library/react'
 import { VoteProvenance } from '../src/components/plenos/VoteProvenance'
 import { VoteBreakdownCorrected } from '../src/components/plenos/VoteBreakdownCorrected'
 import { unverifiedBreakdownNote } from '../src/pages/Datos'
-import { breakdownNeedsCaveat, VOTE_SOURCE_KINDS } from '../src/scraper/pleno-votes'
+import {
+  breakdownNeedsCaveat,
+  OFFICIAL_OUTCOME_KINDS,
+  VOTE_SOURCE_KINDS,
+} from '../src/scraper/pleno-votes'
 
 /**
  * One number, one named set — across two pages.
@@ -66,9 +70,11 @@ describe('the /datos count and the vote cards describe the same set', () => {
   })
 
   it('never puts the acta caveat under an outcome regmeet publishes itself', () => {
-    // All 17 outcomes are `sin-verificar` and all 17 cite regmeet, so this is a
-    // whole-snapshot assertion and not a spot check.
-    expect(snapshot.items.every((v) => v.provenance?.outcome?.kind === 'regmeet')).toBe(true)
+    // Every outcome is `sin-verificar` and cites the portal, or the acta once
+    // `corregir-resultado` has run: a whole-snapshot assertion, not a spot check.
+    expect(
+      snapshot.items.every((v) => OFFICIAL_OUTCOME_KINDS.includes(v.provenance?.outcome?.kind)),
+    ).toBe(true)
     expect(
       snapshot.items.every((v) => v.provenance?.outcome?.verification === 'sin-verificar'),
     ).toBe(true)
