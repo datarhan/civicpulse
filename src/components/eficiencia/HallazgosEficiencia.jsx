@@ -31,6 +31,16 @@ const MOTIVO_ETIQUETA = {
   movimiento: 'se aleja de sus pares con los años',
 }
 
+/**
+ * La posición entre los pares es de UNA entrega, y la etiqueta la nombra: el
+ * panel de la misma página sigue adelante y puede decir otra cosa del periodo
+ * siguiente. Las demás etiquetas no comparan con una foto.
+ */
+const etiquetaDeMotivo = (m, periodo) => {
+  const texto = MOTIVO_ETIQUETA[m] ?? m
+  return m.startsWith('posicion-') ? `${texto} en ${periodo}` : texto
+}
+
 const num = (v, max = 2) => v.toLocaleString('es-ES', { maximumFractionDigits: max })
 
 /**
@@ -115,7 +125,7 @@ function FichaEficiencia({ ficha }) {
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
         {ficha.motivos.map((m) => (
           <Pill key={m} tone={m === 'umbral-legal' ? 'warn' : 'civic'}>
-            {MOTIVO_ETIQUETA[m] ?? m}
+            {etiquetaDeMotivo(m, ficha.medicion.periodo)}
           </Pill>
         ))}
         {/* Una comparación floja se dice en la ficha, no en otra página. */}

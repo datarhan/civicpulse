@@ -114,10 +114,11 @@ export const ESPECIFICACIONES: EspecificacionDea[] = [
     // salidas, hacen falta 15. No se cumple». Escrito contra una ejecución
     // anterior a la definitiva, como el «media escala» que repetían las páginas
     // que cuentan el experimento (#125). Si cumple o no lo dice la tarjeta, que
-    // lo calcula; aquí sólo va el porqué de la cesta.
+    // lo calcula; aquí sólo va el porqué de la cesta. Por lo mismo no dice
+    // cuánto encoge la muestra: decía «casi por la mitad» y en 2025 es un tercio.
     porQue:
-      'Añade parques y jardines, que muchos municipios de la banda no declaran completo: la ' +
-      'muestra se parte casi por la mitad para ganar una dimensión.',
+      'Añade parques y jardines, que muchos municipios de la banda no declaran completo: ganar ' +
+      'una dimensión deja fuera a buena parte de la muestra.',
     programas: ['a1621', 'a163', 'a171/170P', 'a165'],
   },
   {

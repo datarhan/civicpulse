@@ -302,7 +302,7 @@ export default function ServicioDetalle() {
                 cuarto motivo para no dividir. */}
             {i.numerador.valor !== null
               ? `Coste declarado: ${euros(i.numerador.valor)}`
-              : 'El ayuntamiento no declara coste para este servicio: la casilla viene vacía, no a cero.'}
+              : 'El ayuntamiento no declara coste para este servicio: la casilla viene vacía o a cero.'}
           </p>
           {/* Sin el `que`: para una ficha bloqueada, `MOTIVO` dice lo mismo y
               más —incluye por qué compararla diría que aquí es gratis—, así que

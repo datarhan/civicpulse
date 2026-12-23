@@ -710,7 +710,7 @@ function medirDenominadores(
     caveats: [
       'Esto mide la DECLARACIÓN, no el servicio: una cantidad estable puede ser perfectamente correcta, y repetirla no prueba que nadie la haya comprobado.',
       `Una serie cuenta como sin remedir cuando sus últimas ${MIN_ENTREGAS_CONGELADA} entregas o más traen el mismo valor hasta el cuarto decimal. Repetir cifra dos años seguidos es normal y no cuenta.`,
-      'Lo que sí se puede afirmar es lo que le pasa al cociente: si el coste se actualiza cada entrega y la unidad no, el coste unitario sube sin que el servicio haya cambiado, y su serie no se puede leer como gestión.',
+      'Lo que sí se puede afirmar es lo que le pasa al cociente: si el coste se actualiza cada entrega y la unidad no, el coste unitario cambia sin que el servicio haya cambiado, y su serie no se puede leer como gestión.',
     ],
     citas: [
       {

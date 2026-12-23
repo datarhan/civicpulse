@@ -69,7 +69,7 @@ export function DeclaracionCongelada({ declaracion }) {
         De las <span className="mono">{unidadSeries}</span> series de unidad física con al menos{' '}
         <span className="mono">{minEntregas}</span> entregas,{' '}
         <strong className="mono">{unidadCongeladas}</strong> ({pctUnidad} %) repiten exactamente el
-        mismo valor entrega tras entrega hasta hoy. De las{' '}
+        mismo valor entrega tras entrega hasta la última que presentó cada municipio. De las{' '}
         <span className="mono">{costeSeries}</span> series de coste, sólo{' '}
         <strong className="mono">{costeCongeladas}</strong> ({pctCoste} %). El dinero se actualiza
         en <span className="mono">{100 - pctCoste}</span> de cada 100 series; las toneladas, los
@@ -129,15 +129,24 @@ export function DeclaracionCongelada({ declaracion }) {
                   <tr key={p.programa} style={{ borderTop: '1px solid var(--border2)' }}>
                     <td style={{ padding: '6px 8px 6px 0' }}>{p.label ?? p.programa}</td>
                     <td className="mono" style={{ padding: '6px 8px', textAlign: 'right' }}>
-                      {p.valor === null ? '—' : p.valor.toLocaleString('es-ES')}
+                      {p.valor === null || p.hasta < p.ultimaEntrega
+                        ? '—'
+                        : p.valor.toLocaleString('es-ES', { useGrouping: 'always' })}
                     </td>
                     <td className="mono" style={{ padding: '6px 8px', textAlign: 'right' }}>
                       {p.congeladaDesde ?? '—'}
                     </td>
                     <td style={{ padding: '6px 0' }}>
-                      <Pill tone={p.congelada ? 'warn' : 'ok'}>
-                        {p.congelada ? `${p.repeticionesFinales} entregas iguales` : 'se actualiza'}
-                      </Pill>
+                      {/* Una casilla a cero en la última entrega no es «se actualiza». */}
+                      {p.hasta < p.ultimaEntrega ? (
+                        <Pill tone="ghost">sin cifra en {p.ultimaEntrega}</Pill>
+                      ) : (
+                        <Pill tone={p.congelada ? 'warn' : 'ok'}>
+                          {p.congelada
+                            ? `${p.repeticionesFinales} entregas iguales`
+                            : 'se actualiza'}
+                        </Pill>
+                      )}
                     </td>
                   </tr>
                 ))}
@@ -154,7 +163,8 @@ export function DeclaracionCongelada({ declaracion }) {
           >
             Medido sobre {entregas} entregas del coste efectivo de los servicios. Una serie cuenta
             como sin cambiar cuando sus últimas {minEntregas} entregas o más traen el mismo valor
-            hasta el cuarto decimal.
+            hasta el cuarto decimal y llegan a la última que presentó el municipio: una casilla a
+            cero en ella corta la repetición.
           </p>
         </div>
       )}

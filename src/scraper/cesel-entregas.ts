@@ -44,6 +44,7 @@ export const ENTREGAS: Record<string, number> = {
   '11': 2022,
   '12': 2023,
   '13': 2024,
+  '15': 2025,
 }
 
 /** Día y mes del plazo de rendición, en la forma en que los cita la Orden. */

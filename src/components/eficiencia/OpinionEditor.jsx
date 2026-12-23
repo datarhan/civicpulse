@@ -172,6 +172,12 @@ function Retiradas({ retiradas }) {
             {rellena(t('opinion.retirada'), { fecha: fmtDateLong(r.fecha, locale) })}
           </summary>
           <p>{r.motivo}</p>
+          {(r.correcciones ?? []).map((k, i) => (
+            <p key={i} className="cp-opinion-meta" data-retirada-correccion="">
+              {rellena(t('opinion.retirada.corregida'), { fecha: fmtDateLong(k.fecha, locale) })}{' '}
+              {k.motivo} {t('opinion.antes')} «{k.antes}»
+            </p>
+          ))}
         </details>
       ))}
     </div>

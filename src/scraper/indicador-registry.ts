@@ -437,7 +437,7 @@ export const SERVICIOS: Record<string, ServicioDef> = {
     // Sube de `caveats` a la vista: no es un matiz de cómo se lee el cociente,
     // es lo que el ayuntamiento dejó sin declarar teniendo casilla para ello.
     //
-    // DE DÓNDE SALE EL 22, porque no se puede recotejar contra lo que
+    // DE DÓNDE SALE EL 21, porque no se puede recotejar contra lo que
     // publicamos: `scrape-coste-efectivo` PODA las unidades de los pares y deja
     // sólo el denominador del registro (`podar`, para no triplicar el peso de un
     // fichero que se sirve entero). La evidencia vive en el libro del ministerio,
@@ -447,10 +447,15 @@ export const SERVICIOS: Record<string, ServicioDef> = {
     // y 18 viajeros al año, que no pueden ser recuentos reales: por eso la frase
     // dice «la rellenan» y no «tienen ese número de viajeros».
     //
+    // Recontado el 23-12-2026 con el libro de 2025: 21 de los 55 (Riba-roja aparte;
+    // los «56» de arriba la incluían). La frase lleva el año porque la cuenta es a
+    // mano, y dice «con cualquier modo de gestión» porque los comparables del coste
+    // son menos.
+    //
     // Riba-roja sí la rellenó: 155.624 en 2015 y 2016, 120.000 en 2017 y 2018.
     // Va a cero desde la entrega de 2019.
     avisoDeclaracion:
-      'El divisor es la longitud de la red, no cuánta gente la usa: la fuente tiene una casilla de viajeros y este ayuntamiento la declara a cero, mientras 22 de sus comparables sí la rellenan.',
+      'El divisor es la longitud de la red, no cuánta gente la usa: la fuente tiene una casilla de viajeros y este ayuntamiento la declara a cero. En la entrega de 2025 la rellenan 21 de los 55 municipios valencianos de tamaño parecido que declaran el servicio, con cualquier modo de gestión.',
   },
   a161: {
     label: 'Abastecimiento domiciliario de agua potable',

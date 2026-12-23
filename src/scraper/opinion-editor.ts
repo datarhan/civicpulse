@@ -31,7 +31,8 @@
  *    contacto previo: el texto enviado, el canal y un plazo de al menos
  *    `PLAZO_MINIMO_DIAS`, ya vencido el día de publicación.
  *  · **Nada se reescribe en silencio.** Corregir guarda lo anterior en
- *    `correcciones`; retirar deja la fila en `retiradas` con su motivo.
+ *    `correcciones`; retirar deja la fila en `retiradas` con su motivo, y ese
+ *    motivo se corrige igual: el que había se queda debajo.
  *
  * Durante la ventana LOREG, la página no pinta ninguna opinión que nombre a
  * alguien (`opinionesVisibles`).
@@ -118,11 +119,19 @@ export interface OpinionEditor {
   correcciones: Correccion[]
 }
 
+export interface OpinionRetirada {
+  id: string
+  fecha: string
+  motivo: string
+  /** `antes` es el motivo que había. Ausente si nunca se ha corregido. */
+  correcciones?: { fecha: string; motivo: string; antes: string }[]
+}
+
 export interface OpinionesSnapshot {
   version: 1
   actualizadoEl: string
   items: OpinionEditor[]
-  retiradas: { id: string; fecha: string; motivo: string }[]
+  retiradas: OpinionRetirada[]
 }
 
 export class OpinionEditorValidationError extends Error {
@@ -281,6 +290,20 @@ export function validarOpinionesSnapshot(json: string): OpinionesSnapshot {
     texto(rr.id, `opiniones.retiradas[${i}].id`)
     fecha(rr.fecha, `opiniones.retiradas[${i}].fecha`)
     texto(rr.motivo, `opiniones.retiradas[${i}].motivo`, 10)
+    if (rr.correcciones !== undefined) {
+      const donde = `opiniones.retiradas[${i}].correcciones`
+      if (!Array.isArray(rr.correcciones)) falla(donde, 'lista')
+      rr.correcciones.forEach((c, j) => {
+        if (!c || typeof c !== 'object') falla(`${donde}[${j}]`, 'debe ser un objeto')
+        const cc = c as Record<string, unknown>
+        fecha(cc.fecha, `${donde}[${j}].fecha`)
+        if ((cc.fecha as string) < (rr.fecha as string))
+          falla(`${donde}[${j}].fecha`, 'anterior a la retirada')
+        texto(cc.motivo, `${donde}[${j}].motivo`, 10)
+        texto(cc.antes, `${donde}[${j}].antes`, 10)
+        if (cc.antes === rr.motivo) falla(`${donde}[${j}].antes`, 'es el motivo vigente')
+      })
+    }
     if (ids.has(rr.id as string))
       falla(`opiniones.retiradas[${i}]`, `«${rr.id}» está a la vez publicada y retirada`)
   })
@@ -479,6 +502,32 @@ export function retirarOpinion(
     items: snap.items.filter((o) => o.id !== id),
     retiradas: [...snap.retiradas, { id, fecha: hoy, motivo }],
   }
+  validarOpinionesSnapshot(JSON.stringify(out))
+  return out
+}
+
+/** Corrige el motivo de una retirada. El que había queda en su registro. */
+export function corregirRetirada(
+  snap: OpinionesSnapshot,
+  id: string,
+  nuevo: string,
+  porque: string,
+  hoy: string,
+): OpinionesSnapshot {
+  const i = snap.retiradas.findIndex((r) => r.id === id)
+  if (i < 0) falla('corregir-retirada', `no hay opinión retirada «${id}»`)
+  const viejo = snap.retiradas[i]
+  if (viejo.motivo === nuevo) falla('corregir-retirada', 'el motivo nuevo es el que ya había')
+  const retiradas = snap.retiradas.slice()
+  retiradas[i] = {
+    ...viejo,
+    motivo: nuevo,
+    correcciones: [
+      ...(viejo.correcciones ?? []),
+      { fecha: hoy, motivo: porque, antes: viejo.motivo },
+    ],
+  }
+  const out = { ...snap, actualizadoEl: hoy, retiradas }
   validarOpinionesSnapshot(JSON.stringify(out))
   return out
 }

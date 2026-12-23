@@ -49,6 +49,30 @@ describe('scraper/declaracion-congelada', () => {
     expect(coste.distintos).toBe(5)
   })
 
+  it('una casilla a cero, o un servicio que falta, en la última entrega corta la repetición', () => {
+    const anios = [...ANIOS, 2024]
+    const base = ANIOS.map((a, i) => fila('46001', a, 100000 + i * 20000, 740046))
+    const otro = (r: ReturnType<typeof medirDeclaracionCongelada>) =>
+      r.series.find((s) => s.magnitud === 'unidad' && s.programa === 'a1621')!
+    const aCero = otro(
+      medirDeclaracionCongelada([...base, fila('46001', 2024, 200000, 0)], ['a1621'], anios),
+    )
+    // El municipio presenta 2024, pero sin este servicio.
+    const ausente = otro(
+      medirDeclaracionCongelada(
+        [...base, { ...fila('46001', 2024, 200000, 5), programa: 'a163' }],
+        ['a1621'],
+        anios,
+      ),
+    )
+    for (const s of [aCero, ausente]) {
+      expect(s).toMatchObject({ congelada: false, congeladaDesde: null })
+      expect(s).toMatchObject({ hasta: 2023, ultimaEntrega: 2024 })
+    }
+    // Quien aún no ha presentado 2024 se mide con su última entrega.
+    expect(otro(medirDeclaracionCongelada(base, ['a1621'], anios)).congelada).toBe(true)
+  })
+
   it('mira el tramo final, no si la serie se movió alguna vez', () => {
     // El caso real de Riba-roja: la cifra cambió una vez, hace años, y desde
     // entonces se repite entrega tras entrega. Con la prueba de «todos los
