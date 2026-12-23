@@ -11,16 +11,29 @@ const UA = 'CivicPulse/1.0 (monitor cívico Riba-roja; +https://github.com/datar
 const BASE = 'https://eiel.mpt.es/api/prc/encuesta/v1'
 const PLAZO_MS = 120_000
 
+/** Cómo se pide este municipio (INE 46214): va en las cabeceras, no en la dirección. */
+export const CABECERAS_DEL_MUNICIPIO = { ineCode: '46', municipio: '214' } as const
+
+/** Lo que identifica una respuesta: su dirección dice la tabla; sus cabeceras, lo demás. */
+export const peticionEiel = (tabla: TablaEiel, fase: number) => ({
+  url: `${BASE}/${tabla}?operacion=I`,
+  cabeceras: { ...CABECERAS_DEL_MUNICIPIO, fase: String(fase) },
+})
+
+/** Cómo se llama esa respuesta guardada, en la caché y en una carpeta hecha a mano. */
+export const ficheroEiel = (tabla: TablaEiel, fase: number) => `${tabla}-${fase}.json`
+
 export async function pedirEiel(
   tabla: TablaEiel,
   fase: number,
   pedir: typeof fetch,
 ): Promise<string> {
   const donde = `[eiel] ${tabla} fase ${fase}`
+  const { url, cabeceras } = peticionEiel(tabla, fase)
   let status: number
   try {
-    const res = await pedir(`${BASE}/${tabla}?operacion=I`, {
-      headers: { 'User-Agent': UA, ineCode: '46', municipio: '214', fase: String(fase) },
+    const res = await pedir(url, {
+      headers: { 'User-Agent': UA, ...cabeceras },
       signal: AbortSignal.timeout(PLAZO_MS),
     })
     status = res.status

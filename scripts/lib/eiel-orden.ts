@@ -3,8 +3,9 @@
  * mismo montaje que él con un `fetch` de mentira.
  *
  * Son dos permisos, y ninguno vale por el otro:
- *   · preguntar a la fuente (`consulta`): lo necesita el avance, que es el único
- *     paso que sale a la red;
+ *   · preguntar a la fuente (`consulta`): lo necesita el avance que sale a la red.
+ *     El que lee una carpeta de respuestas guardadas a mano (`aMano`,
+ *     `eiel-a-mano.ts`) no pregunta nada, y no lo mira;
  *   · publicar (`fuente`, con su licencia y su atribución): lo necesita escribir.
  *     `--confirmar` sólo lee la caché, así que sólo mira éste.
  *
@@ -29,14 +30,19 @@ import {
   huellaDeSnapshot,
   licenciaComprobada,
   listaDeMalos,
+  MODOS_DE_DESCARGA,
+  rechazoDeDescarga,
   resultadosEiel,
   resultadosPublicables,
   type AvanceEiel,
   type Comprobacion,
+  type DescargaAMano,
   type EielSnapshot,
 } from '../../src/scraper/eiel-resultados'
+import { hoyEnMadrid } from '../../src/scraper/rendimiento-plenos'
 import { NO_LLM_STATS, startRun, type RunRecorder } from '../../src/scraper/run-manifest'
-import { pedirEiel } from './eiel-fetch'
+import { CarpetaIncompleta, leerCarpeta, type PeticionAMano } from './eiel-a-mano'
+import { ficheroEiel, pedirEiel } from './eiel-fetch'
 import { vedaActiva } from './veda'
 
 const PRIMERA_FASE = 2016
@@ -71,6 +77,8 @@ export interface EntornoEiel {
 
 interface Pasada {
   confirmar: boolean
+  /** El avance lee esta carpeta en vez de preguntar. */
+  aMano?: PeticionAMano | null
   permisos: PermisosEiel
   rec: RunRecorder
   entorno: EntornoEiel
@@ -105,12 +113,12 @@ const rutaAvance = (e: EntornoEiel) => join(e.cache, 'avance.json')
 /** Está mientras se escribe y se recalcula: si algo falla en medio, se queda. */
 const rutaPendiente = (e: EntornoEiel) => join(e.cache, 'recalculo-pendiente')
 const enCache = (e: EntornoEiel, tabla: TablaEiel, fase: number) =>
-  join(e.cache, `${tabla}-${fase}.json`)
+  join(e.cache, ficheroEiel(tabla, fase))
 
-/** El manifiesto de la pasada. Confirmar lee la caché: no es un `fetch`. */
-export const empezarPasada = (confirmar: boolean): RunRecorder =>
+/** El manifiesto de la pasada. Ni confirmar ni leer una carpeta son un `fetch`. */
+export const empezarPasada = (confirmar: boolean, aMano = false): RunRecorder =>
   startRun('scrape-eiel', {
-    mode: confirmar ? 'confirmar' : 'fetch',
+    mode: confirmar ? 'confirmar' : aMano ? 'a-mano' : 'fetch',
     getStats: () => NO_LLM_STATS,
   })
 
@@ -127,24 +135,33 @@ function lectorDeRed(e: EntornoEiel) {
   }
 }
 
-/** Todas las tablas, de la primera fase al año de la consulta, por donde diga `traer`. */
+/** El año en que se consultó: la última fase que se pide. */
+const anioDe = (fecha: string) => new Date(fecha).getUTCFullYear()
+const fasesHasta = (anio: number) =>
+  Array.from({ length: Math.max(0, anio - PRIMERA_FASE + 1) }, (_, i) => PRIMERA_FASE + i)
+
+function leerPagina(cuerpo: string, tabla: TablaEiel, fase: number): PaginaEiel {
+  let json: unknown
+  try {
+    json = JSON.parse(cuerpo)
+  } catch (e) {
+    const que = /^\s*</.test(cuerpo) ? 'es una página HTML, no JSON' : 'no es JSON'
+    throw new Error(`[eiel] ${tabla} fase ${fase}: la respuesta ${que}`, { cause: e })
+  }
+  return parsePaginaEiel(json, tabla, fase)
+}
+
+/** Todas las tablas, de la primera fase a la del año `hasta`, por donde diga `traer`. */
 async function leerPaginas(
-  consultadoEl: string,
-  traer: (tabla: TablaEiel, fase: number) => Promise<string>,
+  hasta: number,
+  traer: (tabla: TablaEiel, fase: number) => string | Promise<string>,
   rec: RunRecorder,
 ): Promise<PaginaEiel[]> {
   const paginas: PaginaEiel[] = []
   for (const tabla of TABLAS_EIEL) {
-    for (let fase = PRIMERA_FASE; fase <= new Date(consultadoEl).getUTCFullYear(); fase++) {
+    for (const fase of fasesHasta(hasta)) {
       rec.attempt()
-      const cuerpo = await traer(tabla, fase)
-      let json: unknown
-      try {
-        json = JSON.parse(cuerpo)
-      } catch (e) {
-        throw new Error(`[eiel] ${tabla} fase ${fase}: la respuesta no es JSON`, { cause: e })
-      }
-      const pagina = parsePaginaEiel(json, tabla, fase)
+      const pagina = leerPagina(await traer(tabla, fase), tabla, fase)
       rec.judge()
       rec.record(pagina.estado)
       paginas.push(pagina)
@@ -176,8 +193,70 @@ async function avanzar({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
   await mkdir(e.cache, { recursive: true })
   // El avance de antes deja de valer en cuanto se empieza a pisar su caché.
   await rm(rutaAvance(e), { force: true })
-  const paginas = await leerPaginas(consultadoEl, lectorDeRed(e), rec)
+  const paginas = await leerPaginas(anioDe(consultadoEl), lectorDeRed(e), rec)
   return { nuevo: construir(paginas, permisos.fuente, consultadoEl), paginas }
+}
+
+/** Quién y cuándo, o el motivo por el que no vale. */
+function exigirDescarga({ por, el }: PeticionAMano, ahora: Date): DescargaAMano {
+  const descarga = { modo: MODOS_DE_DESCARGA[0], por: por.trim().replace(/\s+/g, ' '), el }
+  const rechazo =
+    rechazoDeDescarga(descarga, hoyEnMadrid(ahora)) ??
+    (anioDe(el) < PRIMERA_FASE
+      ? `--el: ${el} es anterior a la primera fase que se pide, la de ${PRIMERA_FASE}`
+      : null)
+  if (rechazo) throw new Error(`[eiel] ${rechazo}`)
+  return descarga
+}
+
+/**
+ * El primer paso sin red: las respuestas que una persona guardó en una carpeta.
+ * La caché sólo se pisa cuando todas se han leído, así que un fallo no deja nada a
+ * medias, y el avance que hubiera sigue siendo el de su caché.
+ */
+async function avanzarAMano(
+  { entorno: e, permisos, rec }: Pasada,
+  peticion: PeticionAMano,
+): Promise<Leido> {
+  const ahora = new Date()
+  const descarga = exigirDescarga(peticion, ahora)
+  const hasta = anioDe(descarga.el)
+  const deCarpeta = await leerCarpeta({
+    carpeta: peticion.carpeta,
+    cache: e.cache,
+    fases: fasesHasta(hasta),
+    pagina: permisos.fuente.url,
+  }).catch((err) => {
+    if (err instanceof CarpetaIncompleta) rec.record('carpeta-incompleta')
+    throw err
+  })
+  let leyendo = ''
+  const paginas = await leerPaginas(
+    hasta,
+    (tabla, fase) => {
+      leyendo = ficheroEiel(tabla, fase)
+      return deCarpeta(tabla, fase)
+    },
+    rec,
+  ).catch((err) => {
+    const motivo = (err as Error).message.replace(/^\[eiel\] /, '')
+    throw new Error(`[eiel] fichero ${leyendo}: ${motivo}`, { cause: err.cause })
+  })
+  const nuevo = construir(paginas, { ...permisos.fuente, descarga }, ahora.toISOString())
+
+  await mkdir(e.cache, { recursive: true })
+  await rm(rutaAvance(e), { force: true })
+  for (const { tabla, fase } of paginas) {
+    await writeFile(enCache(e, tabla, fase), deCarpeta(tabla, fase))
+  }
+  const vacias = paginas.filter((p) => p.estado === 'sin-datos').length
+  if (vacias) {
+    console.log(
+      `[eiel] ${vacias} respuestas vacías no traen ni municipio ni fase: de cuál es cada una ` +
+        'sólo lo dice el nombre de su fichero',
+    )
+  }
+  return { nuevo, paginas }
 }
 
 /** Segundo paso: rehace el avance de la caché, sin preguntar a nadie. */
@@ -189,9 +268,10 @@ async function rehacer({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
   const nuevo = await confirmarAvance({
     avance,
     ahora: new Date(),
-    reconstruir: async (consultadoEl) => {
-      paginas = await leerPaginas(consultadoEl, deCache, rec)
-      return construir(paginas, permisos.fuente, consultadoEl)
+    reconstruir: async (consultadoEl, descarga) => {
+      paginas = await leerPaginas(anioDe(descarga?.el ?? consultadoEl), deCache, rec)
+      const fuente = descarga ? { ...permisos.fuente, descarga } : permisos.fuente
+      return construir(paginas, fuente, consultadoEl)
     },
   })
   return { nuevo, paginas }
@@ -203,6 +283,8 @@ async function resolver(
   { confirmar, permisos, rec, entorno }: Pasada,
 ): Promise<void> {
   const { out } = entorno
+  const { descarga } = nuevo.fuente
+  if (descarga) console.log(`[eiel] ${descarga.modo} por ${descarga.por} el ${descarga.el}`)
   // Un eiel.json que está y no se puede leer rompe aquí: no es una primera escritura.
   const previo: EielSnapshot | null = existsSync(out)
     ? JSON.parse(await readFile(out, 'utf8'))
@@ -237,6 +319,7 @@ async function resolver(
     const avance: AvanceEiel = {
       huella: huellaDeSnapshot(nuevo),
       consultadoEl: nuevo.generatedAt,
+      ...(descarga ? { descarga } : {}),
     }
     await writeFile(rutaAvance(entorno), JSON.stringify(avance, null, 2) + '\n')
   }
@@ -264,11 +347,20 @@ export async function correrEiel(
   a: Omit<Pasada, 'permisos'> & { permisos?: PermisosEiel },
 ): Promise<void> {
   const p: Pasada = { ...a, permisos: a.permisos ?? PERMISOS }
+  const { aMano } = p
+  if (p.confirmar && aMano) {
+    throw new Error('[eiel] --confirmar no lee ninguna carpeta: sólo confirma el avance')
+  }
   if (existsSync(rutaPendiente(p.entorno))) console.log(`[eiel] ${PENDIENTE}`)
-  if (p.confirmar ? faltaLaLicencia(p.permisos.fuente) : !p.permisos.consulta) {
+  if (p.confirmar ? faltaLaLicencia(p.permisos.fuente) : !aMano && !p.permisos.consulta) {
     p.rec.record(p.confirmar ? 'sin-licencia' : 'sin-consulta')
     console.log(`[eiel] ${p.confirmar ? SIN_LICENCIA : SIN_CONSULTA}`)
     return
   }
-  await resolver(p.confirmar ? await rehacer(p) : await avanzar(p), p)
+  const leido = p.confirmar
+    ? await rehacer(p)
+    : aMano
+      ? await avanzarAMano(p, aMano)
+      : await avanzar(p)
+  await resolver(leido, p)
 }

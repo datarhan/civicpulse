@@ -11,15 +11,31 @@
  *   npm run scrape:eiel -- --confirmar   escribe ESE avance, leyendo sólo la
  *                                        caché, y rehace indicadores.json
  *
+ * El avance tiene otra forma, sin red, para cuando el ministerio no admita que un
+ * programa consulte el sitio y sí que se reutilicen los datos:
+ *
+ *   npm run scrape:eiel -- --de-carpeta <carpeta> \
+ *     --descargado-por "<Nombre Apellido>" --el AAAA-MM-DD
+ *
+ * Lee las respuestas que una persona consultó en el navegador y guardó enteras, una
+ * por tabla y fase, con el nombre que les da la caché (`PARQUE-2025.json`). Con la
+ * carpeta vacía o a medias dice cuáles faltan, qué hay que pedir y cómo se llama
+ * cada una, y sale con 1 sin leer ninguna. Las comprobaciones son las de la red, y
+ * todo o nada: si una no vale, no se prepara el avance. Quién las descargó y qué
+ * día quedan en el avance y en `fuente.descarga` de eiel.json, que es público. Se
+ * confirma igual. Una respuesta vacía no dice de qué fase ni de qué municipio es:
+ * eso sólo lo asegura quien la guardó.
+ *
  * Un ministerio puede volver a entregar una fase cerrada, y aquí eso movería
  * cifras ya publicadas: una persona lee el avance antes. Cuándo se escribe y
  * cuándo no lo decide `decidirEscritura` (`src/scraper/eiel-resultados.ts`); en
  * veda electoral, nada que cambie.
  *
- * **Hoy no hace nada, ni pregunta.** Preguntar y publicar son dos permisos, y los
+ * **Hoy no escribe nada, ni pregunta.** Preguntar y publicar son dos permisos, y los
  * dos esperan la respuesta del ministerio (`consultaAutomatizadaAdmitida` y
- * `licenciaComprobada`): sin el primero el avance dice el motivo y sale con 0
- * antes de cualquier petición; sin el segundo no se escribe.
+ * `licenciaComprobada`): sin el primero el avance de la red dice el motivo y sale
+ * con 0 antes de cualquier petición; sin el segundo no se escribe, venga de donde
+ * venga el avance.
  *
  * Fallar antes que publicar a medias: una respuesta que no es 200, un plazo
  * agotado, una página que el parser no entiende o todas vacías salen con 1 y
@@ -36,6 +52,7 @@
 import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { leerArgumentos } from './lib/eiel-a-mano'
 import { conCausas } from './lib/eiel-fetch'
 import { correrEiel, empezarPasada } from './lib/eiel-orden'
 import { PROMESAS } from './lib/veda'
@@ -45,13 +62,12 @@ const ROOT = join(__dirname, '..')
 
 async function main() {
   // Un «--confirmr» no puede acabar lanzando el avance, que es el que pregunta fuera.
-  const sobran = process.argv.slice(2).filter((a) => a !== '--confirmar')
-  if (sobran.length) throw new Error(`[eiel] no entiendo «${sobran.join(' ')}»: sólo --confirmar`)
-  const confirmar = process.argv.includes('--confirmar')
-  const rec = empezarPasada(confirmar)
+  const { confirmar, aMano } = leerArgumentos(process.argv.slice(2))
+  const rec = empezarPasada(confirmar, aMano !== null)
   try {
     await correrEiel({
       confirmar,
+      aMano,
       rec,
       entorno: {
         cache: join(ROOT, '.cache/eiel'),

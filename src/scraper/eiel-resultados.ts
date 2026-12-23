@@ -38,7 +38,10 @@ import {
   type PaginaEiel,
   type TablaEiel,
 } from './eiel'
+import { rechazoDeFirma } from './firma-de-persona'
 import { sha256Short } from './hash'
+import { hoyEnMadrid } from './rendimiento-plenos'
+import { esDia } from './resultado-replica'
 import { validarResultados, type Declarado, type IndicadorResultado } from './resultados'
 
 // ── El snapshot ──────────────────────────────────────────────────────────────
@@ -77,6 +80,35 @@ export const licenciaComprobada: Comprobacion | null = null
  */
 export const consultaAutomatizadaAdmitida: Comprobacion | null = null
 
+/** Cómo se consiguieron las respuestas cuando no las pidió el programa. */
+export const MODOS_DE_DESCARGA = ['descargado a mano'] as const
+
+/**
+ * Quién guardó las respuestas y qué día. Sólo está si las guardó una persona
+ * (`--de-carpeta`): sin ella, las pidió el programa.
+ */
+export interface DescargaAMano {
+  modo: (typeof MODOS_DE_DESCARGA)[number]
+  por: string
+  /** AAAA-MM-DD. */
+  el: string
+}
+
+/** Por qué esa procedencia no vale, o `null`. `hoy` es el último día admitido. */
+export function rechazoDeDescarga(v: unknown, hoy: string): string | null {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return 'no es un objeto'
+  const { modo, por, el, ...sobra } = v as Record<string, unknown>
+  const [extra] = Object.keys(sobra)
+  if (extra !== undefined) return `trae «${extra}», que no es del esquema`
+  if (!(MODOS_DE_DESCARGA as readonly unknown[]).includes(modo)) {
+    return `el modo «${String(modo)}» no es ninguno de ${MODOS_DE_DESCARGA.join(', ')}`
+  }
+  const firma = rechazoDeFirma(por as string)
+  if (firma) return `--descargado-por: ${firma}`
+  if (!esDia(el)) return `--el: «${String(el)}» no es un día, AAAA-MM-DD`
+  return el > hoy ? `--el: ${el} es una fecha futura` : null
+}
+
 export interface EielSnapshot {
   generatedAt: string
   fuente: {
@@ -86,6 +118,7 @@ export interface EielSnapshot {
     atribucion: string | null
     licencia: string | null
     licenciaComprobada: Comprobacion | null
+    descarga?: DescargaAMano
   }
   /** Una fase tiene datos si alguna tabla los trae. */
   fases: { fase: number; estado: PaginaEiel['estado'] }[]
@@ -545,11 +578,19 @@ function exigirEsquemaActual({ tablas }: EielSnapshot): void {
   }
 }
 
+/** La procedencia, si la trae: un `eiel.json` retocado con otra no da resultados. */
+function exigirDescargaValida({ fuente, generatedAt }: EielSnapshot): void {
+  if (fuente.descarga === undefined) return
+  const rechazo = rechazoDeDescarga(fuente.descarga, hoyEnMadrid(new Date(generatedAt)))
+  if (rechazo) throw new Error(`[eiel] fuente.descarga: ${rechazo}`)
+}
+
 export function resultadosEiel(snap: EielSnapshot): {
   items: IndicadorResultado[]
   omitidas: { tabla: TablaEiel; motivo: string }[]
 } {
   exigirEsquemaActual(snap)
+  exigirDescargaValida(snap)
   const items: IndicadorResultado[] = []
   const omitidas: { tabla: TablaEiel; motivo: string }[] = []
 
@@ -839,6 +880,8 @@ export function exigirAlgunDato(snap: EielSnapshot): void {
 export interface AvanceEiel {
   huella: string
   consultadoEl: string
+  /** Si las respuestas no las pidió el programa. */
+  descarga?: DescargaAMano
 }
 export const HORAS_DE_AVANCE = 24
 
@@ -850,20 +893,25 @@ export async function confirmarAvance(a: {
   /** Lo leído de `avance.json`, sin validar; `null` si no está. */
   avance: unknown
   ahora: Date
-  reconstruir: (consultadoEl: string) => EielSnapshot | Promise<EielSnapshot>
+  reconstruir: (
+    consultadoEl: string,
+    descarga?: DescargaAMano,
+  ) => EielSnapshot | Promise<EielSnapshot>
 }): Promise<EielSnapshot> {
   const negar = (motivo: string): never => {
     throw new Error(`[eiel] no se confirma: ${motivo}. Primero, el avance: npm run scrape:eiel`)
   }
   if (a.avance === null) negar('no hay ningún avance que confirmar')
-  const { huella, consultadoEl } = a.avance as Partial<AvanceEiel>
+  const { huella, consultadoEl, descarga } = a.avance as Partial<AvanceEiel>
   const leido = typeof consultadoEl === 'string' ? Date.parse(consultadoEl) : NaN
   if (typeof huella !== 'string' || Number.isNaN(leido)) negar('avance.json no es un avance')
   const horas = (a.ahora.getTime() - leido) / 3_600_000
   if (horas < 0 || horas >= HORAS_DE_AVANCE) {
     negar(`el avance es del ${consultadoEl} y sólo vale ${HORAS_DE_AVANCE} horas`)
   }
-  const snap = await a.reconstruir(consultadoEl)
+  const rechazo = descarga && rechazoDeDescarga(descarga, hoyEnMadrid(a.ahora))
+  if (rechazo) negar(rechazo)
+  const snap = await a.reconstruir(consultadoEl, descarga)
   if (huellaDeSnapshot(snap) !== huella) negar('lo guardado en la caché ya no es ese avance')
   return snap
 }

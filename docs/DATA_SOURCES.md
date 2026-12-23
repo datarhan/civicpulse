@@ -547,6 +547,33 @@ overwrites it. Change the bot's SQLite instead.
   n declared. Cadence `manual` 800d — the long budget is the re-check-upstream
   reminder, not a refresh promise.
 
+### Estado declarado (EIEL · outcome beside four cost cards)
+
+- **Pipeline** — `eiel.ts` + `eiel-resultados.ts` → `scrape:eiel` →
+  `eiel.json`, absent until the first confirmed run; `compute:indicadores`
+  embeds its `resultados` items. `/metodologia#estado-declarado` and every
+  sentence about it render only while the panel carries one of them.
+- **Source** — Encuesta de Infraestructura y Equipamientos Locales, one JSON
+  response per table and phase. Municipality and phase travel in the request
+  headers, not in the URL.
+- **Two permissions, both the ministry's to give** — asking
+  (`consultaAutomatizadaAdmitida`) and publishing (`licenciaComprobada` with its
+  attribution and licence). They are independent: the first gates only the
+  network preview, the second gates every write.
+- **Two steps** — a preview that writes nothing under `public/`, then
+  `npm run scrape:eiel -- --confirmar`, which rebuilds that same preview from
+  `.cache/eiel/` within 24 hours. In the electoral freeze it writes nothing that
+  changes.
+- **By hand, if programs may not ask but reuse is allowed** —
+  `npm run scrape:eiel -- --de-carpeta <dir> --descargado-por "<Nombre Apellido>" --el YYYY-MM-DD`
+  reads responses a person saved from the browser and makes no request. Each file
+  is named as the cache names it (`<TABLA>-<fase>.json`); with an empty or
+  incomplete folder it prints what to ask for and what to call each file, and
+  exits 1. Same parser and checks as the network path, all or nothing, and
+  confirmed the same way. Who and when are published in `fuente.descarga`.
+- **Gotcha** — an empty response carries neither municipality nor phase, so for a
+  hand-saved one only its file name says which it is.
+
 ### Municipal hiring (procesos selectivos)
 
 - **Pipeline** — `procesos-selectivos.ts` → `procesos-selectivos.json`
