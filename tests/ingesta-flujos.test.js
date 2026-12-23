@@ -689,6 +689,15 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         expect(p.comentarios.match(/^\/publicar .*$/gm), mal).toEqual([dice])
         expect(p.ctx.steps.parse.outputs, mal).toEqual({})
       }
+      // Con algo en blanco delante el trabajo no arranca; si arrancara, se contestaría igual.
+      for (const mal of [` ${dice}`, `\n${dice}`]) {
+        const p = m.pasa('issue_comment', { dice: mal })
+        expect(p.hechos, mal).toEqual({})
+        const antes = m.diario().length
+        expect(m.corre(paso(wf, 'Extract fields'), p.ctx).codigo, mal).toBe(0)
+        expect(m.diario().slice(antes), mal).toContain('No es la orden')
+        expect(p.ctx.steps.parse.outputs, mal).toEqual({})
+      }
       // Quien no puede publicar no recibe el código.
       m.issue.permiso = 'triage'
       expect(m.pasa('issue_comment', { dice: '/publicar' }).comentarios).toBe('')

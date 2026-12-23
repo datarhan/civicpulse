@@ -934,7 +934,9 @@ overwrites it. Change the bot's SQLite instead.
   refuse only when **their own row** would be left contradicted, and never refuse a
   withdrawal; any other contradicted row is a warning naming it, because a change in the
   roster can contradict a row nobody touched. `check:votos-acta` reports each one as
-  `desmentida` and exits 1.
+  `desmentida` and exits 1. When a command writes an «aprobado» it could not judge, it
+  says so on stderr with the row and what is missing. A new vote, typed or from a file,
+  must belong to a pleno in `plenos.json`, with that pleno's date.
   A half marked `verificado` must cite a document of **that session** — the indexed acta
   or the session's video (`scripts/lib/documento-de-sesion.ts`), never one of the kind it
   already cites, so an outcome cited to regmeet is verified only by the acta — and a

@@ -10,6 +10,7 @@ import { escanosEnFecha } from '../../src/scraper/corporation-seats'
 import {
   desmentidas,
   DESMENTIDO,
+  porQueNoSeJuzga,
   type EscanosEn,
   type PlenoVotesSnapshot,
 } from '../../src/scraper/pleno-votes'
@@ -44,4 +45,19 @@ export function avisaDeDesmentidas(
 ): void {
   for (const { id, ...d } of desmentidas(snap, escanosEn))
     process.stderr.write(`[${orden}] aviso: ${DESMENTIDO(id, d)}\n`)
+}
+
+/** Avisa de que la votación que se escribe no se ha podido juzgar, y qué falta. */
+export function avisaSiNoSeJuzga(
+  orden: string,
+  snap: PlenoVotesSnapshot,
+  voteId: string,
+  escanosEn: EscanosEn,
+): void {
+  const v = snap.items.find((x) => x.id === voteId)
+  const falta = v && porQueNoSeJuzga(v.outcome, v.votes, escanosEn(v.plenoDate))
+  if (falta)
+    process.stderr.write(
+      `[${orden}] aviso: "${voteId}": no se ha podido comprobar el resultado frente al reparto: ${falta}\n`,
+    )
 }

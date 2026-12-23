@@ -212,7 +212,8 @@ day it is confirmed, and the extract says so.
 A refusal comments why. To retry, remove `publicar` and put it back: that posts
 a new extract to read, with a new code. A comment by someone with write access
 that starts with `/publicar` and is not exactly the order gets the exact line to
-write; spaces or line breaks after the code do not matter. Any other comment is
+write; spaces or line breaks after the code do not matter, but with any before the
+order the run does not start and there is no answer. Any other comment is
 ignored with no answer, and so is one from somebody who is not a collaborator, or
 on an issue without the label. A run by hand on an issue without the form's labels
 goes red and says so only in its log. Before any of this the script refuses text

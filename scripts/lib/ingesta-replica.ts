@@ -490,6 +490,13 @@ export function envuelve(valor: string): { texto: string; corte: string } {
   return { texto: valor.split('\n').map(parte).join('\n'), corte }
 }
 
+/** Letras que ocupan dos columnas: las del este de Asia, las de ancho completo y los emojis. */
+const DOBLE =
+  /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF01-\uFF60\uFFE0-\uFFE6\u{1F300}-\u{1FAFF}\u{20000}-\u{3FFFD}]/u
+/** Lo que ocupa una línea a la vista; una tilde suelta va encima de su letra. */
+const columnas = (linea: string) =>
+  [...linea.replace(/\p{M}/gu, '')].reduce((n, c) => n + (DOBLE.test(c) ? 2 : 1), 0)
+
 /** Un campo del extracto: cuánto mide, y su texto en un bloque propio. */
 function campoMostrado(rotulo: string, valor: string): string {
   if (!valor) return `**${rotulo}**\n\n_(en blanco)_`
@@ -502,7 +509,7 @@ function campoMostrado(rotulo: string, valor: string): string {
         ? 'es un solo párrafo: los cortes de línea son sólo para leerlo aquí'
         : `una línea que empieza por «${corte.trim()}» sigue a la de encima`,
     )
-  if (texto.split('\n').some((l) => l.length > ANCHO + corte.length))
+  if (texto.split('\n').some((l) => columnas(l) > ANCHO + corte.length))
     notas.push('hay una línea que no cabe: hay que desplazarla hasta el final')
   return `**${rotulo}** · ${notas.join(' · ')}\n\n${bloque(texto)}`
 }
@@ -563,7 +570,7 @@ export function codigoConfirmado(comentario: string): string | null {
 
 /** ¿Empieza como la orden, sin serlo? Quien puede publicar tiene que saber por qué no pasa nada. */
 export const esOrdenMalEscrita = (comentario: string) =>
-  /^\/publicar/i.test(comentario) && codigoConfirmado(comentario) === null
+  /^\s*\/publicar/i.test(comentario) && codigoConfirmado(comentario) === null
 
 /**
  * Por qué un código no autoriza a publicar lo que dice ahora el issue, o `null`.

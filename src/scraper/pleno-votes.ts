@@ -1466,6 +1466,23 @@ export function contradiceElReparto(
   return enContra > aFavor + sinListar ? { aFavor, enContra, sinListar } : null
 }
 
+/**
+ * Lo que falta para juzgar un «aprobado» frente a su reparto, o `null` si no falta nada.
+ * El `null` de `contradiceElReparto` no distingue «cuadra» de «no se ha mirado».
+ */
+export function porQueNoSeJuzga(
+  outcome: string,
+  votes: readonly VoteByBloc[],
+  corporacion: readonly BlocSeats[] | null,
+): string | null {
+  if (outcome !== 'aprobado' || votes.length === 0) return null
+  if (!corporacion?.length) return 'no consta la corporación de esa fecha'
+  const mudos = votes.filter((v) => v.seats === undefined)
+  return mudos.length > 0
+    ? `el reparto no dice los escaños de ${mudos.map((v) => v.bloc ?? 'un grupo sin identificar').join(', ')}`
+    : null
+}
+
 /** Las cuentas, para quien escribe un resultado que el reparto desmiente. */
 export const cuentasDe = ({ aFavor, enContra, sinListar }: Desmentido) =>
   `menos votos a favor que en contra: ${aFavor} a favor, ${enContra} en contra y ` +

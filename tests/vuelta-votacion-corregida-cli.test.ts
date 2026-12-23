@@ -193,7 +193,10 @@ describe('una votación corregida vuelve como se retiró', () => {
   ])('no con %s de otra forma', (_que, cambia, dice, suelto) => {
     const fila = deVuelta()
     // El id que no casa lo para antes `validateVote`, vuelva de una retirada o no.
-    seNiega([...(suelto ? [] : [/como se retiró/]), ...dice], ...publica(cambia(fila)))
+    const otra = cambia(fila) as PlenoVote
+    // Aunque plenos.json diga hoy la fecha nueva: manda la archivada.
+    dato('plenos.json', { items: [{ id: otra.plenoId, date: otra.plenoDate }] })
+    seNiega([...(suelto ? [] : [/como se retiró/]), ...dice], ...publica(otra))
   })
 
   it('tal cual sí, y después se corrige dejando constancia', () => {

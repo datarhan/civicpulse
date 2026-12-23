@@ -785,6 +785,8 @@ describe('confirmar', () => {
       `/PUBLICAR ${COD}`,
       `/publicar  ${COD}`,
       `/publicar ${COD} gracias`,
+      ` /publicar ${COD}`,
+      `\r\n/publicar ${COD}`,
     ])
       expect(esOrdenMalEscrita(mal), mal).toBe(true)
     for (const no of [`/publicar ${COD}`, 'Gracias.', `Pon /publicar ${COD}`, `> /publicar ${COD}`])
@@ -839,6 +841,17 @@ describe('el texto que se enseña cabe a lo ancho', () => {
     expect(junta(visto)).toBe(valor)
     for (const linea of visto.texto.split('\n'))
       if (linea.trim().split(/ +/).length > 2) expect(linea.length).toBeLessThanOrEqual(100)
+  })
+
+  it('avisa de lo que no cabe por lo que ocupa a la vista, y no por cuántas letras tiene', () => {
+    const base = leerReplica(cuerpo(F), F)
+    const nota = (quote: string) =>
+      extracto({ ...base, quote }, F, 'a'.repeat(64), NONCE).includes('una línea que no cabe')
+    expect(nota('漢'.repeat(88))).toBe(true)
+    expect(nota('Ｆ'.repeat(88))).toBe(true)
+    expect(nota('漢'.repeat(40))).toBe(false)
+    expect(nota('e\u0301'.repeat(80))).toBe(false)
+    expect(nota('x'.repeat(200))).toBe(true)
   })
 
   it('en el extracto, con lo que mide; la huella es del texto, no de cómo se enseña', () => {

@@ -90,8 +90,7 @@ export function rechazoDeCotejo(
     } catch (err) {
       return `${donde}.verifiedAgainst: no se puede comprobar de qué sesión es (${(err as Error).message})`
     }
-    const pleno = { id: voto.plenoId, date: voto.plenoDate }
-    const ajeno = deOtraSesion(contra, pleno, documentos)
+    const ajeno = deOtraSesion(contra, voto.plenoId, documentos)
     if (ajeno) return `${donde}.verifiedAgainst (${contra.url}): ${ajeno}`
   }
   return null

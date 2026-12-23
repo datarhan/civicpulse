@@ -178,7 +178,7 @@ export function votoDelFormulario(
   const provenance = procedencia(campos.source_url, campos.consultado)
   if (!provenance)
     throw new FormularioRechazado(`la fuente no es ninguna de las admitidas: ${FUENTES}`)
-  const ajeno = deOtraSesion(provenance.outcome, pleno, sitio)
+  const ajeno = deOtraSesion(provenance.outcome, pleno.id, sitio)
   if (ajeno) throw new FormularioRechazado(ajeno)
   const mal = noCuadra(votes, campos.outcome, sitio.escanos)
   if (mal) throw new FormularioRechazado(mal)

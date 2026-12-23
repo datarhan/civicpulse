@@ -57,7 +57,7 @@ import {
   type VoteRetractionScope,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, avisaSiNoSeJuzga, corporacionPublicada } from './lib/corporacion'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 
@@ -187,7 +187,10 @@ function main() {
   try {
     validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
     // Retirar cabe siempre, también lo que su reparto desmiente.
-    if (unretract) exigirSuReparto(validated, voteId, escanosEn)
+    if (unretract) {
+      exigirSuReparto(validated, voteId, escanosEn)
+      avisaSiNoSeJuzga('retract-vote', validated, voteId, escanosEn)
+    }
   } catch (err) {
     bail(`refusing to write — snapshot would be invalid: ${(err as Error).message}`, 1)
   }

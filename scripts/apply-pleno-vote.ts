@@ -39,7 +39,7 @@ import {
   type VoteBloc,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, avisaSiNoSeJuzga, corporacionPublicada } from './lib/corporacion'
 import { documentosDelSitio } from './lib/documento-de-sesion'
 import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
 import {
@@ -112,14 +112,14 @@ function parseVoteTuples(spec: string) {
   })
 }
 
+/** El pleno de una votación nueva, venga tecleada o en un fichero. */
 function lookupPleno(plenoId: string): { date: string } {
-  if (!existsSync(PLENOS_PATH))
-    throw new Error('plenos.json not found — run `npm run scrape:plenos` first')
+  if (!existsSync(PLENOS_PATH)) bail('plenos.json not found — run `npm run scrape:plenos` first')
   const plenos = JSON.parse(readFileSync(PLENOS_PATH, 'utf8')) as {
     items: { id: string; date: string }[]
   }
   const match = plenos.items.find((p) => p.id === plenoId)
-  if (!match) throw new Error(`pleno id "${plenoId}" not found in plenos.json`)
+  if (!match) bail(`pleno id "${plenoId}" not found in plenos.json`)
   return { date: match.date }
 }
 
@@ -323,6 +323,13 @@ function main() {
         `${incoming.id} no está publicado: --reason y --editor firman un cambio en una votación ` +
           `publicada, y aquí no quedarían en ningún sitio`,
       )
+    // La fecha decide qué corporación juzga el reparto: no la elige la fila.
+    const { date } = lookupPleno(incoming.plenoId)
+    if (incoming.plenoDate !== date)
+      bail(
+        `el pleno "${incoming.plenoId}" fue el ${date} según plenos.json, y ${incoming.id} dice ` +
+          `${incoming.plenoDate}`,
+      )
     const mal = rechazoDeCotejo(incoming, documentosDelSitio)
     if (mal) bail(mal)
     snap.items.push(incoming)
@@ -340,6 +347,7 @@ function main() {
   try {
     validated = validateSnapshot(snap)
     exigirSuReparto(validated, incoming.id, escanosEn)
+    avisaSiNoSeJuzga('pleno-vote', validated, incoming.id, escanosEn)
   } catch (err) {
     process.stderr.write(`[pleno-vote] no se escribe: ${(err as Error).message}\n`)
     process.exit(1)

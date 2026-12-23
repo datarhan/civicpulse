@@ -53,12 +53,17 @@ export function idDeVideo(url: string): string | null {
   return id && /^[\w-]{11}$/.test(id) ? id : null
 }
 
-/** Por qué ese documento no es de ese pleno, o `null` si lo es. */
+/**
+ * Por qué ese documento no es de ese pleno, o `null` si lo es. La fecha de la sesión es
+ * la de plenos.json: la que diga una votación la escribe quien la escribe.
+ */
 export function deOtraSesion(
   { kind, url }: { kind: VoteSourceKind; url: string },
-  pleno: { id: string; date: string },
+  plenoId: string,
   sitio: DocumentosDelSitio,
 ): string | null {
+  const pleno = sitio.plenos.find((p) => p.id === plenoId)
+  if (!pleno) return `el pleno «${plenoId}» no está en plenos.json`
   if (kind === 'video') {
     const id = idDeVideo(url)
     // Manda el que incrusta la página de esa sesión. El del canal se empareja por
@@ -73,7 +78,7 @@ export function deOtraSesion(
       : 'ese vídeo no consta como el vídeo de esa sesión en nuestras listas'
   }
   if (kind === 'regmeet')
-    return sitio.plenos.some((p) => p.id === pleno.id && p.link === url)
+    return pleno.link === url
       ? null
       : 'esa dirección no es la página de esa sesión que enlaza plenos.json'
   if (kind !== 'acta') return 'ese documento no es de los que se comprueban por sesión'

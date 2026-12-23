@@ -43,7 +43,7 @@ import {
   type VoteSourceKind,
 } from '../src/scraper/pleno-votes'
 import { porQueNoEsSuActa } from '../src/scraper/regmeet-documentos'
-import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, avisaSiNoSeJuzga, corporacionPublicada } from './lib/corporacion'
 
 const DATOS = resolve('public/data')
 const DATA_PATH = resolve(DATOS, 'pleno-votes.json')
@@ -202,6 +202,7 @@ function main() {
   try {
     validated = validateSnapshot({ ...next, generatedAt: at })
     exigirSuReparto(validated, voteId, escanosEn)
+    avisaSiNoSeJuzga('corregir-resultado', validated, voteId, escanosEn)
   } catch (err) {
     bail(`no se escribe — la instantánea quedaría inválida: ${(err as Error).message}`, 1)
   }

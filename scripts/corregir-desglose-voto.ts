@@ -58,7 +58,7 @@ import {
   type VoteSourceRef,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { avisaDeDesmentidas, corporacionPublicada } from './lib/corporacion'
+import { avisaDeDesmentidas, avisaSiNoSeJuzga, corporacionPublicada } from './lib/corporacion'
 import {
   esDocumentoDeSesionRegmeet,
   porQueNoEsSuActa,
@@ -252,6 +252,7 @@ function main() {
   try {
     validated = validateSnapshot({ ...next, generatedAt: new Date().toISOString() })
     exigirSuReparto(validated, voteId, escanosEn)
+    avisaSiNoSeJuzga('corregir-voto', validated, voteId, escanosEn)
   } catch (err) {
     bail(`no se escribe — la instantánea quedaría inválida: ${(err as Error).message}`, 1)
   }
