@@ -570,7 +570,10 @@ overwrites it. Change the bot's SQLite instead.
   is named as the cache names it (`<TABLA>-<fase>.json`); with an empty or
   incomplete folder it prints what to ask for and what to call each file, and
   exits 1. Same parser and checks as the network path, all or nothing, and
-  confirmed the same way. Who and when are published in `fuente.descarga`.
+  confirmed the same way. `fuente.descarga` publishes how and when, never who:
+  its validator rejects a name. The name stays in `.cache/eiel/avance.json` and
+  the run manifest, both gitignored; `--confirmar` ends by asking for it in the
+  commit message.
 - **Gotcha** — an empty response carries neither municipality nor phase, so for a
   hand-saved one only its file name says which it is.
 

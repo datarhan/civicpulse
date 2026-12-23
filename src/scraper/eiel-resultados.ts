@@ -84,29 +84,45 @@ export const consultaAutomatizadaAdmitida: Comprobacion | null = null
 export const MODOS_DE_DESCARGA = ['descargado a mano'] as const
 
 /**
- * Quién guardó las respuestas y qué día. Sólo está si las guardó una persona
- * (`--de-carpeta`): sin ella, las pidió el programa.
+ * Cómo y qué día se guardaron las respuestas, tal como se publica. Sólo está si las
+ * guardó una persona (`--de-carpeta`): sin ella, las pidió el programa.
+ *
+ * Sin el nombre a propósito: `eiel.json` se sirve, y a quien lee le basta con saber
+ * que se descargaron a mano y cuándo.
  */
-export interface DescargaAMano {
+export interface DescargaPublicada {
   modo: (typeof MODOS_DE_DESCARGA)[number]
-  por: string
   /** AAAA-MM-DD. */
   el: string
 }
 
-/** Por qué esa procedencia no vale, o `null`. `hoy` es el último día admitido. */
+/** La misma, con quién lo hizo: sólo en `avance.json`, que ni se versiona ni se sirve. */
+export interface DescargaAMano extends DescargaPublicada {
+  por: string
+}
+
+/**
+ * Por qué esa procedencia no se puede publicar, o `null`. `hoy` es el último día
+ * admitido. Un `por` se rechaza como cualquier otra clave de más.
+ */
 export function rechazoDeDescarga(v: unknown, hoy: string): string | null {
   if (typeof v !== 'object' || v === null || Array.isArray(v)) return 'no es un objeto'
-  const { modo, por, el, ...sobra } = v as Record<string, unknown>
+  const { modo, el, ...sobra } = v as Record<string, unknown>
   const [extra] = Object.keys(sobra)
   if (extra !== undefined) return `trae «${extra}», que no es del esquema`
   if (!(MODOS_DE_DESCARGA as readonly unknown[]).includes(modo)) {
     return `el modo «${String(modo)}» no es ninguno de ${MODOS_DE_DESCARGA.join(', ')}`
   }
-  const firma = rechazoDeFirma(por as string)
-  if (firma) return `--descargado-por: ${firma}`
   if (!esDia(el)) return `--el: «${String(el)}» no es un día, AAAA-MM-DD`
   return el > hoy ? `--el: ${el} es una fecha futura` : null
+}
+
+/** Lo mismo para la del avance, que además tiene que decir qué persona fue. */
+export function rechazoDeDescargaFirmada(v: unknown, hoy: string): string | null {
+  if (typeof v !== 'object' || v === null || Array.isArray(v)) return 'no es un objeto'
+  const { por, ...publicada } = v as Record<string, unknown>
+  const firma = rechazoDeFirma(por as string)
+  return firma ? `--descargado-por: ${firma}` : rechazoDeDescarga(publicada, hoy)
 }
 
 export interface EielSnapshot {
@@ -118,7 +134,7 @@ export interface EielSnapshot {
     atribucion: string | null
     licencia: string | null
     licenciaComprobada: Comprobacion | null
-    descarga?: DescargaAMano
+    descarga?: DescargaPublicada
   }
   /** Una fase tiene datos si alguna tabla los trae. */
   fases: { fase: number; estado: PaginaEiel['estado'] }[]
@@ -909,7 +925,7 @@ export async function confirmarAvance(a: {
   if (horas < 0 || horas >= HORAS_DE_AVANCE) {
     negar(`el avance es del ${consultadoEl} y sólo vale ${HORAS_DE_AVANCE} horas`)
   }
-  const rechazo = descarga && rechazoDeDescarga(descarga, hoyEnMadrid(a.ahora))
+  const rechazo = descarga && rechazoDeDescargaFirmada(descarga, hoyEnMadrid(a.ahora))
   if (rechazo) negar(rechazo)
   const snap = await a.reconstruir(consultadoEl, descarga)
   if (huellaDeSnapshot(snap) !== huella) negar('lo guardado en la caché ya no es ese avance')

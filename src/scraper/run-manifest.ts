@@ -72,6 +72,12 @@ export interface RunManifest {
   endedAt: string
   /** Free-form mode tag so `--base` and default runs are distinguishable. */
   mode?: string
+  /**
+   * The person who did by hand what this run read, when somebody did. Local
+   * record only: `.run-manifests/` is gitignored and `formatManifest` does not
+   * print it, because that text ends up in the health digest.
+   */
+  por?: string
   backend: string | null
   model: string | null
   /**
@@ -466,6 +472,8 @@ export interface RunRecorder {
   neverAttempt(n?: number): void
   skip(reason: string, n?: number): void
   record(key: string, n?: number): void
+  /** Name the person whose manual work this run read. See `RunManifest.por`. */
+  sign(por: string): void
   /** Finalise, write to disk, and return the manifest (plus its findings). */
   finish(opts?: { exitCode?: number; write?: boolean }): {
     manifest: RunManifest
@@ -491,6 +499,7 @@ export function startRun(
   const startedAt = now().toISOString()
   const runId = `${startedAt.replace(/[:.]/g, '-')}`
   let owed: number | undefined
+  let por: string | undefined
   let attempted = 0
   let judged = 0
   let neverAttempted = 0
@@ -516,6 +525,9 @@ export function startRun(
     record: (key, n = 1) => {
       outcome[key] = (outcome[key] ?? 0) + n
     },
+    sign: (quien) => {
+      por = quien
+    },
     finish: (fin = {}) => {
       const manifest: RunManifest = {
         script,
@@ -523,6 +535,7 @@ export function startRun(
         startedAt,
         endedAt: now().toISOString(),
         mode: opts.mode,
+        por,
         backend: opts.backend ?? process.env.LLM_BACKEND ?? null,
         model: opts.model ?? null,
         owed,

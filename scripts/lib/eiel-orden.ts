@@ -31,12 +31,13 @@ import {
   licenciaComprobada,
   listaDeMalos,
   MODOS_DE_DESCARGA,
-  rechazoDeDescarga,
+  rechazoDeDescargaFirmada,
   resultadosEiel,
   resultadosPublicables,
   type AvanceEiel,
   type Comprobacion,
   type DescargaAMano,
+  type DescargaPublicada,
   type EielSnapshot,
 } from '../../src/scraper/eiel-resultados'
 import { hoyEnMadrid } from '../../src/scraper/rendimiento-plenos'
@@ -175,7 +176,12 @@ async function leerPaginas(
 interface Leido {
   nuevo: EielSnapshot
   paginas: PaginaEiel[]
+  /** Con el nombre, que `nuevo` no lleva: `eiel.json` se sirve. */
+  descarga?: DescargaAMano
 }
+
+/** Lo que va al snapshot: cómo y cuándo, nunca quién. */
+const publicable = ({ modo, el }: DescargaAMano): DescargaPublicada => ({ modo, el })
 
 function construir(
   paginas: PaginaEiel[],
@@ -201,7 +207,7 @@ async function avanzar({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
 function exigirDescarga({ por, el }: PeticionAMano, ahora: Date): DescargaAMano {
   const descarga = { modo: MODOS_DE_DESCARGA[0], por: por.trim().replace(/\s+/g, ' '), el }
   const rechazo =
-    rechazoDeDescarga(descarga, hoyEnMadrid(ahora)) ??
+    rechazoDeDescargaFirmada(descarga, hoyEnMadrid(ahora)) ??
     (anioDe(el) < PRIMERA_FASE
       ? `--el: ${el} es anterior a la primera fase que se pide, la de ${PRIMERA_FASE}`
       : null)
@@ -220,6 +226,7 @@ async function avanzarAMano(
 ): Promise<Leido> {
   const ahora = new Date()
   const descarga = exigirDescarga(peticion, ahora)
+  rec.sign(descarga.por)
   const hasta = anioDe(descarga.el)
   const deCarpeta = await leerCarpeta({
     carpeta: peticion.carpeta,
@@ -242,7 +249,8 @@ async function avanzarAMano(
     const motivo = (err as Error).message.replace(/^\[eiel\] /, '')
     throw new Error(`[eiel] fichero ${leyendo}: ${motivo}`, { cause: err.cause })
   })
-  const nuevo = construir(paginas, { ...permisos.fuente, descarga }, ahora.toISOString())
+  const fuente = { ...permisos.fuente, descarga: publicable(descarga) }
+  const nuevo = construir(paginas, fuente, ahora.toISOString())
 
   await mkdir(e.cache, { recursive: true })
   await rm(rutaAvance(e), { force: true })
@@ -256,7 +264,7 @@ async function avanzarAMano(
         'sólo lo dice el nombre de su fichero',
     )
   }
-  return { nuevo, paginas }
+  return { nuevo, paginas, descarga }
 }
 
 /** Segundo paso: rehace el avance de la caché, sin preguntar a nadie. */
@@ -265,25 +273,29 @@ async function rehacer({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
   const avance: unknown = existsSync(ruta) ? JSON.parse(await readFile(ruta, 'utf8')) : null
   const deCache = (t: TablaEiel, f: number) => readFile(enCache(e, t, f), 'utf8')
   let paginas: PaginaEiel[] = []
+  let descarga: DescargaAMano | undefined
   const nuevo = await confirmarAvance({
     avance,
     ahora: new Date(),
-    reconstruir: async (consultadoEl, descarga) => {
+    reconstruir: async (consultadoEl, firmada) => {
+      descarga = firmada
+      if (descarga) rec.sign(descarga.por)
       paginas = await leerPaginas(anioDe(descarga?.el ?? consultadoEl), deCache, rec)
-      const fuente = descarga ? { ...permisos.fuente, descarga } : permisos.fuente
+      const fuente = descarga
+        ? { ...permisos.fuente, descarga: publicable(descarga) }
+        : permisos.fuente
       return construir(paginas, fuente, consultadoEl)
     },
   })
-  return { nuevo, paginas }
+  return { nuevo, paginas, descarga }
 }
 
 /** Con lo ya leído: qué cambiaría y, si se confirma y se puede, escribirlo. */
 async function resolver(
-  { nuevo, paginas }: Leido,
+  { nuevo, paginas, descarga }: Leido,
   { confirmar, permisos, rec, entorno }: Pasada,
 ): Promise<void> {
   const { out } = entorno
-  const { descarga } = nuevo.fuente
   if (descarga) console.log(`[eiel] ${descarga.modo} por ${descarga.por} el ${descarga.el}`)
   // Un eiel.json que está y no se puede leer rompe aquí: no es una primera escritura.
   const previo: EielSnapshot | null = existsSync(out)
@@ -340,6 +352,13 @@ async function resolver(
     )
   }
   await rm(rutaPendiente(entorno), { force: true })
+  // Lo último que se lee: eiel.json no dice quién, y el avance y el manifiesto no se versionan.
+  if (descarga) {
+    console.log(
+      `[eiel] di en el mensaje del commit quién descargó las respuestas: ${descarga.por}, ` +
+        `el ${descarga.el}. Queda ahí y no en eiel.json, que se publica`,
+    )
+  }
 }
 
 /** El orden: primero el permiso del paso que toca y sólo después leer. */

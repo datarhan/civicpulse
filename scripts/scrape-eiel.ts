@@ -21,10 +21,14 @@
  * por tabla y fase, con el nombre que les da la caché (`PARQUE-2025.json`). Con la
  * carpeta vacía o a medias dice cuáles faltan, qué hay que pedir y cómo se llama
  * cada una, y sale con 1 sin leer ninguna. Las comprobaciones son las de la red, y
- * todo o nada: si una no vale, no se prepara el avance. Quién las descargó y qué
- * día quedan en el avance y en `fuente.descarga` de eiel.json, que es público. Se
- * confirma igual. Una respuesta vacía no dice de qué fase ni de qué municipio es:
- * eso sólo lo asegura quien la guardó.
+ * todo o nada: si una no vale, no se prepara el avance. Se confirma igual. Una
+ * respuesta vacía no dice de qué fase ni de qué municipio es: eso sólo lo asegura
+ * quien la guardó.
+ *
+ * eiel.json se publica y dice que se descargaron a mano y qué día
+ * (`fuente.descarga`), no quién: su validador rechaza un nombre. El nombre queda en
+ * `.cache/eiel/avance.json` y en el manifiesto de la pasada, que no se versionan, y
+ * por eso al confirmar se recuerda decirlo en el mensaje del commit.
  *
  * Un ministerio puede volver a entregar una fase cerrada, y aquí eso movería
  * cifras ya publicadas: una persona lee el avance antes. Cuándo se escribe y

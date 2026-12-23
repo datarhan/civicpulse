@@ -25,6 +25,7 @@ import {
   MODOS_DE_DESCARGA,
   huellaDeSnapshot,
   rechazoDeDescarga,
+  rechazoDeDescargaFirmada,
   resultadosEiel,
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
@@ -143,7 +144,7 @@ afterEach(() => {
 })
 
 describe('la carpeta entera', () => {
-  it('prepara lo mismo que la red con las mismas respuestas, salvo quién y cuándo', async () => {
+  it('prepara lo mismo que la red con las mismas respuestas, salvo cómo y cuándo', async () => {
     llenarCarpeta()
     const m = await aMano()
     const guardado = (f: string) => readFileSync(join(cache(), f), 'utf8')
@@ -165,11 +166,9 @@ describe('la carpeta entera', () => {
     await correr({ confirmar: true })
     const deRed = escrito()
 
-    expect(deCarpeta.fuente.descarga).toEqual({
-      modo: MODOS_DE_DESCARGA[0],
-      por: 'Ana Pérez',
-      el: EL,
-    })
+    // Cómo y cuándo, nunca quién: el fichero se sirve.
+    expect(deCarpeta.fuente.descarga).toEqual({ modo: MODOS_DE_DESCARGA[0], el: EL })
+    expect(JSON.stringify(deCarpeta)).not.toContain('Pérez')
     expect(deRed.fuente).not.toHaveProperty('descarga')
     const { descarga: _d, ...fuente } = deCarpeta.fuente
     expect({ ...deCarpeta, fuente }).toEqual(deRed)
@@ -186,6 +185,29 @@ describe('la carpeta entera', () => {
       outcome: r.manifest.outcome,
     })
     expect(m.findings).toEqual([])
+  })
+
+  it('el nombre queda en el manifiesto de los dos pasos, y al escribir se recuerda el commit', async () => {
+    llenarCarpeta()
+    const uno = await aMano()
+    expect(uno.manifest.por).toBe('Ana Pérez')
+    expect(dicho.join('\n')).not.toMatch(/commit/)
+    const dos = await correr({ confirmar: true })
+    expect(dos.manifest.por).toBe('Ana Pérez')
+    expect(recalcular).toHaveBeenCalledTimes(1)
+    expect(dicho.at(-1)).toMatch(/mensaje del commit .*Ana Pérez.*2026-12-22/)
+  })
+
+  it('por la red no hay nombre ni recordatorio', async () => {
+    const servida = async (url: string, init: RequestInit) =>
+      new Response(
+        cuerpo(/\/([A-Z_]+)\?/.exec(url)![1], (init.headers as Record<string, string>).fase),
+      )
+    const uno = await correr({ pedir: servida }, { fuente: FUENTE, consulta: RESPUESTA })
+    const dos = await correr({ confirmar: true })
+    expect(existsSync(out())).toBe(true)
+    for (const { manifest } of [uno, dos]) expect(manifest.por).toBeUndefined()
+    expect(dicho.join('\n')).not.toMatch(/commit/)
   })
 
   it('el avance guarda quién y cuándo, los dice, y avisa de que una vacía no se identifica', async () => {
@@ -237,6 +259,8 @@ describe('los permisos y la veda, como en el camino de la red', () => {
     await aMano()
     const r = await correr({ confirmar: true })
     expect(r.manifest.outcome.veda).toBe(1)
+    // Sin nada escrito no hay commit del que avisar.
+    expect(dicho.join('\n')).not.toMatch(/commit/)
     expect(existsSync(out())).toBe(false)
     expect(recalcular).not.toHaveBeenCalled()
   })
@@ -254,12 +278,12 @@ describe('los permisos y la veda, como en el camino de la red', () => {
     expect(recalcular).toHaveBeenCalledTimes(2)
   })
 
-  it('quién y cuándo no se cambian entre un paso y el otro', async () => {
+  it('el día no se cambia entre un paso y el otro, y quién sigue siendo una persona', async () => {
     llenarCarpeta()
     await aMano()
     const a = JSON.parse(readFileSync(avance(), 'utf8'))
     const con = (descarga: unknown) => writeFileSync(avance(), JSON.stringify({ ...a, descarga }))
-    con({ ...a.descarga, por: 'Luis Gómez' })
+    con({ ...a.descarga, el: '2026-12-21' })
     await expect(correr({ confirmar: true })).rejects.toThrow(/ya no es ese avance/)
     con({ ...a.descarga, por: 'civicpulse-curator' })
     await expect(correr({ confirmar: true })).rejects.toThrow(/no se confirma: .*civicpulse/)
@@ -400,8 +424,15 @@ describe('lo que no vale para la salida con 1 sin preparar nada', () => {
 describe('la procedencia en el snapshot', () => {
   const buena = { modo: MODOS_DE_DESCARGA[0], por: 'Ana Pérez', el: EL }
 
-  it('el validador la conoce', () => {
-    expect(rechazoDeDescarga(buena, EL)).toBeNull()
+  it('la que se publica no admite un nombre, ni nada más que cómo y cuándo', () => {
+    const { por: _p, ...publica } = buena
+    expect(rechazoDeDescarga(publica, EL)).toBeNull()
+    expect(rechazoDeDescarga(buena, EL)).toMatch(/«por»/)
+    expect(rechazoDeDescarga({ ...publica, nota: 'x' }, EL)).toMatch(/«nota»/)
+  })
+
+  it('el validador del avance la conoce, con su nombre', () => {
+    expect(rechazoDeDescargaFirmada(buena, EL)).toBeNull()
     for (const [mala, motivo] of [
       [null, /objeto/],
       [{ ...buena, modo: 'otro' }, /modo/],
@@ -409,7 +440,7 @@ describe('la procedencia en el snapshot', () => {
       [{ ...buena, el: '2026-12-23' }, /futur/],
       [{ ...buena, nota: 'x' }, /«nota»/],
     ] as const)
-      expect(rechazoDeDescarga(mala, EL)).toMatch(motivo)
+      expect(rechazoDeDescargaFirmada(mala, EL)).toMatch(motivo)
   })
 
   it('un snapshot con una procedencia rota no da resultados', async () => {
@@ -418,10 +449,13 @@ describe('la procedencia en el snapshot', () => {
     await correr({ confirmar: true })
     const s = escrito()
     expect(resultadosEiel(s).items.length).toBeGreaterThan(0)
-    const rota = { ...s, fuente: { ...s.fuente, descarga: { ...buena, por: 'bot' } } }
-    expect(() => resultadosEiel(rota)).toThrow(/fuente\.descarga/)
-    // Quién lo descargó es parte de lo que se publica: cambiarlo es un cambio.
-    const otra = { ...s, fuente: { ...s.fuente, descarga: { ...buena, por: 'Luis Gómez' } } }
+    const con = (descarga: object) =>
+      ({ ...s, fuente: { ...s.fuente, descarga } }) as unknown as EielSnapshot
+    // Ni un nombre válido: el fichero se sirve, y quien lo descargó no se publica.
+    expect(() => resultadosEiel(con(buena))).toThrow(/fuente\.descarga: .*«por»/)
+    expect(() => resultadosEiel(con({ modo: 'otro', el: EL }))).toThrow(/fuente\.descarga/)
+    // El día es parte de lo que se publica: cambiarlo es un cambio.
+    const otra = con({ modo: buena.modo, el: '2026-12-21' })
     expect(huellaDeSnapshot(otra)).not.toBe(huellaDeSnapshot(s))
   })
 })

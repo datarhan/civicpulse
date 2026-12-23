@@ -4,7 +4,9 @@ import { render, waitFor } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 
 import { CATALOGUE, LOCALES, LocaleProvider } from '../src/i18n'
+import { indexarCompetencias } from '../src/hooks/useCompetencias'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
+import { CuestaConsigueResponde } from '../src/components/eficiencia/CuestaConsigueResponde'
 import { DeclaradosMal } from '../src/components/eficiencia/DeclaradosMal'
 import ServicioDetalle from '../src/pages/ServicioDetalle'
 import { parsePaginaEiel } from '../src/scraper/eiel'
@@ -492,5 +494,48 @@ describe('en la ficha del servicio', () => {
     expect(bloque(container)).toBeNull()
     expect(pedidas.mock.calls.length).toBeGreaterThan(0)
     expect(pedidas.mock.calls.map(([u]) => String(u))).not.toContain(RUTA)
+  })
+})
+
+/**
+ * En la portada de /eficiencia la fila de los parques sí lleva a la persona, al lado
+ * del estado declarado: la salvedad que nombra las dos cosas tiene que ir con ella,
+ * también cuando la columna del coste no tiene serie que enseñar.
+ */
+describe('en «Cuesta, consigue, responde»', () => {
+  const leer = (f) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8'))
+  const [IND, COMP] = [leer('indicadores'), leer('competencias')]
+
+  it.each([
+    ['con su serie de coste', false, 'Es un precio, no un rendimiento'],
+    ['sin serie de coste', true, 'No hay serie de coste suficiente desde 2021.'],
+  ])('los parques sin coste unitario, %s: nombre y salvedad juntos', (_caso, vacia, coste) => {
+    installFetchMock({
+      '/data/promises.json': { frozenUntil: null, items: [] },
+      '/data/officials.json': { officials: [] },
+    })
+    const indicadores = IND.indicadores.map((i) =>
+      i.id === ZONAS ? { ...i, valor: null, ...(vacia ? { serie: [] } : {}) } : i,
+    )
+    const { container } = render(
+      <LocaleProvider>
+        <CuestaConsigueResponde
+          data={{ ...IND, indicadores, resultados: { items: ITEMS, ausencias: [] } }}
+          competencias={COMP}
+          porClave={indexarCompetencias(COMP)}
+          nombresOn
+        />
+      </LocaleProvider>,
+    )
+    const [cuesta, consigue, responde] = container.querySelectorAll(
+      `[data-ccr-servicio="${ZONAS}"] .cp-ccr-columnas > section`,
+    )
+    expect(cuesta.textContent).toContain(coste)
+    expect(consigue.textContent).toContain('declarada en mal estado')
+    const titular = COMP.asignaciones.find((a) => a.clave === ZONAS)
+    expect(responde.textContent).toContain(titular.nombre)
+    expect(responde.textContent).toContain(
+      'a quién preguntar: no dice que el coste ni el estado declarado sean de nadie.',
+    )
   })
 })
