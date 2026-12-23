@@ -491,32 +491,49 @@ Beyond those:
   lines; a write made through `child_process`, Python or a path built from
   pieces escapes it. A pleno vote is not a reply and is not held:
   `npm run pleno-vote` and `ingest-pleno-votes.yml` do not read `frozenUntil`.
-- **Right of reply is end-to-end, and a maintainer publishes it.** Replies
-  arrive by GitHub Issue form or by email (`/aviso-legal#rectificacion`); filing
-  only routes one. An `ingest-*` workflow publishes it when someone with write
-  permission adds `publicar` — a label no template applies — re-checking that
-  permission, reading the text as it was approved (`scripts/ingesta-replica.ts`
-  refuses one edited since, and anything that is not plain text, because
-  GitHub would not have shown the maintainer what gets published), then
-  running the validator-fronted CLI and committing. That plain-text check is a
-  list of refusals, not a proof: read the extract the workflow posts.
-  `ingest-pleno-votes.yml` publishes a vote record, not a reply, through the
-  same gate and reader. Promise, competencia, opinion and roster-correction
-  replies have no workflow: a maintainer runs `npm run reply`,
-  `competencia-reply`, `opinion replica` or `roster-correction --reply`.
-  `tests/ingesta-aprobacion.test.js` pins the gate for every `ingest-*.yml`.
+- **Right of reply is end-to-end, and a maintainer publishes it, in two acts.**
+  Replies arrive by GitHub Issue form or by email
+  (`/aviso-legal#rectificacion`); filing only routes one. When someone with
+  write permission adds `publicar` — a label no template applies — the
+  `ingest-*` workflow publishes nothing: it reads the issue as it is then,
+  tries the validator-fronted CLI on its own checkout, and posts the extract,
+  every field it would write, with a SHA-256 over the form, the issue number
+  and those fields, and a code drawn from a random value of its own
+  (`scripts/lib/ingesta-replica.ts`). It publishes when someone with write
+  permission comments `/publicar <code>` and nothing else:
+  `scripts/ingesta-replica.ts` re-reads the issue and goes on only if the label
+  is still there, the code is that of the last extract the workflow itself
+  posted, and that extract's hash is the hash of the text as it is now.
+  Permission is checked through the API both times, on whoever labelled or
+  commented. The commit carries `Extracto-SHA256:`, which is how a repeat is
+  told «Ya está publicada». What is approved is the extract, not the issue: the
+  plain-text refusals are a first filter, not a proof, and a new label always
+  shows a new code, so read the extract again. A reply with no date of its own
+  is dated the day it is confirmed. The extract is trusted because the workflow
+  wrote it, so no other workflow may comment on an issue with text taken from
+  it. None of this has run on GitHub until it is on `main`: `issue_comment`
+  runs only from the default branch. `ingest-pleno-votes.yml` publishes a vote
+  record, not a reply, through the same gate and reader. Promise, competencia,
+  opinion and roster-correction replies have no workflow: a maintainer runs
+  `npm run reply`, `competencia-reply`, `opinion replica` or
+  `roster-correction --reply`. `tests/ingesta-aprobacion.test.js` pins the gate
+  for every `ingest-*.yml` and `tests/ingesta-flujos.test.js` runs their steps.
   Keep new claim types wired the same way.
 - **The pleno-vote form only adds.** `scripts/lib/voto-formulario.ts` refuses a
-  `plenoId + itemNumber` already published or ever withdrawn whole (corrections go
-  through `corregir-voto` / `corregir-resultado` / `retract-vote`), cites one
-  document for both halves as `sin-verificar`, takes the submitter's stated day
-  as `retrievedAt`, and publishes no deadline. It checks the source against our
-  own acta and video lists and the groups against the corporation's seats — not
-  the vote against the source: outcome, tally and title are whatever the form
-  says, so approving means opening the document. By hand, `npm run pleno-vote`
-  refuses to change what a published vote says (outcome, title, deadline,
-  source); it may still mark one verified and change its area, expediente or
-  note.
+  `plenoId + itemNumber` already published or ever withdrawn whole (corrections
+  go through `corregir-voto` / `corregir-resultado` / `retract-vote`), cites
+  one document for both halves as `sin-verificar`, takes the submitter's stated
+  day as `retrievedAt`, and publishes no deadline. It checks the source against
+  our own acta and video lists and the groups against the corporation's seats
+  — not the vote against the source: outcome, tally and title are whatever the
+  form says, so approving means opening the document. By hand,
+  `npm run pleno-vote` refuses to change what a published vote says (outcome,
+  title, deadline, source). It changes the area, the verification marks, the
+  expediente or the note only with `--reason` and `--editor` (a person), and
+  records the change in `updates[]`, which no page renders but the file
+  serves. `verificado` needs a named person and a document of that session —
+  its indexed acta, or for the tally its video; the command checks that, the
+  validator does not.
 - **A published vote is corrected in place and signed.** `npm run corregir-voto`
   for the tally, `npm run corregir-resultado` for the outcome or the title: tier
   C, signed by a person. `corregir-resultado` takes only the session's acta as
@@ -527,11 +544,16 @@ Beyond those:
   (`scope: 'resultado'`; no `scope` means a tally correction). The card shows
   the previous outcome or title; for a tally it shows only the mark, date and
   reason, and the old tally stays in the ledger. `validateSnapshot` holds a row
-  to its last correction of each kind, refuses «aprobado» when every listed
-  group states its seats and fewer are for than against, and lets a vote
-  corrected before it was withdrawn whole come back only with the same outcome,
-  title, tally, deadline and sources. No command adds a new deadline to a
-  published vote (`retract-vote --plazo --unretract` restores a withdrawn one),
+  to its last correction of each kind and its last update, and lets a vote
+  corrected before it was withdrawn whole come back only with the same session,
+  item, date, outcome, title, tally, deadline and sources — except a deadline
+  or tally whose own withdrawal is lifted afterwards. The vote commands refuse
+  to leave their own vote «aprobado» when the seats against exceed those for
+  plus every seat the tally does not list, by the corporation on the session's
+  date; they never refuse a withdrawal and only warn about other rows, and
+  `check:votos-acta` reports any such row. A whole withdrawal is possible over
+  a partial one, lifting any withdrawal takes a person, and a lifted one can be
+  followed by a new one. No command adds a new deadline to a published vote,
   and none of the vote commands reads `frozenUntil`.
 
 `/metodologia` and `/aviso-legal` are the **published editorial contract**, not
