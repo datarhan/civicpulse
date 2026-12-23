@@ -494,8 +494,11 @@ export function envuelve(valor: string): { texto: string; corte: string } {
 const DOBLE =
   /[\u1100-\u115F\u2E80-\uA4CF\uAC00-\uD7A3\uF900-\uFAFF\uFE30-\uFE6F\uFF01-\uFF60\uFFE0-\uFFE6\u{1F300}-\u{1FAFF}\u{20000}-\u{3FFFD}]/u
 /** Lo que ocupa una línea a la vista; una tilde suelta va encima de su letra. */
+// Sólo se descuentan las marcas que no ocupan sitio (Mn, Me). Una marca con
+// espacio propio (Mc) cuenta una columna: descontarlas todas dejaba pasar sin
+// aviso una línea larga hecha de ellas.
 const columnas = (linea: string) =>
-  [...linea.replace(/\p{M}/gu, '')].reduce((n, c) => n + (DOBLE.test(c) ? 2 : 1), 0)
+  [...linea.replace(/[\p{Mn}\p{Me}]/gu, '')].reduce((n, c) => n + (DOBLE.test(c) ? 2 : 1), 0)
 
 /** Un campo del extracto: cuánto mide, y su texto en un bloque propio. */
 function campoMostrado(rotulo: string, valor: string): string {

@@ -843,6 +843,16 @@ describe('el texto que se enseña cabe a lo ancho', () => {
       if (linea.trim().split(/ +/).length > 2) expect(linea.length).toBeLessThanOrEqual(100)
   })
 
+  it('una línea larga de marcas con espacio propio (Mc) también avisa', () => {
+    // U+0903 (visarga) es Mc: ocupa una columna. Descontarla como las marcas sin
+    // anchura dejaba 200 de ellas sin el aviso de que la línea no cabe.
+    const base = leerReplica(cuerpo(F), F)
+    const quote = `texto ${'\u0903'.repeat(200)} final de la frase`
+    expect(
+      extracto({ ...base, quote }, F, 'a'.repeat(64), NONCE).includes('una línea que no cabe'),
+    ).toBe(true)
+  })
+
   it('avisa de lo que no cabe por lo que ocupa a la vista, y no por cuántas letras tiene', () => {
     const base = leerReplica(cuerpo(F), F)
     const nota = (quote: string) =>
