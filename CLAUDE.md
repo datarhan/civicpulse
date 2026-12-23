@@ -507,7 +507,7 @@ Beyond those:
   `tests/ingesta-aprobacion.test.js` pins the gate for every `ingest-*.yml`.
   Keep new claim types wired the same way.
 - **The pleno-vote form only adds.** `scripts/lib/voto-formulario.ts` refuses a
-  `plenoId + itemNumber` already published or ever withdrawn (corrections go
+  `plenoId + itemNumber` already published or ever withdrawn whole (corrections go
   through `corregir-voto` / `corregir-resultado` / `retract-vote`), cites one
   document for both halves as `sin-verificar`, takes the submitter's stated day
   as `retrievedAt`, and publishes no deadline. It checks the source against our
@@ -517,17 +517,22 @@ Beyond those:
   refuses to change what a published vote says (outcome, title, deadline,
   source); it may still mark one verified and change its area, expediente or
   note.
-- **A published vote is corrected in place, signed, and the old text stays
-  visible.** `npm run corregir-voto` for the tally, `npm run corregir-resultado`
-  for the outcome or the title: tier C, signed by a person, citing the
-  session's acta as `pleno-actas.json` lists it or its portal page, never a
-  video or a transcript. Each appends to `corrections[]` (`scope: 'resultado'`;
-  no `scope` means a tally correction) and the vote's card shows what it said
-  before. `validateSnapshot` holds a row to its last correction of each kind,
-  refuses «aprobado» over a tally that says otherwise, and lets a corrected
-  vote that was withdrawn whole come back only as it was withdrawn. No command
-  adds a deadline to a published vote, and none of the vote commands reads
-  `frozenUntil`.
+- **A published vote is corrected in place and signed.** `npm run corregir-voto`
+  for the tally, `npm run corregir-resultado` for the outcome or the title: tier
+  C, signed by a person. `corregir-resultado` takes only the session's acta as
+  `pleno-actas.json` lists it, or its portal page. `corregir-voto` refuses the
+  portal, which publishes no tally, and checks that a regmeet PDF is that
+  session's acta; it still accepts a video, a transcript or another site's PDF
+  unchecked, so cite the acta. Each appends to `corrections[]`
+  (`scope: 'resultado'`; no `scope` means a tally correction). The card shows
+  the previous outcome or title; for a tally it shows only the mark, date and
+  reason, and the old tally stays in the ledger. `validateSnapshot` holds a row
+  to its last correction of each kind, refuses «aprobado» when every listed
+  group states its seats and fewer are for than against, and lets a vote
+  corrected before it was withdrawn whole come back only with the same outcome,
+  title, tally, deadline and sources. No command adds a new deadline to a
+  published vote (`retract-vote --plazo --unretract` restores a withdrawn one),
+  and none of the vote commands reads `frozenUntil`.
 
 `/metodologia` and `/aviso-legal` are the **published editorial contract**, not
 marketing copy. When any of this behaviour changes, update them in the same PR.
