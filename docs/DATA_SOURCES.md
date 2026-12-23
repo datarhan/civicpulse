@@ -565,17 +565,25 @@ overwrites it. Change the bot's SQLite instead.
   `.cache/eiel/` within 24 hours. In the electoral freeze it writes nothing that
   changes.
 - **By hand, if programs may not ask but reuse is allowed** —
-  `npm run scrape:eiel -- --de-carpeta <dir> --descargado-por "<Nombre Apellido>" --el YYYY-MM-DD`
-  reads responses a person saved from the browser and makes no request. Each file
-  is named as the cache names it (`<TABLA>-<fase>.json`); with an empty or
-  incomplete folder it prints what to ask for and what to call each file, and
-  exits 1. Same parser and checks as the network path, all or nothing, and
-  confirmed the same way. `fuente.descarga` publishes how and when, never who:
-  its validator rejects a name. The name stays in `.cache/eiel/avance.json` and
-  the run manifest, both gitignored; `--confirmar` ends by asking for it in the
-  commit message.
-- **Gotcha** — an empty response carries neither municipality nor phase, so for a
-  hand-saved one only its file name says which it is.
+  `npm run scrape:eiel -- --de-carpeta <dir> --listar` prints which responses are
+  missing, what to ask for and what to call each file (`<TABLA>-<fase>.json`); it
+  reads nothing, writes no manifest and exits 0. Then
+  `npm run scrape:eiel -- --de-carpeta <dir> --descargado-por "<Nombre Apellido>" --el YYYY-MM-DD [--vacias TABLA-fase,…] [--sin-fase YYYY,…]`
+  reads them without any request. The folder must be outside the repository and
+  the download at most 30 days old. Same parser and checks as the network path,
+  all or nothing, and confirmed the same way.
+- **Gotcha: empty responses** — an empty response carries neither municipality
+  nor phase, so on the hand path every one must be declared with `--vacias`, and
+  every phase the public page does not offer with `--sin-fase`. A table that is
+  empty in the newest phase with data, or in every phase, is refused even when
+  declared: it would silently move or delete a published figure.
+- **What is published about the download** — `fuente.descarga` says how, when and
+  what was declared, never who: its validator rejects a name. The name stays in
+  `.cache/eiel/avance.json` and the run manifest, both gitignored. Do not put it in
+  the commit message either: the repository's history is public.
+- **Gotcha: npm's `--`** — without it npm keeps the flags as its own
+  configuration and the script receives none; it refuses when it finds them in the
+  environment.
 
 ### Municipal hiring (procesos selectivos)
 

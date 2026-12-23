@@ -14,21 +14,27 @@
  * El avance tiene otra forma, sin red, para cuando el ministerio no admita que un
  * programa consulte el sitio y sí que se reutilicen los datos:
  *
+ *   npm run scrape:eiel -- --de-carpeta <carpeta> --listar
  *   npm run scrape:eiel -- --de-carpeta <carpeta> \
- *     --descargado-por "<Nombre Apellido>" --el AAAA-MM-DD
+ *     --descargado-por "<Nombre Apellido>" --el AAAA-MM-DD \
+ *     [--vacias TABLA-AAAA,TABLA-AAAA] [--sin-fase AAAA,AAAA]
  *
- * Lee las respuestas que una persona consultó en el navegador y guardó enteras, una
- * por tabla y fase, con el nombre que les da la caché (`PARQUE-2025.json`). Con la
- * carpeta vacía o a medias dice cuáles faltan, qué hay que pedir y cómo se llama
- * cada una, y sale con 1 sin leer ninguna. Las comprobaciones son las de la red, y
- * todo o nada: si una no vale, no se prepara el avance. Se confirma igual. Una
- * respuesta vacía no dice de qué fase ni de qué municipio es: eso sólo lo asegura
- * quien la guardó.
+ * `--listar` dice qué respuestas faltan en la carpeta, qué hay que pedir y cómo se
+ * llama cada una: no lee ninguna, no deja manifiesto y sale con 0. La otra lee las
+ * que una persona consultó en el navegador y guardó enteras, fuera del repositorio y
+ * hace 30 días como mucho, una por tabla y fase, con el nombre que les da la caché
+ * (`PARQUE-2025.json`). Las comprobaciones son las de la red, y todo o nada: si falta
+ * una o una no vale, sale con 1 y el avance que hubiera sigue igual. Se confirma igual.
  *
- * eiel.json se publica y dice que se descargaron a mano y qué día
+ * Una respuesta vacía no dice de qué fase ni de qué municipio es, así que quien las
+ * guardó las declara todas (`--vacias`), y también las fases que la página no ofrece
+ * (`--sin-fase`). Una tabla vacía en la última fase con datos, o en todas, no se admite
+ * ni declarada: cambiaría o borraría una cifra (`exigirVaciasDeclaradas`).
+ *
+ * eiel.json se publica y dice que se descargaron a mano, qué día y qué se declaró
  * (`fuente.descarga`), no quién: su validador rechaza un nombre. El nombre queda en
- * `.cache/eiel/avance.json` y en el manifiesto de la pasada, que no se versionan, y
- * por eso al confirmar se recuerda decirlo en el mensaje del commit.
+ * `.cache/eiel/avance.json` y en el manifiesto de la pasada, que no se versionan. No
+ * va en el mensaje del commit: el historial del repositorio también es público.
  *
  * Un ministerio puede volver a entregar una fase cerrada, y aquí eso movería
  * cifras ya publicadas: una persona lee el avance antes. Cuándo se escribe y
@@ -56,17 +62,31 @@
 import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { leerArgumentos } from './lib/eiel-a-mano'
+import { exigirSinBanderasDeNpm, leerArgumentos, listarCarpeta } from './lib/eiel-a-mano'
 import { conCausas } from './lib/eiel-fetch'
-import { correrEiel, empezarPasada } from './lib/eiel-orden'
+import { PERMISOS, correrEiel, empezarPasada } from './lib/eiel-orden'
+import { hoyEnMadrid } from '../src/scraper/rendimiento-plenos'
 import { PROMESAS } from './lib/veda'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(__dirname, '..')
+const CACHE = join(ROOT, '.cache/eiel')
 
 async function main() {
-  // Un «--confirmr» no puede acabar lanzando el avance, que es el que pregunta fuera.
-  const { confirmar, aMano } = leerArgumentos(process.argv.slice(2))
+  // Sin argumentos es el avance que pregunta fuera, y ahí no puede acabar una errata: ni
+  // «--confirmr», que no se entiende, ni «--confirmar» sin el «--», que npm se queda.
+  exigirSinBanderasDeNpm(process.env)
+  const { confirmar, aMano, listar } = leerArgumentos(process.argv.slice(2))
+  if (listar) {
+    // Sin manifiesto: no es una pasada, sólo dice qué falta por guardar.
+    return listarCarpeta({
+      ...listar,
+      raiz: ROOT,
+      cache: CACHE,
+      hasta: Number(hoyEnMadrid(new Date()).slice(0, 4)),
+      pagina: PERMISOS.fuente.url,
+    })
+  }
   const rec = empezarPasada(confirmar, aMano !== null)
   try {
     await correrEiel({
@@ -74,7 +94,8 @@ async function main() {
       aMano,
       rec,
       entorno: {
-        cache: join(ROOT, '.cache/eiel'),
+        raiz: ROOT,
+        cache: CACHE,
         out: join(ROOT, 'public/data/eiel.json'),
         promesas: join(ROOT, PROMESAS),
         pausaMs: 3000,

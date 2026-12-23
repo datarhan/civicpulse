@@ -78,6 +78,8 @@ export interface RunManifest {
    * print it, because that text ends up in the health digest.
    */
   por?: string
+  /** What that person asserted and nothing could check, as they gave it. */
+  declarado?: Record<string, unknown>
   backend: string | null
   model: string | null
   /**
@@ -472,8 +474,8 @@ export interface RunRecorder {
   neverAttempt(n?: number): void
   skip(reason: string, n?: number): void
   record(key: string, n?: number): void
-  /** Name the person whose manual work this run read. See `RunManifest.por`. */
-  sign(por: string): void
+  /** Name the person whose manual work this run read, and what they asserted. */
+  sign(por: string, declarado?: Record<string, unknown>): void
   /** Finalise, write to disk, and return the manifest (plus its findings). */
   finish(opts?: { exitCode?: number; write?: boolean }): {
     manifest: RunManifest
@@ -500,6 +502,7 @@ export function startRun(
   const runId = `${startedAt.replace(/[:.]/g, '-')}`
   let owed: number | undefined
   let por: string | undefined
+  let declarado: Record<string, unknown> | undefined
   let attempted = 0
   let judged = 0
   let neverAttempted = 0
@@ -525,8 +528,9 @@ export function startRun(
     record: (key, n = 1) => {
       outcome[key] = (outcome[key] ?? 0) + n
     },
-    sign: (quien) => {
+    sign: (quien, dice) => {
       por = quien
+      declarado = dice
     },
     finish: (fin = {}) => {
       const manifest: RunManifest = {
@@ -536,6 +540,7 @@ export function startRun(
         endedAt: now().toISOString(),
         mode: opts.mode,
         por,
+        declarado,
         backend: opts.backend ?? process.env.LLM_BACKEND ?? null,
         model: opts.model ?? null,
         owed,

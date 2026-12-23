@@ -31,6 +31,7 @@ import {
   licenciaComprobada,
   listaDeMalos,
   MODOS_DE_DESCARGA,
+  PRIMERA_FASE,
   rechazoDeDescargaFirmada,
   resultadosEiel,
   resultadosPublicables,
@@ -42,11 +43,17 @@ import {
 } from '../../src/scraper/eiel-resultados'
 import { hoyEnMadrid } from '../../src/scraper/rendimiento-plenos'
 import { NO_LLM_STATS, startRun, type RunRecorder } from '../../src/scraper/run-manifest'
-import { CarpetaIncompleta, leerCarpeta, type PeticionAMano } from './eiel-a-mano'
+import {
+  CarpetaIncompleta,
+  DIAS_DE_DESCARGA,
+  comoGuardarlaEntera,
+  exigirVaciasDeclaradas,
+  fasesHasta,
+  leerCarpeta,
+  type PeticionAMano,
+} from './eiel-a-mano'
 import { ficheroEiel, pedirEiel } from './eiel-fetch'
 import { vedaActiva } from './veda'
-
-const PRIMERA_FASE = 2016
 
 /** `atribucion` y `licencia` las escribe la respuesta del ministerio, como `licenciaComprobada`. */
 const FUENTE: EielSnapshot['fuente'] = {
@@ -65,6 +72,8 @@ export interface PermisosEiel {
 export const PERMISOS: PermisosEiel = { fuente: FUENTE, consulta: consultaAutomatizadaAdmitida }
 
 export interface EntornoEiel {
+  /** La del repositorio: ahí dentro no se admite ninguna carpeta de respuestas. */
+  raiz: string
   /** Carpeta de las respuestas guardadas y del avance. */
   cache: string
   /** `eiel.json`. */
@@ -89,6 +98,11 @@ export const SIN_CONSULTA =
   'no se pregunta: no consta que el ministerio admita que un programa consulte el sitio'
 export const SIN_LICENCIA =
   'no se escribe: falta comprobar la licencia y su atribución (la respuesta del ministerio)'
+
+/** Al escribir lo descargado a mano. No pide el nombre en el commit: eso lo publicaría. */
+export const DONDE_QUEDA_QUIEN =
+  'quién descargó las respuestas queda en el manifiesto de esta pasada (.run-manifests/) y en ' +
+  '.cache/eiel/avance.json, sólo en este equipo; el historial del repositorio también es público'
 
 /**
  * La marca se pone antes de escribir eiel.json, así que no dice que se escribiera:
@@ -138,8 +152,6 @@ function lectorDeRed(e: EntornoEiel) {
 
 /** El año en que se consultó: la última fase que se pide. */
 const anioDe = (fecha: string) => new Date(fecha).getUTCFullYear()
-const fasesHasta = (anio: number) =>
-  Array.from({ length: Math.max(0, anio - PRIMERA_FASE + 1) }, (_, i) => PRIMERA_FASE + i)
 
 function leerPagina(cuerpo: string, tabla: TablaEiel, fase: number): PaginaEiel {
   let json: unknown
@@ -152,15 +164,15 @@ function leerPagina(cuerpo: string, tabla: TablaEiel, fase: number): PaginaEiel 
   return parsePaginaEiel(json, tabla, fase)
 }
 
-/** Todas las tablas, de la primera fase a la del año `hasta`, por donde diga `traer`. */
+/** Todas las tablas de esas fases, por donde diga `traer`. */
 async function leerPaginas(
-  hasta: number,
+  fases: readonly number[],
   traer: (tabla: TablaEiel, fase: number) => string | Promise<string>,
   rec: RunRecorder,
 ): Promise<PaginaEiel[]> {
   const paginas: PaginaEiel[] = []
   for (const tabla of TABLAS_EIEL) {
-    for (const fase of fasesHasta(hasta)) {
+    for (const fase of fases) {
       rec.attempt()
       const pagina = leerPagina(await traer(tabla, fase), tabla, fase)
       rec.judge()
@@ -178,10 +190,19 @@ interface Leido {
   paginas: PaginaEiel[]
   /** Con el nombre, que `nuevo` no lleva: `eiel.json` se sirve. */
   descarga?: DescargaAMano
+  /** Lo que queda por guardar en la caché; se hace cuando ya nada puede fallar. */
+  guardar?: () => Promise<void>
 }
 
-/** Lo que va al snapshot: cómo y cuándo, nunca quién. */
-const publicable = ({ modo, el }: DescargaAMano): DescargaPublicada => ({ modo, el })
+/** Lo que va al snapshot: cómo, cuándo y lo que declaró, nunca quién. */
+const publicable = ({ modo, el, vacias, sinFase }: DescargaAMano): DescargaPublicada => ({
+  modo,
+  el,
+  vacias,
+  sinFase,
+})
+/** Lo que apunta el manifiesto junto al nombre. */
+const declarado = ({ el, vacias, sinFase }: DescargaAMano) => ({ el, vacias, sinFase })
 
 function construir(
   paginas: PaginaEiel[],
@@ -199,26 +220,34 @@ async function avanzar({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
   await mkdir(e.cache, { recursive: true })
   // El avance de antes deja de valer en cuanto se empieza a pisar su caché.
   await rm(rutaAvance(e), { force: true })
-  const paginas = await leerPaginas(anioDe(consultadoEl), lectorDeRed(e), rec)
+  const paginas = await leerPaginas(fasesHasta(anioDe(consultadoEl)), lectorDeRed(e), rec)
   return { nuevo: construir(paginas, permisos.fuente, consultadoEl), paginas }
 }
 
 /** Quién y cuándo, o el motivo por el que no vale. */
-function exigirDescarga({ por, el }: PeticionAMano, ahora: Date): DescargaAMano {
-  const descarga = { modo: MODOS_DE_DESCARGA[0], por: por.trim().replace(/\s+/g, ' '), el }
+function exigirDescarga({ por, el, vacias, sinFase }: PeticionAMano, ahora: Date): DescargaAMano {
+  const descarga = {
+    modo: MODOS_DE_DESCARGA[0],
+    por: por.trim().replace(/\s+/g, ' '),
+    el,
+    vacias,
+    sinFase,
+  }
+  const hoy = hoyEnMadrid(ahora)
+  const dias = (Date.parse(hoy) - Date.parse(el)) / 86_400_000
   const rechazo =
-    rechazoDeDescargaFirmada(descarga, hoyEnMadrid(ahora)) ??
-    (anioDe(el) < PRIMERA_FASE
-      ? `--el: ${el} es anterior a la primera fase que se pide, la de ${PRIMERA_FASE}`
-      : null)
+    (dias > DIAS_DE_DESCARGA
+      ? `--el: ${el} es de hace más de ${DIAS_DE_DESCARGA} días. Vuelve a guardar las respuestas`
+      : null) ?? rechazoDeDescargaFirmada(descarga, hoy)
   if (rechazo) throw new Error(`[eiel] ${rechazo}`)
   return descarga
 }
 
 /**
  * El primer paso sin red: las respuestas que una persona guardó en una carpeta.
- * La caché sólo se pisa cuando todas se han leído, así que un fallo no deja nada a
- * medias, y el avance que hubiera sigue siendo el de su caché.
+ * Aquí no se escribe nada: la caché la pisa `guardar`, que `resolver` llama cuando ya ha
+ * comprobado todo lo demás. Hasta entonces, un fallo deja el avance que hubiera con su
+ * caché. Si lo que falla es ese guardado, no queda ningún avance que confirmar.
  */
 async function avanzarAMano(
   { entorno: e, permisos, rec }: Pasada,
@@ -226,45 +255,65 @@ async function avanzarAMano(
 ): Promise<Leido> {
   const ahora = new Date()
   const descarga = exigirDescarga(peticion, ahora)
-  rec.sign(descarga.por)
+  rec.sign(descarga.por, declarado(descarga))
+  const { sinFase } = descarga
   const hasta = anioDe(descarga.el)
   const deCarpeta = await leerCarpeta({
     carpeta: peticion.carpeta,
+    raiz: e.raiz,
     cache: e.cache,
-    fases: fasesHasta(hasta),
+    hasta,
+    sinFase,
     pagina: permisos.fuente.url,
   }).catch((err) => {
     if (err instanceof CarpetaIncompleta) rec.record('carpeta-incompleta')
     throw err
   })
-  let leyendo = ''
+  let leyendo: [TablaEiel, number] = [TABLAS_EIEL[0], PRIMERA_FASE]
   const paginas = await leerPaginas(
-    hasta,
+    fasesHasta(hasta, sinFase),
     (tabla, fase) => {
-      leyendo = ficheroEiel(tabla, fase)
+      leyendo = [tabla, fase]
       return deCarpeta(tabla, fase)
     },
     rec,
   ).catch((err) => {
     const motivo = (err as Error).message.replace(/^\[eiel\] /, '')
-    throw new Error(`[eiel] fichero ${leyendo}: ${motivo}`, { cause: err.cause })
+    throw new Error(
+      `[eiel] fichero ${ficheroEiel(...leyendo)}: ${motivo}` +
+        comoGuardarlaEntera(motivo, ...leyendo),
+      { cause: err.cause },
+    )
   })
+  exigirVaciasDeclaradas(paginas, descarga.vacias)
   const fuente = { ...permisos.fuente, descarga: publicable(descarga) }
   const nuevo = construir(paginas, fuente, ahora.toISOString())
 
-  await mkdir(e.cache, { recursive: true })
-  await rm(rutaAvance(e), { force: true })
-  for (const { tabla, fase } of paginas) {
-    await writeFile(enCache(e, tabla, fase), deCarpeta(tabla, fase))
-  }
-  const vacias = paginas.filter((p) => p.estado === 'sin-datos').length
-  if (vacias) {
+  const vacias = paginas.filter((p) => p.estado === 'sin-datos')
+  if (vacias.length) {
     console.log(
-      `[eiel] ${vacias} respuestas vacías no traen ni municipio ni fase: de cuál es cada una ` +
-        'sólo lo dice el nombre de su fichero',
+      `[eiel] ${vacias.length} respuestas vacías no traen ni municipio ni fase: de cuál es cada ` +
+        'una sólo lo dice el nombre de su fichero, y lo declara quien las guardó',
+    )
+    for (const tabla of TABLAS_EIEL) {
+      const suyas = vacias.filter((p) => p.tabla === tabla)
+      if (suyas.length) console.log(`  ${tabla}`)
+      for (const p of suyas) console.log(`    ${ficheroEiel(tabla, p.fase)}`)
+    }
+  }
+  if (sinFase.length) {
+    console.log(
+      `[eiel] la página no ofrece estas fases, según quien las guardó: ${sinFase.join(', ')}`,
     )
   }
-  return { nuevo, paginas, descarga }
+  const guardar = async () => {
+    await mkdir(e.cache, { recursive: true })
+    await rm(rutaAvance(e), { force: true })
+    for (const { tabla, fase } of paginas) {
+      await writeFile(enCache(e, tabla, fase), deCarpeta(tabla, fase))
+    }
+  }
+  return { nuevo, paginas, descarga, guardar }
 }
 
 /** Segundo paso: rehace el avance de la caché, sin preguntar a nadie. */
@@ -279,8 +328,11 @@ async function rehacer({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
     ahora: new Date(),
     reconstruir: async (consultadoEl, firmada) => {
       descarga = firmada
-      if (descarga) rec.sign(descarga.por)
-      paginas = await leerPaginas(anioDe(descarga?.el ?? consultadoEl), deCache, rec)
+      if (descarga) rec.sign(descarga.por, declarado(descarga))
+      const como = descarga ? `${descarga.modo} el ${descarga.el}` : 'consultado por la red'
+      console.log(`[eiel] se confirma el avance del ${consultadoEl}, ${como}`)
+      const fases = fasesHasta(anioDe(descarga?.el ?? consultadoEl), descarga?.sinFase)
+      paginas = await leerPaginas(fases, deCache, rec)
       const fuente = descarga
         ? { ...permisos.fuente, descarga: publicable(descarga) }
         : permisos.fuente
@@ -290,23 +342,33 @@ async function rehacer({ entorno: e, permisos, rec }: Pasada): Promise<Leido> {
   return { nuevo, paginas, descarga }
 }
 
+/** Lo que hay que saber antes de leer nada: si no se puede leer, no se toca la caché. */
+interface Punto {
+  previo: EielSnapshot | null
+  veda: boolean
+}
+async function puntoDePartida({ out, promesas }: EntornoEiel): Promise<Punto> {
+  return {
+    // Un eiel.json que está y no se puede leer rompe aquí: no es una primera escritura.
+    previo: existsSync(out) ? JSON.parse(await readFile(out, 'utf8')) : null,
+    veda: vedaActiva(promesas) !== null,
+  }
+}
+
 /** Con lo ya leído: qué cambiaría y, si se confirma y se puede, escribirlo. */
 async function resolver(
-  { nuevo, paginas, descarga }: Leido,
+  { nuevo, paginas, descarga, guardar }: Leido,
+  { previo, veda }: Punto,
   { confirmar, permisos, rec, entorno }: Pasada,
 ): Promise<void> {
   const { out } = entorno
   if (descarga) console.log(`[eiel] ${descarga.modo} por ${descarga.por} el ${descarga.el}`)
-  // Un eiel.json que está y no se puede leer rompe aquí: no es una primera escritura.
-  const previo: EielSnapshot | null = existsSync(out)
-    ? JSON.parse(await readFile(out, 'utf8'))
-    : null
   const { escribir, motivo, cambios } = decidirEscritura({
     previo,
     nuevo,
     paginas,
     licencia: permisos.fuente.licenciaComprobada,
-    veda: vedaActiva(entorno.promesas) !== null,
+    veda,
     confirmar,
   })
   // Con el validador de compute:indicadores: un avance que no se podría publicar cae aquí.
@@ -328,6 +390,7 @@ async function resolver(
   }
 
   if (!confirmar) {
+    await guardar?.()
     const avance: AvanceEiel = {
       huella: huellaDeSnapshot(nuevo),
       consultadoEl: nuevo.generatedAt,
@@ -352,13 +415,7 @@ async function resolver(
     )
   }
   await rm(rutaPendiente(entorno), { force: true })
-  // Lo último que se lee: eiel.json no dice quién, y el avance y el manifiesto no se versionan.
-  if (descarga) {
-    console.log(
-      `[eiel] di en el mensaje del commit quién descargó las respuestas: ${descarga.por}, ` +
-        `el ${descarga.el}. Queda ahí y no en eiel.json, que se publica`,
-    )
-  }
+  if (descarga) console.log(`[eiel] ${DONDE_QUEDA_QUIEN}`)
 }
 
 /** El orden: primero el permiso del paso que toca y sólo después leer. */
@@ -376,10 +433,11 @@ export async function correrEiel(
     console.log(`[eiel] ${p.confirmar ? SIN_LICENCIA : SIN_CONSULTA}`)
     return
   }
+  const punto = await puntoDePartida(p.entorno)
   const leido = p.confirmar
     ? await rehacer(p)
     : aMano
       ? await avanzarAMano(p, aMano)
       : await avanzar(p)
-  await resolver(leido, p)
+  await resolver(leido, punto, p)
 }

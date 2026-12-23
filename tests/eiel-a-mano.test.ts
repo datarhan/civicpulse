@@ -16,10 +16,12 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
+import { formatManifest } from '../src/scraper/run-manifest'
 import { TABLAS_EIEL, type TablaEiel } from '../src/scraper/eiel'
 import {
   MODOS_DE_DESCARGA,
@@ -29,9 +31,16 @@ import {
   resultadosEiel,
   type EielSnapshot,
 } from '../src/scraper/eiel-resultados'
-import { leerArgumentos, type PeticionAMano } from '../scripts/lib/eiel-a-mano'
+import {
+  DIAS_DE_DESCARGA,
+  exigirSinBanderasDeNpm,
+  leerArgumentos,
+  listarCarpeta,
+  type PeticionAMano,
+} from '../scripts/lib/eiel-a-mano'
 import { ficheroEiel, peticionEiel } from '../scripts/lib/eiel-fetch'
 import {
+  DONDE_QUEDA_QUIEN,
   SIN_LICENCIA,
   correrEiel,
   empezarPasada,
@@ -66,6 +75,12 @@ const cuerpo = (tabla: string, fase: number | string) => {
   return readFileSync(existsSync(suya) ? suya : ruta('PARQUE', 2026), 'utf8')
 }
 
+/** Las que esa carpeta trae vacías: salen de los fixtures, no de una lista a mano. */
+const VACIAS = TABLAS_EIEL.flatMap((t) =>
+  FASES.filter((f) => !JSON.parse(cuerpo(t, f)).content.length).map((f) => `${t}-${f}`),
+)
+const VACIA = cuerpo('PARQUE', 2026)
+
 let dir: string
 let dicho: string[]
 const red = vi.fn()
@@ -73,6 +88,7 @@ const recalcular = vi.fn()
 const cache = () => join(dir, 'cache')
 const out = () => join(dir, 'eiel.json')
 const avance = () => join(cache(), 'avance.json')
+const raiz = () => join(dir, 'repo')
 const carpeta = () => join(dir, 'descargas')
 const enCarpeta = (nombre: string) => join(carpeta(), nombre)
 const veda = (frozenUntil: string | null) =>
@@ -87,6 +103,8 @@ const peticion = (cambios: Partial<PeticionAMano> = {}): PeticionAMano => ({
   carpeta: carpeta(),
   por: 'Ana Pérez',
   el: EL,
+  vacias: VACIAS,
+  sinFase: [],
   ...cambios,
 })
 let ultima: ReturnType<typeof empezarPasada>
@@ -102,6 +120,7 @@ const correr = async (
     permisos,
     rec: ultima,
     entorno: {
+      raiz: raiz(),
       cache: cache(),
       out: out(),
       promesas: join(dir, 'promises.json'),
@@ -127,6 +146,7 @@ beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'], now: AHORA })
   dir = mkdtempSync(join(tmpdir(), 'eiel-a-mano-'))
   mkdirSync(carpeta())
+  mkdirSync(raiz())
   veda(null)
   dicho = []
   recalcular.mockReset()
@@ -167,7 +187,12 @@ describe('la carpeta entera', () => {
     const deRed = escrito()
 
     // Cómo y cuándo, nunca quién: el fichero se sirve.
-    expect(deCarpeta.fuente.descarga).toEqual({ modo: MODOS_DE_DESCARGA[0], el: EL })
+    expect(deCarpeta.fuente.descarga).toEqual({
+      modo: MODOS_DE_DESCARGA[0],
+      el: EL,
+      vacias: VACIAS,
+      sinFase: [],
+    })
     expect(JSON.stringify(deCarpeta)).not.toContain('Pérez')
     expect(deRed.fuente).not.toHaveProperty('descarga')
     const { descarga: _d, ...fuente } = deCarpeta.fuente
@@ -187,15 +212,26 @@ describe('la carpeta entera', () => {
     expect(m.findings).toEqual([])
   })
 
-  it('el nombre queda en el manifiesto de los dos pasos, y al escribir se recuerda el commit', async () => {
+  it('el nombre queda en el manifiesto de los dos pasos, y al escribir se dice dónde está', async () => {
     llenarCarpeta()
     const uno = await aMano()
     expect(uno.manifest.por).toBe('Ana Pérez')
-    expect(dicho.join('\n')).not.toMatch(/commit/)
+    expect(uno.manifest.declarado).toEqual({ el: EL, vacias: VACIAS, sinFase: [] })
+    // Lo que imprime check:runs acaba en el parte de salud.
+    expect(formatManifest(uno.manifest)).not.toContain('Pérez')
+    dicho = []
     const dos = await correr({ confirmar: true })
+    expect(dicho[0]).toMatch(
+      /^\[eiel\] se confirma el avance del 2026-12-23T10:00:00\.000Z, descargado a mano el 2026-12-22$/,
+    )
     expect(dos.manifest.por).toBe('Ana Pérez')
     expect(recalcular).toHaveBeenCalledTimes(1)
-    expect(dicho.at(-1)).toMatch(/mensaje del commit .*Ana Pérez.*2026-12-22/)
+    expect(dos.manifest.declarado).toEqual(uno.manifest.declarado)
+    expect(dicho.at(-1)).toBe(`[eiel] ${DONDE_QUEDA_QUIEN}`)
+    expect(DONDE_QUEDA_QUIEN).toMatch(
+      /manifiesto.*avance\.json.*historial del repositorio.*público/,
+    )
+    expect(DONDE_QUEDA_QUIEN).not.toContain('Pérez')
   })
 
   it('por la red no hay nombre ni recordatorio', async () => {
@@ -207,7 +243,7 @@ describe('la carpeta entera', () => {
     const dos = await correr({ confirmar: true })
     expect(existsSync(out())).toBe(true)
     for (const { manifest } of [uno, dos]) expect(manifest.por).toBeUndefined()
-    expect(dicho.join('\n')).not.toMatch(/commit/)
+    expect(dicho).not.toContain(`[eiel] ${DONDE_QUEDA_QUIEN}`)
   })
 
   it('el avance guarda quién y cuándo, los dice, y avisa de que una vacía no se identifica', async () => {
@@ -215,10 +251,16 @@ describe('la carpeta entera', () => {
     await aMano({ por: '  Ana   Pérez ' })
     expect(JSON.parse(readFileSync(avance(), 'utf8'))).toMatchObject({
       consultadoEl: AHORA.toISOString(),
-      descarga: { modo: MODOS_DE_DESCARGA[0], por: 'Ana Pérez', el: EL },
+      descarga: {
+        modo: MODOS_DE_DESCARGA[0],
+        por: 'Ana Pérez',
+        el: EL,
+        vacias: VACIAS,
+        sinFase: [],
+      },
     })
     expect(dicho).toContain(`[eiel] descargado a mano por Ana Pérez el ${EL}`)
-    const vacias = TODOS.filter((f) => JSON.parse(readFileSync(enCarpeta(f), 'utf8')).empty).length
+    const vacias = VACIAS.length
     expect(vacias).toBeGreaterThan(0)
     expect(dicho.join('\n')).toMatch(
       new RegExp(`${vacias} respuestas vacías .* sólo lo dice el nombre`),
@@ -259,8 +301,7 @@ describe('los permisos y la veda, como en el camino de la red', () => {
     await aMano()
     const r = await correr({ confirmar: true })
     expect(r.manifest.outcome.veda).toBe(1)
-    // Sin nada escrito no hay commit del que avisar.
-    expect(dicho.join('\n')).not.toMatch(/commit/)
+    expect(dicho).not.toContain(`[eiel] ${DONDE_QUEDA_QUIEN}`)
     expect(existsSync(out())).toBe(false)
     expect(recalcular).not.toHaveBeenCalled()
   })
@@ -323,7 +364,6 @@ describe('una carpeta vacía o a medias', () => {
 })
 
 describe('lo que no vale para la salida con 1 sin preparar nada', () => {
-  const VACIA = cuerpo('PARQUE', 2026)
   const conFila = (tabla: TablaEiel, fase: number, cambio: object) => {
     const j = JSON.parse(cuerpo(tabla, fase))
     Object.assign(j.content[0], cambio)
@@ -351,7 +391,13 @@ describe('lo que no vale para la salida con 1 sin preparar nada', () => {
       'una página a medias',
       'PARQUE-2026.json',
       VACIA.replace('"last":true', '"last":false'),
-      /faltan filas/,
+      /faltan filas.*respuesta completa.*PARQUE\?operacion=I.*fase: 2026.*página/,
+    ],
+    [
+      'una página que cuenta más filas de las que trae',
+      'PARQUE-2025.json',
+      cuerpo('PARQUE', 2025).replace(/"totalElements":\d+/, '"totalElements":999'),
+      /totalElements «999».*respuesta completa/,
     ],
   ])('%s', async (_caso, nombre, texto, motivo) => {
     llenarCarpeta()
@@ -379,7 +425,9 @@ describe('lo que no vale para la salida con 1 sin preparar nada', () => {
 
   it('todas vacías es una lectura rota', async () => {
     for (const f of TODOS) writeFileSync(enCarpeta(f), VACIA)
-    await seNiega(/ninguna fase de ninguna tabla trae datos/)
+    await seNiega(/vacía en todas las fases/, {
+      vacias: TODOS.map((f) => f.replace('.json', '')),
+    })
   })
 
   it('una carpeta que no existe, o que es la caché de la orden', async () => {
@@ -397,10 +445,52 @@ describe('lo que no vale para la salida con 1 sin preparar nada', () => {
     ['un día que no existe', { el: '2026-02-30' }, /--el: .*2026-02-30/],
     ['otro formato', { el: '22/12/2026' }, /--el: /],
     ['una fecha futura', { el: '2026-12-24' }, /--el: .*futur/],
-    ['una fecha anterior a la primera fase', { el: '2015-06-01' }, /--el: .*2016/],
+    ['una fecha vieja', { el: '2026-11-22' }, /--el: .*2026-11-22.*30 días/],
   ])('%s, antes de mirar la carpeta', async (_caso, cambios, motivo) => {
     await seNiega(motivo, cambios)
     expect(dicho).toEqual([])
+  })
+
+  it(`una descarga vale ${DIAS_DE_DESCARGA} días, el último incluido`, async () => {
+    llenarCarpeta()
+    // De AHORA, 23-12, al 23-11 van treinta.
+    expect(DIAS_DE_DESCARGA).toBe(30)
+    await expect(aMano({ el: '2026-11-23' })).resolves.toBeDefined()
+  })
+
+  it('una carpeta dentro del repositorio, también por un enlace', async () => {
+    const dentro = join(raiz(), 'descargas')
+    mkdirSync(dentro)
+    symlinkSync(dentro, join(dir, 'enlace'))
+    for (const c of [dentro, raiz(), join(dir, 'enlace')])
+      await seNiega(/dentro del repositorio.*licencia/, { carpeta: c })
+    // Un nombre que empieza igual no está dentro.
+    cpSync(carpeta(), join(dir, 'repo-descargas'), { recursive: true })
+    await seNiega(/faltan/, { carpeta: join(dir, 'repo-descargas') })
+  })
+
+  it('una marca BOM no cambia nada: la red también la quita', async () => {
+    llenarCarpeta()
+    writeFileSync(enCarpeta('PARQUE-2025.json'), '\uFEFF' + cuerpo('PARQUE', 2025))
+    await aMano()
+    expect(readFileSync(join(cache(), 'PARQUE-2025.json'), 'utf8')).toBe(cuerpo('PARQUE', 2025))
+  })
+
+  it.each([
+    ['promises.json ilegible', () => writeFileSync(join(dir, 'promises.json'), '{'), /veda/],
+    ['un eiel.json ilegible', () => writeFileSync(out(), '{'), /JSON/],
+    ['un eiel.json de otro esquema', () => writeFileSync(out(), '{"tablas":{}}'), /./],
+  ])('%s: ni la caché ni el avance de antes se tocan', async (_caso, estropear, motivo) => {
+    llenarCarpeta()
+    await aMano()
+    const foto = () => readdirSync(cache()).map((f) => [f, readFileSync(join(cache(), f), 'utf8')])
+    const antes = foto()
+    const j = JSON.parse(cuerpo('PARQUE', 2025))
+    j.content[0].estado = 'B'
+    writeFileSync(enCarpeta('PARQUE-2025.json'), JSON.stringify(j))
+    estropear()
+    await expect(aMano()).rejects.toThrow(motivo)
+    expect(foto()).toEqual(antes)
   })
 
   it('un fallo no estropea el avance que ya había', async () => {
@@ -422,13 +512,33 @@ describe('lo que no vale para la salida con 1 sin preparar nada', () => {
 })
 
 describe('la procedencia en el snapshot', () => {
-  const buena = { modo: MODOS_DE_DESCARGA[0], por: 'Ana Pérez', el: EL }
+  const buena = {
+    modo: MODOS_DE_DESCARGA[0],
+    por: 'Ana Pérez',
+    el: EL,
+    vacias: ['PARQUE-2016', 'ALUMBRADO-2026'],
+    sinFase: [2017],
+  }
 
   it('la que se publica no admite un nombre, ni nada más que cómo y cuándo', () => {
     const { por: _p, ...publica } = buena
     expect(rechazoDeDescarga(publica, EL)).toBeNull()
     expect(rechazoDeDescarga(buena, EL)).toMatch(/«por»/)
     expect(rechazoDeDescarga({ ...publica, nota: 'x' }, EL)).toMatch(/«nota»/)
+    for (const vacias of [
+      undefined,
+      'PARQUE-2016',
+      ['PISCINA-2016'],
+      ['PARQUE-16'],
+      ['PARQUE-2015'],
+      ['PARQUE-2027'],
+      ['PARQUE-2017'], // su fase está declarada ausente
+      ['PARQUE-2016', 'PARQUE-2016'],
+      [2016],
+    ])
+      expect(rechazoDeDescarga({ ...publica, vacias }, EL), String(vacias)).toMatch(/--vacias/)
+    for (const sinFase of [undefined, 2017, ['2017'], [2015], [2027], [2017, 2017]])
+      expect(rechazoDeDescarga({ ...publica, sinFase }, EL), String(sinFase)).toMatch(/--sin-fase/)
   })
 
   it('el validador del avance la conoce, con su nombre', () => {
@@ -453,9 +563,11 @@ describe('la procedencia en el snapshot', () => {
       ({ ...s, fuente: { ...s.fuente, descarga } }) as unknown as EielSnapshot
     // Ni un nombre válido: el fichero se sirve, y quien lo descargó no se publica.
     expect(() => resultadosEiel(con(buena))).toThrow(/fuente\.descarga: .*«por»/)
-    expect(() => resultadosEiel(con({ modo: 'otro', el: EL }))).toThrow(/fuente\.descarga/)
+    expect(() => resultadosEiel(con({ ...s.fuente.descarga, modo: 'otro' }))).toThrow(
+      /fuente\.descarga/,
+    )
     // El día es parte de lo que se publica: cambiarlo es un cambio.
-    const otra = con({ modo: buena.modo, el: '2026-12-21' })
+    const otra = con({ ...s.fuente.descarga, el: '2026-12-21' })
     expect(huellaDeSnapshot(otra)).not.toBe(huellaDeSnapshot(s))
   })
 })
@@ -463,12 +575,34 @@ describe('la procedencia en el snapshot', () => {
 describe('los argumentos de la orden', () => {
   const BIEN = ['--de-carpeta', 'x', '--descargado-por', 'Ana Pérez', '--el', EL]
 
-  it('las tres formas que admite', () => {
-    expect(leerArgumentos([])).toEqual({ confirmar: false, aMano: null })
-    expect(leerArgumentos(['--confirmar'])).toEqual({ confirmar: true, aMano: null })
+  it('las formas que admite', () => {
+    const nada = { confirmar: false, aMano: null, listar: null }
+    expect(leerArgumentos([])).toEqual(nada)
+    expect(leerArgumentos(['--confirmar'])).toEqual({ ...nada, confirmar: true })
     expect(leerArgumentos(BIEN)).toEqual({
-      confirmar: false,
-      aMano: { carpeta: 'x', por: 'Ana Pérez', el: EL },
+      ...nada,
+      aMano: { carpeta: 'x', por: 'Ana Pérez', el: EL, vacias: [], sinFase: [] },
+    })
+    // En el orden de las tablas y de las fases, no en el que se teclean.
+    expect(
+      leerArgumentos([
+        ...BIEN,
+        '--vacias',
+        'ALUMBRADO-2016, PARQUE-2018,PARQUE-2017',
+        '--sin-fase',
+        '2026,2025',
+      ]).aMano,
+    ).toMatchObject({
+      vacias: ['PARQUE-2017', 'PARQUE-2018', 'ALUMBRADO-2016'],
+      sinFase: [2025, 2026],
+    })
+    expect(leerArgumentos(['--de-carpeta', 'x', '--listar'])).toEqual({
+      ...nada,
+      listar: { carpeta: 'x', sinFase: [] },
+    })
+    expect(leerArgumentos(['--listar', '--de-carpeta', 'x', '--sin-fase', '2026']).listar).toEqual({
+      carpeta: 'x',
+      sinFase: [2026],
     })
   })
 
@@ -488,9 +622,171 @@ describe('los argumentos de la orden', () => {
     ['sin decir cuándo', BIEN.slice(0, 4), /falta --el/],
     ['quién y cuándo sin carpeta', BIEN.slice(2), /falta --de-carpeta/],
     ['repetida', [...BIEN, '--el', EL], /--el está dos veces/],
+    ['una vacía sin fase', [...BIEN, '--vacias', 'PARQUE'], /--vacias: «PARQUE»/],
+    ['una vacía de otra tabla', [...BIEN, '--vacias', 'PISCINA-2016'], /--vacias: «PISCINA-2016»/],
+    ['una vacía dos veces', [...BIEN, '--vacias', 'PARQUE-2016,PARQUE-2016'], /dos veces/],
+    ['una coma de más', [...BIEN, '--vacias', 'PARQUE-2016,'], /--vacias: «»/],
+    ['una fase que no es un año', [...BIEN, '--sin-fase', '26'], /--sin-fase: «26»/],
+    ['--listar sola', ['--listar'], /falta --de-carpeta/],
+    ['--listar con el nombre', [...BIEN, '--listar'], /--listar/],
+    [
+      '--listar dos veces',
+      ['--listar', '--listar', '--de-carpeta', 'x'],
+      /--listar está dos veces/,
+    ],
+    ['--listar con --confirmar', ['--listar', '--confirmar', '--de-carpeta', 'x'], /--confirmar/],
     ['con --confirmar', [...BIEN, '--confirmar'], /--confirmar.*--de-carpeta.*dos pasos/],
     ['con --confirmar y a medias', ['--confirmar', '--el', EL], /--confirmar.*dos pasos/],
   ])('se niega: %s', (_caso, argv, motivo) => {
     expect(() => leerArgumentos(argv)).toThrow(motivo)
+  })
+})
+
+describe('lo que la persona declara: respuestas vacías y fases que la página no ofrece', () => {
+  const vaciar = (...nombres: string[]) => {
+    for (const n of nombres) writeFileSync(enCarpeta(`${n}.json`), VACIA)
+  }
+  const deParque = FASES.map((f) => `PARQUE-${f}`)
+
+  it('la carpeta de la prueba trae vacías de verdad', () => {
+    expect(VACIAS.length).toBeGreaterThan(0)
+    expect(VACIAS.length).toBeLessThan(TODOS.length)
+    expect(VACIAS).not.toContain('PARQUE-2025')
+  })
+
+  it('PARQUE-2025 guardada vacía no convierte un 22 % en un 0 %, ni declarándola', async () => {
+    llenarCarpeta()
+    vaciar('PARQUE-2025')
+    const motivo = /PARQUE.*fase 2025.*otras tablas.*fase 2024.*red.*revis/s
+    await seNiega(motivo)
+    await seNiega(motivo, { vacias: [...VACIAS, 'PARQUE-2025'] })
+    await expect(correr({ confirmar: true })).rejects.toThrow(/no hay ningún avance/)
+  })
+
+  it('una tabla vacía en todas las fases se niega, declarada o no', async () => {
+    llenarCarpeta()
+    vaciar(...deParque)
+    const motivo = /PARQUE.*vacía en todas las fases.*ninguna cifra/s
+    await seNiega(motivo)
+    await seNiega(motivo, { vacias: [...new Set([...VACIAS, ...deParque])] })
+  })
+
+  it('una vacía que no se declaró se niega por su nombre, también tecleada a mano', async () => {
+    llenarCarpeta()
+    for (const texto of [VACIA, '{"content":[],"last":true,"totalElements":0}']) {
+      writeFileSync(enCarpeta('PARQUE-2023.json'), texto)
+      await seNiega(/PARQUE-2023\.json.*vacía.*--vacias/s)
+    }
+    writeFileSync(enCarpeta('PARQUE-2023.json'), cuerpo('PARQUE', 2023))
+    await seNiega(new RegExp(VACIAS[0]), { vacias: [] })
+  })
+
+  it('declarar una que trae datos, o una que no se pide, se niega', async () => {
+    llenarCarpeta()
+    await seNiega(/PARQUE-2025.*trae datos/, { vacias: [...VACIAS, 'PARQUE-2025'] })
+    await seNiega(/--vacias: .*PARQUE-2027/, { vacias: [...VACIAS, 'PARQUE-2027'] })
+  })
+
+  it('una vacía de una fase anterior, declarada, se lee y queda dicha y publicada', async () => {
+    llenarCarpeta()
+    vaciar('PARQUE-2023')
+    await aMano({ vacias: [...VACIAS, 'PARQUE-2023'] })
+    // Una línea por fichero, debajo de su tabla.
+    const i = dicho.indexOf('  PARQUE')
+    expect(i).toBeGreaterThan(0)
+    expect(dicho.slice(i + 1)).toContain('    PARQUE-2023.json')
+    expect(dicho.filter((l) => /^ {4}\S+\.json$/.test(l))).toHaveLength(VACIAS.length + 1)
+    await correr({ confirmar: true })
+    expect(escrito().fuente.descarga?.vacias).toContain('PARQUE-2023')
+  })
+
+  it('una fase que la página no ofrece se declara, y entonces no se pide ni se admite', async () => {
+    llenarCarpeta()
+    const sin2026 = VACIAS.filter((v) => !v.endsWith('-2026'))
+    await seNiega(/«ALUMBRADO-2026\.json».*--sin-fase/, { sinFase: [2026], vacias: sin2026 })
+    for (const t of TABLAS_EIEL) rmSync(enCarpeta(`${t}-2026.json`))
+    await seNiega(/faltan 4 de/, { vacias: sin2026 })
+    await seNiega(/--vacias: .*2026/, { sinFase: [2026] })
+
+    await aMano({ sinFase: [2026], vacias: sin2026 })
+    expect(dicho.join('\n')).toMatch(/no ofrece.*2026/)
+    const m = await correr({ confirmar: true })
+    expect(m.manifest.declarado?.sinFase).toEqual([2026])
+    expect(escrito().fuente.descarga?.sinFase).toEqual([2026])
+    // Ausente no es vacía: el snapshot no dice haber consultado esa fase.
+    expect(escrito().fases.at(-1)?.fase).toBe(2025)
+  })
+
+  it('--sin-fase fuera de lo que se pide', async () => {
+    llenarCarpeta()
+    for (const f of [2015, 2027]) await seNiega(/--sin-fase: /, { sinFase: [f] })
+  })
+})
+
+describe('--listar', () => {
+  const listar = (sinFase: number[] = [], c = carpeta()) =>
+    listarCarpeta({
+      carpeta: c,
+      raiz: raiz(),
+      cache: cache(),
+      sinFase,
+      hasta: 2026,
+      pagina: FUENTE.url,
+    })
+  const ficheros = () => dicho.filter((l) => /^ {2}\S+\.json ←/.test(l))
+
+  it('dice lo que falta y cómo se escribe la orden, sin leer nada ni fallar', async () => {
+    await listar()
+    expect(ficheros()).toHaveLength(TODOS.length)
+    const todo = dicho.join('\n')
+    for (const o of ['--descargado-por', '--el', '--vacias', '--sin-fase'])
+      expect(todo).toContain(o)
+    dicho = []
+    await listar([2026])
+    expect(ficheros()).toHaveLength(TODOS.length - 4)
+    dicho = []
+    llenarCarpeta()
+    writeFileSync(enCarpeta('PARQUE-2025.json'), 'esto no es JSON')
+    writeFileSync(enCarpeta('notas.txt'), 'x')
+    await listar()
+    expect(ficheros()).toHaveLength(0)
+    expect(dicho.join('\n')).toMatch(/«notas\.txt»/)
+    expect(dicho.join('\n')).toMatch(/no falta ninguna/)
+    expect(existsSync(cache())).toBe(false)
+  })
+
+  it('tampoco manda a guardar dentro del repositorio', async () => {
+    await expect(listar([], raiz())).rejects.toThrow(/dentro del repositorio/)
+  })
+})
+
+describe('sin el «--» de npm, las opciones no llegan y la orden se niega', () => {
+  it.each<[string, NodeJS.ProcessEnv, RegExp]>([
+    ['--confirmar', { npm_config_confirmar: 'true' }, /npm run scrape:eiel -- --confirmar$/],
+    [
+      'la carpeta',
+      {
+        npm_config_de_carpeta: '/x y',
+        npm_config_descargado_por: 'Ana Pérez',
+        npm_config_el: EL,
+        npm_config_vacias: 'PARQUE-2016',
+        npm_config_sin_fase: '2026',
+      },
+      /-- --de-carpeta '\/x y' --descargado-por 'Ana Pérez' --el 2026-12-22 --vacias PARQUE-2016 --sin-fase 2026$/,
+    ],
+    [
+      'un valor que npm soltó',
+      { npm_config_de_carpeta: 'true', npm_config_listar: 'true' },
+      /-- --de-carpeta <carpeta> --listar$/,
+    ],
+  ])('%s', (_caso, env, motivo) => {
+    expect(() => exigirSinBanderasDeNpm(env)).toThrow(motivo)
+    expect(() => exigirSinBanderasDeNpm(env)).toThrow(/npm se queda/)
+  })
+
+  it('con el entorno de una llamada bien hecha no dice nada', () => {
+    expect(() =>
+      exigirSinBanderasDeNpm({ npm_config_cache: '/x', npm_config_user_agent: 'npm', PATH: '/' }),
+    ).not.toThrow()
   })
 })

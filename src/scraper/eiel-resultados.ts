@@ -94,6 +94,40 @@ export interface DescargaPublicada {
   modo: (typeof MODOS_DE_DESCARGA)[number]
   /** AAAA-MM-DD. */
   el: string
+  /**
+   * `TABLA-fase` de las respuestas que llegaron vacías, según quien las guardó: una
+   * vacía no trae ni municipio ni fase, así que sin esto «no la identifico» pasaría
+   * por «no hay datos».
+   */
+  vacias: string[]
+  /** Las fases que la página pública no ofrecía ese día, según quien consultó. */
+  sinFase: number[]
+}
+
+/** La primera fase que se pide; la última es la del año en que se consulta. */
+export const PRIMERA_FASE = 2016
+
+/** Por qué esas dos declaraciones no valen, o `null`. `hasta` es la última fase que se pide. */
+function rechazoDeDeclarado(vacias: unknown, sinFase: unknown, hasta: number): string | null {
+  const seSale = (f: number) => f < PRIMERA_FASE || f > hasta
+  const rango = `de las que se piden, de ${PRIMERA_FASE} a ${hasta}`
+  if (!Array.isArray(sinFase)) return '--sin-fase: no es una lista'
+  if (new Set(sinFase).size !== sinFase.length) return '--sin-fase: hay una fase dos veces'
+  for (const f of sinFase) {
+    if (!Number.isInteger(f) || seSale(f)) return `--sin-fase: ${String(f)} no es una fase ${rango}`
+  }
+  if (!Array.isArray(vacias)) return '--vacias: no es una lista'
+  if (new Set(vacias).size !== vacias.length) return '--vacias: hay una respuesta dos veces'
+  for (const v of vacias) {
+    const [, tabla, fase] = /^([A-Z_]+)-(\d{4})$/.exec(typeof v === 'string' ? v : '') ?? []
+    if (!(TABLAS_EIEL as readonly string[]).includes(tabla) || seSale(Number(fase))) {
+      return `--vacias: ${String(v)} no es una respuesta ${rango} (TABLA-AAAA)`
+    }
+    if (sinFase.includes(Number(fase))) {
+      return `--vacias: ${v} es de una fase declarada con --sin-fase, que no se guarda`
+    }
+  }
+  return null
 }
 
 /** La misma, con quién lo hizo: sólo en `avance.json`, que ni se versiona ni se sirve. */
@@ -107,14 +141,15 @@ export interface DescargaAMano extends DescargaPublicada {
  */
 export function rechazoDeDescarga(v: unknown, hoy: string): string | null {
   if (typeof v !== 'object' || v === null || Array.isArray(v)) return 'no es un objeto'
-  const { modo, el, ...sobra } = v as Record<string, unknown>
+  const { modo, el, vacias, sinFase, ...sobra } = v as Record<string, unknown>
   const [extra] = Object.keys(sobra)
   if (extra !== undefined) return `trae «${extra}», que no es del esquema`
   if (!(MODOS_DE_DESCARGA as readonly unknown[]).includes(modo)) {
     return `el modo «${String(modo)}» no es ninguno de ${MODOS_DE_DESCARGA.join(', ')}`
   }
   if (!esDia(el)) return `--el: «${String(el)}» no es un día, AAAA-MM-DD`
-  return el > hoy ? `--el: ${el} es una fecha futura` : null
+  if (el > hoy) return `--el: ${el} es una fecha futura`
+  return rechazoDeDeclarado(vacias, sinFase, Number(el.slice(0, 4)))
 }
 
 /** Lo mismo para la del avance, que además tiene que decir qué persona fue. */

@@ -71,6 +71,7 @@ const correr = async (confirmar: boolean, permisos: PermisosEiel) => {
     permisos,
     rec,
     entorno: {
+      raiz: join(dir, 'repo'),
       cache: cache(),
       out: out(),
       promesas: join(dir, 'promises.json'),
@@ -148,6 +149,24 @@ describe('correrEiel: el avance y su confirmación', () => {
     const escrito: EielSnapshot = JSON.parse(readFileSync(out(), 'utf8'))
     expect(escrito.generatedAt).toBe(JSON.parse(readFileSync(avance(), 'utf8')).consultadoEl)
     expect(resultadosEiel(escrito).items.map((i) => i.id)).toEqual(IDS_EIEL)
+  })
+
+  it('confirmar dice qué avance confirma: de la red y de cuándo', async () => {
+    await correr(false, LOS_DOS)
+    const { consultadoEl } = JSON.parse(readFileSync(avance(), 'utf8'))
+    dicho = []
+    await correr(true, LOS_DOS)
+    expect(dicho[0]).toBe(`[eiel] se confirma el avance del ${consultadoEl}, consultado por la red`)
+  })
+
+  it('sin saber si hay veda no se pregunta ni se toca la caché', async () => {
+    await correr(false, LOS_DOS)
+    const antes = readFileSync(avance(), 'utf8')
+    red.mockClear()
+    writeFileSync(join(dir, 'promises.json'), '{')
+    await expect(correr(false, LOS_DOS)).rejects.toThrow(/veda/)
+    expect(red).not.toHaveBeenCalled()
+    expect(readFileSync(avance(), 'utf8')).toBe(antes)
   })
 
   it('en veda, confirmar no escribe', async () => {
@@ -267,6 +286,7 @@ describe('un recálculo que falla no se olvida', () => {
         permisos: LOS_DOS,
         rec,
         entorno: {
+          raiz: join(dir, 'repo'),
           cache: cache(),
           out: join(dir, 'no-existe', 'eiel.json'),
           promesas: join(dir, 'promises.json'),
