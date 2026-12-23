@@ -1,0 +1,38 @@
+import { describe, expect, it } from 'vitest'
+import { render } from '@testing-library/react'
+
+import Metodologia from '../../src/pages/Metodologia'
+import { VALE } from '../../scripts/lib/voto-formulario'
+import { procedenciaDeUnDocumento } from '../../src/scraper/pleno-votes'
+import { installFetchMock } from '../setup/mockFetch'
+
+/**
+ * /metodologia dice que cada voto cita dos fuentes. El que entra por el
+ * formulario de GitHub cita una sola, y la página lo cuenta al lado.
+ */
+describe('/metodologia — el voto que llega por el formulario', () => {
+  it('dice que cita un solo documento, sin cotejar, y que lo aprueba una persona', () => {
+    installFetchMock({})
+    const { container } = render(<Metodologia />)
+    const punto = [...container.querySelectorAll('li')].find((li) =>
+      li.textContent.startsWith('Los votos de pleno son el hecho primario'),
+    )
+    expect(punto.textContent.replace(/\s+/g, ' ')).toContain(
+      'La excepción es un voto que llegue por el formulario público de GitHub: sus dos mitades salen de un solo documento, que puede ser el acta de esa sesión o, si ya está en nuestras listas, su vídeo. Se publica cuando lo aprueba quien mantiene el sitio, y en el fichero de votos figura como «sin-verificar», también frente al portal, mientras nadie lo coteje.',
+    )
+  })
+
+  it('y es lo que hace el formulario', () => {
+    const { provenance } = procedenciaDeUnDocumento({
+      url: 'https://www.ribarroja.es/acta.pdf',
+      conDesglose: true,
+      retrievedAt: '2026-05-02',
+    })
+    expect(provenance.breakdown).toEqual(provenance.outcome)
+    expect(provenance.outcome.verification).toBe('sin-verificar')
+    expect(VALE.fuente.es('https://www.ribarroja.es/acta.pdf')).toBe(true)
+    expect(VALE.fuente.es('https://www.youtube.com/watch?v=abc_def-123')).toBe(true)
+    expect(VALE.fuente.es('/data/pleno-transcripts/k4olcs.txt')).toBe(false)
+    expect(VALE.fuente.es('https://regmeet.com/aytoribarroja/participaciones/7479')).toBe(false)
+  })
+})

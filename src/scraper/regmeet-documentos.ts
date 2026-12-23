@@ -41,6 +41,38 @@ export function fechaDeSesionRegmeet(url: string): string | null {
   return m ? `${m[3]}-${m[2]}-${m[1]}` : null
 }
 
+/** Una fila de `pleno-actas.json`: el acta de un pleno. */
+export interface FilaDeActa {
+  plenoId?: unknown
+  url?: unknown
+}
+
+/**
+ * Por qué `url` no es el acta de ese pleno, o null si lo es. Manda la fila de
+ * `pleno-actas.json`; sin fila, un PDF de «Documentos» tiene que estar en una
+ * carpeta con la fecha del pleno, y de cualquier otra dirección no se sabe nada.
+ *
+ * Lo preguntan `corregir-voto` y el formulario de votos, cada uno con sus palabras.
+ */
+export function porQueNoEsSuActa(
+  url: string,
+  pleno: { id: string; date: string },
+  indice: readonly FilaDeActa[],
+):
+  | null
+  | { por: 'indice'; listada: string }
+  | { por: 'carpeta'; carpeta: string }
+  | { por: 'sin-fila' } {
+  const fila = indice.find((a) => a?.plenoId === pleno.id)
+  if (fila != null) {
+    return fila.url === url ? null : { por: 'indice', listada: String(fila.url) }
+  }
+  if (!esDocumentoDeSesionRegmeet(url)) return { por: 'sin-fila' }
+  if (fechaDeSesionRegmeet(url) === pleno.date) return null
+  const carpeta = /\/aytoribarroja\/([^/]+)\/documentos\//.exec(url)?.[1] ?? '?'
+  return { por: 'carpeta', carpeta }
+}
+
 export interface RegmeetDocumento {
   url: string
   /** Etiqueta del enlace tal cual («03_P 20260209»). No dice qué es el PDF. */

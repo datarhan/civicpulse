@@ -86,8 +86,10 @@ const FLUJOS = {
 /** Un voto de pleno no es una réplica: sus campos, y qué pasa al aplicarlo, abajo. */
 const VIDEOS = datos('pleno-videos.json').items
 const videoDe = (p) => VIDEOS.find((v) => v.plenoDate === p.date)
-// Con vídeo: ya se ha celebrado, y se puede citar.
-const PLENO = datos('plenos.json').items.find(videoDe)
+const ACTAS = datos('pleno-actas.json').items
+const actaDe = (p) => ACTAS.find((a) => a.plenoId === p.id)
+// Con vídeo y con acta: se pueden citar los dos.
+const PLENO = datos('plenos.json').items.find((p) => videoDe(p) && actaDe(p))
 const VOTOS = 'ingest-pleno-votes.yml'
 const REPLICAS = Object.keys(FLUJOS)
 FLUJOS[VOTOS] = {
@@ -99,7 +101,7 @@ FLUJOS[VOTOS] = {
     'item-number': '99',
     outcome: 'aprobado',
     votes: 'PSOE:a_favor:11\nPP:en_contra:7',
-    'source-url': 'https://www.ribarroja.es/acta.pdf',
+    'source-url': actaDe(PLENO).url,
     consultado: PLENO.date,
   },
 }
@@ -163,6 +165,7 @@ function ingesta(
     api = null,
     frozenUntil = null,
     ghRoto = false,
+    actas = null,
   } = {},
 ) {
   const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-')))
@@ -176,10 +179,13 @@ function ingesta(
     'plenos.json',
     'pleno-videos.json',
     'pleno-videos-regmeet.json',
+    'pleno-actas.json',
   ]))
     if (existsSync(resolve('public/data', f)))
       writeFileSync(join(d, 'public/data', f), readFileSync(resolve('public/data', f)))
   writeFileSync(join(d, 'public/data/promises.json'), JSON.stringify({ frozenUntil }))
+  if (actas)
+    writeFileSync(join(d, 'public/data/pleno-actas.json'), JSON.stringify({ items: actas }))
   const publicado = () =>
     existsSync(join(d, 'public/data', escribe))
       ? readFileSync(join(d, 'public/data', escribe), 'utf8')
@@ -230,6 +236,13 @@ case "$1" in
 ${casos.join('\n')}
 esac
 exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\${@:3}"
+`,
+  )
+  // `npx tsx <carpeta>/<guion>.ts …`, con el guion de aquí.
+  guion(
+    'npx',
+    `#!/bin/bash
+exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "${resolve('scripts')}/$(basename "$2")" "\${@:3}"
 `,
   )
   const contexto = (campos) => (expr) => {
@@ -497,16 +510,33 @@ describe('un voto de pleno', () => {
     T,
   )
 
-  const ACTA_REGMEET = datos('pleno-actas.json').items[0].url
+  const VIDEO = `https://www.youtube.com/watch?v=${videoDe(PLENO).ytId}`
+  const DEL_AYUNTAMIENTO = 'https://www.ribarroja.es/acta.pdf'
+  const fila_ = (url) => ({ plenoId: PLENO.id, fecha: PLENO.date, url })
+  const [a, m, dia] = PLENO.date.split('-')
+  const enCarpeta = (fecha) =>
+    `https://regmeet.com/files/uploads/aytoribarroja/${fecha}.Pleno/documentos/x.pdf`
 
   it.each([
-    ['un documento del Ayuntamiento', 'acta', 'https://www.ribarroja.es/acta.pdf'],
-    ['un PDF de «Documentos» de regmeet', 'acta', ACTA_REGMEET],
-    ['el vídeo de la sesión', 'video', videoDe(PLENO).url],
+    ['el acta que lista el índice', 'acta', actaDe(PLENO).url, {}],
+    [
+      'el acta de ribarroja.es que lista el índice',
+      'acta',
+      DEL_AYUNTAMIENTO,
+      { actas: [fila_(DEL_AYUNTAMIENTO)] },
+    ],
+    [
+      'un acta de regmeet sin fila, en la carpeta de esa fecha',
+      'acta',
+      enCarpeta(`${dia}-${m}-${a}`),
+      { actas: [] },
+    ],
+    ['el vídeo de la sesión', 'video', VIDEO, {}],
+    ['el vídeo, en youtu.be', 'video', VIDEO, {}, `https://youtu.be/${videoDe(PLENO).ytId}?t=60`],
   ])(
     'con %s: se publica citándolo, sin cotejar, con el día en que se consultó',
-    (_que, kind, url) => {
-      const r = ingesta(VOTOS, cuerpo(VOTOS, { 'source-url': url }))
+    (_que, kind, url, extra, enviado = url) => {
+      const r = ingesta(VOTOS, cuerpo(VOTOS, { 'source-url': enviado }), extra)
       bien(r)
       const ref = {
         kind,
@@ -531,10 +561,9 @@ describe('un voto de pleno', () => {
   it(
     'con un enlace que no sostiene los votos: no se publica y se dice qué fuentes valen',
     () => {
-      for (const url of ['https://ejemplo.test/acta.pdf', PLENO.link]) {
+      for (const url of ['https://ejemplo.test/acta.pdf', PLENO.link, 'https://youtu.be/corto']) {
         const r = ingesta(VOTOS, cuerpo(VOTOS, { 'source-url': url }))
         expect(r.leido.codigo).toBe(1)
-        expect(r.comentarios).toContain('un documento de ribarroja.es')
         expect(r.comentarios).toContain('el PDF del acta')
         expect(r.comentarios).toContain('el vídeo de la sesión en YouTube')
         expect(r.intacto).toBe(true)
@@ -546,15 +575,41 @@ describe('un voto de pleno', () => {
   it.each([
     [
       'un vídeo que no es el de esa sesión',
-      { 'source-url': 'https://www.youtube.com/watch?v=noes' },
+      { 'source-url': 'https://www.youtube.com/watch?v=noes_noes_1' },
       /no consta como el vídeo de esa sesión/,
-      'el vídeo sea el de esa sesión',
+      'no consta como el vídeo de esa sesión',
     ],
     [
       'una consulta anterior al pleno',
       { consultado: '2020-01-01' },
       /anterior al pleno/,
-      'la fecha de consulta',
+      'la fecha de consulta es anterior al pleno',
+    ],
+    [
+      'el acta de otra sesión, con índice',
+      { 'source-url': ACTAS.find((x) => x.plenoId !== PLENO.id).url },
+      /no es el acta de esa sesión/,
+      'no es el acta de esa sesión',
+    ],
+    [
+      'el acta de otra sesión, sin fila en el índice',
+      { 'source-url': enCarpeta('01-01-2020') },
+      /no es el acta de esa sesión/,
+      'no es el acta de esa sesión',
+      { actas: [] },
+    ],
+    [
+      'un documento de ribarroja.es que no es el del índice',
+      { 'source-url': DEL_AYUNTAMIENTO },
+      /no es el acta de esa sesión/,
+      'no es el acta de esa sesión',
+    ],
+    [
+      'un documento de ribarroja.es sin fila en el índice',
+      { 'source-url': DEL_AYUNTAMIENTO },
+      /todavía no está en nuestra lista/,
+      'el acta de esa sesión todavía no está en nuestra lista',
+      { actas: [] },
     ],
     [
       'un plazo sin su cita',
@@ -564,13 +619,48 @@ describe('un voto de pleno', () => {
     ],
   ])(
     '%s: se rechaza, se dice en el issue y no se escribe',
-    (_que, extra, enElRegistro, enElIssue) => {
-      const r = ingesta(VOTOS, cuerpo(VOTOS, extra))
+    (_que, extra, enElRegistro, enElIssue, sitio = {}) => {
+      const r = ingesta(VOTOS, cuerpo(VOTOS, extra), sitio)
       expect(r.leido.codigo, r.leido.salida).toBe(0)
       expect(r.aplicar.codigo).toBe(1)
       expect(r.aplicar.salida).toMatch(enElRegistro)
       expect(r.comentarios).toContain(':x: No se ha publicado')
       expect(r.comentarios).toContain(enElIssue)
+      expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+
+  const PUBLICADO = datos('pleno-votes.json').items.find(
+    (v) => v.votes.length > 1 && v.votes.every((x) => x.bloc) && v.outcome === 'aprobado',
+  )
+  const enFormulario = (votos) =>
+    votos.map((v) => [v.bloc, v.direction, v.seats].filter((x) => x != null).join(':')).join('\n')
+
+  it.each([
+    ['el mismo desglose y otro resultado', enFormulario(PUBLICADO.votes)],
+    ['otro desglose', enFormulario(PUBLICADO.votes.slice(1))],
+  ])(
+    'ya publicada, con %s: no se toca y se dice por dónde se corrige',
+    (_que, votes) => {
+      const url = 'https://www.ribarroja.es/acta-de-ese-pleno.pdf'
+      const r = ingesta(
+        VOTOS,
+        cuerpo(VOTOS, {
+          'pleno-id': PUBLICADO.plenoId,
+          'item-number': String(PUBLICADO.itemNumber),
+          outcome: 'rechazado',
+          votes,
+          consultado: PUBLICADO.plenoDate,
+          'source-url': url,
+        }),
+        // Con una fuente que vale: lo único que lo para es que ya está publicada.
+        { actas: [{ plenoId: PUBLICADO.plenoId, url }] },
+      )
+      expect(r.leido.codigo, r.leido.salida).toBe(0)
+      expect(r.aplicar.codigo).toBe(1)
+      expect(r.comentarios).toContain('No se ha publicado: esa votación ya está publicada')
+      expect(r.comentarios).toContain('/aviso-legal#rectificacion')
       expect(r.intacto).toBe(true)
     },
     T,
@@ -607,7 +697,7 @@ describe('un voto de pleno', () => {
       if (ajeno) {
         const otro = join(r.d, 'otro')
         git('clone', '-q', remoto, otro)
-        ajeno(otro)
+        ajeno(otro, fila(r))
         git('-C', otro, 'add', '.')
         git('-C', otro, 'commit', '-q', '-m', 'ajeno')
         git('-C', otro, 'push', '-q')
@@ -656,6 +746,24 @@ describe('un voto de pleno', () => {
         expect(historia).toEqual(['feat(pleno-vote): ingest from #7', 'ajeno', 'x'])
         expect(enMain(FICHERO)).toBe(r.publicado)
         expect(r.diario()).not.toContain(':x:')
+      },
+      T,
+    )
+
+    it(
+      'si esa misma votación entró antes: no sube y dice que ya está publicada',
+      () => {
+        const { r, hecho, enMain, historia } = empuja((otro, mio) => {
+          const f = join(otro, FICHERO)
+          const v = JSON.parse(readFileSync(f, 'utf8'))
+          v.items.push({ ...mio, outcome: 'rechazado' })
+          writeFileSync(f, `${JSON.stringify(v, null, 2)}\n`)
+        })
+        expect(hecho.codigo).toBe(1)
+        expect(historia).toEqual(['ajeno', 'x'])
+        expect(JSON.parse(enMain(FICHERO)).items.at(-1).outcome).toBe('rechazado')
+        expect(r.diario()).toContain('No se ha publicado: esa votación ya está publicada')
+        expect(r.diario()).toContain('/aviso-legal#rectificacion')
       },
       T,
     )

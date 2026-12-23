@@ -6,13 +6,22 @@
  * Lo llama `ingest-pleno-votes.yml`. Los campos llegan por el entorno, con el
  * nombre con que los deja `ingesta:replica` en mayúsculas. No escribe ningún
  * fichero: valida y publica la orden.
+ *
+ * Si el formulario no vale, sale con SALIDA_FORMULARIO_RECHAZADO y el motivo en la
+ * salida, en vez del voto; si la votación ya está publicada, con SALIDA_YA_PUBLICADA.
  */
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 import { FORMULARIOS } from './lib/ingesta-replica'
 import { renglones } from './lib/ordenes-replica'
-import { votoDelFormulario } from './lib/voto-formulario'
+import {
+  FormularioRechazado,
+  SALIDA_FORMULARIO_RECHAZADO,
+  SALIDA_YA_PUBLICADA,
+  votoDelFormulario,
+  YaPublicada,
+} from './lib/voto-formulario'
 
 try {
   const campos = Object.fromEntries(
@@ -28,10 +37,17 @@ try {
   const sitio = {
     plenos: filas('plenos.json'),
     videos: [...filas('pleno-videos.json'), ...filas('pleno-videos-regmeet.json')],
+    actas: filas('pleno-actas.json'),
+    votos: filas('pleno-votes.json'),
   }
   const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
   process.stdout.write(`${JSON.stringify(votoDelFormulario(campos, sitio, hoy), null, 2)}\n`)
 } catch (e) {
   process.stderr.write(`[voto:formulario]\n${renglones((e as Error).message)}\n`)
+  if (e instanceof YaPublicada) process.exit(SALIDA_YA_PUBLICADA)
+  if (e instanceof FormularioRechazado) {
+    process.stdout.write(e.message)
+    process.exit(SALIDA_FORMULARIO_RECHAZADO)
+  }
   process.exit(1)
 }

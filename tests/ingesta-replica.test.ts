@@ -11,7 +11,7 @@ import {
   motivoParaNoFiarse,
   type EstadoDelIssue,
 } from '../scripts/lib/ingesta-replica'
-import { votoDelFormulario } from '../scripts/lib/voto-formulario'
+import { votoDelFormulario, YaPublicada, type VideoDeSesion } from '../scripts/lib/voto-formulario'
 import { validateVote } from '../src/scraper/pleno-votes'
 
 /** Leer la réplica de un issue: lo que se publica es lo que GitHub enseña a quien aprueba. */
@@ -342,7 +342,7 @@ describe('el formulario de votos de pleno', () => {
       'source_url',
       'https://regmeet.com/files/uploads/aytoribarroja/09-02-2026.Pleno2026-02-10_20-43-39/documentos/2026-07-30_13-45-56_0.pdf',
     ],
-    ['source_url', 'https://www.youtube.com/watch?v=abc_1'],
+    ['source_url', 'https://www.youtube.com/watch?v=abc_def-123'],
     ['expediente', '4305/2026/GEN'],
     ['expediente', '3539/2026'],
     ['due_by', '2026-10-20'],
@@ -397,6 +397,12 @@ describe('el formulario de votos de pleno', () => {
 
   const PLENOS = [{ id: 'k4olcs', date: '2026-04-20' }]
   const HOY = '2026-12-23'
+  const SITIO = {
+    plenos: PLENOS,
+    videos: [],
+    actas: [{ plenoId: 'k4olcs', url: DATOS.source_url }],
+    votos: [],
+  }
   const campos = (cambios: Record<string, string> = {}) =>
     leerReplica(
       cuerpo(f, Object.fromEntries(Object.entries(cambios).map(([k, v]) => [rotulo(k), v]))),
@@ -406,7 +412,7 @@ describe('el formulario de votos de pleno', () => {
   it('el voto sale campo a campo, con su procedencia, y su esquema lo admite', () => {
     const voto = votoDelFormulario(
       campos({ department: 'Hacienda', expediente: '4305/2026/GEN', due_by: '2026-10-20' }),
-      { plenos: PLENOS, videos: [] },
+      { ...SITIO },
       HOY,
     )
     const ref = {
@@ -438,38 +444,73 @@ describe('el formulario de votos de pleno', () => {
       dueBySource: TEXTO,
     })
     expect(validateVote(voto)).toEqual(voto)
-    expect(() => votoDelFormulario(campos(), { plenos: [], videos: [] }, HOY)).toThrow(
+    expect(() => votoDelFormulario(campos(), { ...SITIO, plenos: [] }, HOY)).toThrow(
       /no está en plenos.json/,
     )
   })
 
+  const YT = 'abc_def-123'
+  const CANONICA = `https://www.youtube.com/watch?v=${YT}`
+
   it.each([
-    ['https://www.youtube.com/watch?v=abc_1&t=60', { ytId: 'abc_1', plenoDate: '2026-04-20' }],
-    ['https://youtu.be/abc_1?t=60', { ytId: 'abc_1', plenoId: 'k4olcs' }],
-    ['https://www.youtube.com/live/abc_1', { ytId: 'abc_1', plenoId: 'k4olcs' }],
-  ])('el vídeo %s vale si consta como el de esa sesión', (source_url, video) => {
-    const con = (videos: object[]) =>
-      votoDelFormulario(
-        campos({ source_url }),
-        { plenos: PLENOS, videos: videos as (typeof video)[] },
-        HOY,
-      )
-    expect(con([video])).toMatchObject({
-      provenance: { outcome: { kind: 'video' }, breakdown: { kind: 'video', url: source_url } },
-    })
-    expect(() => con([])).toThrow(/no consta como el vídeo de esa sesión/)
-    expect(() => con([{ ytId: 'abc_1', plenoDate: '2026-04-21', plenoId: 'otro' }])).toThrow(
-      /no consta como el vídeo de esa sesión/,
-    )
+    `https://www.youtube.com/watch?v=${YT}&t=60`,
+    `https://youtube.com/live/${YT}?feature=share`,
+    `https://youtu.be/${YT}?t=60`,
+  ])('el vídeo %s vale si consta como el de esa sesión, y se publica en su forma canónica', (u) => {
+    const con = (...videos: VideoDeSesion[]) =>
+      votoDelFormulario(campos({ source_url: u }), { ...SITIO, videos }, HOY)
+    for (const suyo of [
+      { ytId: YT, plenoDate: '2026-04-20' },
+      { ytId: YT, plenoId: 'k4olcs' },
+    ])
+      expect(con(suyo)).toMatchObject({
+        sourceUrl: CANONICA,
+        provenance: {
+          outcome: { kind: 'video', url: CANONICA },
+          breakdown: { kind: 'video', url: CANONICA },
+        },
+      })
+    for (const ajeno of [[], [{ ytId: YT, plenoDate: '2026-04-21', plenoId: 'otro' }]])
+      expect(() => con(...ajeno)).toThrow(/no consta como el vídeo de esa sesión/)
+  })
+
+  it.each([
+    `https://www.youtube.com/watch?v=${YT}&v=zzzzzzzzzzz`,
+    `https://www.youtube.com/embed/${YT}?v=zzzzzzzzzzz`,
+    `https://www.youtube.com/live/${YT}?v=zzzzzzzzzzz`,
+    `https://www.youtube.com/shorts/${YT}`,
+    `https://www.youtube.com/watch/${YT}`,
+    `https://www.youtube.com/watch/?v=${YT}`,
+    `https://www.youtube.com/live/${YT}/x`,
+    `https://youtu.be/${YT}/x`,
+    `https://youtu.be/watch?v=${YT}`,
+    'https://www.youtube.com/watch',
+    `https://www.youtube.com/watch?v=${YT.slice(1)}`,
+    `https://www.youtube.com/watch?v=${YT}x`,
+    `https://youtu.be/${YT.slice(1)}`,
+    `https://youtu.be/${YT}x`,
+    `https://www.youtube.com./watch?v=${YT}`,
+    `https://youtube.com.evil.test/watch?v=${YT}`,
+    `https://evil.youtube.com/watch?v=${YT}`,
+    `https://www.youtube.com:8443/watch?v=${YT}`,
+  ])('no admite el enlace de vídeo %s', (u) => {
+    expect(() => lee('source_url', u)).toThrow(/no es un enlace a una de las fuentes/)
+  })
+
+  it('no rehace un voto ya publicado, aunque sólo cambie el resultado', () => {
+    const con = (...votos: { plenoId: string; itemNumber: number }[]) =>
+      votoDelFormulario(campos(), { ...SITIO, votos }, HOY)
+    expect(() => con({ plenoId: 'k4olcs', itemNumber: 3 })).toThrow(YaPublicada)
+    expect(() =>
+      con({ plenoId: 'k4olcs', itemNumber: 4 }, { plenoId: 'otro', itemNumber: 3 }),
+    ).not.toThrow()
   })
 
   it.each([
     ['2026-04-19', /anterior al pleno/],
     ['2026-12-24', /todavía no ha llegado/],
   ])('no se pudo consultar el %s', (consultado, motivo) => {
-    expect(() =>
-      votoDelFormulario(campos({ consultado }), { plenos: PLENOS, videos: [] }, HOY),
-    ).toThrow(motivo)
+    expect(() => votoDelFormulario(campos({ consultado }), { ...SITIO }, HOY)).toThrow(motivo)
   })
 })
 

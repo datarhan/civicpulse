@@ -14,7 +14,9 @@ import {
   type VoteBloc,
   type VoteByBloc,
   type VoteDirection,
+  type VoteProvenance,
 } from '../../src/scraper/pleno-votes'
+import { porQueNoEsSuActa, type FilaDeActa } from '../../src/scraper/regmeet-documentos'
 import { esDia, esEnlace } from '../../src/scraper/resultado-replica'
 
 /** «PSOE:a_favor:11», una por línea; `null` si alguna no lo es o un grupo se repite. */
@@ -43,11 +45,39 @@ export function votosDelCampo(texto: string): VoteByBloc[] | null {
 
 /** Las fuentes que sostienen un voto entero: el formulario siempre pide los votos por grupo. */
 const FUENTES =
-  'un documento de ribarroja.es, el PDF del acta en la pestaña «Documentos» de la sesión en regmeet.com, o el vídeo de la sesión en YouTube'
+  'el PDF del acta en la pestaña «Documentos» de la sesión en regmeet.com, o el vídeo de la sesión en YouTube (youtube.com/watch?v=…, youtube.com/live/… o youtu.be/…)'
 
-/** La procedencia que sale de la dirección, con la regla de la orden. */
-const procedencia = (url: string, retrievedAt: string) =>
-  procedenciaDeUnDocumento({ url, conDesglose: true, retrievedAt })
+/**
+ * El id del vídeo en una dirección de YouTube, o `null`. Sólo las tres formas que
+ * dicen un id y uno solo: `/watch?v=`, `/live/` y `youtu.be/`.
+ */
+function idDeVideo(url: string): string | null {
+  const { host, pathname, searchParams } = new URL(url)
+  const v = searchParams.getAll('v')
+  let id: string | undefined
+  if (host === 'youtu.be' && v.length === 0) id = pathname.slice(1)
+  else if (host === 'youtube.com' || host === 'www.youtube.com') {
+    if (pathname === '/watch' && v.length === 1) id = v[0]
+    else if (v.length === 0) id = /^\/live\/([^/]+)$/.exec(pathname)?.[1]
+  }
+  return id && /^[\w-]{11}$/.test(id) ? id : null
+}
+
+/** La procedencia que sale de la dirección, con la regla de la orden, o `null`. */
+function procedencia(url: string, retrievedAt: string): VoteProvenance | null {
+  const leida = procedenciaDeUnDocumento({ url, conDesglose: true, retrievedAt })
+  if ('rechazo' in leida) return null
+  if (leida.provenance.outcome.kind !== 'video') return leida.provenance
+  // Se cita la dirección que sale del id, y no la que se escribió.
+  const id = idDeVideo(url)
+  if (!id) return null
+  const canonica = procedenciaDeUnDocumento({
+    url: `https://www.youtube.com/watch?v=${id}`,
+    conDesglose: true,
+    retrievedAt,
+  })
+  return 'provenance' in canonica ? canonica.provenance : null
+}
 
 /** Qué vale en un campo, y cómo se dice lo que tenía que ser. */
 export interface Vale {
@@ -70,7 +100,7 @@ export const VALE = {
     que: `una línea por grupo, sin repetir ninguno, con la forma GRUPO:sentido o GRUPO:sentido:escaños (grupos: ${ALLOWED_BLOCS.join(', ')}; sentidos: ${ALLOWED_DIRECTIONS.join(', ')})`,
   },
   fuente: {
-    es: (v) => esEnlace(v) && 'provenance' in procedencia(v, ''),
+    es: (v) => esEnlace(v) && procedencia(v, '') !== null,
     que: `un enlace a una de las fuentes que se admiten: ${FUENTES}. La página de la sesión en regmeet.com no vale, porque no publica quién votó qué`,
   },
   expediente: {
@@ -87,50 +117,77 @@ export interface VideoDeSesion {
   plenoId?: string
 }
 
-/** El id del vídeo en una dirección de YouTube, o `null`. */
-function idDeVideo(url: string): string | null {
-  const { host, pathname, searchParams } = new URL(url)
-  if (host === 'youtu.be') return pathname.slice(1)
-  return /^\/live\/([^/]+)$/.exec(pathname)?.[1] ?? searchParams.get('v')
+/** Lo que ya hay en el sitio y con lo que se coteja el formulario. */
+export interface Sitio {
+  plenos: readonly { id: string; date: string }[]
+  videos: readonly VideoDeSesion[]
+  actas: readonly FilaDeActa[]
+  votos: readonly { plenoId: string; itemNumber: number }[]
+}
+
+/** El formulario no vale por algo que se le puede decir a quien lo envió, tal cual. */
+export class FormularioRechazado extends Error {}
+/** Esa votación ya está publicada: el formulario añade, no corrige. */
+export class YaPublicada extends Error {}
+/** Con qué salen las órdenes en cada caso; el workflow comenta según cuál. */
+export const SALIDA_YA_PUBLICADA = 4
+export const SALIDA_FORMULARIO_RECHAZADO = 5
+
+export const yaPublicada = (votos: Sitio['votos'], plenoId: string, punto: string): boolean =>
+  votos.some((v) => v.plenoId === plenoId && v.itemNumber === Number(punto))
+
+/** Por qué ese documento no es de ese pleno, o `null`. */
+function deOtraSesion(
+  { kind, url }: VoteProvenance['outcome'],
+  pleno: Sitio['plenos'][number],
+  sitio: Sitio,
+): string | null {
+  if (kind === 'video') {
+    const id = idDeVideo(url)
+    return sitio.videos.some(
+      (v) => v.ytId === id && (v.plenoId === pleno.id || v.plenoDate === pleno.date),
+    )
+      ? null
+      : 'ese vídeo no consta como el vídeo de esa sesión en nuestras listas'
+  }
+  const no = porQueNoEsSuActa(url, pleno, sitio.actas)
+  if (no === null) return null
+  return no.por === 'sin-fila'
+    ? 'el acta de esa sesión todavía no está en nuestra lista, así que no se puede comprobar que ese documento lo sea'
+    : 'ese documento no es el acta de esa sesión'
 }
 
 /**
  * El voto que se le pasa a la orden. El formulario pide UN documento, así que ese
  * se cita para el resultado y para el desglose, sin cotejar y con el día en que
- * dice haberlo consultado quien lo rellena.
+ * dice haberlo consultado quien lo rellena. La dirección no basta: el documento
+ * tiene que constar como el acta o el vídeo de ESE pleno.
  *
- * La dirección de un vídeo no dice quién lo publica: sólo vale el que consta en
- * `pleno-videos.json` (el canal del Ayuntamiento) o en `pleno-videos-regmeet.json`
- * (el que incrusta la sesión) como el de ese pleno.
+ * Sólo vale para una votación nueva. Rehacer una publicada cambiaría lo que se
+ * dice de cómo votó un grupo sin pasar por las correcciones ni dejar constancia.
  */
 export function votoDelFormulario(
   campos: Record<string, string>,
-  sitio: {
-    plenos: readonly { id: string; date: string }[]
-    videos: readonly VideoDeSesion[]
-  },
+  sitio: Sitio,
   hoy: string,
 ): Record<string, unknown> {
+  if (yaPublicada(sitio.votos, campos.pleno_id, campos.item))
+    throw new YaPublicada(`${campos.pleno_id}, punto ${campos.item}: ya está publicada`)
   const pleno = sitio.plenos.find((p) => p.id === campos.pleno_id)
-  if (!pleno) throw new Error(`el pleno «${campos.pleno_id}» no está en plenos.json`)
+  if (!pleno) throw new FormularioRechazado(`el pleno «${campos.pleno_id}» no está en plenos.json`)
   const votes = votosDelCampo(campos.votes)
-  if (!votes) throw new Error('los votos por grupo no se entienden')
+  if (!votes) throw new FormularioRechazado('los votos por grupo no se entienden')
   if (campos.consultado < pleno.date)
-    throw new Error(`la fecha de consulta es anterior al pleno, que fue el ${pleno.date}`)
-  if (campos.consultado > hoy) throw new Error('la fecha de consulta todavía no ha llegado')
-  const leida = procedencia(campos.source_url, campos.consultado)
-  if ('rechazo' in leida) throw new Error(`la fuente no es ninguna de las admitidas: ${FUENTES}`)
-  const { provenance } = leida
-  if (provenance.outcome.kind === 'video') {
-    const id = idDeVideo(campos.source_url)
-    const suyo = sitio.videos.some(
-      (v) => v.ytId && v.ytId === id && (v.plenoId === pleno.id || v.plenoDate === pleno.date),
+    throw new FormularioRechazado(
+      `la fecha de consulta es anterior al pleno, que fue el ${pleno.date}`,
     )
-    if (!suyo)
-      throw new Error(
-        'el enlace no consta como el vídeo de esa sesión en pleno-videos.json ni en pleno-videos-regmeet.json',
-      )
-  }
+  if (campos.consultado > hoy)
+    throw new FormularioRechazado('la fecha de consulta todavía no ha llegado')
+  const provenance = procedencia(campos.source_url, campos.consultado)
+  if (!provenance)
+    throw new FormularioRechazado(`la fuente no es ninguna de las admitidas: ${FUENTES}`)
+  const ajeno = deOtraSesion(provenance.outcome, pleno, sitio)
+  if (ajeno) throw new FormularioRechazado(ajeno)
   return {
     id: `${pleno.id}-${campos.item.padStart(2, '0')}`,
     plenoId: pleno.id,

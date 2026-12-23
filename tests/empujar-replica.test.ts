@@ -119,24 +119,51 @@ describe('empujar-replica.sh', () => {
   })
 
   // `npm run pleno-vote` no mira la veda, y el empujón no añade una regla que no hay.
-  it('con «voto», la veda de main no lo para, y si choca habla del formulario', () => {
+  const VOTOS = 'public/data/pleno-votes.json'
+  const conVotos = (...items: object[]) => {
     const m = monta()
+    m.comitea('otro', VOTOS, JSON.stringify({ items }))
+    return m
+  }
+  const DEL_VOTO = { PLENO_ID: 'k4olcs', ITEM: '6' }
+
+  it('con «voto», la veda de main no lo para, y si choca habla del formulario', () => {
+    const m = conVotos({ plenoId: 'k4olcs', itemNumber: 7 }, { plenoId: 'otro', itemNumber: 6 })
     m.comitea('otro', PROMESAS, JSON.stringify({ frozenUntil: '2999-06-06' }))
     m.git('otro', 'push', '-q', 'origin', 'main')
-    const r = m.empuja({}, 'voto')
+    const r = m.empuja(DEL_VOTO, 'voto')
     expect(r.codigo, r.salida).toBe(0)
     expect(m.publicado('replicas.json')).toBe('la réplica')
     expect(r.comentarios).toBe('')
 
-    const n = monta()
+    const n = conVotos()
     n.comitea('otro', 'replicas.json', 'otra cosa\n')
     n.git('otro', 'push', '-q', 'origin', 'main')
-    const choca = n.empuja({}, 'voto')
+    const choca = n.empuja(DEL_VOTO, 'voto')
     expect(choca.codigo).toBe(1)
     expect(choca.comentarios).toContain('No se ha publicado: otro cambio')
     expect(choca.comentarios).toContain('leerlo otra vez entero')
     expect(choca.comentarios).not.toContain('réplica')
     expect(n.empuja({}, 'otra').codigo).toBe(2)
+  })
+
+  it.each([
+    [
+      'ya tiene ese voto',
+      JSON.stringify({ items: [{ plenoId: 'k4olcs', itemNumber: 6 }] }),
+      /ya está publicada.*#rectificacion/,
+    ],
+    ['no se puede leer', '{', /no se ha podido comprobar si esa votación ya está publicada/],
+  ])('con «voto», si main %s, no empuja aunque no choque', (_que, votos, motivo) => {
+    const m = monta()
+    m.comitea('otro', VOTOS, votos)
+    m.git('otro', 'push', '-q', 'origin', 'main')
+    const antes = m.git('remoto.git', 'rev-parse', 'main')
+    const r = m.empuja(DEL_VOTO, 'voto')
+    expect(r.codigo, r.salida).toBe(1)
+    expect(m.git('remoto.git', 'rev-parse', 'main')).toBe(antes)
+    expect(r.comentarios).toMatch(motivo)
+    expect(r.comentarios.match(/No se ha publicado/g)).toHaveLength(1)
   })
 
   it('empuja la rama que tiene puesta, y no la del evento', () => {

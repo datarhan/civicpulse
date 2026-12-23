@@ -13,6 +13,9 @@ body:
         aprueba, no al enviar este formulario. No aceptamos interpretaciones,
         sólo la cita literal del acta.
 
+        Sólo sirve para votaciones que aún no están publicadas. Para corregir una
+        publicada, mira https://www.civicpulse.es/aviso-legal#rectificacion.
+
         Escribe en texto corriente: sin formato, sin HTML y con los enlaces tal
         cual (https://…). En los campos que piden un número, una fecha o una
         lista de votos, sólo eso. Lo que no se pueda leer así no se publica, y te
@@ -84,10 +87,16 @@ body:
       label: 'URL del acta oficial'
       description: |
         Enlace al documento donde constan el resultado y los votos por grupo: se
-        citará para las dos cosas. Se admiten un documento de ribarroja.es, el
-        PDF del acta en la pestaña «Documentos» de la sesión en regmeet.com o, si
-        el acta no está publicada, el vídeo de esa sesión en YouTube. La página
-        de la sesión en regmeet.com no vale: no publica quién votó qué.
+        citará para las dos cosas. Se admiten el PDF del acta en la pestaña
+        «Documentos» de la sesión en regmeet.com o, si el acta no está
+        publicada, el vídeo de la sesión en YouTube, con un enlace de la forma
+        youtube.com/watch?v=…, youtube.com/live/… o youtu.be/…
+
+        Tiene que ser el acta o el vídeo de ESE pleno: lo comparamos con
+        nuestras listas de actas y de vídeos, y si no coincide o todavía no lo
+        tenemos, no se publica. Un documento de ribarroja.es sólo vale si es el
+        acta que consta en esa lista. La página de la sesión en regmeet.com no
+        vale: no publica quién votó qué.
     validations:
       required: true
 

@@ -268,10 +268,12 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       const negativas = [...texto.matchAll(/--body "([^"]*)"/g)]
         .map((m) => m[1])
         .filter((c) => !c.startsWith(':white_check_mark:'))
-      // El rechazo y la veda.
-      expect(negativas, fichero).toHaveLength(fichero === SIN_VEDA ? 1 : 2)
+      // El rechazo y la veda; en los votos, el de la orden, el del formulario y «ya está publicada».
+      expect(negativas, fichero).toHaveLength(fichero === SIN_VEDA ? 3 : 2)
       for (const c of negativas) {
         expect(c, fichero).toContain('No se ha publicado')
+        // Ésa no se vuelve a aprobar: se corrige por otra vía.
+        if (fichero === SIN_VEDA && c.includes('/aviso-legal#rectificacion')) continue
         expect(c, fichero).toMatch(/leer otra vez (la réplica entera|el formulario entero)/)
       }
     }

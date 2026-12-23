@@ -122,8 +122,17 @@ jobs:
           CODIGO=0
           { npm run --silent voto:formulario > "$VOTO" && npm run --silent pleno-vote -- --file "$VOTO"; } || CODIGO=$?
           echo "::${MARCA}::"
-          if [ "$CODIGO" -ne 0 ]; then
-            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó el voto, y el motivo está en el registro de esta ejecución. Comprueba que el ID del pleno esté en \`public/data/plenos.json\`, que el título y la cita del plazo tengan ≥20 caracteres, que un plazo lleve su cita, que la fecha de consulta no sea futura ni anterior al pleno, que el vídeo sea el de esa sesión y que ese punto no esté ya publicado con otro desglose. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
+          # 4 y 5: SALIDA_YA_PUBLICADA y SALIDA_FORMULARIO_RECHAZADO, de
+          # `scripts/lib/voto-formulario.ts`. Con 5, "$VOTO" trae el motivo.
+          if [ "$CODIGO" -eq 4 ]; then
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: esa votación ya está publicada, y este formulario sólo añade votaciones nuevas. Si lo publicado tiene un error, la corrección se pide en https://www.civicpulse.es/aviso-legal#rectificacion y la hace quien mantiene el sitio."
+            exit 1
+          elif [ "$CODIGO" -eq 5 ]; then
+            MOTIVO="$(cat "$VOTO")"
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: ${MOTIVO}. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
+            exit 1
+          elif [ "$CODIGO" -ne 0 ]; then
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó el voto, y el motivo está en el registro de esta ejecución. Comprueba que el título y la cita del plazo tengan ≥20 caracteres y que un plazo lleve su cita. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
             exit 1
           fi
 
@@ -131,6 +140,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          PLENO_ID: ${{ steps.parse.outputs.pleno_id }}
+          ITEM: ${{ steps.parse.outputs.item }}
         run: |
           set -euo pipefail
           if git diff --quiet public/data/pleno-votes.json; then
