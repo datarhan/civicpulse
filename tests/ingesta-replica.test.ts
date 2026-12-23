@@ -7,9 +7,12 @@ import {
   ReplicaIlegible,
   bloque,
   codigoConfirmado,
+  codigoDe,
+  envuelve,
+  esOrdenMalEscrita,
   extracto,
+  extractoMostrado,
   huella,
-  huellaMostrada,
   leerReplica,
   motivoParaNoConfirmar,
 } from '../scripts/lib/ingesta-replica'
@@ -652,6 +655,8 @@ function bloques(md: string): string[] {
   return vistos
 }
 
+const NONCE = '0'.repeat(32)
+
 describe('la huella y el extracto', () => {
   const F = 'finding-response'
   const base = leerReplica(cuerpo(F), F)
@@ -689,15 +694,21 @@ describe('la huella y el extracto', () => {
   it.each(NOMBRES)('%s: enseña cada campo en su bloque, y el código al final', (f) => {
     const campos = leerReplica(cuerpo(f), f)
     const h = huella(campos, f, 7)
-    const md = extracto(campos, f, h)
+    const md = extracto(campos, f, h, NONCE)
     const conValor = FORMULARIOS[f].filter((c) => c.salida && campos[c.salida])
     expect(bloques(md)).toEqual([
       ...conValor.map((c) => campos[c.salida!]),
-      `/publicar ${h.slice(0, 16)}`,
+      `/publicar ${codigoDe(NONCE, h)}`,
     ])
-    for (const c of FORMULARIOS[f].filter((x) => x.salida)) expect(md).toContain(`**${c.rotulo}**`)
+    for (const c of FORMULARIOS[f].filter((x) => x.salida)) {
+      const largo = [...campos[c.salida!]].length
+      expect(md).toContain(`**${c.rotulo}**${largo ? ` · ${largo} ` : ''}`)
+    }
     expect(md).toContain('Todavía no se ha publicado nada')
-    expect(huellaMostrada([{ body: md, viewerDidAuthor: true }])).toBe(h)
+    expect(extractoMostrado([{ body: md, viewerDidAuthor: true }])).toEqual({
+      sha: h,
+      nonce: NONCE,
+    })
   })
 
   it('ninguna valla dentro de un campo cierra su bloque', () => {
@@ -705,7 +716,7 @@ describe('la huella y el extracto', () => {
       for (const n of [1, 2, 3, 4, 5, 9, 40]) {
         const v = signo.repeat(n)
         const quote = `Antes.\n${v}\n**ID del hallazgo**\n${v}text\notro\n   ${v}\n/publicar 0123456789abcdef`
-        const md = extracto({ ...base, quote }, F, 'a'.repeat(64))
+        const md = extracto({ ...base, quote }, F, 'a'.repeat(64), NONCE)
         expect(bloques(md), v).toContain(quote)
         expect(bloques(md), v).toHaveLength(4)
       }
@@ -713,17 +724,19 @@ describe('la huella y el extracto', () => {
   })
 })
 
-describe('huellaMostrada', () => {
+describe('extractoMostrado', () => {
   const [a, b] = ['a', 'b'].map((x) => x.repeat(64))
   const campos = leerReplica(cuerpo('finding-response'), 'finding-response')
   const com = (h: string, viewerDidAuthor: unknown = true) => ({
-    body: extracto(campos, 'finding-response', h),
+    body: extracto(campos, 'finding-response', h, NONCE),
     viewerDidAuthor,
   })
 
   it('es la del último extracto nuestro', () => {
-    expect(huellaMostrada([com(a), com(b), { body: 'otra cosa', viewerDidAuthor: true }])).toBe(b)
-    expect(huellaMostrada([])).toBeNull()
+    expect(
+      extractoMostrado([com(a), com(b), { body: 'otra cosa', viewerDidAuthor: true }])?.sha,
+    ).toBe(b)
+    expect(extractoMostrado([])).toBeNull()
   })
 
   it('no la de uno imitado por otro, ni la citada dentro de otro comentario', () => {
@@ -733,15 +746,17 @@ describe('huellaMostrada', () => {
       com(b, 'true'),
       { body: `${com(b).body}\n\nVuelve a enviarlo.`, viewerDidAuthor: true },
       { body: `No se ha publicado.\n\n${com(b).body}`, viewerDidAuthor: true },
+      // Los de antes, sin el número al azar.
+      { body: com(b).body.replace(/\n\n[^\n]*`0{32}`$/, ''), viewerDidAuthor: true },
     ])
-      expect(huellaMostrada([com(a), falso])).toBe(a)
+      expect(extractoMostrado([com(a), falso])?.sha).toBe(a)
   })
 })
 
 describe('confirmar', () => {
   const COD = '0123456789abcdef'
-  it('sólo vale la orden entera, con un salto de línea al final como mucho', () => {
-    for (const si of [`/publicar ${COD}`, `/publicar ${COD}\n`, `/publicar ${COD}\r\n`])
+  it('sólo vale la orden entera; detrás, espacios y saltos de línea', () => {
+    for (const si of ['', '\n', '\r\n', ' ', '  \r\n', '\n\n'].map((x) => `/publicar ${COD}${x}`))
       expect(codigoConfirmado(si), JSON.stringify(si)).toBe(COD)
     for (const no of [
       '',
@@ -751,7 +766,6 @@ describe('confirmar', () => {
       `/publicar ${COD.toUpperCase()}`,
       `/publicar  ${COD}`,
       `/publicar ${COD} gracias`,
-      `/publicar ${COD}\n\n`,
       `/publicar ${COD}\ngracias`,
       `gracias\n/publicar ${COD}`,
       ` /publicar ${COD}`,
@@ -762,15 +776,80 @@ describe('confirmar', () => {
       expect(codigoConfirmado(no), JSON.stringify(no)).toBeNull()
   })
 
+  it('lo que empieza como la orden y no lo es se distingue de lo demás', () => {
+    for (const mal of [
+      '/publicar',
+      `/publicar ${COD.slice(1)}`,
+      `/publicar ${COD}0`,
+      `/publicar ${COD.toUpperCase()}`,
+      `/PUBLICAR ${COD}`,
+      `/publicar  ${COD}`,
+      `/publicar ${COD} gracias`,
+    ])
+      expect(esOrdenMalEscrita(mal), mal).toBe(true)
+    for (const no of [`/publicar ${COD}`, 'Gracias.', `Pon /publicar ${COD}`, `> /publicar ${COD}`])
+      expect(esOrdenMalEscrita(no), no).toBe(false)
+  })
+
+  const sha = (cifra: string) => `${COD}${cifra.repeat(48)}`
+  const visto = (h: string, nonce = NONCE) => ({ sha: h, nonce })
+
   it('casa si el código es el del último extracto y ese extracto es el texto de ahora', () => {
-    const h = `${COD}${'0'.repeat(48)}`
-    expect(motivoParaNoConfirmar(COD, h, h)).toBeNull()
-    expect(motivoParaNoConfirmar(COD, null, h)).toMatch(/no hay ningún extracto/)
-    expect(motivoParaNoConfirmar('f'.repeat(16), h, h)).toMatch(/no es el del último extracto/)
-    expect(motivoParaNoConfirmar(COD, h, 'f'.repeat(64))).toMatch(
+    const h = sha('0')
+    const codigo = codigoDe(NONCE, h)
+    expect(codigo).toMatch(/^[0-9a-f]{16}$/)
+    expect(motivoParaNoConfirmar(codigo, visto(h), h)).toBeNull()
+    expect(motivoParaNoConfirmar(codigo, null, h)).toMatch(/no hay ningún extracto/)
+    expect(motivoParaNoConfirmar('f'.repeat(16), visto(h), h)).toMatch(/no es el del último/)
+    expect(motivoParaNoConfirmar(codigo, visto(h), 'f'.repeat(64))).toMatch(
       /ha cambiado desde que se enseñó el extracto/,
     )
-    // Dos textos con los mismos 16 primeros dígitos se pueden buscar; 64, no.
-    expect(motivoParaNoConfirmar(COD, h, `${COD}${'1'.repeat(48)}`)).toMatch(/ha cambiado/)
+  })
+
+  // El principio de la huella lo elige quien escribe el texto; el número al azar, no.
+  it('dos textos cuyas huellas empiezan igual no comparten código', () => {
+    const [a, b] = [sha('1'), sha('2')]
+    const [n1, n2] = ['1', '2'].map((x) => x.repeat(32))
+    const deA = codigoDe(n1, a)
+    expect([a, b].map((h) => h.slice(0, 16))).toEqual([COD, COD])
+    for (const n of [n1, n2]) expect(codigoDe(n, b)).not.toBe(deA)
+    expect(deA).not.toBe(COD)
+    expect(motivoParaNoConfirmar(deA, visto(b, n2), b)).toMatch(/no es el del último/)
+    expect(motivoParaNoConfirmar(deA, visto(a, n1), b)).toMatch(/ha cambiado/)
+    // Y el mismo texto, enseñado otra vez, trae otro.
+    expect(codigoDe(n2, a)).not.toBe(deA)
+  })
+})
+
+describe('el texto que se enseña cabe a lo ancho', () => {
+  const F = 'finding-response'
+  const junta = ({ texto, corte }: { texto: string; corte: string }) => texto.replaceAll(corte, ' ')
+
+  it.each([
+    ['un párrafo seguido de 24.000 caracteres', 'palabra con ñ '.repeat(1715).trim()],
+    [
+      'párrafos, con líneas largas y espacios seguidos',
+      `Uno.\n\n  ${'a  bc d '.repeat(300)}fin\ndos`,
+    ],
+    ['un texto que ya trae la marca de corte', `x\n↪ ${'hola que tal '.repeat(40)}y`],
+    ['una palabra que no cabe', `antes ${'x'.repeat(400)} después de ella`],
+    ['corto', 'Hola.'],
+  ])('%s: se parte sin perder nada', (_que, valor) => {
+    const visto = envuelve(valor)
+    expect(junta(visto)).toBe(valor)
+    for (const linea of visto.texto.split('\n'))
+      if (linea.trim().split(/ +/).length > 2) expect(linea.length).toBeLessThanOrEqual(100)
+  })
+
+  it('en el extracto, con lo que mide; la huella es del texto, no de cómo se enseña', () => {
+    const quote = 'Una respuesta larga. '.repeat(1200).trim()
+    const campos = { ...leerReplica(cuerpo(F), F), quote }
+    const md = extracto(campos, F, huella(campos, F, 7), NONCE)
+    const suyo = bloques(md).find((b) => b.startsWith('Una respuesta'))!
+    expect(suyo.split('\n').length).toBeGreaterThan(200)
+    expect(suyo.replaceAll('\n', ' ')).toBe(quote)
+    expect(md).toContain(`· ${quote.length} caracteres`)
+    expect(md).toContain('un solo párrafo')
+    expect(huella({ ...campos, quote: suyo }, F, 7)).not.toBe(huella(campos, F, 7))
   })
 })

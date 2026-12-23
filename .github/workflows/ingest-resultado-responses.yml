@@ -52,7 +52,7 @@ jobs:
       (((github.event_name == 'issues' && github.event.label.name == 'publicar') ||
         (github.event_name == 'issue_comment' &&
           !github.event.issue.pull_request &&
-          startsWith(github.event.comment.body, '/publicar ') &&
+          startsWith(github.event.comment.body, '/publicar') &&
           contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
           contains(github.event.issue.labels.*.name, 'publicar'))) &&
         contains(github.event.issue.labels.*.name, 'derecho-replica') &&
@@ -166,6 +166,7 @@ jobs:
 
       - name: Commit + push if diff
         if: steps.parse.outputs.paso == 'publicar'
+        id: empuja
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
@@ -177,6 +178,7 @@ jobs:
           git add public/data/resultados-replicas.json
           if git diff --cached --quiet -- public/data/resultados-replicas.json; then
             echo "No diff to commit."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "civicpulse-bot"
@@ -192,6 +194,12 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           SERVICIO_ID: ${{ steps.parse.outputs.servicio_id }}
           RESULTADO_ID: ${{ steps.parse.outputs.resultado_id }}
+          CAMBIO: ${{ steps.empuja.outputs.cambio }}
         run: |
+          if [ "${CAMBIO:-}" = no ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Ya estaba publicada: no se ha cambiado nada."
+            gh issue close "$ISSUE_NUMBER" --reason completed
+            exit 0
+          fi
           gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Réplica publicada bajo el resultado \`${RESULTADO_ID}\`. Visible en https://www.civicpulse.es/eficiencia/${SERVICIO_ID}"
           gh issue close "$ISSUE_NUMBER" --reason completed

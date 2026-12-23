@@ -156,6 +156,16 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
   ],
 }
 
+/** Las etiquetas que pone cada plantilla y que enrutan su ingesta: las del `if` de su trabajo. */
+export const ETIQUETAS: Record<string, readonly string[]> = {
+  'finding-response': ['derecho-replica', 'hallazgo'],
+  'journalist-report-response': ['derecho-replica', 'periodista'],
+  'eficiencia-finding-response': ['derecho-replica', 'eficiencia'],
+  'resultado-response': ['derecho-replica', 'resultado'],
+  'queja-response': ['queja-response'],
+  'pleno-vote': ['pleno-vote'],
+}
+
 const PLAZO =
   'este formulario ya no recoge plazos: un plazo sólo entra cuando quien mantiene el sitio publica la votación a mano, con su cláusula copiada del acta'
 /** Rótulos que tuvo una plantilla y ya no: por qué, si llega uno en un issue de entonces. */
@@ -411,8 +421,12 @@ export function leerReplica(cuerpo: string, plantilla: string): Record<string, s
  * Hasta el 23-12-2026 la etiqueta «publicar» publicaba sin que quien la ponía
  * hubiera visto lo que se iba a escribir, y lo sostenían una lista de sintaxis
  * prohibida y las fechas de edición del issue. Ahora la etiqueta sólo enseña el
- * extracto; publica quien confirma su huella. Con eso sobran las fechas: da igual
+ * extracto; publica quien confirma su código. Con eso sobran las fechas: da igual
  * cuándo se editó el issue si lo que se escribe es, letra a letra, lo enseñado.
+ *
+ * El código sale de la huella y de un número al azar que se sortea cada vez que se
+ * enseña. Los primeros dígitos de la huella solos los elige quien escribe el texto:
+ * probando, da con dos que empiecen igual, y quien aprueba vería el mismo código.
  */
 
 /** Un bloque de código que ninguna línea del contenido puede cerrar. */
@@ -437,16 +451,72 @@ export function huella(campos: Record<string, string>, plantilla: string, issue:
     .digest('hex')
 }
 
-/** Los dígitos de la huella que se copian al confirmar. */
-const LARGO_CODIGO = 16
 const INICIO = '**Todavía no se ha publicado nada.**'
-const FINAL = /\nSHA-256 de este extracto: `([0-9a-f]{64})`\s*$/
+const FINAL =
+  /\nSHA-256 de este extracto: `([0-9a-f]{64})`\n\nNúmero al azar de este extracto: `([0-9a-f]{32})`\s*$/
+
+/** Lo más largo que admite GitHub en un comentario. */
+export const MAX_COMENTARIO = 65_536
+
+/** Lo que se copia al confirmar: 16 cifras de la huella entera con su número al azar. */
+export const codigoDe = (nonce: string, sha: string) =>
+  createHash('sha256').update(`${nonce}${sha}`).digest('hex').slice(0, 16)
+
+/** Los caracteres que se ven a lo ancho sin desplazar el bloque. */
+const ANCHO = 90
+
+/**
+ * El texto con las líneas largas partidas por un espacio, para leerlo sin desplazarse.
+ * No se pierde nada: cada `corte` está donde había un espacio. En un texto de varias
+ * líneas lleva una marca, para que no se confunda con los saltos que se publican.
+ */
+export function envuelve(valor: string): { texto: string; corte: string } {
+  let marca = '↪'
+  while (valor.includes(marca)) marca += '↪'
+  const corte = valor.includes('\n') ? `\n${marca} ` : '\n'
+  const parte = (linea: string) => {
+    const trozos: string[] = []
+    let resto = linea
+    while (resto.length > ANCHO) {
+      let i = resto.lastIndexOf(' ', ANCHO)
+      // Nada delante, o sólo la sangría: se corta detrás de la palabra, aunque no quepa.
+      if (i < 0 || !resto.slice(0, i).trim()) i = resto.indexOf(' ', ANCHO)
+      if (i < 0) break
+      trozos.push(resto.slice(0, i))
+      resto = resto.slice(i + 1)
+    }
+    return [...trozos, resto].join(corte)
+  }
+  return { texto: valor.split('\n').map(parte).join('\n'), corte }
+}
+
+/** Un campo del extracto: cuánto mide, y su texto en un bloque propio. */
+function campoMostrado(rotulo: string, valor: string): string {
+  if (!valor) return `**${rotulo}**\n\n_(en blanco)_`
+  const { texto, corte } = envuelve(valor)
+  const largo = [...valor].length
+  const notas = [`${largo} ${largo === 1 ? 'carácter' : 'caracteres'}`]
+  if (texto !== valor)
+    notas.push(
+      corte === '\n'
+        ? 'es un solo párrafo: los cortes de línea son sólo para leerlo aquí'
+        : `una línea que empieza por «${corte.trim()}» sigue a la de encima`,
+    )
+  if (texto.split('\n').some((l) => l.length > ANCHO + corte.length))
+    notas.push('hay una línea que no cabe: hay que desplazarla hasta el final')
+  return `**${rotulo}** · ${notas.join(' · ')}\n\n${bloque(texto)}`
+}
 
 /** El comentario que enseña, campo a campo, lo que se publicaría, y cómo se confirma. */
-export function extracto(campos: Record<string, string>, plantilla: string, sha: string): string {
+export function extracto(
+  campos: Record<string, string>,
+  plantilla: string,
+  sha: string,
+  nonce: string,
+): string {
   // Un bloque por campo: en uno para todos, un texto podría imitar el rótulo del siguiente.
   const partes = FORMULARIOS[plantilla].flatMap(({ rotulo, salida }) =>
-    salida ? [`**${rotulo}**\n\n${campos[salida] ? bloque(campos[salida]) : '_(en blanco)_'}`] : [],
+    salida ? [campoMostrado(rotulo, campos[salida])] : [],
   )
   // Las demás réplicas llevan la fecha que les pone la orden al escribirlas.
   const fecha =
@@ -458,48 +528,58 @@ export function extracto(campos: Record<string, string>, plantilla: string, sha:
     ...partes,
     ...fecha,
     'Para publicarlo, quien mantiene el sitio escribe en este issue un comentario con esta línea y nada más:',
-    bloque(`/publicar ${sha.slice(0, LARGO_CODIGO)}`),
-    'El código sólo vale para este texto y mientras el issue lleve la etiqueta «publicar». Si cambia algo de lo que se publica, hay que quitar la etiqueta y volver a ponerla para ver otro extracto.',
+    bloque(`/publicar ${codigoDe(nonce, sha)}`),
+    'El código sólo vale para este extracto y mientras el issue lleve la etiqueta «publicar». Si cambia algo de lo que se publica, hay que quitar la etiqueta y volver a ponerla para ver otro extracto, con otro código.',
     `SHA-256 de este extracto: \`${sha}\``,
+    `Número al azar de este extracto: \`${nonce}\``,
   ].join('\n\n')
 }
 
+export interface Mostrado {
+  sha: string
+  nonce: string
+}
+
 /**
- * La huella del último extracto que enseñó el workflow, o `null`. Sólo cuentan sus
- * comentarios, y enteros: quien abrió el issue podría imitar uno, o hacer que se
- * lo citemos al rechazarle una línea.
+ * El último extracto que enseñó el workflow, o `null`. Sólo cuentan sus comentarios,
+ * y enteros: quien abrió el issue podría imitar uno, o hacer que se lo citemos al
+ * rechazarle una línea.
  */
-export function huellaMostrada(
+export function extractoMostrado(
   comentarios: readonly { body: string; viewerDidAuthor: unknown }[],
-): string | null {
-  const nuestras = comentarios.flatMap(({ body, viewerDidAuthor }) => {
+): Mostrado | null {
+  const nuestros = comentarios.flatMap(({ body, viewerDidAuthor }) => {
     const m = viewerDidAuthor === true && body.startsWith(INICIO) && body.match(FINAL)
-    return m ? [m[1]] : []
+    return m ? [{ sha: m[1], nonce: m[2] }] : []
   })
-  return nuestras.at(-1) ?? null
+  return nuestros.at(-1) ?? null
 }
 
 /** El código de un comentario que es la orden y nada más; si no lo es, `null`. */
 export function codigoConfirmado(comentario: string): string | null {
-  // Sin la opción `m`, `$` es el final del texto. El salto lo añade quien pega el bloque.
-  return comentario.match(/^\/publicar ([0-9a-f]{16})(?:\r?\n)?$/)?.[1] ?? null
+  // Lo que sobra detrás no se ve y no dice nada: lo deja quien pega el bloque.
+  return comentario.trimEnd().match(/^\/publicar ([0-9a-f]{16})$/)?.[1] ?? null
 }
+
+/** ¿Empieza como la orden, sin serlo? Quien puede publicar tiene que saber por qué no pasa nada. */
+export const esOrdenMalEscrita = (comentario: string) =>
+  /^\/publicar/i.test(comentario) && codigoConfirmado(comentario) === null
 
 /**
  * Por qué un código no autoriza a publicar lo que dice ahora el issue, o `null`.
  *
- * El código sólo dice qué extracto se aprueba. Lo que se compara con el texto de
- * ahora es la huella entera de ese extracto: quien escribe el issue elige los dos
- * textos, y dar con dos que empiecen por los mismos 16 dígitos está a su alcance.
+ * El código dice qué extracto se aprueba; lo que se compara con el texto de ahora es
+ * la huella entera de ese extracto.
  */
 export function motivoParaNoConfirmar(
   codigo: string,
-  mostrada: string | null,
+  mostrado: Mostrado | null,
   actual: string,
 ): string | null {
-  if (mostrada === null) return 'en este issue no hay ningún extracto que confirmar'
-  if (mostrada.slice(0, LARGO_CODIGO) !== codigo)
+  if (mostrado === null) return 'en este issue no hay ningún extracto que confirmar'
+  if (codigoDe(mostrado.nonce, mostrado.sha) !== codigo)
     return 'ese código no es el del último extracto que se enseñó en este issue'
-  if (mostrada !== actual) return 'lo que se publicaría ha cambiado desde que se enseñó el extracto'
+  if (mostrado.sha !== actual)
+    return 'lo que se publicaría ha cambiado desde que se enseñó el extracto'
   return null
 }

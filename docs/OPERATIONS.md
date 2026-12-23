@@ -185,7 +185,8 @@ edit, so anyone with a GitHub account could publish a text under a group's name.
    email), then add the label `publicar`, which no template applies. The
    workflow publishes nothing. It reads the issue as it is now, tries the
    curator CLI on a throwaway checkout, and posts one comment: every field that
-   would be written, each in its own code block, and a code.
+   would be written, each in its own code block with its length, and a code. Long
+   lines are wrapped for reading only, and the comment says where.
 2. Read that comment in full (not the issue, which GitHub may render
    differently) and reply with the line it gives and nothing else:
    `/publicar <16 hex digits>`. The workflow publishes, commits and closes the
@@ -194,23 +195,31 @@ edit, so anyone with a GitHub account could publish a text under a group's name.
 By hand it is the same: run the workflow with `issue_number`, then again with
 the code in `confirmacion`. The label has to be on the issue both times.
 
-**What was confirmed is what publishes.** The code is the start of a SHA-256
-over the form, the issue number and every field that gets written
-(`scripts/lib/ingesta-replica.ts`). The second run re-reads the issue and
-publishes only if the code is that of the last extract the workflow itself
-posted **and** the whole hash of that extract matches the text as it is now. An
-edit that changes one published character voids it; one that changes nothing
-published does not. The hash goes into the commit message (`Extracto-SHA256:`),
-which is how a repeated confirmation is told «Ya está publicada». The date of a
-reply that carries none is the day it is confirmed, and the extract says so.
+**What was confirmed is what publishes.** The extract carries a SHA-256 over the
+form, the issue number and every field that gets written, and a random number
+drawn for that comment; the code is the start of a second hash over both
+(`scripts/lib/ingesta-replica.ts`). So whoever writes the text cannot choose or
+predict its code, and putting the label back always shows a new one. The second
+run finds the last extract the workflow itself posted, however many comments
+came after, and publishes only if the code is that extract's **and** its whole
+hash matches the text as it is now. An edit that changes one published character
+voids it; one that changes nothing published does not. The hash goes into the
+commit message (`Extracto-SHA256:`), which is how a repeated confirmation is told
+«Ya está publicada». If the CLI changes nothing, the issue closes with «Ya estaba
+publicada: no se ha cambiado nada». The date of a reply that carries none is the
+day it is confirmed, and the extract says so.
 
 A refusal comments why. To retry, remove `publicar` and put it back: that posts
-a new extract to read. A comment that is not exactly the order is ignored with
-no answer, and so is one from somebody who is not a collaborator, or on an issue
-without the label. A mistyped order gets silence too: check it against the
-extract. Before any of this the script refuses text that is not plain (HTML,
-formatted links, tables, headings, renumbered lists, invisible characters) and
-form headings that are repeated or out of place, quoting the line.
+a new extract to read, with a new code. A comment by someone with write access
+that starts with `/publicar` and is not exactly the order gets the exact line to
+write; spaces or line breaks after the code do not matter. Any other comment is
+ignored with no answer, and so is one from somebody who is not a collaborator, or
+on an issue without the label. A run by hand on an issue without the form's labels
+goes red and says so only in its log. Before any of this the script refuses text
+that is not plain (HTML, formatted links, tables, headings, renumbered lists,
+invisible characters) and form headings that are repeated or out of place, quoting
+the line. A text whose extract does not fit in a GitHub comment (65,536 characters)
+cannot be confirmed this way: the workflow says so, and a maintainer runs the CLI.
 
 **One queue per issue.** Replies on different issues run independently; two runs
 on the same issue wait for each other. Each run checks out today's default

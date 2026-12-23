@@ -4,7 +4,7 @@ name: Ingest queja responses
 # enruta; la que cuenta es `publicar`, que ninguna plantilla pone y que aplica
 # un mantenedor después de comprobar que el texto viene de quien dice venir. Esa
 # etiqueta sólo enseña en un comentario lo que se publicaría; publica el
-# comentario «/publicar <código>» de un mantenedor, con el código de ese texto.
+# comentario «/publicar <código>» de un mantenedor, con el código que trae.
 # Hasta el 2026-09-25 la etiqueta de la propia plantilla bastaba para comitear en
 # main y desplegar, y `edited` volvía a publicar en cada edición: cualquiera con
 # cuenta de GitHub podía publicar un texto bajo el nombre de un grupo.
@@ -49,7 +49,7 @@ jobs:
       (((github.event_name == 'issues' && github.event.label.name == 'publicar') ||
         (github.event_name == 'issue_comment' &&
           !github.event.issue.pull_request &&
-          startsWith(github.event.comment.body, '/publicar ') &&
+          startsWith(github.event.comment.body, '/publicar') &&
           contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
           contains(github.event.issue.labels.*.name, 'publicar'))) &&
         contains(github.event.issue.labels.*.name, 'queja-response'))
@@ -158,6 +158,7 @@ jobs:
 
       - name: Commit + push if diff
         if: steps.parse.outputs.paso == 'publicar'
+        id: empuja
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
@@ -166,6 +167,7 @@ jobs:
           set -euo pipefail
           if git diff --quiet public/data/quejas-responses.json; then
             echo "No diff to commit."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "civicpulse-bot"
@@ -181,7 +183,13 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           QID: ${{ steps.parse.outputs.qid }}
+          CAMBIO: ${{ steps.empuja.outputs.cambio }}
         run: |
+          if [ "${CAMBIO:-}" = no ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Ya estaba publicada: no se ha cambiado nada."
+            gh issue close "$ISSUE_NUMBER" --reason completed
+            exit 0
+          fi
           FICHA="$(printf '%s' "$QID" | tr '[:upper:]' '[:lower:]')"
           gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Respuesta incorporada a \`public/data/quejas-responses.json\`. Visible en https://www.civicpulse.es/quejas/${FICHA}"
           gh issue close "$ISSUE_NUMBER" --reason completed

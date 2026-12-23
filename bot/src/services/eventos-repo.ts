@@ -287,7 +287,7 @@ export async function runEventosOnce(o: OpcionesEventos): Promise<CorridaEventos
  * responde sin credencial — que es justo lo que hace este aviso inmune a la
  * pérdida de `vars` y `secrets` que dejó `pull-quejas.yml` saltando en silencio.
  *
- * Sin token el límite son 60 peticiones por hora y por IP; aquí son 3 por hora.
+ * Sin token el límite son 60 peticiones por hora y por IP; aquí son 5 por hora.
  */
 const REPO = process.env.GITHUB_REPO?.trim() || 'datarhan/civicpulse'
 const API = 'https://api.github.com'
@@ -305,20 +305,32 @@ async function traerJson<T>(ruta: string): Promise<T> {
 }
 
 /**
+ * De las ejecuciones se pide sólo lo que se avisa. Con las 30 últimas de cualquier
+ * clase, los saltos que deja cada comentario de un issue echaban fuera a un fallo.
+ * `status` admite un valor, así que son tres peticiones.
+ */
+const RUNS_QUE_SE_AVISAN = ['status=failure', 'status=timed_out', 'status=skipped&event=schedule']
+/** Muy por debajo de los 30 días en que se olvida lo ya avisado (`podarEventosRepo`). */
+const DIAS_DE_RUNS = 7
+
+/**
  * Ventanas cortas a propósito: el cron corre cada hora y sólo interesa lo
  * reciente. Pedir más páginas gastaría cuota para volver a ver lo ya avisado.
  */
 export async function traerDeGitHub(): Promise<DatosGitHub> {
-  const [prs, issues, runs] = await Promise.all([
+  const desde = new Date(Date.now() - DIAS_DE_RUNS * 86_400_000).toISOString().slice(0, 10)
+  const [prs, issues, ...runs] = await Promise.all([
     traerJson<PrGitHub[]>(`/repos/${REPO}/pulls?state=all&sort=updated&direction=desc&per_page=20`),
     traerJson<IssueGitHub[]>(
       `/repos/${REPO}/issues?state=all&sort=updated&direction=desc&per_page=20`,
     ),
-    traerJson<{ workflow_runs: RunGitHub[] }>(`/repos/${REPO}/actions/runs?per_page=30`).then(
-      (d) => d.workflow_runs ?? [],
+    ...RUNS_QUE_SE_AVISAN.map((q) =>
+      traerJson<{ workflow_runs: RunGitHub[] }>(
+        `/repos/${REPO}/actions/runs?${q}&created=${encodeURIComponent(`>=${desde}`)}&per_page=100`,
+      ).then((d) => d.workflow_runs ?? []),
     ),
-  ])
-  return { prs, issues, runs }
+  ] as const)
+  return { prs, issues, runs: runs.flat() }
 }
 
 const TICK_MS = 60 * 60 * 1000

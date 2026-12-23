@@ -1,9 +1,10 @@
-import { describe, it, expect } from 'vitest'
+import { afterEach, describe, it, expect, vi } from 'vitest'
 import {
   eventosDe,
   nuevos,
   formatear,
   runEventosOnce,
+  traerDeGitHub,
   MAX_MENSAJE,
   type Evento,
 } from '../src/services/eventos-repo.ts'
@@ -348,5 +349,54 @@ describe('un lote que no cabe en un mensaje se parte', () => {
     })
     expect(vistos.size).toBeGreaterThan(0)
     expect(vistos.size).toBeLessThan(60)
+  })
+})
+
+/**
+ * Cada comentario de un issue deja hasta doce ejecuciones saltadas. Con las 30 últimas,
+ * tres comentarios bastaban para que un fallo no se viera nunca.
+ */
+describe('traerDeGitHub — lo que falla no se queda fuera de la página', () => {
+  afterEach(() => vi.unstubAllGlobals())
+  const hace = (dias: number) => new Date(Date.now() - dias * 86_400_000).toISOString()
+
+  /** La API, con lo que hace al caso: `status`, `event`, `created` y `per_page`. */
+  function api(runs: ReturnType<typeof RUN>[]) {
+    const pedidas: URL[] = []
+    vi.stubGlobal('fetch', async (u: string) => {
+      const url = new URL(u)
+      pedidas.push(url)
+      const q = url.searchParams
+      const desde = q.get('created')?.replace('>=', '') ?? ''
+      const suyas = runs
+        .filter((r) => !q.has('status') || r.conclusion === q.get('status'))
+        .filter((r) => !q.has('event') || r.event === q.get('event'))
+        .filter((r) => r.created_at >= desde)
+        .slice(0, Number(q.get('per_page')))
+      return Response.json(url.pathname.endsWith('/runs') ? { workflow_runs: suyas } : [])
+    })
+    return pedidas
+  }
+  const ruido = Array.from({ length: 400 }, (_, n) =>
+    RUN({ id: 1000 + n, conclusion: 'skipped', event: 'issue_comment', created_at: hace(0) }),
+  )
+
+  it('con 400 saltos por comentarios delante, avisa del fallo, del que agota el tiempo y del programado que se salta', async () => {
+    api([
+      ...ruido,
+      RUN({ id: 1, conclusion: 'failure', event: 'issues', created_at: hace(0.1) }),
+      RUN({ id: 2, conclusion: 'timed_out', created_at: hace(0.1) }),
+      RUN({ id: 3, conclusion: 'skipped', created_at: hace(0.1) }),
+    ])
+    const ids = eventosDe(await traerDeGitHub()).map((e) => e.id)
+    expect(ids.sort()).toEqual(['run:1:fallo', 'run:2:fallo', 'run:3:salto'])
+  })
+
+  // Lo visto se olvida a los 30 días (`podarEventosRepo`): sin tope, volvería a avisarse.
+  it('no trae fallos viejos, que se avisarían otra vez, y gasta pocas peticiones', async () => {
+    const pedidas = api([RUN({ id: 9, conclusion: 'failure', created_at: hace(20) })])
+    expect((await traerDeGitHub()).runs).toEqual([])
+    // Sin credencial son 60 por hora.
+    expect(pedidas.length).toBeLessThanOrEqual(5)
   })
 })

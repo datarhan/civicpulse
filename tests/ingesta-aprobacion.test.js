@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { load } from 'js-yaml'
+import { ETIQUETAS } from '../scripts/lib/ingesta-replica'
 import { EMPUJA_REPLICA, ficheros, leer, sinComentarios, empujaAMain } from './setup/workflows.js'
 
 /**
@@ -106,15 +107,22 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     }
   })
 
-  it('el comentario que arranca el trabajo es una orden, en un issue suyo y ya etiquetado', () => {
+  // Entera, y no por trozos: con «A || (B && etiquetas)» estarían todos los trozos.
+  it('el `if` del trabajo es el mismo en las seis, letra por letra, salvo sus etiquetas', () => {
+    const SUYAS = /( && contains\(github\.event\.issue\.labels\.\*\.name, '(?!publicar')[^']+'\))+/g
     for (const { fichero, texto } of todas) {
-      const si = ifDeTrabajo(texto).replace(/\s+/g, ' ')
-      expect(si, fichero).toContain(
-        "(github.event_name == 'issue_comment' && !github.event.issue.pull_request && " +
-          "startsWith(github.event.comment.body, '/publicar ') && " +
+      const si = load(leer(fichero)).jobs.ingest.if.replace(/\s+/g, ' ').trim()
+      expect(si.replace(SUYAS, ' && <las suyas>'), fichero).toBe(
+        "github.event_name == 'workflow_dispatch' || " +
+          "(((github.event_name == 'issues' && github.event.label.name == 'publicar') || " +
+          "(github.event_name == 'issue_comment' && !github.event.issue.pull_request && " +
+          "startsWith(github.event.comment.body, '/publicar') && " +
           'contains(fromJSON(\'["OWNER","MEMBER","COLLABORATOR"]\'), github.event.comment.author_association) && ' +
-          "contains(github.event.issue.labels.*.name, 'publicar'))",
+          "contains(github.event.issue.labels.*.name, 'publicar'))) && <las suyas>)",
       )
+      // A mano el `if` no mira ninguna: las mira el guion, y son las mismas.
+      const [, plantilla] = texto.match(/ingesta:replica -- (\S+) /)
+      expect(exigidas(texto), fichero).toEqual(ETIQUETAS[plantilla])
     }
   })
 
@@ -328,7 +336,7 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     for (const { fichero, texto } of todas) {
       const negativas = [...texto.matchAll(/--body "([^"]*)"/g)]
         .map((m) => m[1])
-        .filter((c) => !c.startsWith(':white_check_mark:'))
+        .filter((c) => !c.startsWith(':white_check_mark:') && !c.startsWith('Ya estaba publicada'))
       // El rechazo y la veda; en los votos, el de la orden, el del formulario y «ya está publicada».
       expect(negativas, fichero).toHaveLength(fichero === SIN_VEDA ? 3 : 2)
       for (const c of negativas) {

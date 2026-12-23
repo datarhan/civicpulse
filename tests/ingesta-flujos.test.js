@@ -18,7 +18,7 @@ import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-findi
 import { RESPONSE_BLOCS } from '../src/scraper/journalist'
 import { SPEAKER_GROUPS, validateSnapshot } from '../src/scraper/pleno-votes'
 import { validarReplicas } from '../src/scraper/resultado-replica'
-import { extracto, huella, leerReplica } from '../scripts/lib/ingesta-replica'
+import { codigoDe, extracto, huella, leerReplica } from '../scripts/lib/ingesta-replica'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 import { ficheros, leer } from './setup/workflows.js'
 
@@ -180,13 +180,13 @@ const GIT = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' }
 for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete GIT[k]
 
 /** El código que confirma `texto`, y el comentario del workflow que lo enseña. */
-function extractoDe(wf, texto, numero = NUMERO) {
+function extractoDe(wf, texto, { numero = NUMERO, nonce = '0'.repeat(32) } = {}) {
   const { plantilla } = FLUJOS[wf]
   const campos = leerReplica(texto, plantilla)
   // El día, en Madrid, en que se abrió el issue de mentira.
   if (campos.recibida === '') campos.recibida = '2026-12-01'
   const sha = huella(campos, plantilla, numero)
-  return { sha, codigo: sha.slice(0, 16), body: extracto(campos, plantilla, sha) }
+  return { sha, codigo: codigoDe(nonce, sha), body: extracto(campos, plantilla, sha, nonce) }
 }
 
 /**
@@ -257,7 +257,7 @@ function monta(wf, texto, { api = null, frozenUntil = null, ghRoto = false, acta
   guion(
     'gh',
     `#!/bin/bash
-if [ "$1 $2" = "api graphql" ]; then cat "${d}/api.json"; exit; fi
+if [ "$1 $2" = "api graphql" ]; then "${process.execPath}" "${d}/bin/graphql.mjs" "$@"; exit; fi
 case "$2" in */permission) cat "${d}/permiso"; exit ;; esac
 echo "$@" >> "${d}/gh.log"
 [ "$2" = comment ] || exit 0
@@ -270,6 +270,24 @@ esac
 case "$4" in --body-file)
   ${ghRoto ? 'cat "$N" >&2; rm "$N"; exit 4' : `cat "$N" >> "${d}/gh.log"`} ;;
 esac
+`,
+  )
+  // Los comentarios, de cien en cien y desde el último, como la API; lo demás, tal cual.
+  guion(
+    'graphql.mjs',
+    `import { readFileSync } from 'node:fs'
+const crudo = readFileSync(${JSON.stringify(join(d, 'api.json'))}, 'utf8')
+let r
+try { r = JSON.parse(crudo) } catch {}
+const c = r?.data?.repository?.issue?.comments
+if (c) {
+  const antes = process.argv.find((a) => a.startsWith('antes='))?.slice(6)
+  const fin = antes === undefined ? c.nodes.length : Number(antes)
+  const desde = Math.max(0, fin - 100)
+  c.nodes = c.nodes.slice(desde, fin)
+  c.pageInfo = { hasPreviousPage: desde > 0, startCursor: String(desde) }
+}
+process.stdout.write(r ? JSON.stringify(r) : crudo)
 `,
   )
   const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -505,7 +523,8 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
         expect(m.historia()).toEqual(antes)
         expect(una.hechos.Commit.salta && una.hechos.Close.salta).toBe(true)
         expect(m.diario()).not.toContain('issue close')
-        const { body, codigo } = extractoDe(wf, texto)
+        const [, nonce] = una.comentarios.match(/`([0-9a-f]{32})`/)
+        const { body, codigo } = extractoDe(wf, texto, { nonce })
         expect(una.comentarios.trim()).toBe(body)
         expect(body).toContain(CITA)
         for (const v of Object.values(valores)) if (v !== 'no aplica') expect(body).toContain(v)
@@ -556,37 +575,126 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
   )
 
   enDos(
-    'editado sin tocar lo que se publica: se publica',
+    'la etiqueta, puesta otra vez sobre el mismo texto: otro código, y el de antes no vale',
     () => {
       const { m, dice } = mostrado()
-      m.issue.cuerpo = `${m.issue.cuerpo.replaceAll('\n', '\r\n')}\r\n\r\n`
-      expect(m.pasa('issue_comment', { dice: `${dice}\n` }).rojo).toBe(false)
+      const [nuevo] = m.pasa('issues').comentarios.match(/^\/publicar [0-9a-f]{16}$/m)
+      expect(nuevo).not.toBe(dice)
+      const p = m.pasa('issue_comment', { dice })
+      expect(p.rojo).toBe(true)
+      expect(p.comentarios).toContain('no es el del último extracto')
+      sinPublicar(m)
+      expect(m.pasa('issue_comment', { dice: nuevo }).rojo).toBe(false)
       expect(m.enMain(dato)).toContain(CITA)
     },
     T,
   )
 
   enDos(
-    'lo que no es la orden no la dispara ni recibe respuesta; otro código, sí la recibe',
+    'con 250 comentarios detrás, encuentra el extracto; sin ninguno, lo dice',
     () => {
       const { m, dice } = mostrado()
-      for (const nada of [
-        'Gracias, lo miro.',
-        `Pon ${dice}`,
+      const [suyo] = m.issue.comentarios
+      const ajenos = Array.from({ length: 250 }, () => ({ body: 'Hola.', viewerDidAuthor: false }))
+      m.issue.comentarios = ajenos
+      expect(m.pasa('issue_comment', { dice }).comentarios).toContain('no hay ningún extracto')
+      sinPublicar(m)
+      m.issue.comentarios = [suyo, ...ajenos]
+      expect(m.pasa('issue_comment', { dice }).rojo).toBe(false)
+      expect(m.enMain(dato)).toContain(CITA)
+    },
+    T,
+  )
+
+  enDos(
+    'un texto que no cabe en un comentario: lo dice, y no enseña un extracto cortado',
+    () => {
+      const largo = `${CITA} ${'palabra '.repeat(8100)}`.trim()
+      const p = monta(wf, cuerpo(wf, { [campoTexto]: largo })).pasa('issues')
+      expect(p.rojo).toBe(true)
+      expect(p.comentarios).toContain('el texto es demasiado largo para confirmarlo aquí')
+      expect(p.comentarios).not.toContain('SHA-256')
+      expect(p.comentarios.length).toBeLessThan(1000)
+    },
+    T,
+  )
+
+  it(
+    'a mano, en un issue de otro formulario: ni enseña ni publica',
+    () => {
+      const { m, dice } = mostrado()
+      m.issue.etiquetas = ['publicar', 'bug']
+      for (const codigo of ['', dice.slice(10)]) {
+        const p = m.pasa('workflow_dispatch', { dice: codigo })
+        expect(p.rojo).toBe(true)
+        expect(p.hechos.Extract.salida).toContain('no lleva la etiqueta')
+        expect(p.comentarios).toBe('')
+      }
+      sinPublicar(m)
+    },
+    T,
+  )
+
+  it(
+    'si la orden no cambia nada, no dice que la ha publicado',
+    () => {
+      const { m, dice } = mostrado()
+      const p = m.pasa('issue_comment', { dice }, 'Apply')
+      m.git('checkout', '-q', '-f', 'main')
+      if (dato.endsWith('resultados-replicas.json')) {
+        writeFileSync(join(m.d, dato), '{}')
+        m.comitea('ya estaba')
+      }
+      const antes = m.historia()
+      expect(m.corre(paso(wf, 'Commit'), p.ctx).codigo).toBe(0)
+      expect(m.corre(paso(wf, 'Close'), p.ctx).codigo).toBe(0)
+      expect(m.historia()).toEqual(antes)
+      expect(m.diario()).toContain('Ya estaba publicada: no se ha cambiado nada.')
+      expect(m.diario()).not.toContain(':white_check_mark:')
+      expect(m.diario()).toContain(`issue close ${NUMERO}`)
+    },
+    T,
+  )
+
+  enDos(
+    'editado sin tocar lo que se publica: se publica',
+    () => {
+      const { m, dice } = mostrado()
+      m.issue.cuerpo = `${m.issue.cuerpo.replaceAll('\n', '\r\n')}\r\n\r\n`
+      expect(m.pasa('issue_comment', { dice: `${dice} \r\n` }).rojo).toBe(false)
+      expect(m.enMain(dato)).toContain(CITA)
+    },
+    T,
+  )
+
+  enDos(
+    'la orden mal escrita recibe la buena; lo que no lo es, nada; otro código, un no',
+    () => {
+      const { m, dice } = mostrado()
+      for (const nada of ['Gracias, lo miro.', `Pon ${dice}`])
+        expect(m.pasa('issue_comment', { dice: nada }).hechos, nada).toEqual({})
+      for (const mal of [
+        '/publicar',
         dice.slice(0, -1),
         `${dice}0`,
         `/publicar ABCDEF${dice.slice(16)}`,
+        dice.toUpperCase(),
         `${dice} gracias`,
         `${dice}\n$(touch colado)`,
         '/publicar $(touch colado)',
       ]) {
-        const p = m.pasa('issue_comment', { dice: nada })
-        expect(p.rojo, nada).toBe(false)
-        expect(p.comentarios, nada).toBe('')
-        expect(p.ctx.steps.parse?.outputs ?? {}, nada).toEqual({})
+        const p = m.pasa('issue_comment', { dice: mal })
+        expect(p.rojo, mal).toBe(false)
+        expect(p.comentarios, mal).toContain('No es la orden')
+        expect(p.comentarios.match(/^\/publicar .*$/gm), mal).toEqual([dice])
+        expect(p.ctx.steps.parse.outputs, mal).toEqual({})
       }
+      // Quien no puede publicar no recibe el código.
+      m.issue.permiso = 'triage'
+      expect(m.pasa('issue_comment', { dice: '/publicar' }).comentarios).toBe('')
+      m.issue.permiso = 'admin'
       expect(existsSync(join(m.d, 'colado'))).toBe(false)
-      const deOtroIssue = extractoDe(wf, cuerpo(wf), 8).codigo
+      const deOtroIssue = extractoDe(wf, cuerpo(wf), { numero: 8 }).codigo
       expect(dice).not.toContain(deOtroIssue)
       for (const malo of ['0123456789abcdef', deOtroIssue]) {
         const p = m.pasa('issue_comment', { dice: `/publicar ${malo}` })
@@ -811,13 +919,11 @@ describe.each(REPLICAS)('%s, en veda', (wf) => {
 
       // Y con la veda ya puesta, la etiqueta no enseña nada que confirmar.
       const m = monta(wf, cuerpo(wf))
-      const { codigo } = extractoDe(wf, cuerpo(wf))
-      expect(m.pasa('issues').rojo).toBe(false)
+      const una = m.pasa('issues')
+      expect(una.rojo).toBe(false)
+      const [dice] = una.comentarios.match(/^\/publicar [0-9a-f]{16}$/m)
       m.veda('2999-06-06')
-      for (const p of [
-        m.pasa('issue_comment', { dice: `/publicar ${codigo}` }),
-        m.pasa('issues'),
-      ]) {
+      for (const p of [m.pasa('issue_comment', { dice }), m.pasa('issues')]) {
         expect(p.hechos.Apply.codigo).toBe(1)
         expect(p.comentarios).toContain('periodo electoral')
         expect(p.comentarios).not.toContain('SHA-256')

@@ -4,7 +4,7 @@ name: Ingest pleno votes
 # enruta; la que cuenta es `publicar`, que ninguna plantilla pone y que aplica
 # un mantenedor después de comprobar que el texto viene de quien dice venir. Esa
 # etiqueta sólo enseña en un comentario lo que se publicaría; publica el
-# comentario «/publicar <código>» de un mantenedor, con el código de ese texto.
+# comentario «/publicar <código>» de un mantenedor, con el código que trae.
 # Hasta el 2026-09-25 la etiqueta de la propia plantilla bastaba para comitear en
 # main y desplegar, y `edited` volvía a publicar en cada edición: cualquiera con
 # cuenta de GitHub podía publicar un texto bajo el nombre de un grupo.
@@ -51,7 +51,7 @@ jobs:
       (((github.event_name == 'issues' && github.event.label.name == 'publicar') ||
         (github.event_name == 'issue_comment' &&
           !github.event.issue.pull_request &&
-          startsWith(github.event.comment.body, '/publicar ') &&
+          startsWith(github.event.comment.body, '/publicar') &&
           contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
           contains(github.event.issue.labels.*.name, 'publicar'))) &&
         contains(github.event.issue.labels.*.name, 'pleno-vote'))
@@ -178,6 +178,7 @@ jobs:
           set -euo pipefail
           if git diff --quiet public/data/pleno-votes.json; then
             echo "No diff to commit."
+            echo "cambio=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name  "civicpulse-bot"
@@ -211,9 +212,15 @@ jobs:
           PLENO_ID: ${{ steps.parse.outputs.pleno_id }}
           ITEM: ${{ steps.parse.outputs.item }}
           DERIVADOS: ${{ steps.empuja.outputs.derivados }}
+          CAMBIO: ${{ steps.empuja.outputs.cambio }}
         run: |
           # El voto ya está subido: si no se puede decir, la pasada sale en rojo.
           set -euo pipefail
+          if [ "${CAMBIO:-}" = no ]; then
+            gh issue comment "$ISSUE_NUMBER" --body "Ya estaba publicada: no se ha cambiado nada."
+            gh issue close "$ISSUE_NUMBER" --reason completed
+            exit 0
+          fi
           VOTO="$(printf '%s-%02d' "$PLENO_ID" "$ITEM")"
           AVISO=""
           if [ "${DERIVADOS:-}" = fallo ]; then

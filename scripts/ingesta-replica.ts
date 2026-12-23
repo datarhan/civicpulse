@@ -17,36 +17,44 @@
  * A mano (`workflow_dispatch`) es lo mismo, con el código en `inputs.confirmacion`.
  * Si algo no cuadra o no se puede comprobar, lo dice en el issue, sale con 1 y no se
  * publica nada. Un comentario que no es la orden se deja pasar sin contestar, y sin
- * `paso` el workflow no hace nada más. Las reglas están en
- * `scripts/lib/ingesta-replica.ts`.
+ * `paso` el workflow no hace nada más; si empieza como la orden y está mal escrita,
+ * recibe la que toca escribir. Las reglas están en `scripts/lib/ingesta-replica.ts`.
  *
  * Lee del entorno GITHUB_EVENT_NAME, GITHUB_REPOSITORY, GITHUB_OUTPUT, RUNNER_TEMP,
  * ISSUE_NUMBER, GH_TOKEN (para `gh`) y CONFIRMACION, el comentario o el código.
  */
 import { spawnSync } from 'node:child_process'
-import { randomUUID } from 'node:crypto'
+import { randomBytes, randomUUID } from 'node:crypto'
 import { appendFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 import {
+  ETIQUETAS,
   FORMULARIOS,
+  MAX_COMENTARIO,
   ReplicaIlegible,
   bloque,
   codigoConfirmado,
+  codigoDe,
+  esOrdenMalEscrita,
   extracto,
+  extractoMostrado,
   huella,
-  huellaMostrada,
   leerReplica,
   motivoParaNoConfirmar,
+  type Mostrado,
 } from './lib/ingesta-replica'
 import { renglones } from './lib/ordenes-replica'
 
-const CONSULTA = `query($owner: String!, $repo: String!, $numero: Int!) {
+const CONSULTA = `query($owner: String!, $repo: String!, $numero: Int!, $antes: String) {
   repository(owner: $owner, name: $repo) {
     issue(number: $numero) {
       body createdAt
       labels(first: 100) { nodes { name } }
-      comments(last: 100) { nodes { body viewerDidAuthor } }
+      comments(last: 100, before: $antes) {
+        nodes { body viewerDidAuthor }
+        pageInfo { hasPreviousPage startCursor }
+      }
     }
   }
 }`
@@ -72,17 +80,19 @@ const comenta = (numero: string, texto: string) =>
 interface Issue {
   cuerpo: string
   abierto: string
-  /** ¿Lleva ahora la etiqueta «publicar»? */
-  etiquetado: boolean
-  /** La huella del último extracto que enseñamos. */
-  mostrada: string | null
+  /** Las que lleva ahora. */
+  etiquetas: string[]
+  /** El último extracto que enseñamos. */
+  mostrado: Mostrado | null
 }
 
-function consulta(numero: string): Issue {
+/** El issue, con los cien comentarios anteriores a `antes`; sin él, los últimos. */
+function pagina(numero: string, antes: string | null): any {
   const [owner, repo] = entorno('GITHUB_REPOSITORY').split('/')
   const respuesta = gh([
     ...['api', 'graphql', '-f', `query=${CONSULTA}`],
     ...['-f', `owner=${owner}`, '-f', `repo=${repo}`, '-F', `numero=${numero}`],
+    ...(antes === null ? [] : ['-f', `antes=${antes}`]),
   ])
   let r: any
   try {
@@ -93,14 +103,28 @@ function consulta(numero: string): Issue {
   }
   const issue = r?.data?.repository?.issue
   if (typeof issue?.body !== 'string') throw new Error('la API no ha devuelto el issue')
-  const [etiquetas, comentarios] = [issue.labels, issue.comments].map((x) => x?.nodes)
-  if (![etiquetas, comentarios].every(Array.isArray))
+  if (![issue.labels, issue.comments].every((x) => Array.isArray(x?.nodes)))
     throw new Error('la API no ha devuelto las etiquetas o los comentarios')
+  return issue
+}
+
+function consulta(numero: string): Issue {
+  const issue = pagina(numero, null)
+  let mostrado: Mostrado | null = null
+  // Hacia atrás: detrás del extracto puede haber más comentarios de los que caben en una.
+  for (let { comments } = issue; ;) {
+    mostrado = extractoMostrado(comments.nodes.filter((n: any) => typeof n?.body === 'string'))
+    const { hasPreviousPage, startCursor } = comments.pageInfo ?? {}
+    if (mostrado || hasPreviousPage === false) break
+    if (typeof startCursor !== 'string')
+      throw new Error('la API no ha dicho si hay más comentarios')
+    comments = pagina(numero, startCursor).comments
+  }
   return {
     cuerpo: issue.body,
     abierto: issue.createdAt,
-    etiquetado: etiquetas.some((n: any) => n?.name === 'publicar'),
-    mostrada: huellaMostrada(comentarios.filter((n: any) => typeof n?.body === 'string')),
+    etiquetas: issue.labels.nodes.map((n: any) => n?.name),
+    mostrado,
   }
 }
 
@@ -115,17 +139,21 @@ function yaPublicado(sha: string): boolean {
   return r.stdout.trim() !== ''
 }
 
-/** El código que se confirma, `null` si toca enseñar, o `undefined` si no es para nosotros. */
-function queSeConfirma(): string | null | undefined {
+/** El código que se confirma, `null` si toca enseñar, o por qué no es ninguna de las dos. */
+function queSeConfirma(): { codigo: string | null } | 'otra cosa' | 'mal escrita' {
   const evento = entorno('GITHUB_EVENT_NAME')
   const confirmacion = process.env.CONFIRMACION ?? ''
-  if (evento === 'issues') return null
-  if (evento === 'issue_comment') return codigoConfirmado(confirmacion) ?? undefined
+  if (evento === 'issues') return { codigo: null }
+  if (evento === 'issue_comment') {
+    const codigo = codigoConfirmado(confirmacion)
+    if (codigo) return { codigo }
+    return esOrdenMalEscrita(confirmacion) ? 'mal escrita' : 'otra cosa'
+  }
   if (evento !== 'workflow_dispatch') throw new Error('no se sabe qué ha lanzado esta pasada')
-  if (confirmacion === '') return null
+  if (confirmacion === '') return { codigo: null }
   const codigo = codigoConfirmado(`/publicar ${confirmacion}`)
   if (!codigo) throw new Error('la confirmación no es un código de 16 cifras hexadecimales')
-  return codigo
+  return { codigo }
 }
 
 const OTRA_VEZ =
@@ -140,8 +168,8 @@ function main(): void {
   if (!/^[1-9]\d*$/.test(numero)) throw new Error('ISSUE_NUMBER no es un número de issue')
   const salida = entorno('GITHUB_OUTPUT')
 
-  const codigo = queSeConfirma()
-  if (codigo === undefined) {
+  const orden = queSeConfirma()
+  if (orden === 'otra cosa') {
     // Sin comentario de vuelta: contestar a cada mención de la orden sería ruido.
     console.log(`[ingesta-replica] #${numero}: el comentario no es la orden de publicar`)
     return
@@ -160,7 +188,25 @@ function main(): void {
   }
 
   const issue = comprueba('cómo está este issue', () => consulta(numero))
-  if (!issue.etiquetado) seNiega('el issue ya no lleva la etiqueta «publicar»')
+  // A mano se puede dar el número de cualquier issue. Se dice sólo en el registro: en
+  // ese issue no lo entendería nadie.
+  const falta = ETIQUETAS[plantilla].find((e) => !issue.etiquetas.includes(e))
+  if (falta)
+    throw new Error(`el issue #${numero} no lleva la etiqueta «${falta}» de este formulario`)
+  if (!issue.etiquetas.includes('publicar')) seNiega('el issue ya no lleva la etiqueta «publicar»')
+  if (orden === 'mal escrita') {
+    // El primer paso ya ha comprobado que quien la escribe puede publicar.
+    const { mostrado } = issue
+    comenta(
+      numero,
+      mostrado
+        ? `No es la orden, y no se ha publicado nada. Después de leer entero el último extracto, escribe exactamente esto, sin nada más:\n\n${bloque(`/publicar ${codigoDe(mostrado.nonce, mostrado.sha)}`)}`
+        : `No es la orden, y no se ha publicado nada: en este issue no hay ningún extracto que confirmar. ${OTRA_VEZ}`,
+    )
+    console.log(`[ingesta-replica] #${numero}: la orden está mal escrita`)
+    return
+  }
+  const { codigo } = orden
 
   let campos: Record<string, string>
   try {
@@ -193,10 +239,20 @@ function main(): void {
     console.log(`[ingesta-replica] #${numero}: ya está publicada`)
     return
   }
-  if (codigo === null)
-    writeFileSync(join(entorno('RUNNER_TEMP'), 'extracto.md'), extracto(campos, plantilla, sha))
-  else {
-    const motivo = motivoParaNoConfirmar(codigo, issue.mostrada, sha)
+  if (codigo === null) {
+    // Al azar, y nuevo cada vez: quien escribe el issue no puede saber qué código saldrá.
+    const md = extracto(campos, plantilla, sha, randomBytes(16).toString('hex'))
+    if (md.length > MAX_COMENTARIO) {
+      const motivo = 'el texto es demasiado largo para confirmarlo aquí'
+      comenta(
+        numero,
+        `:warning: No se ha publicado: ${motivo}. Hay que enviar otro más corto, o que quien mantiene el sitio lo publique a mano.`,
+      )
+      throw new Error(motivo)
+    }
+    writeFileSync(join(entorno('RUNNER_TEMP'), 'extracto.md'), md)
+  } else {
+    const motivo = motivoParaNoConfirmar(codigo, issue.mostrado, sha)
     if (motivo) seNiega(motivo)
   }
 
