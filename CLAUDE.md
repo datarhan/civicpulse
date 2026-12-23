@@ -487,7 +487,10 @@ Beyond those:
   reply: each reply command refuses through `pararReplicaEnVeda` before it
   touches its file, and the reply waits for the freeze to end. A new reply
   path goes through that guard — `tests/replicas-en-veda.test.ts` reds on a
-  reply command that does not.
+  reply command that does not. Its sweep follows `node:fs` writes and shell
+  lines; a write made through `child_process`, Python or a path built from
+  pieces escapes it. A pleno vote is not a reply and is not held:
+  `npm run pleno-vote` and `ingest-pleno-votes.yml` do not read `frozenUntil`.
 - **Right of reply is end-to-end, and a maintainer publishes it.** Replies
   arrive by GitHub Issue form or by email (`/aviso-legal#rectificacion`); filing
   only routes one. An `ingest-*` workflow publishes it when someone with write
@@ -496,10 +499,22 @@ Beyond those:
   refuses one edited since, and anything that is not plain text, because
   GitHub would not have shown the maintainer what gets published), then
   running the validator-fronted CLI and committing. That plain-text check is a
-  list of refusals, not a proof: read the extract the workflow posts. Promise
-  and competencia replies have no workflow: a maintainer runs `npm run reply` /
-  `competencia-reply`. `tests/ingesta-aprobacion.test.js` pins the gate. Keep
-  new claim types wired the same way.
+  list of refusals, not a proof: read the extract the workflow posts.
+  `ingest-pleno-votes.yml` publishes a vote record, not a reply, through the
+  same gate and reader. Promise, competencia, opinion and roster-correction
+  replies have no workflow: a maintainer runs `npm run reply`,
+  `competencia-reply`, `opinion replica` or `roster-correction --reply`.
+  `tests/ingesta-aprobacion.test.js` pins the gate for every `ingest-*.yml`.
+  Keep new claim types wired the same way.
+- **The pleno-vote form only adds.** `scripts/lib/voto-formulario.ts` refuses a
+  `plenoId + itemNumber` already published (corrections go through
+  `corregir-voto` / `retract-vote`), cites one document for both halves as
+  `sin-verificar`, takes the submitter's stated day as `retrievedAt`, and
+  publishes no deadline. It checks the source against our own acta and video
+  lists and the groups against the corporation's seats — not the vote against
+  the source: outcome, tally and title are whatever the form says, so approving
+  means opening the document. By hand, `npm run pleno-vote` still replaces a
+  published row whose tally is unchanged, without a record.
 
 `/metodologia` and `/aviso-legal` are the **published editorial contract**, not
 marketing copy. When any of this behaviour changes, update them in the same PR.
