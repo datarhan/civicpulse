@@ -11,6 +11,7 @@ import { useT } from '../i18n'
 import { usePlenoFindings } from '../hooks/usePlenoFindings'
 import { usePlenoClaimsManifest } from '../hooks/usePlenoClaims'
 import { useFindingQuoteProvenance } from '../hooks/useFindingQuoteProvenance'
+import { useEiel } from '../hooks/useEiel'
 import { useIndicadores } from '../hooks/useIndicadores'
 import { useOfficials } from '../hooks/useOfficials'
 import { useFrontera } from '../hooks/useFrontera'
@@ -19,7 +20,7 @@ import { mailboxKinds } from '../lib/mailboxes'
 // dejaría esta página afirmando una regla que el código ya no aplica — y esta
 // página es el contrato editorial publicado, no una nota interna.
 import { ATIPICO_FACTOR } from '../scraper/indicadores'
-import { hayEstadoDeclarado } from '../scraper/eiel-servicios'
+import { MODOS_DE_DESCARGA, hayEstadoDeclarado } from '../scraper/eiel-servicios'
 import { authorshipBreakdown } from '../scraper/finding-authorship'
 import { STATUS_TIER } from '../scraper/promise-auto-curate'
 import { PROGRESS_STATUSES } from '../scraper/promises'
@@ -172,15 +173,58 @@ function useHayEstadoDeclarado() {
 }
 
 /**
+ * Si las respuestas de la encuesta las guardó una persona, se dice, con el día y con lo
+ * que declaró: `fuente.descarga` de eiel.json. Sólo se monta dentro del bloque que
+ * explica las cifras, así que sin ellas no se pide el fichero. Por la red, o mientras
+ * no se sepa, nada.
+ */
+function ComoLlegaronLasRespuestas() {
+  const { data } = useEiel()
+  const d = data?.fuente?.descarga
+  if (!d || !MODOS_DE_DESCARGA.includes(d.modo)) return null
+  const sinFase = d.sinFase ?? []
+  const fases = new Intl.ListFormat('es', { type: 'conjunction' }).format(sinFase.map(String))
+  const declarado = [
+    d.vacias?.length && 'algunas tablas llegaron vacías en alguna fase',
+    sinFase.length &&
+      `la página no ofrecía ${sinFase.length === 1 ? 'la fase' : 'las fases'} ${fases}`,
+  ].filter(Boolean)
+  return (
+    <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+      <strong>Cómo llegaron las respuestas.</strong> Las respuestas no las pidió un programa: una
+      persona las consultó en la página pública del ministerio y las guardó a mano el{' '}
+      {fmtDateLong(d.el)}.
+      {declarado.length > 0 && ` Según quien las guardó, ${declarado.join(', y ')}.`}
+    </p>
+  )
+}
+
+/**
  * Cómo se publica la réplica a un resultado. Vale para todos —el nitrato, la
  * biblioteca—, así que se dice haya o no cifras de la encuesta; con ellas, va al
- * final de su bloque.
+ * final de su bloque, detrás de una frase que ya enlaza el cauce (`cauceYaDicho`).
  */
-const REPLICA_A_UN_RESULTADO =
-  'Si el Ayuntamiento, su Intervención, una concesionaria o un ministerio contesta a un ' +
-  'resultado, un mantenedor publica su réplica íntegra, con sus propias palabras, junto a la ' +
-  'cifra que contesta. Los resultados no nombran a ninguna persona: sus réplicas son ' +
-  'institucionales.'
+function ReplicaAUnResultado({ cauceYaDicho = false }) {
+  return (
+    <>
+      Si el Ayuntamiento, su Intervención, una concesionaria o un ministerio contesta a un
+      resultado, un mantenedor publica su réplica íntegra, con sus propias palabras, junto a la
+      cifra que contesta. La réplica se envía por{' '}
+      {cauceYaDicho ? (
+        'ese mismo cauce'
+      ) : (
+        <>
+          el{' '}
+          <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
+            cauce del aviso legal
+          </a>
+        </>
+      )}
+      . También se puede enviar en periodo electoral, pero no se publica hasta que termina. Los
+      resultados no nombran a ninguna persona: sus réplicas son institucionales.
+    </>
+  )
+}
 
 /**
  * How many published verbatims are still traceable to the transcript vigente,
@@ -751,11 +795,11 @@ function ContratoEditorial() {
                 estado declarado
               </a>{' '}
               de calles, zonas verdes, instalaciones deportivas y alumbrado lo actualiza una persona
-              en dos pasos: el primero lee la fuente y enseña una vista previa de lo que cambiaría,
-              sin publicar nada; el segundo sólo puede confirmar esa misma vista previa. En veda
-              electoral, el programa no escribe nada que cambie esas cifras ni las listas de sitios
-              que las acompañan, tampoco una primera publicación, y el recálculo nocturno deja esas
-              cifras como estaban.
+              en dos pasos: el primero lee las respuestas de la fuente y enseña una vista previa de
+              lo que cambiaría, sin publicar nada; el segundo sólo puede confirmar esa misma vista
+              previa. En veda electoral, el programa no escribe nada que cambie esas cifras ni las
+              listas de sitios que las acompañan, tampoco una primera publicación, y el recálculo
+              nocturno deja esas cifras como estaban.
             </p>
           )}
           <p style={{ marginBottom: 0 }}>
@@ -3762,6 +3806,7 @@ function ContratoEditorial() {
               que se dice en ella, y a partir de las cifras tal como se imprimen en la página; si
               sólo una fase trae la cifra, no se dice ninguna dirección.
             </p>
+            <ComoLlegaronLasRespuestas />
             <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
               <strong>Qué entra en cada porcentaje.</strong> Publicamos la parte declarada en mal
               estado —en el alumbrado, con mala calidad de servicio— de lo que entra en la cuenta.
@@ -3788,11 +3833,13 @@ function ContratoEditorial() {
               <a href="/aviso-legal#rectificacion" style={{ color: 'var(--civic)' }}>
                 cauce del aviso legal
               </a>
-              . {REPLICA_A_UN_RESULTADO}
+              . <ReplicaAUnResultado cauceYaDicho />
             </p>
           </div>
         ) : (
-          <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>{REPLICA_A_UN_RESULTADO}</p>
+          <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+            <ReplicaAUnResultado />
+          </p>
         )}
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El plazo de pago es la única cifra del panel con umbral legal.</strong> El periodo

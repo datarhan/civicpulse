@@ -10,6 +10,9 @@ export const TABLA_EIEL_DE_SERVICIO = {
   'a342-340p-coste-unitario': 'deportivas',
 } as const
 
+/** Cómo se consiguieron las respuestas cuando no las pidió el programa (`fuente.descarga`). */
+export const MODOS_DE_DESCARGA = ['descargado a mano'] as const
+
 type ClaveDeLista = (typeof TABLA_EIEL_DE_SERVICIO)[keyof typeof TABLA_EIEL_DE_SERVICIO]
 
 /** Lo que aquí se lee de un resultado de `indicadores.json`. */

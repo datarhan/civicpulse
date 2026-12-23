@@ -22,7 +22,7 @@ import { CATALOGUE } from '../src/i18n'
 import { invalidateSnapshots } from '../src/lib/snapshot-store'
 import { parsePaginaEiel } from '../src/scraper/eiel'
 import { IDS_EIEL, construirEiel, resultadosEiel } from '../src/scraper/eiel-resultados'
-import { hayEstadoDeclarado } from '../src/scraper/eiel-servicios'
+import { MODOS_DE_DESCARGA, hayEstadoDeclarado } from '../src/scraper/eiel-servicios'
 import { CAUSAL } from '../src/scraper/resultados'
 import { RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { installFetchMock } from './setup/mockFetch'
@@ -31,6 +31,7 @@ const realFetch = globalThis.fetch
 const texto = (nodo) => nodo.textContent.replace(/\s+/g, ' ')
 
 const RUTA = '/data/indicadores.json'
+const RUTA_EIEL = '/data/eiel.json'
 const IND = JSON.parse(readFileSync('public/data/indicadores.json', 'utf8'))
 /** Los publicados que no son de la encuesta: hoy, todos. */
 const OTROS = IND.resultados.items.filter((r) => !IDS_EIEL.includes(r.id))
@@ -50,16 +51,19 @@ const DE_LA_ENCUESTA = resultadosEiel(
 const panel = (items) => ({ ...IND, resultados: { ...IND.resultados, items } })
 
 /** La página cuando ya ha llegado lo que pide, y cómo estaba antes. */
-async function pinta(datos) {
+async function pinta(datos, eiel) {
   invalidateSnapshots()
-  const pedidas = installFetchMock(datos ? { [RUTA]: datos } : {})
+  const pedidas = installFetchMock({
+    ...(datos ? { [RUTA]: datos } : {}),
+    ...(eiel ? { [RUTA_EIEL]: eiel } : {}),
+  })
   const { container } = render(<Metodologia />)
   const enElPrimerPintado = container.cloneNode(true)
   await waitFor(() => expect(pedidas.mock.calls.map(([u]) => String(u))).toContain(RUTA))
   await new Promise((r) => setTimeout(r, 20))
   const pagina = container.cloneNode(true)
   cleanup()
-  return { pagina, enElPrimerPintado }
+  return { pagina, enElPrimerPintado, pedidas: pedidas.mock.calls.map(([u]) => String(u)) }
 }
 
 /** Con las cifras de la encuesta publicadas. */
@@ -72,6 +76,9 @@ afterAll(() => {
   globalThis.fetch = realFetch
   cleanup()
 })
+
+/** Como /aviso-legal: se puede enviar igual, y se publica cuando termina. */
+const ESPERA = 'También se puede enviar en periodo electoral, pero no se publica hasta que termina.'
 
 /** Todo lo que habla de la encuesta como de algo publicado. */
 const DE_LA_ENCUESTA_EN_PROSA =
@@ -113,6 +120,18 @@ describe('sin ninguna cifra de la encuesta publicada', () => {
     expect(t.split('un mantenedor publica su réplica íntegra')).toHaveLength(2)
     expect(t).toContain('sus réplicas son institucionales')
   })
+
+  it('ese párrafo, solo, dice por dónde se envía y que en periodo electoral espera', async () => {
+    const { pagina: p, pedidas } = await pinta(panel(OTROS))
+    const parrafo = [...p.querySelectorAll('#eficiencia p')].find((n) =>
+      texto(n).includes('publica su réplica íntegra'),
+    )
+    expect(parrafo.querySelectorAll('a[href="/aviso-legal#rectificacion"]')).toHaveLength(1)
+    expect(texto(parrafo)).toContain('La réplica se envía por el cauce del aviso legal')
+    expect(texto(parrafo)).toContain(ESPERA)
+    // Y sin cifras de la encuesta no se pide su fichero, que aún no existe.
+    expect(pedidas).not.toContain(RUTA_EIEL)
+  })
 })
 
 describe('con ellas publicadas', () => {
@@ -147,6 +166,11 @@ describe('/metodologia#estado-declarado', () => {
       'un mantenedor publica su réplica íntegra, con sus propias palabras, junto a la cifra que contesta',
     )
     expect(t).toContain('sus réplicas son institucionales')
+    // Un solo enlace: la frase de antes ya lo lleva.
+    const bloque = pagina.querySelector('#estado-declarado')
+    expect(bloque.querySelectorAll('a[href="/aviso-legal#rectificacion"]')).toHaveLength(1)
+    expect(t).toContain('La réplica se envía por ese mismo cauce.')
+    expect(t).toContain(ESPERA)
   })
 
   it('promete la réplica a quien la orden admite, y a nadie más', () => {
@@ -197,6 +221,50 @@ describe('/metodologia#estado-declarado', () => {
     const frase = texto(enlace.closest('p')).match(/El estado declarado del firme.*$/)?.[0]
     expect(frase).toContain('no de esa entrega')
     expect(frase).not.toMatch(CAUSAL)
+  })
+})
+
+describe('cómo llegaron las respuestas', () => {
+  const eiel = (descarga) => ({
+    generatedAt: '2027-02-04T10:00:00Z',
+    fuente: { nombre: 'EIEL', ...(descarga ? { descarga } : {}) },
+  })
+  const A_MANO = { modo: MODOS_DE_DESCARGA[0], el: '2027-02-03', vacias: [], sinFase: [] }
+  const con = async (descarga) => {
+    const { pagina: p } = await pinta(panel([...OTROS, ...DE_LA_ENCUESTA]), eiel(descarga))
+    const politica = p.querySelector('#politica-automatizacion a[href="#estado-declarado"]')
+    return {
+      bloque: texto(p.querySelector('#estado-declarado')),
+      politica: texto(politica.closest('p')),
+    }
+  }
+
+  it('por la red no se habla de nadie que las guardara', async () => {
+    const { bloque, politica } = await con(null)
+    expect(bloque).not.toMatch(/a mano|guardó/)
+    expect(politica).toContain('el primero lee las respuestas de la fuente')
+  })
+
+  it('a mano se dice, con su día, y nada sugiere que las pidiera un programa', async () => {
+    const { bloque, politica } = await con(A_MANO)
+    expect(bloque).toContain(
+      'Las respuestas no las pidió un programa: una persona las consultó en la página pública ' +
+        'del ministerio y las guardó a mano el 3 de febrero de 2027.',
+    )
+    expect(bloque).not.toMatch(/vacía|no ofrecía/)
+    expect(politica).not.toContain('lee la fuente')
+  })
+
+  it('y si declaró vacías o fases que no se ofrecían, también', async () => {
+    const vacias = (await con({ ...A_MANO, vacias: ['PARQUE-2016'] })).bloque
+    expect(vacias).toContain('algunas tablas llegaron vacías en alguna fase')
+    expect(vacias).not.toContain('no ofrecía')
+    const una = (await con({ ...A_MANO, sinFase: [2026] })).bloque
+    expect(una).toContain('la página no ofrecía la fase 2026')
+    expect(una).not.toContain('vacías')
+    const todo = (await con({ ...A_MANO, vacias: ['PARQUE-2016'], sinFase: [2017, 2026] })).bloque
+    expect(todo).toContain('las fases 2017 y 2026')
+    expect(todo).toContain('algunas tablas llegaron vacías en alguna fase')
   })
 })
 

@@ -38,6 +38,7 @@ import {
   type PaginaEiel,
   type TablaEiel,
 } from './eiel'
+import { MODOS_DE_DESCARGA } from './eiel-servicios'
 import { rechazoDeFirma } from './firma-de-persona'
 import { sha256Short } from './hash'
 import { hoyEnMadrid } from './rendimiento-plenos'
@@ -80,8 +81,7 @@ export const licenciaComprobada: Comprobacion | null = null
  */
 export const consultaAutomatizadaAdmitida: Comprobacion | null = null
 
-/** Cómo se consiguieron las respuestas cuando no las pidió el programa. */
-export const MODOS_DE_DESCARGA = ['descargado a mano'] as const
+export { MODOS_DE_DESCARGA }
 
 /**
  * Cómo y qué día se guardaron las respuestas, tal como se publica. Sólo está si las

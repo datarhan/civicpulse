@@ -110,7 +110,8 @@
       "/gestion"
     ],
     "eiel.json": [
-      "/eficiencia/:id"
+      "/eficiencia/:id",
+      "/metodologia"
     ],
     "elections.json": [
       "/cargos/:slug",
