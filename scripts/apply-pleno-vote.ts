@@ -13,6 +13,9 @@
  * The file form is one JSON object matching the PlenoVote schema (the same one
  * that ships in pleno-votes.json). Both forms re-validate the ENTIRE snapshot
  * after the insert — a single broken record refuses the write.
+ *
+ * Una votación ya publicada no se reescribe: sólo se actualiza lo que no es la
+ * afirmación (scripts/lib/votacion-publicada.ts).
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -31,6 +34,7 @@ import {
   type VoteBloc,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
+import { cambiosDeFila, viaConRastro } from './lib/votacion-publicada'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 const PLENOS_PATH = resolve('public/data/plenos.json')
@@ -226,7 +230,28 @@ function main() {
       )
       process.exit(1)
     }
-    process.stdout.write(`[pleno-vote] replacing existing ${incoming.id}\n`)
+    // Un primer reparto sobre uno retirado sigue hasta `validateSnapshot`, que lo
+    // rechaza con su propio motivo. Lo demás tiene ya el mismo reparto.
+    if (sameTally(existing.votes, incoming.votes)) {
+      const { rechazados, actualizados } = cambiosDeFila(existing, incoming)
+      if (rechazados.length > 0) {
+        process.stderr.write(
+          `[pleno-vote] ${incoming.id} ya está publicado, y esta orden no cambia sin dejar ` +
+            `constancia lo que dice:\n` +
+            rechazados.map((c) => `  ${c.texto}\n`).join('') +
+            viaConRastro(snap, incoming, rechazados),
+        )
+        process.exit(1)
+      }
+      if (actualizados.length === 0) {
+        process.stdout.write(`[pleno-vote] ${incoming.id} ya está publicado así: no cambia nada\n`)
+        return
+      }
+      process.stdout.write(
+        `[pleno-vote] ${incoming.id} actualiza:\n` +
+          actualizados.map((c) => `  ${c.texto}\n`).join(''),
+      )
+    }
     snap.items[existingIdx] = incoming
   } else {
     snap.items.push(incoming)
