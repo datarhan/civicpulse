@@ -498,7 +498,7 @@ Beyond those:
   `ingest-*` workflow publishes nothing: it reads the issue as it is then,
   tries the validator-fronted CLI on its own checkout, and posts the extract,
   every field it would write, with a SHA-256 over the form, the issue number
-  and those fields, and a code drawn from a random value of its own
+  and those fields, and a code derived from that hash and a random number drawn for that extract
   (`scripts/lib/ingesta-replica.ts`). It publishes when someone with write
   permission comments `/publicar <code>` and nothing else:
   `scripts/ingesta-replica.ts` re-reads the issue and goes on only if the label
@@ -507,9 +507,7 @@ Beyond those:
   Permission is checked through the API both times, on whoever labelled or
   commented. The commit carries `Extracto-SHA256:`, which is how a repeat is
   told «Ya está publicada». What is approved is the extract, not the issue: the
-  plain-text refusals are a first filter, not a proof, and a new label always
-  shows a new code, so read the extract again. A reply with no date of its own
-  is dated the day it is confirmed. The extract is trusted because the workflow
+  plain-text refusals are a first filter, not a proof, and every extract carries a new code, so after a new label read the extract again. A reply whose form has no date field is dated the day it is confirmed; a `resultado-response` that leaves its date blank takes the day the issue was opened, and the extract shows it. The extract is trusted because the workflow
   wrote it, so no other workflow may comment on an issue with text taken from
   it. None of this has run on GitHub until it is on `main`: `issue_comment`
   runs only from the default branch. `ingest-pleno-votes.yml` publishes a vote
@@ -528,12 +526,9 @@ Beyond those:
   — not the vote against the source: outcome, tally and title are whatever the
   form says, so approving means opening the document. By hand,
   `npm run pleno-vote` refuses to change what a published vote says (outcome,
-  title, deadline, source). It changes the area, the verification marks, the
-  expediente or the note only with `--reason` and `--editor` (a person), and
+  title, deadline, source). It changes the area, the verification marks, the day a source was consulted, its locator, the expediente or the note only with `--reason` and `--editor` (a person), and
   records the change in `updates[]`, which no page renders but the file
-  serves. `verificado` needs a named person and a document of that session —
-  its indexed acta, or for the tally its video; the command checks that, the
-  validator does not.
+  serves. `verificado` needs a named person and a document of that session, of another kind than the one already cited: for the outcome, its indexed acta or its portal page; for the tally, its indexed acta or its video. So an outcome cited to the portal is verified only by the acta. The command checks the session and the person; the validator checks only the kinds.
 - **A published vote is corrected in place and signed.** `npm run corregir-voto`
   for the tally, `npm run corregir-resultado` for the outcome or the title: tier
   C, signed by a person. `corregir-resultado` takes only the session's acta as
@@ -549,8 +544,7 @@ Beyond those:
   item, date, outcome, title, tally, deadline and sources — except a deadline
   or tally whose own withdrawal is lifted afterwards. The vote commands refuse
   to leave their own vote «aprobado» when the seats against exceed those for
-  plus every seat the tally does not list, by the corporation on the session's
-  date; they never refuse a withdrawal and only warn about other rows, and
+  plus every seat the tally does not list, by the corporation on the session's date (nothing is judged if a listed group states no seats or the corporation on that date is unknown); they never refuse a withdrawal and only warn about other rows, and
   `check:votos-acta` reports any such row. A whole withdrawal is possible over
   a partial one, lifting any withdrawal takes a person, and a lifted one can be
   followed by a new one. No command adds a new deadline to a published vote,
