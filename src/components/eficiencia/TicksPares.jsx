@@ -1,3 +1,4 @@
+import { ATIPICO_FACTOR } from '../../scraper/indicadores'
 import { EjePercentil } from './EjePercentil'
 
 /**
@@ -163,10 +164,10 @@ export function TicksPares({ indicador, formatea }) {
           <span>
             <strong>
               {p.atipicos === 1
-                ? 'Uno de estos comparables queda fuera de un orden de magnitud'
-                : `${p.atipicos} de estos comparables quedan fuera de un orden de magnitud`}
+                ? `Uno de estos comparables se aparta más de ${ATIPICO_FACTOR} veces`
+                : `${p.atipicos} de estos comparables se apartan más de ${ATIPICO_FACTOR} veces`}
             </strong>{' '}
-            respecto a la mediana del grupo ({formatea(p.mediana)}):{' '}
+            de la mediana del grupo ({formatea(p.mediana)}), por arriba o por abajo:{' '}
             {atipicos && atipicos.min === atipicos.max
               ? `declara ${formatea(atipicos.min)}`
               : `declaran entre ${formatea(atipicos.min)} y ${formatea(atipicos.max)}`}

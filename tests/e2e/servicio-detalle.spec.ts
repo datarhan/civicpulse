@@ -137,11 +137,11 @@ test.describe('Ficha de servicio (/eficiencia/:id)', () => {
     // El número sale del snapshot, así que la aserción también.
     const atipicos: number = COMPARABLE.pares!.atipicos ?? 0
     if (atipicos > 0) {
-      await expect(page.getByText(/fuera de un orden de magnitud/i).first()).toBeVisible()
+      await expect(page.getByText(/se apartan? más de 20 veces/i).first()).toBeVisible()
       await expect(page.getByText(/siguen contando en el percentil/i)).toBeVisible()
     } else {
       // Sin atípicos no se inventa una advertencia: la nota no se pinta.
-      await expect(page.getByText(/fuera de un orden de magnitud/i)).toHaveCount(0)
+      await expect(page.getByText(/se apartan? más de 20 veces/i)).toHaveCount(0)
     }
 
     // Y la banda dice si la posición se sostiene o no, sin ambigüedad.

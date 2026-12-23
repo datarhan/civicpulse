@@ -1,4 +1,5 @@
 import { useT } from '../../i18n'
+import { ATIPICO_FACTOR } from '../../scraper/indicadores'
 
 /**
  * Contra quién se compara, municipio a municipio.
@@ -57,7 +58,7 @@ export function TablaPares({ pares, formatea }) {
                   {m.atipico && (
                     <span style={{ color: 'var(--ink50)' }}>
                       {' · '}
-                      {t('eficiencia.pares.atipico')}
+                      {t('eficiencia.pares.atipico').replace('{n}', ATIPICO_FACTOR)}
                     </span>
                   )}
                 </td>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:25:17.438Z",
+  "generatedAt": "2026-12-23T09:27:49.816Z",
   "fuente": {
     "snapshot": "coste-efectivo.json",
     "entrega": 2025,
@@ -627,7 +627,7 @@
     {
       "id": "cuatro-servicios",
       "titulo": "Residuos, limpieza, parques y alumbrado",
-      "porQue": "Añade parques y jardines, que muchos municipios de la banda no declaran completo: la muestra se parte casi por la mitad para ganar una dimensión.",
+      "porQue": "Añade parques y jardines, que muchos municipios de la banda no declaran completo: ganar una dimensión deja fuera a buena parte de la muestra.",
       "anio": 2025,
       "rendimientos": "vrs",
       "programas": [
