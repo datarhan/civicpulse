@@ -14,7 +14,7 @@ body:
 
         La réplica se publica **en texto corriente**: sin tablas, sin HTML y sin enlaces con formato (escribe la dirección tal cual). Si la copias de un PDF, pega el texto, no la maqueta. Durante el periodo electoral (LOREG art. 50) no publicamos ninguna: guardamos la tuya y se publica cuando termine.
 
-        Antes de publicarla comprobamos que la réplica viene de quien dice venir —el grupo, el cargo o la institución—; si hace falta, escribimos a su correo institucional para confirmarlo. Se publica cuando un mantenedor la aprueba, no al enviar este formulario. ¿Prefieres no usar GitHub? Escribe a civicpulse_es@proton.me y la tramitamos igual.
+        Antes de publicarla comprobamos que la réplica viene de quien dice venir —el grupo, el cargo o la institución—; si hace falta, escribimos a su correo institucional para confirmarlo. No se publica al enviar este formulario: primero aparece en un comentario de este issue el texto exacto que se publicaría, y se publica cuando un mantenedor confirma ese texto. Si entretanto editas algo de lo que se publica, hay que volver a confirmarlo. ¿Prefieres no usar GitHub? Escribe a civicpulse_es@proton.me y la tramitamos igual.
 
   - type: input
     id: finding-id
@@ -83,6 +83,6 @@ body:
       value: |
         ---
 
-        **Ingreso**: enviar el formulario no publica nada. Cuando un mantenedor la aprueba añadiendo la etiqueta `publicar` —que este formulario no pone—, un workflow comprueba su permiso, escribe la réplica en `public/data/eficiencia-findings.json` a través del validador de `src/scraper/eficiencia-finding.ts`, comitea al historial público y cierra el issue.
+        **Ingreso**: enviar el formulario no publica nada. Cuando un mantenedor añade la etiqueta `publicar` —que este formulario no pone—, un workflow comprueba su permiso y enseña en un comentario el texto exacto que se publicaría, con un código. Cuando un mantenedor confirma ese código en otro comentario, el workflow escribe la réplica en `public/data/eficiencia-findings.json` a través del validador de `src/scraper/eficiencia-finding.ts`, comitea al historial público y cierra el issue.
 
         Una réplica posterior sustituye a la anterior en la ficha —muestra tu posición vigente—; todas quedan en el historial de git.

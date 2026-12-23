@@ -2,18 +2,24 @@
  * Leer una réplica del cuerpo de su issue, para las cinco ingestas de réplicas y
  * la de votos de pleno, que lee su formulario con las mismas reglas.
  *
- * Quien aprueba lee el issue como lo pinta GitHub; esto lee el texto en crudo.
- * Donde las dos lecturas pueden diferir, no se publica: sólo pasa el texto
- * corriente. Un comentario HTML, que no se ve, movía el corte de un campo; un
- * rótulo repetido o escrito dentro de la réplica se hacía pasar por otro campo. Hasta el 22-12-2026 lo cortaba un `awk`
- * copiado en cada workflow, que además acababa la réplica en silencio en la
- * primera línea que empezara por «### » o a las 40 o 60 líneas.
+ * Lo que se aprueba es el extracto que sale de aquí, y no el issue: se enseña en
+ * un comentario con su huella, y publicar es confirmar esa huella (abajo, «El
+ * extracto y su confirmación»).
+ *
+ * Antes hay un filtro: GitHub pinta el issue y esto lee el texto en crudo, y donde
+ * las dos lecturas pueden diferir no se sigue. Sólo pasa el texto corriente. Un
+ * comentario HTML, que no se ve, movía el corte de un campo; un rótulo repetido o
+ * escrito dentro de la réplica se hacía pasar por otro campo. Hasta el 22-12-2026
+ * lo cortaba un `awk` copiado en cada workflow, que además acababa la réplica en
+ * silencio en la primera línea que empezara por «### » o a las 40 o 60 líneas.
  *
  * Los rótulos son los de `.github/ISSUE_TEMPLATE/`, en su orden:
  * `tests/ingesta-replica.test.ts` compara las dos listas.
  *
  * Sin red y sin escribir nada: eso es de `scripts/ingesta-replica.ts`.
  */
+import { createHash } from 'node:crypto'
+
 import { VALE, type Vale } from './voto-formulario'
 
 /**
@@ -399,64 +405,15 @@ export function leerReplica(cuerpo: string, plantilla: string): Record<string, s
   return salidas
 }
 
-/** Lo que GitHub sabe del issue, leído por la API al ir a publicar. */
-export interface EstadoDelIssue {
-  cuerpo: string
-  /** Última edición del cuerpo; `null` si nunca se ha editado. */
-  editado: string | null
-  /** Todas las veces que se puso la etiqueta `publicar`. */
-  aprobaciones: readonly string[]
-  /** ¿La lleva ahora? */
-  etiquetado: boolean
-  /** Cuándo avisamos en el issue de que el texto había cambiado (`MARCA_CAMBIO`). */
-  avisos: readonly string[]
-}
-
-/** En nuestro comentario de que el texto cambió, para encontrarlo la vez siguiente. */
-export const MARCA_CAMBIO = '<!-- civicpulse:texto-cambiado -->'
-
-export interface NoFiarse {
-  motivo: string
-  /** El texto cambió: el comentario lleva `MARCA_CAMBIO`, y con otra etiqueta se publica. */
-  cambiado: boolean
-}
-
-/**
- * Por qué lo que se va a publicar puede no ser lo que se aprobó, o `null`.
+/*
+ * El extracto y su confirmación.
  *
- * Volver a poner la etiqueta no basta si el texto cambió desde la PRIMERA vez que
- * se puso: tras una negativa —por la veda, por el validador— quien la repone
- * puede creer que es el texto que ya leyó. Se avisa, y publica la etiqueta que se
- * ponga después del aviso. Un aviso anterior a la última edición no cuenta.
- *
- * `cuerpoEvento` es la foto que trae el evento de la etiqueta; a mano
- * (`workflow_dispatch`) no la hay. La API da segundos enteros, así que lo que
- * ocurre en el mismo segundo que la etiqueta cuenta como posterior.
+ * Hasta el 23-12-2026 la etiqueta «publicar» publicaba sin que quien la ponía
+ * hubiera visto lo que se iba a escribir, y lo sostenían una lista de sintaxis
+ * prohibida y las fechas de edición del issue. Ahora la etiqueta sólo enseña el
+ * extracto; publica quien confirma su huella. Con eso sobran las fechas: da igual
+ * cuándo se editó el issue si lo que se escribe es, letra a letra, lo enseñado.
  */
-export function motivoParaNoFiarse(
-  { cuerpo, editado, aprobaciones, etiquetado, avisos }: EstadoDelIssue,
-  cuerpoEvento: string | null,
-): NoFiarse | null {
-  const no = (motivo: string, cambiado = false): NoFiarse => ({ motivo, cambiado })
-  const puestas = aprobaciones.map((a) => Date.parse(a))
-  if (puestas.length === 0 || puestas.some(Number.isNaN))
-    return no('no consta cuándo se puso la etiqueta «publicar»')
-  if (!etiquetado) return no('el issue ya no lleva la etiqueta «publicar»')
-  const primera = Math.min(...puestas)
-  const ultima = Math.max(...puestas)
-  if (editado !== null) {
-    const edicion = Date.parse(editado)
-    if (Number.isNaN(edicion)) return no('no se ha podido saber cuándo se editó el texto')
-    if (edicion >= ultima)
-      return no('el texto se editó después de ponerle la etiqueta «publicar»', true)
-    const avisado = avisos.map((a) => Date.parse(a)).some((a) => a > edicion && a < ultima)
-    if (edicion >= primera && !avisado)
-      return no('el texto ha cambiado desde la primera vez que se aprobó', true)
-  }
-  if (cuerpoEvento !== null && normaliza(cuerpoEvento) !== normaliza(cuerpo))
-    return no('el texto ya no es el que había al ponerle la etiqueta «publicar»', true)
-  return null
-}
 
 /** Un bloque de código que ninguna línea del contenido puede cerrar. */
 export function bloque(contenido: string): string {
@@ -465,10 +422,84 @@ export function bloque(contenido: string): string {
   return `${valla}text\n${contenido}\n${valla}`
 }
 
-/** El comentario que deja constancia, campo a campo, de lo que se pasa a la orden. */
-export function constancia(campos: Record<string, string>, plantilla: string): string {
-  const partes = FORMULARIOS[plantilla].flatMap((c) =>
-    c.salida ? [`${c.rotulo}:\n${campos[c.salida] || '(en blanco)'}`] : [],
+/**
+ * SHA-256 de lo que se publicaría: el formulario, el issue y cada campo con su
+ * nombre, en el orden del formulario. JSON separa los campos sin ambigüedad.
+ */
+export function huella(campos: Record<string, string>, plantilla: string, issue: number): string {
+  const pares = FORMULARIOS[plantilla].flatMap(({ salida }) => {
+    if (!salida) return []
+    if (typeof campos[salida] !== 'string') throw new Error(`falta el campo ${salida}`)
+    return [[salida, campos[salida]]]
+  })
+  return createHash('sha256')
+    .update(JSON.stringify(['civicpulse/extracto/1', plantilla, issue, pares]))
+    .digest('hex')
+}
+
+/** Los dígitos de la huella que se copian al confirmar. */
+const LARGO_CODIGO = 16
+const INICIO = '**Todavía no se ha publicado nada.**'
+const FINAL = /\nSHA-256 de este extracto: `([0-9a-f]{64})`\s*$/
+
+/** El comentario que enseña, campo a campo, lo que se publicaría, y cómo se confirma. */
+export function extracto(campos: Record<string, string>, plantilla: string, sha: string): string {
+  // Un bloque por campo: en uno para todos, un texto podría imitar el rótulo del siguiente.
+  const partes = FORMULARIOS[plantilla].flatMap(({ rotulo, salida }) =>
+    salida ? [`**${rotulo}**\n\n${campos[salida] ? bloque(campos[salida]) : '_(en blanco)_'}`] : [],
   )
-  return `Esto es, exactamente, lo que se ha leído de este issue y lo que se intenta publicar. Si no se publica, lo dirá otro comentario.\n\n${bloque(partes.join('\n\n'))}`
+  // Las demás réplicas llevan la fecha que les pone la orden al escribirlas.
+  const fecha =
+    plantilla === 'pleno-vote' || 'recibida' in campos
+      ? []
+      : ['Se publicará con la fecha del día en que se confirme.']
+  return [
+    `${INICIO} Esto es, letra por letra, lo que se ha leído de este issue y lo que se publicaría. Quien mantiene el sitio tiene que leerlo entero aquí, y no arriba: el formulario puede verse de otra manera.`,
+    ...partes,
+    ...fecha,
+    'Para publicarlo, quien mantiene el sitio escribe en este issue un comentario con esta línea y nada más:',
+    bloque(`/publicar ${sha.slice(0, LARGO_CODIGO)}`),
+    'El código sólo vale para este texto y mientras el issue lleve la etiqueta «publicar». Si cambia algo de lo que se publica, hay que quitar la etiqueta y volver a ponerla para ver otro extracto.',
+    `SHA-256 de este extracto: \`${sha}\``,
+  ].join('\n\n')
+}
+
+/**
+ * La huella del último extracto que enseñó el workflow, o `null`. Sólo cuentan sus
+ * comentarios, y enteros: quien abrió el issue podría imitar uno, o hacer que se
+ * lo citemos al rechazarle una línea.
+ */
+export function huellaMostrada(
+  comentarios: readonly { body: string; viewerDidAuthor: unknown }[],
+): string | null {
+  const nuestras = comentarios.flatMap(({ body, viewerDidAuthor }) => {
+    const m = viewerDidAuthor === true && body.startsWith(INICIO) && body.match(FINAL)
+    return m ? [m[1]] : []
+  })
+  return nuestras.at(-1) ?? null
+}
+
+/** El código de un comentario que es la orden y nada más; si no lo es, `null`. */
+export function codigoConfirmado(comentario: string): string | null {
+  // Sin la opción `m`, `$` es el final del texto. El salto lo añade quien pega el bloque.
+  return comentario.match(/^\/publicar ([0-9a-f]{16})(?:\r?\n)?$/)?.[1] ?? null
+}
+
+/**
+ * Por qué un código no autoriza a publicar lo que dice ahora el issue, o `null`.
+ *
+ * El código sólo dice qué extracto se aprueba. Lo que se compara con el texto de
+ * ahora es la huella entera de ese extracto: quien escribe el issue elige los dos
+ * textos, y dar con dos que empiecen por los mismos 16 dígitos está a su alcance.
+ */
+export function motivoParaNoConfirmar(
+  codigo: string,
+  mostrada: string | null,
+  actual: string,
+): string | null {
+  if (mostrada === null) return 'en este issue no hay ningún extracto que confirmar'
+  if (mostrada.slice(0, LARGO_CODIGO) !== codigo)
+    return 'ese código no es el del último extracto que se enseñó en este issue'
+  if (mostrada !== actual) return 'lo que se publicaría ha cambiado desde que se enseñó el extracto'
+  return null
 }

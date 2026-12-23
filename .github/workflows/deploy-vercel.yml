@@ -52,19 +52,21 @@ on:
 permissions:
   contents: read
 
-# Un despliegue a la vez. Con unos diez al día, un push y un `workflow_run`
-# llegan a menudo con minutos de diferencia, y sin grupo corren en paralelo: el
-# que termina ÚLTIMO se queda con producción aunque haya construido un `main`
-# más viejo. Sin cancelar el que está en marcha; GitHub deja uno pendiente y
-# descarta los anteriores, así que tras una ráfaga se despliega lo último.
-concurrency:
-  group: vercel-production
-  cancel-in-progress: false
-
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Un despliegue a la vez. Con unos diez al día, un push y un `workflow_run`
+    # llegan a menudo con minutos de diferencia, y sin grupo corren en paralelo: el
+    # que termina ÚLTIMO se queda con producción aunque haya construido un `main`
+    # más viejo. Sin cancelar el que está en marcha; GitHub deja uno pendiente y
+    # descarta los anteriores, así que tras una ráfaga se despliega lo último.
+    # En el trabajo y no arriba: cada comentario en un issue deja seis ingestas
+    # saltadas, y sus `workflow_run`, que el `if` de abajo también salta, echarían
+    # de la cola al despliegue que espera.
+    concurrency:
+      group: vercel-production
+      cancel-in-progress: false
     # Skip the deploy when the commit message ends with the sentinel
     # "[no-deploy]" (on its own line at the end of the body) so doc-only or
     # test-only commits can opt out without triggering on messages that

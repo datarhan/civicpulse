@@ -9,9 +9,10 @@ body:
         Gracias por colaborar. Este formulario ingresa transcripciones de votos
         registrados en actas oficiales del Pleno de Riba-roja de Túria. El dato
         se valida con el esquema en `src/scraper/pleno-votes.ts` y se publica
-        tras revisión humana: cuando quien mantiene el sitio lo lee y lo
-        aprueba, no al enviar este formulario. No aceptamos interpretaciones,
-        sólo la cita literal del acta.
+        tras revisión humana, no al enviar este formulario: primero aparece en un
+        comentario de este issue el texto exacto que se publicaría, y se publica
+        cuando quien mantiene el sitio confirma ese texto. No aceptamos
+        interpretaciones, sólo la cita literal del acta.
 
         No recoge plazos de ejecución. Un plazo sólo entra cuando quien mantiene
         el sitio publica la votación a mano, con su cláusula copiada del acta.
@@ -22,8 +23,8 @@ body:
         Escribe en texto corriente: sin formato, sin HTML y con los enlaces tal
         cual (https://…). En los campos que piden un número, una fecha o una
         lista de votos, sólo eso. Lo que no se pueda leer así no se publica, y te
-        lo diremos en este issue. Si editas el texto después de que se apruebe,
-        hay que volver a aprobarlo.
+        lo diremos en este issue. Si editas algo de lo que se publica antes de que
+        se confirme, hay que volver a confirmarlo.
 
   - type: input
     id: pleno-id

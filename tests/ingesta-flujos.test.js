@@ -18,7 +18,7 @@ import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-findi
 import { RESPONSE_BLOCS } from '../src/scraper/journalist'
 import { SPEAKER_GROUPS, validateSnapshot } from '../src/scraper/pleno-votes'
 import { validarReplicas } from '../src/scraper/resultado-replica'
-import { MARCA_CAMBIO } from '../scripts/lib/ingesta-replica'
+import { extracto, huella, leerReplica } from '../scripts/lib/ingesta-replica'
 import { TSX_DIRECTO } from './setup/tsx-directo'
 import { ficheros, leer } from './setup/workflows.js'
 
@@ -147,34 +147,59 @@ function salidas(texto) {
   return out
 }
 
-const APROBADO = '2026-12-05T10:00:00Z'
+/**
+ * Las expresiones de Actions que usan estos workflows, sobre un contexto. Una ruta
+ * que no existe vale '', como allí; las comparaciones de texto no miran mayúsculas.
+ */
+function evalua(expr, ctx) {
+  const baja = (v) => String(v ?? '').toLowerCase()
+  const F = {
+    contains: (donde, que) =>
+      Array.isArray(donde)
+        ? donde.some((x) => baja(x) === baja(que))
+        : baja(donde).includes(baja(que)),
+    startsWith: (t, con) => baja(t).startsWith(baja(con)),
+    fromJSON: JSON.parse,
+  }
+  const V = (ruta) =>
+    ruta
+      .split('.')
+      .reduce((v, k) => (k === '*' ? v : Array.isArray(v) ? v.map((x) => x[k]) : v?.[k]), ctx) ?? ''
+  const js = expr.replace(/'[^']*'|[A-Za-z_][\w.*]*(\s*\()?/g, (t, llamada) => {
+    if (t[0] === "'") return t
+    if (!llamada) return `V('${t}')`
+    const f = t.replace(/\s*\($/, '')
+    if (!Object.hasOwn(F, f)) throw new Error(`función sin simular: ${f}`)
+    return `F.${f}(`
+  })
+  return new Function('F', 'V', `return (${js})`)(F, V)
+}
+
+const NUMERO = 7
+const GIT = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' }
+for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete GIT[k]
+
+/** El código que confirma `texto`, y el comentario del workflow que lo enseña. */
+function extractoDe(wf, texto, numero = NUMERO) {
+  const { plantilla } = FLUJOS[wf]
+  const campos = leerReplica(texto, plantilla)
+  // El día, en Madrid, en que se abrió el issue de mentira.
+  if (campos.recibida === '') campos.recibida = '2026-12-01'
+  const sha = huella(campos, plantilla, numero)
+  return { sha, codigo: sha.slice(0, 16), body: extracto(campos, plantilla, sha) }
+}
 
 /**
- * Pasa el issue por los pasos de leer y aplicar. `foto` es el cuerpo del evento
- * y `ahora` el que devuelve la API; `evento: false` es una pasada a mano.
+ * Un issue, un `main` con su remoto y los programas de mentira. `pasa` es una pasada
+ * del workflow entero: el `if:` del trabajo, el de cada paso y los guiones.
  */
-function ingesta(
-  wf,
-  foto,
-  {
-    ahora = foto,
-    editado = null,
-    aprobado = APROBADO,
-    otraVez = [],
-    etiquetado = Boolean(aprobado),
-    comentados = [],
-    evento = true,
-    api = null,
-    frozenUntil = null,
-    ghRoto = false,
-    actas = null,
-  } = {},
-) {
+function monta(wf, texto, { api = null, frozenUntil = null, ghRoto = false, actas = null } = {}) {
   const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-')))
   temporales.push(d)
   mkdirSync(join(d, 'bin'))
+  mkdirSync(join(d, 'scripts'))
   mkdirSync(join(d, 'public/data'), { recursive: true })
-  const { escribe } = FLUJOS[wf]
+  const { escribe, plantilla } = FLUJOS[wf]
   for (const f of new Set([
     escribe,
     'indicadores.json',
@@ -187,44 +212,64 @@ function ingesta(
   ]))
     if (existsSync(resolve('public/data', f)))
       writeFileSync(join(d, 'public/data', f), readFileSync(resolve('public/data', f)))
-  writeFileSync(join(d, 'public/data/promises.json'), JSON.stringify({ frozenUntil }))
+  // Su ingesta añade también esta carpeta.
+  if (plantilla === 'journalist-report-response') {
+    mkdirSync(join(d, 'public/data/journalist-reports'))
+    writeFileSync(join(d, 'public/data/journalist-reports/x.json'), '{}')
+  }
+  const PROMESAS = 'public/data/promises.json'
+  writeFileSync(join(d, PROMESAS), JSON.stringify({ frozenUntil }))
   if (actas)
     writeFileSync(join(d, 'public/data/pleno-actas.json'), JSON.stringify({ items: actas }))
-  const publicado = () =>
-    existsSync(join(d, 'public/data', escribe))
-      ? readFileSync(join(d, 'public/data', escribe), 'utf8')
-      : null
-  const antes = publicado()
-  const issue = {
-    body: ahora,
-    createdAt: '2026-11-30T23:30:00Z',
-    lastEditedAt: editado,
-    labels: {
-      nodes: ['derecho-replica', ...(etiquetado ? ['publicar'] : [])].map((name) => ({ name })),
-    },
-    comments: { nodes: comentados },
-    timelineItems: {
-      pageInfo: { hasNextPage: false },
-      nodes: [
-        { createdAt: '2026-12-01T00:00:00Z', label: { name: 'derecho-replica' } },
-        ...[...(aprobado ? [aprobado] : []), ...otraVez].map((createdAt) => ({
-          createdAt,
-          label: { name: 'publicar' },
-        })),
-      ],
-    },
+  copyFileSync('scripts/empujar-replica.sh', join(d, 'scripts/empujar-replica.sh'))
+
+  const git = (...a) =>
+    execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], {
+      cwd: d,
+      env: GIT,
+      encoding: 'utf8',
+      stdio: 'pipe',
+      maxBuffer: 1 << 28,
+    })
+  const remoto = join(d, 'remoto.git')
+  git('init', '-q', '--bare', '-b', 'main', remoto)
+  git('init', '-q', '-b', 'main')
+  git('remote', 'add', 'origin', remoto)
+  const comitea = (mensaje) => {
+    git('add', 'public/data', 'scripts')
+    git('commit', '-q', '-m', mensaje)
+    git('push', '-q', '-u', 'origin', 'main')
   }
-  writeFileSync(join(d, 'api.json'), api ?? JSON.stringify({ data: { repository: { issue } } }))
-  writeFileSync(join(d, 'salida'), '')
+  comitea('x')
+  const enMain = (f) => git('--git-dir', remoto, 'show', `main:${f}`)
+  const historia = () => git('--git-dir', remoto, 'log', '--format=%s', 'main').trim().split('\n')
+
+  const etiquetas = load(readFileSync(`.github/ISSUE_TEMPLATE/${plantilla}.yml`, 'utf8')).labels
+  const issue = {
+    numero: NUMERO,
+    cuerpo: texto,
+    etiquetas: [...etiquetas, 'publicar'],
+    comentarios: [],
+    permiso: 'admin',
+  }
   writeFileSync(join(d, 'gh.log'), '')
-  const guion = (n, s) => writeFileSync(join(d, 'bin', n), s, { mode: 0o755 })
+  const guion = (n, t) => writeFileSync(join(d, 'bin', n), t, { mode: 0o755 })
   guion(
     'gh',
     `#!/bin/bash
-if [ "$1 $2" = "api graphql" ]; then cat "${d}/api.json"; else
-  echo "$@" >> "${d}/gh.log"
-  case "$*" in *"--body-file -"*) ${ghRoto ? 'cat >&2; exit 4' : `cat >> "${d}/gh.log"`} ;; esac
-fi
+if [ "$1 $2" = "api graphql" ]; then cat "${d}/api.json"; exit; fi
+case "$2" in */permission) cat "${d}/permiso"; exit ;; esac
+echo "$@" >> "${d}/gh.log"
+[ "$2" = comment ] || exit 0
+N="${d}/comentario-$(ls "${d}" | grep -c '^comentario-')"
+case "$4 $5" in
+  "--body-file -") cat > "$N" ;;
+  --body-file*) cat "$5" > "$N" ;;
+  *) printf '%s' "$5" > "$N" ;;
+esac
+case "$4" in --body-file)
+  ${ghRoto ? 'cat "$N" >&2; rm "$N"; exit 4' : `cat "$N" >> "${d}/gh.log"`} ;;
+esac
 `,
   )
   const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
@@ -237,6 +282,7 @@ fi
     `#!/bin/bash
 shift; [ "$1" = "--silent" ] && shift
 case "$1" in
+  refresh) exit 0 ;;
 ${casos.join('\n')}
 esac
 exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\${@:3}"
@@ -249,51 +295,163 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\
 exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "${resolve('scripts')}/$(basename "$2")" "\${@:3}"
 `,
   )
-  const contexto = (campos) => (expr) => {
-    const m = expr.match(/^steps\.(?:parse|empuja)\.outputs\.(\w+)$/)
-    if (m) return campos[m[1]] ?? ''
-    if (expr === 'github.event.issue.body') return evento ? foto : ''
-    if (expr === 'github.event.issue.number || inputs.issue_number') return '7'
-    if (expr === 'secrets.GITHUB_TOKEN') return 'x'
-    throw new Error(`expresión sin simular: ${expr}`)
+
+  /** `evento`: 'issues', 'workflow_dispatch' o 'issue_comment'; `dice`, el comentario o el código. */
+  function contexto(
+    evento,
+    { dice = '', asociacion = 'OWNER', esPR = false, etiqueta = 'publicar' },
+  ) {
+    const event = { sender: { login: 'alguien' }, repository: { default_branch: 'main' } }
+    if (evento !== 'workflow_dispatch')
+      event.issue = {
+        number: issue.numero,
+        body: issue.cuerpo,
+        labels: issue.etiquetas.map((name) => ({ name })),
+        ...(esPR ? { pull_request: { url: 'x' } } : {}),
+      }
+    if (evento === 'issues') event.label = { name: etiqueta }
+    if (evento === 'issue_comment') event.comment = { body: dice, author_association: asociacion }
+    return {
+      github: { event_name: evento, repository: 'x/y', actor: 'alguien', workflow: wf, event },
+      inputs:
+        evento === 'workflow_dispatch'
+          ? { issue_number: String(issue.numero), confirmacion: dice }
+          : undefined,
+      secrets: { GITHUB_TOKEN: 'x' },
+      steps: {},
+    }
   }
-  const corre = ({ run, env = {} }, campos = {}, extra = {}) => {
-    const vale = contexto(campos)
+
+  const publicado = () =>
+    existsSync(join(d, 'public/data', escribe))
+      ? readFileSync(join(d, 'public/data', escribe), 'utf8')
+      : null
+
+  function corre(p, ctx, extra = {}) {
+    if (p.if && !evalua(p.if, ctx)) return { codigo: null, salida: '', salta: true }
+    writeFileSync(join(d, 'salida'), '')
     const suyo = Object.fromEntries(
-      Object.entries(env).map(([k, v]) => [
+      Object.entries(p.env ?? {}).map(([k, v]) => [
         k,
-        String(v).replace(/\$\{\{\s*(.*?)\s*\}\}/g, (_m, e) => vale(e)),
+        String(v).replace(/\$\{\{\s*(.*?)\s*\}\}/g, (_m, e) => evalua(e, ctx)),
       ]),
     )
-    const r = spawnSync('bash', ['-c', run], {
+    const r = spawnSync('bash', ['-c', p.run], {
       cwd: d,
       encoding: 'utf8',
       env: {
-        ...process.env,
+        ...GIT,
         PATH: `${join(d, 'bin')}:${dirname(process.execPath)}:${process.env.PATH}`,
-        GITHUB_EVENT_NAME: evento ? 'issues' : 'workflow_dispatch',
+        GITHUB_EVENT_NAME: ctx.github.event_name,
         GITHUB_REPOSITORY: 'x/y',
         GITHUB_OUTPUT: join(d, 'salida'),
+        RUNNER_TEMP: d,
+        ESPERA: '0',
         ...suyo,
         ...extra,
       },
     })
+    if (p.id) ctx.steps[p.id] = { outputs: salidas(readFileSync(join(d, 'salida'), 'utf8')) }
     return { codigo: r.status, salida: `${r.stdout}${r.stderr}` }
   }
-  const leido = corre(paso(wf, 'Extract fields'))
-  const campos = salidas(readFileSync(join(d, 'salida'), 'utf8'))
-  const aplicar = leido.codigo === 0 ? corre(paso(wf, 'Apply'), campos) : null
+
+  /** Una pasada, hasta el paso `hasta` incluido; sin él, entera. */
+  function pasa(evento, opciones = {}, hasta = null) {
+    const ctx = contexto(evento, opciones)
+    // Lo que baja `actions/checkout`.
+    git('checkout', '-q', '-f', 'main')
+    git('clean', '-fdq', 'public')
+    git('fetch', '-q', 'origin')
+    git('reset', '-q', '--hard', 'origin/main')
+    writeFileSync(join(d, 'permiso'), issue.permiso)
+    writeFileSync(
+      join(d, 'api.json'),
+      api ??
+        JSON.stringify({
+          data: {
+            repository: {
+              issue: {
+                body: issue.cuerpo,
+                createdAt: '2026-11-30T23:30:00Z',
+                labels: { nodes: issue.etiquetas.map((name) => ({ name })) },
+                comments: { nodes: issue.comentarios },
+              },
+            },
+          },
+        }),
+    )
+    const antes = publicado()
+    const nuevos = () =>
+      Array.from({ length: 50 }, (_, n) => join(d, `comentario-${n}`)).filter(existsSync)
+    const habia = nuevos().length
+    const hechos = {}
+    const trabajo = load(leer(wf)).jobs.ingest
+    if (evalua(trabajo.if, ctx))
+      for (const p of trabajo.steps.filter((x) => x.run && !/^npm ci/.test(x.run))) {
+        const r = (hechos[p.name.split(' ')[0]] = corre(p, ctx))
+        if (r.codigo) break
+        if (hasta && p.name.startsWith(hasta)) break
+      }
+    const suyos = nuevos()
+      .slice(habia)
+      .map((f) => readFileSync(f, 'utf8'))
+    issue.comentarios.push(...suyos.map((body) => ({ body, viewerDidAuthor: true })))
+    return {
+      ctx,
+      hechos,
+      antes,
+      comentarios: suyos.join('\n\n'),
+      publicado: publicado(),
+      rojo: Object.values(hechos).some((r) => r.codigo),
+    }
+  }
   return {
     d,
-    antes,
+    issue,
+    pasa,
     corre,
+    git,
+    remoto,
+    comitea,
+    enMain,
+    historia,
     diario: () => readFileSync(join(d, 'gh.log'), 'utf8'),
-    leido,
-    campos,
-    aplicar,
-    comentarios: readFileSync(join(d, 'gh.log'), 'utf8'),
-    publicado: publicado(),
-    intacto: publicado() === antes,
+    veda: (hasta) => {
+      git('checkout', '-q', '-f', 'main')
+      git('pull', '-q')
+      writeFileSync(join(d, PROMESAS), JSON.stringify({ frozenUntil: hasta }))
+      comitea('veda')
+    },
+  }
+}
+
+/**
+ * Los pasos de leer y aplicar, en la pasada que publica: el extracto de `texto` ya se
+ * enseñó y se confirma. Si `texto` no se puede leer, en la que enseña. Con `evento:
+ * false`, a mano. `comentados` sustituye a lo que enseñó el workflow.
+ */
+function ingesta(wf, texto, { evento = true, comentados, ...sitio } = {}) {
+  const m = monta(wf, texto, sitio)
+  let ex = null
+  try {
+    ex = extractoDe(wf, texto)
+  } catch {
+    // No hay extracto que confirmar: se queda en la primera pasada.
+  }
+  m.issue.comentarios = comentados ?? (ex ? [{ body: ex.body, viewerDidAuthor: true }] : [])
+  const p = !ex
+    ? m.pasa(evento ? 'issues' : 'workflow_dispatch', {}, 'Apply')
+    : evento
+      ? m.pasa('issue_comment', { dice: `/publicar ${ex.codigo}` }, 'Apply')
+      : m.pasa('workflow_dispatch', { dice: ex.codigo }, 'Apply')
+  return {
+    ...m,
+    ...p,
+    corre: (paso, extra) => m.corre(paso, p.ctx, extra),
+    leido: p.hechos.Extract,
+    campos: p.ctx.steps.parse?.outputs ?? {},
+    aplicar: p.hechos.Apply ?? null,
+    intacto: p.publicado === p.antes,
   }
 }
 const T = 60_000
@@ -309,128 +467,291 @@ it('se prueban todas las ingestas que hay', () => {
   expect(Object.keys(FLUJOS).sort()).toEqual(ficheros().filter((f) => /^ingest-/.test(f)))
 })
 
+/**
+ * El guion que lee es uno y sus pasos son iguales en las seis
+ * (`ingesta-aprobacion.test.js`): lo que sólo depende de él se prueba en dos.
+ */
+const DOS = new Set(['ingest-eficiencia-responses.yml', VOTOS])
+
 describe.each(Object.keys(FLUJOS))('%s', (wf) => {
+  const enDos = DOS.has(wf) ? it : () => {}
+  const dato = `public/data/${FLUJOS[wf].escribe}`
+  const { texto: campoTexto, valores } = FLUJOS[wf]
+  const OTRA = 'Un texto cambiado que nadie ha aprobado todavía.'
+  const cambiado = () => cuerpo(wf, { [campoTexto]: OTRA })
+  /** Con el extracto ya enseñado por el workflow, y lo que hay que decir para confirmarlo. */
+  function mostrado(texto = cuerpo(wf), sitio) {
+    const m = monta(wf, texto, sitio)
+    const p = m.pasa('issues')
+    expect(p.rojo, JSON.stringify(p.hechos)).toBe(false)
+    return { m, p, dice: p.comentarios.match(/^\/publicar [0-9a-f]{16}$/m)?.[0] }
+  }
+  const sinPublicar = (m) => {
+    expect(m.historia().filter((l) => /from #/.test(l))).toEqual([])
+    expect(m.diario()).not.toContain('issue close')
+  }
+
   it(
-    'publica lo aprobado y deja constancia, al etiquetar y a mano, también con CRLF',
+    'la etiqueta enseña y no publica; el código lo publica; repetido, dice que ya está',
     () => {
-      for (const [texto, evento] of [
-        [cuerpo(wf), true],
-        [cuerpo(wf).replaceAll('\n', '\r\n'), false],
+      for (const [texto, aMano] of [
+        [cuerpo(wf), false],
+        [cuerpo(wf).replaceAll('\n', '\r\n'), true],
       ]) {
-        const r = ingesta(wf, texto, { evento, editado: '2026-12-05T09:59:59Z' })
-        pasa(r)
-        expect(`${r.publicado}${JSON.stringify(r.campos)}`).not.toContain('_No response_')
-        for (const v of Object.values(FLUJOS[wf].valores))
-          if (v !== 'no aplica') expect(r.comentarios).toContain(v)
-        expect(r.comentarios).toContain('lo que se intenta publicar')
-        expect(r.comentarios).toContain(CITA)
+        const m = monta(wf, texto)
+        const antes = m.historia()
+        const una = m.pasa(aMano ? 'workflow_dispatch' : 'issues')
+        expect(una.rojo, JSON.stringify(una.hechos)).toBe(false)
+        expect(m.historia()).toEqual(antes)
+        expect(una.hechos.Commit.salta && una.hechos.Close.salta).toBe(true)
+        expect(m.diario()).not.toContain('issue close')
+        const { body, codigo } = extractoDe(wf, texto)
+        expect(una.comentarios.trim()).toBe(body)
+        expect(body).toContain(CITA)
+        for (const v of Object.values(valores)) if (v !== 'no aplica') expect(body).toContain(v)
+
+        const dice = aMano ? codigo : `/publicar ${codigo}`
+        const dos = m.pasa(aMano ? 'workflow_dispatch' : 'issue_comment', { dice })
+        expect(dos.rojo, JSON.stringify(dos.hechos)).toBe(false)
+        expect(m.historia()).toHaveLength(antes.length + 1)
+        expect(m.enMain(dato)).toContain(CITA)
+        expect(m.enMain(dato)).not.toContain('_No response_')
+        expect(dos.comentarios).toContain(':white_check_mark:')
+        expect(m.diario()).toContain(`issue close ${NUMERO}`)
+
+        const tres = m.pasa(aMano ? 'workflow_dispatch' : 'issue_comment', { dice })
+        expect(tres.rojo).toBe(false)
+        expect(tres.comentarios).toContain('Ya está publicada')
+        expect(tres.hechos.Apply.salta).toBe(true)
+        expect(m.historia()).toHaveLength(antes.length + 1)
       }
     },
     T,
   )
 
-  const cambiado = cuerpo(wf).replace(CITA, 'Un texto cambiado que nadie ha aprobado todavía.')
-  it.each([
-    ['editado tras aprobarlo', { ahora: cambiado, editado: '2026-12-05T10:00:30Z' }, /se editó/],
-    [
-      'editado tras aprobarlo, a mano',
-      { evento: false, editado: '2026-12-05T10:00:30Z' },
-      /se editó/,
-    ],
-    ['editado y vuelto a aprobar a la vez', { ahora: cambiado }, /ya no es el que había/],
-    ['a mano y sin la etiqueta puesta', { evento: false, etiquetado: false }, /ya no lleva/],
-    ['a mano y sin aprobar', { evento: false, aprobado: null }, /no consta/],
-    ['sin poder preguntar a la API', { api: '{"data":null}' }, /no se ha podido comprobar/],
-    [
-      'sin saber si se editó',
-      { api: '{"data":{"repository":{"issue":{"body":"x"}}}}' },
-      /no se ha/,
-    ],
-  ])(
-    '%s: no publica y dice por qué',
-    (_que, extra, motivo) => {
-      const r = ingesta(wf, cuerpo(wf), extra)
-      expect(r.leido.codigo).toBe(1)
-      expect(r.comentarios).toMatch(motivo)
-      expect(r.comentarios).toContain('volver a ponerla')
-      expect(r.comentarios).not.toContain('lo que se intenta publicar')
-      expect(r.campos).toEqual({})
-      expect(r.intacto).toBe(true)
+  it(
+    'editado entre las dos pasadas: no se publica si cambia lo que se publica',
+    () => {
+      const { m, dice } = mostrado()
+      m.issue.cuerpo = cambiado()
+      const p = m.pasa('issue_comment', { dice })
+      expect(p.rojo).toBe(true)
+      expect(p.comentarios).toContain('ha cambiado desde que se enseñó el extracto')
+      expect(p.comentarios).toContain('quitar la etiqueta «publicar» y volver a ponerla')
+      expect(p.comentarios).not.toContain(OTRA)
+      sinPublicar(m)
+      // Otra vez la etiqueta enseña el texto nuevo; el código viejo ya no vale.
+      const otra = m.pasa('issues')
+      expect(otra.comentarios).toContain(OTRA)
+      expect(m.pasa('issue_comment', { dice }).comentarios).toContain(
+        'no es el del último extracto',
+      )
+      sinPublicar(m)
+      const [nuevo] = otra.comentarios.match(/^\/publicar [0-9a-f]{16}$/m)
+      expect(m.pasa('issue_comment', { dice: nuevo }).rojo).toBe(false)
+      expect(m.enMain(dato)).toContain(OTRA)
+      expect(m.enMain(dato)).not.toContain(CITA)
+    },
+    T,
+  )
+
+  enDos(
+    'editado sin tocar lo que se publica: se publica',
+    () => {
+      const { m, dice } = mostrado()
+      m.issue.cuerpo = `${m.issue.cuerpo.replaceAll('\n', '\r\n')}\r\n\r\n`
+      expect(m.pasa('issue_comment', { dice: `${dice}\n` }).rojo).toBe(false)
+      expect(m.enMain(dato)).toContain(CITA)
+    },
+    T,
+  )
+
+  enDos(
+    'lo que no es la orden no la dispara ni recibe respuesta; otro código, sí la recibe',
+    () => {
+      const { m, dice } = mostrado()
+      for (const nada of [
+        'Gracias, lo miro.',
+        `Pon ${dice}`,
+        dice.slice(0, -1),
+        `${dice}0`,
+        `/publicar ABCDEF${dice.slice(16)}`,
+        `${dice} gracias`,
+        `${dice}\n$(touch colado)`,
+        '/publicar $(touch colado)',
+      ]) {
+        const p = m.pasa('issue_comment', { dice: nada })
+        expect(p.rojo, nada).toBe(false)
+        expect(p.comentarios, nada).toBe('')
+        expect(p.ctx.steps.parse?.outputs ?? {}, nada).toEqual({})
+      }
+      expect(existsSync(join(m.d, 'colado'))).toBe(false)
+      const deOtroIssue = extractoDe(wf, cuerpo(wf), 8).codigo
+      expect(dice).not.toContain(deOtroIssue)
+      for (const malo of ['0123456789abcdef', deOtroIssue]) {
+        const p = m.pasa('issue_comment', { dice: `/publicar ${malo}` })
+        expect(p.rojo).toBe(true)
+        expect(p.comentarios).toContain('no es el del último extracto')
+        expect(p.comentarios).toContain('volver a ponerla')
+      }
+      // A mano, un código mal copiado sale en rojo: no vuelve a enseñar ni publica.
+      const aMano = m.pasa('workflow_dispatch', { dice: dice.slice(10, -1) })
+      expect(aMano.rojo).toBe(true)
+      expect(aMano.comentarios).toBe('')
+      sinPublicar(m)
     },
     T,
   )
 
   it(
+    'quien no tiene permiso de escritura no enseña ni publica',
+    () => {
+      const { m, dice } = mostrado()
+      for (const permiso of ['read', 'triage', 'none', '']) {
+        m.issue.permiso = permiso
+        for (const p of [
+          m.pasa('issues'),
+          m.pasa('issue_comment', { dice, asociacion: 'COLLABORATOR' }),
+          m.pasa('workflow_dispatch', { dice: dice.slice(10) }),
+        ]) {
+          expect(p.rojo).toBe(true)
+          expect(Object.keys(p.hechos)).toEqual(['Sólo'])
+        }
+      }
+      // Un desconocido ni siquiera arranca el trabajo: sin eso, cualquiera pondría
+      // pasadas en rojo o desplazaría de la cola a la que confirma.
+      for (const asociacion of ['NONE', 'CONTRIBUTOR', 'FIRST_TIME_CONTRIBUTOR'])
+        expect(m.pasa('issue_comment', { dice, asociacion }).hechos).toEqual({})
+      sinPublicar(m)
+    },
+    T,
+  )
+
+  it(
+    'el trabajo sólo arranca en issues de su formulario y con la etiqueta puesta',
+    () => {
+      const { m, dice } = mostrado()
+      const todas = m.issue.etiquetas
+      expect(m.pasa('issues', { etiqueta: 'bug' }).hechos).toEqual({})
+      expect(m.pasa('issue_comment', { dice, esPR: true }).hechos).toEqual({})
+      const exige = todas.filter((e) => load(leer(wf)).jobs.ingest.if.includes(`'${e}'`))
+      expect(exige.length).toBeGreaterThanOrEqual(2)
+      for (const falta of exige) {
+        m.issue.etiquetas = todas.filter((e) => e !== falta)
+        expect(m.pasa('issue_comment', { dice }).hechos, falta).toEqual({})
+      }
+      // Quitada después de comentar: el evento aún la trae y la API no. A mano, lo mismo.
+      m.issue.etiquetas = todas.filter((e) => e !== 'publicar')
+      const p = m.pasa('workflow_dispatch', { dice: dice.slice(10) })
+      expect(p.rojo).toBe(true)
+      expect(p.comentarios).toContain('ya no lleva la etiqueta «publicar»')
+      sinPublicar(m)
+    },
+    T,
+  )
+
+  enDos(
+    'un extracto imitado por otro no autoriza nada',
+    () => {
+      const m = monta(wf, cambiado())
+      const falso = extractoDe(wf, cambiado())
+      m.issue.comentarios.push({ body: falso.body, viewerDidAuthor: false })
+      const p = m.pasa('issue_comment', { dice: `/publicar ${falso.codigo}` })
+      expect(p.rojo).toBe(true)
+      expect(p.comentarios).toContain('no hay ningún extracto que confirmar')
+      sinPublicar(m)
+    },
+    T,
+  )
+
+  enDos(
+    'sin poder preguntar a la API o al historial: no publica y lo dice',
+    () => {
+      for (const api of ['{"data":null}', '{"data":{"repository":{"issue":{"body":"x"}}}}']) {
+        const r = ingesta(wf, cuerpo(wf), { api })
+        expect(r.leido.codigo).toBe(1)
+        expect(r.comentarios).toContain('no se ha podido comprobar')
+        expect(r.campos).toEqual({})
+        expect(r.intacto).toBe(true)
+      }
+      const m = monta(wf, cuerpo(wf))
+      const { ctx } = m.pasa('issues', {}, 'Sólo')
+      rmSync(join(m.d, '.git'), { recursive: true })
+      expect(m.corre(paso(wf, 'Extract fields'), ctx).codigo).toBe(1)
+      expect(m.diario()).toContain('no se ha podido comprobar si ya está publicado')
+    },
+    T,
+  )
+
+  enDos(
     'con un comentario HTML o un rótulo repetido: no publica y dice por qué',
     () => {
-      const { texto } = FLUJOS[wf]
       const rotulo = cuerpo(wf).split('\n')[0]
       for (const [mal, motivo] of [
         [`${CITA}\n<!-- oculto -->`, /comentario HTML/],
         [`${CITA}\n\n${rotulo}\n\notro`, /más de una vez/],
       ]) {
-        const r = ingesta(wf, cuerpo(wf, { [texto]: mal }))
-        expect(r.leido.codigo).toBe(1)
-        expect(r.comentarios).toMatch(motivo)
-        expect(r.comentarios).toContain('texto corriente')
-        expect(r.comentarios).toMatch(/Es la línea \d+ del issue:\n\n```text\n/)
-        expect(r.comentarios).not.toContain('lo que se intenta publicar')
-        expect(r.intacto).toBe(true)
+        const { m, dice } = mostrado()
+        m.issue.cuerpo = cuerpo(wf, { [campoTexto]: mal })
+        for (const r of [m.pasa('issues'), m.pasa('issue_comment', { dice })]) {
+          expect(r.hechos.Extract.codigo).toBe(1)
+          expect(r.comentarios).toMatch(motivo)
+          expect(r.comentarios).toContain('texto corriente')
+          expect(r.comentarios).toMatch(/Es la línea \d+ del issue:\n\n```text\n/)
+          expect(r.comentarios).not.toContain('SHA-256')
+        }
+        sinPublicar(m)
       }
     },
     T,
   )
 
   it(
-    'editado entre dos aprobaciones: avisa una vez, y la siguiente etiqueta publica',
+    'lo que rechaza la orden se dice en la primera pasada, sin código que confirmar',
     () => {
-      const editado = '2026-12-05T11:00:00Z'
-      const segunda = '2026-12-05T12:00:00Z'
-      const una = ingesta(wf, cuerpo(wf), { editado, otraVez: [segunda] })
-      expect(una.leido.codigo).toBe(1)
-      expect(una.comentarios).toContain('ha cambiado desde la primera vez que se aprobó')
-      expect(una.comentarios.trimEnd().endsWith(MARCA_CAMBIO)).toBe(true)
-      expect(una.comentarios).not.toContain(CITA)
-      expect(una.intacto).toBe(true)
-
-      const aviso = { createdAt: '2026-12-05T12:00:40Z', body: una.comentarios }
-      const otraVez = [segunda, '2026-12-05T13:00:00Z']
-      const con = (c) => ingesta(wf, cuerpo(wf), { editado, otraVez, comentados: [c] })
-      const dos = con({ ...aviso, viewerDidAuthor: true })
-      pasa(dos)
-      // El aviso imitado por otro, o la marca citada dentro de otro comentario, no.
-      for (const falso of [
-        { ...aviso, viewerDidAuthor: false },
-        { ...aviso, viewerDidAuthor: true, body: `${MARCA_CAMBIO}\n\nVuelve a enviarlo.` },
-      ])
-        expect(con(falso).intacto).toBe(true)
+      const m = monta(wf, cuerpo(wf, { [campoTexto]: 'Corto.' }))
+      const p = m.pasa('issues')
+      expect(p.hechos.Apply.codigo).toBe(1)
+      expect(p.comentarios).toContain('No se ha publicado')
+      expect(p.comentarios).not.toContain('/publicar ')
+      sinPublicar(m)
     },
     T,
   )
 
-  it(
-    'el texto no llega a la consola al leerlo, tampoco si `gh` falla y lo repite',
+  enDos(
+    'el texto no llega a la consola al leerlo ni al enseñarlo, tampoco si `gh` falla y lo repite',
     () => {
-      const { texto } = FLUJOS[wf]
       const hostil = `${CITA}\n::error file=x::falso\nx ##[error]falso`
       const separador = `${CITA}\u2028::error::falso\u2029##[error]falso`
       for (const [mal, extra] of [
         [hostil, {}],
         [hostil, { ghRoto: true }],
         [separador, {}],
+        [separador, { ghRoto: true }],
         [CITA, { api: `${hostil}{` }],
       ]) {
-        const { leido } = ingesta(wf, cuerpo(wf, { [texto]: mal }), extra)
-        expect(leido.salida).not.toContain('falso')
-        expect(leido.salida).not.toContain(CITA)
+        const m = monta(wf, cuerpo(wf, { [campoTexto]: mal }), extra)
+        const { hechos } = m.pasa('issues')
+        const leido = hechos.Extract
+        const seLee = mal === hostil
+        for (const { salida } of [leido, hechos.Show ?? leido]) {
+          expect(salida).not.toContain('falso')
+          expect(salida).not.toContain(CITA)
+        }
         const [, marca] = leido.salida.match(/^::stop-commands::(\S+)$/m)
         const ordenes = leido.salida.split('\n').filter((l) => /::|##\[/.test(l))
         expect(ordenes.slice(0, 2)).toEqual([`::stop-commands::${marca}`, `::${marca}::`])
-        if (extra.ghRoto) expect(leido.salida).toContain('| gh issue comment ha salido con 4')
         expect(ordenes.slice(2).every((l) => l.startsWith('::error::no se ha publicado'))).toBe(
           true,
         )
-        expect(leido.codigo).toBe(mal === hostil && !extra.ghRoto ? 0 : 1)
+        expect(leido.codigo).toBe(seLee ? 0 : 1)
+        if (extra.ghRoto && !seLee)
+          expect(leido.salida).toContain('| gh issue comment ha salido con 4')
+        if (extra.ghRoto && seLee) {
+          expect(hechos.Show.codigo).toBe(1)
+          expect(hechos.Show.salida).toContain('no se ha podido enseñar el extracto')
+        }
       }
     },
     T,
@@ -480,12 +801,28 @@ describe.each(REPLICAS)('%s, en veda', (wf) => {
   it(
     'en veda dice que espera, con palabras, y no escribe',
     () => {
+      // Empieza entre las dos pasadas: el extracto ya se había enseñado.
       const r = ingesta(wf, cuerpo(wf), { frozenUntil: '2999-06-06' })
       expect(r.aplicar.codigo).not.toBe(0)
       expect(r.comentarios).toContain('periodo electoral')
       expect(r.comentarios).not.toContain(':x:')
       expect(r.comentarios).toContain('leer otra vez la réplica entera')
       expect(r.intacto).toBe(true)
+
+      // Y con la veda ya puesta, la etiqueta no enseña nada que confirmar.
+      const m = monta(wf, cuerpo(wf))
+      const { codigo } = extractoDe(wf, cuerpo(wf))
+      expect(m.pasa('issues').rojo).toBe(false)
+      m.veda('2999-06-06')
+      for (const p of [
+        m.pasa('issue_comment', { dice: `/publicar ${codigo}` }),
+        m.pasa('issues'),
+      ]) {
+        expect(p.hechos.Apply.codigo).toBe(1)
+        expect(p.comentarios).toContain('periodo electoral')
+        expect(p.comentarios).not.toContain('SHA-256')
+      }
+      expect(m.historia()).toEqual(['veda', 'x'])
     },
     T,
   )
@@ -712,27 +1049,7 @@ describe('un voto de pleno', () => {
     function empuja(ajeno, refresh = 'exit 0') {
       const r = ingesta(VOTOS, cuerpo(VOTOS))
       bien(r)
-      const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' }
-      for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete env[k]
-      const git = (...a) =>
-        execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], {
-          cwd: r.d,
-          env,
-          encoding: 'utf8',
-          stdio: 'pipe',
-        })
-      const remoto = join(r.d, 'remoto.git')
-      git('init', '-q', '--bare', '-b', 'main', remoto)
-      git('init', '-q', '-b', 'main')
-      git('remote', 'add', 'origin', remoto)
-      // `main` como estaba antes de aplicar el voto.
-      writeFileSync(join(r.d, FICHERO), r.antes)
-      mkdirSync(join(r.d, 'scripts'))
-      copyFileSync('scripts/empujar-replica.sh', join(r.d, 'scripts/empujar-replica.sh'))
-      git('add', 'public/data', 'scripts')
-      git('commit', '-q', '-m', 'x')
-      git('push', '-q', '-u', 'origin', 'main')
-      writeFileSync(join(r.d, FICHERO), r.publicado)
+      const { git, remoto, enMain } = r
       if (ajeno) {
         const otro = join(r.d, 'otro')
         git('clone', '-q', remoto, otro)
@@ -747,22 +1064,15 @@ describe('un voto de pleno', () => {
         `#!/bin/bash\n[ "$3" = refresh ] || exit 9\necho '{}' > public/data/derivado.json\necho public/data/derivado.json\n${refresh}\n`,
         { mode: 0o755 },
       )
-      const limpio = { GIT_CONFIG_GLOBAL: '/dev/null', ESPERA: '0' }
-      for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) limpio[k] = undefined
-      const hecho = r.corre(paso(VOTOS, 'Commit'), r.campos, limpio)
-      const enMain = (f) => git('--git-dir', remoto, 'show', `main:${f}`)
-      const historia = git('--git-dir', remoto, 'log', '--format=%s', 'main').trim().split('\n')
-      const alCerrar = {
-        ...r.campos,
-        ...salidas(readFileSync(join(r.d, 'salida'), 'utf8')),
-      }
-      return { r, hecho, enMain, historia, git, remoto, alCerrar }
+      const hecho = r.corre(paso(VOTOS, 'Commit'))
+      const historia = r.historia()
+      return { r, hecho, enMain, historia, git, remoto }
     }
 
     it(
       'sube el voto con sus derivados y nada más, y cierra el issue',
       () => {
-        const { r, hecho, enMain, historia, git, remoto, alCerrar } = empuja()
+        const { r, hecho, enMain, historia, git, remoto } = empuja()
         expect(hecho.codigo, hecho.salida).toBe(0)
         expect(historia).toEqual(['feat(pleno-vote): ingest from #7', 'x'])
         expect(enMain(FICHERO)).toBe(r.publicado)
@@ -770,7 +1080,7 @@ describe('un voto de pleno', () => {
           git('--git-dir', remoto, 'show', '--name-only', '--format=', 'main').trim().split('\n'),
         ).toEqual(['public/data/derivado.json', FICHERO])
 
-        const cierre = r.corre(paso(VOTOS, 'Close'), alCerrar)
+        const cierre = r.corre(paso(VOTOS, 'Close'))
         expect(cierre.codigo, cierre.salida).toBe(0)
         expect(r.diario()).toContain(`Voto \`${PLENO.id}-99\` incorporado`)
         expect(r.diario()).toContain('issue close 7')
@@ -782,14 +1092,14 @@ describe('un voto de pleno', () => {
     it(
       'si falla rehacer los derivados: el voto sale igual, y se dice en el registro y al cerrar',
       () => {
-        const { r, hecho, enMain, git, remoto, alCerrar } = empuja(null, 'exit 1')
+        const { r, hecho, enMain, git, remoto } = empuja(null, 'exit 1')
         expect(hecho.codigo, hecho.salida).toBe(0)
         expect(hecho.salida).toContain('::warning::')
         expect(enMain(FICHERO)).toBe(r.publicado)
         expect(
           git('--git-dir', remoto, 'show', '--name-only', '--format=', 'main').trim().split('\n'),
         ).toEqual([FICHERO])
-        const cierre = r.corre(paso(VOTOS, 'Close'), alCerrar)
+        const cierre = r.corre(paso(VOTOS, 'Close'))
         expect(cierre.codigo, cierre.salida).toBe(0)
         expect(r.diario()).toContain('ficheros derivados no se han podido rehacer')
         expect(r.diario()).toContain('pasada de la noche')
@@ -801,13 +1111,13 @@ describe('un voto de pleno', () => {
     it(
       'si el voto está subido y no se puede comentar, la pasada sale en rojo',
       () => {
-        const { r, alCerrar } = empuja()
+        const { r } = empuja()
         writeFileSync(
           join(r.d, 'bin/gh'),
           `#!/bin/bash\necho "$@" >> "${r.d}/gh.log"\n[ "$2" != comment ]\n`,
           { mode: 0o755 },
         )
-        expect(r.corre(paso(VOTOS, 'Close'), alCerrar).codigo).not.toBe(0)
+        expect(r.corre(paso(VOTOS, 'Close')).codigo).not.toBe(0)
         expect(r.diario()).not.toContain('issue close')
       },
       T,
@@ -859,8 +1169,8 @@ describe('un voto de pleno', () => {
         expect(enMain(FICHERO)).not.toContain(CITA)
         expect(r.diario()).toContain('otro cambio publicado mientras tanto toca el mismo fichero')
         expect(r.diario()).toContain('El formulario sigue en este issue')
-        // Con el paso en rojo, Actions no llega a «Close»: no lleva ningún `if:`.
-        expect(paso(VOTOS, 'Close').if).toBeUndefined()
+        // Con el paso en rojo, Actions no llega a «Close»: su `if:` no dice lo contrario.
+        expect(paso(VOTOS, 'Close').if).toBe("steps.parse.outputs.paso == 'publicar'")
       },
       T,
     )
@@ -920,7 +1230,6 @@ describe('la réplica a un resultado', () => {
         receivedAt: '2026-12-01',
         periodo: RESULTADO.periodo,
       })
-      expect(r.comentarios).toContain(quote)
       expect(existsSync(join(r.d, 'colado'))).toBe(false)
     },
     T,
@@ -966,19 +1275,9 @@ describe('la réplica a un resultado', () => {
     'la primera se comitea, aunque el fichero no existiera',
     () => {
       const r = ingesta(WF, cuerpo(WF))
-      const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', ISSUE_NUMBER: '7' }
-      for (const k of ['GIT_DIR', 'GIT_INDEX_FILE', 'GIT_WORK_TREE']) delete env[k]
-      const git = (...a) => execFileSync('git', a, { cwd: r.d, env, encoding: 'utf8' })
-      const remoto = join(r.d, 'remoto.git')
-      git('init', '-q', '--bare', remoto)
-      git('init', '-q', '-b', 'main')
-      git('remote', 'add', 'origin', remoto)
-      git('-c', 'user.name=x', '-c', 'user.email=x@x', 'commit', '-q', '--allow-empty', '-m', 'x')
-      git('push', '-q', '-u', 'origin', 'main')
-      mkdirSync(join(r.d, 'scripts'))
-      copyFileSync('scripts/empujar-replica.sh', join(r.d, 'scripts/empujar-replica.sh'))
-      execFileSync('bash', ['-c', paso(WF, 'Commit').run], { cwd: r.d, env, stdio: 'pipe' })
-      const subidos = git('--git-dir', remoto, 'show', '--name-only', '--format=%s', 'main')
+      const hecho = r.corre(paso(WF, 'Commit'))
+      expect(hecho.codigo, hecho.salida).toBe(0)
+      const subidos = r.git('--git-dir', r.remoto, 'show', '--name-only', '--format=%s', 'main')
       expect(subidos).toContain('from #7')
       expect(subidos.trim().split('\n').slice(1).filter(Boolean)).toEqual([
         'public/data/resultados-replicas.json',

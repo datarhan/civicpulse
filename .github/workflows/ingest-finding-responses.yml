@@ -1,8 +1,10 @@
 name: Ingest finding responses
 
 # Publicar exige APROBACIÓN. La plantilla del issue pone la etiqueta que lo
-# enruta; la que publica es `publicar`, que ninguna plantilla pone y que aplica
-# un mantenedor después de comprobar que el texto viene de quien dice venir.
+# enruta; la que cuenta es `publicar`, que ninguna plantilla pone y que aplica
+# un mantenedor después de comprobar que el texto viene de quien dice venir. Esa
+# etiqueta sólo enseña en un comentario lo que se publicaría; publica el
+# comentario «/publicar <código>» de un mantenedor, con el código de ese texto.
 # Hasta el 2026-09-25 la etiqueta de la propia plantilla bastaba para comitear en
 # main y desplegar, y `edited` volvía a publicar en cada edición: cualquiera con
 # cuenta de GitHub podía publicar un texto bajo el nombre de un grupo.
@@ -11,11 +13,17 @@ name: Ingest finding responses
 on:
   issues:
     types: [labeled]
+  issue_comment:
+    types: [created]
   workflow_dispatch:
     inputs:
       issue_number:
         description: Issue number to re-process
         required: true
+      confirmacion:
+        description: 'Vacío para ver el extracto; para publicarlo, las 16 cifras de su código'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -37,9 +45,17 @@ jobs:
     # llevan `derecho-replica`— y comentara «no se pudieron extraer los campos
     # obligatorios» sobre una réplica válida, que para quien la escribió es
     # indistinguible de un rechazo.
+    # El comentario que confirma lo filtra aquí quien puede escribirlo, para que un
+    # desconocido no ocupe la cola del issue ni ponga pasadas en rojo; el permiso de
+    # verdad lo mira el primer paso. `issue_comment` llega también de los PR.
     if: >
       github.event_name == 'workflow_dispatch' ||
-      (github.event.label.name == 'publicar' &&
+      (((github.event_name == 'issues' && github.event.label.name == 'publicar') ||
+        (github.event_name == 'issue_comment' &&
+          !github.event.issue.pull_request &&
+          startsWith(github.event.comment.body, '/publicar ') &&
+          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+          contains(github.event.issue.labels.*.name, 'publicar'))) &&
         contains(github.event.issue.labels.*.name, 'derecho-replica') &&
         contains(github.event.issue.labels.*.name, 'hallazgo'))
     steps:
@@ -77,15 +93,15 @@ jobs:
 
       - run: npm ci --no-audit --no-fund
 
-      # Las cinco ingestas de réplicas leen el issue con este guion: el texto que
-      # había al poner la etiqueta, y nada si se editó después o si GitHub no lo
-      # enseña como se lee. Deja en el issue lo que manda publicar.
+      # El mismo guion en las seis. Con la etiqueta, prepara el extracto que se enseña
+      # (`paso=mostrar`); con «/publicar <código>», comprueba que ese extracto es lo
+      # que dice ahora el issue (`paso=publicar`). Sin `paso`, no hay nada que hacer.
       - name: Extract fields from issue body
         id: parse
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
-          BODY_EVENTO: ${{ github.event.issue.body }}
+          CONFIRMACION: ${{ github.event.comment.body || inputs.confirmacion }}
         run: |
           set -euo pipefail
           MARCA="fin-$(node -p 'crypto.randomUUID()')"
@@ -98,7 +114,10 @@ jobs:
             exit 1
           fi
 
+      # En las dos pasadas: en la primera se prueba, y lo escrito se pierde con la
+      # máquina; así quien aprueba sabe antes de confirmar si se va a rechazar.
       - name: Apply via finding-reply CLI
+        if: steps.parse.outputs.paso != ''
         env:
           FINDING_ID: ${{ steps.parse.outputs.finding_id }}
           PARTY: ${{ steps.parse.outputs.party }}
@@ -127,10 +146,25 @@ jobs:
             exit 1
           fi
 
-      - name: Commit + push if diff
+      # Aquí acaba la primera pasada. Sin la salida de `gh`, que podría repetir el texto.
+      - name: Show the extract
+        if: steps.parse.outputs.paso == 'mostrar'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+        run: |
+          set -euo pipefail
+          if ! gh issue comment "$ISSUE_NUMBER" --body-file "${RUNNER_TEMP}/extracto.md" > /dev/null 2>&1; then
+            echo "::error::no se ha podido enseñar el extracto en el issue #${ISSUE_NUMBER}"
+            exit 1
+          fi
+
+      - name: Commit + push if diff
+        if: steps.parse.outputs.paso == 'publicar'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
+          HUELLA: ${{ steps.parse.outputs.huella }}
         run: |
           set -euo pipefail
           if git diff --quiet public/data/pleno-findings.json; then
@@ -149,10 +183,12 @@ jobs:
           REDERIVADOS="$(npm run --silent refresh -- --rebuilt-paths 2>/dev/null | while IFS= read -r p; do [ -e "$p" ] && printf '%s ' "$p"; done)" || REDERIVADOS=""
           git add public/data/pleno-findings.json
           if [ -n "$REDERIVADOS" ]; then git add -- $REDERIVADOS; fi
-          git commit -m "feat(findings): ingest réplica from #${ISSUE_NUMBER}"
+          # La huella en el mensaje es lo que dice, a la siguiente, que ya está publicado.
+          git commit -m "feat(findings): ingest réplica from #${ISSUE_NUMBER}" -m "Extracto-SHA256: ${HUELLA}"
           bash scripts/empujar-replica.sh
 
       - name: Close the issue
+        if: steps.parse.outputs.paso == 'publicar'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}

@@ -6,10 +6,12 @@ import {
   FORMULARIOS,
   ReplicaIlegible,
   bloque,
-  constancia,
+  codigoConfirmado,
+  extracto,
+  huella,
+  huellaMostrada,
   leerReplica,
-  motivoParaNoFiarse,
-  type EstadoDelIssue,
+  motivoParaNoConfirmar,
 } from '../scripts/lib/ingesta-replica'
 import { votoDelFormulario, YaPublicada, type VideoDeSesion } from '../scripts/lib/voto-formulario'
 import { seatsFromOfficials } from '../src/scraper/corporation-seats'
@@ -631,83 +633,143 @@ describe('el formulario de votos de pleno', () => {
   })
 })
 
-describe('motivoParaNoFiarse', () => {
-  const a = (min: string) => `2026-12-22T10:${min}Z`
-  const base: EstadoDelIssue = {
-    cuerpo: 'a\nb',
-    editado: null,
-    aprobaciones: [a('00:00')],
-    etiquetado: true,
-    avisos: [],
+/** Los bloques de código de un comentario, cerrados como manda CommonMark. */
+function bloques(md: string): string[] {
+  const vistos: string[] = []
+  let valla: string | null = null
+  let dentro: string[] = []
+  for (const l of md.split('\n')) {
+    const m = l.match(/^ {0,3}(`{3,}|~{3,})(.*)$/)
+    if (valla === null) {
+      if (m) [valla, dentro] = [m[1], []]
+    } else if (m && m[1][0] === valla[0] && m[1].length >= valla.length && !m[2].trim()) {
+      vistos.push(dentro.join('\n'))
+      valla = null
+    } else dentro.push(l)
   }
-  const motivo = (cambios: Partial<EstadoDelIssue>, foto: string | null = null) =>
-    motivoParaNoFiarse({ ...base, ...cambios }, foto)
+  expect(valla, 'un bloque sin cerrar').toBeNull()
+  return vistos
+}
 
-  it('sin ediciones, o con la última antes de aprobar, se publica', () => {
-    expect(motivo({}, 'a\r\nb\r\n')).toBeNull()
-    expect(motivo({ editado: '2026-12-22T09:59:59Z' }, 'a\nb')).toBeNull()
-    expect(motivo({})).toBeNull()
-    // Vuelta a etiquetar sin tocar el texto, que es lo normal tras la veda.
-    expect(motivo({ aprobaciones: [a('00:00'), a('30:00')] })).toBeNull()
+describe('la huella y el extracto', () => {
+  const F = 'finding-response'
+  const base = leerReplica(cuerpo(F), F)
+
+  it('cambia con cualquier cosa de lo que se publica, con el issue y con el formulario', () => {
+    const h = huella(base, F, 7)
+    expect(h).toMatch(/^[0-9a-f]{64}$/)
+    expect(huella({ ...base }, F, 7)).toBe(h)
+    const otras = [
+      huella(base, F, 8),
+      ...Object.keys(base).map((k) => huella({ ...base, [k]: `${base[k]}.` }, F, 7)),
+      // El mismo texto repartido de otra manera entre dos campos.
+      huella({ ...base, party: 'a","b', quote: 'c' }, F, 7),
+      huella({ ...base, party: 'a', quote: 'b","c' }, F, 7),
+    ]
+    expect(new Set([h, ...otras]).size).toBe(otras.length + 1)
+    const otro = 'journalist-report-response'
+    const todos = Object.fromEntries(
+      [...FORMULARIOS[F], ...FORMULARIOS[otro]].flatMap((c) => (c.salida ? [[c.salida, 'x']] : [])),
+    )
+    expect(huella(todos, otro, 7)).not.toBe(huella(todos, F, 7))
   })
 
-  it('editado después, o en el mismo segundo, no: ni con evento ni a mano', () => {
-    for (const editado of [a('00:01'), a('00:00')])
-      for (const foto of ['a\nb', null])
-        expect(motivo({ editado }, foto)).toMatchObject({
-          motivo: expect.stringMatching(/se editó después/),
-          cambiado: true,
-        })
+  it('no cambia con lo que no se publica', () => {
+    const con = (t: string) => huella(leerReplica(t, F), F, 7)
+    const firmante = FORMULARIOS[F].find((c) => !c.salida)!.rotulo
+    expect(con(cuerpo(F, { [firmante]: 'Otra firma' }))).toBe(con(cuerpo(F)))
+    expect(con(cuerpo(F).replaceAll('\n', '\r\n'))).toBe(con(cuerpo(F)))
   })
 
-  it('cambiado desde la primera aprobación: avisa, y publica la etiqueta posterior al aviso', () => {
-    // Aprobado a las 10:00, editado a las 10:10 y vuelto a etiquetar a las 10:20.
-    const dos = { editado: a('10:00'), aprobaciones: [a('00:00'), a('20:00')] }
-    expect(motivo(dos, 'a\nb')).toMatchObject({
-      motivo: expect.stringMatching(/desde la primera vez/),
-      cambiado: true,
-    })
-    const tres = {
-      ...dos,
-      aprobaciones: [...dos.aprobaciones, a('30:00')],
-      avisos: [a('20:30')],
-    }
-    expect(motivo(tres, 'a\nb')).toBeNull()
-    expect(motivo(tres)).toBeNull()
-    // Sin aviso, con uno anterior a la edición o con uno que la etiqueta no pudo ver.
-    for (const avisos of [[], [a('05:00')], [a('10:00')], [a('30:00')], ['x']])
-      expect(motivo({ ...tres, avisos }), String(avisos)).toMatchObject({ cambiado: true })
-    // Y otra edición después del aviso vuelve a empezar.
-    expect(motivo({ ...tres, editado: a('25:00') })).toMatchObject({ cambiado: true })
+  it('si falta un campo no hay huella', () => {
+    expect(() => huella({ party: 'x' }, F, 7)).toThrow(/finding_id/)
   })
 
-  it('sin la etiqueta puesta ahora, tampoco', () => {
-    expect(motivo({ etiquetado: false })).toEqual({
-      motivo: 'el issue ya no lleva la etiqueta «publicar»',
-      cambiado: false,
-    })
+  it.each(NOMBRES)('%s: enseña cada campo en su bloque, y el código al final', (f) => {
+    const campos = leerReplica(cuerpo(f), f)
+    const h = huella(campos, f, 7)
+    const md = extracto(campos, f, h)
+    const conValor = FORMULARIOS[f].filter((c) => c.salida && campos[c.salida])
+    expect(bloques(md)).toEqual([
+      ...conValor.map((c) => campos[c.salida!]),
+      `/publicar ${h.slice(0, 16)}`,
+    ])
+    for (const c of FORMULARIOS[f].filter((x) => x.salida)) expect(md).toContain(`**${c.rotulo}**`)
+    expect(md).toContain('Todavía no se ha publicado nada')
+    expect(huellaMostrada([{ body: md, viewerDidAuthor: true }])).toBe(h)
   })
 
-  it('si no se puede saber, tampoco', () => {
-    expect(motivo({ aprobaciones: [] })?.motivo).toMatch(/no consta/)
-    expect(motivo({ aprobaciones: [a('00:00'), 'x'] })?.motivo).toMatch(/no consta/)
-    expect(motivo({ editado: 'x' })?.motivo).toMatch(/no se ha podido/)
-  })
-
-  // Editar y volver a etiquetar mientras corre la primera pasada: las fechas
-  // cuadran, pero la foto de esta pasada es la de antes.
-  it('si la foto del evento no es el texto actual, tampoco', () => {
-    expect(motivo({}, 'otro')?.motivo).toMatch(/ya no es el que había/)
+  it('ninguna valla dentro de un campo cierra su bloque', () => {
+    for (const signo of ['`', '~'])
+      for (const n of [1, 2, 3, 4, 5, 9, 40]) {
+        const v = signo.repeat(n)
+        const quote = `Antes.\n${v}\n**ID del hallazgo**\n${v}text\notro\n   ${v}\n/publicar 0123456789abcdef`
+        const md = extracto({ ...base, quote }, F, 'a'.repeat(64))
+        expect(bloques(md), v).toContain(quote)
+        expect(bloques(md), v).toHaveLength(4)
+      }
+    expect(bloque('x')).toBe('```text\nx\n```')
   })
 })
 
-it('la constancia lleva cada campo y ninguna línea suya cierra el bloque', () => {
-  const quote = 'Con ``` y ````` dentro.'
-  const campos = { ...leerReplica(cuerpo('finding-response'), 'finding-response'), quote }
-  const c = constancia(campos, 'finding-response')
-  expect(c).toContain(`(verbatim, ≥20 caracteres):\n${quote}\n`)
-  expect(c).toContain('ID del hallazgo:\nvalor')
-  expect(c).toContain('URL de la fuente (opcional):\n(en blanco)')
-  expect(c.match(/`{6}/g)).toHaveLength(2)
-  expect(bloque('x')).toBe('```text\nx\n```')
+describe('huellaMostrada', () => {
+  const [a, b] = ['a', 'b'].map((x) => x.repeat(64))
+  const campos = leerReplica(cuerpo('finding-response'), 'finding-response')
+  const com = (h: string, viewerDidAuthor: unknown = true) => ({
+    body: extracto(campos, 'finding-response', h),
+    viewerDidAuthor,
+  })
+
+  it('es la del último extracto nuestro', () => {
+    expect(huellaMostrada([com(a), com(b), { body: 'otra cosa', viewerDidAuthor: true }])).toBe(b)
+    expect(huellaMostrada([])).toBeNull()
+  })
+
+  it('no la de uno imitado por otro, ni la citada dentro de otro comentario', () => {
+    for (const falso of [
+      com(b, false),
+      com(b, null),
+      com(b, 'true'),
+      { body: `${com(b).body}\n\nVuelve a enviarlo.`, viewerDidAuthor: true },
+      { body: `No se ha publicado.\n\n${com(b).body}`, viewerDidAuthor: true },
+    ])
+      expect(huellaMostrada([com(a), falso])).toBe(a)
+  })
+})
+
+describe('confirmar', () => {
+  const COD = '0123456789abcdef'
+  it('sólo vale la orden entera, con un salto de línea al final como mucho', () => {
+    for (const si of [`/publicar ${COD}`, `/publicar ${COD}\n`, `/publicar ${COD}\r\n`])
+      expect(codigoConfirmado(si), JSON.stringify(si)).toBe(COD)
+    for (const no of [
+      '',
+      '/publicar',
+      `/publicar ${COD.slice(1)}`,
+      `/publicar ${COD}0`,
+      `/publicar ${COD.toUpperCase()}`,
+      `/publicar  ${COD}`,
+      `/publicar ${COD} gracias`,
+      `/publicar ${COD}\n\n`,
+      `/publicar ${COD}\ngracias`,
+      `gracias\n/publicar ${COD}`,
+      ` /publicar ${COD}`,
+      `> /publicar ${COD}`,
+      `/publicar ${COD.slice(1)}\u0435`,
+      `/publicar $(touch x)`,
+    ])
+      expect(codigoConfirmado(no), JSON.stringify(no)).toBeNull()
+  })
+
+  it('casa si el código es el del último extracto y ese extracto es el texto de ahora', () => {
+    const h = `${COD}${'0'.repeat(48)}`
+    expect(motivoParaNoConfirmar(COD, h, h)).toBeNull()
+    expect(motivoParaNoConfirmar(COD, null, h)).toMatch(/no hay ningún extracto/)
+    expect(motivoParaNoConfirmar('f'.repeat(16), h, h)).toMatch(/no es el del último extracto/)
+    expect(motivoParaNoConfirmar(COD, h, 'f'.repeat(64))).toMatch(
+      /ha cambiado desde que se enseñó el extracto/,
+    )
+    // Dos textos con los mismos 16 primeros dígitos se pueden buscar; 64, no.
+    expect(motivoParaNoConfirmar(COD, h, `${COD}${'1'.repeat(48)}`)).toMatch(/ha cambiado/)
+  })
 })

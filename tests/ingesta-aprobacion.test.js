@@ -17,10 +17,14 @@ import { EMPUJA_REPLICA, ficheros, leer, sinComentarios, empujaAMain } from './s
  * revisión humana»— y ningún paso lo cumplía. Y como la ingesta también
  * escuchaba `edited`, cada edición volvía a publicar.
  *
- * LA REGLA: publica la etiqueta `publicar`, que NINGUNA plantilla pone y que
- * sólo puede aplicar quien tiene permiso de escritura; y el workflow lo
- * comprueba antes de empujar, porque «sólo un mantenedor puede etiquetar» es
- * una propiedad de la configuración de GitHub que nadie de aquí controla.
+ * LA REGLA: aprobar son dos pasos de un mantenedor. La etiqueta `publicar`, que
+ * NINGUNA plantilla pone, hace que el workflow enseñe en un comentario lo que
+ * publicaría; y lo publica el comentario `/publicar <código>`, con el código de
+ * ese texto. En los dos el workflow comprueba el permiso de quien lo hace antes
+ * de tocar nada, porque «sólo un mantenedor puede etiquetar» es una propiedad de
+ * la configuración de GitHub que nadie de aquí controla.
+ *
+ * Aquí se lee la forma de los workflows; `ingesta-flujos.test.js` los ejecuta.
  *
  * La lista de ingestas se DERIVA del disco —los `ingest-*.yml`, que son también
  * los que escuchan issues y empujan a main—, no se escribe a mano: una nueva
@@ -48,12 +52,6 @@ const SIN_VEDA = 'ingest-pleno-votes.yml'
 /** La orden que escribe el fichero publicado: `…-reply` o `pleno-vote`. */
 const APLICA = /npm run --silent (?:\S+-reply|pleno-vote) --/
 
-/** Los `types:` del disparador `issues:`. */
-const tiposDeIssue = (texto) => {
-  const m = texto.match(/^ {2}issues:\s*\n {4}types:\s*\[([^\]]*)\]/m)
-  return m ? m[1].split(',').map((s) => s.trim()) : null
-}
-
 /** El `if:` de trabajo (cuatro espacios), hasta `steps:`. */
 const ifDeTrabajo = (texto) => (texto.match(/^ {4}if:([\s\S]*?)^ {4}steps:/m) ?? [])[1] ?? ''
 
@@ -70,11 +68,9 @@ const etiquetasDePlantillas = () => plantillas().flatMap((p) => p.etiquetas)
 
 /** Las etiquetas que el trabajo exige en el issue, además de la aprobación. */
 const exigidas = (texto) =>
-  [
-    ...ifDeTrabajo(texto).matchAll(
-      /contains\(github\.event\.issue\.labels\.\*\.name, '([^']+)'\)/g,
-    ),
-  ].map((m) => m[1])
+  [...ifDeTrabajo(texto).matchAll(/contains\(github\.event\.issue\.labels\.\*\.name, '([^']+)'\)/g)]
+    .map((m) => m[1])
+    .filter((e) => e !== APROBACION)
 
 describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
   const todas = ingestas()
@@ -93,11 +89,33 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     expect(etiquetasDePlantillas().length).toBeGreaterThanOrEqual(5)
   })
 
-  it('sólo se disparan al etiquetar, nunca al editar ni al abrir', () => {
-    const mal = todas
-      .filter((w) => JSON.stringify(tiposDeIssue(w.texto)) !== JSON.stringify(['labeled']))
-      .map((w) => `${w.fichero}: ${JSON.stringify(tiposDeIssue(w.texto))}`)
-    expect(mal, 'una edición del issue no puede volver a publicar').toEqual([])
+  it('sólo se disparan al etiquetar, al comentar y a mano, nunca al editar ni al abrir', () => {
+    // `on` lo lee js-yaml como la clave que es; en YAML 1.1 sería `true`.
+    for (const { fichero } of todas) {
+      const { on } = load(leer(fichero))
+      expect(Object.keys(on).sort(), fichero).toEqual([
+        'issue_comment',
+        'issues',
+        'workflow_dispatch',
+      ])
+      expect(on.issues, fichero).toEqual({ types: ['labeled'] })
+      expect(on.issue_comment, fichero).toEqual({ types: ['created'] })
+      const { issue_number, confirmacion } = on.workflow_dispatch.inputs
+      expect(issue_number.required, fichero).toBe(true)
+      expect(confirmacion, fichero).toMatchObject({ required: false, default: '' })
+    }
+  })
+
+  it('el comentario que arranca el trabajo es una orden, en un issue suyo y ya etiquetado', () => {
+    for (const { fichero, texto } of todas) {
+      const si = ifDeTrabajo(texto).replace(/\s+/g, ' ')
+      expect(si, fichero).toContain(
+        "(github.event_name == 'issue_comment' && !github.event.issue.pull_request && " +
+          "startsWith(github.event.comment.body, '/publicar ') && " +
+          'contains(fromJSON(\'["OWNER","MEMBER","COLLABORATOR"]\'), github.event.comment.author_association) && ' +
+          "contains(github.event.issue.labels.*.name, 'publicar'))",
+      )
+    }
   })
 
   it(`el trabajo exige que la etiqueta que llega sea «${APROBACION}»`, () => {
@@ -107,7 +125,16 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     expect(mal, 'publican con una etiqueta que pone la propia plantilla').toEqual([])
   })
 
-  it('comprueba el permiso de quien etiqueta ANTES de empujar', () => {
+  it('el permiso es lo primero que se mira, en las dos pasadas, y es el de quien las lanza', () => {
+    for (const { fichero } of todas) {
+      const [primero] = load(leer(fichero)).jobs.ingest.steps
+      expect(primero.name, fichero).toBe('Sólo publica un mantenedor')
+      expect(primero.if, fichero).toBeUndefined()
+      expect(primero.env.QUIEN, fichero).toBe('${{ github.event.sender.login || github.actor }}')
+    }
+  })
+
+  it('comprueba el permiso de quien aprueba ANTES de empujar', () => {
     const mal = todas
       .filter((w) => {
         const permiso = w.texto.search(/collaborators\/[^\n]*\/permission/)
@@ -153,15 +180,12 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
   })
 
   /**
-   * Lo que se aprobó es lo que se publica. EL FALLO, visto el 2026-12-22: tras la
-   * aprobación, el workflow volvía a pedir el cuerpo del issue, y quien lo abrió
-   * podía cambiarlo entre medias; y lo cortaba con un `awk` que no leía lo mismo
-   * que GitHub pinta. Las reglas viven en un solo guion; aquí se fija que
+   * Lo que se aprobó es lo que se publica. Hasta el 2026-12-23 lo sostenían las
+   * fechas de edición y una lista de sintaxis prohibida; ahora, la huella del
+   * extracto que se enseñó. Las reglas viven en un solo guion; aquí se fija que
    * todas pasan por él, y `ingesta-flujos.test.js` ejecuta los pasos de cada una.
    */
-  describe('publican el texto aprobado', () => {
-    const guion = readFileSync('scripts/ingesta-replica.ts', 'utf8')
-
+  describe('publican el texto confirmado', () => {
     it('cada una lee la plantilla que enruta, y aplica una sola orden', () => {
       for (const { fichero, texto } of todas) {
         // `queja-reply` y otra se llaman en dos ramas, con enlace y sin él: es la misma orden.
@@ -174,28 +198,65 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
       }
     })
 
-    it.each(todas.map((w) => [w.fichero, w.texto]))(
-      '%s toma el cuerpo del evento, por el entorno, y no lo vuelve a pedir',
-      (_f, texto) => {
-        expect(texto).toMatch(/^ {10}BODY_EVENTO: \$\{\{ github\.event\.issue\.body \}\}$/m)
-        expect(texto.match(/github\.event\.issue\.body/g)).toHaveLength(1)
-        expect(texto).not.toMatch(/gh issue view|gh api [^\n]*issues/)
-        // Leer, y con ello negarse, va antes de la orden que escribe.
-        expect(texto.indexOf('ingesta:replica')).toBeGreaterThan(0)
-        expect(texto.indexOf('ingesta:replica')).toBeLessThan(texto.search(APLICA))
-        expect(texto).not.toMatch(/continue-on-error|if: always/)
-      },
-    )
+    const paso = (fichero, nombre) => {
+      const p = load(leer(fichero)).jobs.ingest.steps.find((s) => s.name?.startsWith(nombre))
+      expect(p, `${fichero}: ${nombre}`).toBeTruthy()
+      return p
+    }
 
-    it('y el guion llama a las dos comprobaciones antes de escribir la salida', () => {
-      const orden = [
-        'motivoParaNoFiarse(estado',
-        'leerReplica(foto',
-        'constancia(campos',
-        'appendFileSync(\n',
-      ].map((x) => guion.indexOf(x))
-      expect(Math.min(...orden)).toBeGreaterThan(0)
-      expect(orden).toEqual([...orden].sort((a, b) => a - b))
+    it('comitear y cerrar sólo ocurren en la pasada que confirma, y enseñar en la otra', () => {
+      for (const { fichero, texto } of todas) {
+        const si = (nombre) => paso(fichero, nombre).if
+        expect(si('Extract fields'), fichero).toBeUndefined()
+        expect(si('Apply via'), fichero).toBe("steps.parse.outputs.paso != ''")
+        expect(si('Show the extract'), fichero).toBe("steps.parse.outputs.paso == 'mostrar'")
+        expect(si('Commit + push'), fichero).toBe("steps.parse.outputs.paso == 'publicar'")
+        expect(si('Close the issue'), fichero).toBe("steps.parse.outputs.paso == 'publicar'")
+        // Ningún otro paso empuja, y ninguno corre tras un fallo.
+        const empujan = load(leer(fichero)).jobs.ingest.steps.filter((s) =>
+          /git push|empujar-replica/.test(s.run ?? ''),
+        )
+        expect(
+          empujan.map((s) => s.name),
+          fichero,
+        ).toEqual(['Commit + push if diff'])
+        expect(texto).not.toMatch(/continue-on-error|always\(\)|failure\(\)|!cancelled/)
+      }
+    })
+
+    it('leer y enseñar son los mismos pasos en las seis', () => {
+      const sinPlantilla = (f) =>
+        JSON.stringify(
+          ['Sólo publica', 'Extract fields', 'Show the extract'].map((n) => paso(f, n)),
+        ).replace(/ingesta:replica -- \S+/, 'ingesta:replica -- X')
+      const distintos = new Set(todas.map((w) => sinPlantilla(w.fichero)))
+      expect(distintos.size).toBe(1)
+    })
+
+    it('el texto del issue lo pide el guion; el comentario llega sólo por el entorno', () => {
+      for (const { fichero, texto } of todas) {
+        expect(paso(fichero, 'Extract fields').env.CONFIRMACION, fichero).toBe(
+          '${{ github.event.comment.body || inputs.confirmacion }}',
+        )
+        // Una vez en el entorno y otra en el `if:` del trabajo.
+        expect(texto.match(/github\.event\.comment\.body/g), fichero).toHaveLength(2)
+        expect(texto, fichero).not.toContain('github.event.issue.body')
+        expect(texto, fichero).not.toMatch(/gh issue view|gh api [^\n]*issues/)
+      }
+    })
+
+    // Con una copia sin historia no se vería que el extracto ya se publicó.
+    it('la huella va en el commit, y el checkout trae la historia donde se busca', () => {
+      for (const { fichero } of todas) {
+        const { env, run } = paso(fichero, 'Commit + push')
+        expect(env.HUELLA, fichero).toBe('${{ steps.parse.outputs.huella }}')
+        expect(run, fichero).toMatch(/git commit -m "[^"]+" -m "Extracto-SHA256: \$\{HUELLA\}"/)
+        const baja = load(leer(fichero)).jobs.ingest.steps.find((s) => s.uses?.includes('checkout'))
+        expect(baja.with['fetch-depth'], fichero).toBe(0)
+      }
+      expect(readFileSync('scripts/ingesta-replica.ts', 'utf8')).toContain(
+        '--grep=Extracto-SHA256: ${sha}',
+      )
     })
   })
 
@@ -293,14 +354,26 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     }
   })
 
+  it('sólo los formularios con ingesta dicen que antes se enseña el texto exacto', () => {
+    const conIngesta = todas.map(
+      ({ texto }) => `${texto.match(/ingesta:replica -- (\S+) /)[1]}.yml`,
+    )
+    expect(conIngesta).toHaveLength(6)
+    for (const { fichero } of plantillas()) {
+      const { value } = load(readFileSync(join(PLANTILLAS, fichero), 'utf8')).body[0].attributes
+      const dice = value.replace(/\s+/g, ' ')
+      const promete =
+        /primero aparece en un comentario de este issue el texto exacto que se publicaría, y se publica cuando (un mantenedor|quien mantiene el sitio) confirma ese texto\./.test(
+          dice,
+        ) && dice.includes('hay que volver a confirmarlo')
+      expect(promete, fichero).toBe(conIngesta.includes(fichero))
+    }
+  })
+
   it('el formulario de votos avisa de lo que se rechaza', () => {
     const [intro] = load(readFileSync(join(PLANTILLAS, 'pleno-vote.yml'), 'utf8')).body
     expect(intro.attributes.value).toContain('en texto corriente')
-    expect(intro.attributes.value).toContain('hay que volver a aprobarlo')
     // Nadie promete un cotejo que el sitio no exige ni registra.
-    expect(intro.attributes.value.replace(/\s+/g, ' ')).toContain(
-      'cuando quien mantiene el sitio lo lee y lo aprueba',
-    )
     expect(intro.attributes.value).not.toContain('coteja')
   })
 
