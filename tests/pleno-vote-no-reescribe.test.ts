@@ -27,7 +27,7 @@ const OTRA = 'https://www.ribarroja.es/actas/otra.pdf'
 const TITULO = 'Moción sobre la cultura de la prevención'
 const FIRMA = {
   reason: 'un motivo de prueba con más de veinte caracteres',
-  editor: 'Test Curator',
+  editor: 'María de la Fuente Llorens',
   at: '2026-10-12T10:00:00.000Z',
 }
 

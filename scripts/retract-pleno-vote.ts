@@ -30,9 +30,10 @@
  *
  *   --dry-run   print the effect, write nothing.
  *
- * `--editor` acepta la cuenta de rol y rechaza, antes de leer nada, el hueco de
- * una orden preparada sin rellenar —el validador pide devolver un voto retirado
- * con `--editor "…"`— (`rechazoDeMarcador`, src/scraper/firma-de-persona.ts).
+ * `--editor`, mirado antes de leer nada (src/scraper/firma-de-persona.ts): retirar
+ * dice menos y admite la cuenta de rol, pero no el hueco de una orden sin rellenar
+ * (`rechazoDeMarcador`); `--unretract` devuelve al sitio lo que se quitó, y lo firma
+ * una persona (`rechazoDeFirma`).
  *
  * read → validateSnapshot → pure mutate → re-validate WHOLE snapshot → write.
  * Nothing is deleted without a record; the retraction ledger IS the record.
@@ -40,7 +41,7 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-import { rechazoDeMarcador } from '../src/scraper/firma-de-persona'
+import { rechazoDeFirma, rechazoDeMarcador } from '../src/scraper/firma-de-persona'
 import {
   validateSnapshot,
   retractVoteRecord,
@@ -126,11 +127,9 @@ function main() {
         `This is a public correction about how named political groups voted.`,
     )
   }
-  // Antes de leer nada: con el motivo relleno, el hueco de la orden que compone
-  // el validador firmaría la revocación. Sólo el hueco; la cuenta de rol, sí
-  // (`rechazoDeMarcador`).
-  const hueco = rechazoDeMarcador(editor)
-  if (hueco) bail(`--editor: ${hueco}`)
+  // Antes de leer nada. Retirar es debilitar; levantar una retirada, no.
+  const rechazo = rechazoDeMarcador(editor) ?? (unretract ? rechazoDeFirma(editor) : null)
+  if (rechazo) bail(`--editor: ${rechazo}`)
 
   if (!existsSync(DATA_PATH)) bail(`${DATA_PATH} not found`)
 
