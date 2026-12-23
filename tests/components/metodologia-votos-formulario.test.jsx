@@ -18,7 +18,7 @@ describe('/metodologia — el voto que llega por el formulario', () => {
       li.textContent.startsWith('Los votos de pleno son el hecho primario'),
     )
     expect(punto.textContent.replace(/\s+/g, ' ')).toContain(
-      'La excepción es un voto que llegue por el formulario público de GitHub: sus dos mitades salen de un solo documento, que puede ser el acta de esa sesión o, si ya está en nuestras listas, su vídeo. Se publica cuando lo aprueba quien mantiene el sitio, y en el fichero de votos figura como «sin-verificar», también frente al portal, mientras nadie lo coteje.',
+      'La excepción es un voto que llegue por el formulario público de GitHub: sus dos mitades salen de un solo documento, que tiene que ser el acta de esa sesión que consta en nuestra lista o el vídeo que tenemos por el de esa sesión. Se publica cuando lo aprueba quien mantiene el sitio, y en el fichero de votos figura como «sin-verificar», también frente al portal, mientras nadie lo coteje.',
     )
   })
 

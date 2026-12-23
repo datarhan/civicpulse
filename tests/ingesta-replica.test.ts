@@ -12,7 +12,9 @@ import {
   type EstadoDelIssue,
 } from '../scripts/lib/ingesta-replica'
 import { votoDelFormulario, YaPublicada, type VideoDeSesion } from '../scripts/lib/voto-formulario'
-import { validateVote } from '../src/scraper/pleno-votes'
+import { seatsFromOfficials } from '../src/scraper/corporation-seats'
+import { DEPARTMENT_LABEL } from '../src/scraper/departments'
+import { validateVote, type VoteRetraction } from '../src/scraper/pleno-votes'
 
 /** Leer la réplica de un issue: lo que se publica es lo que GitHub enseña a quien aprueba. */
 const NOMBRES = Object.keys(FORMULARIOS)
@@ -330,7 +332,7 @@ describe('el formulario de votos de pleno', () => {
         .filter((c) => !c.vale)
         .map((c) => c.salida)
         .sort(),
-    ).toEqual(['department', 'due_by_source', 'note', 'title'])
+    ).toEqual(['title'])
   })
 
   it.each([
@@ -345,7 +347,7 @@ describe('el formulario de votos de pleno', () => {
     ['source_url', 'https://www.youtube.com/watch?v=abc_def-123'],
     ['expediente', '4305/2026/GEN'],
     ['expediente', '3539/2026'],
-    ['due_by', '2026-10-20'],
+    ['department', 'Medio ambiente'],
   ])('%s admite «%s»', (salida, v) => {
     expect(lee(salida, v)).toBe(v)
   })
@@ -379,9 +381,8 @@ describe('el formulario de votos de pleno', () => {
     ['source_url', '/data/pleno-transcripts/k4olcs.txt'],
     ['source_url', 'el acta'],
     ['expediente', 'GEN 4305'],
-    ['due_by', '20/10/2026'],
-    ['due_by', '2026-02-30'],
-    ['due_by', 'seis meses'],
+    ['department', 'El concejal Fulano'],
+    ['department', 'hacienda'],
     ['consultado', 'ayer'],
     ['consultado', '2026-02-30'],
   ])('%s rechaza «%s», con su línea y sin repetirlo en el mensaje', (salida, v) => {
@@ -402,6 +403,12 @@ describe('el formulario de votos de pleno', () => {
     videos: [],
     actas: [{ plenoId: 'k4olcs', url: DATOS.source_url }],
     votos: [],
+    retiradas: [],
+    escanos: [
+      { bloc: 'PSOE', seats: 11 },
+      { bloc: 'PP', seats: 7 },
+      { bloc: 'VOX', seats: 1 },
+    ],
   }
   const campos = (cambios: Record<string, string> = {}) =>
     leerReplica(
@@ -411,7 +418,7 @@ describe('el formulario de votos de pleno', () => {
 
   it('el voto sale campo a campo, con su procedencia, y su esquema lo admite', () => {
     const voto = votoDelFormulario(
-      campos({ department: 'Hacienda', expediente: '4305/2026/GEN', due_by: '2026-10-20' }),
+      campos({ department: 'Hacienda', expediente: '4305/2026/GEN' }),
       { ...SITIO },
       HOY,
     )
@@ -439,9 +446,6 @@ describe('el formulario de votos de pleno', () => {
       retrievedAt: '2026-05-02',
       department: 'Hacienda',
       expediente: '4305/2026/GEN',
-      note: TEXTO,
-      dueBy: '2026-10-20',
-      dueBySource: TEXTO,
     })
     expect(validateVote(voto)).toEqual(voto)
     expect(() => votoDelFormulario(campos(), { ...SITIO, plenos: [] }, HOY)).toThrow(
@@ -495,6 +499,112 @@ describe('el formulario de votos de pleno', () => {
     `https://www.youtube.com:8443/watch?v=${YT}`,
   ])('no admite el enlace de vídeo %s', (u) => {
     expect(() => lee('source_url', u)).toThrow(/no es un enlace a una de las fuentes/)
+  })
+
+  // La página de la sesión incrusta uno y el canal lista otro con la misma fecha.
+  it('si regmeet dice cuál es el vídeo de la sesión, el de la fecha no vale', () => {
+    const lee = (f: string) =>
+      JSON.parse(readFileSync(`public/data/${f}`, 'utf8')).items as VideoDeSesion[]
+    const canal = lee('pleno-videos.json')
+    const con = (id: string, videos: VideoDeSesion[]) =>
+      votoDelFormulario(
+        { ...campos({ source_url: `https://youtu.be/${id}` }), pleno_id: '15000go' },
+        { ...SITIO, plenos: [{ id: '15000go', date: '2023-05-24' }], videos },
+        HOY,
+      )
+    const todos = [...canal, ...lee('pleno-videos-regmeet.json')]
+    expect(con('C5ZVIzmEK4U', todos)).toMatchObject({
+      sourceUrl: 'https://www.youtube.com/watch?v=C5ZVIzmEK4U',
+    })
+    expect(() => con('Xf8JhyiUChw', todos)).toThrow(/no consta como el vídeo de esa sesión/)
+    // Sin fila en la lista de regmeet, el de la fecha es lo que hay.
+    expect(con('Xf8JhyiUChw', canal)).toMatchObject({ provenance: {} })
+  })
+
+  // Los cinco enlaces que una revisión coló en una sesión sin fila en el índice.
+  it.each([
+    'https://regmeet.com/files/uploads/aytoribarroja/20-04-2026.JuntaDeGobierno/documentos/cualquiera.pdf',
+    'https://regmeet.com/files/uploads/aytoribarroja/20-04-2026/documentos/inventado.pdf?x=1#pagina',
+    'http://regmeet.com/files/uploads/aytoribarroja/20-04-2026/documentos/inventado.pdf',
+    'https://u:p@regmeet.com:443/files/uploads/aytoribarroja/20-04-2026/documentos/inventado.pdf',
+    'https://regmeet.com/files/uploads/aytoribarroja/20-04-2026/documentos/..%2F..%2F..%2Fotro.pdf',
+  ])('sin el acta en nuestra lista no vale ninguna: %s', (source_url) => {
+    const con = (actas: { plenoId: string; url: string }[]) =>
+      votoDelFormulario(campos({ source_url }), { ...SITIO, actas }, HOY)
+    expect(() => con([])).toThrow(/el acta de esa sesión todavía no está en nuestra lista/)
+    expect(() => con([{ plenoId: 'k4olcs', url: 'https://regmeet.com/otra.pdf' }])).toThrow(
+      /no es el acta de esa sesión/,
+    )
+  })
+
+  it.each([
+    ['PSOE:en_contra:99', /PSOE.*más escaños de los que tenía/],
+    ['Ciudadanos:en_contra:5', /Ciudadanos no tenía escaños/],
+    ['Ciudadanos:en_contra', /Ciudadanos no tenía escaños/],
+    ['PSOE:en_contra:11\nPP:a_favor:7', /aprobado.*menos votos a favor que en contra/],
+  ])('los votos «%s» no cuadran con la corporación o con el resultado', (votes, motivo) => {
+    expect(() => votoDelFormulario(campos({ votes }), { ...SITIO }, HOY)).toThrow(motivo)
+  })
+
+  it.each([
+    ['empate', { votes: 'PSOE:a_favor:7\nPP:en_contra:7' }],
+    ['un grupo sin escaños dichos', { votes: 'PSOE:en_contra:11\nPP:a_favor' }],
+    ['rechazado con más votos a favor', { votes: 'PSOE:a_favor:11', outcome: 'rechazado' }],
+  ])('lo que no se juzga, pasa: %s', (_que, cambios) => {
+    expect(() => votoDelFormulario(campos(cambios), { ...SITIO }, HOY)).not.toThrow()
+  })
+
+  it('sin saber cuántos escaños tenía cada grupo ese día, no se publica', () => {
+    expect(() => votoDelFormulario(campos(), { ...SITIO, escanos: null }, HOY)).toThrow(
+      /no tenemos la composición de la corporación/,
+    )
+  })
+
+  it('una votación retirada entera lo dice', () => {
+    const retirada = { voteId: 'k4olcs-03', scope: 'record' }
+    const con = (r: object) =>
+      votoDelFormulario(campos(), { ...SITIO, retiradas: [r as VoteRetraction] }, HOY)
+    expect(() => con(retirada)).toThrow(/esa votación fue retirada/)
+    expect(() => con({ ...retirada, voteId: 'k4olcs-04' })).not.toThrow()
+    expect(() => con({ ...retirada, scope: 'breakdown' })).not.toThrow()
+  })
+
+  it.each([
+    ['Plazo de ejecución (opcional, ISO YYYY-MM-DD)', /plazo.*copiada del acta.*mantiene el sitio/],
+    [
+      'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)',
+      /plazo.*copiada del acta/,
+    ],
+    ['Nota editorial (opcional)', /nota/],
+  ])(
+    'una plantilla vieja con «%s», aunque vaya en blanco, no pasa y dice por qué',
+    (viejo, motivo) => {
+      for (const v of ['_No response_', 'Lo que diga el concejal Fulano de Tal.'])
+        expect(() => leerReplica(`${cuerpo(f)}\n\n### ${viejo}\n\n${v}`, f)).toThrow(motivo)
+    },
+  )
+
+  it('las áreas del desplegable son las del sitio', () => {
+    const { body } = load(readFileSync('.github/ISSUE_TEMPLATE/pleno-vote.yml', 'utf8')) as {
+      body: { id?: string; attributes: { options?: string[] } }[]
+    }
+    expect(body.find((c) => c.id === 'department')?.attributes.options).toEqual(
+      Object.values(DEPARTMENT_LABEL).map((l) => l.es),
+    )
+  })
+
+  it('el ejemplo de votos de la plantilla pasaría hoy', () => {
+    const { body } = load(readFileSync('.github/ISSUE_TEMPLATE/pleno-vote.yml', 'utf8')) as {
+      body: { id?: string; attributes: { description?: string } }[]
+    }
+    const votes = body
+      .find((c) => c.id === 'votes')
+      ?.attributes.description?.match(/```\n([\s\S]*?)\n```/)?.[1]
+    expect(votes).toBeTruthy()
+    const escanos = seatsFromOfficials(
+      JSON.parse(readFileSync('public/data/officials.json', 'utf8')),
+    )
+    expect(() => votoDelFormulario(campos({ votes }), { ...SITIO, escanos }, HOY)).not.toThrow()
   })
 
   it('no rehace un voto ya publicado, aunque sólo cambie el resultado', () => {

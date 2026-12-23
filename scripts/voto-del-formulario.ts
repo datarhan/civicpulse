@@ -13,6 +13,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
+import { escanosEnFecha } from '../src/scraper/corporation-seats'
 import { FORMULARIOS } from './lib/ingesta-replica'
 import { renglones } from './lib/ordenes-replica'
 import {
@@ -21,6 +22,7 @@ import {
   SALIDA_YA_PUBLICADA,
   votoDelFormulario,
   YaPublicada,
+  type Sitio,
 } from './lib/voto-formulario'
 
 try {
@@ -32,13 +34,20 @@ try {
       return [[salida, v]]
     }),
   )
-  const filas = (f: string) =>
-    JSON.parse(readFileSync(resolve('public/data', f), 'utf8')).items as never[]
-  const sitio = {
-    plenos: filas('plenos.json'),
+  const lee = (f: string) => JSON.parse(readFileSync(resolve('public/data', f), 'utf8'))
+  const filas = (f: string) => lee(f).items as never[]
+  const plenos: Sitio['plenos'] = filas('plenos.json')
+  const fecha = plenos.find((p) => p.id === campos.pleno_id)?.date
+  const publicado = lee('pleno-votes.json')
+  const sitio: Sitio = {
+    plenos,
     videos: [...filas('pleno-videos.json'), ...filas('pleno-videos-regmeet.json')],
     actas: filas('pleno-actas.json'),
-    votos: filas('pleno-votes.json'),
+    votos: publicado.items,
+    retiradas: publicado.retractions,
+    escanos: fecha
+      ? escanosEnFecha(lee('officials.json'), lee('competencias.json').mandato, fecha)
+      : null,
   }
   const hoy = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date())
   process.stdout.write(`${JSON.stringify(votoDelFormulario(campos, sitio, hoy), null, 2)}\n`)

@@ -136,6 +136,8 @@ function salidas(texto) {
   const out = {}
   const lineas = texto.split('\n')
   for (let i = 0; i < lineas.length; i++) {
+    const suelta = lineas[i].match(/^(\w+)=(.*)$/)
+    if (suelta) out[suelta[1]] = suelta[2]
     const m = lineas[i].match(/^(\w+)<<(.+)$/)
     if (!m) continue
     const fin = lineas.indexOf(m[2], i + 1)
@@ -180,6 +182,8 @@ function ingesta(
     'pleno-videos.json',
     'pleno-videos-regmeet.json',
     'pleno-actas.json',
+    'officials.json',
+    'competencias.json',
   ]))
     if (existsSync(resolve('public/data', f)))
       writeFileSync(join(d, 'public/data', f), readFileSync(resolve('public/data', f)))
@@ -246,7 +250,7 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "${reso
 `,
   )
   const contexto = (campos) => (expr) => {
-    const m = expr.match(/^steps\.parse\.outputs\.(\w+)$/)
+    const m = expr.match(/^steps\.(?:parse|empuja)\.outputs\.(\w+)$/)
     if (m) return campos[m[1]] ?? ''
     if (expr === 'github.event.issue.body') return evento ? foto : ''
     if (expr === 'github.event.issue.number || inputs.issue_number') return '7'
@@ -510,6 +514,9 @@ describe('un voto de pleno', () => {
     T,
   )
 
+  const RETIRADA = datos('pleno-votes.json').retractions.find(
+    (x) => x.scope === 'record' && !x.revokedAt,
+  )
   const VIDEO = `https://www.youtube.com/watch?v=${videoDe(PLENO).ytId}`
   const DEL_AYUNTAMIENTO = 'https://www.ribarroja.es/acta.pdf'
   const fila_ = (url) => ({ plenoId: PLENO.id, fecha: PLENO.date, url })
@@ -524,12 +531,6 @@ describe('un voto de pleno', () => {
       'acta',
       DEL_AYUNTAMIENTO,
       { actas: [fila_(DEL_AYUNTAMIENTO)] },
-    ],
-    [
-      'un acta de regmeet sin fila, en la carpeta de esa fecha',
-      'acta',
-      enCarpeta(`${dia}-${m}-${a}`),
-      { actas: [] },
     ],
     ['el vídeo de la sesión', 'video', VIDEO, {}],
     ['el vídeo, en youtu.be', 'video', VIDEO, {}, `https://youtu.be/${videoDe(PLENO).ytId}?t=60`],
@@ -592,10 +593,10 @@ describe('un voto de pleno', () => {
       'no es el acta de esa sesión',
     ],
     [
-      'el acta de otra sesión, sin fila en el índice',
-      { 'source-url': enCarpeta('01-01-2020') },
-      /no es el acta de esa sesión/,
-      'no es el acta de esa sesión',
+      'un PDF de regmeet con la fecha de esa sesión, sin fila en el índice',
+      { 'source-url': enCarpeta(`${dia}-${m}-${a}`) },
+      /todavía no está en nuestra lista/,
+      'el acta de esa sesión todavía no está en nuestra lista',
       { actas: [] },
     ],
     [
@@ -612,10 +613,26 @@ describe('un voto de pleno', () => {
       { actas: [] },
     ],
     [
-      'un plazo sin su cita',
-      { 'due-by': '2027-10-20' },
-      /dueBySource/,
-      'que un plazo lleve su cita',
+      'más escaños de los que tenía un grupo',
+      { votes: 'PSOE:en_contra:99' },
+      /más escaños de los que tenía/,
+      'más escaños de los que tenía',
+    ],
+    [
+      'un aprobado con más votos en contra',
+      { votes: 'PSOE:en_contra:11\nPP:a_favor:7' },
+      /menos votos a favor que en contra/,
+      'menos votos a favor que en contra',
+    ],
+    [
+      'una votación retirada',
+      {
+        'pleno-id': RETIRADA.original.plenoId,
+        'item-number': String(RETIRADA.original.itemNumber),
+        consultado: PLENO.date,
+      },
+      /esa votación fue retirada/,
+      'esa votación fue retirada; no se vuelve a publicar por formulario',
     ],
   ])(
     '%s: se rechaza, se dice en el issue y no se escribe',
@@ -627,6 +644,25 @@ describe('un voto de pleno', () => {
       expect(r.comentarios).toContain(':x: No se ha publicado')
       expect(r.comentarios).toContain(enElIssue)
       expect(r.intacto).toBe(true)
+    },
+    T,
+  )
+
+  it(
+    'con un área que no es del sitio, o con los campos que ya no pide: se dice y no se publica',
+    () => {
+      const viejo = (rotulo, v) => `${cuerpo(VOTOS)}\n\n### ${rotulo}\n\n${v}`
+      for (const [texto, motivo] of [
+        [cuerpo(VOTOS, { department: 'El concejal Fulano' }), 'no es una de las áreas del sitio'],
+        [viejo('Plazo de ejecución (opcional, ISO YYYY-MM-DD)', '2027-10-20'), 'un plazo necesita'],
+        [viejo('Nota editorial (opcional)', 'Lo pidió la concejala Mengana.'), 'nota'],
+      ]) {
+        const r = ingesta(VOTOS, texto)
+        expect(r.leido.codigo).toBe(1)
+        expect(r.comentarios).toContain('No se ha publicado')
+        expect(r.comentarios).toContain(motivo)
+        expect(r.intacto).toBe(true)
+      }
     },
     T,
   )
@@ -670,7 +706,7 @@ describe('un voto de pleno', () => {
     const FICHERO = 'public/data/pleno-votes.json'
 
     /** El voto ya aplicado, en un clon de un remoto de verdad; `ajeno` empuja antes que él. */
-    function empuja(ajeno) {
+    function empuja(ajeno, refresh = 'exit 0') {
       const r = ingesta(VOTOS, cuerpo(VOTOS))
       bien(r)
       const env = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null' }
@@ -705,7 +741,7 @@ describe('un voto de pleno', () => {
       // `refresh` rehace un derivado y dice cuál.
       writeFileSync(
         join(r.d, 'bin/npm'),
-        `#!/bin/bash\n[ "$3" = refresh ] || exit 9\necho '{}' > public/data/derivado.json\necho public/data/derivado.json\n`,
+        `#!/bin/bash\n[ "$3" = refresh ] || exit 9\necho '{}' > public/data/derivado.json\necho public/data/derivado.json\n${refresh}\n`,
         { mode: 0o755 },
       )
       const limpio = { GIT_CONFIG_GLOBAL: '/dev/null', ESPERA: '0' }
@@ -713,13 +749,17 @@ describe('un voto de pleno', () => {
       const hecho = r.corre(paso(VOTOS, 'Commit'), r.campos, limpio)
       const enMain = (f) => git('--git-dir', remoto, 'show', `main:${f}`)
       const historia = git('--git-dir', remoto, 'log', '--format=%s', 'main').trim().split('\n')
-      return { r, hecho, enMain, historia, git, remoto }
+      const alCerrar = {
+        ...r.campos,
+        ...salidas(readFileSync(join(r.d, 'salida'), 'utf8')),
+      }
+      return { r, hecho, enMain, historia, git, remoto, alCerrar }
     }
 
     it(
       'sube el voto con sus derivados y nada más, y cierra el issue',
       () => {
-        const { r, hecho, enMain, historia, git, remoto } = empuja()
+        const { r, hecho, enMain, historia, git, remoto, alCerrar } = empuja()
         expect(hecho.codigo, hecho.salida).toBe(0)
         expect(historia).toEqual(['feat(pleno-vote): ingest from #7', 'x'])
         expect(enMain(FICHERO)).toBe(r.publicado)
@@ -727,10 +767,45 @@ describe('un voto de pleno', () => {
           git('--git-dir', remoto, 'show', '--name-only', '--format=', 'main').trim().split('\n'),
         ).toEqual(['public/data/derivado.json', FICHERO])
 
-        const cierre = r.corre(paso(VOTOS, 'Close'), r.campos)
+        const cierre = r.corre(paso(VOTOS, 'Close'), alCerrar)
         expect(cierre.codigo, cierre.salida).toBe(0)
         expect(r.diario()).toContain(`Voto \`${PLENO.id}-99\` incorporado`)
         expect(r.diario()).toContain('issue close 7')
+        expect(r.diario()).not.toContain('derivados')
+      },
+      T,
+    )
+
+    it(
+      'si falla rehacer los derivados: el voto sale igual, y se dice en el registro y al cerrar',
+      () => {
+        const { r, hecho, enMain, git, remoto, alCerrar } = empuja(null, 'exit 1')
+        expect(hecho.codigo, hecho.salida).toBe(0)
+        expect(hecho.salida).toContain('::warning::')
+        expect(enMain(FICHERO)).toBe(r.publicado)
+        expect(
+          git('--git-dir', remoto, 'show', '--name-only', '--format=', 'main').trim().split('\n'),
+        ).toEqual([FICHERO])
+        const cierre = r.corre(paso(VOTOS, 'Close'), alCerrar)
+        expect(cierre.codigo, cierre.salida).toBe(0)
+        expect(r.diario()).toContain('ficheros derivados no se han podido rehacer')
+        expect(r.diario()).toContain('pasada de la noche')
+        expect(r.diario()).toContain('issue close 7')
+      },
+      T,
+    )
+
+    it(
+      'si el voto está subido y no se puede comentar, la pasada sale en rojo',
+      () => {
+        const { r, alCerrar } = empuja()
+        writeFileSync(
+          join(r.d, 'bin/gh'),
+          `#!/bin/bash\necho "$@" >> "${r.d}/gh.log"\n[ "$2" != comment ]\n`,
+          { mode: 0o755 },
+        )
+        expect(r.corre(paso(VOTOS, 'Close'), alCerrar).codigo).not.toBe(0)
+        expect(r.diario()).not.toContain('issue close')
       },
       T,
     )

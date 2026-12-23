@@ -145,20 +145,20 @@ export const FORMULARIOS: Record<string, readonly Campo[]> = {
       vale: VALE.dia,
       obligatorio: true,
     },
-    { rotulo: 'Departamento / concejalía (opcional)', salida: 'department' },
+    { rotulo: 'Departamento / concejalía (opcional)', salida: 'department', vale: VALE.area },
     { rotulo: 'Expediente (opcional)', salida: 'expediente', vale: VALE.expediente },
-    {
-      rotulo: 'Plazo de ejecución (opcional, ISO YYYY-MM-DD)',
-      salida: 'due_by',
-      vale: VALE.dia,
-    },
-    {
-      rotulo: 'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)',
-      salida: 'due_by_source',
-      forma: 'seguido',
-    },
-    { rotulo: 'Nota editorial (opcional)', salida: 'note', forma: 'seguido' },
   ],
+}
+
+const PLAZO =
+  'este formulario ya no recoge plazos: un plazo necesita su cláusula, copiada del acta, y lo añade quien mantiene el sitio'
+/** Rótulos que tuvo una plantilla y ya no: por qué, si llega uno en un issue de entonces. */
+const RETIRADOS: Record<string, Readonly<Record<string, string>>> = {
+  'pleno-vote': {
+    'Plazo de ejecución (opcional, ISO YYYY-MM-DD)': PLAZO,
+    'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)': PLAZO,
+    'Nota editorial (opcional)': 'este formulario ya no recoge una nota editorial',
+  },
 }
 
 /** Los saltos de línea que manda el navegador (CRLF), como los demás. */
@@ -315,6 +315,12 @@ export function leerReplica(cuerpo: string, plantilla: string): Record<string, s
     throw new Error(`formulario desconocido: ${plantilla}`)
   const campos = FORMULARIOS[plantilla]
   const lineas = normaliza(cuerpo).split('\n')
+  const retirados = RETIRADOS[plantilla] ?? {}
+  lineas.forEach((texto, i) => {
+    const rotulo = texto.slice('### '.length)
+    if (texto.startsWith('### ') && Object.hasOwn(retirados, rotulo))
+      throw new ReplicaIlegible(retirados[rotulo], { numero: i + 1, texto })
+  })
   exigirTexto(lineas)
   const donde = campos.map(() => -1)
   let ultimo = -1

@@ -5,9 +5,11 @@
  *
  * Las órdenes salen del registro (`ORDENES_DE_REPLICA`), y el registro se coteja
  * con lo que hay: quién para por la veda a través de él, qué ficheros curados
- * admiten una réplica, qué guion puede escribir en uno de ellos y qué orden de
+ * admiten una réplica, qué guion se ve que escribe en uno de ellos y qué orden de
  * package.json habla de réplicas. Una nueva que no esté
- * rompe la prueba. Cada una se lanza de verdad
+ * rompe la prueba, dentro de lo que el barrido ve: no ve lo que se escribe desde
+ * un programa lanzado con `child_process` o desde Python, ni una ruta montada a
+ * trozos que no nombre el fichero. `bot/` no se barre. Cada una se lanza de verdad
  * en una carpeta temporal con una copia de los datos publicados, nunca sobre el
  * `public/data/` del repositorio. Y cada una lleva su control: la misma orden,
  * sin veda, publica. Sin él, una negativa por otra causa pasaría por la veda.
@@ -246,7 +248,8 @@ const CON_REPLICA = [
  * barrido no puede seguir el destino de alguna de sus escrituras.
  */
 const NO_ESCRIBEN_REPLICA: Record<string, string> = {
-  'scripts/apply-curation.ts': 'publica los borradores que aprobó una persona en el bot',
+  'scripts/apply-curation.ts':
+    'publica los borradores que aprobó una persona en el bot, y quita la réplica que traigan',
   'scripts/apply-promise-draft.ts': 'publica, rechaza o retira una promesa; en veda se niega',
   'scripts/auto-curate-findings.ts': 'publica hallazgos informativos; en veda no escribe',
   'scripts/auto-curate-press.ts': 'publica hallazgos de prensa informativos; en veda no escribe',
@@ -297,6 +300,7 @@ const NO_ESCRIBEN_REPLICA: Record<string, string> = {
  * nombrarlo ha cambiado de oficio, y su motivo hay que volver a leerlo.
  */
 const NOMBRAN_EL_CAMPO: Record<string, string> = {
+  'scripts/apply-curation.ts': 'la quita del borrador',
   'scripts/backfill-self-declared.ts': 'la respuesta del modelo',
   'scripts/check-guards.ts': 'el `response: null` de una ficha de mentira',
   'scripts/journalist-archive-sources.ts': 'el tipo Response de fetch',

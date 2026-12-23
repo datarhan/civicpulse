@@ -15,6 +15,7 @@
  * most expensive defect class in this repo's history. One import, one source.
  */
 import { findPartiesInText } from '../lib/party-alias'
+import { vigenteEn } from './competencias'
 
 export interface OfficialLike {
   slug: string
@@ -27,6 +28,8 @@ export interface OfficialLike {
 /** A member who left during the mandate, with the day they left. */
 export interface FormerOfficialLike extends OfficialLike {
   until?: string
+  /** El slug de quien ocupó su escaño; sin él, nadie todavía. */
+  replacedBy?: string
 }
 
 export interface OfficialsDoc {
@@ -58,6 +61,30 @@ export function seatsFromOfficials(doc: OfficialsDoc): BlocSeats[] {
     counts.set(o.party, (counts.get(o.party) ?? 0) + 1)
   }
   return [...counts.entries()].map(([bloc, seats]) => ({ bloc, seats }))
+}
+
+/**
+ * Los escaños de cada grupo en una fecha, o `null` si no se sabe.
+ *
+ * El padrón sólo guarda la corporación de hoy: fuera de su mandato la
+ * composición es otra y aquí no está. Dentro, un escaño que se quedó vacante y
+ * nadie ha ocupado se suma hasta el día en que lo dejaron. Es un máximo por
+ * grupo —entre una renuncia y su sustitución hubo uno menos—, y sirve para decir
+ * que un reparto es imposible, no que es exacto.
+ */
+export function escanosEnFecha(
+  doc: OfficialsDoc,
+  mandato: { desde: string; hasta: string | null },
+  fecha: string,
+): BlocSeats[] | null {
+  const hoy = seatsFromOfficials(doc)
+  if (hoy.length === 0 || !vigenteEn(mandato, fecha)) return null
+  const vacantes = (doc.formerOfficials ?? []).filter(
+    (o) => !o.replacedBy && o.until !== undefined && o.until >= fecha,
+  )
+  const suma = new Map(hoy.map((s) => [s.bloc, s.seats]))
+  for (const { party } of vacantes) suma.set(party, (suma.get(party) ?? 0) + 1)
+  return [...suma].map(([bloc, seats]) => ({ bloc, seats }))
 }
 
 /**

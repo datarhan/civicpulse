@@ -10,12 +10,16 @@ import {
   ALLOWED_BLOCS,
   ALLOWED_DIRECTIONS,
   ALLOWED_OUTCOMES,
+  isLiveRetraction,
   procedenciaDeUnDocumento,
   type VoteBloc,
   type VoteByBloc,
   type VoteDirection,
   type VoteProvenance,
+  type VoteRetraction,
 } from '../../src/scraper/pleno-votes'
+import type { BlocSeats } from '../../src/scraper/corporation-seats'
+import { DEPARTMENT_LABEL } from '../../src/scraper/departments'
 import { porQueNoEsSuActa, type FilaDeActa } from '../../src/scraper/regmeet-documentos'
 import { esDia, esEnlace } from '../../src/scraper/resultado-replica'
 
@@ -85,6 +89,8 @@ export interface Vale {
   que: string
 }
 
+const AREAS = Object.values(DEPARTMENT_LABEL).map((l) => l.es)
+
 export const VALE = {
   pleno: { es: (v) => /^[a-z0-9]{1,16}$/.test(v), que: 'un id de pleno (letras y números)' },
   punto: {
@@ -107,6 +113,11 @@ export const VALE = {
     es: (v) => /^\d{1,7}\/\d{4}(?:\/[A-Z]{1,8})?$/.test(v),
     que: 'un número de expediente como 4305/2026/GEN',
   },
+  // Un área y no texto libre: se publica, y ahí cabía el nombre de cualquiera.
+  area: {
+    es: (v) => AREAS.includes(v),
+    que: `una de las áreas del sitio (${AREAS.join(', ')})`,
+  },
   dia: { es: esDia, que: 'una fecha AAAA-MM-DD' },
 } as const satisfies Record<string, Vale>
 
@@ -123,6 +134,9 @@ export interface Sitio {
   videos: readonly VideoDeSesion[]
   actas: readonly FilaDeActa[]
   votos: readonly { plenoId: string; itemNumber: number }[]
+  retiradas: readonly VoteRetraction[]
+  /** Los escaños de cada grupo el día de ese pleno; `null` si no se sabe. */
+  escanos: readonly BlocSeats[] | null
 }
 
 /** El formulario no vale por algo que se le puede decir a quien lo envió, tal cual. */
@@ -144,17 +158,51 @@ function deOtraSesion(
 ): string | null {
   if (kind === 'video') {
     const id = idDeVideo(url)
-    return sitio.videos.some(
-      (v) => v.ytId === id && (v.plenoId === pleno.id || v.plenoDate === pleno.date),
-    )
+    // Manda el que incrusta la página de esa sesión. El del canal se empareja por
+    // la fecha de su título, y sólo cuenta si de la página no hay nada leído.
+    const suyos = sitio.videos.filter((v) => v.plenoId === pleno.id)
+    const valen =
+      suyos.length > 0
+        ? suyos
+        : sitio.videos.filter((v) => v.plenoId === undefined && v.plenoDate === pleno.date)
+    return valen.some((v) => v.ytId === id)
       ? null
       : 'ese vídeo no consta como el vídeo de esa sesión en nuestras listas'
   }
-  const no = porQueNoEsSuActa(url, pleno, sitio.actas)
-  if (no === null) return null
-  return no.por === 'sin-fila'
-    ? 'el acta de esa sesión todavía no está en nuestra lista, así que no se puede comprobar que ese documento lo sea'
+  // La fecha de la carpeta, que a `corregir-voto` le vale a falta de fila, aquí no:
+  // la dirección la escribe cualquiera, y se publicaría como «Acta oficial».
+  if (!sitio.actas.some((a) => a.plenoId === pleno.id))
+    return 'el acta de esa sesión todavía no está en nuestra lista, así que no se puede comprobar que ese documento lo sea'
+  return porQueNoEsSuActa(url, pleno, sitio.actas) === null
+    ? null
     : 'ese documento no es el acta de esa sesión'
+}
+
+/**
+ * Por qué ese reparto no puede ser, o `null`. No juzga lo que depende de saber
+ * más: ni las mayorías cualificadas, ni los empates, ni las abstenciones, ni un
+ * punto rechazado con más votos a favor que en contra. Sin los escaños de todos
+ * los grupos, tampoco compara el reparto con el resultado.
+ */
+function noCuadra(
+  votos: readonly VoteByBloc[],
+  resultado: string,
+  escanos: Sitio['escanos'],
+): string | null {
+  if (!escanos)
+    return 'no tenemos la composición de la corporación en la fecha de ese pleno, así que no se pueden comprobar los votos'
+  for (const { bloc, seats } of votos) {
+    const tenia = escanos.find((e) => e.bloc === bloc)?.seats ?? 0
+    if (tenia === 0) return `${bloc} no tenía escaños en la corporación en la fecha de ese pleno`
+    if (seats !== undefined && seats > tenia)
+      return `${bloc} aparece con más escaños de los que tenía: ${seats}, y tenía ${tenia}`
+  }
+  if (resultado !== 'aprobado' || votos.some((v) => v.seats === undefined)) return null
+  const suma = (d: VoteDirection) =>
+    votos.filter((v) => v.direction === d).reduce((n, v) => n + (v.seats ?? 0), 0)
+  return suma('a_favor') < suma('en_contra')
+    ? 'el resultado dice «aprobado» y hay menos votos a favor que en contra'
+    : null
 }
 
 /**
@@ -173,6 +221,11 @@ export function votoDelFormulario(
 ): Record<string, unknown> {
   if (yaPublicada(sitio.votos, campos.pleno_id, campos.item))
     throw new YaPublicada(`${campos.pleno_id}, punto ${campos.item}: ya está publicada`)
+  const id = `${campos.pleno_id}-${campos.item.padStart(2, '0')}`
+  if (sitio.retiradas.some((r) => r.scope === 'record' && r.voteId === id && isLiveRetraction(r)))
+    throw new FormularioRechazado(
+      'esa votación fue retirada; no se vuelve a publicar por formulario',
+    )
   const pleno = sitio.plenos.find((p) => p.id === campos.pleno_id)
   if (!pleno) throw new FormularioRechazado(`el pleno «${campos.pleno_id}» no está en plenos.json`)
   const votes = votosDelCampo(campos.votes)
@@ -188,8 +241,10 @@ export function votoDelFormulario(
     throw new FormularioRechazado(`la fuente no es ninguna de las admitidas: ${FUENTES}`)
   const ajeno = deOtraSesion(provenance.outcome, pleno, sitio)
   if (ajeno) throw new FormularioRechazado(ajeno)
+  const mal = noCuadra(votes, campos.outcome, sitio.escanos)
+  if (mal) throw new FormularioRechazado(mal)
   return {
-    id: `${pleno.id}-${campos.item.padStart(2, '0')}`,
+    id,
     plenoId: pleno.id,
     plenoDate: pleno.date,
     itemNumber: Number(campos.item),
@@ -202,8 +257,5 @@ export function votoDelFormulario(
     retrievedAt: provenance.outcome.retrievedAt,
     ...(campos.department ? { department: campos.department } : {}),
     ...(campos.expediente ? { expediente: campos.expediente } : {}),
-    ...(campos.note ? { note: campos.note } : {}),
-    ...(campos.due_by ? { dueBy: campos.due_by } : {}),
-    ...(campos.due_by_source ? { dueBySource: campos.due_by_source } : {}),
   }
 }

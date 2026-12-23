@@ -107,9 +107,6 @@ jobs:
           CONSULTADO: ${{ steps.parse.outputs.consultado }}
           DEPARTMENT: ${{ steps.parse.outputs.department }}
           EXPEDIENTE: ${{ steps.parse.outputs.expediente }}
-          DUE_BY: ${{ steps.parse.outputs.due_by }}
-          DUE_BY_SOURCE: ${{ steps.parse.outputs.due_by_source }}
-          NOTE: ${{ steps.parse.outputs.note }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
         run: |
@@ -132,11 +129,12 @@ jobs:
             gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: ${MOTIVO}. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
             exit 1
           elif [ "$CODIGO" -ne 0 ]; then
-            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó el voto, y el motivo está en el registro de esta ejecución. Comprueba que el título y la cita del plazo tengan ≥20 caracteres y que un plazo lleve su cita. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
+            gh issue comment "$ISSUE_NUMBER" --body ":x: No se ha publicado: el validador rechazó el voto, y el motivo está en el registro de esta ejecución. Comprueba que el título tenga ≥20 caracteres. Antes de volver a poner la etiqueta «publicar», quien mantiene el sitio tiene que leer otra vez el formulario entero."
             exit 1
           fi
 
       - name: Commit + push if diff
+        id: empuja
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
@@ -157,7 +155,14 @@ jobs:
           # el pathspec no se ensancha más de lo que esta escritura obliga. Se
           # filtra a rutas que EXISTEN: una palabra que no es ruta en un pathspec
           # apaga la red de seguridad del commit entera.
-          REDERIVADOS="$(npm run --silent refresh -- --rebuilt-paths 2>/dev/null | while IFS= read -r p; do [ -e "$p" ] && printf '%s ' "$p"; done)" || REDERIVADOS=""
+          # Si falla, el voto sale igual sin ellos y se dice al cerrar el issue.
+          if RUTAS="$(npm run --silent refresh -- --rebuilt-paths 2>/dev/null)"; then
+            REDERIVADOS="$(while IFS= read -r p; do if [ -e "$p" ]; then printf '%s ' "$p"; fi; done <<< "$RUTAS")"
+          else
+            REDERIVADOS=""
+            echo "derivados=fallo" >> "$GITHUB_OUTPUT"
+            echo "::warning::no se han podido rehacer los ficheros derivados: el voto se publica sin ellos"
+          fi
           git add public/data/pleno-votes.json
           if [ -n "$REDERIVADOS" ]; then git add -- $REDERIVADOS; fi
           git commit -m "feat(pleno-vote): ingest from #${ISSUE_NUMBER}"
@@ -169,7 +174,14 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number }}
           PLENO_ID: ${{ steps.parse.outputs.pleno_id }}
           ITEM: ${{ steps.parse.outputs.item }}
+          DERIVADOS: ${{ steps.empuja.outputs.derivados }}
         run: |
+          # El voto ya está subido: si no se puede decir, la pasada sale en rojo.
+          set -euo pipefail
           VOTO="$(printf '%s-%02d' "$PLENO_ID" "$ITEM")"
-          gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Voto \`${VOTO}\` incorporado a \`public/data/pleno-votes.json\`. Visible en https://www.civicpulse.es/plenos"
+          AVISO=""
+          if [ "${DERIVADOS:-}" = fallo ]; then
+            AVISO=" Los ficheros derivados no se han podido rehacer; lo hará la pasada de la noche."
+          fi
+          gh issue comment "$ISSUE_NUMBER" --body ":white_check_mark: Voto \`${VOTO}\` incorporado a \`public/data/pleno-votes.json\`. Visible en https://www.civicpulse.es/plenos.${AVISO}"
           gh issue close "$ISSUE_NUMBER" --reason completed

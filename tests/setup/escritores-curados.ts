@@ -10,8 +10,8 @@
  * nombra. Se equivoca hacia el lado de pedir una clasificación de más.
  *
  * Lo que no ve: un destino que ni se deja seguir ni está nombrado en ninguna
- * parte del guion (la ruta entera por argumento), y una escritura hecha por otro
- * programa que no sea la shell.
+ * parte del guion (la ruta entera por argumento, o montada a trozos), y una
+ * escritura hecha por otro programa: uno lanzado con `child_process`, o Python.
  *
  * Trabaja sobre un mapa ruta → texto, y no sobre el disco, para poder probarlo
  * con guiones de mentira.

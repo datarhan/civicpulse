@@ -2649,11 +2649,11 @@ function ContratoEditorial() {
             cotejado—, el desglose procede de la transcripción automática (Whisper) del audio de la
             sesión, que publicamos íntegra en <code>/data/pleno-transcripts/</code>; cada voto dice
             de cuál de las dos sale. La excepción es un voto que llegue por el formulario público de
-            GitHub: sus dos mitades salen de un solo documento, que puede ser el acta de esa sesión
-            o, si ya está en nuestras listas, su vídeo. Se publica cuando lo aprueba quien mantiene
-            el sitio, y en el fichero de votos figura como «sin-verificar», también frente al
-            portal, mientras nadie lo coteje. Antes ambas mitades colgaban de un único enlace que
-            sólo sostenía una de ellas, y en{' '}
+            GitHub: sus dos mitades salen de un solo documento, que tiene que ser el acta de esa
+            sesión que consta en nuestra lista o el vídeo que tenemos por el de esa sesión. Se
+            publica cuando lo aprueba quien mantiene el sitio, y en el fichero de votos figura como
+            «sin-verificar», también frente al portal, mientras nadie lo coteje. Antes ambas mitades
+            colgaban de un único enlace que sólo sostenía una de ellas, y en{' '}
             <a href="/departamentos" style={{ color: 'var(--civic)' }}>
               /departamentos
             </a>{' '}

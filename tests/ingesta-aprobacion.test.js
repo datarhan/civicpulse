@@ -297,6 +297,11 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     const [intro] = load(readFileSync(join(PLANTILLAS, 'pleno-vote.yml'), 'utf8')).body
     expect(intro.attributes.value).toContain('en texto corriente')
     expect(intro.attributes.value).toContain('hay que volver a aprobarlo')
+    // Nadie promete un cotejo que el sitio no exige ni registra.
+    expect(intro.attributes.value.replace(/\s+/g, ' ')).toContain(
+      'cuando quien mantiene el sitio lo lee y lo aprueba',
+    )
+    expect(intro.attributes.value).not.toContain('coteja')
   })
 
   it('ningún paso interpola el issue dentro de su guion', () => {

@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
+  escanosEnFecha,
   oneSeatBlocsOf,
   partyOfAlcaldia,
   seatsFromOfficials,
@@ -214,5 +215,33 @@ describe('partyOfAlcaldia', () => {
       readFileSync(resolve(__dirname, '../public/data/officials.json'), 'utf8'),
     ) as OfficialsDoc
     expect(partyOfAlcaldia(doc)).not.toBeNull()
+  })
+})
+
+describe('escanosEnFecha', () => {
+  const mandato = { desde: '2023-06-17', hasta: null }
+  const doc: OfficialsDoc = {
+    composition: { PSOE: 11, PP: 6 },
+    formerOfficials: [
+      { slug: 'a', name: 'A', party: 'PP', until: '2025-06-02', replacedBy: 'b' },
+      { slug: 'c', name: 'C', party: 'PP', until: '2026-01-10' },
+    ],
+  }
+
+  it('los de hoy, más quien aún no se había ido y nadie ha sustituido', () => {
+    expect(escanosEnFecha(doc, mandato, '2025-01-01')).toEqual([
+      { bloc: 'PSOE', seats: 11 },
+      { bloc: 'PP', seats: 7 },
+    ])
+    expect(escanosEnFecha(doc, mandato, '2026-02-01')).toEqual([
+      { bloc: 'PSOE', seats: 11 },
+      { bloc: 'PP', seats: 6 },
+    ])
+  })
+
+  it('de otra corporación, o sin padrón, no se sabe: null y no una lista vacía', () => {
+    expect(escanosEnFecha(doc, mandato, '2023-05-24')).toBeNull()
+    expect(escanosEnFecha(doc, { ...mandato, hasta: '2027-06-01' }, '2027-07-01')).toBeNull()
+    expect(escanosEnFecha({}, mandato, '2025-01-01')).toBeNull()
   })
 })

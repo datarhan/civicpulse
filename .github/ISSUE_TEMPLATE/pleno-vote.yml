@@ -9,9 +9,12 @@ body:
         Gracias por colaborar. Este formulario ingresa transcripciones de votos
         registrados en actas oficiales del Pleno de Riba-roja de Túria. El dato
         se valida con el esquema en `src/scraper/pleno-votes.ts` y se publica
-        tras revisión humana: cuando un mantenedor lo coteja con el acta y lo
+        tras revisión humana: cuando quien mantiene el sitio lo lee y lo
         aprueba, no al enviar este formulario. No aceptamos interpretaciones,
         sólo la cita literal del acta.
+
+        No recoge plazos de ejecución: necesitan su cláusula copiada del acta, y
+        los añade quien mantiene el sitio.
 
         Sólo sirve para votaciones que aún no están publicadas. Para corregir una
         publicada, mira https://www.civicpulse.es/aviso-legal#rectificacion.
@@ -70,7 +73,7 @@ body:
         ```
         PSOE:a_favor:11
         PP:en_contra:7
-        VOX:abstencion:2
+        VOX:abstencion:1
         Compromís:a_favor:1
         ```
         Direcciones admitidas: `a_favor`, `en_contra`, `abstencion`, `ausente`.
@@ -109,41 +112,43 @@ body:
     validations:
       required: true
 
-  - type: input
+  - type: dropdown
     id: department
     attributes:
       label: 'Departamento / concejalía (opcional)'
-      placeholder: 'Hacienda'
+      # Las áreas de src/scraper/departments.ts; lo sostiene tests/ingesta-replica.test.ts.
+      options:
+        - Alcaldía
+        - Urbanismo
+        - Obras públicas
+        - Medio ambiente
+        - Movilidad
+        - Deportes
+        - Educación
+        - Cultura
+        - Fiestas
+        - Juventud
+        - Mayores
+        - Servicios sociales
+        - Salud
+        - Igualdad
+        - Transparencia
+        - Hacienda
+        - Contratación
+        - Seguridad
+        - Empleo y economía
+        - Comercio
+        - Agricultura
+        - Turismo
+        - Vivienda
+        - Recursos humanos
+        - Servicios generales
+        - Bienestar animal
+        - Innovación
+        - Comunicación
 
   - type: input
     id: expediente
     attributes:
       label: 'Expediente (opcional)'
       placeholder: '4305/2026/GEN'
-
-  - type: input
-    id: due-by
-    attributes:
-      label: 'Plazo de ejecución (opcional, ISO YYYY-MM-DD)'
-      description: |
-        Fecha por la que el acuerdo debe estar ejecutado, si el acta lo indica
-        explícitamente. Si rellenas este campo, es obligatorio rellenar también
-        la cita literal del plazo en el campo siguiente.
-      placeholder: '2026-10-20'
-
-  - type: textarea
-    id: due-by-source
-    attributes:
-      label: 'Cita literal del plazo (obligatoria si hay fecha, ≥20 caracteres)'
-      description: |
-        Texto exacto del acta que fija el plazo, por ejemplo:
-        «con plazo de ejecución de 6 meses desde la aprobación». Sin cita
-        verbatim el plazo no se publica — es una garantía editorial contra
-        las atribuciones sin base documental.
-      placeholder: 'con plazo de ejecución de 6 meses desde la aprobación'
-
-  - type: textarea
-    id: note
-    attributes:
-      label: 'Nota editorial (opcional)'
-      description: 'Por ejemplo: «Votación nominal» o «Con voto de calidad del Alcalde».'
