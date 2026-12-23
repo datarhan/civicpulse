@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T11:06:03.372Z",
+  "generatedAt": "2026-12-23T11:57:37.773Z",
   "windowDays": 14,
   "items": [
     {
@@ -20,13 +20,6 @@
       "kind": "pleno-item",
       "refId": "t60my8:3",
       "label": "Hacienda · TESORERÍA, Operación de Tesorería 2026-2027",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:4",
-      "label": "Innovación · INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD).(Sin dictaminar)",
       "date": "2026-12-14",
       "keyword": ""
     },
@@ -60,13 +53,6 @@
     },
     {
       "kind": "pleno-item",
-      "refId": "t60my8:9",
-      "label": "Innovación · Urgencia INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD)",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
       "refId": "t60my8:10",
       "label": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la aprobación del Plan de Disposición de Fondos de la Tesorería del Ayuntamiento de Riba-roja de Túria ejercicio 2026 y siguientes",
       "date": "2026-12-14",
@@ -87,18 +73,43 @@
       "keyword": ""
     }
   ],
-  "covered": [],
+  "covered": [
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:4",
+      "label": "Innovación · INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD).(Sin dictaminar)",
+      "date": "2026-12-14",
+      "articleId": "1enz6sn",
+      "outlet": "El Debate",
+      "shared": [
+        "innovacion",
+        "redit"
+      ]
+    },
+    {
+      "kind": "pleno-item",
+      "refId": "t60my8:9",
+      "label": "Innovación · Urgencia INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD)",
+      "date": "2026-12-14",
+      "articleId": "1enz6sn",
+      "outlet": "El Debate",
+      "shared": [
+        "innovacion",
+        "redit"
+      ]
+    }
+  ],
   "stats": {
-    "plenoItemsUncovered": 10,
+    "plenoItemsUncovered": 8,
     "promisesUncovered": 2,
     "candidatesExamined": 12,
     "tramitesExcluidos": 3,
-    "titularesConsiderados": 23
+    "titularesConsiderados": 29
   },
   "builtFrom": {
-    "plenos-agendas.json": "78b6e71256ca",
+    "plenos-agendas.json": "1d9fdd38f088",
     "press-claims-verified.json": "80351f65351f",
-    "press.json": "ef82bd08a065",
+    "press.json": "3784cb8dcdc8",
     "promises.json": "fea8947324ef"
   }
 }

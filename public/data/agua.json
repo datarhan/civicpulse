@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T12:14:14.589Z",
-  "consultadoEl": "2026-12-22",
+  "generatedAt": "2026-12-23T11:57:20.417Z",
+  "consultadoEl": "2026-12-23",
   "fuente": {
     "nombre": "SINAC · Sistema de Información Nacional de Aguas de Consumo (Ministerio de Sanidad)",
     "url": "https://sinac.sanidad.gob.es/CiudadanoWeb/ciudadano/informacionAbastecimientoActionEntrada.do",
-    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-22; cada boletín lleva su fecha de toma.",
+    "atribucion": "Fuente: Ministerio de Sanidad, SINAC. Consultado el 2026-12-23; cada boletín lleva su fecha de toma.",
     "licencia": "Aviso legal del Ministerio de Sanidad: reutilización permitida citando la fuente y la fecha de la última actualización, sin desnaturalizar la información"
   },
   "municipio": {
@@ -27626,7 +27626,7 @@
   "stats": {
     "redes": 6,
     "boletines": 81,
-    "boletinesNuevos": 1,
+    "boletinesNuevos": 0,
     "porCalificacion": {
       "apta": 77,
       "no-apta": 2,

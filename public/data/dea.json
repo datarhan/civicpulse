@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:27:49.816Z",
+  "generatedAt": "2026-12-23T11:58:01.116Z",
   "fuente": {
     "snapshot": "coste-efectivo.json",
     "entrega": 2025,
@@ -447,9 +447,9 @@
       },
       "propia": {
         "theta": 0.34661356602154425,
-        "thetaCorregido": 0.283498269343596,
-        "sesgo": 0.06311529667794824,
-        "errorEstandar": 0.05744109160750584,
+        "thetaCorregido": 0.28349826934359595,
+        "sesgo": 0.0631152966779483,
+        "errorEstandar": 0.05744109160750577,
         "ic": {
           "inferior": 0.14679598758383636,
           "superior": 0.3438325934399932,
@@ -457,7 +457,7 @@
           "truncadoInferior": false,
           "truncadoSuperior": false
         },
-        "razonSesgo": 1.0987830299120038,
+        "razonSesgo": 1.0987830299120063,
         "correccionRecomendada": true,
         "intervaloAcotaPorAbajo": true,
         "thetaCrs": 0.22059898611068784,
@@ -606,7 +606,7 @@
           "n": 24,
           "estado": "publicada",
           "theta": 0.42648676586998324,
-          "thetaCorregido": 0.3317791972487234,
+          "thetaCorregido": 0.3317791972487233,
           "eficientes": 7
         },
         {
@@ -614,7 +614,7 @@
           "n": 27,
           "estado": "publicada",
           "theta": 0.34661356602154425,
-          "thetaCorregido": 0.283498269343596,
+          "thetaCorregido": 0.28349826934359595,
           "eficientes": 2
         }
       ],

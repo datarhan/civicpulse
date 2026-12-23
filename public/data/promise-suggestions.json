@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T12:14:15.307Z",
+  "generatedAt": "2026-12-23T11:57:21.243Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -17,6 +17,18 @@
       "proposedStatus": "en-progreso",
       "confidence": 0.575,
       "reasoning": [
+        {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+          "date": "2026-12-22",
+          "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "subvencion",
+            "euro",
+            "economica"
+          ]
+        },
         {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
           "date": "2026-12-21",
@@ -63,21 +75,10 @@
             "subvencion",
             "euro"
           ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/bases-para-la-concesi%C3%B3n-de-subvenciones-por-concurrencia-competitiva-para-el-fomento-del-asociacionismo-vecinal-2026",
-          "date": "2026-12-01",
-          "quote": "Bases para la concesión de subvenciones por concurrencia competitiva para el fomento del asociacionismo vecinal 2026",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "subvencion",
-            "vecinal"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -107,7 +108,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -150,7 +151,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -158,7 +159,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -166,7 +167,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -195,13 +196,24 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
       "proposedStatus": "en-progreso",
       "confidence": 0.35,
       "reasoning": [
+        {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+          "date": "2026-12-22",
+          "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "ayuda",
+            "euro"
+          ]
+        },
         {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
           "date": "2026-12-21",
@@ -237,7 +249,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -289,17 +301,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYWV1M3FmdUZiYWpKNk1tR3Rva3pNcEZVdkZvRlRBa3h6OHVyLW9QM2VsdjM2c28yZTM2bkJQYXRjRGRZWVpjcTJaaC0wNDY4U0JYUWZPcDBCYW1wYm1halVYNHNEUHhVX1NoWlZ0dnVEamlGREZLU3hOVmFCU0YyNlJoWmVLY2lmVWJ1MFc1X1RFZkkwaXdNS21wOVNIcFlBci0wTTd1YnJKbkpubDhTNDRKblVtaGNYeTVBcnNROWpiMTVTQmVBQ2tjVEhWN290X0HSAdcBQVVfeXFMUE5vQjdSdXhta285NUVvUWswZWM2akM0MGJnWElzVUxGUnpSd1hrTlZhMFpoQnVpM2lCS09jNG9xQzFWRThGQkNnaHdmV2dVSDNmcHV1bWJrNXR3dnZkZ092ZmdPNlhYa0l4OE9Nb0hpX2xaVk1NY25rU05sYW9qVDVyOFpOZnJpWlZ1SGREOWpIbVRjX1hMelpGYmdiYzNsWkpNRDlrYjZpcDYtdUpVTjVYc09TN0JiTkhJOTZuQ251T3FWU2NsVEE4djJBVy1yS0RhV2hyNjg?oc=5",
-          "date": "2026-10-01",
-          "quote": "Riba-roja destina más de 100.000 euros al Cheque Bebé y ofrece hasta 500 euros por hijo a las familias",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "euro",
-            "destina"
-          ]
-        },
-        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Hacienda · TESORERÍA, Operación de Tesorería 2026-2027",
@@ -311,26 +312,23 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
       "proposedStatus": "en-progreso",
-      "confidence": 0.7,
+      "confidence": 0.575,
       "reasoning": [
         {
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYWV1M3FmdUZiYWpKNk1tR3Rva3pNcEZVdkZvRlRBa3h6OHVyLW9QM2VsdjM2c28yZTM2bkJQYXRjRGRZWVpjcTJaaC0wNDY4U0JYUWZPcDBCYW1wYm1halVYNHNEUHhVX1NoWlZ0dnVEamlGREZLU3hOVmFCU0YyNlJoWmVLY2lmVWJ1MFc1X1RFZkkwaXdNS21wOVNIcFlBci0wTTd1YnJKbkpubDhTNDRKblVtaGNYeTVBcnNROWpiMTVTQmVBQ2tjVEhWN290X0HSAdcBQVVfeXFMUE5vQjdSdXhta285NUVvUWswZWM2akM0MGJnWElzVUxGUnpSd1hrTlZhMFpoQnVpM2lCS09jNG9xQzFWRThGQkNnaHdmV2dVSDNmcHV1bWJrNXR3dnZkZ092ZmdPNlhYa0l4OE9Nb0hpX2xaVk1NY25rU05sYW9qVDVyOFpOZnJpWlZ1SGREOWpIbVRjX1hMelpGYmdiYzNsWkpNRDlrYjZpcDYtdUpVTjVYc09TN0JiTkhJOTZuQ251T3FWU2NsVEE4djJBVy1yS0RhV2hyNjg?oc=5",
-          "date": "2026-10-01",
-          "quote": "Riba-roja destina más de 100.000 euros al Cheque Bebé y ofrece hasta 500 euros por hijo a las familias",
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+          "date": "2026-12-22",
+          "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
           "kind": "press",
-          "publisher": "Levante-EMV",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
           "matchedKeywords": [
-            "cheque",
-            "bebe",
-            "hasta",
+            "ayuda",
             "euro",
-            "destina",
-            "familia"
+            "local"
           ]
         },
         {
@@ -411,7 +409,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -455,17 +453,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcnJNWjcwTm1UQWw1aGVHZkpWR0plXzBfYTNjOVhMaXRuSzB4aEZyWnZmQnBfcXFSeWxnd0ZlQThtVDBncjFqcEdjTHF5RWhFSFBqeU03aTgzRUQ1aUNid0hvT3dCUHE2TVoyQTN4U29FZXFxaE9maHJyZFFJUXU4SV94c3BySGZkeTZZRFJPT19reGtZbndJT2dUdmlCSmM2ZE9QMkdmQ0hkcG96Vkh4Ti1mUDBQRWVhcWVQV0VqcFMwcTNPNHAzcjM2Vi13MWQ2aXA3VzI2MnpXcjdQX2pvOUw1cU9GUnJlTkHSAe8BQVVfeXFMUGZwRGt4X3hWd1NqVlp1T0JZb3RvUlZ0d0d6YTNpdC1KUnRFNnRoQ3JoV2ZNQ1ZjWG1FTXc5Z0xvR1YtTWpXY2lXNmJkN1NEblN5cmt2alQxYjB3MkZsQVpIcmlCWnloOXFSWXAxbmZxUkd1dk9wMzFtREpEb0pjNlFRZ2FCNGlRUnVMYXp6Tl9ra1Fqc01mRkxCM3JKQkFuZzMwWGs1dVdVTXZuNUk1STVNQ3E3aFFUTTRjRnduaVFXa3RVSUlRSF9wcmtocVZLMFVPU1ZIZTBvdksyRE1VRTZaSzNnOHlLMmxoclhvYUE?oc=5",
-          "date": "2026-10-03",
-          "quote": "Riba-roja mejora su gestión turística y supera la mitad de los requisitos para convertirse en un destino inteligente",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "turistica",
-            "destino"
-          ]
-        },
-        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
@@ -488,13 +475,28 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
       "proposedStatus": "en-progreso",
       "confidence": 0.7,
       "reasoning": [
+        {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+          "date": "2026-12-22",
+          "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "subvencion",
+            "euro",
+            "deportista",
+            "local",
+            "economica",
+            "largo"
+          ]
+        },
         {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
           "date": "2026-12-21",
@@ -544,21 +546,10 @@
             "euro",
             "economica"
           ]
-        },
-        {
-          "url": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
-          "date": "2026-12-21",
-          "quote": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
-          "kind": "press",
-          "publisher": "Periòdic del Camp de Túria",
-          "matchedKeywords": [
-            "subvencion",
-            "euro"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -628,7 +619,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -685,6 +676,18 @@
           ]
         },
         {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+          "date": "2026-12-22",
+          "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "euro",
+            "subvencion",
+            "largo"
+          ]
+        },
+        {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-asigna-una-partida-de-10.000-euros-a-entidades-vecinales-para-la-promoci%C3%B3n-de-las-actividades-sociales-y-culturales-y-el-fomento-de-la-participaci%C3%B3n-asociativa",
           "date": "2026-12-15",
           "quote": "Riba-roja de Túria asigna una partida de 10.000 euros a entidades vecinales para la promoción de las actividades sociales y culturales y el fomento de la participación asociativa",
@@ -694,17 +697,6 @@
             "euro",
             "entidad",
             "actividad"
-          ]
-        },
-        {
-          "url": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
-          "date": "2026-12-21",
-          "quote": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
-          "kind": "press",
-          "publisher": "Periòdic del Camp de Túria",
-          "matchedKeywords": [
-            "euro",
-            "subvencion"
           ]
         },
         {
@@ -719,7 +711,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -776,6 +768,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
+          "date": "2026-12-10",
+          "quote": "Riba-roja estrenará 40 VPP en 2028 para afectados de la Dana con alquileres de entre 300 y 500 euros",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "afectado",
+            "dana"
+          ]
+        },
+        {
           "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdXAxX0ZSeVRMZDZBV0UyUUxHS0pTWE1lRWVyTzdLZzl4SGZjSW5UX3RhMDh2Z2NNR0E1cGJGMXNwTDNSSEFyUEMtX2l3NVVlZUJhZDlKRWNGd005Y0pydm1McmtvZDJSdjUwYXNCZENhLVl5blhVNUNHUkRRV1hpdWgyT1g5OW95NXR2Q2w0SHhPX21OSWJmb1hlNXN3V3hNdlJyYmxpTFJMVm1TQjZ1SmRRZkI0NWvSAbwBQVVfeXFMTWU1dG5aTHAxRWhiVU1wZmpCM1NSckJKQ1ZGT3ZmU1hNTVd0ZXJDaVphN1dxQ3ZOcWs1ajZCSkpXRFNPckptaWlfRjZfTGhNeUJNMjZCcUFYS2x1Z2FWRHhWX3F4Mi1CUWlfZE9hUVYyVTUyYWgtdlhuNUktblg4UTlGeUoyZ1JRZFdueTExRFZZZVk0V256dE93UDdnZUhwWTZiNGVadUpSTFJIUXM5cTVkWHN3NVZqbzllVGk?oc=5",
           "date": "2026-12-09",
           "quote": "Impulsan 40 viviendas públicas industrializadas en Riba-roja",
@@ -785,21 +788,10 @@
             "vivienda",
             "publica"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
-          "date": "2026-11-11",
-          "quote": "Riba-roja alcanza su máximo histórico de trabajadores autónomos, hasta 1.885 afiliaciones",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "hasta",
-            "maximo"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -835,7 +827,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -878,6 +870,17 @@
           ]
         },
         {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+          "date": "2026-12-22",
+          "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "euro",
+            "pasado"
+          ]
+        },
+        {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
           "date": "2026-12-21",
           "quote": "Riba-roja de Túria adjudica los 140.000 euros previstos en subvenciones y ayudas económicas destinados a los clubes y entidades deportivas por su labor en la temporada 2025-2026",
@@ -900,7 +903,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -922,7 +925,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -945,7 +948,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -987,7 +990,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -1044,14 +1047,14 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOY0VzZUZweElHcmFnczlZY250RkpUT3QxaS1IT1lrSGxoTUV0QUdiaUFuekdQVFNXRGMyVDJnLUctVEtMNFFYUnNTYUcxbThPSlUzdlI4LUNwWFF3X3FlcXdNdmNxYmZfOFhEZHJRbGpUQ2x5VEE1R1NyZVlFVFdYQ1pQekpRZTk1VEVXbXZIRFRfcEZMUnVsTy15dEQ4MzVZZFBCcHZfRVBaY2xWcnoxOU5rNDVDaUNZNFhCZ01lVnRFTUVSOHh5aUN2ak4xdTh1aG5aWkRIeHh5dG95RjZfM0pHWnRNTkwtUDUwaUgwdWFUenhpWWpxdzU4dk9JeEI4UlhNUQ?oc=5",
-          "date": "2026-12-22",
-          "quote": "La Generalitat destina más de 27 millones a renovar cuatro colegios en Torrevieja, Riba-roja, El Pinós y San Fulgencio",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXFzM3BIekJyYnFkQkNYeWQ3UHdMeE5ra0JOMzB3SEJXellZQktxYUFFSWpuUFpTTGkzT1N1NTI1UmxBOWpRLTRsVmJkQm9IVFdPVzdPY19lYzd2dGpKTkZvc05IazgwcG5zUHE3OTNrRVMwTFN6RnppQWdDSjRKaE1ISWNyR2xFR2ZPSE0tZDB1a2dfTEhsQWFXZVNvTklUWlJzNA?oc=5",
+          "date": "2026-12-23",
+          "quote": "El Plan Edificant financiará un nuevo colegio en Torrevieja y reformas en Riba-roja, el Pinós y San Fulgencio",
           "kind": "press",
-          "publisher": "València Extra",
+          "publisher": "Noticias de la Comunidad Valenciana",
           "matchedKeywords": [
-            "millon",
-            "cuatro"
+            "plan",
+            "nuevo"
           ]
         },
         {
@@ -1066,7 +1069,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     },
     {
       "promiseId": "ac-psoe-g9e6hl",
@@ -1104,6 +1107,18 @@
           ]
         },
         {
+          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+          "date": "2026-12-22",
+          "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "subvencion",
+            "euro",
+            "economica"
+          ]
+        },
+        {
           "url": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
           "date": "2026-12-21",
           "quote": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
@@ -1116,7 +1131,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-22T12:14:15.179Z"
+      "generatedAt": "2026-12-23T11:57:21.101Z"
     }
   ],
   "llmEvidence": [],
