@@ -513,8 +513,9 @@ Beyond those:
   publishes no deadline. It checks the source against our own acta and video
   lists and the groups against the corporation's seats — not the vote against
   the source: outcome, tally and title are whatever the form says, so approving
-  means opening the document. By hand, `npm run pleno-vote` still replaces a
-  published row whose tally is unchanged, without a record.
+  means opening the document. By hand, `npm run pleno-vote` refuses to
+  change what a published vote says (outcome, title, deadline, source); it may
+  still mark one verified. No command corrects an outcome or a title in place.
 
 `/metodologia` and `/aviso-legal` are the **published editorial contract**, not
 marketing copy. When any of this behaviour changes, update them in the same PR.
