@@ -2692,9 +2692,11 @@ function ContratoEditorial() {
             una transcripción, porque lo que se comprueba es precisamente el paso de transcribir. La
             página nombra el documento consultado, nunca «el acta» por defecto. Antes de ese cambio
             bastaba con citar la propia transcripción de la que salía el recuento: una verificación
-            que no verificaba nada. No hay proceso automático que pueda levantar la marca. El
-            esquema rechaza además atribuir un desglose a una fuente que no publica desgloses, de
-            modo que el fallo original no puede repetirse por descuido.
+            que no verificaba nada. No hay proceso automático que pueda levantar la marca. En una
+            votación ya publicada, levantarla o volver a ponerla, y también cambiar el área a la que
+            se asigna, lo firma una persona con su motivo, y lo que decía antes queda en el mismo
+            fichero de votos. El esquema rechaza además atribuir un desglose a una fuente que no
+            publica desgloses, de modo que el fallo original no puede repetirse por descuido.
           </li>
           <li>
             {/* Decía «Hoy no hay ningún desglose cotejado… este proyecto no puede

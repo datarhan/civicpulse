@@ -15,13 +15,17 @@
  * after the insert — a single broken record refuses the write.
  *
  * Una votación ya publicada no se reescribe: sólo se actualiza lo que no es la
- * afirmación (scripts/lib/votacion-publicada.ts).
+ * afirmación —el área, el cotejo, la nota—, y con la firma de una persona, que se
+ * anota en `updates[]` (scripts/lib/votacion-publicada.ts):
+ *   npm run pleno-vote -- --file vote.json --reason "<≥20 caracteres>" --editor "<nombre>"
  */
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { resolve } from 'node:path'
 import {
   procedenciaDeUnDocumento,
+  RETRACTION_REASON_MIN,
   sameTally,
+  updateVote,
   validateSnapshot,
   validateVote,
   ALLOWED_BLOCS,
@@ -34,7 +38,13 @@ import {
   type VoteBloc,
 } from '../src/scraper/pleno-votes'
 import { rechazarOpcionesDesconocidas } from '../src/scraper/opciones-cli'
-import { cambiosDeFila, viaConRastro } from './lib/votacion-publicada'
+import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
+import {
+  cambiosDeFila,
+  rechazoDeArea,
+  rechazoDeCotejo,
+  viaConRastro,
+} from './lib/votacion-publicada'
 
 const DATA_PATH = resolve('public/data/pleno-votes.json')
 const PLENOS_PATH = resolve('public/data/plenos.json')
@@ -114,7 +124,8 @@ function usage(): never {
   process.stderr.write(
     'Usage:\n' +
       '  npm run pleno-vote -- <pleno-id> <item#> <outcome> "<title>" <source-url> "<votes>"\n' +
-      '  npm run pleno-vote -- --file path/to/vote.json\n\n' +
+      '  npm run pleno-vote -- --file path/to/vote.json\n' +
+      '  (to update a published vote, add --reason "<why>" --editor "<person>")\n\n' +
       `Outcomes:   ${ALLOWED_OUTCOMES.join(', ')}\n` +
       `Blocs:      ${ALLOWED_BLOCS.join(', ')}\n` +
       `            ${[...UNNAMED_BLOC].join(' / ')} — the acta records the vote but names no group\n` +
@@ -123,16 +134,37 @@ function usage(): never {
   process.exit(1)
 }
 
+function bail(msg: string): never {
+  process.stderr.write(`[pleno-vote] ${msg}\n`)
+  process.exit(1)
+}
+
+/** La firma de una actualización, mirada antes de leer nada; `null` si no la hay. */
+function leeFirma(reason: string | undefined, editor: string | undefined) {
+  if (reason === undefined && editor === undefined) return null
+  if (reason === undefined || editor === undefined) bail('--reason y --editor van juntos')
+  if (reason.trim().length < RETRACTION_REASON_MIN)
+    bail(`--reason debe tener ≥${RETRACTION_REASON_MIN} caracteres (tiene ${reason.trim().length})`)
+  const rechazo = rechazoDeFirma(editor)
+  if (rechazo) bail(`--editor: ${rechazo}`)
+  return { reason, editor }
+}
+
 function main() {
   // Antes de leer nada: una opción que este CLI no conoce no se ignora
   // (src/scraper/opciones-cli.ts).
-  rechazarOpcionesDesconocidas('pleno-vote', { conValor: ['--file'] })
-  const args = process.argv.slice(2)
+  const conValor = ['--file', '--reason', '--editor']
+  rechazarOpcionesDesconocidas('pleno-vote', { conValor })
+  const argv = process.argv.slice(2)
+  const valorDe = (o: string) => (argv.includes(o) ? argv[argv.indexOf(o) + 1] : undefined)
+  const args = argv.filter((a, i) => !conValor.includes(a) && !conValor.includes(argv[i - 1]))
+  const firma = leeFirma(valorDe('--reason'), valorDe('--editor'))
+  const file = valorDe('--file')
   let incoming: PlenoVote
 
-  if (args[0] === '--file') {
-    if (!args[1]) usage()
-    const raw = JSON.parse(readFileSync(resolve(args[1]), 'utf8'))
+  if (file !== undefined) {
+    if (!file || args.length > 0) usage()
+    const raw = JSON.parse(readFileSync(resolve(file), 'utf8'))
     incoming = validateVote(raw)
   } else if (args.length === 6) {
     const [plenoId, itemStr, outcome, title, sourceUrl, voteSpec] = args
@@ -199,7 +231,7 @@ function main() {
     process.exit(1)
   }
 
-  const snap = loadSnapshot()
+  let snap = loadSnapshot()
   const existingIdx = snap.items.findIndex((v) => v.id === incoming.id)
   if (existingIdx >= 0) {
     // Sustituir la fila borraba el desglose publicado sin dejar rastro de qué
@@ -247,13 +279,38 @@ function main() {
         process.stdout.write(`[pleno-vote] ${incoming.id} ya está publicado así: no cambia nada\n`)
         return
       }
+      const lista = actualizados.map((c) => `  ${c.texto}`).join('\n')
+      if (!firma)
+        bail(
+          `${incoming.id} ya está publicado, y estos cambios los firma una persona, con su motivo:\n` +
+            `${lista}\n  npm run pleno-vote -- --file <vote.json> --reason "…" --editor "…"`,
+        )
+      const cambia = (campo: string) => actualizados.some((c) => c.campo.startsWith(campo))
+      const mal =
+        (cambia('department') ? rechazoDeArea(incoming.department) : null) ??
+        rechazoDeCotejo(
+          incoming,
+          (['outcome', 'breakdown'] as const).filter((m) => cambia(`provenance.${m}.`)),
+        )
+      if (mal) bail(mal)
+      snap = updateVote(snap, incoming, { ...firma, at: new Date().toISOString() })
       process.stdout.write(
-        `[pleno-vote] ${incoming.id} actualiza:\n` +
-          actualizados.map((c) => `  ${c.texto}\n`).join(''),
+        `[pleno-vote] ${incoming.id} actualiza:\n${lista}\n` +
+          (cambia('department')
+            ? '  Falta rehacer los ficheros que cuentan votaciones por área: npm run refresh\n'
+            : ''),
       )
+    } else {
+      snap.items[existingIdx] = incoming
     }
-    snap.items[existingIdx] = incoming
   } else {
+    if (firma)
+      bail(
+        `${incoming.id} no está publicado: --reason y --editor firman un cambio en una votación ` +
+          `publicada, y aquí no quedarían en ningún sitio`,
+      )
+    const mal = rechazoDeCotejo(incoming)
+    if (mal) bail(mal)
     snap.items.push(incoming)
   }
 

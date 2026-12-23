@@ -3,21 +3,27 @@
  *
  * Sustituía la fila entera: con el mismo reparto, un resultado, un título o una
  * fuente distintos entraban sin dejar constancia de lo que se publicaba antes.
- * Ahora sólo actualiza lo que no es la afirmación —cómo se cotejó, cuándo se
- * consultó, el área, el expediente, la nota—, y dice qué. La lista es de lo que SE
- * PUEDE: un campo que se añada al esquema se rechaza hasta que alguien lo ponga aquí.
+ * Ahora sólo actualiza `CAMPOS_ACTUALIZABLES`, con firma y motivo, y lo anota en
+ * `updates[]`: el área decide en qué página cuenta un voto, y «verificado» le quita
+ * al lector una salvedad.
  */
 import {
+  BREAKDOWN_SOURCE_KINDS,
+  CAMPOS_ACTUALIZABLES,
+  cambiosEntreFilas,
   contradiceElReparto,
+  OFFICIAL_OUTCOME_KINDS,
   retractVoteRecord,
   revokeRetraction,
   validateSnapshot,
+  voteSourceDerivedFrom,
+  voteSourceKindForUrl,
   type PlenoVote,
   type PlenoVotesSnapshot,
+  type VoteSourceKind,
 } from '../../src/scraper/pleno-votes'
-
-const ACTUALIZABLE =
-  /^(department|expediente|note|retrievedAt|provenance\.(outcome|breakdown)\.(retrievedAt|locator|verification|quote|verifiedBy|verifiedAgainst\..+))$/
+import { ALLOWED_DEPARTMENT_SLUGS, DEPARTMENT_LABEL } from '../../src/scraper/departments'
+import { rechazoDeFirma } from '../../src/scraper/firma-de-persona'
 
 export interface Cambio {
   campo: string
@@ -25,27 +31,66 @@ export interface Cambio {
   texto: string
 }
 
-/** Las hojas de una fila, por su ruta. Un `null` es como si no estuviera. */
-function hojas(v: unknown, ruta = ''): [string, string][] {
-  if (v === undefined || v === null) return []
-  if (typeof v !== 'object') return [[ruta, String(v)]]
-  return Object.entries(v).flatMap(([k, x]) => hojas(x, ruta ? `${ruta}.${k}` : k))
-}
-
 /** Lo que cambia entre dos filas, salvo el reparto, que juzga `sameTally`. */
 export function cambiosDeFila(
   publicada: PlenoVote,
   entrante: PlenoVote,
 ): { rechazados: Cambio[]; actualizados: Cambio[] } {
-  const [a, b] = [publicada, entrante].map((f) => new Map(hojas({ ...f, votes: undefined })))
-  const di = (v: string | undefined) => (v === undefined ? '(nada)' : `«${v}»`)
-  const cambios = [...new Set([...a.keys(), ...b.keys()])]
-    .filter((campo) => a.get(campo) !== b.get(campo))
-    .map((campo) => ({ campo, texto: `${campo}: ${di(a.get(campo))} → ${di(b.get(campo))}` }))
+  const di = (v: string | null) => (v === null ? '(nada)' : `«${v}»`)
+  const cambios = cambiosEntreFilas(publicada, entrante).map((c) => ({
+    campo: c.field,
+    texto: `${c.field}: ${di(c.before)} → ${di(c.after)}`,
+  }))
   return {
-    rechazados: cambios.filter((c) => !ACTUALIZABLE.test(c.campo)),
-    actualizados: cambios.filter((c) => ACTUALIZABLE.test(c.campo)),
+    rechazados: cambios.filter((c) => !CAMPOS_ACTUALIZABLES.has(c.campo)),
+    actualizados: cambios.filter((c) => CAMPOS_ACTUALIZABLES.has(c.campo)),
   }
+}
+
+/** Por qué no se puede poner esa área, o `null`: una del sitio, como en el formulario. */
+export function rechazoDeArea(area: string | undefined): string | null {
+  if (area === undefined) return null
+  const vale = ALLOWED_DEPARTMENT_SLUGS.some((s) => area === s || area === DEPARTMENT_LABEL[s].es)
+  return vale
+    ? null
+    : `department «${area}» no es un área del sitio: ` +
+        ALLOWED_DEPARTMENT_SLUGS.map((s) => DEPARTMENT_LABEL[s].es).join(', ')
+}
+
+/**
+ * Contra qué se coteja cada mitad: el resultado, con lo que publica el Ayuntamiento;
+ * el desglose, con el acta o el vídeo, y no con lo que una máquina sacó de otro.
+ */
+const COTEJAN: Record<'outcome' | 'breakdown', readonly VoteSourceKind[]> = {
+  outcome: OFFICIAL_OUTCOME_KINDS,
+  breakdown: BREAKDOWN_SOURCE_KINDS.filter((k) => voteSourceDerivedFrom(k) === null),
+}
+
+/**
+ * Por qué no se puede dar por cotejada una mitad de `voto`, o `null`. Lo mira la
+ * orden y no el validador, que juzga también lo ya escrito.
+ */
+export function rechazoDeCotejo(
+  voto: PlenoVote,
+  mitades: readonly ('outcome' | 'breakdown')[] = ['outcome', 'breakdown'],
+): string | null {
+  for (const mitad of mitades) {
+    const ref = voto.provenance?.[mitad]
+    if (ref?.verification !== 'verificado') continue
+    const donde = `provenance.${mitad}`
+    const firma = rechazoDeFirma(ref.verifiedBy ?? '')
+    if (firma) return `${donde}.verifiedBy: ${firma}`
+    const contra = ref.verifiedAgainst
+    const deLaUrl = contra ? voteSourceKindForUrl(contra.url) : null
+    if (!contra || deLaUrl !== contra.kind)
+      return (
+        `${donde}.verifiedAgainst dice ser "${contra?.kind}" pero su url (${contra?.url}) es ` +
+        `${deLaUrl == null ? 'de un sitio que no se reconoce' : `"${deLaUrl}"`}`
+      )
+    if (!COTEJAN[mitad].includes(contra.kind))
+      return `${donde}.verifiedAgainst: "${contra.kind}" no coteja esta mitad. Admitidas: ${COTEJAN[mitad].join(', ')}`
+  }
+  return null
 }
 
 /** Lo que arregla `corregir-resultado`: con el resultado cambia también su fuente. */

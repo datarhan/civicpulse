@@ -20,6 +20,7 @@
  * new party must be added there first so the UI can render it.
  */
 
+import { CAMPOS_PROHIBIDOS } from './competencias'
 import { esDocumentoDeSesionRegmeet } from './regmeet-documentos'
 
 /**
@@ -776,6 +777,55 @@ export type VoteCorrection = VoteBreakdownCorrection | VoteOutcomeCorrection
 export const esCorreccionDeResultado = (c: VoteCorrection): c is VoteOutcomeCorrection =>
   'scope' in c
 
+/** Lo que se puede actualizar de una cita sin cambiar qué documento es. */
+const DE_UNA_CITA = [
+  'retrievedAt',
+  'locator',
+  'verification',
+  'quote',
+  'verifiedBy',
+  ...(['kind', 'url', 'publisher', 'retrievedAt', 'locator'] satisfies (keyof VoteCitation)[]).map(
+    (c) => `verifiedAgainst.${c}`,
+  ),
+]
+
+/**
+ * Lo que `npm run pleno-vote` cambia, con firma, en una votación publicada: lo que
+ * no es la afirmación, sino en qué área cuenta, cómo se cotejó y cuándo se
+ * consultó. La lista es de lo que SE PUEDE: un campo que se añada al esquema se
+ * rechaza hasta que alguien lo ponga aquí.
+ */
+export const CAMPOS_ACTUALIZABLES: ReadonlySet<string> = new Set([
+  'department',
+  'expediente',
+  'note',
+  'retrievedAt',
+  ...['outcome', 'breakdown'].flatMap((m) => DE_UNA_CITA.map((c) => `provenance.${m}.${c}`)),
+])
+
+/** Un campo, por su ruta, y lo que decía antes y después; `null` es que no estaba. */
+export interface VoteFieldChange {
+  field: string
+  before: string | null
+  after: string | null
+}
+
+/**
+ * Una actualización firmada de lo que no es la afirmación. Va en su propio libro y
+ * no en `corrections[]`: lo que hay allí se le enseña al lector como una
+ * corrección, y poner el área o cotejar un desglose no corrige lo publicado.
+ */
+export interface VoteUpdate {
+  voteId: string
+  /** ISO timestamp. */
+  updatedAt: string
+  /** Firma del curador. Nunca el nombre de un script. */
+  editor: string
+  /** ≥ RETRACTION_REASON_MIN. Se publica en el fichero. */
+  reason: string
+  changes: VoteFieldChange[]
+}
+
 export interface PlenoVotesSnapshot {
   generatedAt: string
   source: {
@@ -794,6 +844,8 @@ export interface PlenoVotesSnapshot {
   retractions: VoteRetraction[]
   /** Append-only. Never pruned; see `VoteBreakdownCorrection` and `VoteOutcomeCorrection`. */
   corrections: VoteCorrection[]
+  /** Append-only, y ausente mientras no haya ninguna; see `VoteUpdate`. */
+  updates?: VoteUpdate[]
 }
 
 /** A retraction still in force — `revoke` has not lifted it. */
@@ -1507,6 +1559,139 @@ export function validateCorrection(raw: unknown, idx = -1): VoteCorrection {
   }
 }
 
+const CAMPOS_DE_ACTUALIZACION: ReadonlySet<string> = new Set([
+  'voteId',
+  'updatedAt',
+  'editor',
+  'reason',
+  'changes',
+] satisfies (keyof VoteUpdate)[])
+const CAMPOS_DE_CAMBIO: ReadonlySet<string> = new Set([
+  'field',
+  'before',
+  'after',
+] satisfies (keyof VoteFieldChange)[])
+
+export function validateUpdate(raw: unknown, idx = -1): VoteUpdate {
+  const ctx = idx >= 0 ? ` (updates[${idx}])` : ''
+  const objeto = (v: unknown, campos: ReadonlySet<string>) => {
+    must(typeof v === 'object' && v !== null, `una actualización y sus cambios son objetos${ctx}`)
+    for (const k of Object.keys(v)) {
+      must(!CAMPOS_PROHIBIDOS.has(k), `una actualización no juzga ni nombra a nadie: «${k}»${ctx}`)
+      must(campos.has(k), `una actualización no lleva «${k}»${ctx}`)
+    }
+    return v as Record<string, unknown>
+  }
+  const o = objeto(raw, CAMPOS_DE_ACTUALIZACION)
+  must(
+    typeof o.voteId === 'string' && ID_RE.test(o.voteId),
+    `voteId must match /^[a-z0-9]+-\\d{2,}$/${ctx}`,
+  )
+  must(
+    typeof o.updatedAt === 'string' && ISO_DATETIME.test(o.updatedAt),
+    `updatedAt must be an ISO timestamp${ctx}`,
+  )
+  must(typeof o.editor === 'string' && o.editor.trim().length > 0, `editor required${ctx}`)
+  must(
+    typeof o.reason === 'string' && o.reason.trim().length >= RETRACTION_REASON_MIN,
+    `reason must be ≥${RETRACTION_REASON_MIN} chars${ctx}`,
+  )
+  must(
+    Array.isArray(o.changes) && o.changes.length > 0,
+    `una actualización dice qué cambia: changes está vacío${ctx}`,
+  )
+  const vistos = new Set<string>()
+  const changes = o.changes.map((c): VoteFieldChange => {
+    const { field, before, after } = objeto(c, CAMPOS_DE_CAMBIO)
+    must(
+      typeof field === 'string' && CAMPOS_ACTUALIZABLES.has(field),
+      `«${String(field)}» no se actualiza por esta vía${ctx}`,
+    )
+    must(!vistos.has(field), `${field} aparece dos veces en la misma actualización${ctx}`)
+    vistos.add(field)
+    const valor = (v: unknown): v is string | null =>
+      v === null || (typeof v === 'string' && v.length > 0)
+    must(valor(before) && valor(after), `${field}: before y after son un texto o null${ctx}`)
+    must(before !== after, `la actualización no cambia nada: ${field} es el mismo${ctx}`)
+    return { field, before, after }
+  })
+  return {
+    voteId: o.voteId,
+    updatedAt: o.updatedAt,
+    editor: o.editor.trim(),
+    reason: o.reason.trim(),
+    changes,
+  }
+}
+
+/** Las hojas de un objeto, por su ruta. Un `null` es como si no estuviera. */
+function hojas(v: unknown, ruta = ''): [string, string][] {
+  if (v === undefined || v === null) return []
+  if (typeof v !== 'object') return [[ruta, String(v)]]
+  return Object.entries(v).flatMap(([k, x]) => hojas(x, ruta ? `${ruta}.${k}` : k))
+}
+
+/** Lo que cambia entre dos filas, salvo el reparto, que juzga `sameTally`. */
+export function cambiosEntreFilas(publicada: PlenoVote, entrante: PlenoVote): VoteFieldChange[] {
+  const [a, b] = [publicada, entrante].map((f) => new Map(hojas({ ...f, votes: undefined })))
+  return [...new Set([...a.keys(), ...b.keys()])]
+    .map((field) => ({ field, before: a.get(field) ?? null, after: b.get(field) ?? null }))
+    .filter((c) => c.before !== c.after)
+}
+
+/**
+ * Cada «antes» de una actualización es lo que dejó el paso anterior por ese campo, y
+ * la fila dice lo que dejó el último. Un paso es otra actualización o una corrección
+ * que cambió la fuente entera, y con ella su cotejo. `item` falta si está retirada.
+ */
+function exigirCadena(
+  id: string,
+  suyas: readonly VoteUpdate[],
+  correcciones: readonly VoteCorrection[],
+  item: PlenoVote | undefined,
+) {
+  const pasos = [
+    ...correcciones.flatMap((c) => {
+      const [mitad, fuente] = !esCorreccionDeResultado(c)
+        ? ['breakdown', c.breakdownSource]
+        : ['outcome', c.outcome === undefined ? null : c.source]
+      if (fuente == null) return []
+      const deja = new Map(hojas({ provenance: { [mitad as string]: fuente } }))
+      if (mitad === 'outcome') deja.set('retrievedAt', (fuente as VoteSourceRef).retrievedAt)
+      return [{ at: c.correctedAt, mitad: `provenance.${String(mitad)}.`, deja, changes: null }]
+    }),
+    ...suyas.map((u) => ({ at: u.updatedAt, mitad: '', deja: null, changes: u.changes })),
+  ].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0))
+  const di = (v: string | null) => (v === null ? '(nada)' : `«${v}»`)
+  const deLaFila = item && new Map(hojas({ ...item, votes: undefined }))
+  for (const campo of new Set(suyas.flatMap((u) => u.changes.map((c) => c.field)))) {
+    let ultimo: string | null | undefined
+    for (const { at, mitad, deja, changes } of pasos) {
+      if (deja) {
+        if (campo.startsWith(mitad) || deja.has(campo)) ultimo = deja.get(campo) ?? null
+        continue
+      }
+      const cambio = changes.find((c) => c.field === campo)
+      if (!cambio) continue
+      must(
+        ultimo === undefined || cambio.before === ultimo,
+        `la actualización de ${id} (${at}) dice que ${campo} decía ${di(cambio.before)}, y lo ` +
+          `anterior dejó ${di(ultimo ?? null)}`,
+      )
+      ultimo = cambio.after
+    }
+    // Con el desglose retirado no hay fuente suya que comparar: está en su libro.
+    if (!deLaFila || (item?.votesRetracted && campo.startsWith('provenance.breakdown.'))) continue
+    must(
+      (deLaFila.get(campo) ?? null) === ultimo,
+      `${campo} de ${id} dice ${di(deLaFila.get(campo) ?? null)}, y su último cambio firmado dejó ` +
+        `${di(ultimo ?? null)}. En una votación publicada sólo cambia con npm run pleno-vote -- ` +
+        `--file <vote.json> --reason "…" --editor "…"; si vuelve de una retirada, publica la fila ` +
+        `de retractions[].original`,
+    )
+  }
+}
+
 /** Minimal well-formed vote wrapper so a bare tuple array can be pushed through
  *  the tuple half of `validateVote` without restating its rules here — the
  *  hand-copied-shape trap in docs/DATA_INTEGRITY.md rule 1. */
@@ -1752,6 +1937,30 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
     )
   }
 
+  must(o.updates === undefined || Array.isArray(o.updates), 'updates must be an array when present')
+  const updates = ((o.updates as unknown[]) ?? []).map(validateUpdate)
+  for (const id of new Set(updates.map((u) => u.voteId))) {
+    const suyas = updates.filter((u) => u.voteId === id)
+    suyas.forEach((u, i) =>
+      must(
+        i === 0 || suyas[i - 1].updatedAt <= u.updatedAt,
+        `las actualizaciones de ${id} no están en orden: el libro sólo se amplía al final`,
+      ),
+    )
+    const item = byId.get(id)
+    must(
+      item != null || retiradasEnteras.has(id),
+      `la actualización de ${id} no tiene voto en items[] ni una retirada entera que explique ` +
+        `su ausencia`,
+    )
+    exigirCadena(
+      id,
+      suyas,
+      corrections.filter((c) => c.voteId === id),
+      item,
+    )
+  }
+
   const byOutcome: Record<VoteOutcome, number> = {
     aprobado: 0,
     rechazado: 0,
@@ -1781,6 +1990,8 @@ export function validateSnapshot(raw: unknown): PlenoVotesSnapshot {
     items,
     retractions,
     corrections,
+    // Sólo cuando hay alguna: un fichero sin ellas se vuelve a escribir igual.
+    ...(updates.length > 0 ? { updates } : {}),
   }
 }
 
@@ -2260,5 +2471,39 @@ export function correctVoteOutcome(
     ...snap,
     items: snap.items.map((v) => (v.id === voteId ? nueva : v)),
     corrections: [...(snap.corrections ?? []), correction],
+  }
+}
+
+/**
+ * Sustituir la fila publicada de `entrante.id` por `entrante` cuando sólo cambian
+ * `CAMPOS_ACTUALIZABLES`, y anotar cada cambio en `updates[]`. Quien llama revalida
+ * la instantánea entera antes de escribir.
+ */
+export function updateVote(
+  snap: PlenoVotesSnapshot,
+  entrante: PlenoVote,
+  sig: RetractionSignature,
+): PlenoVotesSnapshot {
+  checkSignature(sig)
+  const target = snap.items.find((v) => v.id === entrante.id)
+  refuse(target != null, `la votación "${entrante.id}" no está publicada en items[]`)
+  refuse(sameTally(target.votes, entrante.votes), `el reparto de "${entrante.id}" no es el mismo`)
+  const changes = cambiosEntreFilas(target, entrante)
+  refuse(changes.length > 0, `no cambia nada en "${entrante.id}"`)
+  const ajeno = changes.find((c) => !CAMPOS_ACTUALIZABLES.has(c.field))
+  refuse(ajeno === undefined, `«${ajeno?.field}» no se actualiza por esta vía`)
+  return {
+    ...snap,
+    items: snap.items.map((v) => (v.id === entrante.id ? entrante : v)),
+    updates: [
+      ...(snap.updates ?? []),
+      {
+        voteId: entrante.id,
+        updatedAt: sig.at,
+        editor: sig.editor.trim(),
+        reason: sig.reason.trim(),
+        changes,
+      },
+    ],
   }
 }

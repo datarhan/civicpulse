@@ -923,6 +923,10 @@ overwrites it. Change the bot's SQLite instead.
   wrong one with a signed record. `npm run corregir-resultado` does the same for
   a wrong outcome or title, citing the session's acta or portal page; both write
   `corrections[]`, where an entry with no `scope` is a breakdown one.
+  `npm run pleno-vote -- --file … --reason … --editor …` changes what is not the
+  claim on a published vote — área, cotejo marks, expediente, note
+  (`CAMPOS_ACTUALIZABLES`) — and records every field in `updates[]`, a separate
+  ledger that no page renders and that is absent while empty.
   A breakdown cited to the acta itself carries
   no «sin cotejar» caveat; `breakdownNeedsCaveat` is the one predicate the vote
   card, `/datos` and `check:relations` read for it

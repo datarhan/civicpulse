@@ -73,7 +73,7 @@ function orden(script: string, argv: string[]) {
 }
 
 /** Publica `snap` y lanza la orden con esa fila, o con la forma corta. */
-function lanza(snap: PlenoVotesSnapshot, entrante: PlenoVote | string[]) {
+function lanza(snap: PlenoVotesSnapshot, entrante: PlenoVote | string[], ...firma: string[]) {
   const antes = JSON.stringify(snap, null, 2) + '\n'
   writeFileSync(fichero(), antes)
   let argv = entrante
@@ -81,7 +81,7 @@ function lanza(snap: PlenoVotesSnapshot, entrante: PlenoVote | string[]) {
     writeFileSync(join(d, 'voto.json'), JSON.stringify(argv))
     argv = ['--file', 'voto.json']
   }
-  const r = orden('apply-pleno-vote.ts', argv)
+  const r = orden('apply-pleno-vote.ts', [...argv, ...firma])
   const despues = readFileSync(fichero(), 'utf8')
   return { ...r, intacto: despues === antes, snap: JSON.parse(despues) as PlenoVotesSnapshot }
 }
@@ -226,7 +226,7 @@ describe('la vía que indica es la que hay', () => {
 })
 
 describe('lo que sí actualiza', () => {
-  it('la verificación, y dice qué campos cambian', () => {
+  it('la verificación, firmada, y dice qué campos cambian', () => {
     const p = deUnDocumento(ACTA)
     const cotejada = sinEscanos({
       provenance: {
@@ -235,7 +235,7 @@ describe('lo que sí actualiza', () => {
           ...p.breakdown!,
           verification: 'verificado',
           quote: 'votan a favor los concejales del grupo socialista',
-          verifiedBy: 'Test Curator',
+          verifiedBy: FIRMA.editor,
           verifiedAgainst: {
             kind: 'video',
             url: 'https://www.youtube.com/watch?v=C5ZVIzmEK4U',
@@ -246,7 +246,14 @@ describe('lo que sí actualiza', () => {
       },
       note: 'Votación nominal',
     })
-    const r = lanza(makeSnapshot([sinEscanos({ department: 'Cultura' })]), cotejada)
+    const r = lanza(
+      makeSnapshot([sinEscanos({ department: 'Cultura' })]),
+      cotejada,
+      '--reason',
+      FIRMA.reason,
+      '--editor',
+      FIRMA.editor,
+    )
     expect(r.status, r.stderr).toBe(0)
     expect(r.snap.items).toEqual([cotejada])
     expect(r.stdout).toContain('fixa-06 actualiza:')
