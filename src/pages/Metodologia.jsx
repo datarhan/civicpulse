@@ -3854,7 +3854,7 @@ function ContratoEditorial() {
           </li>
           <li>
             <strong>Nada se reescribe en silencio:</strong> una corrección guarda el texto anterior
-            y una retirada deja su motivo.
+            y una retirada deja su motivo; si ese motivo se corrige, el anterior se queda debajo.
           </li>
           <li>
             <strong>En periodo electoral</strong> no se publica ninguna opinión que nombre a una

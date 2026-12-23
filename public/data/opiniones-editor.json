@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "actualizadoEl": "2026-12-22",
+  "actualizadoEl": "2026-12-23",
   "items": [
     {
       "id": "agua-nitratos-2025",
@@ -49,7 +49,14 @@
     {
       "id": "policia-local-coste-2024",
       "fecha": "2026-12-22",
-      "motivo": "La opinión del 22-10-2026 sobre el coste de la policía local se retira por tres motivos. Primero, enlazaba una tasa de infracciones de 2021 que habíamos leído mal: 54,5 por mil habitantes, calculada con las infracciones de 2019; la de 2021 es 50,0. Segundo, medía la subida sólo desde 2021, un año bajo: hasta 2024 el coste por persona asignada sube un 50 % en euros constantes desde 2021 y un 36 % desde 2019. Tercero, su titular decía que el Ayuntamiento no dice por qué, y no mencionaba que en febrero de 2022 anunció un plan para cubrir plazas vacantes de la policía local y pasar de una nómina de 38 personas a 64 (Masturia, 15-02-2022). No consta que esa nómina y los 52 efectivos que declara al Ministerio midan lo mismo. Tampoco hemos encontrado una explicación del Ayuntamiento sobre el coste de 2022 que declaró al Ministerio, aunque no hemos podido consultar los plenos de 2021 y 2022."
+      "motivo": "La opinión del 22-10-2026 sobre el coste de la policía local se retira por tres motivos. Primero, enlazaba una tasa de infracciones de 2021 que habíamos leído mal: 54,5 por mil habitantes, calculada con las infracciones de 2019; la de 2021 es 50,0. Segundo, medía la subida sólo desde 2021, un año bajo: hasta 2024 el coste por persona asignada sube un 50 % en euros constantes desde 2021 y un 36 % desde 2019. Tercero, su titular decía que el Ayuntamiento no dice por qué, y no mencionaba que en febrero de 2022 anunció un plan para cubrir plazas vacantes de la policía local y pasar de una nómina de 38 personas a 64 (Masturia, 15-02-2022). No consta que esa nómina y los efectivos que declara al Ministerio, 52 en la entrega de 2024 y 61 en la de 2025, midan lo mismo. Tampoco hemos encontrado una explicación del Ayuntamiento sobre el coste de 2022 que declaró al Ministerio, aunque no hemos podido consultar los plenos de 2021 y 2022.",
+      "correcciones": [
+        {
+          "fecha": "2026-12-23",
+          "motivo": "Decía «los 52 efectivos que declara al Ministerio» sin decir de qué entrega eran. Son los de 2024; en la de 2025, que esta página ya recoge, declara 61.",
+          "antes": "La opinión del 22-10-2026 sobre el coste de la policía local se retira por tres motivos. Primero, enlazaba una tasa de infracciones de 2021 que habíamos leído mal: 54,5 por mil habitantes, calculada con las infracciones de 2019; la de 2021 es 50,0. Segundo, medía la subida sólo desde 2021, un año bajo: hasta 2024 el coste por persona asignada sube un 50 % en euros constantes desde 2021 y un 36 % desde 2019. Tercero, su titular decía que el Ayuntamiento no dice por qué, y no mencionaba que en febrero de 2022 anunció un plan para cubrir plazas vacantes de la policía local y pasar de una nómina de 38 personas a 64 (Masturia, 15-02-2022). No consta que esa nómina y los 52 efectivos que declara al Ministerio midan lo mismo. Tampoco hemos encontrado una explicación del Ayuntamiento sobre el coste de 2022 que declaró al Ministerio, aunque no hemos podido consultar los plenos de 2021 y 2022."
+        }
+      ]
     }
   ]
 }
