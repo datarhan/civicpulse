@@ -19,7 +19,7 @@ import {
   type VoteByBloc,
 } from '../src/scraper/pleno-votes'
 import { FICHEROS_DE_CORPORACION, makeSnapshot, makeVote } from './helpers/pleno-votes-snapshot'
-import { TSX_DIRECTO } from './setup/tsx-directo'
+import { empaqueta } from './setup/guion-empaquetado'
 
 const ID = 'fixa-01'
 const ACTA =
@@ -65,8 +65,14 @@ beforeEach(() => {
 })
 afterEach(() => rmSync(d, { recursive: true, force: true }))
 
+const paquete = empaqueta([
+  'scripts/apply-pleno-vote.ts',
+  'scripts/corregir-desglose-voto.ts',
+  'scripts/corregir-resultado-voto.ts',
+  'scripts/retract-pleno-vote.ts',
+])
 function orden(script: string, ...argv: string[]) {
-  return spawnSync(process.execPath, [...TSX_DIRECTO, resolve('scripts', script), ...argv], {
+  return spawnSync(process.execPath, [paquete(`scripts/${script}`), ...argv], {
     cwd: d,
     encoding: 'utf8',
     timeout: 60_000,

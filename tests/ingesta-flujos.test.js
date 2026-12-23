@@ -1,17 +1,20 @@
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterAll, afterEach, describe, expect, it } from 'vitest'
 import { execFileSync, spawnSync } from 'node:child_process'
 import {
   copyFileSync,
+  cpSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  readdirSync,
   realpathSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import { load } from 'js-yaml'
 
 import { CLAVES_MINISTERIO, RESPONDENTES } from '../src/scraper/eficiencia-finding'
@@ -19,7 +22,7 @@ import { RESPONSE_BLOCS } from '../src/scraper/journalist'
 import { SPEAKER_GROUPS, validateSnapshot } from '../src/scraper/pleno-votes'
 import { validarReplicas } from '../src/scraper/resultado-replica'
 import { codigoDe, extracto, huella, leerReplica } from '../scripts/lib/ingesta-replica'
-import { TSX_DIRECTO } from './setup/tsx-directo'
+import { NODE_DE_LOS_PASOS, empaqueta } from './setup/guion-empaquetado'
 import { ficheros, leer } from './setup/workflows.js'
 
 /**
@@ -106,7 +109,13 @@ FLUJOS[VOTOS] = {
   },
 }
 
-const pasos = (wf) => load(leer(wf)).jobs.ingest.steps
+const leidos = new Map()
+/** El trabajo del workflow, leído una vez: las pruebas lo ejecutan y no lo cambian. */
+function trabajoDe(wf) {
+  if (!leidos.has(wf)) leidos.set(wf, load(leer(wf)).jobs.ingest)
+  return leidos.get(wf)
+}
+const pasos = (wf) => trabajoDe(wf).steps
 const paso = (wf, nombre) => {
   const p = pasos(wf).find((x) => x.name?.startsWith(nombre))
   expect(p, `${wf}: no encuentro el paso «${nombre}»`).toBeTruthy()
@@ -189,14 +198,107 @@ function extractoDe(wf, texto, { numero = NUMERO, nonce = '0'.repeat(32) } = {})
   return { sha, codigo: codigoDe(nonce, sha), body: extracto(campos, plantilla, sha, nonce) }
 }
 
+/** Lo que dura todo el fichero: los programas de mentira y los repositorios de partida. */
+const COMUN = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-comun-')))
+afterAll(() => rmSync(COMUN, { recursive: true, force: true }))
+const BIN = join(COMUN, 'bin')
+mkdirSync(BIN)
+
 /**
- * Un issue, un `main` con su remoto y los programas de mentira. `pasa` es una pasada
- * del workflow entero: el `if:` del trabajo, el de cada paso y los guiones.
+ * Los programas de mentira, uno para todas las pruebas: de cada una sólo cambia su
+ * carpeta, que es el RUNNER_TEMP del paso. Una que necesite otro lo deja en su `bin/`.
  */
-function monta(wf, texto, { api = null, frozenUntil = null, ghRoto = false, actas = null } = {}) {
-  const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-')))
-  temporales.push(d)
-  mkdirSync(join(d, 'bin'))
+{
+  const guion = (n, t) => writeFileSync(join(BIN, n), t, { mode: 0o755 })
+  guion('node', NODE_DE_LOS_PASOS)
+  // Con `gh-roto` en la carpeta, falla al comentar un fichero y repite lo que traía.
+  guion(
+    'gh',
+    `#!/bin/bash
+D="$RUNNER_TEMP"
+if [ "$1 $2" = "api graphql" ]; then
+  A=
+  for a in "$@"; do case "$a" in antes=*) A="-\${a#antes=}" ;; esac; done
+  exec cat "$D/api$A.json"
+fi
+case "$2" in */permission) exec cat "$D/permiso" ;; esac
+echo "$@" >> "$D/gh.log"
+[ "$2" = comment ] || exit 0
+shopt -s nullglob
+YA=("$D"/comentario-*)
+N="$D/comentario-\${#YA[@]}"
+case "$4 $5" in
+  "--body-file -") cat > "$N" ;;
+  --body-file*) cat "$5" > "$N" ;;
+  *) printf '%s' "$5" > "$N" ;;
+esac
+case "$4" in --body-file)
+  if [ -e "$D/gh-roto" ]; then cat "$N" >&2; rm "$N"; exit 4; fi
+  cat "$N" >> "$D/gh.log" ;;
+esac
+`,
+  )
+  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+  // npm run [--silent] <orden> -- <args…>, con la orden que dice package.json.
+  const ordenes = Object.entries(scripts)
+    .filter(([k]) => /-reply$|^ingesta:replica$|^voto:formulario$|^pleno-vote$/.test(k))
+    .map(([k, v]) => [k, v.match(/scripts\/\S+\.ts/)[0]])
+  // Los que lanza `empujar-replica.sh` con `npx tsx <carpeta>/<guion>.ts …`.
+  const sueltos = ['scripts/voto-ya-publicado.ts', 'scripts/parar-en-veda.ts']
+  const paquete = empaqueta([...ordenes.map(([, g]) => g), ...sueltos])
+  guion(
+    'npm',
+    `#!/bin/bash
+shift; [ "$1" = "--silent" ] && shift
+case "$1" in
+  refresh) exit 0 ;;
+${ordenes.map(([k, g]) => `  ${k}) g="${paquete(g)}" ;;`).join('\n')}
+  *) echo "npm de mentira: no conoce «$1»" >&2; exit 1 ;;
+esac
+exec "${process.execPath}" "$g" "\${@:3}"
+`,
+  )
+  guion(
+    'npx',
+    `#!/bin/bash
+case "$(basename "$2")" in
+${sueltos.map((g) => `  ${basename(g)}) g="${paquete(g)}" ;;`).join('\n')}
+  *) echo "npx de mentira: no conoce «$2»" >&2; exit 1 ;;
+esac
+exec "${process.execPath}" "$g" "\${@:3}"
+`,
+  )
+}
+
+/** El `git` de una carpeta, con la configuración de nadie. */
+const gitEn =
+  (d) =>
+  (...a) =>
+    execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], {
+      cwd: d,
+      env: GIT,
+      encoding: 'utf8',
+      stdio: 'pipe',
+      maxBuffer: 1 << 28,
+    })
+const PROMESAS = 'public/data/promises.json'
+const comiteaEn = (git, mensaje) => {
+  git('add', 'public/data', 'scripts')
+  git('commit', '-q', '-m', mensaje)
+  git('push', '-q', '-u', 'origin', 'main')
+}
+
+const partidas = new Map()
+/**
+ * Un `main` con su remoto, recién comiteado y empujado. Se hace una vez por cada
+ * combinación de datos, y cada prueba se lleva su copia.
+ */
+function partida(wf, frozenUntil, actas) {
+  const clave = JSON.stringify([wf, frozenUntil, actas])
+  if (partidas.has(clave)) return partidas.get(clave)
+  const d = join(COMUN, `partida-${partidas.size}`)
+  partidas.set(clave, d)
+  mkdirSync(join(d, 'bin'), { recursive: true })
   mkdirSync(join(d, 'scripts'))
   mkdirSync(join(d, 'public/data'), { recursive: true })
   const { escribe, plantilla } = FLUJOS[wf]
@@ -217,30 +319,42 @@ function monta(wf, texto, { api = null, frozenUntil = null, ghRoto = false, acta
     mkdirSync(join(d, 'public/data/journalist-reports'))
     writeFileSync(join(d, 'public/data/journalist-reports/x.json'), '{}')
   }
-  const PROMESAS = 'public/data/promises.json'
   writeFileSync(join(d, PROMESAS), JSON.stringify({ frozenUntil }))
   if (actas)
     writeFileSync(join(d, 'public/data/pleno-actas.json'), JSON.stringify({ items: actas }))
   copyFileSync('scripts/empujar-replica.sh', join(d, 'scripts/empujar-replica.sh'))
+  writeFileSync(join(d, 'gh.log'), '')
 
-  const git = (...a) =>
-    execFileSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@x', ...a], {
-      cwd: d,
-      env: GIT,
-      encoding: 'utf8',
-      stdio: 'pipe',
-      maxBuffer: 1 << 28,
-    })
+  const git = gitEn(d)
+  // Sin los ganchos de ejemplo, que nadie usa y habría que copiar cada vez.
+  git('init', '-q', '--template=', '--bare', '-b', 'main', join(d, 'remoto.git'))
+  git('init', '-q', '--template=', '-b', 'main')
+  git('remote', 'add', 'origin', join(d, 'remoto.git'))
+  // Tras cada commit y cada empujón, git mira si toca recoger: aquí no toca nunca.
+  for (const donde of ['.git', 'remoto.git'])
+    git('--git-dir', join(d, donde), 'config', 'maintenance.auto', 'false')
+  git('--git-dir', join(d, 'remoto.git'), 'config', 'receive.autogc', 'false')
+  comiteaEn(git, 'x')
+  return d
+}
+
+/**
+ * Un issue, un `main` con su remoto y los programas de mentira. `pasa` es una pasada
+ * del workflow entero: el `if:` del trabajo, el de cada paso y los guiones.
+ */
+function monta(wf, texto, { api = null, frozenUntil = null, ghRoto = false, actas = null } = {}) {
+  const d = realpathSync(mkdtempSync(join(tmpdir(), 'ingesta-')))
+  temporales.push(d)
+  const { escribe, plantilla } = FLUJOS[wf]
+  const origen = partida(wf, frozenUntil, actas)
+  cpSync(origen, d, { recursive: true })
+  // El remoto de la copia es el suyo, y no el de la partida.
+  const config = join(d, '.git/config')
+  writeFileSync(config, readFileSync(config, 'utf8').replaceAll(origen, d))
+  if (ghRoto) writeFileSync(join(d, 'gh-roto'), '')
   const remoto = join(d, 'remoto.git')
-  git('init', '-q', '--bare', '-b', 'main', remoto)
-  git('init', '-q', '-b', 'main')
-  git('remote', 'add', 'origin', remoto)
-  const comitea = (mensaje) => {
-    git('add', 'public/data', 'scripts')
-    git('commit', '-q', '-m', mensaje)
-    git('push', '-q', '-u', 'origin', 'main')
-  }
-  comitea('x')
+  const git = gitEn(d)
+  const comitea = (mensaje) => comiteaEn(git, mensaje)
   const enMain = (f) => git('--git-dir', remoto, 'show', `main:${f}`)
   const historia = () => git('--git-dir', remoto, 'log', '--format=%s', 'main').trim().split('\n')
 
@@ -252,67 +366,57 @@ function monta(wf, texto, { api = null, frozenUntil = null, ghRoto = false, acta
     comentarios: [],
     permiso: 'admin',
   }
-  writeFileSync(join(d, 'gh.log'), '')
-  const guion = (n, t) => writeFileSync(join(d, 'bin', n), t, { mode: 0o755 })
-  guion(
-    'gh',
-    `#!/bin/bash
-if [ "$1 $2" = "api graphql" ]; then "${process.execPath}" "${d}/bin/graphql.mjs" "$@"; exit; fi
-case "$2" in */permission) cat "${d}/permiso"; exit ;; esac
-echo "$@" >> "${d}/gh.log"
-[ "$2" = comment ] || exit 0
-N="${d}/comentario-$(ls "${d}" | grep -c '^comentario-')"
-case "$4 $5" in
-  "--body-file -") cat > "$N" ;;
-  --body-file*) cat "$5" > "$N" ;;
-  *) printf '%s' "$5" > "$N" ;;
-esac
-case "$4" in --body-file)
-  ${ghRoto ? 'cat "$N" >&2; rm "$N"; exit 4' : `cat "$N" >> "${d}/gh.log"`} ;;
-esac
-`,
-  )
-  // Los comentarios, de cien en cien y desde el último, como la API; lo demás, tal cual.
-  guion(
-    'graphql.mjs',
-    `import { readFileSync } from 'node:fs'
-const crudo = readFileSync(${JSON.stringify(join(d, 'api.json'))}, 'utf8')
-let r
-try { r = JSON.parse(crudo) } catch {}
-const c = r?.data?.repository?.issue?.comments
-if (c) {
-  const antes = process.argv.find((a) => a.startsWith('antes='))?.slice(6)
-  const fin = antes === undefined ? c.nodes.length : Number(antes)
-  const desde = Math.max(0, fin - 100)
-  c.nodes = c.nodes.slice(desde, fin)
-  c.pageInfo = { hasPreviousPage: desde > 0, startCursor: String(desde) }
-}
-process.stdout.write(r ? JSON.stringify(r) : crudo)
-`,
-  )
-  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
-  // npm run [--silent] <orden> -- <args…>, con la orden que dice package.json.
-  const casos = Object.entries(scripts)
-    .filter(([k]) => /-reply$|^ingesta:replica$|^voto:formulario$|^pleno-vote$/.test(k))
-    .map(([k, v]) => `  ${k}) g="${resolve(v.match(/scripts\/\S+\.ts/)[0])}" ;;`)
-  guion(
-    'npm',
-    `#!/bin/bash
-shift; [ "$1" = "--silent" ] && shift
-case "$1" in
-  refresh) exit 0 ;;
-${casos.join('\n')}
-esac
-exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "$g" "\${@:3}"
-`,
-  )
-  // `npx tsx <carpeta>/<guion>.ts …`, con el guion de aquí.
-  guion(
-    'npx',
-    `#!/bin/bash
-exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "${resolve('scripts')}/$(basename "$2")" "\${@:3}"
-`,
-  )
+
+  /** Los comentarios, de cien en cien y desde el último, como la API; lo demás, tal cual. */
+  function contesta(crudo) {
+    let r
+    try {
+      r = JSON.parse(crudo)
+    } catch {
+      // Lo que no es JSON también se contesta.
+    }
+    const c = r?.data?.repository?.issue?.comments
+    if (!c) return writeFileSync(join(d, 'api.json'), crudo)
+    const { nodes } = c
+    let fin = nodes.length
+    for (let cursor = ''; ; cursor = `-${fin}`) {
+      const desde = Math.max(0, fin - 100)
+      c.nodes = nodes.slice(desde, fin)
+      c.pageInfo = { hasPreviousPage: desde > 0, startCursor: String(desde) }
+      writeFileSync(join(d, `api${cursor}.json`), JSON.stringify(r))
+      if (desde === 0) return
+      fin = desde
+    }
+  }
+
+  const referencia = (f) => (existsSync(join(d, f)) ? readFileSync(join(d, f), 'utf8') : '')
+  const enElArbol = () =>
+    ['public', 'scripts']
+      .flatMap((c) => readdirSync(join(d, c), { recursive: true }).map((f) => join(c, f)))
+      .sort()
+  /** Todo lo que `actions/checkout` pondría en su sitio: si es igual, no hay nada que bajar. */
+  const foto = () =>
+    JSON.stringify([
+      ...['.git/HEAD', '.git/refs/heads/main', '.git/refs/remotes/origin/main'].map(referencia),
+      referencia('remoto.git/refs/heads/main'),
+      ...['.git/index', ...enElArbol()].map((f) => {
+        const { size, mtimeMs, ctimeMs, ino } = statSync(join(d, f))
+        return [f, size, mtimeMs, ctimeMs, ino]
+      }),
+    ])
+  let bajado = foto()
+  /** Lo que baja `actions/checkout`, si algo se ha movido desde la última vez. */
+  function baja() {
+    if (foto() === bajado) return
+    git('checkout', '-q', '-f', 'main')
+    git('clean', '-fdq', 'public')
+    // Quien empuja ya deja puesto `origin/main`: sólo se baja lo que empujó otro.
+    if (referencia('remoto.git/refs/heads/main') !== referencia('.git/refs/remotes/origin/main'))
+      git('fetch', '-q', 'origin')
+    if (referencia('.git/refs/heads/main') !== referencia('.git/refs/remotes/origin/main'))
+      git('reset', '-q', '--hard', 'origin/main')
+    bajado = foto()
+  }
 
   /** `evento`: 'issues', 'workflow_dispatch' o 'issue_comment'; `dice`, el comentario o el código. */
   function contexto(
@@ -359,12 +463,14 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "${reso
       encoding: 'utf8',
       env: {
         ...GIT,
-        PATH: `${join(d, 'bin')}:${dirname(process.execPath)}:${process.env.PATH}`,
+        PATH: `${join(d, 'bin')}:${BIN}:${dirname(process.execPath)}:${process.env.PATH}`,
         GITHUB_EVENT_NAME: ctx.github.event_name,
         GITHUB_REPOSITORY: 'x/y',
         GITHUB_OUTPUT: join(d, 'salida'),
         RUNNER_TEMP: d,
         ESPERA: '0',
+        // V8 no vuelve a compilar lo que ya compiló para otra prueba.
+        NODE_COMPILE_CACHE: join(COMUN, 'v8'),
         ...suyo,
         ...extra,
       },
@@ -376,14 +482,9 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "${reso
   /** Una pasada, hasta el paso `hasta` incluido; sin él, entera. */
   function pasa(evento, opciones = {}, hasta = null) {
     const ctx = contexto(evento, opciones)
-    // Lo que baja `actions/checkout`.
-    git('checkout', '-q', '-f', 'main')
-    git('clean', '-fdq', 'public')
-    git('fetch', '-q', 'origin')
-    git('reset', '-q', '--hard', 'origin/main')
+    baja()
     writeFileSync(join(d, 'permiso'), issue.permiso)
-    writeFileSync(
-      join(d, 'api.json'),
+    contesta(
       api ??
         JSON.stringify({
           data: {
@@ -403,7 +504,7 @@ exec "${process.execPath}" ${TSX_DIRECTO.map((a) => `"${a}"`).join(' ')} "${reso
       Array.from({ length: 50 }, (_, n) => join(d, `comentario-${n}`)).filter(existsSync)
     const habia = nuevos().length
     const hechos = {}
-    const trabajo = load(leer(wf)).jobs.ingest
+    const trabajo = trabajoDe(wf)
     if (evalua(trabajo.if, ctx))
       for (const p of trabajo.steps.filter((x) => x.run && !/^npm ci/.test(x.run))) {
         const r = (hechos[p.name.split(' ')[0]] = corre(p, ctx))
@@ -751,7 +852,7 @@ describe.each(Object.keys(FLUJOS))('%s', (wf) => {
       const todas = m.issue.etiquetas
       expect(m.pasa('issues', { etiqueta: 'bug' }).hechos).toEqual({})
       expect(m.pasa('issue_comment', { dice, esPR: true }).hechos).toEqual({})
-      const exige = todas.filter((e) => load(leer(wf)).jobs.ingest.if.includes(`'${e}'`))
+      const exige = todas.filter((e) => trabajoDe(wf).if.includes(`'${e}'`))
       expect(exige.length).toBeGreaterThanOrEqual(2)
       for (const falta of exige) {
         m.issue.etiquetas = todas.filter((e) => e !== falta)

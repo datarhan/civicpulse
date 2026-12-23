@@ -16,7 +16,7 @@ import { INJECTIONS } from '../scripts/check-guards'
 import { CLAVES_MINISTERIO, MINISTERIOS, RESPONDENTES } from '../src/scraper/eficiencia-finding'
 import { MARCA_NADA_TODAVIA, clasificarGuarda } from '../src/scraper/health-monitor'
 import { validarReplicas } from '../src/scraper/resultado-replica'
-import { TSX_DIRECTO } from './setup/tsx-directo'
+import { empaqueta } from './setup/guion-empaquetado'
 
 /**
  * `resultado-reply` y `check:resultados-replicas`, lanzados de verdad sobre una
@@ -57,8 +57,9 @@ function carpeta(ficheros: Record<string, string> = { 'indicadores.json': PANEL 
 }
 const fichero = (d: string) => join(d, 'public/data/resultados-replicas.json')
 const leer = (d: string) => validarReplicas(JSON.parse(readFileSync(fichero(d), 'utf8')))
+const paquete = empaqueta(['scripts/reply-resultado.ts', 'scripts/check-resultados-replicas.ts'])
 function lanza(guion: string, cwd: string, argv: string[] = []) {
-  const r = spawnSync(process.execPath, [...TSX_DIRECTO, resolve('scripts', guion), ...argv], {
+  const r = spawnSync(process.execPath, [paquete(`scripts/${guion}`), ...argv], {
     cwd,
     encoding: 'utf8',
   })

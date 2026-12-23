@@ -31,8 +31,8 @@ import {
   writeFileSync,
 } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { dirname, join, resolve } from 'node:path'
-import { afterEach, describe, expect, it } from 'vitest'
+import { basename, dirname, join, resolve } from 'node:path'
+import { afterAll, afterEach, describe, expect, it } from 'vitest'
 
 import {
   NO_PUBLICAN_REPLICA,
@@ -48,7 +48,7 @@ import { SPEAKER_GROUPS } from '../src/scraper/pleno-votes'
 import { ALLOWED_PARTIES } from '../src/scraper/promises'
 import { RESPONSE_BLOCS } from '../src/scraper/journalist'
 import { Barrido, CAMPO_DE_REPLICA, clavesQueCasan } from './setup/escritores-curados'
-import { TSX_DIRECTO } from './setup/tsx-directo'
+import { NODE_DE_LOS_PASOS, empaqueta } from './setup/guion-empaquetado'
 import { ficheros, leer } from './setup/workflows.js'
 import { CURATED } from '../.claude/hooks/curated-paths.mjs'
 
@@ -150,17 +150,18 @@ function monta(caso: Caso, frozenUntil: string | null | undefined): string {
   return d
 }
 
+const paquete = empaqueta(Object.values(ORDENES_DE_REPLICA).map((o) => o.guion))
+
 /**
- * Lanza una copia del guion desde la carpeta: `reply` lee sus datos desde la
- * carpeta del script y no desde la de trabajo.
+ * Lanza una copia del guion, ya compilado, desde la carpeta: `reply` lee sus datos
+ * desde la carpeta del script y no desde la de trabajo.
  */
 function lanza(guion: string, d: string, argv: string[]) {
   mkdirSync(join(d, 'scripts'))
-  copyFileSync(join(RAIZ, guion), join(d, guion))
-  symlinkSync(join(RAIZ, 'scripts/lib'), join(d, 'scripts/lib'), 'dir')
-  symlinkSync(join(RAIZ, 'src'), join(d, 'src'), 'dir')
-  copyFileSync(join(RAIZ, 'package.json'), join(d, 'package.json'))
-  const r = spawnSync(process.execPath, [...TSX_DIRECTO, join(d, guion), ...argv], {
+  const copia = join(d, 'scripts', basename(paquete(guion)))
+  copyFileSync(paquete(guion), copia)
+  symlinkSync(join(RAIZ, 'node_modules'), join(d, 'node_modules'), 'dir')
+  const r = spawnSync(process.execPath, [copia, ...argv], {
     cwd: d,
     encoding: 'utf8',
   })
@@ -359,8 +360,11 @@ function admitenReplica(
 }
 
 /** Los que pueden escribir uno de `curados` y nadie ha clasificado. */
-const sinClasificar = (fuentes: Map<string, string>, curados: string[]): string[] => {
-  const barrido = new Barrido(fuentes)
+const sinClasificar = (
+  fuentes: Map<string, string>,
+  curados: string[],
+  barrido = new Barrido(fuentes),
+): string[] => {
   const conocidos = new Set<string>([
     ...Object.values(ORDENES_DE_REPLICA).map((o) => o.guion),
     ...Object.keys(NO_ESCRIBEN_REPLICA),
@@ -391,7 +395,7 @@ describe('ninguna escritura de réplicas se escapa', () => {
   it(
     'cada guion que puede escribir uno de ellos para por la veda o dice por qué no',
     () => {
-      expect(sinClasificar(fuentes, CON_REPLICA)).toEqual([])
+      expect(sinClasificar(fuentes, CON_REPLICA, barrido)).toEqual([])
       const escribe = (f: string) => barrido.puedeEscribir(f, CON_REPLICA)
       // Cada orden escribe el suyo: si el barrido no lo viera, no vería nada.
       for (const { guion, escribe: fichero } of Object.values(ORDENES_DE_REPLICA))
@@ -670,22 +674,28 @@ describe('los workflows que publican réplicas', () => {
     ])
   })
 
+  // Uno para todos los pasos: lo que cambia de uno a otro les llega por el entorno.
+  const bin = mkdtempSync(join(tmpdir(), 'replica-veda-bin-'))
+  afterAll(() => rmSync(bin, { recursive: true, force: true }))
+  for (const [n, t] of [
+    ['npm', '#!/bin/sh\necho ::error::de la orden\nexit "$CODIGO_DE_LA_ORDEN"\n'],
+    ['gh', '#!/bin/sh\necho "$@" >> "$DIARIO_DE_GH"\n'],
+    ['node', NODE_DE_LOS_PASOS],
+  ])
+    writeFileSync(join(bin, n), t, { mode: 0o755 })
+
   /** Ejecuta el paso con un `npm` que sale con `codigo` y un `gh` que apunta. */
   function ejecuta(guion: string, codigo: number, url: string) {
     const d = carpeta()
-    const bin = join(d, 'bin')
-    mkdirSync(bin)
     const log = join(d, 'gh.log')
-    writeFileSync(join(bin, 'npm'), `#!/bin/sh\necho ::error::de la orden\nexit ${codigo}\n`, {
-      mode: 0o755,
-    })
-    writeFileSync(join(bin, 'gh'), `#!/bin/sh\necho "$@" >> "${log}"\n`, { mode: 0o755 })
     const r = spawnSync('bash', ['-c', guion], {
       cwd: RAIZ,
       encoding: 'utf8',
       env: {
         ...process.env,
         PATH: `${bin}:${dirname(process.execPath)}:${process.env.PATH}`,
+        CODIGO_DE_LA_ORDEN: String(codigo),
+        DIARIO_DE_GH: log,
         ISSUE_NUMBER: '7',
         FINDING_ID: 'x',
         REPORT_ID: 'x',
