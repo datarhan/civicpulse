@@ -93,9 +93,10 @@ only the original public surface.
 - Right-of-reply: `.github/ISSUE_TEMPLATE/journalist-report-response.yml`
   - `.github/workflows/ingest-journalist-responses.yml` — the form's own
     labels (`derecho-replica` + `periodista`) only route the issue. It fires
-    when a maintainer with write permission adds `publicar` (re-checked before
-    anything is written), parses the form, calls `npm run journalist-reply`,
-    commits, closes the issue.
+    when a maintainer with write permission adds `publicar`, and then only posts
+    the exact text it would publish. When a maintainer confirms that text with
+    the code in the comment, it calls `npm run journalist-reply`, commits and
+    closes the issue. Permission is re-checked both times.
   - Who signs (`RESPONSE_BLOCS`): a municipal group; `person`, the person the
     report is about — published under the assignment subject's name, so
     never use it for anyone else; or `aludido`, an institution or another
