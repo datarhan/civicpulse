@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:25:11.969Z",
+  "generatedAt": "2026-12-23T09:37:40.192Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2025,
   "source": {
@@ -7783,7 +7783,7 @@
         "Al dividir las dos casillas de 2015, 2016, 2017, 2018 sale una cifra inverosímil: se aparta más de 20 veces de lo que da la misma división en los municipios comparables ese mismo año. Las casillas son las que publica el ministerio y se enseñan; el cociente no se puede leer como coste (regla 9).",
         "El ayuntamiento declara la misma cifra de nº total de kms de calzada de la red en trayecto de ida desde 2019 —6 entregas seguidas— mientras actualizaba el coste en cada una. El cociente puede moverse sin que el servicio haya cambiado: sigue al coste, porque la cantidad entre la que se divide se repite de una entrega a otra. No es una rareza local: 16 de los 25 municipios valencianos de tamaño parecido que declaran esta cifra en al menos 4 entregas, con cualquier modo de gestión (no son los 15 comparables de la comparación de coste), hacen lo mismo con ella (regla 10)."
       ],
-      "avisoDeclaracion": "El divisor es la longitud de la red, no cuánta gente la usa: la fuente tiene una casilla de viajeros y este ayuntamiento la declara a cero, mientras 22 de sus comparables sí la rellenan.",
+      "avisoDeclaracion": "El divisor es la longitud de la red, no cuánta gente la usa: la fuente tiene una casilla de viajeros y este ayuntamiento la declara a cero. En la entrega de 2025 la rellenan 21 de los 55 municipios valencianos de tamaño parecido que declaran el servicio, con cualquier modo de gestión.",
       "citas": [
         {
           "entrega": 2025,
