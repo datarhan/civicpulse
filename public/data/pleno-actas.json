@@ -1,21 +1,21 @@
 {
-  "generatedAt": "2026-12-23T06:48:51.214Z",
+  "generatedAt": "2026-12-24T05:48:58.309Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "description": "Actas firmadas de pleno del Ayuntamiento de Riba-roja de Túria, publicadas en la pestaña «Documentos» de cada sesión en regmeet.com (aytoribarroja). Un PDF cuenta como acta por su texto («ACTA SESIÓN …» con la fecha del pleno), nunca por su etiqueta. Este índice no lleva texto del acta."
   },
   "stats": {
     "sesiones": 65,
-    "conActa": 3,
-    "sinDocumentos": 11,
+    "conActa": 2,
+    "sinDocumentos": 12,
     "soloOtros": 0,
     "fechaNoCoincide": 0,
     "fallidas": 0,
     "sinIntentar": 0,
     "arrastradas": 0,
     "conservadas": 51,
-    "conservadasConActa": 41,
-    "pdfReutilizados": 3
+    "conservadasConActa": 42,
+    "pdfReutilizados": 2
   },
   "items": [
     {

@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-23T11:51:00.422Z",
+  "generatedAt": "2026-12-24T05:47:07.996Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "description": "Ayuntamiento de Riba-roja de Túria — sesiones plenarias en regmeet.com (aytoribarroja); cada página individual publica el orden del día en la tabla #tableOrdenDia. El departamento se infiere del título del punto."
   },
   "stats": {
     "plenosFetched": 65,
-    "agendaItemsTotal": 651,
+    "agendaItemsTotal": 650,
     "agendaItemsWithDepartment": 237,
     "plenosWithRuegos": 43,
     "uniqueDepartments": 24,
@@ -69,6 +69,11 @@
       "departmentSlug": "cultura"
     },
     {
+      "department": "seguridad",
+      "count": 7,
+      "departmentSlug": "seguridad"
+    },
+    {
       "department": "educacion",
       "count": 7,
       "departmentSlug": "educacion"
@@ -77,11 +82,6 @@
       "department": "igualdad",
       "count": 7,
       "departmentSlug": "igualdad"
-    },
-    {
-      "department": "alcaldia",
-      "count": 7,
-      "departmentSlug": "alcaldia"
     }
   ],
   "plenos": [
@@ -150,22 +150,14 @@
         },
         {
           "number": 8,
-          "title": "Urgencia Moción",
+          "title": "Urgencia 8.1.RRHH, Aumento cantidades destinadas a operativos de la Policía Local",
           "section": "resolutiva",
-          "department": null,
-          "departmentSlug": null,
-          "expediente": null
+          "department": "Seguridad",
+          "departmentSlug": "seguridad",
+          "expediente": "4656/2026/GEN"
         },
         {
           "number": 9,
-          "title": "Urgencia INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD)",
-          "section": "resolutiva",
-          "department": "Innovación",
-          "departmentSlug": "innovacion",
-          "expediente": "5453/2026/GEN"
-        },
-        {
-          "number": 10,
           "title": "TESORERÍA, Dación cuenta al Pleno de la aprobación del Plan de Disposición de Fondos de la Tesorería del Ayuntamiento de Riba-roja de Túria ejercicio 2026 y siguientes",
           "section": "informativa",
           "department": "Hacienda",
@@ -173,7 +165,7 @@
           "expediente": "3795/2026/GEN"
         },
         {
-          "number": 11,
+          "number": 10,
           "title": "TESORERÍA, Dación cuenta al Pleno de la información trimestral correspondiente al Tercer Trimestre de 2026: Cálculo del Período Medio de Pago a proveedores e Informe trimestral de seguimiento de deuda comercial",
           "section": "informativa",
           "department": "Hacienda",
@@ -181,7 +173,7 @@
           "expediente": "5104/2026/GEN"
         },
         {
-          "number": 12,
+          "number": 11,
           "title": "Dar cuenta de las Resoluciones de la número 3438/2026 a la 4152/2026",
           "section": "informativa",
           "department": null,
@@ -189,7 +181,7 @@
           "expediente": null
         },
         {
-          "number": 13,
+          "number": 12,
           "title": "Ruegos y preguntas",
           "section": "ruegos",
           "department": null,
@@ -197,13 +189,14 @@
           "expediente": null
         }
       ],
-      "agendaCount": 13,
+      "agendaCount": 12,
       "departments": [
         "contratacion",
         "hacienda",
         "innovacion",
         "urbanismo",
-        "medio-ambiente"
+        "medio-ambiente",
+        "seguridad"
       ],
       "hasRuegos": true
     },
