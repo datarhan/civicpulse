@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T10:26:07.794Z",
+  "generatedAt": "2026-12-24T11:55:50.720Z",
   "source": {
     "platform": "OSM Overpass API",
     "endpoint": "https://overpass-api.de/api/interpreter",
@@ -532,8 +532,8 @@
       "slug": "cami-del-pou-d-escoto",
       "kind": "camino",
       "point": [
-        39.546977,
-        -0.5912427
+        39.5470443,
+        -0.5919334
       ]
     },
     {
@@ -3492,8 +3492,8 @@
       "slug": "carrer-del-timo",
       "kind": "calle",
       "point": [
-        39.5357183,
-        -0.5296668
+        39.5358507,
+        -0.5295595
       ]
     },
     {

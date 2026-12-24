@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:07:26.902Z",
+  "generatedAt": "2026-12-24T12:05:52.926Z",
   "clusters": [
     {
       "clusterId": "106jgdk",
@@ -25,6 +25,32 @@
       "fuentesOficiales": [],
       "earliestDate": "2026-11-25T08:00:00.000Z",
       "latestDate": "2026-12-21T15:07:31.000Z",
+      "verdictMix": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      }
+    },
+    {
+      "clusterId": "10ayiz0",
+      "articleIds": [
+        "1d22wfs",
+        "1gfvb06",
+        "pb4fem",
+        "zwzonw"
+      ],
+      "outlets": [
+        "El Periódico de Aquí",
+        "Periòdic del Camp de Túria",
+        "Valencia Plaza"
+      ],
+      "fuentesOficiales": [
+        "Ayuntamiento de Riba-roja de Túria"
+      ],
+      "earliestDate": "2026-12-23T10:57:54.000Z",
+      "latestDate": "2026-12-23T13:46:55.000Z",
       "verdictMix": {
         "verificado": 0,
         "parcial": 0,
@@ -76,27 +102,6 @@
       }
     },
     {
-      "clusterId": "1no1xno",
-      "articleIds": [
-        "1mtw29o",
-        "llcrey"
-      ],
-      "outlets": [
-        "El Periódico de Aquí",
-        "Levante-EMV"
-      ],
-      "fuentesOficiales": [],
-      "earliestDate": "2026-12-02T08:00:00.000Z",
-      "latestDate": "2026-12-05T07:00:00.000Z",
-      "verdictMix": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 0,
-        "promesa-repetida": 0
-      }
-    },
-    {
       "clusterId": "6z1o74",
       "articleIds": [
         "139t7yw",
@@ -119,37 +124,16 @@
         "sin-datos": 0,
         "promesa-repetida": 0
       }
-    },
-    {
-      "clusterId": "t7tlk",
-      "articleIds": [
-        "1enz6sn",
-        "pb4fem"
-      ],
-      "outlets": [
-        "El Debate",
-        "El Periódico de Aquí"
-      ],
-      "fuentesOficiales": [],
-      "earliestDate": "2026-12-23T10:05:07.000Z",
-      "latestDate": "2026-12-23T10:57:54.000Z",
-      "verdictMix": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 0,
-        "promesa-repetida": 0
-      }
     }
   ],
   "stats": {
-    "totalClusters": 6,
-    "triangulated3Plus": 1
+    "totalClusters": 5,
+    "triangulated3Plus": 2
   },
   "builtFrom": {
-    "plenos-agendas.json": "b0bd735cc7a4",
+    "plenos-agendas.json": "d687acc3dc81",
     "press-claims-verified.json": "80351f65351f",
-    "press.json": "3784cb8dcdc8",
+    "press.json": "d04b80d99b62",
     "promises.json": "fea8947324ef"
   }
 }

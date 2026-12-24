@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:07:26.903Z",
+  "generatedAt": "2026-12-24T12:05:52.927Z",
   "windowDays": 14,
   "items": [
     {
@@ -79,8 +79,8 @@
       "refId": "t60my8:4",
       "label": "Innovación · INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD).(Sin dictaminar)",
       "date": "2026-12-14",
-      "articleId": "1enz6sn",
-      "outlet": "El Debate",
+      "articleId": "pb4fem",
+      "outlet": "El Periódico de Aquí",
       "shared": [
         "innovacion",
         "redit"
@@ -95,9 +95,9 @@
     "titularesConsiderados": 23
   },
   "builtFrom": {
-    "plenos-agendas.json": "b0bd735cc7a4",
+    "plenos-agendas.json": "d687acc3dc81",
     "press-claims-verified.json": "80351f65351f",
-    "press.json": "3784cb8dcdc8",
+    "press.json": "d04b80d99b62",
     "promises.json": "fea8947324ef"
   }
 }
