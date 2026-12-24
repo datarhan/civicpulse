@@ -1,6 +1,6 @@
 {
   "plenoId": "1sk3q3c",
-  "generatedAt": "2026-12-21T08:56:50.759Z",
+  "generatedAt": "2026-12-24T08:45:36.753Z",
   "model": "gemini-3.5-flash",
   "promptVersion": "speaker-map-v2",
   "chunkSeconds": 600,
@@ -5872,6 +5872,4116 @@
       "end": 7693.5,
       "speaker": "c12/SPEAKER_01",
       "text": "o siga, deu vuit a favor, deu en"
+    },
+    {
+      "start": 2400,
+      "end": 2406,
+      "speaker": "c04/SPEAKER_01",
+      "text": "o si té un efecte retroactiu des del 2024, que és quan la empresa emet eixe informe en en desembre del 23,"
+    },
+    {
+      "start": 2406,
+      "end": 2412.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "i sobre la sentència, si se té en compte iixe iixe punt. Gràcies."
+    },
+    {
+      "start": 2412.5,
+      "end": 2414.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Més paraules?"
+    },
+    {
+      "start": 2414.5,
+      "end": 2417.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Eh... Escamilla."
+    },
+    {
+      "start": 2417.5,
+      "end": 2419.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Gràcies."
+    },
+    {
+      "start": 2419.5,
+      "end": 2427.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Nosaltres en este punt sí que volíem assenyalar diverses qüestions que creiem que són importants posar atenció."
+    },
+    {
+      "start": 2427.5,
+      "end": 2433.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Eh bueno, una crec que és important la la part de la absència del contracte vigent, jo crec que ahí"
+    },
+    {
+      "start": 2433.5,
+      "end": 2441,
+      "speaker": "c04/SPEAKER_03",
+      "text": "sí que hi ha un problema, que al final això és és totalment estructural, encar que sí que estiga dins de la legalitat per la part de poder de continuïtat,"
+    },
+    {
+      "start": 2441,
+      "end": 2447,
+      "speaker": "c04/SPEAKER_03",
+      "text": "però sí que volíem posar atenció a la part de lo que assenyala el Consell Jurídic Consultiu,"
+    },
+    {
+      "start": 2447,
+      "end": 2454,
+      "speaker": "c04/SPEAKER_03",
+      "text": "que en l'informe sí que assenyala la duplicitat d'alguns conceptes. Aleshores sí que posar atenció en estes qüestions"
+    },
+    {
+      "start": 2454,
+      "end": 2459,
+      "speaker": "c04/SPEAKER_03",
+      "text": "per a que això no supose un sobrecost en esta revisió de de de preus."
+    },
+    {
+      "start": 2459,
+      "end": 2465.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Perquè en el en el en un dels els articles que assenyala, diu que hi ha"
+    },
+    {
+      "start": 2465.5,
+      "end": 2474,
+      "speaker": "c04/SPEAKER_03",
+      "text": "eh en alguns costos que no estan degudament desglossats ni justificats i a més que hi ha una duplicitat en gastos com son taxes o impostos."
+    },
+    {
+      "start": 2474,
+      "end": 2481.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Aleshores crec que és important des de el govern tindre eixa fiscalització per a que això no desaboque en"
+    },
+    {
+      "start": 2481.5,
+      "end": 2488,
+      "speaker": "c04/SPEAKER_03",
+      "text": "en una cosa que siga un sobrecost en este cas per a l'Ajuntament. I ja està, gràcies."
+    },
+    {
+      "start": 2488,
+      "end": 2494,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Més paraules al respecte? Compromís..."
+    },
+    {
+      "start": 2494,
+      "end": 2496.5,
+      "speaker": "c04/SPEAKER_04",
+      "text": "Bon vespre a a tots i a totes."
+    },
+    {
+      "start": 2496.5,
+      "end": 2501.5,
+      "speaker": "c04/SPEAKER_04",
+      "text": "Eh agrair al regidor la explicació que ha fet d'este punt."
+    },
+    {
+      "start": 2501.5,
+      "end": 2507,
+      "speaker": "c04/SPEAKER_04",
+      "text": "Eh tots sabem els que estem ací prou de temps eh este contracte"
+    },
+    {
+      "start": 2507,
+      "end": 2513.5,
+      "speaker": "c04/SPEAKER_04",
+      "text": "el dolor de cap que porta que porta donant des de molts anys,"
+    },
+    {
+      "start": 2513.5,
+      "end": 2520.5,
+      "speaker": "c04/SPEAKER_04",
+      "text": "però se li ha oblidat en el relat al regidor eh"
+    },
+    {
+      "start": 2520.5,
+      "end": 2528.5,
+      "speaker": "c04/SPEAKER_04",
+      "text": "que la intervenció municipal fa un informe desfavorable dels costos que presenta la empresa"
+    },
+    {
+      "start": 2528.5,
+      "end": 2535.5,
+      "speaker": "c04/SPEAKER_04",
+      "text": "i a arrel d'eixe informe, el dia nou de maig d'aquest any del 2025,"
+    },
+    {
+      "start": 2535.5,
+      "end": 2542,
+      "speaker": "c04/SPEAKER_04",
+      "text": "el enginyer municipal eh emet un un altre informe"
+    },
+    {
+      "start": 2542,
+      "end": 2551,
+      "speaker": "c04/SPEAKER_04",
+      "text": "i se fa una una providència d'alcaldia per a per a requerir-li a la empresa que presente els costos com deu com deu manar, vale?, per a que quede clar."
+    },
+    {
+      "start": 2551,
+      "end": 2553,
+      "speaker": "c04/SPEAKER_04",
+      "text": "I la empresa així no ho fa."
+    },
+    {
+      "start": 2553,
+      "end": 2558,
+      "speaker": "c04/SPEAKER_04",
+      "text": "Eh el que nosaltres pensem és que"
+    },
+    {
+      "start": 2558,
+      "end": 2565,
+      "speaker": "c04/SPEAKER_04",
+      "text": "en tot este tema dels contractes públics deu haver una molt bona fiscalització i sobretot"
+    },
+    {
+      "start": 2565,
+      "end": 2567.5,
+      "speaker": "c04/SPEAKER_04",
+      "text": "i sobretot un seguiment,"
+    },
+    {
+      "start": 2567.5,
+      "end": 2574,
+      "speaker": "c04/SPEAKER_04",
+      "text": "perquè està vist que estes empreses, no esta en particular, sinó la majoria de les empreses,"
+    },
+    {
+      "start": 2574,
+      "end": 2581,
+      "speaker": "c04/SPEAKER_04",
+      "text": "intenten traure tallada de d'estos de d'estos tipus de contracte, que ja parlarem més endavant en este ple. Gràcies."
+    },
+    {
+      "start": 2581,
+      "end": 2584,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Més paraules? Eh José Luis."
+    },
+    {
+      "start": 2584,
+      "end": 2590.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "A veure, començant per per l'últim, Rafa, sí que és de veres que la intervenció va fer un informe desfavorable,"
+    },
+    {
+      "start": 2590.5,
+      "end": 2598.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "eh però se va rectificar, se portar en temps i forma, i llavors jo per això he dit des de la la meua exposició"
+    },
+    {
+      "start": 2598.5,
+      "end": 2605,
+      "speaker": "c04/SPEAKER_05",
+      "text": "que al final tots els filtres legals s'han passat, perquè eixe informe que tu dius, conforme contestaren, s'aplicà lo que ella volia,"
+    },
+    {
+      "start": 2605,
+      "end": 2610.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "i per lo tant estava en temps i forma com toca."
+    },
+    {
+      "start": 2610.5,
+      "end": 2617,
+      "speaker": "c04/SPEAKER_05",
+      "text": "En quant a Alberto, el tema és que quan s'aprova açò, en el moment que s me s'aprova és quan té efecte, no és retroactiu, vale?"
+    },
+    {
+      "start": 2617,
+      "end": 2621,
+      "speaker": "c04/SPEAKER_05",
+      "text": "És des d'ara, o siga que no no va a haver res."
+    },
+    {
+      "start": 2621,
+      "end": 2626.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "En quant a al tema hm jurídic que has plantejat, bueno, jo com ací ho han passat"
+    },
+    {
+      "start": 2626.5,
+      "end": 2632,
+      "speaker": "c04/SPEAKER_05",
+      "text": "eh este tema ho han passat tant serveis jurídics interns com externs"
+    },
+    {
+      "start": 2632,
+      "end": 2638.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "i han controlat tot el tema i no va haver cap de problema i en la resolució per això aprovarem la la modificació, la pròrroga, i estava tot en"
+    },
+    {
+      "start": 2638.5,
+      "end": 2644.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "en forma, o siga, no no hem vist. Jo tampoc sóc un un especialista en això. Entenc que este tipus de dubtes a lo millor"
+    },
+    {
+      "start": 2644.5,
+      "end": 2651,
+      "speaker": "c04/SPEAKER_05",
+      "text": "en la comissió informativa sí que haguérem pogut dir el tècnic a lo millor més al respecte. Jo sí que sé que ha passat per tots els filtres"
+    },
+    {
+      "start": 2651,
+      "end": 2657,
+      "speaker": "c04/SPEAKER_05",
+      "text": "i que és lo que hi ha, és dir, i i dins de lo que és la la el estudi de costos i tot,"
+    },
+    {
+      "start": 2657,
+      "end": 2663.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "doncs és lo que ha dit José Manuel, torne a repetir que jo tampoc al detall no sé dir-te-ho, vale? Llavors seria una consulta a fer en el en el tècnic"
+    },
+    {
+      "start": 2663.5,
+      "end": 2669,
+      "speaker": "c04/SPEAKER_05",
+      "text": "perquè el cost si se pot millorar o no ho desconec."
+    },
+    {
+      "start": 2669,
+      "end": 2674.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "Per lo tant, eh jo sí que és de veres que n'hi ha un informe últim del del tècnic municipal"
+    },
+    {
+      "start": 2674.5,
+      "end": 2682,
+      "speaker": "c04/SPEAKER_05",
+      "text": "que junt a la a la resposta del del jurídic del síndic jurídic,"
+    },
+    {
+      "start": 2682,
+      "end": 2687,
+      "speaker": "c04/SPEAKER_05",
+      "text": "coincideix tot bé i per ahí sí que en la única pega que n'hi havia, lo que ha dit Rafa, que la interventora"
+    },
+    {
+      "start": 2687,
+      "end": 2693,
+      "speaker": "c04/SPEAKER_05",
+      "text": "va informar de manera negativa, però que se va re- se va rectificar i s'aportà en temps i forma."
+    },
+    {
+      "start": 2693,
+      "end": 2695,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Més paraules? Alberto."
+    },
+    {
+      "start": 2695,
+      "end": 2700.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Yo sol és volia dir per eixemple en conforme a la fiscalització està clar que estes empreses de de semipúbliques podíem dir,"
+    },
+    {
+      "start": 2700.5,
+      "end": 2706.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "que fan un servici públic i són privaes, els seus beneficis el tant per cent dels seus beneficis"
+    },
+    {
+      "start": 2706.5,
+      "end": 2711.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "funciona en torno als costos que la empresa patix."
+    },
+    {
+      "start": 2711.5,
+      "end": 2718,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Per lo que deia Rafa la fiscalització i José Manuel, si tu tens uns costos majors per a donar el servici,"
+    },
+    {
+      "start": 2718,
+      "end": 2724,
+      "speaker": "c04/SPEAKER_01",
+      "text": "tens uns beneficis majors, perquè si és el cinc per cent o el deu per cent de cinquanta mil, tens uns beneficis"
+    },
+    {
+      "start": 2724,
+      "end": 2729,
+      "speaker": "c04/SPEAKER_01",
+      "text": "i si els costos són cent mil, tens un benefici major."
+    },
+    {
+      "start": 2729,
+      "end": 2735,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Que el bene- el cost no significa el que ells diguen, que tindríem que tamé fiscalitzar a partir d'unes comissions o de una empresa que cos- que que controle el contract del l'aigua,"
+    },
+    {
+      "start": 2735,
+      "end": 2741,
+      "speaker": "c04/SPEAKER_01",
+      "text": "perquè són contractes al final de una llarga duració, molt llarga duració, i de molts diners,"
+    },
+    {
+      "start": 2741,
+      "end": 2748,
+      "speaker": "c04/SPEAKER_01",
+      "text": "el fiscalitzar un poquet com pot fer els serveis jurídics de de l'Ajuntament o intervenció en el que n'hi han costos que, per eixemple, costos generales,"
+    },
+    {
+      "start": 2748,
+      "end": 2754,
+      "speaker": "c04/SPEAKER_01",
+      "text": "què són costes generales? Els seguros són costes generales i nosaltres hem vist que estan els seguros per una banda i los costes generales per altra."
+    },
+    {
+      "start": 2754,
+      "end": 2757.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Hores què entenem per costes generales o per gastos generales?"
+    },
+    {
+      "start": 2757.5,
+      "end": 2760.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Saps? Per eixemple, saps?"
+    },
+    {
+      "start": 2760.5,
+      "end": 2767,
+      "speaker": "c04/SPEAKER_01",
+      "text": "Entens que nosaltres que sí, que n'hi ha que fer una revisió per supost perquè el contract siga quan siga i i la vida ha pujat,"
+    },
+    {
+      "start": 2767,
+      "end": 2773.5,
+      "speaker": "c04/SPEAKER_01",
+      "text": "però eixa revisió real, perquè està clar que n'hi han informes del enginyer tècnic, de intervenció, del servici jurídics,"
+    },
+    {
+      "start": 2773.5,
+      "end": 2781,
+      "speaker": "c04/SPEAKER_01",
+      "text": "però si temporalment no dic a semestral, anual o se fa una revisió un poquet de lo que és per dur una una"
+    },
+    {
+      "start": 2781,
+      "end": 2786,
+      "speaker": "c04/SPEAKER_01",
+      "text": "una forma, una vara de medir de lo que de lo que és el contract del servici que se està fent i com se està fent. Gràcies."
+    },
+    {
+      "start": 2786,
+      "end": 2788,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Més paraules? José Manuel."
+    },
+    {
+      "start": 2788,
+      "end": 2794.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "No, jo simplement volia apuntar que en la intervenció que jo he fet, lo que volia expressar és una vegada que això se pose en marxa,"
+    },
+    {
+      "start": 2794.5,
+      "end": 2801,
+      "speaker": "c04/SPEAKER_03",
+      "text": "és que des del govern i també des de la oposició, però que puguen fiscalitzar per a que suposadament lo que diu el el Consell Jurídic Consultiu,"
+    },
+    {
+      "start": 2801,
+      "end": 2808,
+      "speaker": "c04/SPEAKER_03",
+      "text": "perquè lo que posa en l'expedient que hi ha eh dades de de gastos que no estan especificats, simplement que fiscalitzen i que puguen comprovar que sí que se està fent una bona pràctica."
+    },
+    {
+      "start": 2808,
+      "end": 2814.5,
+      "speaker": "c04/SPEAKER_03",
+      "text": "Però realment és lo que diu el Consell, és lo que diu l'expedient i a partir d'ahí és en eixos dubtes que se plantegen, que simplement quan es pose en marxa,"
+    },
+    {
+      "start": 2814.5,
+      "end": 2821,
+      "speaker": "c04/SPEAKER_03",
+      "text": "se faça una fiscalització per i que tinguen ferramentes per a que al final lo que se està pujant que tinga un objectiu clar. És lo que volia plantejar."
+    },
+    {
+      "start": 2821,
+      "end": 2824.5,
+      "speaker": "c04/SPEAKER_02",
+      "text": "Més paraules? L'última intervenció."
+    },
+    {
+      "start": 2824.5,
+      "end": 2827,
+      "speaker": "c04/SPEAKER_02",
+      "text": "És que no em va, ara."
+    },
+    {
+      "start": 2827,
+      "end": 2832.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "Eh jo entenc que el tècnic municipal este este seguiment de fiscalitzar tot açò ho porta ho porta, perquè és una persona que sí que és de veres que ho porta per davant,"
+    },
+    {
+      "start": 2832.5,
+      "end": 2837.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "i estarem al tanto de que això se complisca i que se que siga com toca."
+    },
+    {
+      "start": 2837.5,
+      "end": 2844,
+      "speaker": "c04/SPEAKER_05",
+      "text": "En quant a lo que tu estàs dient, Alberto, eh el contracte que se va firmar en el 95 permetix la modificació de la tarifa per dos motius:"
+    },
+    {
+      "start": 2844,
+      "end": 2850,
+      "speaker": "c04/SPEAKER_05",
+      "text": "perquè augmente el gasto de la explotació, que és el cas, i per obligacions o ampliació del servici."
+    },
+    {
+      "start": 2850,
+      "end": 2857,
+      "speaker": "c04/SPEAKER_05",
+      "text": "Llavors, el el lo que ha fet el Hidraqua quan presenta l'estudi de costes, s'agarra a que els gastos d'explotació han han pujat."
+    },
+    {
+      "start": 2857,
+      "end": 2863.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "I en què se basa? En el personal, que ha pujat, en el tema de llum, aigua, que pot ser gastos generals,"
+    },
+    {
+      "start": 2863.5,
+      "end": 2870.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "llavors en tot eixe volum de de gastos de la explotació ha pujat. Llavors, eh especificar quin gasto és el d'explotació, el que és gastos generals i tal,"
+    },
+    {
+      "start": 2870.5,
+      "end": 2878.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "però sí que és de veres que en tota la relació que figura a l'expedient figura gasto de personal, gasto de llum i gasto de tot. Entenc i i se basa aixina perquè lo que està lo que està clar és que un contracte del 2011"
+    },
+    {
+      "start": 2878.5,
+      "end": 2886.5,
+      "speaker": "c04/SPEAKER_05",
+      "text": "a ara ha tingut una variació de gastos total. Per lo tant, eh entenem que esta revisió de preus està dins de de lo que toca, perquè és és precís i perquè la empresa actualment estarà quasi perdent diners en este tema, no?"
+    },
+    {
+      "start": 2886.5,
+      "end": 2897,
+      "speaker": "c04/SPEAKER_05",
+      "text": "Per lo tant, eh estem conformes en el resultat de tots els informes i per això ho portem a aprovar."
+    },
+    {
+      "start": 7800,
+      "end": 7802.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "contra i tres abstencions, val?"
+    },
+    {
+      "start": 7802.3,
+      "end": 7807.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "No queda aprovat per, efectivament, vuit a favor, deu en contra i tres abstencions."
+    },
+    {
+      "start": 7807.3,
+      "end": 7809.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Partit Popular?"
+    },
+    {
+      "start": 7809.1,
+      "end": 7809.9,
+      "speaker": "c13/SPEAKER_01",
+      "text": "A favor."
+    },
+    {
+      "start": 7809.9,
+      "end": 7811,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Grup Socialista?"
+    },
+    {
+      "start": 7811,
+      "end": 7812,
+      "speaker": "c13/SPEAKER_02",
+      "text": "En contra."
+    },
+    {
+      "start": 7812,
+      "end": 7813.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Vox?"
+    },
+    {
+      "start": 7813.9,
+      "end": 7815,
+      "speaker": "c13/SPEAKER_03",
+      "text": "A favor."
+    },
+    {
+      "start": 7815,
+      "end": 7817.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Esquerra Unida?"
+    },
+    {
+      "start": 7817.5,
+      "end": 7820.3,
+      "speaker": "c13/SPEAKER_04",
+      "text": "No, vaig a abstindre'm per a quan done la explicació."
+    },
+    {
+      "start": 7820.3,
+      "end": 7821,
+      "speaker": "c13/SPEAKER_00",
+      "text": "I Compromís?"
+    },
+    {
+      "start": 7821,
+      "end": 7822,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Abstenció."
+    },
+    {
+      "start": 7822,
+      "end": 7826.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Pues queda una abstenció que és d'este que s'ha equivocat."
+    },
+    {
+      "start": 7826.6,
+      "end": 7827.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Vale?"
+    },
+    {
+      "start": 7827.6,
+      "end": 7832.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Ala, passem al següent orde del dia, que és el punt catorze."
+    },
+    {
+      "start": 7832.5,
+      "end": 7835.8,
+      "speaker": "c13/SPEAKER_00",
+      "text": "catorze"
+    },
+    {
+      "start": 7850,
+      "end": 7851.5,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Gràcies."
+    },
+    {
+      "start": 7851.5,
+      "end": 7855.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "La corrupció representa una de les principals amenaces per a les democràcies modernes."
+    },
+    {
+      "start": 7855.4,
+      "end": 7860,
+      "speaker": "c13/SPEAKER_05",
+      "text": "No sol suposa un greu perjudici per a les arques públiques, sinó que afebleix el teixit institucional,"
+    },
+    {
+      "start": 7860,
+      "end": 7865.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "destrueix la confiança de la ciutadania en les administracions, afavoreix el clientelisme"
+    },
+    {
+      "start": 7865.1,
+      "end": 7868.6,
+      "speaker": "c13/SPEAKER_05",
+      "text": "i distorsiona la competència econòmica."
+    },
+    {
+      "start": 7868.6,
+      "end": 7873.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Al País Valencià la corrupció institucionalitzada ha deixat una impremta profunda"
+    },
+    {
+      "start": 7873.1,
+      "end": 7877.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "en la memòria col·lectiva. Casos com Gürtel o Taula van posar de manifest"
+    },
+    {
+      "start": 7877.4,
+      "end": 7881.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "com l'abús de poder i la connivència entre polítics i empresaris"
+    },
+    {
+      "start": 7881.3,
+      "end": 7885.5,
+      "speaker": "c13/SPEAKER_05",
+      "text": "van suposar un saqueig al patrimoni col·lectiu. Amb l'arribada del Govern del Botànic"
+    },
+    {
+      "start": 7885.5,
+      "end": 7889.6,
+      "speaker": "c13/SPEAKER_05",
+      "text": "a partir del dos mil quinze, es van posar en marxa polítiques decidides"
+    },
+    {
+      "start": 7889.6,
+      "end": 7893.6,
+      "speaker": "c13/SPEAKER_05",
+      "text": "per revertir aquesta realitat i blindar les institucions."
+    },
+    {
+      "start": 7893.6,
+      "end": 7897.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Es va crear l'Agència Valenciana Antifrau, es va implementar un sistema intern d'alerta"
+    },
+    {
+      "start": 7897.4,
+      "end": 7901.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "per detectar irregularitats dins de l'administració i es va impulsar una oficina"
+    },
+    {
+      "start": 7901.4,
+      "end": 7905.7,
+      "speaker": "c13/SPEAKER_05",
+      "text": "de recuperació d'actius per a retornar a la ciutadania els fons desviats il·legalment."
+    },
+    {
+      "start": 7905.7,
+      "end": 7910.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Este conjunt d'instruments va convertir el País Valencià en una referència internacional."
+    },
+    {
+      "start": 7910.1,
+      "end": 7914.7,
+      "speaker": "c13/SPEAKER_05",
+      "text": "L'organització Transparència Internacional va reconèixer l'Agència Valenciana Antifrau"
+    },
+    {
+      "start": 7914.7,
+      "end": 7918.8,
+      "speaker": "c13/SPEAKER_05",
+      "text": "com un exemple de bones pràctiques. No obstant això, els avanços assolits"
+    },
+    {
+      "start": 7918.8,
+      "end": 7923.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "s'han vist greument amenaçats i desmantellats en els últims anys."
+    },
+    {
+      "start": 7923.1,
+      "end": 7927.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "La pèrdua d'independència de l'Agència, l'eliminació del seu codi ètic"
+    },
+    {
+      "start": 7927.3,
+      "end": 7931,
+      "speaker": "c13/SPEAKER_05",
+      "text": "i del comité d'ètica i la desaparició de mecanismes essencials"
+    },
+    {
+      "start": 7931,
+      "end": 7935.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "de control evidencien una clara voluntat política de desprotegir la"
+    },
+    {
+      "start": 7935.2,
+      "end": 7939.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "la ciutadania davant de les males pràctiques i afavorir l'opacitat."
+    },
+    {
+      "start": 7939.1,
+      "end": 7943.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Cal recordar que la corrupció no només destrueix la confiança ciutadana,"
+    },
+    {
+      "start": 7943.1,
+      "end": 7946.9,
+      "speaker": "c13/SPEAKER_05",
+      "text": "també genera una clara competència deslleial, on empreses que actuen"
+    },
+    {
+      "start": 7946.9,
+      "end": 7950.8,
+      "speaker": "c13/SPEAKER_05",
+      "text": "de forma honesta es veuen me incloses per no voler participar en un sistema pervers"
+    },
+    {
+      "start": 7950.8,
+      "end": 7953.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "de favors i suborns."
+    },
+    {
+      "start": 7953.2,
+      "end": 7957.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "És per això que, més enllà de la condemna política, resulta urgent posar en marxa"
+    },
+    {
+      "start": 7957.1,
+      "end": 7961.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "noves estructures legals i institucionals, així com reforçar les ja existents,"
+    },
+    {
+      "start": 7961.4,
+      "end": 7965.7,
+      "speaker": "c13/SPEAKER_05",
+      "text": "per garantir que cap càrrec públic, cap empresa ni cap partit puga actuar"
+    },
+    {
+      "start": 7965.7,
+      "end": 7967.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "amb impunitat."
+    },
+    {
+      "start": 7967.3,
+      "end": 7971.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "En este sentit, cal recuperar els mecanismes d'alerta, control i transparència"
+    },
+    {
+      "start": 7971.3,
+      "end": 7975,
+      "speaker": "c13/SPEAKER_05",
+      "text": "que garantien una administració neta i oberta."
+    },
+    {
+      "start": 7975,
+      "end": 7978.6,
+      "speaker": "c13/SPEAKER_05",
+      "text": "També cal instar al Govern d'Espanya a actuar amb contundència, promovent"
+    },
+    {
+      "start": 7978.6,
+      "end": 7982.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "un pacte d'Estat contra la corrupció, creant una agència estatal"
+    },
+    {
+      "start": 7982.2,
+      "end": 7986.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "anticorrupció, dotant la Fiscalia Anticorrupció de recursos suficients"
+    },
+    {
+      "start": 7986.2,
+      "end": 7990.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "i impedint que empreses condemnades puguen continuar accedint a contractes públics"
+    },
+    {
+      "start": 7990.4,
+      "end": 7993.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "a través de societats interposades."
+    },
+    {
+      "start": 7993.3,
+      "end": 7997.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "La democràcia només pot consolidar-se sobre la base de la integritat,"
+    },
+    {
+      "start": 7997.3,
+      "end": 8001.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "la rendició de comptes i el respecte a l'interès general."
+    },
+    {
+      "start": 8001.2,
+      "end": 8004.6,
+      "speaker": "c13/SPEAKER_05",
+      "text": "No podem permetre ni la banalització ni la normalització"
+    },
+    {
+      "start": 8004.6,
+      "end": 8007.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "de la corrupció."
+    },
+    {
+      "start": 8007.2,
+      "end": 8010.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Per tot això presentem les següents propostes d'acord."
+    },
+    {
+      "start": 8010.4,
+      "end": 8014.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "La primera, el Ple de l'Ajuntament de Riba-roja de Túria condemna amb total contundència"
+    },
+    {
+      "start": 8014.3,
+      "end": 8018.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "i sense cap pal·liatiu tota classe de corrupció i més energèticament la que està"
+    },
+    {
+      "start": 8018.4,
+      "end": 8022.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "vinculada a càrrecs públics, partits polítics i grans empreses."
+    },
+    {
+      "start": 8022.1,
+      "end": 8025.8,
+      "speaker": "c13/SPEAKER_05",
+      "text": "El Ple de l'Ajuntament de Riba-roja de Túria acorda instar al Consell de la"
+    },
+    {
+      "start": 8025.8,
+      "end": 8029.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Generalitat Valenciana a recuperar i reforçar la independència de l'Agència Valenciana"
+    },
+    {
+      "start": 8029.4,
+      "end": 8033.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Antifrau, reinstaurar el codi ètic i el comité d'ètica i garantint"
+    },
+    {
+      "start": 8033.1,
+      "end": 8036.7,
+      "speaker": "c13/SPEAKER_05",
+      "text": "l'elecció de la seua direcció per meitats reforçades,"
+    },
+    {
+      "start": 8036.7,
+      "end": 8040.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "reinstaurar l'Oficina de Recuperació d'Actius per tal de recuperar els diners"
+    },
+    {
+      "start": 8040.2,
+      "end": 8043.6,
+      "speaker": "c13/SPEAKER_05",
+      "text": "desviats il·legalment en casos de corrupció, publicar de manera"
+    },
+    {
+      "start": 8043.6,
+      "end": 8047.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "íntegra els expedients de contractes d'emergència i revertir les limitacions"
+    },
+    {
+      "start": 8047.3,
+      "end": 8050.7,
+      "speaker": "c13/SPEAKER_05",
+      "text": "introduïdes recentment en la Llei de Transparència."
+    },
+    {
+      "start": 8050.7,
+      "end": 8054.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "El Ple de l'Ajuntament de Riba-roja de Túria acorda instar al Govern d'Espanya a promoure"
+    },
+    {
+      "start": 8054.3,
+      "end": 8057.9,
+      "speaker": "c13/SPEAKER_05",
+      "text": "un pacte d'Estat contra la corrupció, crear una agència estatal anticorrupció"
+    },
+    {
+      "start": 8057.9,
+      "end": 8061.6,
+      "speaker": "c13/SPEAKER_05",
+      "text": "independent amb capacitat per a previndre, investigar i perseguir casos de corrupció"
+    },
+    {
+      "start": 8061.6,
+      "end": 8065.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "i frau, endurir els mecanismes de prohibició de contractació"
+    },
+    {
+      "start": 8065.2,
+      "end": 8068.8,
+      "speaker": "c13/SPEAKER_05",
+      "text": "pública per a empreses vinculades a pràctiques corruptes,"
+    },
+    {
+      "start": 8068.8,
+      "end": 8072.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "enfortir els recursos de l'Orga, Oficina de Recuperació i Gestió"
+    },
+    {
+      "start": 8072.2,
+      "end": 8075.5,
+      "speaker": "c13/SPEAKER_05",
+      "text": "d'Actius i la Fiscalia Anticorrupció."
+    },
+    {
+      "start": 8075.5,
+      "end": 8079.1,
+      "speaker": "c13/SPEAKER_05",
+      "text": "El Ple de de Riba-roja de Túria acorda exigir al Govern Espanyol i a la Generalitat"
+    },
+    {
+      "start": 8079.1,
+      "end": 8082.7,
+      "speaker": "c13/SPEAKER_05",
+      "text": "Valenciana la depuració de totes les responsabilitats polítiques i penals derivades"
+    },
+    {
+      "start": 8082.7,
+      "end": 8086.2,
+      "speaker": "c13/SPEAKER_05",
+      "text": "de casos de corrupció, delictes contra l'erari públic,"
+    },
+    {
+      "start": 8086.2,
+      "end": 8089.5,
+      "speaker": "c13/SPEAKER_05",
+      "text": "contra la Hisenda Pública i contra qualsevol Administració."
+    },
+    {
+      "start": 8089.5,
+      "end": 8092.9,
+      "speaker": "c13/SPEAKER_05",
+      "text": "El Ple de l'Ajuntament de Riba-roja acorda donar trasllat d'aquesta moció"
+    },
+    {
+      "start": 8092.9,
+      "end": 8096.3,
+      "speaker": "c13/SPEAKER_05",
+      "text": "i dels presents acords al Consell de la Generalitat Valenciana, els grups parlamentaris"
+    },
+    {
+      "start": 8096.3,
+      "end": 8099.7,
+      "speaker": "c13/SPEAKER_05",
+      "text": "de les Corts Valencianes, el Govern d'Espanya i les entitats i organismes implicats"
+    },
+    {
+      "start": 8099.7,
+      "end": 8103.4,
+      "speaker": "c13/SPEAKER_05",
+      "text": "en la prevenció i lluita contra la corrupció. Gràcies."
+    },
+    {
+      "start": 8103.4,
+      "end": 8104.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Gràcies."
+    },
+    {
+      "start": 8104.5,
+      "end": 8105.6,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Eh, torn de paraula."
+    },
+    {
+      "start": 8105.6,
+      "end": 8107,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Eh, Partit Socialista."
+    },
+    {
+      "start": 8107,
+      "end": 8109,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Sí."
+    },
+    {
+      "start": 8111.2,
+      "end": 8113.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Bueno, buenas tardes de nuevo."
+    },
+    {
+      "start": 8113.1,
+      "end": 8116.7,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Como portavoz del Partido Socialista, agradecer a los compañeros"
+    },
+    {
+      "start": 8116.7,
+      "end": 8120.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "de Compromís y Esquerra Unida por presentar esta moción."
+    },
+    {
+      "start": 8120.2,
+      "end": 8124.3,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Nos encontrarán siempre en este lado, en el de la decencia, la transparencia y el de la lucha implacable"
+    },
+    {
+      "start": 8124.3,
+      "end": 8125.9,
+      "speaker": "c13/SPEAKER_02",
+      "text": "contra la corrupción."
+    },
+    {
+      "start": 8125.9,
+      "end": 8130.3,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Para que no quepa ninguna duda, nuestro voto va a ser favorable"
+    },
+    {
+      "start": 8130.3,
+      "end": 8133.9,
+      "speaker": "c13/SPEAKER_02",
+      "text": "a todos y cada uno de los puntos que habéis que habéis presentado."
+    },
+    {
+      "start": 8133.9,
+      "end": 8137.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Sí que decir que nos hubiera gustado que nos hubierais invitado a participar"
+    },
+    {
+      "start": 8137.8,
+      "end": 8141.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "en esta moción. Pensaba que en la comisión informativa nos ibais a dar pie, pero ya en la intervención"
+    },
+    {
+      "start": 8141.6,
+      "end": 8145.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "dijisteis que aquel partido que quisiera que se que se adhiriera"
+    },
+    {
+      "start": 8145.5,
+      "end": 8148.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "en el pleno, con lo cual no no os comentamos nada."
+    },
+    {
+      "start": 8148.6,
+      "end": 8152.4,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Pero bueno, sí que nos hubiera gustado participar porque entre nuestra ADN y nuestra filosofía"
+    },
+    {
+      "start": 8152.4,
+      "end": 8156.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "no sólo de gobierno, sino de partido, está precisamente este."
+    },
+    {
+      "start": 8156.1,
+      "end": 8159.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Las herramientas que aquí se reivindican y mejoran la lucha contra la corrupción,"
+    },
+    {
+      "start": 8159.8,
+      "end": 8163.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "como la Agència Valenciana Antifraude o las políticas de transparencia del Botànic, las impulsamos"
+    },
+    {
+      "start": 8163.6,
+      "end": 8167.4,
+      "speaker": "c13/SPEAKER_02",
+      "text": "nosotros desde el gobierno. Y cuando digo nosotros, hablo del tripartito,"
+    },
+    {
+      "start": 8167.4,
+      "end": 8171.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "del tripartito, o sea, no hablamos de Izquierda Unida, hablamos"
+    },
+    {
+      "start": 8171.2,
+      "end": 8175,
+      "speaker": "c13/SPEAKER_02",
+      "text": "de Compromís y quiero recalcar que hablamos de PSOE. Fuimos promotores"
+    },
+    {
+      "start": 8175,
+      "end": 8178.7,
+      "speaker": "c13/SPEAKER_02",
+      "text": "de esta de esta oficina, un legado de decencia, de transparencia"
+    },
+    {
+      "start": 8178.7,
+      "end": 8182.4,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y de firmeza frente a la corrupción que asoló esta Comunidad Valenciana,"
+    },
+    {
+      "start": 8182.4,
+      "end": 8186.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "que llevaba el sello del Partido Popular y que tanto nos avergonzó y que éramos conocidos"
+    },
+    {
+      "start": 8186.1,
+      "end": 8187.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "a nivel de España."
+    },
+    {
+      "start": 8187.6,
+      "end": 8191.2,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Creemos firmemente en estos principios, somos inflexibles"
+    },
+    {
+      "start": 8191.2,
+      "end": 8194.8,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y para que no quepa duda"
+    },
+    {
+      "start": 8194.8,
+      "end": 8197.7,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Está intervenint i n'hi ha un soroll per acà de..."
+    },
+    {
+      "start": 8197.7,
+      "end": 8201.1,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Yo sé que us molesta lo que està dient, que us sigueu, que, en fi,"
+    },
+    {
+      "start": 8201.1,
+      "end": 8204.5,
+      "speaker": "c13/SPEAKER_00",
+      "text": "ironiseu, però teniu que aguantar i comportar-se."
+    },
+    {
+      "start": 8204.5,
+      "end": 8207.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Perquè cada debatt i ara parlareu vosaltres, parlarem tots i n'hi haurà"
+    },
+    {
+      "start": 8207.9,
+      "end": 8211.3,
+      "speaker": "c13/SPEAKER_00",
+      "text": "una rèplica. Per tant, eh, silenci, per favor, i a veure"
+    },
+    {
+      "start": 8211.3,
+      "end": 8212.7,
+      "speaker": "c13/SPEAKER_00",
+      "text": "si aguantem el tirón."
+    },
+    {
+      "start": 8212.7,
+      "end": 8216.3,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Creemos firmemente en estos principios, somos totalmente inflexibles"
+    },
+    {
+      "start": 8216.3,
+      "end": 8219.9,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y para que no quepa duda a nadie en este pleno, cualquier caso de corrupción"
+    },
+    {
+      "start": 8219.9,
+      "end": 8223.4,
+      "speaker": "c13/SPEAKER_02",
+      "text": "venga de donde venga, nos produce la misma repugnancia."
+    },
+    {
+      "start": 8223.4,
+      "end": 8225.4,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Venga de donde venga."
+    },
+    {
+      "start": 8225.4,
+      "end": 8229,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Y por eso mismo, ante las informaciones del caso Ábalos, tan conocido,"
+    },
+    {
+      "start": 8229,
+      "end": 8232.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "con esa ironía con la que ha tratado antes"
+    },
+    {
+      "start": 8232.5,
+      "end": 8236,
+      "speaker": "c13/SPEAKER_02",
+      "text": "nuestro compañero de Vox, este partido ha actuado como la sociedad"
+    },
+    {
+      "start": 8236,
+      "end": 8239.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "pide que se haga, con contundencia y con rapidez, sin mirar"
+    },
+    {
+      "start": 8239.5,
+      "end": 8243,
+      "speaker": "c13/SPEAKER_02",
+      "text": "a otro sitio, exigiendo responsabilidades políticas de forma inmediata"
+    },
+    {
+      "start": 8243,
+      "end": 8246.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y colaborando con la justicia. Y eso es lo que significa la tolerancia"
+    },
+    {
+      "start": 8246.5,
+      "end": 8249.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "cero, actuar y no proteger."
+    },
+    {
+      "start": 8249.6,
+      "end": 8253.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Dicho esto, la moción acierta de pleno al señalar el peligro real"
+    },
+    {
+      "start": 8253.1,
+      "end": 8256.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y presente para los valencianos el intento del actual Consell del PP"
+    },
+    {
+      "start": 8256.6,
+      "end": 8260.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y Vox de facilitar la corrupción, porque mira, si tanto"
+    },
+    {
+      "start": 8260.1,
+      "end": 8263.6,
+      "speaker": "c13/SPEAKER_02",
+      "text": "quieren algunos luchar contra la corrupción, como se llena la boca"
+    },
+    {
+      "start": 8263.6,
+      "end": 8267.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "y las portadas, ¿por qué el actual gobierno autonómico"
+    },
+    {
+      "start": 8267.1,
+      "end": 8270.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "ha desmantelado la Agència Valenciana Antifrau, quitándole"
+    },
+    {
+      "start": 8270.5,
+      "end": 8274,
+      "speaker": "c13/SPEAKER_02",
+      "text": "todo el poder real que tenía para luchar contra ella?"
+    },
+    {
+      "start": 8274,
+      "end": 8277.5,
+      "speaker": "c13/SPEAKER_02",
+      "text": "Esto creo que es algo que debemos de plantearnos. Por nuestra parte,"
+    },
+    {
+      "start": 8277.5,
+      "end": 8281.1,
+      "speaker": "c13/SPEAKER_02",
+      "text": "firmeza, seriedad y transparencia. Gracias."
+    },
+    {
+      "start": 8281.1,
+      "end": 8283.9,
+      "speaker": "c13/SPEAKER_00",
+      "text": "Gràcies, eh. Paraules per al PP. Alberto."
+    },
+    {
+      "start": 8283.9,
+      "end": 8286.2,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Nosotros teníamos claro el voto de esta moción,"
+    },
+    {
+      "start": 8286.2,
+      "end": 8288.5,
+      "speaker": "c13/SPEAKER_01",
+      "text": "pero ahora al sentir a Teresa, aún nos queda más claro"
+    },
+    {
+      "start": 8288.5,
+      "end": 8289.2,
+      "speaker": "c13/SPEAKER_01",
+      "text": "este voto."
+    },
+    {
+      "start": 8289.2,
+      "end": 8291.5,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Esta moción tiene un carácter partidista total"
+    },
+    {
+      "start": 8291.5,
+      "end": 8293.7,
+      "speaker": "c13/SPEAKER_01",
+      "text": "y no institucional porque nombrar soles"
+    },
+    {
+      "start": 8293.7,
+      "end": 8296,
+      "speaker": "c13/SPEAKER_01",
+      "text": "es casos en los que están inmersos o han estado"
+    },
+    {
+      "start": 8296,
+      "end": 8298.2,
+      "speaker": "c13/SPEAKER_01",
+      "text": "inmersos compañeros del PP me parece"
+    },
+    {
+      "start": 8298.2,
+      "end": 8300.5,
+      "speaker": "c13/SPEAKER_01",
+      "text": "de una falta de moral y ética total."
+    },
+    {
+      "start": 8300.5,
+      "end": 8302.8,
+      "speaker": "c13/SPEAKER_01",
+      "text": "Nombrar a la Agència Valenciana Antifrau,"
+    },
+    {
+      "start": 8302.8,
+      "end": 8305,
+      "speaker": "c13/SPEAKER_01",
+      "text": "que es un consell consultiu de la antifrau"
+    },
+    {
+      "start": 8305,
+      "end": 8307.3,
+      "speaker": "c13/SPEAKER_01",
+      "text": "en el que yo he estado inmerso en un expediente"
+    },
+    {
+      "start": 8307.3,
+      "end": 8309.6,
+      "speaker": "c13/SPEAKER_01",
+      "text": "y se le informó al Ayuntamiento de Riba-roja del PSOE"
+    },
+    {
+      "start": 8309.6,
+      "end": 8311.9,
+      "speaker": "c13/SPEAKER_01",
+      "text": "y al Ayuntamiento de Valencia del PP,"
+    },
+    {
+      "start": 8311.9,
+      "end": 8314.1,
+      "speaker": "c13/SPEAKER_01",
+      "text": "y tanto el Ayuntamiento de Valencia del PP como el Ayuntamiento de Riba-roja"
+    },
+    {
+      "start": 8314.1,
+      "end": 8316.4,
+      "speaker": "c13/SPEAKER_01",
+      "text": "del PSOE, los técnicos donaron que no"
+    },
+    {
+      "start": 8316.4,
+      "end": 8317,
+      "speaker": "c13/SPEAKER_01",
+      "text": "hacía"
+    },
+    {
+      "start": 8400,
+      "end": 8406.7,
+      "speaker": "c14/SPEAKER_01",
+      "text": "falta, res de lo que havia dir la Agència Valenciana Antifrau, que li lleven poder a Chen, que això se va a convertir en un xiringuito de Chen de Compromís,"
+    },
+    {
+      "start": 8406.7,
+      "end": 8413.9,
+      "speaker": "c14/SPEAKER_01",
+      "text": "en un xiringuito total en el que se jutjava i se dia lo que valia i si sent part d'un expedient i sol·licitant qui feia part d'eix expedient, negarse-li perquè"
+    },
+    {
+      "start": 8413.9,
+      "end": 8424.3,
+      "speaker": "c14/SPEAKER_01",
+      "text": "la protecció de dades és protecció de dades en un expedient en el que jo estic immers. És com si la justícia espanyola et negara et negara saber qui t'ha denunciat en un cas judicial."
+    },
+    {
+      "start": 8424.3,
+      "end": 8426.6,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Per què? Per què?"
+    },
+    {
+      "start": 8426.6,
+      "end": 8439.8,
+      "speaker": "c14/SPEAKER_01",
+      "text": "La moció se presenta en defensa de la integritat institucional. Vostès sois Compromís son part del gobierno de España. La integritat institucional vostès la tenen pal gobierno autonòmic abans del VOX i del PP, ara del PP, però pareix ser que eixa integritat institucional no la tenen en el gobierno del PSOE."
+    },
+    {
+      "start": 8439.8,
+      "end": 8449.3,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Els secretaris d'organització del PSOE han sigut jutjats o estan siguent jutjats, un en la presó, l'últim. El Comité Federal del PSOE anava a ficar en el comité a una persona que moments abans optava i ell mateix tirar en enrere."
+    },
+    {
+      "start": 8449.3,
+      "end": 8458.7,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Defenen lo indefensible abans, després diuen que el 100% en contra, en defensa de la dona, en defensa de la integritat, de la transparència. A què fem cas? A lo que diuen abans o a lo que diuen després?"
+    },
+    {
+      "start": 8458.7,
+      "end": 8465.5,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Si són membres del govern, tant en l'actualitat, els dos partits actuen. Vostès volen en esta moció una duplicació de la burocràcia i de les estructures."
+    },
+    {
+      "start": 8465.5,
+      "end": 8473.5,
+      "speaker": "c14/SPEAKER_01",
+      "text": "N'hi ha Fiscalia Anticorrupció, n'hi ha Tribunal de Comptes, n'hi ha Oficina Antifrau estatal i autonòmica. Pa què generar més gasto públic? De què val?"
+    },
+    {
+      "start": 8473.5,
+      "end": 8483.1,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Lo que n'hi ha que fer és actuar i deixar actuar a la justícia com a un òrgan totalment independent dels poders dels poders de l'Estat."
+    },
+    {
+      "start": 8483.1,
+      "end": 8495.3,
+      "speaker": "c14/SPEAKER_01",
+      "text": "Però vostès fiquen la mà en la Fiscalia, fiquen la mà en els jutjats. Volen controlar els jutges i si no els controlen es menyspreen públicament totes les entitats i totes les persones que manen en el Govern d'Espanya."
+    },
+    {
+      "start": 8495.3,
+      "end": 8505.7,
+      "speaker": "c14/SPEAKER_01",
+      "text": "L'exemple que donem a Europa i al món és irrisori, ridícul. Fem el ridícul i vostès són part d'eixe govern. Continuaré després, gràcies."
+    },
+    {
+      "start": 8505.7,
+      "end": 8554,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Vale. Señor José Manuel, es palabras Vox."
+    },
+    {
+      "start": 8554,
+      "end": 8558.4,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Muchas gracias. La verdad es que tienen valor para presentar ustedes"
+    },
+    {
+      "start": 8558.4,
+      "end": 8565.7,
+      "speaker": "c14/SPEAKER_02",
+      "text": "una moción sobre este tema y encima algo muy grave, faltando el respeto a los valencianos"
+    },
+    {
+      "start": 8565.7,
+      "end": 8573.8,
+      "speaker": "c14/SPEAKER_02",
+      "text": "y valencianas diciendo no sé qué país ficticio. Señores, que se llama Comunitat Valenciana, que es lo que está en el Estatuto, pero bueno,"
+    },
+    {
+      "start": 8573.8,
+      "end": 8581.7,
+      "speaker": "c14/SPEAKER_02",
+      "text": "lo seguiremos repitiendo pleno tras pleno. Ustedes están dando el apoyo a un gobierno hoy con una corrupción"
+    },
+    {
+      "start": 8581.7,
+      "end": 8590.5,
+      "speaker": "c14/SPEAKER_02",
+      "text": "que roza ya lo inimaginable. Afortunadamente afortunadamente nuestra compañera ha hablado del caso Ábalos,"
+    },
+    {
+      "start": 8590.5,
+      "end": 8599.7,
+      "speaker": "c14/SPEAKER_02",
+      "text": "afortunadamente porque como muy bien ha dicho Alberto, no han hecho ninguna mención a los casos en los que"
+    },
+    {
+      "start": 8599.7,
+      "end": 8608.6,
+      "speaker": "c14/SPEAKER_02",
+      "text": "ustedes están dando soporte a través del Gobierno de la Nación apoyando a Pedro Sánchez. Pero le voy a recordar algunos otros además del que ha comentado Teresa:"
+    },
+    {
+      "start": 8608.6,
+      "end": 8617.4,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Santos Cerdán, este señor sí que es secretario de organización y ahora mismo está imputado y en prisión preventiva;"
+    },
+    {
+      "start": 8617.4,
+      "end": 8626.7,
+      "speaker": "c14/SPEAKER_02",
+      "text": "el caso de Begoña Gómez, que está siendo investigada por supuestos delitos de tráficos de influencias, la mujer del presidente del Gobierno, y ustedes le siguen dando soporte;"
+    },
+    {
+      "start": 8626.7,
+      "end": 8635.4,
+      "speaker": "c14/SPEAKER_02",
+      "text": "hay otro caso que como comente antes pues llega a ser hasta cómico, que es el caso de David Sánchez Pérez-Castejón, el hermano del presidente del Gobierno, que en su declaración"
+    },
+    {
+      "start": 8635.4,
+      "end": 8644.5,
+      "speaker": "c14/SPEAKER_02",
+      "text": "no sabía ni dónde estaba trabajando ni dónde estaba la dirección, y ahí seguía; y no solamente eso, sino que para quien lo puso estuviera aforado le obligó a dimitir"
+    },
+    {
+      "start": 8644.5,
+      "end": 8652.8,
+      "speaker": "c14/SPEAKER_02",
+      "text": "al resto del número a los anteriores en el número de la lista, y eso no sé si es corrupción, pero lo que es es una falta de respeto a las instituciones"
+    },
+    {
+      "start": 8652.8,
+      "end": 8660.6,
+      "speaker": "c14/SPEAKER_02",
+      "text": "absoluta; Tito Berni y su fotón, Isofotón, Faffe, los ERE de Andalucía..."
+    },
+    {
+      "start": 8660.6,
+      "end": 8669.4,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Vamos, que me vengan ahora mismo a sacar una moción sobre la corrupción, la verdad es que son cuanto menos muy valientes,"
+    },
+    {
+      "start": 8669.4,
+      "end": 8677.6,
+      "speaker": "c14/SPEAKER_02",
+      "text": "cuando la mayoría de ciudadanía en los medios de comunicación solo se habla de esto hoy por hoy, porque es que en el resto de Europa somos"
+    },
+    {
+      "start": 8677.6,
+      "end": 8681.9,
+      "speaker": "c14/SPEAKER_02",
+      "text": "un auténtico drama. Por favor, tengan respeto a las instituciones,"
+    },
+    {
+      "start": 8681.9,
+      "end": 8690.4,
+      "speaker": "c14/SPEAKER_02",
+      "text": "valoren lo que es de verdad una separación de poderes que hasta los jueces han tenido que ir a la huelga, y creo que nos irá mucho mejor a todos. Muchas gracias."
+    },
+    {
+      "start": 8690.4,
+      "end": 8715.6,
+      "speaker": "c14/SPEAKER_03",
+      "text": "És meues paraules... Es que ha vingut a podi. Gràcies."
+    },
+    {
+      "start": 8715.6,
+      "end": 8724.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Jo en primer lloc volia compartir que esta proposta també està presentada per Esquerra Unida / Izquierda Unida, que també està en el Govern d'Espanya."
+    },
+    {
+      "start": 8724.9,
+      "end": 8733.6,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Ho dic perquè com no s'ha anomenat, pues ja que no la nomenen jo me la nomene jo."
+    },
+    {
+      "start": 8733.6,
+      "end": 8740.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "I bueno, jo en la meua intervenció sí dir que la corrupció és una forma de violència institucional clara,"
+    },
+    {
+      "start": 8740.5,
+      "end": 8750.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "és una forma de violència cap a la classe treballadora i és una ofensa a tota la ciutadania, i en això hem de ser clars. Parlant del cas Gürtel, el cas Taula, el cas ERE d'Andalusia, Kitchen, Púnica, Barcenas, Camps, Olivas i allà moltsíssims casos de corrupció,"
+    },
+    {
+      "start": 8750.5,
+      "end": 8760.2,
+      "speaker": "c14/SPEAKER_03",
+      "text": "i jo crec que lo que hem de tindre clar és que la corrupció vinga d'on vinga hem de denunciar-la públicament i hem d'estar tots en eixa línia,"
+    },
+    {
+      "start": 8760.2,
+      "end": 8769.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "en denunciar-la públicament, però també de donar ferramentes que són les que la pràctica política del govern autonòmic ha llevat, i per tant això també hem de denunciar-ho."
+    },
+    {
+      "start": 8769.3,
+      "end": 8779.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "No és que el Partit Socialista no haja fet corrupció i no la vulguem denunciar, la denunciem per supòsit, al igual que la del Partit Popular. A més vull dir una cosa, jo represente en este Ajuntament a Esquerra Unida / Izquierda Unida que està en el Govern,"
+    },
+    {
+      "start": 8779.7,
+      "end": 8790.2,
+      "speaker": "c14/SPEAKER_03",
+      "text": "i va ser el partit que va posar la querella a Barcenas i són els que varen estar presents en el cas Taula. El Partit Popular, la dreta, en este cas va ser l'organització política denunciada,"
+    },
+    {
+      "start": 8790.2,
+      "end": 8800.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "perquè és important saber que no tots els espais polítics són iguals i que hi ha espais polítics, encara que siguen xicotets, que estan en política amb moltíssima decència,"
+    },
+    {
+      "start": 8800.1,
+      "end": 8808.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "i a més també estan en el Govern d'Espanya amb moltíssima decència, perquè són els que varen posar, en este cas a la dreta,"
+    },
+    {
+      "start": 8808.8,
+      "end": 8818.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "a eixa organització política denunciada. Pense que és superimportant en política ser honestos i pense que és molt important portar esta moció hui perquè al final hem de denunciar públicament la corrupció,"
+    },
+    {
+      "start": 8818.5,
+      "end": 8828.1,
+      "speaker": "c14/SPEAKER_03",
+      "text": "perquè al final tot lo que passa, eixa estructura moltes voltes bipartidista que perpetua la corrupció, lo que fa i genera en la gent és desafecció política."
+    },
+    {
+      "start": 8828.1,
+      "end": 8838.4,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Que crec sincerament que és un problema que la gent deixe de creure en la política o pense que la política servisca per a fer corrupció o per a fer una mala praxi política, perquè jo crec que la política servix per a molt més. Aleshores crec que també és un treball nostre el poder fomentar"
+    },
+    {
+      "start": 8838.4,
+      "end": 8848.3,
+      "speaker": "c14/SPEAKER_03",
+      "text": "i dir que no tots els espais polítics són iguals i que la política pot servir per a millorar la vida de la gent i, sobretot, per a tornar eixa eixa meua proximitat entre la gent i la i la política, perquè en estos casos, tant en el PP com en el PSOE, lo que veiem és que la política i la ciutadania es distància."
+    },
+    {
+      "start": 8848.3,
+      "end": 8857.9,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Per tant, hui posar esta moció en Riba-roja crec que és essencialment important, però posar damunt de la taula un problema que hui ha sigut el Partit Socialista, que està parlant molt del Partit Socialista, però el Partit Popular a nivell autonòmic, en el País Valencià, varen ser notícia a nivell europeu, vull dir, és lamentable..."
+    },
+    {
+      "start": 8857.9,
+      "end": 8859.1,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Mundial."
+    },
+    {
+      "start": 8859.1,
+      "end": 8860.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "A nivell mundial, sí."
+    },
+    {
+      "start": 8860.5,
+      "end": 8861.3,
+      "speaker": "c14/SPEAKER_02",
+      "text": "A nivell mundial."
+    },
+    {
+      "start": 8861.3,
+      "end": 8863.8,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Sí, va ser el PP va ser molt potent."
+    },
+    {
+      "start": 8863.8,
+      "end": 8866.8,
+      "speaker": "c14/SPEAKER_05",
+      "text": "Yo creo que José Manuel fue respetuoso con Vicedo..."
+    },
+    {
+      "start": 8866.8,
+      "end": 8867.7,
+      "speaker": "c14/SPEAKER_03",
+      "text": "Sí, però per què..."
+    },
+    {
+      "start": 8867.7,
+      "end": 8908.8,
+      "speaker": "c14/SPEAKER_05",
+      "text": "Bueno, pues no no me me agraden les coses que te diu... Pues quan a mi no m'agrada, oit, jo la tinc ahí, no? No pareix. Sí, però quan jo ironitzo... Sí, però vostè tampoc ve te'n... i quan jo li responc, mirem de qui ve este dir... Però vostès s'ironitzen... Està parlant José Manuel, doncs que faça, no? Se'n va anant... i així tots els bancals són respectuosos. Quan parla el Vicedo així m'agrada, ni ningú gesticula ni... No ofèn. No ofèn. Val? Val, doncs que demane respecte..."
+    },
+    {
+      "start": 8908.8,
+      "end": 8932.5,
+      "speaker": "c14/SPEAKER_03",
+      "text": "I jo ja per a acabar, simplement, esta moció insta tant al Govern autonòmic com al Govern estatal, sí, és així, és aixina, i de fet lo que se planteja són mesures per a evitar estes pràctiques polítiques, aleshores lo que hem de fer és estar tots d'acord perquè jo crec que suposadament tots tenim el mateix objectiu. Aleshores jo crec que està clara esta esta moció. I ja està."
+    },
+    {
+      "start": 8932.5,
+      "end": 8981,
+      "speaker": "c14/SPEAKER_02",
+      "text": "Gràcies, José Manuel. Anem a seguir i per favor quan un parla els altres callen, escolten i prenen nota. Compromís, Rafa."
+    },
+    {
+      "start": 8981,
+      "end": 8999,
+      "speaker": "c14/SPEAKER_04",
+      "text": "La majoria política i social que va impulsar el canvi polític en l'Estat el va fer per a tancar una etapa marcada per la corrupció i les retallades, i obrir una nova basada en els drets, la justícia social i el diàleg democràtic. Eixe rumb va ser refrendat de nou en les urnes al juliol del 2023."
+    },
+    {
+      "start": 9000,
+      "end": 9010.3,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Té una majoria progressista que va a atorgar un mandat clar: frenar a la dreta i a l'ultradreta i a aprofundir en els avanços socials, feministes i ecològics."
+    },
+    {
+      "start": 9010.3,
+      "end": 9017.5,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Huí, davant els fets coneguts, que no han de tindre cabuda en cap projecte progressista, és imprescindible actuar amb fermesa."
+    },
+    {
+      "start": 9017.5,
+      "end": 9027.2,
+      "speaker": "c15/SPEAKER_01",
+      "text": "La corrupció no pot tornar a embrutar les institucions ni generar més desafecció entre els qui van confiar en este camí de transformació."
+    },
+    {
+      "start": 9027.2,
+      "end": 9037.8,
+      "speaker": "c15/SPEAKER_01",
+      "text": "La proposta de Compromís sobre un pacte d'Estat contra la corrupció és l'assumpció de responsabilitats polítiques per el cas de corrupció vinculat a Ábalos i Santos Cerdán."
+    },
+    {
+      "start": 9037.8,
+      "end": 9048.7,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Fer un ple monogràfic sobre la corrupció amb la compareixença del president del Govern per a depurar responsabilitats polítiques i proposar mesures per a la no repetició."
+    },
+    {
+      "start": 9048.7,
+      "end": 9058.7,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Una comissió d'investigació sobre el cas Ábalos-Santos Cerdán on el grup parlamentari socialista no disposa de majoria en la Taula per a depurar responsabilitats polítiques."
+    },
+    {
+      "start": 9058.7,
+      "end": 9070.9,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Renovació de la Llei de transparència deu/dos mil tretze que va quedar obsoleta doncs del seu naixement i que a més ha sigut millorada per la normativa de diferents comunitats autònomes, entre les quals consta la nostra,"
+    },
+    {
+      "start": 9070.9,
+      "end": 9078,
+      "speaker": "c15/SPEAKER_01",
+      "text": "en el Govern del Botànic per supost. Projecte de llei de transparència i integritat de les activitats dels grups d'interés, llei de lobbys,"
+    },
+    {
+      "start": 9078,
+      "end": 9089.2,
+      "speaker": "c15/SPEAKER_01",
+      "text": "per a la regulació dels grups d'interés i els incompliments i infraccions per part dels grups parlamentaris. Impulsar una reforma constitucional que incloga el dret fonamental a la transparència."
+    },
+    {
+      "start": 9089.2,
+      "end": 9104.2,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Creació d'un ministeri de competències en matèria de transparència, bon govern i integritat pública que actue al més alt nivell coordinant la manera de manera transversal l'acció de govern en estes matèries."
+    },
+    {
+      "start": 9104.2,
+      "end": 9114.6,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Tramitació urgent de la proposició de llei de creació de l'Oficina Independent contra la Corrupció en el marc de les recomanacions del GRECO del Consell d'Europa."
+    },
+    {
+      "start": 9114.6,
+      "end": 9124.6,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Prohibició de contractació pública a persones físiques i jurídiques, empreses vinculades i UTE en les quals participe alguna societat condemnada per delictes de corrupció."
+    },
+    {
+      "start": 9124.6,
+      "end": 9133.4,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Tipificar el delicte d'enriquiment il·lícit injustificat de funcionaris públics mitjançant la reforma de l'article quatre-cents trenta-huit bis del Codi Penal."
+    },
+    {
+      "start": 9133.4,
+      "end": 9139.7,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Prohibició legal de la possibilitat de concedir indults a condemnats per delictes de corrupció."
+    },
+    {
+      "start": 9139.7,
+      "end": 9153.3,
+      "speaker": "c15/SPEAKER_01",
+      "text": "Reforma de la Llei orgànica sis/dos mil dos, del vint-i-sis de juny, reforç de la Fiscalia Anticorrupció i la modificació urgent del punt de la llei cinquanta-tres/mil nou-cents huitanta-quatre."
+    },
+    {
+      "start": 9153.3,
+      "end": 9168.1,
+      "speaker": "c15/SPEAKER_02",
+      "text": "T'he de dir que si haguérem fet eixit de tot fent un resum quedaria igual de bé i no... i no gastàrem de... del temps. Més paraules, Teresa."
+    },
+    {
+      "start": 9168.1,
+      "end": 9174.5,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Bueno, yo creo que es un acto de democracia el hablar cuando existe corrupción"
+    },
+    {
+      "start": 9174.5,
+      "end": 9184.2,
+      "speaker": "c15/SPEAKER_03",
+      "text": "y hablarlo con seriedad porque, tristemente, manzanas podridas hay en todos los partidos y quien esté libre de pecado que tire la primera piedra."
+    },
+    {
+      "start": 9184.2,
+      "end": 9190.5,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Pues si hablamos de Vox hablaríamos de caso Bañas, Nogueras, Moyano, Fabián."
+    },
+    {
+      "start": 9190.5,
+      "end": 9197.8,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Si hablamos del Partido Popular son más de trescientos ochenta casos de corrupción que han tenido."
+    },
+    {
+      "start": 9197.8,
+      "end": 9208.5,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Si hablo de Bárcenas, que era vuestro tesorero, y un M.Rajoy le decía \"sé fuerte\". Ahora dos secretarios de organización de del Partido Socialista"
+    },
+    {
+      "start": 9208.5,
+      "end": 9217.4,
+      "speaker": "c15/SPEAKER_03",
+      "text": "pues han tenido una una actuación indecente, inmoral e impropia que mancha toda la gestión de muchos socialistas,"
+    },
+    {
+      "start": 9217.4,
+      "end": 9226.7,
+      "speaker": "c15/SPEAKER_03",
+      "text": "no solo los políticos que gobiernan, sino de toda aquella gente que deposita su voto y su confianza. Pero creo que debemos de ser respetuosos, responsables y no frivolizar"
+    },
+    {
+      "start": 9226.7,
+      "end": 9234.3,
+      "speaker": "c15/SPEAKER_03",
+      "text": "porque, desgraciadamente, la mancha está en todos los partidos políticos. Lo que sí que habría que valorar es ¿cómo actúa un partido político frente a esto?"
+    },
+    {
+      "start": 9234.3,
+      "end": 9241.9,
+      "speaker": "c15/SPEAKER_03",
+      "text": "¿Se tapa? ¿Se esconde? Yo creo que el Partido Socialista, en este caso, ha destituido a los dos secretarios de organización,"
+    },
+    {
+      "start": 9241.9,
+      "end": 9247.9,
+      "speaker": "c15/SPEAKER_03",
+      "text": "ha puesto a disposición de la justicia toda la documentación que había."
+    },
+    {
+      "start": 9247.9,
+      "end": 9255.4,
+      "speaker": "c15/SPEAKER_03",
+      "text": "En otros casos no ha sido así, han habido ordenadores que se han destruido. Cada cual que actúe como considere. Creo que el Partido Socialista en ese sentido"
+    },
+    {
+      "start": 9255.4,
+      "end": 9265.1,
+      "speaker": "c15/SPEAKER_03",
+      "text": "ha sido correcto. Desgraciadamente es muy triste, sobre todo para el político de a pie como podemos ser nosotros, ¿no? El que estás con los vecinos, el que defiendes una una ideología, el que quieres lo mejor para tu pueblo"
+    },
+    {
+      "start": 9265.1,
+      "end": 9273.7,
+      "speaker": "c15/SPEAKER_03",
+      "text": "y, desgraciadamente, cuando salen estos casos pues se toca decir ¡qué pena, qué triste que lleguen a ensuciar! Pero sí que me gustaría que no hiciéramos demagogia"
+    },
+    {
+      "start": 9273.7,
+      "end": 9282.7,
+      "speaker": "c15/SPEAKER_03",
+      "text": "porque porque, vamos, estos casos tristemente pasan en todos los lados y yo personalmente y nuestro y nuestro grupo municipal nos sentimos orgullosos de de cómo se ha reaccionado por parte de nuestro partido y de"
+    },
+    {
+      "start": 9282.7,
+      "end": 9292,
+      "speaker": "c15/SPEAKER_03",
+      "text": "hay una manzana podrida, fuera. Fuera y que la y que la ley haga lo que tenga que hacer y que lo ponga donde lo tenga que poner."
+    },
+    {
+      "start": 9292,
+      "end": 9299.7,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Pero querer jugar a otras cosas creo que no que no toca. Nuestro grupo municipal estará siempre"
+    },
+    {
+      "start": 9299.7,
+      "end": 9311.9,
+      "speaker": "c15/SPEAKER_03",
+      "text": "a favor de la transparencia, de la legalidad y de y de poner en su sitio a toda esa gente que esté malversando y utilizando la política para el que no debe ser. Pero no por eso tenemos que desanimarnos"
+    },
+    {
+      "start": 9311.9,
+      "end": 9321.3,
+      "speaker": "c15/SPEAKER_03",
+      "text": "ni nos vamos a agachar ni nos vamos a a mirar la cabeza para para abajo porque estamos aquí para hacer un bien representando unas siglas y, desgraciadamente, cuando haya alguien que no esté al nivel lo que hay que hacer es sacarlo."
+    },
+    {
+      "start": 9321.3,
+      "end": 9330.1,
+      "speaker": "c15/SPEAKER_03",
+      "text": "Sacarlo y decirlo, no esconderlo. Creo que en eso nuestra actitud creo que ha sido la más correcta. Y por finalizar,"
+    },
+    {
+      "start": 9330.1,
+      "end": 9337.8,
+      "speaker": "c15/SPEAKER_03",
+      "text": "sí que me gustaría... vamos a votar a favor de todas formas a esa moción, pero sí que me gustaría por parte de los compañeros que han traído la moción que, al igual que nos rasgamos las vestiduras para hablar de este tipo,"
+    },
+    {
+      "start": 9337.8,
+      "end": 9348.6,
+      "speaker": "c15/SPEAKER_03",
+      "text": "también condenemos los actos incívicos, vandálicos y antidemocráticos que han sufrido nuestras sedes en muchos municipios de de este país y concretamente... Nosotros en Riba-roja afortunadamente no lo hemos tenido, pero en Valencia sí."
+    },
+    {
+      "start": 9348.6,
+      "end": 9356.1,
+      "speaker": "c15/SPEAKER_03",
+      "text": "O sea, no es democracia lo que se lo que se lo que se ha visto. Creo que que es una vergüenza que algunos partidos o algunas ideologías utilicen esto para para para ensuciar"
+    },
+    {
+      "start": 9356.1,
+      "end": 9362.3,
+      "speaker": "c15/SPEAKER_03",
+      "text": "a los que nos dedicamos a la política y creo que ahí también debemos estar todos en la misma línea. Nada más."
+    },
+    {
+      "start": 9362.3,
+      "end": 9366.5,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Més paraules. Partit Popular, Alberto."
+    },
+    {
+      "start": 9366.5,
+      "end": 9377.2,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Integridad institucional es: cuando el tesorero del Partido Popular se judicializó, pedir la dimisión de Mariano Rajoy, presidente del Gobierno. Ahora no cabe, parece ser, pedir la dimisión del presidente del Gobierno."
+    },
+    {
+      "start": 9377.2,
+      "end": 9386.3,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Integridad institucional, con la venia José Manuel, es toda la violencia que se presente, tanto la violencia el abuso de menores como el abuso que se presente por todas las instituciones, actuar."
+    },
+    {
+      "start": 9386.3,
+      "end": 9398.2,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Integridad institucional es: si formas parte de un gobierno que ni hay muchos casos de corruptela, apartarte de dichos casos, apartarte de dicho equipo de gobierno y no respaldarlo."
+    },
+    {
+      "start": 9398.2,
+      "end": 9408,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Ustedes hablan en la moción, con la venia José Manuel, también están en contra del PSOE pero no lo nombran para nada, para nada. En toda la moción no es nombrar al PSOE para nada."
+    },
+    {
+      "start": 9408,
+      "end": 9417,
+      "speaker": "c15/SPEAKER_04",
+      "text": "En las declaraciones instan al Consell, al Botànic, en la última intervención de Compromís, soles se nombra al Botànic, el Consell actual, el Partit Popular de València, pero no nombran res del Partit Socialista a nivel nacional y del Gobierno de España."
+    },
+    {
+      "start": 9417,
+      "end": 9427.6,
+      "speaker": "c15/SPEAKER_04",
+      "text": "A nivel mundial se habla de la Comunitat Valenciana, por favor. A nivel mundial del Gobierno de España sí que se habla y sale en todos los diarios a nivel internacional, de hacer el ridículo el presidente del Gobierno y todo el Gobierno de España y de tapar lo que no se puede tapar."
+    },
+    {
+      "start": 9427.6,
+      "end": 9438.3,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Presentar una moción y no tener en cuenta todas las instituciones públicas es aberrante, es aberrante. Ustedes formaren parte, forman parte de este Gobierno estatal"
+    },
+    {
+      "start": 9438.3,
+      "end": 9444.6,
+      "speaker": "c15/SPEAKER_04",
+      "text": "y son parte de compartir la corrupción."
+    },
+    {
+      "start": 9444.6,
+      "end": 9453.6,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Y si no, nombren en la moción todos estos puntos que ha dicho Rafa a últimas, nombren los en la moción a ver si el PSOE vota a favor de esa de esa moción, porque has nombrado una serie de puntos que se quedan en eso, en palabras. Igual que José Manuel ha nombrado que están en contra del PSOE, en palabras."
+    },
+    {
+      "start": 9453.6,
+      "end": 9465.1,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Redactadlo en el papel, redactadlo en el papel en la moción y yo y el nuestro grupo votaremos a favor. Porque nosotros claro que estamos en contra de la corrupción, faltaría más. A ver si es que ahora nosotros la corrupción dependiendo de donde sea..."
+    },
+    {
+      "start": 9465.1,
+      "end": 9474.8,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Las sedes se han pintado, claro que sí. Nos tiraban la culpa en las redes sociales al Partido Popular por instar a la violencia. Toca, vamos, ya es lo que nos faltaba. Cuando pintaban las del PP todos callaban,"
+    },
+    {
+      "start": 9474.8,
+      "end": 9484.5,
+      "speaker": "c15/SPEAKER_04",
+      "text": "ahora ya no, ahora ya no. Ahora como son las del PSOE nosotros instamos a la violencia y miembros respetados o muy importantes tanto de gobiernos autonómicos como de gobiernos nacionales."
+    },
+    {
+      "start": 9484.5,
+      "end": 9493.5,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Tendremos nosotros la culpa de que se pinte, nadie quiere eso, ni que se pinten las sedes ni del Partit Socialista, ni de Vox, ni Compromís, ni Esquerra Unida, ni Partit Popular, de ninguna."
+    },
+    {
+      "start": 9493.5,
+      "end": 9506,
+      "speaker": "c15/SPEAKER_04",
+      "text": "Pero actuemos en integridad institucional y lo que tú demandes para los demás aplícatelo tú en tu casa. Lo que tú demandes para el tu vecino aplícatelo tú en tu casa. Soles eso, gracias."
+    },
+    {
+      "start": 9506,
+      "end": 9509.8,
+      "speaker": "c15/SPEAKER_02",
+      "text": "Ajustant-se, Vox, José."
+    },
+    {
+      "start": 9509.8,
+      "end": 9518.5,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Desde luego mi más enérgica condena a cualquier persona que haga una pintada en cualquier sede de partido o en cualquier espacio político. Absolutamente me parece deplorable, vamos."
+    },
+    {
+      "start": 9518.5,
+      "end": 9529.5,
+      "speaker": "c15/SPEAKER_05",
+      "text": "Desde nuestra organización lo venimos diciendo así y la violencia gratuita no genera... La violencia y esta que es gratuita no va a ningún lado. También entiendo lo que deben ustedes estar pasando, sobre todo en el día a día y en cuando van..."
+    },
+    {
+      "start": 9600,
+      "end": 9605.1,
+      "speaker": "c16/SPEAKER_00",
+      "text": "por la calle con todo lo que está cayendo, pero yo discrepo de una cosa enormemente, que es"
+    },
+    {
+      "start": 9605.1,
+      "end": 9615.8,
+      "speaker": "c16/SPEAKER_00",
+      "text": "cómo creen us- lo que dicen de cómo cree el Partido Socialista que ha tratado estos casos de corrupción."
+    },
+    {
+      "start": 9615.8,
+      "end": 9628.9,
+      "speaker": "c16/SPEAKER_00",
+      "text": "El señor Ábalos llevaba tiempo, es que lo llevó- le llegaron a poner en las listas para el Congreso de los Diputados cuando ya todo apuntaba a que estaba cometiendo estas fechorías,"
+    },
+    {
+      "start": 9628.9,
+      "end": 9639.7,
+      "speaker": "c16/SPEAKER_00",
+      "text": "que un día se fuera a Teruel con alguna ministra, rompieran un parador, eh, con una furgoneta cargada de señoritas y nadie sabía nada, yo discrepo que en una organización tan potente"
+    },
+    {
+      "start": 9639.7,
+      "end": 9648.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "y con tanto arraigo como el Partido Socialista, eh, nadie supiera nada. Pero es que es más,"
+    },
+    {
+      "start": 9648.3,
+      "end": 9700,
+      "speaker": "c16/SPEAKER_00",
+      "text": "cuando en este último Congreso ustedes han tenido algunas denuncias para el señor Salazar, simplemente denuncias, que los trataban como abusos y no se atrevían ni siquiera a denunciarlo internamente,"
+    },
+    {
+      "start": 9700,
+      "end": 9708.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "con lo cual no me digan ustedes que están dando ejemplo, porque creo que la organización, este comercio que hay aquí en Riba-roja estará actuando perfectamente,"
+    },
+    {
+      "start": 9708.5,
+      "end": 9723.5,
+      "speaker": "c16/SPEAKER_00",
+      "text": "pero creo que su organización, la cúpula, tiene una corrupción absoluta y hay una manera muy sencilla de solventarlo:"
+    },
+    {
+      "start": 9723.5,
+      "end": 9737.3,
+      "speaker": "c16/SPEAKER_00",
+      "text": "díganle a su presi- a nuestro presidente del Gobierno que convoque elecciones y verán como así se podrá limpiar toda esa imagen que estén dando, que están dando. Gracias."
+    },
+    {
+      "start": 9737.3,
+      "end": 9742.5,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Més paraules? Última intervenció, minut."
+    },
+    {
+      "start": 9742.5,
+      "end": 9746.5,
+      "speaker": "c16/SPEAKER_02",
+      "text": "No, jo, jo ja està."
+    },
+    {
+      "start": 9746.5,
+      "end": 9750.3,
+      "speaker": "c16/SPEAKER_03",
+      "text": "Sí, gràcies. Jo és molt ràpid."
+    },
+    {
+      "start": 9750.3,
+      "end": 9762,
+      "speaker": "c16/SPEAKER_03",
+      "text": "El regidor del Partit Popular, eh, en este cas ha dit a mi o als aquí presents en la moció que formem part de la corrupció."
+    },
+    {
+      "start": 9762,
+      "end": 9776.8,
+      "speaker": "c16/SPEAKER_03",
+      "text": "I jo és que amb la cara ben alta jo li tornaria a dir que jo represente un espai polític que va denunciar al seu espai polític i l'organització denunciada és la vostra."
+    },
+    {
+      "start": 9776.8,
+      "end": 9783.8,
+      "speaker": "c16/SPEAKER_03",
+      "text": "El PP és l'únic espai polític que està condemnat per corrupció. I és així. I nosaltres? No."
+    },
+    {
+      "start": 9783.8,
+      "end": 9795.5,
+      "speaker": "c16/SPEAKER_03",
+      "text": "El cas, mira, ho estic buscant per a tindre-ho: mira, Gürtel, Bárcenas, Púnica, Lezo, Imelsa, Brugal, Taula, Arena, Emarsa... És que que vostè"
+    },
+    {
+      "start": 9795.5,
+      "end": 9805.3,
+      "speaker": "c16/SPEAKER_03",
+      "text": "tinga la gosadia de dir de de que jo forme part de d'una organització de la corrupció és que sincerament políticament no té vergonya."
+    },
+    {
+      "start": 9805.3,
+      "end": 9820.6,
+      "speaker": "c16/SPEAKER_03",
+      "text": "Perquè dir una persona del Partit Popular a mi que forme part d'Esquerra Unida que forme part de la corrupció quan vostés tenen tres-cents huitanta casos de corrupció, això sí que és ridícul i és no tindre vergonya a nivell polític"
+    },
+    {
+      "start": 9820.6,
+      "end": 9827.1,
+      "speaker": "c16/SPEAKER_03",
+      "text": "i sincerament és voler... no tindre autocrítica tampoc, i sobre tot és voler desvirtuar una proposta que lo que parla és"
+    },
+    {
+      "start": 9827.1,
+      "end": 9842.9,
+      "speaker": "c16/SPEAKER_03",
+      "text": "de la corrupció de tots els espais polítics, de qualsevol espai polític i insta al Govern autonòmic en el que està el Partit Popular, insta al Govern estatal també per a fer polítiques anti de que lo que facen siga una prevenció"
+    },
+    {
+      "start": 9842.9,
+      "end": 9853.4,
+      "speaker": "c16/SPEAKER_03",
+      "text": "i programes anticorrupció. Per tant, no és veritat lo que dius, lliçons del Partit Popular de corrupció ni una, perquè les dades són clares, parle objectivament,"
+    },
+    {
+      "start": 9853.4,
+      "end": 9869.8,
+      "speaker": "c16/SPEAKER_03",
+      "text": "i tres-cents huitanta casos de corrupció a la teua esquena, a la teua esquena a nivell polític i del teu partit, per tant no lliçons ni una del Partit Popular."
+    },
+    {
+      "start": 9869.8,
+      "end": 9872.4,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Més paraules."
+    },
+    {
+      "start": 9872.4,
+      "end": 9883.5,
+      "speaker": "c16/SPEAKER_04",
+      "text": "M'agradaria que en la meua intervenció no fora unes paraules meues sinó de una persona que crec que és un gran referent de les Corts Espanyoles"
+    },
+    {
+      "start": 9883.5,
+      "end": 9894.3,
+      "speaker": "c16/SPEAKER_04",
+      "text": "com va aportar en un ple parlamentari Iñaki Anasagasti, del PNV, cosa que no és no se li suposa que és d'esquerres, vale?"
+    },
+    {
+      "start": 9894.3,
+      "end": 9906.5,
+      "speaker": "c16/SPEAKER_04",
+      "text": "Que diu que la corrupció a Espanya té una coreografia perfectament faixada: cau l'assessor, dimiteix el polític menor, s'aplana una seu de partit en horari de màxima cobertura,"
+    },
+    {
+      "start": 9906.5,
+      "end": 9919.2,
+      "speaker": "c16/SPEAKER_04",
+      "text": "però el poder roman, però el poder roman intacte. El poder verdader, el que no se seu en el Congrés sinó en els consells d'administració, ací o no s'entra amb orde judicial sinó amb vestits a mida i comissions d'èxit."
+    },
+    {
+      "start": 9919.2,
+      "end": 9932.4,
+      "speaker": "c16/SPEAKER_04",
+      "text": "S'atrevirà algú a registrar la seu d'Acciona, a inhabilitar a Ferrovial, Sacyr, ACS, OHL o FCC per a contractar amb l'Estat després de pagar mossegades per sobrecostos i favors polítics que després es cobren en diferit via BOE?"
+    },
+    {
+      "start": 9932.4,
+      "end": 9944.9,
+      "speaker": "c16/SPEAKER_04",
+      "text": "No ho faran, perquè saben el que significa obrir eixa porta, destapar que no hi ha separació entre política i negoci, sinó una continuïtat estructural. Els constructors no financen la política, la dissenyen, no sols construeixen infraestructures, construeixen poder."
+    },
+    {
+      "start": 9944.9,
+      "end": 9955.9,
+      "speaker": "c16/SPEAKER_04",
+      "text": "A Espanya la cleptocràcia no s'oculta, es regula, és lícita, es firma. Les mossegades no apareixen en borses de fem sinó en mecs de condicions. Les empreses que paguen comissions no són desviació del sistema, són el sistema."
+    },
+    {
+      "start": 9955.9,
+      "end": 9967.7,
+      "speaker": "c16/SPEAKER_04",
+      "text": "Per això les UCO no entren en les torres de vidre. Per això els xutxes no embarguen plans urbanístics, perquè els diners no deixen petjada quan es camufla d'inversió estratègica, de col·laboració públic-privada, de modernització."
+    },
+    {
+      "start": 9967.7,
+      "end": 9980.8,
+      "speaker": "c16/SPEAKER_04",
+      "text": "I així seguim, processant a intermediaris mentre es premia als qui paguen el suborn amb contractes públics inclosos. Inhabilitem a l'alcalde, però no a la constructora que el va temptar, acomiadem a l'assessor, però no cancel·lem l'adjudicació faixada."
+    },
+    {
+      "start": 9980.8,
+      "end": 9987.3,
+      "speaker": "c16/SPEAKER_04",
+      "text": "Me agradaria que em deixara un un segons, per favor, per a acabar perquè crec que és important."
+    },
+    {
+      "start": 9987.3,
+      "end": 9999.6,
+      "speaker": "c16/SPEAKER_04",
+      "text": "El que no es diu en veu alta és el que és més important: si de sobte aplicàrem la llei de contractes amb la mateixa fermesa que s'aplica al xicotet comerç o al migrant sense papers, mitja IBEX quedaria fora de l'obra pública."
+    },
+    {
+      "start": 9999.6,
+      "end": 10014.9,
+      "speaker": "c16/SPEAKER_04",
+      "text": "I llavors, què? Qui construiria els hospitals, els trens, les macropresons, els peatges d'ombra, les casernes de la Guàrdia Civil? La resposta fa por i el sistema és covard i per això ningú fa la pregunta. La verdadera impunitat no és la que s'oculta, és la que s'institucionalitza,"
+    },
+    {
+      "start": 10014.9,
+      "end": 10026.5,
+      "speaker": "c16/SPEAKER_04",
+      "text": "la que es respecta, la que ningú s'atreveix a interrompre, la que fa olor de ciment fresc a poder ben distribuït. Tot això que reprodueix està en clau de presumpció, no és així?"
+    },
+    {
+      "start": 10026.5,
+      "end": 10040.2,
+      "speaker": "c16/SPEAKER_04",
+      "text": "I per a finalitzar m'agradaria, com bé ha dit la regidora del Partit Socialista, des de Compromís i crec que des de Esquerra Unida-Podem, que som els que presentem esta moció, condemnar tots els actes de violència i en este cas"
+    },
+    {
+      "start": 10040.2,
+      "end": 10050,
+      "speaker": "c16/SPEAKER_04",
+      "text": "les que ha patit el Partit Socialista en la seua seu a València, perquè nosaltres sí que estem en contra de la violència. Gràcies."
+    },
+    {
+      "start": 10050,
+      "end": 10054,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Pues bueno, ja hem sentit el debat i és un debat que està al flor de pell."
+    },
+    {
+      "start": 10054,
+      "end": 10067,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Com ja sabeu, jo crec que tots els partits que estem ací, tots condemnem, o els regidors almenys, no?, condemnem els casos de corrupció que que tenim a les nostres files, els que han passat i els que puguen tindre en un futur."
+    },
+    {
+      "start": 10067,
+      "end": 10078,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Jo crec que la regidora portaveu ha dit molt bé, de Govern, i nosaltres creiem que estem actuant bé, siga una poma, dos pomes o tres o les que siga, vale? I anar sempre en eixa línia contundent de intervindir ahí."
+    },
+    {
+      "start": 10078,
+      "end": 10090.5,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Jo crec que també seria injust algunes de les qüestions que ens han dit ací, Jose, en este caso de Vox, porque claro, a ver, escuchar lo que tú has dicho en una parte que tienes razón, pues la tienes, en el sentido de de lo que está sucediendo,"
+    },
+    {
+      "start": 10090.5,
+      "end": 10104,
+      "speaker": "c16/SPEAKER_01",
+      "text": "pero hay que entender que en vuestras filas está pasando cosas muy graves. Están sucediendo. Vosotros tenéis condenados, que no habéis expulsado del partido. Mira, te voy a citar solo uno: lo que le decía a su mujer \"te voy a estar jodiendo toda la vida\"."
+    },
+    {
+      "start": 10104,
+      "end": 10114,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Así trató, y eso dice El Español, ¿eh?, un diario de derechas. Así trató a su ex a su ex el cargo de Vox que ahora escribe relatos de igualdad."
+    },
+    {
+      "start": 10114,
+      "end": 10124,
+      "speaker": "c16/SPEAKER_01",
+      "text": "Las vejaciones fueron de tal gravedad que la víctima abandonó la Valencia y su hija tuvo que pedir ayuda a la policía. Eso es tu compañero que no habéis expulsado del partido y que hizo el pacto de la vergüenza"
+    },
+    {
+      "start": 10124,
+      "end": 10136,
+      "speaker": "c16/SPEAKER_01",
+      "text": "con el Partido Popular y no lo habéis ni tan siquiera expulsado. Salazar lo hemos tirado de la Moncloa, lo hemos tirado de sus cargos políticos y posiblemente lo expulsemos, como hemos expulsado a a Cerdán y hemos expulsado a Ábalos y seguiremos expulsando a todos,"
+    },
+    {
+      "start": 10136,
+      "end": 10144,
+      "speaker": "c16/SPEAKER_01",
+      "text": "hasta el último sinvergüenza, pero lo mantenéis en el cargo. ¿Por qué no lo echáis? A un tío con una condena firme. Y por cierto, la presunción de inocencia, pues claro que todos los sinvergüenzas queremos que se vayan,"
+    },
+    {
+      "start": 10144,
+      "end": 10154,
+      "speaker": "c16/SPEAKER_01",
+      "text": "¿pero y el caso Mónica Oltra? ¿Y el caso Mónica Oltra, que yo he leído aquí, y ya veremos como termina, que es un sindicato de extrema derecha, Manos Limpias, que están gobernados, pagados, financiados con dinero en B, en A y en H"
+    },
+    {
+      "start": 10154,
+      "end": 10198,
+      "speaker": "c16/SPEAKER_01",
+      "text": "para ir siempre contra la izquierda, para buscar que hayan procesos judiciales que hagan perder elecciones como perdimos con el Botànic por el caso Mónica Oltra, porque no hubierais gobernado, cuando hoy ya el juez por segunda vez ha dicho..."
+    },
+    {
+      "start": 10200,
+      "end": 10205.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Que no ha habido delito. Que cierren la causa de una vez. Y habéis vuelto a recurrir, utilizando a la chica de la manera más rastrera"
+    },
+    {
+      "start": 10205.3,
+      "end": 10209.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "a la víctima, para que a través del sindicato Manos Limpias vaya otra vez contra Mónica Oltra."
+    },
+    {
+      "start": 10209.8,
+      "end": 10215,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y os van a archivar el caso. ¿Qué pasará cuando pase esa situación? Por tanto, la presunción de inocencia está ahí."
+    },
+    {
+      "start": 10215,
+      "end": 10219.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Lo que hay es cómo actuar, y Mónica Oltra se apartó de compromiso en seguida."
+    },
+    {
+      "start": 10219.3,
+      "end": 10223.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y actuó rápidamente y se apartó de la vida política. Sin embargo, vosotros, condenados los tenéis,"
+    },
+    {
+      "start": 10223.5,
+      "end": 10228.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "como los tiene el Partido Popular. ¿Puedo citar todos los condenados en firme, en firme,"
+    },
+    {
+      "start": 10228.1,
+      "end": 10232.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "no en procesos judiciales, que están en primera línea del Partido Popular? En primera línea."
+    },
+    {
+      "start": 10232.7,
+      "end": 10234.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Condenados en firme."
+    },
+    {
+      "start": 10234.6,
+      "end": 10237.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Pero no estamos hablando del «y tú más»."
+    },
+    {
+      "start": 10237.6,
+      "end": 10241.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Estamos hablando del problema de la raíz de la corrupción."
+    },
+    {
+      "start": 10241.5,
+      "end": 10245.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y ahí todos tenemos que actuar con rapidez. Y nosotros estamos tomando, diríamos,"
+    },
+    {
+      "start": 10245.4,
+      "end": 10250.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "en el comité federal y en nuestros congresos, resoluciones para actuar rápidamente."
+    },
+    {
+      "start": 10250.1,
+      "end": 10254.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Como, por ejemplo, expulsar a cualquier persona que consuma prostitución y se pueda demostrar."
+    },
+    {
+      "start": 10254.7,
+      "end": 10258.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y otros partidos no lo hacen. Y nosotros vamos a expulsar a cualquier persona que se demuestre que consume prostitución."
+    },
+    {
+      "start": 10258.7,
+      "end": 10263.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Como hemos aprobado aquí una moción nuestra prohibiendo la prostitución, que votasteis, por cierto, a favor vosotros."
+    },
+    {
+      "start": 10263.8,
+      "end": 10268.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Votasteis a favor. Pero quiero decir, y eso es así, nos avergüenzan a todos. Ahora,"
+    },
+    {
+      "start": 10268.3,
+      "end": 10273,
+      "speaker": "c17/SPEAKER_00",
+      "text": "oye, ahí tenéis a liderando a Vox un condenado en firme, sentencia en firme."
+    },
+    {
+      "start": 10273,
+      "end": 10276.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y acabaré un tema que ya sobrepasa las dimensiones. Trump,"
+    },
+    {
+      "start": 10276.9,
+      "end": 10281.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "vuestro líder espiritual, el jefe vuestro, está condenado en sentencias, vamos, firmes,"
+    },
+    {
+      "start": 10281.3,
+      "end": 10286,
+      "speaker": "c17/SPEAKER_00",
+      "text": "y que se ha librado porque ha sido presidente. Y lo libra la Constitución americana porque es presidente."
+    },
+    {
+      "start": 10286,
+      "end": 10289.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Marine Le Pen está condenada en firme"
+    },
+    {
+      "start": 10289.9,
+      "end": 10294.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "por corrupción con dinero de Europa, en condena en firme, no puede ni presentarse a elecciones."
+    },
+    {
+      "start": 10294.6,
+      "end": 10299.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Orbán, que es otro de vuestros líderes, no está sentenciado todavía,"
+    },
+    {
+      "start": 10299.4,
+      "end": 10303.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "pero ha sido el que ha prohibido una manifestación libre con derechos igualitarios."
+    },
+    {
+      "start": 10303.9,
+      "end": 10308.5,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y esos sois vosotros, y todo es un cómplice, que es el Partido Popular, que porque tiene"
+    },
+    {
+      "start": 10308.5,
+      "end": 10313.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "tiene problemas está en la achique de espacios, Menotti, achique de espacios, y como le coméis el espacio,"
+    },
+    {
+      "start": 10313.1,
+      "end": 10317.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "quiere achicar más a la derecha todavía, y os va a sobrepasar por la derecha, lo vais a ver. Irá por aquí por la derecha y te pasará al PP."
+    },
+    {
+      "start": 10317.8,
+      "end": 10321.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Ya verás, el tiempo lo dirá, y así seguirán y posiblemente sigáis en la oposición."
+    },
+    {
+      "start": 10321.7,
+      "end": 10326.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Porque nosotros, nosotros sí hacemos lo que tenemos que hacer, que creo que lo estamos haciendo, y si sale, caiga quien caiga, de arriba a abajo, al medio, ¿eh?,"
+    },
+    {
+      "start": 10326.7,
+      "end": 10329.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "irá a la calle y los expulsaremos."
+    },
+    {
+      "start": 10329.8,
+      "end": 10334.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Pero acabará esta legislatura y vendré yo aquí, y estaré aquí y volveremos a hablar de esto porque hay treinta procesos judiciales en marcha del Partido Popular, treinta y pico,"
+    },
+    {
+      "start": 10334.4,
+      "end": 10339.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "y unos cuantos vuestros también, y nosotros habremos expulsado a todas las manzanas podridas."
+    },
+    {
+      "start": 10339.1,
+      "end": 10343.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y tú seguirás manteniendo y no dirás nada de que expulsen a tu líder espiritual,"
+    },
+    {
+      "start": 10343.7,
+      "end": 10348,
+      "speaker": "c17/SPEAKER_00",
+      "text": "no a tu líder, al de Vox, porque tú eres una persona moderada, al de Vox, que está con sentencia en firme."
+    },
+    {
+      "start": 10348,
+      "end": 10352.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Si tuvieran que tirar a todos los condenados en sentencia en firme del PP, el veinte por cien del censo se va."
+    },
+    {
+      "start": 10352.9,
+      "end": 10355,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y nosotros no estamos en el «y tú más»."
+    },
+    {
+      "start": 10355,
+      "end": 10359.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Por tanto, la moción está bien traída porque la moción lo que dice, como si trajérais mañana una de la parte de España,"
+    },
+    {
+      "start": 10359.2,
+      "end": 10363.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "lo que dice es sobre la corrupción y sobre el tema de eliminar el la Oficina Antifraude, que no era ningún chiringuito,"
+    },
+    {
+      "start": 10363.6,
+      "end": 10368.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "que gracias a eso, los jueces, gracias al trabajo de Antifraude, han condenado en sentencia en firme por el trabajo de Antifraude,"
+    },
+    {
+      "start": 10368.3,
+      "end": 10371.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "y eso podéis pincharlo y usarlo en Google, gracias al trabajo de Antifraude."
+    },
+    {
+      "start": 10371.8,
+      "end": 10376.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y me voy a callar respecto a la a la cita que ha dicho el portavoz del Partido Popular, porque creo que no es conveniente que entre en el debate que él ha dicho que la ha sacado él,"
+    },
+    {
+      "start": 10376.4,
+      "end": 10378.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "que nadie la ha sacado,"
+    },
+    {
+      "start": 10378.6,
+      "end": 10381.1,
+      "speaker": "c17/SPEAKER_00",
+      "text": "ni porque estaba en Antifraude."
+    },
+    {
+      "start": 10381.1,
+      "end": 10384.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Ahí voy a ser voy a ser prudente y me voy a callar."
+    },
+    {
+      "start": 10384.2,
+      "end": 10388.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Me voy a callar por respeto y no entrar en un debate que que yo no he sacado, la ha sacado él para criticar la Oficina Antifraude,"
+    },
+    {
+      "start": 10388.7,
+      "end": 10391.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "y no viendo el fondo de la cuestión, que si hubiéramos visto el fondo y hubiéramos querido,"
+    },
+    {
+      "start": 10391.9,
+      "end": 10394.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "otra cosa, otro gallo hubiera cantado."
+    },
+    {
+      "start": 10394.2,
+      "end": 10398.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Por tanto, en ese sentido, quiero decir que, oye, yo creo que está la moción está bien traída, vamos a votarla a favor. Nosotros hemos hablado,"
+    },
+    {
+      "start": 10398.8,
+      "end": 10403.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "para vergüenza nuestra, del caso Koldo, del caso Ábalos y del caso Cerdán."
+    },
+    {
+      "start": 10403.2,
+      "end": 10405.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Creemos que estamos haciendo lo suficiente."
+    },
+    {
+      "start": 10405.7,
+      "end": 10410,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Ahora el día nueve hay una comparecencia del presidente, que está hablando con los grupos políticos, y bueno, y si hay una mayoría parlamentaria pues seguirá"
+    },
+    {
+      "start": 10410,
+      "end": 10414.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "con las medidas que tenga, y si no, habrá elecciones y votaremos los españoles."
+    },
+    {
+      "start": 10414.2,
+      "end": 10415.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y no hay más."
+    },
+    {
+      "start": 10415.7,
+      "end": 10418,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y yo creo que es lo correcto."
+    },
+    {
+      "start": 10418,
+      "end": 10422.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y sabiendo que nosotros nos avergonzamos, yo creo que también vosotros de los casos que tengáis de corrupción. Ahora,"
+    },
+    {
+      "start": 10422.8,
+      "end": 10425.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "actuar no actuamos igual."
+    },
+    {
+      "start": 10425.2,
+      "end": 10429.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Y el tiempo lo dirá. Cuando acabe esta legislatura, repasaremos todo y veréis cómo no hemos actuado igual."
+    },
+    {
+      "start": 10429.4,
+      "end": 10433.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Yo creo que eso hay que hacérselo mirar en los partidos, por lo menos, de Vox y Partido Popular,"
+    },
+    {
+      "start": 10433.9,
+      "end": 10438.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "porque yo sé que ellos son bastante contundentes. En los casos de Izquierda Unida también ha habido casos y han sido muy contundentes hace mucho tiempo, ¿eh?"
+    },
+    {
+      "start": 10438.4,
+      "end": 10441.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Actualmente no. Y han sido muy contundentes. Y por cierto, me alegro mucho de que nuestra vecina"
+    },
+    {
+      "start": 10441.9,
+      "end": 10446.3,
+      "speaker": "c17/SPEAKER_00",
+      "text": "por segunda vez el juez haya dicho que es no culpable de nada y que por tanto es una causa injusta,"
+    },
+    {
+      "start": 10446.3,
+      "end": 10450.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "¿eh?, y por tanto no hay indicios, por nuestra vecina Mónica Oltra."
+    },
+    {
+      "start": 10450.7,
+      "end": 10455.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Me alegro muchísimo y espero que la audiencia al final se lo cargue todo y podamos felicitarla como una persona que no ha hecho nada en contra de lo que haya pasado,"
+    },
+    {
+      "start": 10455.4,
+      "end": 10458,
+      "speaker": "c17/SPEAKER_00",
+      "text": "que es muy importante. Pero sí, fuimos a la justicia, pues, y perdimos las elecciones"
+    },
+    {
+      "start": 10458,
+      "end": 10460.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "porque Mónica Oltra cayó."
+    },
+    {
+      "start": 10460.6,
+      "end": 10461.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "¿Vale?"
+    },
+    {
+      "start": 10461.9,
+      "end": 10465.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "En fin, anem a passar a la votació d'este punt."
+    },
+    {
+      "start": 10465.4,
+      "end": 10467.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Anem a... Vots a favor."
+    },
+    {
+      "start": 10467.4,
+      "end": 10478.4,
+      "speaker": "c17/SPEAKER_00",
+      "text": "[pausa]"
+    },
+    {
+      "start": 10478.4,
+      "end": 10481.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Podem... A veure."
+    },
+    {
+      "start": 10481.9,
+      "end": 10484.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Falta un vot, ¿no?"
+    },
+    {
+      "start": 10484.9,
+      "end": 10486.9,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Pues ya està."
+    },
+    {
+      "start": 10486.9,
+      "end": 10491.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Queda aprovada per tretze vots a favor i huit en contra. ¿Grup Socialista?"
+    },
+    {
+      "start": 10491.6,
+      "end": 10492.9,
+      "speaker": "c17/SPEAKER_01",
+      "text": "A favor."
+    },
+    {
+      "start": 10492.9,
+      "end": 10494.6,
+      "speaker": "c17/SPEAKER_00",
+      "text": "¿Partido Popular?"
+    },
+    {
+      "start": 10494.6,
+      "end": 10495.7,
+      "speaker": "c17/SPEAKER_02",
+      "text": "En contra."
+    },
+    {
+      "start": 10495.7,
+      "end": 10496.8,
+      "speaker": "c17/SPEAKER_00",
+      "text": "¿Vox?"
+    },
+    {
+      "start": 10496.8,
+      "end": 10498.1,
+      "speaker": "c17/SPEAKER_03",
+      "text": "En contra."
+    },
+    {
+      "start": 10498.1,
+      "end": 10499.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "¿Esquerra Unida Podem?"
+    },
+    {
+      "start": 10499.7,
+      "end": 10500.9,
+      "speaker": "c17/SPEAKER_04",
+      "text": "A favor."
+    },
+    {
+      "start": 10500.9,
+      "end": 10502.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "¿Compromís?"
+    },
+    {
+      "start": 10502.2,
+      "end": 10503.4,
+      "speaker": "c17/SPEAKER_05",
+      "text": "A favor."
+    },
+    {
+      "start": 10503.4,
+      "end": 10508.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Passem al següent punt de l'ordre del dia, que és el punt número quinze, sí,"
+    },
+    {
+      "start": 10508.2,
+      "end": 10513.2,
+      "speaker": "c17/SPEAKER_00",
+      "text": "moció conjunta Compromís i Podem per al rebuig al genocidi al poble palestí."
+    },
+    {
+      "start": 10513.2,
+      "end": 10518,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Resumiu les les mocions, ¿eh? Vale. Eh, Fredi."
+    },
+    {
+      "start": 10518,
+      "end": 10524.7,
+      "speaker": "c17/SPEAKER_00",
+      "text": "Eh, Rafa, Compromís."
+    },
+    {
+      "start": 10524.7,
+      "end": 10527.9,
+      "speaker": "c17/SPEAKER_05",
+      "text": "Gràcies. Eh, tenim una moció conjunta"
+    },
+    {
+      "start": 10527.9,
+      "end": 10532.9,
+      "speaker": "c17/SPEAKER_05",
+      "text": "Esquerra Unida, Unides Podem i Compromís"
+    },
+    {
+      "start": 10532.9,
+      "end": 10537.8,
+      "speaker": "c17/SPEAKER_05",
+      "text": "eh, en rebuig a manifestar el rebuig al genocidi del poble palestí."
+    },
+    {
+      "start": 10537.8,
+      "end": 10543.3,
+      "speaker": "c17/SPEAKER_05",
+      "text": "En la moció diu, pues que moltes organitzacions demanen que s'adopten mesures immediates"
+    },
+    {
+      "start": 10543.3,
+      "end": 10548,
+      "speaker": "c17/SPEAKER_05",
+      "text": "de pressió real que vagen més enllà dels gestos simbòlics per a forçar a Israel a detindre els seus massacres."
+    },
+    {
+      "start": 10548,
+      "end": 10553.4,
+      "speaker": "c17/SPEAKER_05",
+      "text": "En concret, sol·liciten un embargament integral d'armaments, sancions,"
+    },
+    {
+      "start": 10553.4,
+      "end": 10558.5,
+      "speaker": "c17/SPEAKER_05",
+      "text": "suspensió de relacions econòmiques i diplomàtiques amb Israel, la seua expulsió temporal de l'Assemblea de la ONU"
+    },
+    {
+      "start": 10558.5,
+      "end": 10563.3,
+      "speaker": "c17/SPEAKER_05",
+      "text": "i accions concretes per a garantir la rendició de comptes del govern d'extrema dreta de Netanyahu"
+    },
+    {
+      "start": 10563.3,
+      "end": 10568.1,
+      "speaker": "c17/SPEAKER_05",
+      "text": "davant la Cort Internacional de Justícia com a principal òrgan judicial de l'Organització de les Nacions Unides."
+    },
+    {
+      "start": 10568.1,
+      "end": 10573.4,
+      "speaker": "c17/SPEAKER_05",
+      "text": "Davant la situació de genocidi, apartheid i ocupació il·legal de Palestina,"
+    },
+    {
+      "start": 10573.4,
+      "end": 10578.1,
+      "speaker": "c17/SPEAKER_05",
+      "text": "els estats han d'imposar sancions plenes fins que Israel pose fi a les seues violacions del dret internacional,"
+    },
+    {
+      "start": 10578.1,
+      "end": 10583,
+      "speaker": "c17/SPEAKER_05",
+      "text": "suspendre els seus acords de cooperació i donar suport a la rendició de comptes davant la justícia internacional"
+    },
+    {
+      "start": 10583,
+      "end": 10587.4,
+      "speaker": "c17/SPEAKER_05",
+      "text": "en compliment de les seues obligacions en virtut de la Convenció sobre el genocidi i el dret internacional."
+    },
+    {
+      "start": 10587.4,
+      "end": 10592.4,
+      "speaker": "c17/SPEAKER_05",
+      "text": "Així mateix, cal un rebuig a totes les empreses que formen part del genocidi del poble palestí,"
+    },
+    {
+      "start": 10592.4,
+      "end": 10597.7,
+      "speaker": "c17/SPEAKER_05",
+      "text": "deixant de donar-los espais institucionals, com és el cas de les entitats firals valencianes,"
+    },
+    {
+      "start": 10597.7,
+      "end": 10602.6,
+      "speaker": "c17/SPEAKER_05",
+      "text": "garantir que no hi haja pavellons del govern d'Israel ni d'empreses que es lucren de la situació de guerra i ocupació"
+    },
+    {
+      "start": 10602.6,
+      "end": 10607.9,
+      "speaker": "c17/SPEAKER_05",
+      "text": "o la implementació de clàusules en els contractes públics per garantir que les operacions i contractacions no siguen contràries"
+    },
+    {
+      "start": 10607.9,
+      "end": 10611.3,
+      "speaker": "c17/SPEAKER_05",
+      "text": "al dret internacional humanitari."
+    },
+    {
+      "start": 10611.3,
+      "end": 10616.7,
+      "speaker": "c17/SPEAKER_05",
+      "text": "I presentem les següents propostes d'acord. La primera: que el Ple de l'Ajuntament de Riba-roja de Túria acorda impulsar una declaració de rebuig ferm"
+    },
+    {
+      "start": 10616.7,
+      "end": 10622.3,
+      "speaker": "c17/SPEAKER_05",
+      "text": "a les actuacions de l'Estat d'Israel de neteja ètnica i de genocidi del poble palestí en solidaritat"
+    },
+    {
+      "start": 10622.3,
+      "end": 10627.6,
+      "speaker": "c17/SPEAKER_05",
+      "text": "amb el que proposen les organitzacions de drets humans palestines i trencar totes les relacions institucionals i me la suspendre"
+    },
+    {
+      "start": 10627.6,
+      "end": 10632.8,
+      "speaker": "c17/SPEAKER_05",
+      "text": "els acords d'amistat i cooperació fins que es restablisca el respecte al dret internacional i al dret internacional humanitari"
+    },
+    {
+      "start": 10632.8,
+      "end": 10636.9,
+      "speaker": "c17/SPEAKER_05",
+      "text": "i es garantisquen els drets bàsics del poble palestí."
+    },
+    {
+      "start": 10636.9,
+      "end": 10642.2,
+      "speaker": "c17/SPEAKER_05",
+      "text": "El Ple de l'Ajuntament de Riba-roja de Túria rebuja i condemna els atacs de l'Estat d'Israel contra la població civil palestina"
+    },
+    {
+      "start": 10642.2,
+      "end": 10647.1,
+      "speaker": "c17/SPEAKER_05",
+      "text": "que contravenen la Convenció per a la prevenció i la sanció del delicte de genocidi,"
+    },
+    {
+      "start": 10647.1,
+      "end": 10652.1,
+      "speaker": "c17/SPEAKER_05",
+      "text": "les convencions de Ginebra i el dret internacional humanitari, així com rebuja i condemna"
+    },
+    {
+      "start": 10652.1,
+      "end": 10656.9,
+      "speaker": "c17/SPEAKER_05",
+      "text": "la negació dels drets més bàsics de la població palestina, el desplaçament forçós"
+    },
+    {
+      "start": 10656.9,
+      "end": 10661.8,
+      "speaker": "c17/SPEAKER_05",
+      "text": "de la població, la destrucció sistemàtica d'habitatges i d'infraestructures"
+    },
+    {
+      "start": 10661.8,
+      "end": 10667.4,
+      "speaker": "c17/SPEAKER_05",
+      "text": "o el bloqueig de subministrament d'energia, aigua, aliments, subministraments mèdics a la població de la Franja de Gaza."
+    },
+    {
+      "start": 10667.4,
+      "end": 10672.9,
+      "speaker": "c17/SPEAKER_05",
+      "text": "El Ple de l'Ajuntament de Riba-roja de Túria condemna qualsevol forma d'antisemitisme i d'islamofòbia"
+    },
+    {
+      "start": 10672.9,
+      "end": 10677.5,
+      "speaker": "c17/SPEAKER_05",
+      "text": "i insta a instar al Govern d'Espanya a exigir al Govern de l'Estat d'Israel l'alt el foc immediat i permanent"
+    },
+    {
+      "start": 10677.5,
+      "end": 10683,
+      "speaker": "c17/SPEAKER_05",
+      "text": "i l'alçament definitiu i permanent del bloqueig de l'ajuda humanitària a la Franja de Gaza,"
+    },
+    {
+      "start": 10683,
+      "end": 10688,
+      "speaker": "c17/SPEAKER_05",
+      "text": "i reclama que s'activen els mecanismes eficaços dins i fora del sistema de les Nacions Unides per tal de perseguir els crims de guerra"
+    },
+    {
+      "start": 10800,
+      "end": 10802.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "i del dret humanitari. Començar els"
+    },
+    {
+      "start": 10802.8,
+      "end": 10806.2,
+      "speaker": "c18/SPEAKER_00",
+      "text": "hipertalls de posar els fins. El ple de l'Ajuntament de"
+    },
+    {
+      "start": 10806.2,
+      "end": 10810.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "de Riba-roja acorda instar al Consell"
+    },
+    {
+      "start": 10810.3,
+      "end": 10815.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "a traslladar les institucions firades de la Comunitat Valenciana que no hi haja pabellons de guerra de l'estat d'Israel,"
+    },
+    {
+      "start": 10815.3,
+      "end": 10819.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "del govern d'Israel ni d'empreses que es lucren de la situació de guerra i ocupació."
+    },
+    {
+      "start": 10819.4,
+      "end": 10823.3,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Per la implementació de clàusules de contractes públics per garantir"
+    },
+    {
+      "start": 10823.3,
+      "end": 10827.9,
+      "speaker": "c18/SPEAKER_00",
+      "text": "que les operacions i contractes de contractació no siguen contràries al dret internacional"
+    },
+    {
+      "start": 10827.9,
+      "end": 10830.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "humanitari."
+    },
+    {
+      "start": 10830.7,
+      "end": 10833.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Rafael, és que he trobat la... que m'he equivocat. Passa-m'ho."
+    },
+    {
+      "start": 10833.7,
+      "end": 10836.1,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Perdone, és que estava mirant el text."
+    },
+    {
+      "start": 10836.1,
+      "end": 10839.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Bueno, pues com la majoria heu llegit la la moció,"
+    },
+    {
+      "start": 10839.8,
+      "end": 10844.4,
+      "speaker": "c18/SPEAKER_00",
+      "text": "ja veieu que n'hi han més propostes que"
+    },
+    {
+      "start": 10844.4,
+      "end": 10847.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "no vaig a llegir."
+    },
+    {
+      "start": 10847.7,
+      "end": 10850.8,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Gràcies."
+    },
+    {
+      "start": 10850.8,
+      "end": 10854.4,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Es que efectivament ho tenim davant les propostes, primer se n'han llegit, per tant no cal reproduir"
+    },
+    {
+      "start": 10854.4,
+      "end": 10858.7,
+      "speaker": "c18/SPEAKER_01",
+      "text": "exactament. Paraules... Teresa."
+    },
+    {
+      "start": 10858.7,
+      "end": 10863.8,
+      "speaker": "c18/SPEAKER_02",
+      "text": "Sí. Bueno, pues por nuestra parte decir que votaremos a favor de esta moción,"
+    },
+    {
+      "start": 10863.8,
+      "end": 10868.8,
+      "speaker": "c18/SPEAKER_02",
+      "text": "ya nos hemos pronunciado con anterioridad, no es una moció recurrente,"
+    },
+    {
+      "start": 10868.8,
+      "end": 10873.8,
+      "speaker": "c18/SPEAKER_02",
+      "text": "ya se hizo en la Plaza del Ayuntamiento, hicimos un minuto de silencio, una reivindicación, hicimos la marcha por Palestina,"
+    },
+    {
+      "start": 10873.8,
+      "end": 10878.8,
+      "speaker": "c18/SPEAKER_02",
+      "text": "el manifiesto y bueno, en esa línea sabéis que estamos, estaremos, en todo lo que sea esa repulsa porque como se dijo no hablamos de una guerra, sino de un genocidio."
+    },
+    {
+      "start": 10878.8,
+      "end": 10884.1,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Més paraules? El Partido Popular, Ernesto."
+    },
+    {
+      "start": 10884.1,
+      "end": 10889.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "El Partido Popular en el Gobierno de España ya en el 2014 impulsó una moción,"
+    },
+    {
+      "start": 10889.1,
+      "end": 10894.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "impulsó no, apoyó una moción para"
+    },
+    {
+      "start": 10894.1,
+      "end": 10899.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "reconocer al Estado de Palestina,"
+    },
+    {
+      "start": 10899.1,
+      "end": 10904.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "en el que se establecía una única condición,"
+    },
+    {
+      "start": 10904.1,
+      "end": 10909.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "reconocer como consecuencia de esta moción proceso de negociación entre las partes que garantice la paz y la seguridad entre ambas partes, Israel y Palestina,"
+    },
+    {
+      "start": 10909.1,
+      "end": 10914.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "y la Franja de Gaza, por supuesto que está en el medio."
+    },
+    {
+      "start": 10914.1,
+      "end": 10919.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Respecto a los derechos de los ciudadanos, tanto de unos como de otro bando,"
+    },
+    {
+      "start": 10919.1,
+      "end": 10924.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "y a la estabilidad regional."
+    },
+    {
+      "start": 10924.1,
+      "end": 10929.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Ustedes en esta moción solo hablan de las víctimas en el Estado de Palestina,"
+    },
+    {
+      "start": 10929.1,
+      "end": 10934.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "o en el supuestamente Estado de Palestina. No me nombran para nada a todas las personas que desde Israel padecen la violencia"
+    },
+    {
+      "start": 10934.1,
+      "end": 10939.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "de este conflicto bélico, si no quieren decirle guerra."
+    },
+    {
+      "start": 10939.1,
+      "end": 10944.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Realmente, en esta última ocasión, porque esto es una historia que se repite año tras año,"
+    },
+    {
+      "start": 10944.1,
+      "end": 10949.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "tampoco nombran que debido al siete de octubre"
+    },
+    {
+      "start": 10949.1,
+      "end": 10954.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "el ataque terrorista que se perpetró en territorio de Israel ha comenzado todo esto,"
+    },
+    {
+      "start": 10954.1,
+      "end": 10959.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "y no sigue Israel el que ha comenzado el siete de octubre este conflicto,"
+    },
+    {
+      "start": 10959.1,
+      "end": 10964.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "sigue la organización terrorista Hamás."
+    },
+    {
+      "start": 10964.1,
+      "end": 10969.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "El Gobierno de España"
+    },
+    {
+      "start": 10969.1,
+      "end": 10974.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "va a declarar públicamente el señor nuestro presidente del Gobierno,"
+    },
+    {
+      "start": 10974.1,
+      "end": 10979.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Pedro Sánchez, que reconocía a Palestina como Estado."
+    },
+    {
+      "start": 10979.1,
+      "end": 10984.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Internacionalmente va a ser felicitado por el Gobierno de Afganistán y por Hamás."
+    },
+    {
+      "start": 10984.1,
+      "end": 10989.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Ese ha sido el reconocimiento que obtuvo el Gobierno de España"
+    },
+    {
+      "start": 10989.1,
+      "end": 10994.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "de este reconocimiento de Estado como Palestina. ¿Eso es lo que queremos los españoles?"
+    },
+    {
+      "start": 10994.1,
+      "end": 10999.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Nosotros no queremos la guerra, el Partido Popular, ni nadie."
+    },
+    {
+      "start": 10999.1,
+      "end": 11004.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Ni la guerra, ni la muerte de ninguno, ni ningún conflicto bélico, pero hay que ser objetivos"
+    },
+    {
+      "start": 11004.1,
+      "end": 11009.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "y conscientes de que este conflicto bélico, las dos partes..."
+    },
+    {
+      "start": 11009.1,
+      "end": 11014.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "dos personas no riñen si una no quiere."
+    },
+    {
+      "start": 11014.1,
+      "end": 11019.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Y en este caso, Palestina"
+    },
+    {
+      "start": 11019.1,
+      "end": 11024.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "está afectada, sí. La gente que vive en Palestina está afectada, sí."
+    },
+    {
+      "start": 11024.1,
+      "end": 11029.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Pero, ¿los motivos los conocemos?"
+    },
+    {
+      "start": 11029.1,
+      "end": 11034.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "¿O solo sentimos al pueblo palestino?"
+    },
+    {
+      "start": 11034.1,
+      "end": 11039.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Porque ustedes me nombran a muchísimas instituciones."
+    },
+    {
+      "start": 11039.1,
+      "end": 11044.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "A muchísimas instituciones. Todas..."
+    },
+    {
+      "start": 11044.1,
+      "end": 11049.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Al-Haq Europa,"
+    },
+    {
+      "start": 11049.1,
+      "end": 11054.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Al-Haq Asociación de Adherentes de Soporte por los Derechos Humanos, Center Bisan para la Investigación Palestina, Centro Palestino para los Derechos, Red de Organizaciones Palestinas, Centro Al-Mezan de Derechos Humanos Palestina, Unión de Comités de Trabajo Agrícola, Defensa de Children International Palestina, Health of Communities Palestina..."
+    },
+    {
+      "start": 11054.1,
+      "end": 11059.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "¿Han sentido hablar de todo esto? ¿La ONU qué dice al respecto?"
+    },
+    {
+      "start": 11059.1,
+      "end": 11064.1,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Si no se ha dicho, vamos a dejar al tribunal actuar al Tribunal Institucional o Internacional, perdónenme. ¿Han dicho algo al respecto?"
+    },
+    {
+      "start": 11064.1,
+      "end": 11067.8,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Nada."
+    },
+    {
+      "start": 11067.8,
+      "end": 11070.8,
+      "speaker": "c18/SPEAKER_03",
+      "text": "Continuaré después."
+    },
+    {
+      "start": 11070.8,
+      "end": 11074.5,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Gràcies. Més paraules. Vox."
+    },
+    {
+      "start": 11074.5,
+      "end": 11079.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "Muchas gracias. Desde luego, desde nuestro grupo estamos en contra de"
+    },
+    {
+      "start": 11079.5,
+      "end": 11084.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "cualquier atentado contra la vida de cualquier persona,"
+    },
+    {
+      "start": 11084.5,
+      "end": 11089.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "incluyendo también, por ejemplo, la del aborto. Que de ahí tampoco... que no tiene nada que ver, pero lo comentamos."
+    },
+    {
+      "start": 11089.5,
+      "end": 11094.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "El... ayer seis de julio se dio el chupinazo de la salida de los Sanfermines"
+    },
+    {
+      "start": 11094.5,
+      "end": 11099.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "y viéndolo, los regidores de aquel ayuntamiento"
+    },
+    {
+      "start": 11099.5,
+      "end": 11104.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "de Herri Batasuna, que el Partido Socialista ha hecho que estén hoy en día en las instituciones,"
+    },
+    {
+      "start": 11104.5,
+      "end": 11109.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "terroristas, ya no que uno pueda decir alguna barbaridad, sino terroristas,"
+    },
+    {
+      "start": 11109.5,
+      "end": 11114.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "todos llevaban lo de Free Palestine, etcétera, etcétera."
+    },
+    {
+      "start": 11114.5,
+      "end": 11119.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "¿Pero sabe por qué es? Porque esos grupos ser terroristas son los que están gobernando hoy en Palestina."
+    },
+    {
+      "start": 11119.5,
+      "end": 11124.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "Y lo que no vamos a hacer, desde luego, es darle soporte a un gobierno"
+    },
+    {
+      "start": 11124.5,
+      "end": 11129.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "de terroristas. En contra de cualquier asesinato de cualquier persona,"
+    },
+    {
+      "start": 11129.5,
+      "end": 11134.5,
+      "speaker": "c18/SPEAKER_04",
+      "text": "pero, desde luego, apoyos a terroristas no vamos a hacer. Gracias."
+    },
+    {
+      "start": 11134.5,
+      "end": 11138.4,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Més paraules? Més paraules?"
+    },
+    {
+      "start": 11138.4,
+      "end": 11140.9,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Vale, Esquerra Unida Podem."
+    },
+    {
+      "start": 11140.9,
+      "end": 11145.9,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Per a començar per les últimes paraules de Vox, que diu que no va a donar suport a terroristes perquè lo que dóna suport és a bombardejos."
+    },
+    {
+      "start": 11145.9,
+      "end": 11149.5,
+      "speaker": "c18/SPEAKER_05",
+      "text": "A bombardejos, un..."
+    },
+    {
+      "start": 11149.5,
+      "end": 11153.9,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Vull dir, és que això ho diu un representant de Vox, no ho dic jo."
+    },
+    {
+      "start": 11153.9,
+      "end": 11158.9,
+      "speaker": "c18/SPEAKER_05",
+      "text": "No sé si vostè estarà d'acord en què bombardegen, aleshores és que el seu partit sí,"
+    },
+    {
+      "start": 11158.9,
+      "end": 11162.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "el meu no."
+    },
+    {
+      "start": 11162.4,
+      "end": 11167.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Però els seus sí, per tant ha de ser conseqüent en lo que diu les línies polítiques que representa. A mi em donaria vergonya realment"
+    },
+    {
+      "start": 11167.4,
+      "end": 11172.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "representar a Vox en este poble perquè defensa els bombardejos. Jo no, i el meu partit tampoc."
+    },
+    {
+      "start": 11172.4,
+      "end": 11177.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Per altra banda, el Partido Popular. Yo tenia la meua intervenció preparada, però és que els esdeveniments"
+    },
+    {
+      "start": 11177.4,
+      "end": 11182.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "m'han fet eixir-me'n, no? Perquè..."
+    },
+    {
+      "start": 11182.4,
+      "end": 11187.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Perquè clar que sabem l'origen de d'aquesta realitat, és a dir,"
+    },
+    {
+      "start": 11187.4,
+      "end": 11192.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "el genocidi que està passant ara mateix en Palestina no ve donat perquè dos persones estiguen renyint, dos persones individuals de la vida en les mateixes condicions,"
+    },
+    {
+      "start": 11192.4,
+      "end": 11197.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "no. Hi ha una realitat i és que hi ha un genocidi des de fa més de 75 anys a la població palestina. És a dir, la història"
+    },
+    {
+      "start": 11197.4,
+      "end": 11202.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "geogràfica, per dir-ho de alguna forma, tu saps que Palestina abans tenia un un territori i ara ja no. I ara Israel ha assumit eixa part de Palestina perquè lo que està fent Israel amb... perquè Israel té uns socis, com per exemple Estats Units, que lo que fa és... perquè Israel no té tanta força perquè sí i perquè, o siga, Israel no és un ens individual, Israel és un país que té aliats, com és Estats Units, que ho estem veient,"
+    },
+    {
+      "start": 11202.4,
+      "end": 11207.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "i lo que fa és atacar a una població que no és lliure, eh?"
+    },
+    {
+      "start": 11207.4,
+      "end": 11212.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "O siga, Israel sí que té un govern legítim que lo que està fent és practicar un genocidi de manera clara. Palestina no,"
+    },
+    {
+      "start": 11212.4,
+      "end": 11217.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "o siga, Palestina no, no té un govern palestí, Palestina no està reconegut com a estat a nivell legal, per tant no són les mateixes condicions. Altra cosa és que un grup terrorista, que és Hamás, faça un atemptat el set d'octubre que tu dius, i això és l'inici, això no és l'inici,"
+    },
+    {
+      "start": 11217.4,
+      "end": 11222.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "o siga, està fatal lo que ha fet Hamás, per suposat, qualsevol acte terrorista és horrible i condemnable."
+    },
+    {
+      "start": 11222.4,
+      "end": 11227.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "I condemnable, per suposat, però no és l'inici, fa 75 anys que la població palestina està sent massacrada i això vostè ho hauria de saber."
+    },
+    {
+      "start": 11227.4,
+      "end": 11232.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "O per lo menos, jo per exemple quan no sé d'un punt jo em calle i no parle."
+    },
+    {
+      "start": 11232.4,
+      "end": 11237.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Però si parle, per lo menos informació en rigor de la causa palestina,"
+    },
+    {
+      "start": 11237.4,
+      "end": 11242.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "perquè és una proposta recurrent, però per què? Perquè quan la cosa continua i no s'està fent res, hem de ser recurrents i encara que siguem molt xicotets com com som, perquè som... Riba-roja és un poble, òbviament molt xicotet en comparació a la resta del món, però hem de continuar reivindicant i hem de continuar denunciant públicament que s'està fent un genocidi a una població"
+    },
+    {
+      "start": 11242.4,
+      "end": 11247.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "que és la població palestina d'una manera gravíssima i no s'està fent res. I a més lo que estem veient és que espais polítics com Vox defensen bombardejos i Estats Units està anant en contra dels drets humans."
+    },
+    {
+      "start": 11247.4,
+      "end": 11252.4,
+      "speaker": "c18/SPEAKER_05",
+      "text": "I això és lo que està passant i hem de reivindicar-ho i hem de saber-ho i sobretot hem de llegir sobre la història del nostre país i la història del món i en este cas sobre la història de la causa palestina."
+    },
+    {
+      "start": 11252.4,
+      "end": 11255.5,
+      "speaker": "c18/SPEAKER_05",
+      "text": "Sobre tot per a parlar públicament d'esta causa. Gràcies."
+    },
+    {
+      "start": 11255.5,
+      "end": 11258.7,
+      "speaker": "c18/SPEAKER_01",
+      "text": "Més paraules? Rafa, segona intervenció."
+    },
+    {
+      "start": 11258.7,
+      "end": 11263.7,
+      "speaker": "c18/SPEAKER_00",
+      "text": "Vale, bueno, a mi quasi m'ha passat igual que a José Manuel, però bueno, jo respecte a les intervencions de del portaveu del Partit Popular lo únic que té en clar és que va a la mateixa acadèmia d'anglès que la"
+    },
+    {
+      "start": 11400,
+      "end": 11403.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "exalcaldesa de Madrid Ana Botella"
+    },
+    {
+      "start": 11403.6,
+      "end": 11414.8,
+      "speaker": "c19/SPEAKER_00",
+      "text": "i que el el portavoz de de VOX que té d'interès real a Valladolid perquè igual que el pis d'allà passava per allà, no? I aprofita per a traure lo del l'avortament."
+    },
+    {
+      "start": 11414.8,
+      "end": 11424.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "En fi, eh jo crec que hui hem d'alçar la nostra veu per a parlar de allò que molts volen silenciar, el genocidi que se està cometent contra el poble palestí."
+    },
+    {
+      "start": 11424.6,
+      "end": 11436.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "No és una acusació llugera, és una definició jurídica establerta per la Convenció de 1948 i ja considerada plausible per la Cort Internacional de Justícia."
+    },
+    {
+      "start": 11436.6,
+      "end": 11447.7,
+      "speaker": "c19/SPEAKER_00",
+      "text": "No es tracta d'una opció opinió política, sinó de dades, fets i evidències reconegudes per les principals organitzacions internacionals."
+    },
+    {
+      "start": 11447.7,
+      "end": 11455.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Des d'octubre de 2023 Israel ha llançat una ofensiva militar devastadora sobre la Franja de Gaza. Les xifres son escalfoses,"
+    },
+    {
+      "start": 11455.6,
+      "end": 11461.3,
+      "speaker": "c19/SPEAKER_00",
+      "text": "segons les autoritats sanitàries de Gaza, més de 57.000 persones han estat assassinades."
+    },
+    {
+      "start": 11461.3,
+      "end": 11470.8,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Però segons estudis independents i enquestes sobre el terreny, com els publicats a The Lancet i Nature,"
+    },
+    {
+      "start": 11470.8,
+      "end": 11481.3,
+      "speaker": "c19/SPEAKER_00",
+      "text": "les víctimes mortals reals superen el 70.000 i podrien arribar a 84.000 sense comptar les morts indirectes per fam, desnutrició, malalties i col·lapse del sistema sanitari."
+    },
+    {
+      "start": 11481.3,
+      "end": 11490.7,
+      "speaker": "c19/SPEAKER_00",
+      "text": "La majoria son dones, xiquets i xiquetes. Més del 90 per cent de les llars han sigut arrasades. Gaza s'ha convertit en una extensió de runes i desesperació."
+    },
+    {
+      "start": 11490.7,
+      "end": 11500.8,
+      "speaker": "c19/SPEAKER_00",
+      "text": "S'han bombardejat hospitals, escoles, plantes d'aigua, clíniques de fertilitat, forns de pa."
+    },
+    {
+      "start": 11500.8,
+      "end": 11510.1,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Israel ha bloquejat l'entrada d'aliments, aigua i ajuda humanitària. Ha utilitzat la fam com a arma de guerra i ha destruït"
+    },
+    {
+      "start": 11510.1,
+      "end": 11519.5,
+      "speaker": "c19/SPEAKER_00",
+      "text": "de manera deliberada qualsevol possibilitat de supervivència. La relatora especial de la ONU, Francesca Albanese,"
+    },
+    {
+      "start": 11519.5,
+      "end": 11529,
+      "speaker": "c19/SPEAKER_00",
+      "text": "ho diu clarament, es tracta d'una campanya genocida amb voluntat de destrucció total o parcial del poble palestí."
+    },
+    {
+      "start": 11529,
+      "end": 11536.2,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Aquesta denúncia està avalada per Amnistia Internacional. Això no és una guerra entre iguals, és una ocupació colonial,"
+    },
+    {
+      "start": 11536.2,
+      "end": 11545.2,
+      "speaker": "c19/SPEAKER_00",
+      "text": "un règim d'apartheid que utilitza tots els mitjans de destrucció disponibles contra una població civil empresonada"
+    },
+    {
+      "start": 11545.2,
+      "end": 11555.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "i tot això passa amb la complicitat d'Occident, des dels Estats Units, de la Unió Europea i de governs que continuen enviant armes, diners i suport diplomàtic."
+    },
+    {
+      "start": 11555.6,
+      "end": 11560.9,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Nosaltres des d'aquest plenari tenim la responsabilitat de no callar. Gràcies."
+    },
+    {
+      "start": 11560.9,
+      "end": 11577.3,
+      "speaker": "c19/SPEAKER_01",
+      "text": "[inaudible]"
+    },
+    {
+      "start": 11577.3,
+      "end": 11584.2,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Perdon. Què José Manuel que dir que este conflicte no és nou. Però l'actual, l'actual ha començat el 7 d'octubre."
+    },
+    {
+      "start": 11584.2,
+      "end": 11593.3,
+      "speaker": "c19/SPEAKER_02",
+      "text": "I crec que dir que no és nou que sé que existix des de fa molts anys. Com tamé sé que ha governat Biden"
+    },
+    {
+      "start": 11593.3,
+      "end": 11602.8,
+      "speaker": "c19/SPEAKER_02",
+      "text": "en Estats Units i no fer res, ha governat Obama, Premi Nobel de la Pau i hi ha iniciat guerres com a president d'Estats Units"
+    },
+    {
+      "start": 11602.8,
+      "end": 11611.2,
+      "speaker": "c19/SPEAKER_02",
+      "text": "i no és Trump ni del mateix partit que Trump i no diuen res tampoc en aquell moment sobre Israel,"
+    },
+    {
+      "start": 11611.2,
+      "end": 11617.4,
+      "speaker": "c19/SPEAKER_02",
+      "text": "i quan tenien el poder Estats Units per a fer-ho. Lo que passa és que ara està Trump i la culpa és d'Estats Units que apoya, però quan"
+    },
+    {
+      "start": 11617.4,
+      "end": 11625.8,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Estats Units estava governat per Biden o per Obama no diuen res vostès, premi Nobel de la Pau, un senyor que inicia la guerra."
+    },
+    {
+      "start": 11625.8,
+      "end": 11634.3,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Jo sé que n'hi ha morts i estem en contra de les morts tant de la gent israeliana com la gent palestina."
+    },
+    {
+      "start": 11634.3,
+      "end": 11645.5,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Sé que s'ataquen hospitals i edificis on mor molta gent que no té res que veure en este conflicte, però sé que molts"
+    },
+    {
+      "start": 11645.5,
+      "end": 11652.8,
+      "speaker": "c19/SPEAKER_02",
+      "text": "gasten escuts humans com a escuts humans a gent que no té res que veure. Sé que se llancen, perquè ho diuen les notícies,"
+    },
+    {
+      "start": 11652.8,
+      "end": 11660.6,
+      "speaker": "c19/SPEAKER_02",
+      "text": "perquè llisc tant les notícies que son bones com les roïnes per a vostès, sé que se gasten hospitals i infraestructures socials per a llançar atacs a Israel"
+    },
+    {
+      "start": 11660.6,
+      "end": 11667.3,
+      "speaker": "c19/SPEAKER_02",
+      "text": "i vostès això supose que tamé ho llegiran i ho voran. I que s'ataquen a atacs hospitals i se bombardegen tamé ho veig"
+    },
+    {
+      "start": 11667.3,
+      "end": 11674.6,
+      "speaker": "c19/SPEAKER_02",
+      "text": "i ho trobe mal tamé. Però que se gasten hospitals per a llançar atacs tamé ho trobe mal. Què és un genocidi i ho diu una relatora?"
+    },
+    {
+      "start": 11674.6,
+      "end": 11682.8,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Bé, quants relators callen de tots els partits a nivell internacional? Per què no actuen a nivell internacional en les organitzacions que vostès tenen poder? Per què no actuen?"
+    },
+    {
+      "start": 11682.8,
+      "end": 11688.7,
+      "speaker": "c19/SPEAKER_02",
+      "text": "Per què no fan algo? Per què no diuen res? I Rafa quan vulgues te ret a parlar en anglés, quan vulgues."
+    },
+    {
+      "start": 11688.7,
+      "end": 11699.1,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Les meues paraules des d'allà des d'ubicat ja. Doncs no, ja no val. Se van estar ahí enfrontant-se uns als altres ja."
+    },
+    {
+      "start": 11699.1,
+      "end": 11703.4,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Les meues paraules qui toca? Un minut. José Luis no val."
+    },
+    {
+      "start": 11703.4,
+      "end": 11714.9,
+      "speaker": "c19/SPEAKER_03",
+      "text": "La gent no mor, la gent és assassinada, també és important els conceptes. I és que eh lo que està passant, per exemple, per posar un exemple de lo que fa el Govern Estatal és"
+    },
+    {
+      "start": 11714.9,
+      "end": 11725.2,
+      "speaker": "c19/SPEAKER_03",
+      "text": "quan dona la cara i i promou polítiques a nivell econòmic per la pau, lo que fa és ser amenaçat per Trump."
+    },
+    {
+      "start": 11725.2,
+      "end": 11737.8,
+      "speaker": "c19/SPEAKER_03",
+      "text": "O siga, vull dir, al final eh és veritat que no són iguals, uns defensen la causa palestina, altres no, uns defensen"
+    },
+    {
+      "start": 11737.8,
+      "end": 11747.8,
+      "speaker": "c19/SPEAKER_03",
+      "text": "eh governs que practiquen genocidis i altres defensen els drets humans i eixes coses, perquè eh lo que, o siga, quan"
+    },
+    {
+      "start": 11747.8,
+      "end": 11756.5,
+      "speaker": "c19/SPEAKER_03",
+      "text": "hi ha un conflicte, que és lo que parlava abans, hi ha que veure la realitat, el context. I és veritat que la causa palestina té molta història"
+    },
+    {
+      "start": 11756.5,
+      "end": 11763.3,
+      "speaker": "c19/SPEAKER_03",
+      "text": "i no és un conflicte actual. Si has dit que és un conflicte actual, no és un conflicte actual, és un conflicte que té moltíssima història"
+    },
+    {
+      "start": 11763.3,
+      "end": 11773.9,
+      "speaker": "c19/SPEAKER_03",
+      "text": "i tu parles de de d'un cas actual que va ser l'atac terrorista de Hamàs que torne a repetir que és condemnable absolutament i és deplorable, però no és el inici de res."
+    },
+    {
+      "start": 11773.9,
+      "end": 11785.6,
+      "speaker": "c19/SPEAKER_03",
+      "text": "O siga dir, la causa palestina porta molta història. Haleshores no hem de confondre a la gent i lo que hem de fer és estar al costat dels drets humans i per descomptat defensar"
+    },
+    {
+      "start": 11785.6,
+      "end": 11796.6,
+      "speaker": "c19/SPEAKER_03",
+      "text": "qualsevol mesura per a que puga acabar el genocidi i lo que representa el PP i sobre tot lo que representa la extrema dreta que defensa bombardejos és deplorable, lamentable i és una vergonya"
+    },
+    {
+      "start": 11796.6,
+      "end": 11804,
+      "speaker": "c19/SPEAKER_03",
+      "text": "i lo que hauria de fer és demanar disculpes si no defenseu que les persones siguen assassinades. Gràcies."
+    },
+    {
+      "start": 11804,
+      "end": 11809.8,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Última intervenció un minut."
+    },
+    {
+      "start": 11809.8,
+      "end": 11816.7,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Gràcies. Davant d'un genocidi no n'hi ha neutralitat possible."
+    },
+    {
+      "start": 11816.7,
+      "end": 11823.8,
+      "speaker": "c19/SPEAKER_00",
+      "text": "La neutralitat és complicitat, el silenci col·laboració i la inacció una condemna."
+    },
+    {
+      "start": 11823.8,
+      "end": 11832.1,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Com a representants públics tenim el deure de parlar clar, de sumar-nos a la pressió internacional per aturar la barbàrie,"
+    },
+    {
+      "start": 11832.1,
+      "end": 11842.9,
+      "speaker": "c19/SPEAKER_00",
+      "text": "de tallar des dels nostres municipis tota complicitat institucional, econòmica o política amb un Estat que vulnera cada dia el dret internacional i la dignitat humana."
+    },
+    {
+      "start": 11842.9,
+      "end": 11853.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "Per això, hui reclamem l'atura immediata de l'ofensiva israeliana, sancions polítiques i comercials, embargament d'armes,"
+    },
+    {
+      "start": 11853.6,
+      "end": 11862.6,
+      "speaker": "c19/SPEAKER_00",
+      "text": "reconeixement del genocidi i suport actiu a la causa del poble palestí. Perquè la solidaritat no és una foto ni un comunicat,"
+    },
+    {
+      "start": 11862.6,
+      "end": 11873.8,
+      "speaker": "c19/SPEAKER_00",
+      "text": "és una acció política i perquè davant d'un poble que lluita per viure la nostra obligació és estar al seu costat sempre. Gràcies."
+    },
+    {
+      "start": 11873.8,
+      "end": 11888.5,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Bueno, només faré alguna matització perquè no sé per a què ha fet il·lusió, però bueno, està en el llegitim el portaveu del Partit Popular a al president del Govern d'Espanya quan la moció lo que està condemnant son fets, no?"
+    },
+    {
+      "start": 11888.5,
+      "end": 11900.5,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Però bueno, com cada u fa la seua política, jo sols diré que la posició del president del Govern d'Espanya està recolzada per el 76 per cent dels països que conformen Nacions Unides."
+    },
+    {
+      "start": 11900.5,
+      "end": 11911.9,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Nacions Unides si vostè no ho sap, que crec que ho deuria de saber, perquè pràcticament és de primer de batxillerat, la ONU se conformà per la Segona Guerra Mundial,"
+    },
+    {
+      "start": 11911.9,
+      "end": 11923,
+      "speaker": "c19/SPEAKER_01",
+      "text": "a real de la Segona Guerra Mundial, de l'extermini tamé que va haver contra els jueus, les Nacions diuen que tenen que entendre's i formar una una coalició de pau, d'ahí naix"
+    },
+    {
+      "start": 11923,
+      "end": 11932.7,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Nacions Unides i d'ahí naix que en abans d'eixa guerra, en el 47, Nacions Unides en una resolució de de pràcticament aprovada per el 80 per cent"
+    },
+    {
+      "start": 11932.7,
+      "end": 11942.4,
+      "speaker": "c19/SPEAKER_01",
+      "text": "diu que tenen que haver dos Estats, el de jueu i el palestí i el àrab. I des d'hores Israel només que ha fet que anar a"
+    },
+    {
+      "start": 11942.4,
+      "end": 11952.1,
+      "speaker": "c19/SPEAKER_01",
+      "text": "massacrar, eh castigar al poble palestí quan Nacions Unides ja ho deia des de l'any 47. Però ara a més, en l'any 2025 se votà una resolució"
+    },
+    {
+      "start": 11952.1,
+      "end": 11961.4,
+      "speaker": "c19/SPEAKER_01",
+      "text": "i no Pedro Sánchez, de 193 països el 76 per cent digueren lo que diu el president del Govern d'Espanya."
+    },
+    {
+      "start": 11961.4,
+      "end": 11972.7,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Per tant, nosaltres estem orgullosos de que el president d'Espanya diga clarament que l'Estat palestí té que ser un Estat i n'hi ha que no ho diuen, però ho pensen, no ho diuen perquè tenen por a Estats Units,"
+    },
+    {
+      "start": 11972.7,
+      "end": 11985.5,
+      "speaker": "c19/SPEAKER_01",
+      "text": "no ho diuen perquè tenen por a altres qüestions d'àmbit diferent, però no perquè no ho pensen. I per cert, no va ser sol l'Albergallán, n'hi han quatre països de la Unió Europea que tamé ho recolzaren públicament."
+    },
+    {
+      "start": 11985.5,
+      "end": 11997.5,
+      "speaker": "c19/SPEAKER_01",
+      "text": "Però el 73 per cent, 76, perdó, de Nacions Unides, de països de del 193 recolzen lo que diu Pedro Sánchez. Per tant, vostès estan en un costat de la història que és, diríem, demagògica, no"
     }
   ],
   "rows": [
@@ -6081,6 +10191,150 @@
         }
       ],
       "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c04/SPEAKER_01",
+      "bloc": "PP",
+      "slug": "alberto-gimeno-calvo",
+      "heardAs": "Alberto",
+      "evidence": [
+        {
+          "spokenBy": "c04/SPEAKER_02",
+          "at": 2694,
+          "quote": "Alberto.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c04/SPEAKER_04",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": "Rafa",
+      "evidence": [
+        {
+          "spokenBy": "c04/SPEAKER_02",
+          "at": 2488,
+          "quote": "Compromís...",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c13/SPEAKER_04",
+      "bloc": "EU-Podem",
+      "slug": "jose-manuel-gallardo-martinez",
+      "heardAs": null,
+      "evidence": [
+        {
+          "spokenBy": "c13/SPEAKER_00",
+          "at": 7815,
+          "quote": "Esquerra Unida?",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c14/SPEAKER_04",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": "Rafa",
+      "evidence": [
+        {
+          "spokenBy": "c14/SPEAKER_02",
+          "at": 8972,
+          "quote": "Compromís, Rafa.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c15/SPEAKER_03",
+      "bloc": "PSOE",
+      "slug": "teresa-pozuelo-martin",
+      "heardAs": "Teresa",
+      "evidence": [
+        {
+          "spokenBy": "c15/SPEAKER_02",
+          "at": 9167,
+          "quote": "Més paraules, Teresa.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c15/SPEAKER_04",
+      "bloc": "PP",
+      "slug": "alberto-gimeno-calvo",
+      "heardAs": "Alberto",
+      "evidence": [
+        {
+          "spokenBy": "c15/SPEAKER_02",
+          "at": 9365,
+          "quote": "Partit Popular, Alberto.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": false,
+      "weak": false
+    },
+    {
+      "label": "c15/SPEAKER_05",
+      "bloc": "VOX",
+      "slug": "jose-luis-fernandez-santamaria",
+      "heardAs": "José",
+      "evidence": [
+        {
+          "spokenBy": "c15/SPEAKER_02",
+          "at": 9508,
+          "quote": "Ajustant-se, Vox, José.",
+          "relation": "turn-grant"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c16/SPEAKER_03",
+      "bloc": "EU-Podem",
+      "slug": "jose-manuel-gallardo-martinez",
+      "heardAs": null,
+      "evidence": [
+        {
+          "spokenBy": "c16/SPEAKER_03",
+          "at": 9805.3,
+          "quote": "a mi que forme part d'Esquerra Unida",
+          "relation": "back-reference"
+        }
+      ],
+      "namesIndividual": true,
+      "weak": false
+    },
+    {
+      "label": "c16/SPEAKER_04",
+      "bloc": "Compromís",
+      "slug": "rafael-folgado-navarro",
+      "heardAs": null,
+      "evidence": [
+        {
+          "spokenBy": "c16/SPEAKER_04",
+          "at": 10026.5,
+          "quote": "des de Compromís i crec que des de Esquerra Unida-Podem",
+          "relation": "back-reference"
+        }
+      ],
+      "namesIndividual": true,
       "weak": false
     }
   ],
@@ -6309,59 +10563,161 @@
       "label": "c12/SPEAKER_04",
       "reason": "ambiguous",
       "detail": "heard \"Rafa\" fits 2: Rafael Gómez Sánchez, Rafael Folgado Navarro"
+    },
+    {
+      "label": "c04/SPEAKER_03",
+      "reason": "unresolvable",
+      "detail": "heard \"Escamilla / José Manuel\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c04/SPEAKER_05",
+      "reason": "ambiguous",
+      "detail": "heard \"José Luis\" fits 2: José Luis Ramos March, José Luis Fernández Santamaría"
+    },
+    {
+      "label": "c13/SPEAKER_00",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "9.1s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c13/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "483.9s is SPEAKER_01, cited as SPEAKER_00"
+    },
+    {
+      "label": "c13/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "11s is SPEAKER_02, cited as SPEAKER_00"
+    },
+    {
+      "label": "c13/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "13.9s is SPEAKER_03, cited as SPEAKER_00"
+    },
+    {
+      "label": "c13/SPEAKER_05",
+      "reason": "roll-call",
+      "detail": "turn-grant at 20.3s «I Compromís?» is answered only by «Abstenció.» — a vote read back"
+    },
+    {
+      "label": "c14/SPEAKER_02",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 572s is followed by SPEAKER_04"
+    },
+    {
+      "label": "c14/SPEAKER_03",
+      "reason": "unresolvable",
+      "detail": "heard \"José Manuel\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c15/SPEAKER_01",
+      "reason": "ambiguous",
+      "detail": "heard \"Rafa\" fits 2: Rafael Gómez Sánchez, Rafael Folgado Navarro"
+    },
+    {
+      "label": "c15/SPEAKER_02",
+      "reason": "evidence-outside-transcript",
+      "detail": "no segment contains 595s"
+    },
+    {
+      "label": "c16/SPEAKER_01",
+      "reason": "unresolvable",
+      "detail": "heard \"presidente del pleno\" but the cited quote does not contain it"
+    },
+    {
+      "label": "c17/SPEAKER_00",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "324.7s is SPEAKER_05, cited as SPEAKER_00"
+    },
+    {
+      "label": "c17/SPEAKER_01",
+      "reason": "roll-call",
+      "detail": "turn-grant at 290.8s «¿Grup Socialista?» is answered only by «A favor.» — a vote read back"
+    },
+    {
+      "label": "c17/SPEAKER_02",
+      "reason": "roll-call",
+      "detail": "turn-grant at 293.8s «¿Partido Popular?» is answered only by «En contra.» — a vote read back"
+    },
+    {
+      "label": "c17/SPEAKER_03",
+      "reason": "roll-call",
+      "detail": "turn-grant at 296.2s «¿Vox?» is answered only by «En contra.» — a vote read back"
+    },
+    {
+      "label": "c17/SPEAKER_04",
+      "reason": "roll-call",
+      "detail": "turn-grant at 298.9s «¿Esquerra Unida Podem?» is answered only by «A favor.» — a vote read back"
+    },
+    {
+      "label": "c17/SPEAKER_05",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "324.7s is SPEAKER_05, cited as SPEAKER_00"
+    },
+    {
+      "label": "c18/SPEAKER_00",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "30.7s is SPEAKER_00, cited as SPEAKER_01"
+    },
+    {
+      "label": "c18/SPEAKER_01",
+      "reason": "relation-contradicted",
+      "detail": "turn-grant, but 84.1s is followed by SPEAKER_03"
+    },
+    {
+      "label": "c18/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "58.7s is SPEAKER_02, cited as SPEAKER_01"
+    },
+    {
+      "label": "c18/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "84.1s is SPEAKER_03, cited as SPEAKER_01"
+    },
+    {
+      "label": "c18/SPEAKER_04",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "274.5s is SPEAKER_04, cited as SPEAKER_01"
+    },
+    {
+      "label": "c18/SPEAKER_05",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "447.4s is SPEAKER_05, cited as SPEAKER_00"
+    },
+    {
+      "label": "c19/SPEAKER_00",
+      "reason": "unresolvable",
+      "detail": "no name in the cited quote and the party is not single-seat"
+    },
+    {
+      "label": "c19/SPEAKER_01",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "303.4s is SPEAKER_03, cited as SPEAKER_01"
+    },
+    {
+      "label": "c19/SPEAKER_02",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "288.7s is SPEAKER_01, cited as SPEAKER_02"
+    },
+    {
+      "label": "c19/SPEAKER_03",
+      "reason": "evidence-speaker-mismatch",
+      "detail": "303.4s is SPEAKER_03, cited as SPEAKER_01"
     }
   ],
   "stats": {
     "chunksExpected": 27,
-    "chunksTranscribed": 11,
+    "chunksTranscribed": 19,
     "failedChunks": [
       {
         "chunk": 0,
         "why": "covered 0% (floor 85%)",
-        "attempts": 2,
+        "attempts": 3,
         "givenUpUnder": {
           "prompt": "speaker-map-v2",
           "floor": 0.85,
           "thinking": "low"
         }
-      },
-      {
-        "chunk": 4,
-        "why": "covered 84% (floor 85%)",
-        "attempts": 1,
-        "givenUpUnder": {
-          "prompt": "speaker-map-v2",
-          "floor": 0.85,
-          "thinking": "low"
-        }
-      },
-      {
-        "chunk": 13,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 14,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 15,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 16,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 17,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 18,
-        "why": "never attempted (call budget spent; resumes next run)"
-      },
-      {
-        "chunk": 19,
-        "why": "never attempted (call budget spent; resumes next run)"
       },
       {
         "chunk": 20,
@@ -6392,20 +10748,20 @@
         "why": "never attempted (call budget spent; resumes next run)"
       }
     ],
-    "labelsSeen": 57,
-    "rowsAccepted": 13,
-    "rowsRejected": 45,
+    "labelsSeen": 42,
+    "rowsAccepted": 22,
+    "rowsRejected": 73,
     "rejectedBy": {
-      "unresolvable": 8,
-      "roll-call": 11,
-      "evidence-outside-transcript": 6,
+      "unresolvable": 12,
+      "roll-call": 16,
+      "evidence-outside-transcript": 7,
       "short-answer": 1,
-      "evidence-speaker-mismatch": 11,
-      "relation-contradicted": 4,
-      "ambiguous": 4
+      "evidence-speaker-mismatch": 25,
+      "relation-contradicted": 6,
+      "ambiguous": 6
     },
-    "attemptedThisRun": 11,
+    "attemptedThisRun": 9,
     "apiCalls": 16,
-    "coverage": 0.4483729124829233
+    "coverage": 0.7419952072026348
   }
 }
