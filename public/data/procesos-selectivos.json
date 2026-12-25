@@ -1,36 +1,41 @@
 {
-  "generatedAt": "2026-12-24T12:04:15.203Z",
+  "generatedAt": "2026-12-25T08:55:03.014Z",
   "source": "https://www.ribarroja.es/es/noticia/publicaciones-procesos-selectivos",
   "titulos": {
     "enteros": 8,
     "cortados": 10,
-    "completados": 10,
-    "reutilizados": 0,
+    "completados": 9,
+    "reutilizados": 1,
     "sinCompletar": []
   },
   "plazos": {
-    "conPlazo": 6,
-    "sinCalendario": 4,
+    "conPlazo": 4,
+    "sinCalendario": 3,
     "sinPlazo": {
-      "sin-anuncio": 9,
+      "sin-anuncio": 8,
       "sin-regla": 0,
-      "ambiguo": 1,
-      "varios-plazos": 1,
-      "reabierto": 1
+      "ambiguo": 0,
+      "varios-plazos": 0,
+      "reabierto": 0
     },
-    "sinLeer": 0,
-    "reutilizados": 0,
-    "paginasFallidas": [],
+    "sinLeer": 6,
+    "reutilizados": 2,
+    "paginasFallidas": [
+      {
+        "url": "https://www.ribarroja.es/es/tablon_de_anuncios/publicaciones_procesos_selectivos/proceso_selectivo_bolsa_de_oficiales_de_policia_para_nombramientos_provisionales__por_mejora_de_empleo__mediante_concurso_oposicion/contenidos/4121231/8777914",
+        "motivo": "The operation was aborted due to timeout"
+      }
+    ],
     "pdfs": {
       "enlazados": 93,
       "leidos": 93,
-      "deCache": 0,
+      "deCache": 93,
       "fallidos": []
     },
     "boe": {
-      "pedidos": 4,
-      "leidos": 4,
-      "deCache": 0,
+      "pedidos": 5,
+      "leidos": 5,
+      "deCache": 2,
       "sinSumario": 0,
       "fallidos": 0,
       "nuevos": 0,
@@ -278,7 +283,7 @@
   ],
   "boe": {
     "recorridoDesde": "2022-10-01",
-    "recorridoHasta": "2026-12-24",
+    "recorridoHasta": "2026-12-25",
     "diasFallidos": [],
     "anuncios": [
       {

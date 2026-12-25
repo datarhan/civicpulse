@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T12:05:52.913Z",
+  "generatedAt": "2026-12-25T09:00:16.085Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1463,23 +1463,6 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "1af6560",
-      "articleFingerprint": "106jgdk",
-      "outlet": "Mundo Deportivo",
-      "outletHost": "mundodeportivo.com",
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNNmQ4YWxmV0Z5Wkl6OXpYRzI2ZnJNZHhXSVJ6OVd4TjNFM2J4YzM4b3NKcGxrdnN1S19ua0dCczJtYmNnd1lXdUo0YzEwYmV4V21XU1ZFaGQ4c0tTLUtwaWZ1Ykttdk1Eb3Vma2VGYm1CdVVhd3M4amJnd3dXSmRvR1MzbzE5VzJBVzBPOFV0dElYN3hxMGt3Si1xX0dJU0xfblE?oc=5",
-      "date": "2026-11-25T08:00:00.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": true,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 2
     }
   ],
   "outlets": [
@@ -1604,22 +1587,6 @@
         "parcial": 0,
         "contradicho": 0,
         "sin-datos": 1,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 0,
-      "meanTrustScore": 2,
-      "verifiedRatio": null,
-      "contradictedRatio": null
-    },
-    {
-      "outlet": "Mundo Deportivo",
-      "outletHost": "mundodeportivo.com",
-      "articleCount": 2,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 0,
         "promesa-repetida": 0
       },
       "checkedClaims": 0,
@@ -1820,6 +1787,22 @@
       "contradictedRatio": null
     },
     {
+      "outlet": "Mundo Deportivo",
+      "outletHost": "mundodeportivo.com",
+      "articleCount": 1,
+      "verdictCounts": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      },
+      "checkedClaims": 0,
+      "meanTrustScore": 2,
+      "verifiedRatio": null,
+      "contradictedRatio": null
+    },
+    {
       "outlet": "La Razón",
       "outletHost": "larazon.es",
       "articleCount": 1,
@@ -1853,7 +1836,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "d687acc3dc81",
+    "plenos-agendas.json": "fe77fb49c6a9",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "d04b80d99b62",
     "promises.json": "fea8947324ef"

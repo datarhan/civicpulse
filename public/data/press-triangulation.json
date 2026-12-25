@@ -1,10 +1,9 @@
 {
-  "generatedAt": "2026-12-24T12:05:52.926Z",
+  "generatedAt": "2026-12-25T09:00:16.118Z",
   "clusters": [
     {
-      "clusterId": "106jgdk",
+      "clusterId": "1fjk2rc",
       "articleIds": [
-        "1af6560",
         "1jyax7s",
         "44du5s",
         "6ag2pr",
@@ -23,7 +22,7 @@
         "Mundo Deportivo"
       ],
       "fuentesOficiales": [],
-      "earliestDate": "2026-11-25T08:00:00.000Z",
+      "earliestDate": "2026-11-29T08:00:00.000Z",
       "latestDate": "2026-12-21T15:07:31.000Z",
       "verdictMix": {
         "verificado": 0,
@@ -131,7 +130,7 @@
     "triangulated3Plus": 2
   },
   "builtFrom": {
-    "plenos-agendas.json": "d687acc3dc81",
+    "plenos-agendas.json": "fe77fb49c6a9",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "d04b80d99b62",
     "promises.json": "fea8947324ef"
