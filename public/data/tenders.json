@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T11:53:02.015Z",
+  "generatedAt": "2026-12-25T11:45:30.830Z",
   "source": {
     "contracts": "https://ribalicita.ribarroja.es/api/v1/data/data.csv?sql=select%20*%20from%20contratos",
     "tenders": "https://ribalicita.ribarroja.es/api/v1/data/data.csv?sql=select%20*%20from%20licitaciones",
@@ -488,7 +488,7 @@
   "identidadDeFilas": {
     "ultima": {
       "medida": true,
-      "comparadoCon": "2026-12-23T11:47:05.085Z",
+      "comparadoCon": "2026-12-24T11:53:02.015Z",
       "conClaveAntes": 811,
       "conClaveAhora": 811,
       "sinClaveAntes": 0,
@@ -516,7 +516,7 @@
         "idMovidos": [],
         "bajas": []
       },
-      "medidoEn": "2026-12-24T11:53:02.015Z"
+      "medidoEn": "2026-12-25T11:45:30.830Z"
     },
     "movimientos": [
       {
