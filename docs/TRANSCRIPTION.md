@@ -39,7 +39,7 @@ transcript is where published verbatim quotes come from. Same recording
 - `mlx`: «la radiografía de la gestión dice mucho que desechar»
 
 Another setting does not fix it. On two 6-minute windows of `1sk3q3c`, `ca`
-translated the Castilian instead, and detecting the language every 30 s added
+translated part of the Castilian instead, and detecting the language every 30 s added
 «Gràcies» the published transcript does not have and dropped sentences. `local`
 was not measured; it is the same weights with the same forced language. No human
 transcript exists to score any engine against, so this compares two machines.

@@ -12,7 +12,7 @@
 #   «fons pròpiament propis de l'Ajuntament 10.440.000 Euros»
 #     → «fondos propios del ayuntamiento, de 1.440.000 euros»
 # Cambiar el idioma no lo arregla. En dos tramos de 6 min de `1sk3q3c`, con `ca`
-# traduce el castellano, y detectándolo cada 30 s añade «Gràcies» que la otra
+# traduce parte del castellano, y detectándolo cada 30 s añade «Gràcies» que la otra
 # transcripción no recoge y se deja frases. `local` no se midió: son los mismos
 # pesos con el mismo idioma forzado.
 #
