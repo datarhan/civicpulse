@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:55:45.903Z",
+  "generatedAt": "2026-12-25T19:10:44.164Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1259,64 +1259,13 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "1aq15hs",
-      "articleFingerprint": "gaotcc",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/nueva-urbanizaci%C3%B3n-en-calle-joan-martorell-y-colindantes",
-      "date": "2026-11-25T14:04:20.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
-      "articleId": "9492vp",
-      "articleFingerprint": "v0n624",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/consulta-p%C3%BAblica-modificaci%C3%B3n-ordenanza-fiscal-tasa-servicio-escuela-de-verano",
-      "date": "2026-11-25T13:06:13.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
-      "articleId": "1n25k1v",
-      "articleFingerprint": "v5pkd0",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/riba-roja-conmemora-el-25n-bajo-el-lema-%C2%ABmalamente%C2%BB%2C-con-la-participaci%C3%B3n-de-los-centros-educativos-y-una-llamada-colectiva-contra-la-violencia-machista",
-      "date": "2026-11-25T12:28:07.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 30,
+      "articleCount": 27,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
@@ -1325,7 +1274,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 9,
-      "meanTrustScore": 1.93,
+      "meanTrustScore": 2.04,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1667,7 +1616,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "893289a79365",
+    "plenos-agendas.json": "0c0fc94f59de",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "2a2eb697d3d3",
     "promises.json": "fea8947324ef"
