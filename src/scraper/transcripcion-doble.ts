@@ -138,6 +138,23 @@ function parecido(a: string, b: string): number {
   return 1 - fila[b.length] / Math.max(a.length, b.length)
 }
 
+/**
+ * «€», «%» o una raya sueltos no se alinean con nada, pero son texto: van con la
+ * palabra anterior, o con la primera si abren el trozo.
+ */
+function pegarSignos(textos: readonly string[]): string[] {
+  const out: string[] = []
+  let delante = ''
+  for (const t of textos) {
+    if (plegar(t)) {
+      out.push(delante + t)
+      delante = ''
+    } else if (out.length > 0) out[out.length - 1] += ` ${t}`
+    else delante += `${t} `
+  }
+  return out
+}
+
 /** Lo mismo en el lado que cronometra: el grupo va del principio del primero al fin del último. */
 function juntarPalabras(palabras: readonly PalabraCronometrada[]): PalabraCronometrada[] {
   let i = 0
@@ -252,7 +269,7 @@ export function unirTrozo(
     ok: false,
     motivo: `trozo ${indice}: ${motivo}`,
   })
-  const a = fichas(juntarMillares(trozo.texto.split(/\s+/).filter(Boolean)))
+  const a = fichas(juntarMillares(pegarSignos(trozo.texto.split(/\s+/).filter(Boolean))))
   // El que cronometra trae cada palabra suelta; las que son sólo signo se caen
   // de las dos listas a la vez, para que los índices sigan valiendo.
   const crono = juntarPalabras(trozo.palabras.filter((p) => plegar(p.texto)))

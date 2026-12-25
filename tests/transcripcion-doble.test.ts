@@ -105,6 +105,13 @@ describe('unirTrozo · las disputas', () => {
     expect(r.texto).toContain('115 000 euros')
   })
 
+  it('no se pierde ni un signo suelto: «48 500 €» sale con su €', () => {
+    // La unión tiraba lo que no llevaba letras ni cifras: 44 signos en `1sk3q3c`.
+    const t = '— Hay 48 500 € , el 20 % del total. — Vale.'
+    const r = une(t, cronometra('Hay 48.500 euros, el 20 por ciento del total. Vale.'))
+    expect(r.lineas.map((l) => l.texto).join(' ')).toBe(t)
+  })
+
   it('un año y el número que lo sigue no se juntan', () => {
     const r = une('Del 2004 100 euros van bien.', cronometra('Del 2004 200 euros van bien.'))
     expect(r.lineas[0].disputas).toEqual([{ tipo: 'cifra', palabras: '100', tiempos: '200' }])
