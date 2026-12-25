@@ -69,24 +69,61 @@ const SENTIDO: Array<[RegExp, VoteDirection]> = [
 ]
 
 /**
- * «por … acordó/acuerda» — la cláusula de una votación del pleno. La cola nominal
+ * «por … acordó/acuerda» — la cláusula de una votación del pleno. También «adoptó
+ * el siguiente acuerdo» (rmtyr, 31-07-2025: la RPT y la aprobación inicial del
+ * presupuesto 2025) y «se pronuncia a favor de la urgencia», con que una sesión
+ * extraordinaria y urgente vota su propia urgencia (fase `urgencia`, nunca fondo):
+ * sin ellos esa sesión entera salía sin votaciones. El verbo va DESPUÉS del
+ * recuento: un acuerdo citado en los antecedentes («el Ayuntamiento Pleno… adoptó
+ * el siguiente acuerdo: … por 11 votos») lo lleva antes y no casa. La cola nominal
  * se acota: una votación citada en los antecedentes («por 8 votos a favor, 6 en
  * contra y 7 abstenciones y continuar…») no lleva «acordó» cerca y no debe
  * alcanzar el de un párrafo lejano. Sin `\b` al final: en JS «ó» no es carácter
  * de palabra y `acordó\b` no casaría nunca ante «:».
  */
-const CLAUSULA =
-  /\bpor\s+(unanimidad[^,.:;]{0,60}?|\d+\s+votos?\s[\s\S]{0,700}?)\s*,?\s*(?:acord[óo]|acuerda)(?![a-záéíóúñ])/gi
+/**
+ * La unanimidad y lo que el acta le cuelga antes del verbo: «de los presentes», un
+ * inciso entre paréntesis («(la Concejala Sra. … se encontraba ausente…)», 1sqj7is-6)
+ * y «, y previa aceptación por el proponente de la enmienda…» (1ue92u4-5, 1du4rf5-7).
+ * Fuera del paréntesis no cruza un punto: «ratificado por unanimidad en la mesa de
+ * negociación. […] acordó» son dos frases y no una cláusula.
+ */
+const UNANIME = String.raw`unanimi(?:dad|tat)[^,.:;()]{0,60}?(?:\s*\([^()]{0,200}\)[^,.:;()]{0,40}?)?(?:\s*,?\s*y\s+previa\s+aceptaci[oó]n\s[^.:;]{0,320}?)?`
+/**
+ * El arranque nominal: «13 votos a favor…», «20 vots a favor…» (valenciano) y «el
+ * voto a favor de todos los presentes (…)» (19xkzxw-7).
+ */
+const NOMINAL = String.raw`(?:\d+\s+vot[oe]?s?\s|el\s+voto\s+a\s+favor\s+de\s+todos\s)[\s\S]{0,700}?`
+/**
+ * El verbo que cierra. En valenciano, «va acordar» y «acorda». El parser no da el
+ * resultado, sólo el reparto; por eso el literal de un rechazo llega hasta donde se
+ * ve que lo es: «acordó desestimar la moción», «va acordar desestimar la moció»,
+ * «desestima la moción» (otxq2c-6) y «no aprueba el acuerdo» (1qi8axv-4, sin el
+ * quórum). No se admite «aprueba» ni «desestima» a secas: son palabras corrientes
+ * del cuerpo de un punto y alcanzarían un recuento citado.
+ */
+const VERBO = String.raw`(?:(?:acord[óo]|acuerda|acorda|va\s+acordar)(?:\s+desestimar\s+la\s+moci[oó]n?)?|adopt[óo]\s+el\s+siguiente\s+acuerdo|se\s+pronuncia\s+a\s+favor\s+de\s+la\s+urgencia|desestima\s+la\s+moci[oó]n|no\s+aprueba\s+el\s+acuerdo)`
+/**
+ * «por»/«per». Y «miedo»: el acta del 07-07-2025 escribe «miedo 13 votos a favor» en
+ * dos mociones (1sk3q3c-14 y -15), errata suya donde iba «por».
+ */
+const CLAUSULA = new RegExp(
+  String.raw`\b(?:p[oe]r|miedo)\s+(${UNANIME}|${NOMINAL})\s*,?\s*(?<![a-záéíóúñ])${VERBO}(?![a-záéíóúñ])`,
+  'gi',
+)
+/** «…, va acordar per unanimitat:» (1qisc4g-3): el verbo va delante y no hay reparto. */
+const VA_ACORDAR_UNANIMITAT = /\bva\s+acordar\s+per\s+unanimitat\b/gi
 /** «fue aprobada por unanimidad» — el acta anterior, sin «acordó». */
 const APROBADA_UNANIMIDAD = /\baprobad[ao]s?\s+por\s+unanimidad[^,.:;]{0,60}/gi
 
-const SENTIDO_RE = String.raw`(?:a favor|en contra|abstenci[oó]n(?:es)?)`
+const SENTIDO_RE = String.raw`(?:a favor|en contra|abstenci[oó](?:n(?:e?s)?)?)`
 /**
- * Un tramo: «13 votos a favor (…)». El paréntesis acaba en «)» o, si el acta no
+ * Un tramo: «13 votos a favor (…)», «20 vots a favor (…)», «el voto a favor de todos
+ * los presentes (…)» —sin cifra propia—. El paréntesis acaba en «)» o, si el acta no
  * lo cierra, donde empieza el siguiente tramo («… y 3 abstenciones (»).
  */
 const TRAMO = new RegExp(
-  String.raw`(\d+)\s+(?:votos?\s+)?(${SENTIDO_RE})\s*\(([^()]*?)(?:\)|(?=(?:\s*,\s*|\s+y\s+)\d+\s+(?:votos?\s+)?${SENTIDO_RE}))`,
+  String.raw`(?:(\d+)\s+(?:vot[oe]?s?\s+)?|el\s+voto\s+)(${SENTIDO_RE})(?:\s+de\s+todos\s+los\s+presentes)?\s*\(([^()]*?)(?:\)|(?=(?:\s*,\s*(?:[yi]\s+)?|\s+[yi]\s+)\d+\s+(?:vot[oe]?s?\s+)?${SENTIDO_RE}))`,
   'gi',
 )
 
@@ -186,26 +223,85 @@ export function encabezadosActa(
 }
 
 function faseDe(texto: string, at: number, fin: number): FaseVotacion {
+  if (/a\s+favor\s+de\s+la\s+urgencia$/i.test(texto.slice(at, fin))) return 'urgencia'
   const despues = texto.slice(fin, fin + 80).replace(/\s+/g, ' ')
-  if (!/^\s*pasar\s+a\s+continuaci[oó]n\s+al\s+fondo/i.test(despues)) return 'fondo'
+  if (
+    !/^\s*(?:pasar\s+a\s+continuaci[oó]n\s+al\s+fondo|passar\s+a\s+continuaci[oó]\s+al\s+fons)/i.test(
+      despues,
+    )
+  )
+    return 'fondo'
   const antes = texto.slice(Math.max(0, at - 500), at).replace(/\s+/g, ' ')
-  return /declaraci[oó]n de (?:la )?urgencia/i.test(antes) ? 'urgencia' : 'ratificacion'
+  return /declaraci[oó]n? (?:de|d['’]) ?(?:la )?urg[eè]ncia/i.test(antes)
+    ? 'urgencia'
+    : 'ratificacion'
 }
+
+/**
+ * Si un trozo sin cifra nombra UN grupo y nada más. «VOX y PP» son dos, y «VOX y un
+ * concejal no adscrito» también, aunque el segundo no sea un grupo que se reconozca:
+ * con una conjunción dentro no se atribuye nada.
+ */
+const nombraUnSoloGrupo = (trozo: string) =>
+  blocDeActa(trozo.trim()) != null && !/\s[yie]\s/i.test(trozo)
 
 /** Marca en `sinMapear` de una cláusula no unánime de la que no se leyó ningún grupo. */
 export const SIN_DESGLOSE = '(cláusula sin desglose legible)'
 
+/** El pie de cada página («URL https://…verifyDocs.jsp Identificador MicM e0JW … zBc=»), que pdftotext mete donde caiga (otxq2c-4, 1wqaaog-4). */
+const PIE_DE_PAGINA = /URL\s+https?:\S+\s+Identificador\s+(?:\S{4}\s+){6}\S{3}=/g
+/** Una nota dentro del paréntesis: «(6 PP (estando ausente … el Sr. …) y 1 Compromís…)» (hp3y4s-7). */
+const NOTA_ANIDADA = /(\([^()]*)\((?!\s*\d)[^()]*\)(?=[^()]*\))/g
+/** Lo que el acta declara por sentido, con o sin paréntesis detrás. */
+const DECLARADO = new RegExp(String.raw`(\d+)\s+(?:vot[oe]?s?\s+)?(${SENTIDO_RE})`, 'gi')
+const ROTULO: Record<string, string> = {
+  a_favor: 'a favor',
+  en_contra: 'en contra',
+  abstencion: 'abstención',
+}
+
+/**
+ * Los sentidos cuyos escaños leídos no suman lo que el acta declara. Un reparto que
+ * perdía un grupo salía como leído entero y nada lo decía (cinco, el 25-12-2026).
+ */
+function descuadres(plano: string, blocs: VotacionActa['blocs']): string[] {
+  const declarado = new Map<VoteDirection, number>()
+  for (const m of plano.matchAll(DECLARADO)) {
+    const d = SENTIDO.find(([re]) => re.test(m[2]))![1]
+    declarado.set(d, (declarado.get(d) ?? 0) + Number(m[1]))
+  }
+  const arranque = /^\s*(\d+)\s+vot[oe]?s?\s/i.exec(plano)
+  const conSentido = new RegExp(String.raw`^\s*\d+\s+vot[oe]?s?\s+${SENTIDO_RE}`, 'i')
+  if (arranque && !conSentido.test(plano)) return [`(${arranque[1]} votos sin sentido legible)`]
+  return [...declarado].flatMap(([d, n]) => {
+    const leidos = blocs.reduce((s, b) => s + (b.direction === d ? (b.seats ?? 0) : 0), 0)
+    return leidos === n ? [] : [`(${ROTULO[d]}: el acta declara ${n} y se leen ${leidos})`]
+  })
+}
+
 function blocsDe(clausula: string): Pick<VotacionActa, 'blocs' | 'sinMapear'> {
   const blocs: VotacionActa['blocs'] = []
   const sinMapear: string[] = []
-  const plano = clausula.replace(/\s+/g, ' ')
+  const plano = clausula
+    .replace(PIE_DE_PAGINA, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(NOTA_ANIDADA, '$1')
   for (const t of plano.matchAll(TRAMO)) {
     const direction = SENTIDO.find(([re]) => re.test(t[2]))![1]
     // «…, 1 EUPV- Unides Podem, y 1 VOX)» (qz6weg, punto 10): la «y» tras la coma
     // también separa, o «y 1 VOX» se quedaría sin número delante.
-    for (const parte of t[3].split(/,\s*(?:y\s+(?=\d))?|\s+y\s+(?=\d)/)) {
-      if (!parte.trim()) continue
-      const pm = /^\s*(\d+)\s+(.+?)\s*$/.exec(parte)
+    // En valenciano separa «i», y el acta la pega a la cifra: «(7 PP i1 VOX)» (1080zow-4).
+    // Y a veces falta la coma: «7 PP 1 Compromís» (brxx5g-11).
+    const partes = t[3]
+      .split(/\s*,\s*(?:[yi]\s*(?=\d))?|\s+[yi]\s*(?=\d)|\s+(?=\d+\s+[A-ZÁÉÍÓÚÑ])/)
+      .filter((x) => x.trim())
+    for (const parte of partes) {
+      let pm = /^\s*(\d+)\s+(.+?)\s*$/.exec(parte)
+      // «1 abstención ( EUPV – Unides Podem per Riba-roja)» (19xkzxw-7): un solo grupo
+      // sin cifra toma la del tramo. Con dos o más no se reparte: se declaran.
+      if (!pm && partes.length === 1 && t[1] != null && nombraUnSoloGrupo(parte)) {
+        pm = /^(\d+)\s+(.+)$/.exec(`${t[1]} ${parte.trim()}`)
+      }
       if (!pm) {
         // Un trozo sin número no se pega a ningún grupo: se declara.
         sinMapear.push(parte.trim())
@@ -218,19 +314,29 @@ function blocsDe(clausula: string): Pick<VotacionActa, 'blocs' | 'sinMapear'> {
   }
   // Una cláusula nominal sin ningún tramo legible no es «nadie votó»: se declara.
   if (blocs.length === 0) sinMapear.push(SIN_DESGLOSE)
+  else sinMapear.push(...descuadres(plano, blocs))
   return { blocs, sinMapear }
 }
 
+interface Hallada {
+  at: number
+  fin: number
+  votacion: VotacionActa
+}
+
 export function parseVotacionesActa(texto: string, opciones: OpcionesActa = {}): VotacionActa[] {
-  const heads = encabezadosActa(texto, opciones)
+  return halladasDe(texto, encabezadosActa(texto, opciones)).map((h) => h.votacion)
+}
+
+function halladasDe(texto: string, heads: Array<{ n: number; at: number }>): Hallada[] {
   const puntoEn = (at: number) => [...heads].reverse().find((h) => h.at < at)?.n ?? null
 
-  const halladas: Array<{ at: number; fin: number; votacion: VotacionActa }> = []
+  const halladas: Hallada[] = []
   for (const m of texto.matchAll(CLAUSULA)) {
     const at = m.index!
     const fin = at + m[0].length
     const literal = m[0].replace(/\s+/g, ' ').trim()
-    const unanimidad = /^por\s+unanimidad/i.test(literal)
+    const unanimidad = /^p[oe]r\s+unanimi(?:dad|tat)/i.test(literal)
     const { blocs, sinMapear } = unanimidad ? { blocs: [], sinMapear: [] } : blocsDe(m[1])
     halladas.push({
       at,
@@ -245,7 +351,10 @@ export function parseVotacionesActa(texto: string, opciones: OpcionesActa = {}):
       },
     })
   }
-  for (const m of texto.matchAll(APROBADA_UNANIMIDAD)) {
+  for (const m of [
+    ...texto.matchAll(APROBADA_UNANIMIDAD),
+    ...texto.matchAll(VA_ACORDAR_UNANIMITAT),
+  ]) {
     const at = m.index!
     const fin = at + m[0].length
     if (halladas.some((h) => at < h.fin && fin > h.at)) continue
@@ -262,5 +371,144 @@ export function parseVotacionesActa(texto: string, opciones: OpcionesActa = {}):
       },
     })
   }
-  return halladas.sort((a, b) => a.at - b.at).map((h) => h.votacion)
+  return halladas.sort((a, b) => a.at - b.at)
+}
+
+/**
+ * Qué se sabe de la votación de fondo de un punto. `votado`: se leyó al menos una.
+ * `sin-votacion-declarada`: el acta dice por qué no la hay («se deja sobre la mesa»).
+ * `sin-fondo-esperado`: el punto es de una clase que no se vota (dación de cuenta,
+ * ruegos y preguntas, ratificar la urgencia de la sesión, el contenedor de urgencias…).
+ * `sin-leer`: nada de lo anterior — lo mira una persona. No es «no se votó»: es «no
+ * se leyó votación ni motivo», y un centinela nunca es un valor (regla 3).
+ */
+export const DESENLACES_COMPLETITUD = [
+  'votado',
+  'sin-votacion-declarada',
+  'sin-fondo-esperado',
+  'sin-leer',
+] as const
+export type DesenlaceCompletitud = (typeof DESENLACES_COMPLETITUD)[number]
+
+export interface PuntoActa {
+  itemNumber: number
+  /** Las primeras líneas del punto, en una, recortadas: para que una persona lo reconozca. */
+  titulo: string
+  desenlace: DesenlaceCompletitud
+  /** La frase del acta (declarada) o la clase de punto (sin fondo esperado). */
+  motivo?: string
+  /**
+   * Tramos del texto del punto que parecen una votación y que ninguna cláusula
+   * leída cubre: la fórmula «El Pleno, tras el debate…», un desglose con paréntesis
+   * («20 vots a favor (11 PSOE…») o un «El Pleno… por unanimidad». No pasan por el
+   * verbo que cierra la cláusula, que es lo que al parser se le escapa. Un indicio
+   * no es una votación: una cita en los antecedentes también lo deja. Y no ve un
+   * recuento sin paréntesis ni fórmula.
+   */
+  indicios: number
+  /** Votaciones leídas del punto con algo en `sinMapear`: se leyeron, pero no enteras. */
+  repartosIncompletos: number
+}
+
+export interface CompletitudActa {
+  puntos: PuntoActa[]
+  /** No se numeró ningún punto: no hay nada que dar por completo. */
+  sinEncabezados: boolean
+  /** Hay algo que una persona tiene que mirar antes de dar el acta por leída. */
+  aRevisar: boolean
+}
+
+/**
+ * «El Pleno, tras el debate que obra en su integridad en el Diario de Sesiones, …»
+ * (y «El Ple, després del debat…»): la fórmula con que el acta abre una votación.
+ * Vale aunque lo que siga no sea «N votos a favor (» ni «por unanimidad» —«por el
+ * voto a favor de todos los presentes (…)», 19xkzxw-7—. «En el Pleno, tras el
+ * debate…, se procedió a dar cuenta» es la de una dación y no cuenta.
+ */
+const FORMULA =
+  /(?<!\bEn\s)\bEl\s+Ple(?:no)?\s*,\s*(?:tras\s+el\s+debate|despr[eé]s\s+del\s+debat)\b/gi
+/** Un desglose con paréntesis, o «El Pleno… por unanimidad», fuera de la fórmula. */
+const RECUENTO =
+  /\b\d+\s+vot[oe]?s?\s+a\s+favor\s*\(|\bEl\s+Ple(?:no)?\b[^.]{0,160}?\bp[oe]r\s+unanimi(?:dad|tat)/gi
+/** Hasta dónde puede quedar, tras la fórmula, el «por» de su cláusula («…previa aceptación por el proponente…, por unanimidad»). */
+const ALCANCE_FORMULA = 400
+/** El acta DICE que el punto no se vota. «Pide dejar sobre la mesa» no lo dice. */
+const SOBRE_LA_MESA =
+  /[^.\n]*(?:(?:se\s+deja|queda)\s+sobre\s+la\s+mesa|se\s+retira\s+(?:el\s+(?:asunto|punto)|del\s+orden\s+del\s+d[ií]a))[^.]*\.?/i
+const SIN_FONDO =
+  /dar\s+cuenta|daci[oó]n\s+(?:de\s+)?cuenta|ruegos\s+y\s+preguntas|confirmaci[oó]n\s+de\s+asistencia|(?:asuntos?|despacho)\s+de\s+urgencia|ratifica(?:r|ci[oó]n)\s+(?:el\s+car[aá]cter\s+urgente|del\s+orden\s+del\s+d[ií]a)|toma\s+de\s+(?:raz[oó]n|posesi[oó]n)/i
+
+/**
+ * Tramos del punto que parecen una votación y que ninguna cláusula leída cubre.
+ * Una fórmula sin cláusula leída a continuación cuenta uno, y los recuentos que le
+ * siguen dentro de su alcance son esa misma votación, no otra.
+ */
+function indiciosDe(cuerpo: string, base: number, halladas: Hallada[]): number {
+  const sueltas: number[] = []
+  for (const m of cuerpo.matchAll(FORMULA)) {
+    const at = base + m.index!
+    if (!halladas.some((x) => x.at >= at && x.at - at <= ALCANCE_FORMULA)) sueltas.push(at)
+  }
+  let n = sueltas.length
+  for (const m of cuerpo.matchAll(RECUENTO)) {
+    const at = base + m.index!
+    const fin = at + m[0].length
+    if (halladas.some((x) => at < x.fin && fin > x.at)) continue
+    if (sueltas.some((f) => fin > f && at - f <= ALCANCE_FORMULA)) continue
+    n += 1
+  }
+  return n
+}
+
+/**
+ * De cada punto que numera `encabezadosActa`, si tiene votación de fondo leída o
+ * un motivo para no tenerla. Puro; no decide nada: `check:votos-acta` lo imprime.
+ *
+ * Existe porque el parser acierta donde lee y calla donde no: de la sesión del
+ * 31-07-2025 devolvía cero votaciones (ver `CLAUSULA`) y nada lo decía. No es una
+ * cuenta independiente del parser ni prueba que un acta esté completa: `votado`
+ * sale de lo que él leyó —incluido un «aprobada por unanimidad» que puede ser una
+ * cita—, y los puntos, de sus encabezados: uno que no se numera no sale, y por eso
+ * `sinEncabezados` se dice aparte. Lo que añade son los `indicios`.
+ */
+export function completitudActa(texto: string, opciones: OpcionesActa = {}): CompletitudActa {
+  const heads = encabezadosActa(texto, opciones)
+  const halladas = halladasDe(texto, heads)
+  const puntos = heads.map((h, i): PuntoActa => {
+    const fin = heads[i + 1]?.at ?? texto.length
+    const cuerpo = texto.slice(h.at, fin)
+    const titulo = cuerpo
+      .split('\n')
+      .filter((l) => !enBlanco(l))
+      .slice(0, 3)
+      .join(' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 160)
+    const indicios = indiciosDe(cuerpo, h.at, halladas)
+    const repartosIncompletos = halladas.filter(
+      (x) => x.votacion.itemNumber === h.n && x.votacion.sinMapear.length > 0,
+    ).length
+    const base = { itemNumber: h.n, titulo, indicios, repartosIncompletos }
+    if (halladas.some((x) => x.votacion.itemNumber === h.n && x.votacion.fase === 'fondo')) {
+      return { ...base, desenlace: 'votado' }
+    }
+    // Con un indicio en el punto, la frase no basta: puede haberse votado después.
+    const mesa = indicios === 0 ? SOBRE_LA_MESA.exec(cuerpo) : null
+    if (mesa) {
+      const motivo = mesa[0].replace(/\s+/g, ' ').trim().slice(0, 200)
+      return { ...base, desenlace: 'sin-votacion-declarada', motivo }
+    }
+    const clase = SIN_FONDO.exec(titulo)
+    if (clase) return { ...base, desenlace: 'sin-fondo-esperado', motivo: clase[0] }
+    return { ...base, desenlace: 'sin-leer' }
+  })
+  const sinEncabezados = puntos.length === 0
+  return {
+    puntos,
+    sinEncabezados,
+    aRevisar:
+      sinEncabezados ||
+      puntos.some((p) => p.desenlace === 'sin-leer' || p.indicios > 0 || p.repartosIncompletos > 0),
+  }
 }

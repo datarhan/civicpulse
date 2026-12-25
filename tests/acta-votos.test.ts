@@ -290,6 +290,58 @@ describe('parseVotacionesActa — encabezados sin línea en blanco delante', () 
     expect(encabezadosActa(extracto('2025-07-31'), { desde: 3 })).toEqual([{ n: 3, at: 0 }])
   })
 
+  it('rmtyr, punto 3: «…, adoptó el siguiente acuerdo:» es la votación de fondo del presupuesto', () => {
+    // Extracto, cuatro últimas líneas antes de «PRIMERO.-»: «por 10 votos a favor (10 PSOE),
+    // 7 votos en contra (7 PP) y 3 abstenciones (1 EUPV…, 1 Compromís… y 1 VOX), adoptó el
+    // siguiente acuerdo:». Sin «acordó» ni «acuerda», la sesión entera salía sin votaciones.
+    const fondo = fondoDe(parseVotacionesActa(extracto('2025-07-31'), { desde: 3 }), 3)
+    expect(fondo).toHaveLength(1)
+    expect(fondo[0].unanimidad).toBe(false)
+    expect(fondo[0].sinMapear).toEqual([])
+    expect(fondo[0].blocs.map((b) => [b.bloc, b.direction, b.seats])).toEqual([
+      ['PSOE', 'a_favor', 10],
+      ['PP', 'en_contra', 7],
+      ['EU-Podem', 'abstencion', 1],
+      ['Compromís', 'abstencion', 1],
+      ['VOX', 'abstencion', 1],
+    ])
+  })
+
+  it('«…, se pronuncia a favor de la urgencia de la sesión» es una votación de urgencia, no de fondo', () => {
+    // rmtyr, punto 1 (l.76–82 del texto de scrape:pleno-actas): la sesión extraordinaria y
+    // urgente vota primero su propia urgencia.
+    const v = parseVotacionesActa(
+      [
+        '1.- Ratificar el carácter urgente de la sesión.',
+        'El Pleno, tras el debate que obra en su integridad en el Diario de Sesiones, por 11 votos a favor',
+        '(11 PSOE) , 7 votos en contra (7 PP) y 3 abstenciones (1 EUPV – Unides Podem per Riba-roja,',
+        '1 Compromís per Riba-roja: Acord per Guanyar y 1 VOX), se pronuncia a favor de la urgencia',
+        'de la sesión.',
+      ].join('\n'),
+    )
+    expect(v).toHaveLength(1)
+    expect(v[0]).toMatchObject({
+      itemNumber: 1,
+      fase: 'urgencia',
+      unanimidad: false,
+      sinMapear: [],
+    })
+    expect(escanos(v[0])).toBe(21)
+  })
+
+  it('un acuerdo de otro año citado en los antecedentes («…el Ayuntamiento Pleno… adoptó el siguiente acuerdo») no es una votación', () => {
+    // k4olcs (extracto, l.2959) y 27-07-2026 (l.255): la cita lleva el verbo ANTES de su recuento.
+    for (const [texto, opciones] of [
+      [extracto('2026-04-20'), { desde: 2 }],
+      [ACTA_2707, {}],
+    ] as const) {
+      expect(texto).toMatch(/adoptó el siguiente acuerdo/)
+      const v = parseVotacionesActa(texto, opciones)
+      expect(v.length).toBeGreaterThan(3)
+      expect(v.filter((x) => /adopt[óo]/.test(x.literal))).toEqual([])
+    }
+  })
+
   it('1pe6awk (22-07-2024): «1- INTERVENCIÓN,» con el título partido y «2- RECURSOS HUMANOS, Expediente…»', () => {
     // Extracto l.1: «1- INTERVENCIÓN,» y, separadas por líneas en blanco, «Municipal 2024»,
     // «Expediente:», «2852/2024/GEN,»… El 2, l.188: «2- RECURSOS HUMANOS, Expediente:
