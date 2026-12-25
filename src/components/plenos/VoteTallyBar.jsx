@@ -1,3 +1,5 @@
+import { Fragment } from 'react'
+
 import { blocLabel } from '../../lib/party-label'
 import { rotuloDe, useT } from '../../i18n'
 
@@ -11,12 +13,18 @@ const DIR_COLOR = {
 }
 const DIR_ORDER = { a_favor: 0, abstencion: 1, ausente: 2, en_contra: 3 }
 
+/** Seats only when the source gives them: the fallback sizes the bar, it is never printed. */
+const seatsText = (v) => (v.seats ? String(v.seats) : '')
+
 /**
- * A pleno vote's per-bloc tally folded into one compact bar: each bloc is a
- * segment sized by its seats and coloured by its vote direction
- * (a_favor / en_contra / abstención / ausente). Shared across the pleno detail
- * (/plenos/:id) and the department detail (/departamentos/:slug) so the vote
- * visualisation stays consistent. Pair with <DirectionLegend/> once per list.
+ * A pleno vote's per-bloc tally: one bar, each bloc a segment sized by its seats
+ * and coloured by its vote direction, and under it the blocs by name, grouped by
+ * direction. Shared across the pleno detail (/plenos/:id) and the department
+ * detail (/departamentos/:slug) so the vote visualisation stays consistent.
+ *
+ * The bar carries no text. It used to print each name inside its segment, and a
+ * one-seat bloc gets 1/21 of the width (14 px on a phone): the names landed on top
+ * of each other, and the seats and direction were only in a tooltip.
  */
 export function VoteTallyBar({ tally }) {
   const t = useT()
@@ -24,49 +32,76 @@ export function VoteTallyBar({ tally }) {
   const sorted = [...tally].sort(
     (a, b) => (DIR_ORDER[a.direction] ?? 9) - (DIR_ORDER[b.direction] ?? 9),
   )
+  const name = (v) => blocLabel(v.bloc, t('pleno.grupoNoIdentificado'))
+  const sense = (direction) => rotuloDe(t, `pleno.sentido.${direction}`, direction)
+  const directions = [...new Set(sorted.map((v) => v.direction))]
   return (
-    <div
-      style={{
-        display: 'flex',
-        height: 20,
-        borderRadius: 'var(--r-pill)',
-        overflow: 'hidden',
-        gap: 1,
-      }}
-    >
-      {sorted.map((v) => {
-        const seats = v.seats || SEATS[v.bloc] || 1
-        // `bloc: null` = the source records the vote but names no group. The
-        // segment is ~1/21 of the bar, too narrow for «Grupo no identificado»,
-        // so the glyph carries it and the tooltip spells it out.
-        const named = Boolean(v.bloc)
-        return (
+    <div>
+      <div
+        data-barra-votos
+        style={{
+          display: 'flex',
+          height: 12,
+          borderRadius: 'var(--r-pill)',
+          overflow: 'hidden',
+          gap: 1,
+        }}
+      >
+        {sorted.map((v, i) => (
           <div
-            key={v.bloc ?? 'sin-identificar'}
-            title={`${blocLabel(v.bloc, t('pleno.grupoNoIdentificado'))} · ${rotuloDe(t, `pleno.sentido.${v.direction}`, v.direction)} · ${seats}`}
+            key={i}
+            title={[name(v), sense(v.direction), seatsText(v)].filter(Boolean).join(' · ')}
             style={{
-              flex: seats,
+              flex: v.seats || SEATS[v.bloc] || 1,
               background: DIR_COLOR[v.direction] || 'var(--ink50)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              minWidth: 16,
             }}
-          >
+          />
+        ))}
+      </div>
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '4px 16px',
+          marginTop: 6,
+          fontSize: 'var(--fs-aux)',
+          lineHeight: 1.45,
+          color: 'var(--ink70)',
+        }}
+      >
+        {directions.map((direction) => (
+          <div key={direction} data-sentido={direction}>
             <span
-              className="mono"
+              aria-hidden="true"
               style={{
-                fontSize: 'var(--fs-micro)',
-                fontWeight: 700,
-                color: '#fff',
-                whiteSpace: 'nowrap',
+                display: 'inline-block',
+                width: 9,
+                height: 9,
+                marginRight: 5,
+                borderRadius: 'var(--r-input)',
+                background: DIR_COLOR[direction] || 'var(--ink50)',
               }}
-            >
-              {named ? v.bloc : '?'}
-            </span>
+            />
+            <span style={{ fontWeight: 600, color: 'var(--ink)' }}>{sense(direction)}</span>{' '}
+            {sorted
+              .filter((v) => v.direction === direction)
+              .map((v, i) => (
+                <Fragment key={i}>
+                  {i > 0 && ' · '}
+                  <span style={{ whiteSpace: 'nowrap' }}>
+                    <span>{name(v)}</span>
+                    {seatsText(v) && (
+                      <>
+                        {' '}
+                        <span className="mono">{seatsText(v)}</span>
+                      </>
+                    )}
+                  </span>
+                </Fragment>
+              ))}
           </div>
-        )
-      })}
+        ))}
+      </div>
     </div>
   )
 }
