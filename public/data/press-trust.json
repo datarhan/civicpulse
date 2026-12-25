@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T09:00:16.085Z",
+  "generatedAt": "2026-12-25T11:16:42.929Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1429,47 +1429,13 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "16nznw2",
-      "articleFingerprint": "1s6nnnv",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/adjudicaci%C3%B3n-provisional-subvenciones-deportistas-locales-a%C3%B1o-2026",
-      "date": "2026-11-25T11:11:46.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
-      "articleId": "nkwyhs",
-      "articleFingerprint": "1vehzmw",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia%2C-aviso/un-nadal-m%C3%A0gic-2026",
-      "date": "2026-11-25T10:16:00.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 35,
+      "articleCount": 33,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
@@ -1478,7 +1444,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 9,
-      "meanTrustScore": 1.8,
+      "meanTrustScore": 1.85,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1836,7 +1802,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "fe77fb49c6a9",
+    "plenos-agendas.json": "d2423750f374",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "d04b80d99b62",
     "promises.json": "fea8947324ef"
