@@ -21,17 +21,42 @@ one (`docs/DATA_SOURCES.md`, «Pleno videos»).
 
 ## 1 · Whisper engine (`WHISPER_ENGINE`)
 
-| Value    | Cost / speed                                  | Notes                                                                                                                                                                                                                                                                                                                                   |
-| -------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `openai` | per-minute, cents per pleno, 30–60 s          | **The `hallazgos-pipeline` cron default since 2026-07-07.** Plenos go to `gpt-4o-transcribe-diarize` (`OPENAI_TRANSCRIBE_MODEL`), the curator's `transcribe-file.ts` to `gpt-transcribe` (`OPENAI_TRANSCRIBE_FILE_MODEL`) — see below. Zero local GPU/CPU. Needs `OPENAI_API_KEY`.                                                      |
-| `mlx`    | ~5–10× realtime, $0, local                    | lightning-whisper-mlx on the Apple Neural Engine. Better WER on technical terms than the old whisper-1 (it gets "UNE 93200:2008" where whisper-1 produced "norma 1 en 93.200"). Was the nightly default until 2026-07-07 — retired from cron because it pins the local GPU (~30 min/run) and trips the Metal watchdog on 5 h+ sessions. |
-| `local`  | ~0.3× realtime, $0                            | faster-whisper CPU int8. The fallback when MLX is not bootstrapped.                                                                                                                                                                                                                                                                     |
-| `gemini` | **$0** free tier (25 req/day), ~1-2 min/chunk | Gemini 3.5 Transcribe via the Interactions API, verbatim mode + word timestamps. Needs `GEMINI_API_KEY`. **Opt-in only, never a fallback — and MEASURED WORSE than `openai` on the markers that carry attribution; read the A/B result below before using it.**                                                                         |
+| Value    | Cost / speed                                  | Notes                                                                                                                                                                                                                                                                              |
+| -------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openai` | per-minute, cents per pleno, 30–60 s          | **The `hallazgos-pipeline` cron default since 2026-07-07.** Plenos go to `gpt-4o-transcribe-diarize` (`OPENAI_TRANSCRIBE_MODEL`), the curator's `transcribe-file.ts` to `gpt-transcribe` (`OPENAI_TRANSCRIBE_FILE_MODEL`) — see below. Zero local GPU/CPU. Needs `OPENAI_API_KEY`. |
+| `mlx`    | ~5–10× realtime, $0, local                    | **Refused for plenos: it translates Valencian into Castilian (below).** lightning-whisper-mlx on the Apple Neural Engine. Was the nightly default until 2026-07-07. Pins the local GPU and trips the Metal watchdog on 5 h+ sessions.                                              |
+| `local`  | ~0.3× realtime, $0                            | **Refused for plenos, for the same reason.** faster-whisper CPU int8.                                                                                                                                                                                                              |
+| `gemini` | **$0** free tier (25 req/day), ~1-2 min/chunk | Gemini 3.5 Transcribe via the Interactions API, verbatim mode + word timestamps. Needs `GEMINI_API_KEY`. **Opt-in only, never a fallback — and MEASURED WORSE than `openai` on the markers that carry attribution; read the A/B result below before using it.**                    |
+
+### The local engines translate, so plenos refuse them (2026-12-25)
+
+`mlx` and `local` run Whisper large-v3 with `language='es'`. On this bilingual
+chamber that does not transcribe the Valencian, it translates it, and the
+transcript is where published verbatim quotes come from. Same recording
+(`1xmr0do`), both engines:
+
+- `gpt-4o-transcribe-diarize`: «la radiografia de la gestió deixa molt que desitjar»
+- `mlx`: «la radiografía de la gestión dice mucho que desechar»
+
+Another setting does not fix it. On two 6-minute windows of `1sk3q3c`, `ca`
+translated the Castilian instead, and detecting the language every 30 s added
+«Gràcies» the published transcript does not have and dropped sentences. `local`
+was not measured; it is the same weights with the same forced language. No human
+transcript exists to score any engine against, so this compares two machines.
+
+`transcribe-pleno.sh` therefore accepts only `openai` and `gemini`, and stops
+before downloading anything otherwise — including when `WHISPER_ENGINE` is unset
+or misspelt, which used to mean `local`. `TRANSCRIBE_ALLOW_TRANSLATING=1` runs a
+local engine anyway, for experiments; it writes to the published path, so do not
+commit the result. When OpenAI has no credit, transcription waits:
+`monitor:health` says so.
+
+The curator's `transcribe-file.ts` is a separate script and still accepts both.
 
 `WHISPER_MODEL` chooses the weights (`large-v3` default; `medium`/`small` trade
 WER for speed).
 
-`mlx` needs a one-time bootstrap. Both `transcribe-pleno.sh` and the curator's
+For `transcribe-file.ts` or an experiment, `mlx` needs a one-time bootstrap. Both `transcribe-pleno.sh` and the curator's
 `transcribe-file.ts` look for the venv at exactly this path:
 
 ```bash

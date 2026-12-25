@@ -13,13 +13,14 @@
 # Quality-lift env vars (inherited by transcribe-pleno.sh):
 #   WHISPER_DENOISE=1   ffmpeg afftdn pre-Whisper noise reduction
 #   WHISPER_DIARIZE=1   pyannote speaker diarization post-Whisper
-#   WHISPER_ENGINE=...  mlx | openai | gemini | local (default: local)
+#   WHISPER_ENGINE=...  openai | gemini — required: with none set, or with
+#                       mlx/local, it stops (they translate Valencian).
 #                       This script only passes it through; the engines and
 #                       their quotas live in scripts/transcribe-pleno.sh.
 #   WHISPER_MODEL=...   large-v3 | medium | small (default: large-v3)
 #
 # Example all-in pass (denoise → transcribe → diarize → LLM refine):
-#   WHISPER_DENOISE=1 WHISPER_DIARIZE=1 \
+#   WHISPER_ENGINE=openai WHISPER_DENOISE=1 WHISPER_DIARIZE=1 \
 #     npm run transcribe:batch -- --force --refine --refine-apply
 #
 # Constraints (by design):
@@ -100,6 +101,11 @@ if [ "$DRY_RUN" -eq 1 ]; then
   echo "$targets" | sed 's/^/  - /'
   exit 0
 fi
+
+# Once, here, and not once per session inside each session's log.
+# shellcheck source=lib/motor-transcripcion.sh
+. "$REPO_ROOT/scripts/lib/motor-transcripcion.sh"
+exige_motor_fiel "${WHISPER_ENGINE:-local}" || exit 2
 
 exit_code=0
 i=0
