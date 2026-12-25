@@ -14,13 +14,24 @@
  * se pudo cotejar nada, o «no-encontrada» pasa del 20 % de lo evaluado. Un
  * cotejo que no evaluó nada no puede salir en verde (regla 2).
  *
+ * Imprime además la COMPLETITUD de cada acta (`completitudActa`): los puntos sin
+ * votación de fondo leída ni motivo para no tenerla, y los indicios de votación que
+ * ninguna cláusula leída cubre. Señala dónde puede haber callado el parser; no
+ * prueba que un acta esté completa. Sólo informa y no cambia el código de salida:
+ * son puntos para que los lea una persona, y hoy los hay en muchas actas.
+ *
  * Lee el texto de `.cache/pleno-actas/<plenoId>.txt`, que deja `scrape:pleno-actas`.
  *
  * Uso: npm run check:votos-acta
  */
 import { existsSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { parseVotacionesActa, type VotacionActa } from '../src/scraper/acta-votos'
+import {
+  completitudActa,
+  DESENLACES_COMPLETITUD,
+  parseVotacionesActa,
+  type VotacionActa,
+} from '../src/scraper/acta-votos'
 import { cotejarVoto, resumenCotejo, type Cotejo } from '../src/scraper/cotejo-votos-acta'
 import { cuentasDe, desmentidas, validateSnapshot } from '../src/scraper/pleno-votes'
 import { corporacionPublicada } from './lib/corporacion'
@@ -100,6 +111,7 @@ function main(): number {
     `[votos-acta] resultado frente a su reparto: ${juzgados} juzgados de ${conReparto.length}` +
       ` (los demás, sin corporación conocida en su fecha)`,
   )
+  informarCompletitud([...conActa])
   if (conReparto.length > 0 && juzgados === 0) {
     console.error('[votos-acta] FALLA: no se sabe la corporación de ninguna sesión')
     return 1
@@ -110,6 +122,50 @@ function main(): number {
   }
   console.log('[votos-acta] ok')
   return 0
+}
+
+/** Actas con texto, sin texto y —de las que lo tienen— sin ningún punto numerado, cada cuenta aparte (regla 2). */
+function informarCompletitud(plenoIds: string[]): void {
+  const porDesenlace = Object.fromEntries(DESENLACES_COMPLETITUD.map((d) => [d, 0]))
+  let conTexto = 0
+  let sinTexto = 0
+  let sinEncabezados = 0
+  let aRevisar = 0
+  let conIndicio = 0
+  for (const plenoId of plenoIds.sort()) {
+    const txt = join(CACHE, `${plenoId}.txt`)
+    if (!existsSync(txt)) {
+      sinTexto += 1
+      continue
+    }
+    const c = completitudActa(readFileSync(txt, 'utf8'))
+    conTexto += 1
+    if (c.sinEncabezados) {
+      sinEncabezados += 1
+      console.log(`completitud   ${plenoId}  sin ningún punto numerado: léase entera`)
+    }
+    if (c.aRevisar) aRevisar += 1
+    for (const p of c.puntos) {
+      porDesenlace[p.desenlace] += 1
+      if (p.indicios > 0) conIndicio += 1
+      if (p.desenlace === 'sin-leer' || p.indicios > 0) {
+        console.log(
+          `completitud   ${plenoId}-${p.itemNumber}  ${p.desenlace}` +
+            ` · indicios ${p.indicios} · ${p.titulo.slice(0, 90)}`,
+        )
+      }
+    }
+  }
+  const cuenta = DESENLACES_COMPLETITUD.map((d) => `${d} ${porDesenlace[d]}`).join(' · ')
+  const evaluadas = conTexto - sinEncabezados
+  console.log(
+    `[votos-acta] completitud: ${plenoIds.length} actas · con texto ${conTexto} · sin texto ${sinTexto}` +
+      ` · con texto y sin puntos numerados ${sinEncabezados} · evaluadas ${evaluadas}` +
+      ` · a revisar ${aRevisar} · puntos: ${cuenta} · puntos con indicios ${conIndicio}`,
+  )
+  if (evaluadas === 0) {
+    console.log('[votos-acta] completitud: NO COMPROBADO — no se evaluó ningún acta')
+  }
 }
 
 process.exit(main())
