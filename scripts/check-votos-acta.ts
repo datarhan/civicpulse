@@ -132,6 +132,7 @@ function informarCompletitud(plenoIds: string[]): void {
   let sinEncabezados = 0
   let aRevisar = 0
   let conIndicio = 0
+  let conIncompleto = 0
   for (const plenoId of plenoIds.sort()) {
     const txt = join(CACHE, `${plenoId}.txt`)
     if (!existsSync(txt)) {
@@ -148,10 +149,11 @@ function informarCompletitud(plenoIds: string[]): void {
     for (const p of c.puntos) {
       porDesenlace[p.desenlace] += 1
       if (p.indicios > 0) conIndicio += 1
-      if (p.desenlace === 'sin-leer' || p.indicios > 0) {
+      if (p.repartosIncompletos > 0) conIncompleto += 1
+      if (p.desenlace === 'sin-leer' || p.indicios > 0 || p.repartosIncompletos > 0) {
         console.log(
           `completitud   ${plenoId}-${p.itemNumber}  ${p.desenlace}` +
-            ` · indicios ${p.indicios} · ${p.titulo.slice(0, 90)}`,
+            ` · indicios ${p.indicios} · repartos incompletos ${p.repartosIncompletos} · ${p.titulo.slice(0, 90)}`,
         )
       }
     }
@@ -161,7 +163,8 @@ function informarCompletitud(plenoIds: string[]): void {
   console.log(
     `[votos-acta] completitud: ${plenoIds.length} actas · con texto ${conTexto} · sin texto ${sinTexto}` +
       ` · con texto y sin puntos numerados ${sinEncabezados} · evaluadas ${evaluadas}` +
-      ` · a revisar ${aRevisar} · puntos: ${cuenta} · puntos con indicios ${conIndicio}`,
+      ` · a revisar ${aRevisar} · puntos: ${cuenta} · puntos con indicios ${conIndicio}` +
+      ` · con reparto incompleto ${conIncompleto}`,
   )
   if (evaluadas === 0) {
     console.log('[votos-acta] completitud: NO COMPROBADO — no se evaluó ningún acta')

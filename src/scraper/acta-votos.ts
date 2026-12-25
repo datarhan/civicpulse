@@ -248,16 +248,53 @@ const nombraUnSoloGrupo = (trozo: string) =>
 /** Marca en `sinMapear` de una cláusula no unánime de la que no se leyó ningún grupo. */
 export const SIN_DESGLOSE = '(cláusula sin desglose legible)'
 
+/** El pie de cada página («URL https://…verifyDocs.jsp Identificador MicM e0JW … zBc=»), que pdftotext mete donde caiga (otxq2c-4, 1wqaaog-4). */
+const PIE_DE_PAGINA = /URL\s+https?:\S+\s+Identificador\s+(?:\S{4}\s+){6}\S{3}=/g
+/** Una nota dentro del paréntesis: «(6 PP (estando ausente … el Sr. …) y 1 Compromís…)» (hp3y4s-7). */
+const NOTA_ANIDADA = /(\([^()]*)\((?!\s*\d)[^()]*\)(?=[^()]*\))/g
+/** Lo que el acta declara por sentido, con o sin paréntesis detrás. */
+const DECLARADO = new RegExp(String.raw`(\d+)\s+(?:vot[oe]?s?\s+)?(${SENTIDO_RE})`, 'gi')
+const ROTULO: Record<string, string> = {
+  a_favor: 'a favor',
+  en_contra: 'en contra',
+  abstencion: 'abstención',
+}
+
+/**
+ * Los sentidos cuyos escaños leídos no suman lo que el acta declara. Un reparto que
+ * perdía un grupo salía como leído entero y nada lo decía (cinco, el 25-12-2026).
+ */
+function descuadres(plano: string, blocs: VotacionActa['blocs']): string[] {
+  const declarado = new Map<VoteDirection, number>()
+  for (const m of plano.matchAll(DECLARADO)) {
+    const d = SENTIDO.find(([re]) => re.test(m[2]))![1]
+    declarado.set(d, (declarado.get(d) ?? 0) + Number(m[1]))
+  }
+  const arranque = /^\s*(\d+)\s+vot[oe]?s?\s/i.exec(plano)
+  const conSentido = new RegExp(String.raw`^\s*\d+\s+vot[oe]?s?\s+${SENTIDO_RE}`, 'i')
+  if (arranque && !conSentido.test(plano)) return [`(${arranque[1]} votos sin sentido legible)`]
+  return [...declarado].flatMap(([d, n]) => {
+    const leidos = blocs.reduce((s, b) => s + (b.direction === d ? (b.seats ?? 0) : 0), 0)
+    return leidos === n ? [] : [`(${ROTULO[d]}: el acta declara ${n} y se leen ${leidos})`]
+  })
+}
+
 function blocsDe(clausula: string): Pick<VotacionActa, 'blocs' | 'sinMapear'> {
   const blocs: VotacionActa['blocs'] = []
   const sinMapear: string[] = []
-  const plano = clausula.replace(/\s+/g, ' ')
+  const plano = clausula
+    .replace(PIE_DE_PAGINA, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(NOTA_ANIDADA, '$1')
   for (const t of plano.matchAll(TRAMO)) {
     const direction = SENTIDO.find(([re]) => re.test(t[2]))![1]
     // «…, 1 EUPV- Unides Podem, y 1 VOX)» (qz6weg, punto 10): la «y» tras la coma
     // también separa, o «y 1 VOX» se quedaría sin número delante.
     // En valenciano separa «i», y el acta la pega a la cifra: «(7 PP i1 VOX)» (1080zow-4).
-    const partes = t[3].split(/\s*,\s*(?:[yi]\s*(?=\d))?|\s+[yi]\s*(?=\d)/).filter((x) => x.trim())
+    // Y a veces falta la coma: «7 PP 1 Compromís» (brxx5g-11).
+    const partes = t[3]
+      .split(/\s*,\s*(?:[yi]\s*(?=\d))?|\s+[yi]\s*(?=\d)|\s+(?=\d+\s+[A-ZÁÉÍÓÚÑ])/)
+      .filter((x) => x.trim())
     for (const parte of partes) {
       let pm = /^\s*(\d+)\s+(.+?)\s*$/.exec(parte)
       // «1 abstención ( EUPV – Unides Podem per Riba-roja)» (19xkzxw-7): un solo grupo
@@ -277,6 +314,7 @@ function blocsDe(clausula: string): Pick<VotacionActa, 'blocs' | 'sinMapear'> {
   }
   // Una cláusula nominal sin ningún tramo legible no es «nadie votó»: se declara.
   if (blocs.length === 0) sinMapear.push(SIN_DESGLOSE)
+  else sinMapear.push(...descuadres(plano, blocs))
   return { blocs, sinMapear }
 }
 
@@ -368,6 +406,8 @@ export interface PuntoActa {
    * recuento sin paréntesis ni fórmula.
    */
   indicios: number
+  /** Votaciones leídas del punto con algo en `sinMapear`: se leyeron, pero no enteras. */
+  repartosIncompletos: number
 }
 
 export interface CompletitudActa {
@@ -446,7 +486,10 @@ export function completitudActa(texto: string, opciones: OpcionesActa = {}): Com
       .trim()
       .slice(0, 160)
     const indicios = indiciosDe(cuerpo, h.at, halladas)
-    const base = { itemNumber: h.n, titulo, indicios }
+    const repartosIncompletos = halladas.filter(
+      (x) => x.votacion.itemNumber === h.n && x.votacion.sinMapear.length > 0,
+    ).length
+    const base = { itemNumber: h.n, titulo, indicios, repartosIncompletos }
     if (halladas.some((x) => x.votacion.itemNumber === h.n && x.votacion.fase === 'fondo')) {
       return { ...base, desenlace: 'votado' }
     }
@@ -464,6 +507,8 @@ export function completitudActa(texto: string, opciones: OpcionesActa = {}): Com
   return {
     puntos,
     sinEncabezados,
-    aRevisar: sinEncabezados || puntos.some((p) => p.desenlace === 'sin-leer' || p.indicios > 0),
+    aRevisar:
+      sinEncabezados ||
+      puntos.some((p) => p.desenlace === 'sin-leer' || p.indicios > 0 || p.repartosIncompletos > 0),
   }
 }

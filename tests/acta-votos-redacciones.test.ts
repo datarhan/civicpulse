@@ -297,6 +297,68 @@ describe('parseVotacionesActa — límites de las redacciones nuevas (textos sin
   })
 })
 
+describe('parseVotacionesActa — el reparto leído cuadra con lo que el acta declara', () => {
+  const casos: Array<[string, string, string[]]> = [
+    [
+      'otxq2c-4: el pie de página cae entre «13 votos» y «a favor»',
+      'El Pleno, por 13 votos\n\nURL https://oficinavirtual.ribarroja.es/PortalCiudadania/verifyDocs.jsp\n\nIdentificador MicM e0JW 16Jd TtGB +j6+ g+po zBc=\n\na favor (11 PSOE, 1 EUPV – Unides Podem per Riba-roja y 1 Compromís per Riba-roja: Acord per Guanyar), y 8 abstenciones (7 PP y 1 VOX), acordó:',
+      [
+        'PSOE:a_favor:11',
+        'EU-Podem:a_favor:1',
+        'Compromís:a_favor:1',
+        'PP:abstencion:7',
+        'VOX:abstencion:1',
+      ],
+    ],
+    [
+      'brxx5g-11: falta la coma en «7 PP 1 Compromís»',
+      'El Pleno, por 20 votos a favor (11 PSOE, 7 PP 1 Compromís per Riba-roja: Acord per Guanyar y 1 EUPV – Unides Podem per Riba-roja ) y 1 abstención (1 VOX), acordó:',
+      [
+        'PSOE:a_favor:11',
+        'PP:a_favor:7',
+        'Compromís:a_favor:1',
+        'EU-Podem:a_favor:1',
+        'VOX:abstencion:1',
+      ],
+    ],
+    [
+      'hp3y4s-7: una nota entre paréntesis dentro del paréntesis',
+      'El Pleno, por 13 votos a favor (11 PSOE, 1 EUPV – Unides Podem per Riba-roja y 1 VOX), y 7 abstenciones (6 PP (estando ausente en el momento de la votación el Sr. Gimeno) y 1 Compromís per Ribaroja: Acord per Guanyar), acordó:',
+      [
+        'PSOE:a_favor:11',
+        'EU-Podem:a_favor:1',
+        'VOX:a_favor:1',
+        'PP:abstencion:6',
+        'Compromís:abstencion:1',
+      ],
+    ],
+  ]
+  it.each(casos)('%s', (_caso, texto, esperado) => {
+    const v = leer(texto + '\n')
+    expect(v).toHaveLength(1)
+    expect(reparto(v[0])).toEqual(esperado)
+    expect(v[0].sinMapear).toEqual([])
+  })
+
+  it('un recuento separado de su sentido por un texto que no se conoce se declara', () => {
+    // Sintético: otro pie de página, que no se sabe quitar.
+    const [v] = leer(
+      'El Pleno, por 13 votos Página 4 de 96 a favor (11 PSOE, 1 EUPV y 1 Compromís) y 8 abstenciones (7 PP y 1 VOX), acordó:\n',
+    )
+    expect(v.sinMapear).toEqual(['(13 votos sin sentido legible)'])
+  })
+
+  it('si los escaños leídos no suman lo que el acta declara, lo dice, y el punto pide revisión', () => {
+    // Sintético: el acta declara 13 a favor y su paréntesis sólo reparte 12.
+    const texto =
+      'El Pleno, tras el debate que obra en su integridad en el Diario de Sesiones, por 13 votos a favor (11 PSOE y 1 Compromís) y 8 abstenciones (7 PP y 1 VOX), acordó:\n'
+    expect(leer(texto)[0].sinMapear).toEqual(['(a favor: el acta declara 13 y se leen 12)'])
+    const c = completitudActa(PUNTO + texto)
+    expect(c.puntos[0]).toMatchObject({ desenlace: 'votado', indicios: 0, repartosIncompletos: 1 })
+    expect(c.aRevisar).toBe(true)
+  })
+})
+
 describe('completitudActa — lo que sigue sin leerse se sigue diciendo', () => {
   it('of2npg-5: un empate decidido por el voto de calidad no se lee; queda «sin-leer» con indicios', () => {
     const c =
