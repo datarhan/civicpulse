@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T19:10:44.172Z",
+  "generatedAt": "2026-12-26T09:09:44.459Z",
   "windowDays": 14,
   "items": [
     {
@@ -64,13 +64,6 @@
       "label": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la información trimestral correspondiente al Tercer Trimestre de 2026: Cálculo del Período Medio de Pago a proveedores e Informe trimestral de seguimiento de deuda comercial",
       "date": "2026-12-14",
       "keyword": ""
-    },
-    {
-      "kind": "promise",
-      "refId": "ac-psoe-1cj9pd7",
-      "label": "Transformación de la parcela de Pacadar en 50.000 m² de espacio público",
-      "date": "2026-12-11",
-      "keyword": ""
     }
   ],
   "covered": [
@@ -89,13 +82,13 @@
   ],
   "stats": {
     "plenoItemsUncovered": 8,
-    "promisesUncovered": 2,
-    "candidatesExamined": 11,
+    "promisesUncovered": 1,
+    "candidatesExamined": 10,
     "tramitesExcluidos": 3,
     "titularesConsiderados": 14
   },
   "builtFrom": {
-    "plenos-agendas.json": "0c0fc94f59de",
+    "plenos-agendas.json": "7bf7fbd1ed0b",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "2a2eb697d3d3",
     "promises.json": "fea8947324ef"
