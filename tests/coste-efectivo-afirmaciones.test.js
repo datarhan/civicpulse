@@ -220,6 +220,34 @@ describe('coste-efectivo · lo que la verificación del 17-09-2026 encontró fal
     }
   })
 
+  it('la parte fija cuenta la conservación del contador, que el DOGV no publica', () => {
+    // Informe de la Comisión de Precios, expediente 103/07 2025, entregado el
+    // 23-12-2026: trae una «cuota conservación contador» que no está en los
+    // anuncios del DOGV. La suma tiene que cuadrar con las dos cuotas.
+    const informe = pieza.laTarifa.buscadoEn.find((b) => /informe-2025-11-17/.test(b.url))
+    expect(informe.resultado).toContain('0,3325 € al mes')
+    const euros = (texto, patron) => Number(texto.match(patron)[1].replace(',', '.'))
+    const servicio = euros(
+      pieza.laTarifa.buscadoEn[0].resultado,
+      /cuota de servicio de ([\d,]+) € al mes/,
+    )
+    const contador = euros(informe.resultado, /de ([\d,]+) € al mes con contador de 13 mm/)
+    const parteFija = euros(informe.resultado, /parte fija .* son ([\d,]+) € al mes/)
+    expect(parteFija).toBeCloseTo(servicio + contador, 6)
+    // El acuerdo del Pleno sólo acepta, con sus palabras, la del agua potable.
+    const acta = pieza.laTarifa.buscadoEn.find((b) => /07-07-2025\.Pleno/.test(b.url))
+    expect(acta.resultado).toMatch(/no consta si esa subida se aplicó/)
+    enNinguna(/no se entregan hasta que la resolución sea firme/, 'los informes ya se entregaron')
+  })
+
+  it('los informes entregados que enlaza la tarifa son PDF que se sirven', () => {
+    const locales = pieza.laTarifa.buscadoEn.filter((b) => b.url.startsWith('/'))
+    expect(locales).toHaveLength(2)
+    for (const b of locales) {
+      expect(readFileSync(`public${b.url}`).subarray(0, 5).toString('latin1'), b.url).toBe('%PDF-')
+    }
+  })
+
   it('de la ordenanza de la tarifa consta que no está publicada, no que no exista', () => {
     // «No hay ninguna que regule la tarifa del agua» afirmaba que no existe, y
     // la frase siguiente sólo decía que no la habíamos encontrado publicada
