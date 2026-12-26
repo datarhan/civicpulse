@@ -2189,12 +2189,18 @@ function ContratoEditorial() {
           Los contratos, las subvenciones y las promesas con que se cotejan las declaraciones van
           cambiando, y un registro nuevo puede hacer que el verificador encuentre más de lo que
           encontró. Si la declaración ya estaba publicada, su veredicto no sube por eso: la web
-          sigue diciendo lo de antes hasta que una persona lea ese registro y lo firme. Esto se
-          cumple desde el 26 de diciembre de 2026. Hasta ese día, al volver a cotejar sólo se
-          impedía en las acusaciones, y entre octubre y diciembre tres declaraciones pasaron solas
-          de «sin datos» a «parcial»: dos el 9 de noviembre y una el 7 de diciembre. Al revisarlas,
-          el registro citado no sostenía lo que decía la frase, y las tres han vuelto a «sin datos»
-          con el motivo escrito.
+          sigue diciendo lo de antes hasta que una persona lea ese registro y lo firme. Hay un
+          límite: cuando se vuelven a extraer las declaraciones de una sesión, las que salen nuevas
+          publican su primer veredicto sin uno anterior con que compararlo.
+        </p>
+        <p style={{ margin: '8px 0 0', color: 'var(--ink70)' }}>
+          Esto se cumple desde finales de diciembre de 2026. Hasta entonces, al volver a cotejar,
+          sólo se impedía en las acusaciones, y tres declaraciones pasaron solas de «sin datos» a
+          «parcial»: dos el 9 de noviembre y una el 7 de diciembre. En las dos primeras el contrato
+          citado era de limpieza y no trataba de lo que decía la frase; la tercera no la había
+          firmado nadie. Las tres han vuelto a «sin datos», con el motivo escrito. Otra había subido
+          así el 1 de septiembre, antes de que esta página dijera que sólo sube un veredicto una
+          persona, y sigue en «parcial» hasta que alguien la revise.
         </p>
         <p style={{ margin: '8px 0 0', color: 'var(--ink70)' }}>
           La tabla se dibuja desde la misma declaración que el código aplica, y una prueba comprueba
