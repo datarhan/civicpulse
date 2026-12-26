@@ -20,6 +20,7 @@ import { isFrozen } from '../../src/scraper/promises'
 import {
   cotejarCompose,
   explicacionFirmadaPor,
+  retenerSubidasSinFirma,
   type Overlay,
   type VerifiedItem,
 } from '../../src/scraper/verified-merge'
@@ -146,7 +147,9 @@ export function constaEnSuSesion(item: VerifiedItem): boolean {
 /**
  * El alcance: recomponer con el overlay nuevo sólo puede cambiar esta
  * declaración. Cualquier otra fila que se moviera la republicaría esta firma.
- * Devuelve lo compuesto.
+ * Devuelve lo que se publicaría: lo compuesto, con las subidas sin firma
+ * retenidas como las retiene `rebuildVerified` —sin eso, una sola retenida
+ * impediría firmar cualquier otra—.
  */
 export function compuestaSoloEsta(
   c: Composicion,
@@ -156,7 +159,11 @@ export function compuestaSoloEsta(
 ): VerifiedItem[] {
   let compuestas: VerifiedItem[] = []
   try {
-    compuestas = componer(c.base.items, { ...c.capas, overlay: nuevo }).items
+    compuestas = retenerSubidasSinFirma(
+      c.publicado.items,
+      componer(c.base.items, { ...c.capas, overlay: nuevo }).items,
+      nuevo,
+    ).items
   } catch (err) {
     salir(1, `rechazado al componer: ${(err as Error).message}`)
   }

@@ -74,6 +74,10 @@
  * publicado sale de ella lo dice `check:verified-compose`; aquí se imprimen los
  * dos sellos y cuántas entradas se cotejaron.
  *
+ *   retenidas   la base de hoy las subiría y nadie lo ha firmado: se sirve lo que
+ *               ya se servía (`retenerSubidasSinFirma`, la misma función que usa
+ *               el rebuild) · se listan, sale 0: esperan a una persona
+ *
  * ── El tercer cotejo: las subidas firmadas, contra el corpus de hoy ──────────
  *
  * `subido` sale 0 porque lo firmó una persona con el registro que lo sostenía
@@ -115,9 +119,12 @@ import {
   type ClaseDeFirma,
 } from '../src/scraper/firma-de-persona'
 import {
+  mergeVerified,
   overlayOutcomes,
+  retenerSubidasSinFirma,
   type EntradaPorEncima,
   type Overlay,
+  type SubidaRetenida,
   type VerifiedItem,
 } from '../src/scraper/verified-merge'
 import {
@@ -125,7 +132,7 @@ import {
   type CotejoDeSubidas,
   type DeclaracionCotejada,
 } from '../src/scraper/subida-firmada'
-import { BASE, VERIFIED, loadOverlay } from './verified-rebuild'
+import { BASE, VERIFIED, loadOverlay, loadReclassifications } from './verified-rebuild'
 
 const DIR = resolve('public/data/pleno-claims')
 const TENDERS = resolve('public/data/tenders.json')
@@ -404,6 +411,21 @@ function informarDelCotejoConBase(c: CotejoConBase): boolean {
   return true
 }
 
+/** Imprime las subidas que esperan la firma de una persona. No es un fallo: sale 0. */
+function informarDeLasRetenidas(retenidas: SubidaRetenida[] | null): void {
+  if (retenidas === null) return // sin base o sin publicado: ya lo dijo el SALTADO de arriba
+  if (retenidas.length === 0) {
+    process.stdout.write('[check-veredictos] 0 subida(s) retenida(s) a la espera de una firma\n')
+    return
+  }
+  process.stdout.write(
+    `[check-veredictos] ${retenidas.length} subida(s) retenida(s): la base de hoy diría más y ` +
+      'nadie lo ha firmado, así que se sirve lo de antes. Las sube una persona con ' +
+      '`npm run subir-veredicto`, si el registro sostiene lo dicho ' +
+      `(${retenidas.map((r) => `${r.id} ${r.publica}→${r.propone}`).join(', ')})\n`,
+  )
+}
+
 /** Un desenlace o un aviso que sale 1, con su código entre corchetes para la huella del parte. */
 const ROJOS_DE_FILA = new Set(['contradice', 'sin-registro'])
 
@@ -535,7 +557,7 @@ function main(): void {
     if (it.claim?.id) servidas.set(it.claim.id, String(it.visibility ?? 'sin-visibilidad'))
   }
   const base = leerJson(BASE) as { generatedAt?: unknown; items?: unknown } | null
-  const publicado = leerJson(VERIFIED) as { generatedAt?: unknown } | null
+  const publicado = leerJson(VERIFIED) as { generatedAt?: unknown; items?: unknown } | null
   const conBase = cotejarConBase({
     base:
       base && Array.isArray(base.items)
@@ -545,6 +567,14 @@ function main(): void {
     servidas,
     publicadoGeneratedAt: typeof publicado?.generatedAt === 'string' ? publicado.generatedAt : null,
   })
+  const retenidas =
+    base && Array.isArray(base.items) && publicado && Array.isArray(publicado.items)
+      ? retenerSubidasSinFirma(
+          publicado.items as VerifiedItem[],
+          mergeVerified(base.items as VerifiedItem[], loadOverlay(), loadReclassifications()),
+          loadOverlay(),
+        ).retenidas
+      : null
   const tenders = leerJson(TENDERS)
   const subidasHoy = cotejarSubidasFirmadas({
     overlay: loadOverlay(),
@@ -569,6 +599,7 @@ function main(): void {
           retiradas,
           rotos,
           base: conBase,
+          retenidas,
           subidasFirmadas: subidasHoy,
         },
         null,
@@ -600,6 +631,7 @@ function main(): void {
     process.stderr.write(`  ✗ [${r.estado}] ${r.id}: ${r.verdict} — ${r.detalle}\n`)
   }
   const sobreLaBase = informarDelCotejoConBase(conBase)
+  informarDeLasRetenidas(retenidas)
   if (informarDeLasSubidas(subidasHoy)) process.exitCode = 1
 
   // Que la comprobación haya mirado algo de verdad: si NINGÚN veredicto fuera

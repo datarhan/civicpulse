@@ -48,6 +48,7 @@ import {
   reclassificationOutcomes,
   reanchorOutcomes,
   overlayOutcomes,
+  retenerSubidasSinFirma,
   type Overlay,
   type Reclassifications,
   type Reanchors,
@@ -151,11 +152,12 @@ export const ANULAR_GUARDA_ATRIBUCION = 'CLAIMS_REBUILD_ALLOW_ATTRIBUTION_LOSS'
  * `verificado` sobre un contrato que no acredita lo que denuncia. El arreglo
  * medía la distribución agregada, que bajaba, y no la dirección FILA A FILA.
  *
- * Se vigilan las acusaciones y no todo: un veredicto puede subir legítimamente
- * porque llegue un contrato nuevo, y bloquear eso entrenaría a poner la
- * escotilla cada noche. Subir una acusación contra un grupo con nombre es otra
- * cosa — es la dirección que agrava lo que se afirma de alguien— y merece que
- * una persona la mire antes de publicarse.
+ * Sólo las acusaciones PARAN el rebuild: es la dirección que agrava lo que se
+ * afirma de alguien, y merece que una persona la mire antes de publicar nada.
+ * Las demás subidas sin firma tampoco se publican, pero no paran: se retienen
+ * una a una (`retenerSubidasSinFirma`, verified-merge.ts), porque un contrato
+ * nuevo casa cada poco y abortar por eso entrenaría a poner la escotilla cada
+ * noche. Hasta el 26-12-2026 aquí ponía que ésas podían subir solas.
  *
  * Falla CERRADO, como su hermana de arriba.
  */
@@ -396,6 +398,7 @@ export async function rebuildVerified(
   reclassApplied: number
   reanchorApplied: number
   firmadasApplied: number
+  subidasRetenidas: number
 }> {
   if (!existsSync(BASE)) {
     throw new Error(
@@ -405,7 +408,29 @@ export async function rebuildVerified(
   const base = JSON.parse(readFileSync(BASE, 'utf8')) as Snapshot
   const capas = cargarCapas()
   const { overlay, reclas, reanclajes, firmadas } = capas
-  const { items, tramoPerdido } = componer(base.items, capas)
+  const { items: compuestas, tramoPerdido } = componer(base.items, capas)
+
+  // Lo que la composición subiría sin la firma de nadie se queda como estaba.
+  // Antes que las guardas y los recuentos: los dos miran lo que se publica.
+  const hayPublicado = existsSync(VERIFIED)
+  const { items, retenidas } = retenerSubidasSinFirma(
+    hayPublicado ? ((JSON.parse(readFileSync(VERIFIED, 'utf8')) as Snapshot).items ?? []) : [],
+    compuestas,
+    overlay,
+  )
+  if (!hayPublicado) {
+    process.stderr.write(
+      `[rebuild] AVISO: no hay publicado con que comparar (${VERIFIED}): ninguna subida se ha ` +
+        'podido retener\n',
+    )
+  }
+  if (retenidas.length > 0) {
+    process.stderr.write(
+      `[rebuild] ${retenidas.length} subida(s) de veredicto sin firma, retenida(s): se publica lo ` +
+        'que ya se servía. Subirlas lo hace una persona con `npm run subir-veredicto`\n' +
+        retenidas.map((r) => `  · ${r.id}: ${r.publica} → ${r.propone}\n`).join(''),
+    )
+  }
 
   // Los tres desenlaces de cada atribución firmada. Una obsoleta publica la
   // declaración sin el grupo firmado —y sin ninguno que lo contradiga—, así que
@@ -599,5 +624,6 @@ export async function rebuildVerified(
     reclassApplied: reclasOutcomes.aplicadas.length,
     reanchorApplied: reancOutcomes.aplicadas.length,
     firmadasApplied: firmOutcomes.aplicadas.length,
+    subidasRetenidas: retenidas.length,
   }
 }

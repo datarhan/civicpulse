@@ -27,11 +27,9 @@ import type { VerifiedItem } from '../src/scraper/verified-merge'
  * dirección FILA A FILA. Una comprobación que sólo mira el total no distingue
  * «69 bajan y 1 sube» de «70 bajan».
  *
- * Se vigilan las ACUSACIONES y no todo, a propósito: un veredicto puede subir
- * legítimamente porque llegue un contrato nuevo, y bloquear eso entrenaría a
- * poner la escotilla cada noche hasta que dejara de significar nada. Subir una
- * acusación contra un grupo con nombre agrava lo que se afirma de alguien, y
- * eso lo mira una persona.
+ * Sólo las ACUSACIONES paran el rebuild: subir una contra un grupo con nombre
+ * agrava lo que se afirma de alguien. Las demás subidas sin firma se retienen
+ * una a una, sin parar nada (tests/subidas-sin-firma.test.ts).
  */
 describe('acusacionesQueSuben', () => {
   const item = (id: string, type: string, verdict: string): VerifiedItem =>
@@ -71,8 +69,7 @@ describe('acusacionesQueSuben', () => {
   })
 
   it('mira las acusaciones, no las demás afirmaciones', () => {
-    // Una cita que sube puede ser un contrato nuevo; una acusación que sube es
-    // otra cosa. La puerta es estrecha a propósito.
+    // Una cita que sube no para el rebuild: la retiene `retenerSubidasSinFirma`.
     expect(
       acusacionesQueSuben(
         [item('a', 'cita_obra', 'sin-datos')],
