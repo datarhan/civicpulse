@@ -459,3 +459,15 @@ list of reason codes, chunk size, the exact wording of the page (through
 - **The freeze.** The described behaviour did not exist in the build or the hooks.
 - **Privacy and licences.** No clicking on houses under the flood layer; one file
   per source; no year or dwellings in the panel.
+
+## 14. What the first mockup showed
+
+A throwaway page with the real shapes and accounts, 2026-12-26. Not product code.
+
+- A service lights up only places the council runs or pays for. OSM's schools
+  include private ones and secondary schools run by the Generalitat; its sports
+  areas include private clubs. The list of places needs an explicit owner.
+- The ravines through the old town are tagged as water but `intermittent=yes`.
+  Drawn as water they look like lakes; they are drawn dry.
+- Terrain has to cover x 704600–714600, y 4370400–4383000 (EPSG:25830). A smaller
+  cut leaves houses on the eastern edge without ground.
