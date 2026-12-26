@@ -210,7 +210,9 @@ test.describe('Reportaje · coste efectivo (/reportajes/coste-efectivo)', () => 
     await expect(
       page.getByText(/el artículo 22\.2 de la Ley 19\/2013 sólo permite el acceso/),
     ).toBeVisible()
-    await expect(page.getByText(/El 23 de diciembre de 2026 puso a disposición/)).toBeVisible()
+    await expect(
+      page.getByText(/El 23 de diciembre de 2026 la Generalitat puso a disposición/),
+    ).toBeVisible()
     await expect(page.getByText(/a los posibles terceros afectados/)).toBeVisible()
     // Fuera del registro de correcciones, que fecha cada una con su día: hay una
     // del 18-10-2026, y desde que el registro escribe la fecha entera se lee así.

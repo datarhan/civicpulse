@@ -226,8 +226,14 @@ describe('coste-efectivo · lo que la verificación del 17-09-2026 encontró fal
     // anuncios del DOGV. La suma tiene que cuadrar con las dos cuotas.
     const informe = pieza.laTarifa.buscadoEn.find((b) => /informe-2025-11-17/.test(b.url))
     expect(informe.resultado).toContain('0,3325 € al mes')
-    expect((4.43 + 0.3325).toFixed(4).replace('.', ',')).toBe('4,7625')
-    expect(informe.resultado).toContain('4,7625 € al mes')
+    const euros = (texto, patron) => Number(texto.match(patron)[1].replace(',', '.'))
+    const servicio = euros(
+      pieza.laTarifa.buscadoEn[0].resultado,
+      /cuota de servicio de ([\d,]+) € al mes/,
+    )
+    const contador = euros(informe.resultado, /de ([\d,]+) € al mes con contador de 13 mm/)
+    const parteFija = euros(informe.resultado, /parte fija .* son ([\d,]+) € al mes/)
+    expect(parteFija).toBeCloseTo(servicio + contador, 6)
     // El acuerdo del Pleno sólo acepta, con sus palabras, la del agua potable.
     const acta = pieza.laTarifa.buscadoEn.find((b) => /07-07-2025\.Pleno/.test(b.url))
     expect(acta.resultado).toMatch(/no consta si esa subida se aplicó/)
