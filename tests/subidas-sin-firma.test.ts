@@ -72,6 +72,21 @@ describe('retenerSubidasSinFirma', () => {
     expect(r.retenidas).toEqual([])
   })
 
+  it.each(['promesa-repetida', 'contradicho', 'verificado', 'parcial'] as const)(
+    '%s → sin-datos se publica siempre: retirar nunca espera',
+    (de) => {
+      // `esSubida` llama subida a todo lo que `isDowngrade` no sabe bajar, y
+      // «promesa-repetida» no tiene rango: retenerla habría dejado sin efecto
+      // la retirada que firma una persona.
+      const retirada = overlay({ a: entrada('a', 'sin-datos', 'curator-downgrade', 'x') })
+      for (const o of [overlay(), retirada]) {
+        const r = retenerSubidasSinFirma([item('a', de)], [item('a', 'sin-datos')], o)
+        expect(r.items[0].verification.verdict).toBe('sin-datos')
+        expect(r.retenidas).toEqual([])
+      }
+    },
+  )
+
   it('una declaración que se publica por primera vez no tiene de qué subir', () => {
     const r = retenerSubidasSinFirma([], [item('nueva', 'parcial')], overlay())
     expect(r.items[0].verification.verdict).toBe('parcial')

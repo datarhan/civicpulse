@@ -612,6 +612,9 @@ export function retenerSubidasSinFirma(
     const id = it.claim.id
     const publicada = antes.get(id)
     if (publicada?.verdict == null || it.claim.type === 'acusacion_publica') return it
+    // «Sin datos» no afirma nada: llegar ahí nunca es subir. `esSubida` diría que
+    // sí desde `promesa-repetida`, que no tiene rango, y retendría una retirada.
+    if (it.verification.verdict === 'sin-datos') return it
     if (!esSubida(publicada.verdict, it.verification.verdict)) return it
     if (esSubidaFirmada(overlay?.entries?.[id])) return it
     retenidas.push({ id, publica: publicada.verdict, propone: it.verification.verdict })
