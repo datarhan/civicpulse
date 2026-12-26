@@ -66,6 +66,7 @@
     "embed:agent-corpus": "npx tsx scripts/embed-agent-corpus.ts",
     "transcribe:pleno": "bash scripts/transcribe-pleno.sh",
     "transcribe:batch": "bash scripts/transcribe-pleno-batch.sh",
+    "transcribe:doble": "npx tsx scripts/transcribe-gemini-doble.ts",
     "llm:doctor": "npx tsx scripts/llm-doctor.ts",
     "scrape:queja-contract-relations": "npx tsx scripts/scrape-queja-contract-relations.ts",
     "promote-relation": "npx tsx scripts/promote-relation.ts",

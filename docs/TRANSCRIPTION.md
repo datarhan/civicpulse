@@ -147,6 +147,71 @@ one could run. That is enough to stop an adoption, not enough to close the
 question — and the cheap next step is `--start 5400`, since the audio is already
 cached.
 
+### Two Gemini models at once: on trial, publishes nothing (2026-12-25)
+
+```bash
+npm run transcribe:doble -- <id> --audio <file>   # → .cache/transcripcion-doble/<id>/
+```
+
+Neither model is usable alone. `gemini-3.8-flash` writes each sentence in the
+language it was said in and hears the turn grants, but its timestamps drift (in
+one of two identical runs, by 120 s). `gemini-transcribe-1` times every word and
+separates voices, but moves Castilian speech into Valencian. So the **text always
+comes from the first and the time and voice from the second**
+(`src/scraper/transcripcion-doble.ts`).
+
+Where they disagree the line is marked, never corrected, and listed in
+`disputas.json` as `cifra`, `nombre`, `lengua`, `solo-uno` or `texto`. A flag does
+not say who is right: it says one machine alone holds that sentence, so it cannot
+be quoted until someone listens. Both models are Google's, so agreement is not
+independent verification.
+
+**What one full session said** (`1sk3q3c`, 270 min, 27 chunks, free tier): every
+chunk came back, the sanity gate passed, and it was not poorer than the published
+OpenAI text. That text has 45 lines with English words in them; this one has 1. It
+writes the town's name correctly 40 times against 2. 350 of 2,356 lines carry a
+flag, 33 of them on a number. The flags earn their place: at 1:28:13 Flash wrote
+«12.000» where the other two transcripts have «200.000», and at 1:48:49 «17 dies»
+where they have 7. **Nobody has listened to the audio**: these are differences
+between machines, not error rates.
+
+Before it could feed anything public:
+
+- a person listens to a sample of flagged **and unflagged** lines;
+- the claim extractor refuses to quote a flagged line. It does not read
+  `disputas.json` today, which is why the command refuses to write under `public/`
+  and neither `transcribe-pleno.sh` nor the /hallazgos pipeline calls it;
+- the session is checked for quotes already published from the old text.
+
+A line only one model heard has no voice (`UNKNOWN`): inheriting the previous one
+would put the chair's «Vox.» in the mouth of whoever had just spoken. Responses are
+cached per chunk, so a run cut short by the daily quota resumes; with a chunk
+missing, no transcript is written.
+
+### BSC's Whisper models: a possible third witness, not an engine (2026-12-25)
+
+Two models from the Barcelona Supercomputing Center, free (Apache-2.0) and local,
+on two six-minute clips of `1sk3q3c` (from 7200 s and 8640 s), against what
+`gemini-3.8-flash` and the published text have there. One configuration each, and
+nobody listened: read it as differences between machines.
+
+- **`BSC-LT/whisper-large-v3-LoS-punctuated`** (four languages): **no.** Told
+  «ca», it moves a Castilian speech into Valencian («estan preocupats…»,
+  «podrien ser fins a còmiques»), which is the defect that rules out `mlx`. Left
+  to detect the language it is no better, and it loses sentences.
+- **`BSC-LT/faster-whisper-3cat-cv21-valencian`** (trained on Corts Valencianes):
+  much better than its training suggests. Most Castilian stays Castilian. But it
+  drifts where the language changes («vamos a donar el recolzament» for «vamos a
+  dar el apoyo»), evens out colloquial speech («doncs» for «pues», «per
+  descomptat» for «per supost»), looped once («xiquets i xiquets…», fifteen times),
+  and drops the chair's turn grants, which are what attribution hangs on. No
+  punctuation, no speakers.
+
+So neither replaces an engine. The Valencian one is worth a trial on **flagged
+lines only**: it is not Google's, so its vote is worth more than a second Gemini.
+It took 252 s for 360 s of audio on two CPU threads, too slow for whole sessions on
+the curator's laptop. Never run it beside another model there.
+
 ### OpenAI's models, re-checked against their own guide (2026-09-23)
 
 OpenAI's transcription guide now names `gpt-transcribe` the default for file
