@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T20:48:55.065Z",
+  "generatedAt": "2026-12-17T10:28:52.443Z",
   "version": "1",
   "plenoId": "rx4hb4",
   "plenoDate": "2026-02-09",
@@ -2080,16 +2080,23 @@
       },
       "verification": {
         "claimId": "rx4hb4-136-cit-13fd3c",
-        "verdict": "sin-datos",
-        "summary": "El único dato hallado es una licitación de limpieza del Colegio Cervantes, que no trata de lo que dice la frase.",
-        "evidence": [],
-        "checkedAgainst": [
-          "curator-downgrade"
+        "verdict": "parcial",
+        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
+        "evidence": [
+          {
+            "kind": "tender",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pHSbxsDZTWGKeVWTb9Scog%3D%3D",
+            "snippet": "Limpieza Colegio Cervantes · Ayuntamiento de Riba-roja de Túria · environment · estado: abandoned",
+            "similarity": 1,
+            "stance": "checked"
+          }
         ],
-        "source": "curator-downgrade",
-        "downgradedBy": "no-consta"
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted"
+        ]
       },
-      "visibility": "toggle",
+      "visibility": "shown",
       "procedencia": "en-vigente"
     },
     {
