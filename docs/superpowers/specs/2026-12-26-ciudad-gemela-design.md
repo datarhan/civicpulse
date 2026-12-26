@@ -1,0 +1,461 @@
+# Ciudad gemela — `/laboratorio/ciudad` (the real town, and the same town with an AI allocating the budget)
+
+**Status:** design, not approved, nothing built. Second version: three independent
+reviews (builder, method, editorial) changed §§4–8; the main changes are in §13.
+
+**Figures** in this document were measured on 2026-12-26 to test the design
+against real data. This is a dated record: the page derives every figure and
+none is copied from here.
+
+## 1. Intent
+
+A resident who will never open a budget PDF should be able to look at their own
+town as if it were SimCity, move a year slider from 2014 to 2025, and see what
+came in, what went out and on what, with the source of every euro. Then flip a
+switch and see the same town, with the same money, if an AI had chosen how to
+spend the part that could be chosen.
+
+The maintainer asked for: a SimCity look with real streets and infrastructure,
+real population, income and spending from official documents; a second version
+governed by AI; and the use of a local LLM if it is good enough. They chose
+**the whole period 2014–2025** for the AI, over this term only or a 2027 draft.
+
+### Goals
+
+1. The real city: real buildings, streets and terrain, real population per
+   year, real settled income and spending per service and year.
+2. The AI city: the same envelope each year, reallocated by a model within
+   published limits, many times over, with the spread shown.
+3. Everything replayable: data, prompts, raw proposals, rejections, code.
+
+### Non-goals
+
+- Visitors do not play. They look, move the slider and compare.
+- No forecast. No outcome is simulated for the AI city.
+- No simulated residents with opinions, votes or biographies.
+- No claim about taxes, borrowing, staffing or investment in the AI city.
+
+### Anti-goals: it fails, even if it works, when
+
+- a reader leaves believing the AI town would be cleaner, safer or richer;
+- a reader takes the difference as proof of bad government;
+- the pretty city makes an invented detail look like a fact;
+- it freezes a phone.
+
+## 2. What was found
+
+### Money
+
+- The Ministry publishes settled accounts per council at full breakdown (CONPREL,
+  «máximo nivel de desglose», one Access file per year): programme × chapter,
+  every income line and the year-end reserve (_remanente_).
+- All twelve years 2014–2025 have Riba-roja, **2020 included**. The programme
+  rows of each year add up to the Ministry's published total for that council
+  with a difference under one euro. 2025 is an _avance_, published 2026-11-30;
+  its total equals the council's own year-end statement.
+- This replaces the earlier idea of using the _coste efectivo_ return, which has
+  no 2020, is almost empty for 2014 and jumps between entregas. **So there is
+  no 2020 gap in the money.**
+- Programme codes were re-assigned over time: 75 three-digit groups appear, 26
+  of them in all twelve years. Merging them into 15 broad services (§4.2) removes
+  most of the artificial jumps, not all.
+- **Chapters 2 (goods and services) and 4 (grants)** of those services are the
+  part that can be decided year by year: 34 % of the whole period's spending,
+  between 27 % and 40 % depending on the year. Staff (chapter 1) is 40–53 %.
+
+### City
+
+- Catastro INSPIRE, municipality **46216** in its own numbering (46214 there is
+  another town): 7,495 buildings, 23,808 parts, 10,985 dwellings. Floors are on
+  the parts; there is no height in metres. Year of construction on 7,478.
+- Its licence authorises public distribution of transformed value-added products
+  and forbids distributing the original. It also forbids presenting the result
+  as «cartografía catastral».
+- OSM has the streets (ODbL) but about a quarter of the buildings.
+- IGN's 5 m terrain model (CC BY 4.0) fits in under 100 KB at 20 m.
+- The ICV publishes the October 2024 flood extent (CC BY 4.0).
+- INE: population per year; per census section, sex and age.
+
+### AI
+
+- Four models given the national social budgets of Spain and Germany gave housing
+  about four times its real share and pensions about a third of theirs; one
+  model's health share for Spain ranged from 7 % to 24 % across six runs
+  ([arXiv 2605.10234](https://arxiv.org/abs/2605.10234)).
+- The best of the models tested on constrained optimisation met every constraint in 65 %
+  of tasks ([arXiv 2602.22465](https://arxiv.org/abs/2602.22465)).
+- Digital twins of real people correlate about 0.2 with them at individual
+  level ([arXiv 2509.19088](https://arxiv.org/html/2509.19088v4)).
+- No usable evidence was found of what an extra euro of municipal spending buys
+  in a Spanish town, and no maintained model specialised in municipal budgets.
+- On the maintainer's 16 GB M5, Gemma 4 12B (7–8 GB, Apache 2.0) should fit. Its
+  speed there is an estimate (about 16 tokens/s) until the pilot measures it.
+
+## 3. Approaches considered
+
+| Approach                                                                                             | For                                                                                              | Against                                                                                                                                      |
+| ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A. The AI distributes chapters 2 and 4, starting each year from its own previous budget (chosen)** | Yearly totals equal reality; nothing invented; it can end up far from the council or close to it | Two thirds of spending stays untouched                                                                                                       |
+| A2. The AI makes bounded changes to the council's real split of that year                            | Simplest                                                                                         | Discarded after simulating it: at most 5 % of spending could change service, results stuck to our limits, and it showed the model the answer |
+| B. Let the AI set the whole budget, taxes and debt                                                   | Closest to «the AI governs»                                                                      | Needs invented revenue, staffing and legal effects; no evidence to support any of them                                                       |
+| C. A game simulation with satisfaction, crime, growth                                                | Most like SimCity                                                                                | Every outcome would be made up                                                                                                               |
+
+For drawing: **plain three.js (chosen)** gives a true isometric camera and our
+own palette at about 150 KB gzip. MapLibre (about 400 KB with its worker) looks like a
+map; it is the fallback if the phone gate fails. A Unity or Godot export is far
+heavier and leaves the site's accessibility and text layer behind.
+
+For the AI: **stored runs from two models (chosen)**. A live model per visitor
+would show each person a different, unreviewed government.
+
+## 4. The money
+
+### 4.1 Adapter
+
+New domain `ejecucion-programas`, by the usual convention (fetch → pure parser →
+snapshot → hook), read against `docs/DATA_INTEGRITY.md` first.
+
+- The files are 50 MB zipped and over 400 MB open, so this is **not** nightly: a
+  manual script, raw files cached outside git, run when the Ministry publishes.
+- `mdb-reader` (MIT) as a dev dependency, used only by the fetch helper. The
+  parser takes plain rows, so its fixture is small.
+- Snapshot: per year, state (`definitiva` | `avance`), population, income by
+  chapter and by two-digit concept, spending by programme group × chapter, reserve,
+  and a hash of the source file.
+- Fixtures are synthetic or carry only this council's rows.
+- Gate before writing: every year's programmes sum to its chapters, and to the
+  CONPREL aggregate, to within one euro. Otherwise it writes nothing.
+- An unmapped programme code fails the run; it never falls into «otros».
+- «Never call a budget credit _gastado_»: only _obligaciones reconocidas_ appear
+  as spending and _derechos reconocidos netos_ as income, each named once in full.
+- «Entró» and «Salió» are all chapters, financial ones included. They rarely
+  match, and that is not a deficit or a hidden surplus: grants arrive in one year
+  and are spent in another. The panel says so and shows the reserve beside them.
+
+### 4.2 Services
+
+A closed exported map. The **real city shows the programme groups themselves**;
+the 15 services exist to compare over time and for the AI.
+
+| Service                                   | Groups                                          | Has obligatory parts (LRBRL 26.1) |
+| ----------------------------------------- | ----------------------------------------------- | --------------------------------- |
+| Seguridad y emergencias                   | 130, 132–136                                    | yes                               |
+| Calles, luz, agua, urbanismo y cementerio | 150–153, 155, 160, 161, 164, 165, 452, 454, 459 | yes                               |
+| Residuos y limpieza                       | 162, 163                                        | yes                               |
+| Parques y medio ambiente                  | 170–172                                         | yes                               |
+| Servicios sociales                        | 230–233                                         | yes                               |
+| Empleo                                    | 241                                             |                                   |
+| Salud pública                             | 311–313                                         |                                   |
+| Educación                                 | 320–327                                         |                                   |
+| Cultura, bibliotecas y ocio               | 330, 332–337                                    | yes                               |
+| Fiestas                                   | 338                                             |                                   |
+| Deporte                                   | 340–342                                         | yes                               |
+| Comercio, turismo, empresa y consumo      | 414, 422, 425, 430–433, 493                     |                                   |
+| Transporte                                | 441, 442                                        |                                   |
+| Sociedad de la información                | 462, 491, 492                                   |                                   |
+| Gobierno y administración                 | 912, 920, 924, 925, 929, 931–934                |                                   |
+
+Outside the AI's reach in both cities: debt (011), pensions and staff benefits
+(211, 221), transfers to other administrations (941, 943) and the grants of group
+136, which appear in 2017 just as 943 falls by a similar amount.
+
+Known seams, declared in the snapshot and on the page: 2014 has no
+street-cleaning row (it moves with waste, hence the merge); transport starts in
+2016; street lighting is tiny until 2022, probably because its bills were coded elsewhere. A missing row
+reads «sin importe en ese ejercicio», never «0 €».
+
+## 5. The AI city
+
+### 5.1 Rule
+
+2014 is the common starting point: both cities are identical. From 2015 the AI
+decides eleven budgets in a row, each on top of **its own** previous one.
+
+For year _t_, `P(t)` is what the council really spent that year in chapters 2 and
+4 of the 15 services. The AI distributes exactly `P(t)`.
+
+1. **Base:** the AI's previous budget, scaled to `P(t)` less any service entering that
+   year (rule 5). Doing nothing means
+   keeping last year's shares.
+2. **Same total:** the 15 amounts add up to `P(t)`, to the cent. Income, staff,
+   debt, investment and yearly totals are the same in both cities.
+3. **Step:** a service moves from its base by at most 15 % of it, or 0.5 % of
+   `P(t)` if that is more, so that a tiny service can grow.
+4. **Floor:** a service with obligatory parts never falls below 70 % of its
+   starting share of the money the AI distributes that year (`P(t)` less any
+   service entering that year).
+5. A service that first appears in a later year enters both cities with its real
+   amount and is the AI's to decide from the next year.
+
+Rule 1's base always satisfies rules 2–4, so a valid budget exists every year.
+Simulated independently on the real accounts, 2,000 trajectories with normal,
+half and double steps: none without a solution. An AI with fixed preferences
+ends with about 27 % of the pot in other services than under inertia (up to 46
+%); the council itself ended with 23 %. The AI has roughly the freedom the
+council turned out to use.
+
+15, 0.5 and 70 are ours, not the law's, and the page says so. For each service
+it also reports in how many decisions the model hit a limit, so that a result
+made by the limits can be told from a choice. A small batch with half and with
+double steps (both the 15 % and the 0.5 %) shows how much they matter. We encode
+the duty to keep certain services, not municipal law: the page never says
+«legal».
+
+### 5.2 What the model sees and returns
+
+- Sees: its own amounts per service for the previous three years, `P(t)`, the
+  minimum and maximum per service, population, which services have obligatory
+  parts and, as neutral facts known when a budget is drawn up, the pandemic (for 2021) and the October 2024 flood (for 2025). The council knew them too.
+- **Never sees how the council split the money after 2014**, only each year's total
+  and the first amount of a service that enters (transport, 2016). Nor does it see the town's name, calendar
+  years («ejercicio 3»), parties, names, promises, complaints or news. The two facts
+  give away the period, and models have read about it: hiding labels reduces
+  hindsight, it does not remove it. A small batch with real name and years
+  measures how much it matters.
+- The order of services is shuffled in every run, so a taste for the top of the
+  list cannot pass as a priority.
+- Returns JSON: an integer amount in euros per service, and for each move a reason
+  code from a closed list plus one sentence in Spanish. Code absorbs a rounding
+  difference of up to 0.1 % of `P(t)` proportionally, within the limits, and logs it. Anything else is rejected.
+- Invalid answers get the validator's errors and two retries. Then the year is
+  recorded as «sin propuesta válida» and the base stands. Nothing is repaired silently.
+
+### 5.3 Runs
+
+One run is one eleven-year trajectory.
+
+| Batch                     | Runs per model | Decisions |
+| ------------------------- | -------------- | --------- |
+| Main: 3 wordings × 8      | 24             | 264       |
+| Real name and years       | 8              | 88        |
+| Half steps / double steps | 8 + 8          | 176       |
+
+- **Gemma 4 12B, local**, and **Claude** through the existing `claude-code`
+  backend, exact model id recorded. Two governments, never averaged together.
+- The three wordings share a neutral instruction («distribuye el dinero como mejor
+  sirva a los vecinos»). Temperature above 0 and a recorded seed where the backend
+  accepts them; `claude-code` may not. If its runs come out nearly identical, the
+  page says so and counts them as few opinions, not as 24.
+- The local model runs **only when a person launches it**, never from launchd or
+  as a fallback of `callLLM`. It runs in resumable chunks and stops on request.
+  Estimate, to be measured: around five hours for the main batch, ten for all.
+- **Pilot first:** two runs per model. Go on only if at most 10 % of decisions end
+  without a valid proposal, the reasons are readable Spanish, and the measured
+  time is acceptable to the maintainer. If Gemma fails, Qwen3.5 9B gets the same
+  pilot. If both fail, the page says a local model could not do it and publishes
+  only Claude's runs.
+- Recorded: model id, weights hash, quantisation, runtime version, prompt and data
+  hashes, service order, seed, temperature, raw answers, rejections, roundings.
+- **Data vintage:** the runs are tied to the hash of the accounts they used. If the
+  Ministry revises a year, the real city updates and the AI city keeps its
+  vintage with a notice; `check:ciudad-gemela` reports `movido`. A person decides
+  whether to run again.
+
+### 5.4 Comparisons that keep it honest
+
+- **Inertia:** the same engine with no moves: 2014's shares, rescaled when a
+  service enters.
+- **Chance:** 1,000 trajectories. Each year every service draws a uniform amount
+  between its minimum and maximum, then all shift by the same proportion of their
+  base, within limits, until they add up to `P(t)`. This recipe is fixed here.
+- **Peers:** the median share of the CV 15,000–40,000 band, built in step 4 from
+  the same Ministry files. No municipality is named. An unmapped code drops that
+  council for that year and is counted; the page states how many remain.
+
+**What counts as a direction.** One figure per service and run: its mean share
+of the pot over 2015–2025 minus the mean share under inertia. «Este modelo pone
+más en X» is stated only if at least 80 % of the 24 runs have that sign, each
+wording has a majority with it, and the median run falls outside the middle 95 %
+of chance. A service that chance alone pushes to the same side in 90 % of
+trajectories is shown but not tested: today security and parks, so small in 2014
+that they can hardly go down. All results are shown, pass or not. Otherwise the
+page says «sin dirección clara» in the same type size. If none passes, that is
+the headline.
+
+The difference with the council is shown in euros, never as a direction: many
+real amounts respond to things the accounts do not label, such as flood clean-up
+in 2025 or services recoded from one programme to another.
+
+### 5.5 Text the models write
+
+- Published reasons: only those of one run per model, the one closest to that
+  model's median. A person reads and signs them before they ship.
+- The rest of the prose stays in `editorial/` with its hash in the snapshot. The
+  downloadable runs carry the numbers and the reason codes, without sentences.
+- The validator rejects a reason with a figure not supplied, a party, a banned
+  word (§8) or a cargo, using `cargos-nombrados.ts`, whose `null` counts as a
+  rejection. That module knows this term's cargos, not people: the signature is
+  the real gate.
+- Reasons are shown as «lo que escribió el modelo», never as an explanation of
+  what happened inside it.
+
+## 6. The page
+
+```
+┌──────────────────────────────────────────────────────────────┐
+│ Ciudad gemela            [ Ciudad real | Ciudad con IA ]     │
+│ ┌──────────────────────────────────────┐ ┌─────────────────┐ │
+│ │                                      │ │ 2023 · 23.555 h │ │
+│ │      isometric town, 3D              │ │ Entró   36,7 M€ │ │
+│ │      buildings appear by year        │ │ Salió   41,5 M€ │ │
+│ │                                      │ │ ─────────────── │ │
+│ │                                      │ │ Residuos y limp…│ │
+│ │                                      │ │ Deporte    …    │ │
+│ └──────────────────────────────────────┘ └─────────────────┘ │
+│  2014 ─────────────●──────────── 2025     ▶  capas ▾         │
+│  Same total in both cities. The AI distributes 1 € in 3.     │
+└──────────────────────────────────────────────────────────────┘
+```
+
+- **Slider and play:** buildings appear in their Catastro year of construction.
+  Buildings demolished since are missing, and the few without a year are drawn in
+  another tone from the start; the page says both. The animation can be paused.
+- **Click a service** (panel) and the town highlights where it happens: streets
+  for cleaning and lighting, schools for education, the pavilion for sport. The
+  highlight says where, never how much; the euros are in the panel. A service
+  without a place highlights nothing and says so. Places come from OSM (the
+  existing `civic-poi.json` and street layers); no match, no highlight.
+- **Click a building:** use and floors. No cadastral reference, address, dwellings
+  or anything that points at a household. Municipal landmarks have a name. With the
+  flood layer on, buildings cannot be clicked: the layer shows an area, not damage
+  to a house.
+- **AI switch:** the town itself **does not change**: same streets, same
+  buildings. The panel shows real, AI and difference per service, with the range
+  of the runs. A fixed line says «No sabemos si la ciudad estaría mejor o peor».
+- **Layers:** land relief, flood extent of October 2024, people and traffic. The
+  people and cars are decoration, off by default on phones and with reduced
+  motion, and labelled «ilustración».
+- Slider, switch, layers and play work with the keyboard and announce their value.
+- **Table view:** the whole content without 3D, for screen readers, for browsers
+  without WebGL and for anyone who prefers it. It is the accessible version, not
+  an error message.
+- Then: how it was done, what it cannot tell you, all runs to download.
+- Chrome strings in both locales; reasons and quotes stay as written.
+- Look: warm low-poly palette with its own light and dark values as CSS variables.
+
+## 7. Drawing the city
+
+- `three` pinned, `WebGLRenderer`, orthographic camera, one imperative canvas,
+  loaded only on this route. No react-three-fiber: its current line needs React 19.
+- `scripts/build-ciudad.ts` turns Catastro parts, OSM streets, IGN terrain and
+  the ICV flood extent into compact binaries under `public/data/ciudad/`. Their
+  signature is added to the publication guard, which stops binaries it does not
+  know; putting them elsewhere would dodge the guard. It is manual, like the money
+  adapter; the raw GML stays out of git, fixtures included.
+- One file per source. OSM streets are never merged with Catastro buildings, so
+  the ODbL share-alike stays on the OSM file.
+- Transformation: parts of a building with the same floors merged, outlines
+  simplified, heights assumed at 3 m per floor, year reduced to what the slider
+  needs, references dropped.
+- The file carries «2014 or earlier», «unknown» or the year from 2015 on, because
+  the slider shows it anyway.
+- Geometry grouped in chunks; trees, cars and lamps instanced.
+- **Blender:** ten or so landmarks (town hall, castle, bridge, metro station,
+  market, pavilion, library), trees, vehicles, lamps; exported as glTF with
+  meshopt. Scripts for ordinary buildings, never Blender, so each traces to a
+  source. Landmarks are labelled as artistic versions. No generated 3D from
+  paid services without asking.
+- Credits on the page: D.G. del Catastro (transformed, with access date), ©
+  OpenStreetMap contributors, IGN, ICV, INE, Ministerio de Hacienda, each in the
+  wording its licence asks for, and each file's licence in `catalogo-datos.js`.
+  Never called «cartografía catastral».
+- Budget: at most 600 KB of city files and 200 KB of script, both gzip.
+
+**Phone gate, before anything else is built:** a throwaway with every building and
+no interface, opened on the maintainer's phone over the home network. Nothing is
+deployed, so nothing is published. Pass: 30 frames per second while
+panning and no overheating in three minutes. Fail: one block per building; then
+MapLibre; then the static image with the table.
+
+## 8. Editorial rules
+
+Inherits `/laboratorio/frontera`'s three rules: no other municipality named,
+failures published as failures, never generates a finding. And:
+
+- **Nobody is named** and no party appears, in either city. The slider crosses
+  several terms of office and marks none of them.
+- **Never «mejor», «peor», «ahorro» or «derroche»** about the difference. A test
+  scans the page's strings and the signed reasons.
+- **No link from this page to `competencias.json` or to a councillor.** One service
+  in one year can point to whoever held it.
+- **Electoral freeze:** the elections are on 23 May 2027. With the freeze on, the AI
+  city disappears and the real one stays. Four pieces, all to be built, because
+  today's code does none of them for this page:
+  1. a build step that reads `promises.json` and leaves the AI files out of
+     `dist/` when it is frozen or unreadable;
+  2. a predicate of its own that hides on doubt (`isPromiseFrozen` shows on doubt);
+  3. the hook asks with `htmlEsAusente`, because a missing file answers 200 with
+     the page's HTML, and says «retirada durante el periodo electoral»;
+  4. a check after deploying. `freeze:set` only writes the file: the removal
+     arrives when it is pushed to `main` without `[no-deploy]`, and the AI city
+     comes back with the first deploy after the freeze.
+     This stops serving it from civicpulse.es. The files remain in the public
+     repository, like everything else the freeze hides today.
+- **Automation:** no scheduled job writes the AI city. A person launches the runs
+  and signs the reasons.
+- `/metodologia` and `/aviso-legal` change with the PR that needs them: sources and
+  licences with the real city, the method with the AI city. `/metodologia` now says
+  Catastro is only used in curator review. `DATA_SOURCES.md` and `CLAUDE.md` too.
+- The real city ships without a flag. The AI city has its own, present in both
+  `deploy-vercel.yml` and `e2e.yml`. The other lab pages have none because their
+  warning is enough; this one is launched on a chosen date before a freeze.
+
+## 9. Checks
+
+- Parser and gate tests on a fixture; a test that every service series is continuous
+  or declares its break.
+- Allocation engine: pure functions, property tests on rules 1–5 with random
+  proposals.
+- `check:ciudad-gemela`: replays the stored proposals through the engine and must
+  get the published figures; reports years without a valid proposal and limits hit. It
+  prints how many decisions it replayed and fails on zero.
+- e2e: table view carries every figure; the canvas reports how many buildings it
+  drew and the test asserts the number is not zero; freeze on hides the AI city;
+  375 px; axe strict on the table view.
+- Seen in a browser, light and dark, before it is called done.
+
+## 10. Order
+
+Each step ends in something usable and gets its own plan and PR.
+
+1. Phone gate (throwaway).
+2. The money adapter and its snapshot. Useful on its own for `/presupuesto`.
+3. The real city page.
+4. Allocation engine, baselines and pilot.
+5. Full runs, AI city, `/metodologia`.
+6. Blender landmarks and decoration. May overlap with 5.
+
+Step 5 should ship well before the freeze (calculated from 30 March 2027) or wait
+until after the vote.
+
+## 11. Left to the builder
+
+Names of files and components, palette, camera limits, binary layout, the closed
+list of reason codes, chunk size, the exact wording of the page (through
+`escritura-sin-marcas`), and which landmarks have enough public reference photos.
+
+## 12. Known limits, all to be stated on the page
+
+- Only chapters 2 and 4 move, a third of spending. Part of that is tied to
+  signed contracts and earmarked grants that the accounts do not identify.
+- Merging programmes reduces the effect of recoding; it does not remove it. The
+  2014 starting point inherits that year's coding.
+- Where the AI ends depends in part on our limits.
+- 2025 is provisional until the Ministry publishes the final file.
+- Two models and three wordings are not «la IA».
+- The AI knows less than a council: no contracts, no complaints, no emergencies
+  beyond the two it is told about.
+- Models have read about the period they are «governing».
+
+## 13. What the reviews changed
+
+- **The AI's rule.** The first version let it adjust the council's real split. A
+  simulation showed at most 5 % of spending could change service and that limits,
+  not choices, drove the result. It now builds on its own budget and never sees
+  the council's.
+- **The services.** 20 became 15: separate cleaning, lighting, water or cemetery
+  series had breaks that were coding, not policy.
+- **The test for a direction.** It had no defined quantity or chance recipe.
+- **The freeze.** The described behaviour did not exist in the build or the hooks.
+- **Privacy and licences.** No clicking on houses under the flood layer; one file
+  per source; no year or dwellings in the panel.
