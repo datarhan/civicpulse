@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-28T06:49:43.230Z",
+  "generatedAt": "2026-12-26T21:09:28.876Z",
   "entries": {
     "k4olcs-005-acu-7c0edd": {
       "verification": {
@@ -25953,6 +25953,51 @@
       "reason": "verdict-engine (claude-code) re-judged parcial→sin-datos: Ningún candidato respalda genuinamente la afirmación; como mucho hay un contexto débil y tangencial, y la afirmación es una opinión o testimonio no verificable con estos registros.",
       "editor": "verdict-engine:claude-code",
       "appliedAt": "2026-10-11T07:07:34.820Z"
+    },
+    "k4olcs-092-cit-706832": {
+      "verification": {
+        "claimId": "k4olcs-092-cit-706832",
+        "verdict": "sin-datos",
+        "summary": "El único dato hallado es una licitación de limpieza del Colegio Cervantes, que no trata de lo que dice la frase.",
+        "evidence": [],
+        "checkedAgainst": [
+          "curator-downgrade"
+        ]
+      },
+      "source": "curator-downgrade",
+      "reason": "El único dato hallado es una licitación de limpieza del Colegio Cervantes, que no trata de lo que dice la frase.",
+      "editor": "civicpulse-curator",
+      "appliedAt": "2026-12-26T21:09:15.469Z"
+    },
+    "rx4hb4-136-cit-13fd3c": {
+      "verification": {
+        "claimId": "rx4hb4-136-cit-13fd3c",
+        "verdict": "sin-datos",
+        "summary": "El único dato hallado es una licitación de limpieza del Colegio Cervantes, que no trata de lo que dice la frase.",
+        "evidence": [],
+        "checkedAgainst": [
+          "curator-downgrade"
+        ]
+      },
+      "source": "curator-downgrade",
+      "reason": "El único dato hallado es una licitación de limpieza del Colegio Cervantes, que no trata de lo que dice la frase.",
+      "editor": "civicpulse-curator",
+      "appliedAt": "2026-12-26T21:09:22.183Z"
+    },
+    "c8kr44-200-pro-281aac": {
+      "verification": {
+        "claimId": "c8kr44-200-pro-281aac",
+        "verdict": "sin-datos",
+        "summary": "El verificador la subió sin que nadie lo firmara. La noticia municipal que cita dice que el Bono Comercio de 2026 se repartió en tarjetas prepago; si eso sostiene la frase lo tiene que firmar una persona.",
+        "evidence": [],
+        "checkedAgainst": [
+          "curator-downgrade"
+        ]
+      },
+      "source": "curator-downgrade",
+      "reason": "El verificador la subió sin que nadie lo firmara. La noticia municipal que cita dice que el Bono Comercio de 2026 se repartió en tarjetas prepago; si eso sostiene la frase lo tiene que firmar una persona.",
+      "editor": "civicpulse-curator",
+      "appliedAt": "2026-12-26T21:09:28.876Z"
     }
   }
 }
