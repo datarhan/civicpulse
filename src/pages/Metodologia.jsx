@@ -2185,6 +2185,17 @@ function ContratoEditorial() {
           </a>
           , con su nombre, el registro que la sostiene y la explicación que escribe ella.
         </p>
+        <p id="subida-retenida" style={{ margin: '8px 0 0', color: 'var(--ink70)' }}>
+          Los contratos, las subvenciones y las promesas con que se cotejan las declaraciones van
+          cambiando, y un registro nuevo puede hacer que el verificador encuentre más de lo que
+          encontró. Si la declaración ya estaba publicada, su veredicto no sube por eso: la web
+          sigue diciendo lo de antes hasta que una persona lea ese registro y lo firme. Esto se
+          cumple desde el 26 de diciembre de 2026. Hasta ese día, al volver a cotejar sólo se
+          impedía en las acusaciones, y entre octubre y diciembre tres declaraciones pasaron solas
+          de «sin datos» a «parcial»: dos el 9 de noviembre y una el 7 de diciembre. Al revisarlas,
+          el registro citado no sostenía lo que decía la frase, y las tres han vuelto a «sin datos»
+          con el motivo escrito.
+        </p>
         <p style={{ margin: '8px 0 0', color: 'var(--ink70)' }}>
           La tabla se dibuja desde la misma declaración que el código aplica, y una prueba comprueba
           que describan lo mismo: si alguien cambiara la política sin cambiar esta página, o al
