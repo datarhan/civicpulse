@@ -335,6 +335,7 @@ if [ "$name" = "reunir:atribucion" ]; then
 fi
 if [ "$name" = "extraccion:pendiente" ]; then
   echo "[stub] ran $name" >&2
+  printf '%s\\n' "$*" >> .stub-cola-args
   case " \${STUB_FAIL:-} " in *" $name "*) echo "[stub] $name FAILING" >&2; exit 1 ;; esac
   for _m in \${STUB_PENDIENTES:-}; do echo "$_m"; done
   exit 0
@@ -1097,6 +1098,11 @@ describe('hallazgos-pipeline.sh · un backend caído no se lleva por delante los
     expect(r.log, 'se extrajeron claims con el backend caído').not.toContain(
       '[stub] ran extract:pleno-claims',
     )
+    // Ni deja constancia de «no había qué extraer»: no ha podido extraer.
+    expect(
+      existsSync(join(dir, '.stub-cola-args')),
+      'se dejó constancia con el backend caído',
+    ).toBe(false)
     expect(r.log, 'se auto-curaron hallazgos con el backend caído').not.toContain(
       '[stub] ran auto-curate',
     )
@@ -2580,6 +2586,8 @@ describe('hallazgos-pipeline.sh · recuperación de extracciones y re-sondeo', (
     const dir = makeSandbox()
     const r = runScript(dir, 'scripts/hallazgos-pipeline.sh', {})
     expect(r.log).toMatch(/recuperación: ninguna sesión transcrita espera extracción/)
+    // Y pide la constancia: sin ella, `check:runs` lee esta pasada como perdida.
+    expect(readFileSync(join(dir, '.stub-cola-args'), 'utf8')).toContain('--constancia')
   }, 120_000)
 
   it('una sesión que no da declaraciones con claude vivo sale de la cola a los FALLOS_MAX intentos', () => {
