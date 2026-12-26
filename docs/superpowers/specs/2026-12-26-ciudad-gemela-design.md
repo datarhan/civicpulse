@@ -383,6 +383,29 @@ published. Pass: 30 frames per second while panning and no overheating in
 three minutes. Fail: the same with fewer effects; then one block per building; then
 MapLibre; then the static image with the table.
 
+**Result, 2026-12-26: the approved version and the light one both fail.** One iPhone,
+three minutes each, over the home network:
+
+| Frames per second         | Approved | Light    |
+| ------------------------- | -------- | -------- |
+| Mean (30 needed)          | 16.1     | 18.6     |
+| Last 30 seconds           | 17.1     | 20.3     |
+| Whole municipality        | about 12 | about 12 |
+| Seconds until it is ready | 91       | 89       |
+
+- It is not heat, the speed holds to the end, nor low-power mode: with the town stopped
+  the phone reaches 60.
+- The light version has no effects, sharpness 1 instead of 1.5, a quarter of the shadow
+  map, no grass and no people, and gains 2.5 frames. It draws almost as many triangles,
+  1.85 million against 1.88. What is left, shapes or the page's own work, weighs more
+  than what was removed. Which of the two is not known.
+- The 90 seconds of loading would rule the page out by themselves. The Mac, in Chrome,
+  takes about two. The cause is not known.
+- Not measured: another phone, pinching, loading over mobile data, memory, a summer's day.
+
+Next: find what takes the time, in loading and in drawing, and then measure one block per
+building. The approved look is not in question on a computer.
+
 ## 8. Editorial rules
 
 Inherits `/laboratorio/frontera`'s three rules: no other municipality named,
@@ -442,8 +465,8 @@ when what it depends on is known, not before.
 1. Phone gate (throwaway): `plans/2026-12-26-ciudad-gemela-1-puerta-del-movil.md`.
 2. The money adapter and its snapshot, useful on its own for `/presupuesto`:
    `plans/2026-12-26-ciudad-gemela-2-cuentas-por-programa.md`. Independent of 1.
-3. The real city page. Its plan waits for the result of 1, which decides how the
-   town is drawn.
+3. The real city page. Its plan waits for a version that passes 1, which decides how
+   the town is drawn on a phone.
 4. Allocation engine, baselines and pilot.
 5. Full runs, AI city, `/metodologia`.
 6. Blender landmarks and decoration. May overlap with 5.
@@ -504,6 +527,6 @@ The look was redone three times until the maintainer approved the fourth version
   and the page says so.
 - Known defects to fix in step 3: rooftop boxes are plain up close; the flood is a flat
   sheet and cars drive through it.
-- Not yet known: whether a real phone can draw it. On the maintainer's Mac it runs at
-  about 117 frames per second with 9 million triangles; the phone version draws fewer
-  trees, people and cars.
+- On the maintainer's Mac it runs at about 117 frames per second with 9 million
+  triangles. The phone version, with fewer trees, people and cars, does not pass on a
+  real phone (§7).
