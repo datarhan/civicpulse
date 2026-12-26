@@ -430,7 +430,10 @@ if [ "$RECUPERA_MAX" -eq 0 ]; then
 elif [ "$TEXT_BACKEND" != ok ]; then
   log "recuperación EN ESPERA: sin backend de texto"
 else
-  if PENDIENTES_EXTRACCION=$(npm run --silent extraccion:pendiente -- --why); then
+  # `--constancia`: con la cola vacía deja un manifiesto, para que `check:runs`
+  # no lea «no había qué extraer» como «no corrió». Sólo en esta rama, con el
+  # backend contestando: sin él, la pasada no ha podido extraer y debe vencer.
+  if PENDIENTES_EXTRACCION=$(npm run --silent extraccion:pendiente -- --why --constancia); then
     PENDIENTES_EXTRACCION=$(printf '%s\n' "$PENDIENTES_EXTRACCION" | while IFS= read -r m; do
       [ -z "$m" ] && continue
       if [[ "$TRATADAS_HOY" != *" $m "* ]]; then echo "$m"; fi

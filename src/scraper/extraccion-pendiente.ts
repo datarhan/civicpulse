@@ -41,6 +41,20 @@ export const RUTA_EXTRAIDAS_VACIAS = '.cache/extraccion-sin-declaraciones.txt'
  */
 export const RUTA_PARCIALES = '.cache/extraccion-parcial.txt'
 
+/**
+ * El manifiesto que deja `extraccion:pendiente --constancia` cuando la cola está
+ * vacía. Sin él, una pasada que miró y no tenía sesión que extraer es para
+ * `check:runs` lo mismo que una que no corrió: el 26-12-2026 dio por vencida la
+ * extracción (226 h) tras dos pasadas así, la del 21 y la del 24.
+ *
+ * Nombre propio, y no el del extractor: `fallosYaSuperados` da por resuelto un
+ * fallo cuando una pasada posterior del mismo script viene limpia, y no tener
+ * nada que extraer no arregla una extracción que falló. Tampoco es el de su
+ * script: `/despiece` lo leería como «última pasada» de una consulta que corre
+ * también sin dejar manifiesto.
+ */
+export const CONSTANCIA_COLA_VACIA = 'extraccion-cola-vacia'
+
 export type MotivoFuera = 'acta' | 'sin-marcas' | 'no-apta' | 'ya-extraida' | 'extraida-vacia'
 
 export interface Candidata {

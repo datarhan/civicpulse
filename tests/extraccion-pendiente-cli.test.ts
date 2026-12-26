@@ -7,12 +7,25 @@
  * propio detector.
  */
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
 import { transcriptKind } from '../src/lib/transcript-kind.js'
-import { RUTA_EXTRAIDAS_VACIAS, RUTA_PARCIALES } from '../src/scraper/extraccion-pendiente'
+import {
+  CONSTANCIA_COLA_VACIA,
+  RUTA_EXTRAIDAS_VACIAS,
+  RUTA_PARCIALES,
+} from '../src/scraper/extraccion-pendiente'
+import { assessManifest } from '../src/scraper/run-manifest'
 import { assessTranscript } from '../src/scraper/transcript-quality'
 
 const TSX = resolve('node_modules/.bin/tsx')
@@ -34,6 +47,10 @@ function correr(opts: {
   sugerencias?: unknown
   vacias?: string[]
   parciales?: string[]
+  /** Añade una de audio en bucle, que la puerta de calidad rechaza. */
+  rota?: boolean
+  /** Quita todas las transcripciones, como un árbol podado. */
+  podada?: boolean
   args?: string[]
 }): ReturnType<typeof spawnSync> {
   const caja = mkdtempSync(join(tmpdir(), 'extraccion-pendiente-'))
@@ -48,6 +65,14 @@ function correr(opts: {
   copia(b, 'audio-vieja')
   copia(c, 'audio-hecha')
   copia(acta, 'acta')
+  if (opts.rota)
+    writeFileSync(
+      join(data, 'pleno-transcripts', 'audio-rota.txt'),
+      `${leer(a).split('\n').slice(0, 5).join('\n')}\n`.repeat(20),
+    )
+  if (opts.podada)
+    for (const f of readdirSync(join(data, 'pleno-transcripts')))
+      rmSync(join(data, 'pleno-transcripts', f))
   writeFileSync(
     join(data, 'plenos.json'),
     JSON.stringify({
@@ -125,5 +150,51 @@ describe('extraccion:pendiente (el CLI)', () => {
     expect(r.status).toBe(1)
     expect(String(r.stderr)).toMatch(/no trae una lista items/)
     expect(String(r.stdout)).toBe('')
+  })
+
+  describe('--constancia', () => {
+    const TODAS = {
+      items: ['audio-nueva', 'audio-vieja', 'audio-hecha'].map((plenoId) => ({ id: 'x', plenoId })),
+    }
+    const constancias = () => {
+      const dir = join(cajas[cajas.length - 1], '.run-manifests')
+      return existsSync(dir)
+        ? readdirSync(dir).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')))
+        : []
+    }
+
+    it('con la cola vacía escribe una, con su propio nombre y owed 0', () => {
+      const r = correr({ sugerencias: TODAS, args: ['--why', '--constancia'] })
+      expect(r.status, String(r.stderr)).toBe(0)
+      expect(String(r.stdout)).toBe('')
+      const [m, ...resto] = constancias()
+      expect(resto).toEqual([])
+      // Con el nombre del extractor, una cola vacía daría por resuelto un fallo suyo.
+      expect(m.script).toBe(CONSTANCIA_COLA_VACIA)
+      expect(m.script).not.toBe('extract-pleno-claims')
+      expect(m).toMatchObject({ owed: 0, attempted: 0, exitCode: 0 })
+      expect(assessManifest(m)).toEqual([])
+    })
+
+    it('con una rechazada por calidad no escribe ninguna', () => {
+      const r = correr({ sugerencias: TODAS, rota: true, args: ['--why', '--constancia'] })
+      // Control: fuera por la puerta de calidad, no por estar pendiente.
+      expect(String(r.stderr)).toMatch(/· 0 pendiente\(s\) · .*no-apta=1/)
+      expect(constancias()).toEqual([])
+    })
+
+    it.each([
+      ['con sesiones pendientes', { sugerencias: HECHA, args: ['--constancia'] }],
+      [
+        'con una sesión dada por perdida',
+        { sugerencias: HECHA, vacias: ['audio-nueva', 'audio-vieja'], args: ['--constancia'] },
+      ],
+      ['sin ninguna transcripción', { sugerencias: TODAS, podada: true, args: ['--constancia'] }],
+      ['sin poder leer qué está extraído', { args: ['--constancia'] }],
+      ['si no se pide', { sugerencias: TODAS }],
+    ])('%s no escribe ninguna', (_n, opts) => {
+      correr(opts)
+      expect(constancias()).toEqual([])
+    })
   })
 })

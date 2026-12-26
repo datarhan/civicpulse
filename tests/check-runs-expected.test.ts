@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest'
-import { existsSync, readFileSync } from 'node:fs'
-import { resolve } from 'node:path'
+import { spawnSync } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
 import { EXPECTED_PASSES, overduePasses, unrealExpectations } from '../scripts/check-runs'
+import { CONSTANCIA_COLA_VACIA } from '../src/scraper/extraccion-pendiente'
 import type { RunManifest } from '../src/scraper/run-manifest'
 
 const HOUR = 3600_000
@@ -72,6 +75,54 @@ describe('overduePasses', () => {
   })
 })
 
+/**
+ * El 26-12-2026 la extracción llevaba 226 h «vencida». Había corrido el 21 y el
+ * 24, con el modelo contestando y la cola en cero: no tenía sesión que extraer,
+ * así que el extractor no arrancó y no quedó manifiesto. «Miró y no había nada»
+ * se leía como «no corrió».
+ */
+describe('overduePasses con constancia de cola vacía', () => {
+  const conCola = [{ ...daily[0], constancia: 'nightly-cola' }]
+
+  it('una cola vacía medida dentro del plazo no es una pasada perdida', () => {
+    const out = overduePasses(
+      [manifest('nightly', 226), { ...manifest('nightly-cola', 20), owed: 0 }],
+      conCola,
+      NOW,
+    )
+    expect(out).toEqual([])
+  })
+
+  it('una constancia vieja no la salva, y cuenta desde ella', () => {
+    const out = overduePasses(
+      [manifest('nightly', 226), { ...manifest('nightly-cola', 60), owed: 0 }],
+      conCola,
+      NOW,
+    )
+    expect(out).toHaveLength(1)
+    expect(Math.floor(out[0].hoursAgo!)).toBe(60)
+  })
+
+  it.each([
+    ['con trabajo pendiente', { owed: 1 }],
+    ['sin decir cuánto había', {}],
+    ['que salió con error', { owed: 0, exitCode: 1 }],
+  ])('una constancia %s no acredita nada', (_n, extra) => {
+    const out = overduePasses(
+      [manifest('nightly', 226), { ...manifest('nightly-cola', 1), ...extra }],
+      conCola,
+      NOW,
+    )
+    expect(out).toHaveLength(1)
+    expect(Math.floor(out[0].hoursAgo!)).toBe(226)
+  })
+
+  it('sin declararla en la tabla, la constancia de otro no cuenta', () => {
+    const cola = { ...manifest('nightly-cola', 1), owed: 0 }
+    expect(overduePasses([manifest('nightly', 226), cola], daily, NOW)).toHaveLength(1)
+  })
+})
+
 describe('unrealExpectations', () => {
   /**
    * A typo in the table would be indistinguishable from a pass that never
@@ -115,6 +166,42 @@ describe('EXPECTED_PASSES, as shipped', () => {
       ).toBe(true)
     }
   })
+
+  it('la constancia declarada es la que escribe extraccion-pendiente', () => {
+    const conConstancia = EXPECTED_PASSES.filter((e) => e.constancia)
+    expect(conConstancia.map((e) => e.script)).toEqual(['extract-pleno-claims'])
+    expect(conConstancia[0].constancia).toBe(CONSTANCIA_COLA_VACIA)
+    expect(readFileSync(resolve('scripts/extraccion-pendiente.ts'), 'utf8')).toContain(
+      'startRun(CONSTANCIA_COLA_VACIA',
+    )
+    // Ni el del extractor (daría por resuelto un fallo suyo) ni el de un script.
+    expect(existsSync(resolve(`scripts/${CONSTANCIA_COLA_VACIA}.ts`))).toBe(false)
+  })
+
+  it('una ventana con sólo una constancia sigue siendo «no instrumented runs»', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'check-runs-'))
+    try {
+      const hace = (h: number) => new Date(Date.now() - h * HOUR).toISOString()
+      const pon = (script: string, h: number, extra = {}) =>
+        writeFileSync(
+          join(dir, `${script}.json`),
+          JSON.stringify({ ...manifest(script, 0), startedAt: hace(h), ...extra }),
+        )
+      for (const e of EXPECTED_PASSES) pon(e.script, 100)
+      pon('extract-pleno-claims', 226)
+      pon(CONSTANCIA_COLA_VACIA, 1, { owed: 0 })
+      const r = spawnSync(
+        resolve('node_modules/.bin/tsx'),
+        [resolve('scripts/check-runs.ts'), '--since', '6'],
+        { encoding: 'utf8', env: { ...process.env, CI: '', RUN_MANIFEST_DIR: dir } },
+      )
+      expect(r.stdout).toMatch(/no instrumented runs/)
+      expect(r.stdout).toMatch(/0 vencida\(s\)/)
+      expect(r.status, r.stderr).toBe(0)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  }, 60_000)
 
   /** The positive control for the line above: a real script that is NOT instrumented. */
   it('and that check can tell the difference', () => {
