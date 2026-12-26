@@ -1,7 +1,8 @@
 # Ciudad gemela — `/laboratorio/ciudad` (the real town, and the same town with an AI allocating the budget)
 
-**Status:** design, not approved, nothing built. Second version: three independent
-reviews (builder, method, editorial) changed §§4–8; the main changes are in §13.
+**Status:** look and design approved by the maintainer on 2026-12-26; nothing built.
+Three independent reviews (builder, method, editorial) changed §§4–8 (§13); the
+mockups changed the camera, the light and the budget (§14). Plans: §10.
 
 **Figures** in this document were measured on 2026-12-26 to test the design
 against real data. This is a dated record: the page derives every figure and
@@ -100,8 +101,8 @@ governed by AI; and the use of a local LLM if it is good enough. They chose
 | B. Let the AI set the whole budget, taxes and debt                                                   | Closest to «the AI governs»                                                                      | Needs invented revenue, staffing and legal effects; no evidence to support any of them                                                       |
 | C. A game simulation with satisfaction, crime, growth                                                | Most like SimCity                                                                                | Every outcome would be made up                                                                                                               |
 
-For drawing: **plain three.js (chosen)** gives a true isometric camera and our
-own palette at about 150 KB gzip. MapLibre (about 400 KB with its worker) looks like a
+For drawing: **plain three.js (chosen)** gives a free camera and our
+own palette and light. MapLibre (about 400 KB with its worker) looks like a
 map; it is the fallback if the phone gate fails. A Unity or Godot export is far
 heavier and leaves the site's accessibility and text layer behind.
 
@@ -119,12 +120,21 @@ snapshot → hook), read against `docs/DATA_INTEGRITY.md` first.
   manual script, raw files cached outside git, run when the Ministry publishes.
 - `mdb-reader` (MIT) as a dev dependency, used only by the fetch helper. The
   parser takes plain rows, so its fixture is small.
+- The Access file does not say that a year is provisional: 2025 carries the same
+  status code as the rest. Only the CONPREL page does, in «Consulta datos avance».
+  Asking for 2025 as `Definitiva` answers 500 with an HTML page.
+- The reserve's parts satisfy three identities to the cent. In 2014 the pending items
+  come already netted inside what is owed and due, so those two parts do not compare
+  with 2015; the file says so. «Para gastos
+  generales» was negative at the end of 2023 and 2024: it is printed with
+  its full official name and its sign, without an adjective.
 - Snapshot: per year, state (`definitiva` | `avance`), population, income by
   chapter and by two-digit concept, spending by programme group × chapter, reserve,
   and a hash of the source file.
 - Fixtures are synthetic or carry only this council's rows.
 - Gate before writing: every year's programmes sum to its chapters, and to the
-  CONPREL aggregate, to within one euro. Otherwise it writes nothing.
+  total of the Ministry's separate summary spreadsheet, to the cent (measured: all
+  twelve years do). Otherwise it writes nothing.
 - An unmapped programme code fails the run; it never falls into «otros».
 - «Never call a budget credit _gastado_»: only _obligaciones reconocidas_ appear
   as spending and _derechos reconocidos netos_ as income, each named once in full.
@@ -161,7 +171,7 @@ Outside the AI's reach in both cities: debt (011), pensions and staff benefits
 
 Known seams, declared in the snapshot and on the page: 2014 has no
 street-cleaning row (it moves with waste, hence the merge); transport starts in
-2016; street lighting is tiny until 2022, probably because its bills were coded elsewhere. A missing row
+2016; street lighting jumps in 2023, probably because its bills were coded elsewhere before. A missing row
 reads «sin importe en ese ejercicio», never «0 €».
 
 ## 5. The AI city
@@ -296,7 +306,7 @@ in 2025 or services recoded from one programme to another.
 │ Ciudad gemela            [ Ciudad real | Ciudad con IA ]     │
 │ ┌──────────────────────────────────────┐ ┌─────────────────┐ │
 │ │                                      │ │ 2023 · 23.555 h │ │
-│ │      isometric town, 3D              │ │ Entró   36,7 M€ │ │
+│ │      the town, 3D                    │ │ Entró   36,7 M€ │ │
 │ │      buildings appear by year        │ │ Salió   41,5 M€ │ │
 │ │                                      │ │ ─────────────── │ │
 │ │                                      │ │ Residuos y limp…│ │
@@ -331,11 +341,14 @@ in 2025 or services recoded from one programme to another.
   an error message.
 - Then: how it was done, what it cannot tell you, all runs to download.
 - Chrome strings in both locales; reasons and quotes stay as written.
-- Look: warm low-poly palette with its own light and dark values as CSS variables.
+- Look: the approved mockup (§14). Day, dusk and night are a control of the page; a
+  reader whose site is in dark mode starts at night. Panels are dark glass with amber
+  in all three. Colours live in CSS variables; the scene reads them.
 
 ## 7. Drawing the city
 
-- `three` pinned, `WebGLRenderer`, orthographic camera, one imperative canvas,
+- `three` pinned, `WebGLRenderer`, perspective camera (30° on desktop, 40° on a
+  phone held upright), one imperative canvas,
   loaded only on this route. No react-three-fiber: its current line needs React 19.
 - `scripts/build-ciudad.ts` turns Catastro parts, OSM streets, IGN terrain and
   the ICV flood extent into compact binaries under `public/data/ciudad/`. Their
@@ -359,12 +372,15 @@ in 2025 or services recoded from one programme to another.
   OpenStreetMap contributors, IGN, ICV, INE, Ministerio de Hacienda, each in the
   wording its licence asks for, and each file's licence in `catalogo-datos.js`.
   Never called «cartografía catastral».
-- Budget: at most 600 KB of city files and 200 KB of script, both gzip.
+- Budget: at most 600 KB of city files and 260 KB of script, both gzip. Measured in
+  the mockup: 452 KB (buildings 212, terrain 100, streets 96, land use 43, flood 2)
+  and 242 KB. Street furniture, 435 KB more there, is illustration: the browser places
+  it from a fixed seed and nothing is downloaded.
 
-**Phone gate, before anything else is built:** a throwaway with every building and
-no interface, opened on the maintainer's phone over the home network. Nothing is
-deployed, so nothing is published. Pass: 30 frames per second while
-panning and no overheating in three minutes. Fail: one block per building; then
+**Phone gate, before the page is built:** the approved mockup with a meter, opened
+on the maintainer's phone over the home network. Nothing is deployed, so nothing is
+published. Pass: 30 frames per second while panning and no overheating in
+three minutes. Fail: the same with fewer effects; then one block per building; then
 MapLibre; then the static image with the table.
 
 ## 8. Editorial rules
@@ -391,6 +407,10 @@ failures published as failures, never generates a finding. And:
      comes back with the first deploy after the freeze.
      This stops serving it from civicpulse.es. The files remain in the public
      repository, like everything else the freeze hides today.
+- **Accounts under a freeze:** the script that brings the accounts does not stop, like
+  the rest of the site's budget sources: they are official figures and name nobody. From
+  step 3 on, a run during a freeze also moves the real city, and step 3's plan
+  decides whether that waits.
 - **Automation:** no scheduled job writes the AI city. A person launches the runs
   and signs the reasons.
 - `/metodologia` and `/aviso-legal` change with the PR that needs them: sources and
@@ -416,11 +436,14 @@ failures published as failures, never generates a finding. And:
 
 ## 10. Order
 
-Each step ends in something usable and gets its own plan and PR.
+Each step ends in something usable and gets its own plan and PR. A plan is written
+when what it depends on is known, not before.
 
-1. Phone gate (throwaway).
-2. The money adapter and its snapshot. Useful on its own for `/presupuesto`.
-3. The real city page.
+1. Phone gate (throwaway): `plans/2026-12-26-ciudad-gemela-1-puerta-del-movil.md`.
+2. The money adapter and its snapshot, useful on its own for `/presupuesto`:
+   `plans/2026-12-26-ciudad-gemela-2-cuentas-por-programa.md`. Independent of 1.
+3. The real city page. Its plan waits for the result of 1, which decides how the
+   town is drawn.
 4. Allocation engine, baselines and pilot.
 5. Full runs, AI city, `/metodologia`.
 6. Blender landmarks and decoration. May overlap with 5.
@@ -471,3 +494,16 @@ A throwaway page with the real shapes and accounts, 2026-12-26. Not product code
   Drawn as water they look like lakes; they are drawn dry.
 - Terrain has to cover x 704600–714600, y 4370400–4383000 (EPSG:25830). A smaller
   cut leaves houses on the eastern edge without ground.
+
+The look was redone three times until the maintainer approved the fourth version:
+
+- A perspective camera, not an orthographic one: with every building at the same scale
+  the town read as a plan.
+- Framed windows, balconies, tiled roofs, leafy trees, a river with depth, people,
+  traffic, and a change of light between day, dusk and night. All of it is illustration
+  and the page says so.
+- Known defects to fix in step 3: rooftop boxes are plain up close; the flood is a flat
+  sheet and cars drive through it.
+- Not yet known: whether a real phone can draw it. On the maintainer's Mac it runs at
+  about 117 frames per second with 9 million triangles; the phone version draws fewer
+  trees, people and cars.
