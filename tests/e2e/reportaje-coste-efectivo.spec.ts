@@ -100,6 +100,13 @@ test.describe('Reportaje · coste efectivo (/reportajes/coste-efectivo)', () => 
     await tarifa.locator('summary').click()
     // Desde el 20-10-2026 son tres anuncios del DOGV (2025, 2022 y 2013): la
     // vigente se ancla por su fecha, y los tres tienen que estar.
+    // Los dos informes de la Comisión de Precios se sirven como PDF, no como la SPA.
+    for (const nombre of [/El informe de la Comisión de Precios/, /La diligencia de la Comisión/]) {
+      const enlace = tarifa.getByRole('link', { name: nombre })
+      await expect(enlace).toBeVisible()
+      const copia = await page.request.get((await enlace.getAttribute('href'))!)
+      expect((await copia.body()).subarray(0, 5).toString('latin1')).toBe('%PDF-')
+    }
     const dogv = tarifa.getByRole('link', { name: /Diari Oficial de la Generalitat Valenciana/ })
     await expect(dogv).toHaveCount(3)
     await expect(dogv.first()).toHaveAttribute('href', /2025_48443/)
@@ -194,15 +201,16 @@ test.describe('Reportaje · coste efectivo (/reportajes/coste-efectivo)', () => 
     // traslado a terceros afectados (art. 33.6 de la Ley 1/2022), Hidraqua se
     // opuso y la Dirección General estimó la solicitud; con oposición de un
     // tercero el art. 22.2 de la Ley 19/2013 aplaza la entrega hasta la firmeza.
-    // La fila no puede decir «lo concedieron» a secas —no hay un documento
-    // entregado— ni conservar el último día de la suspensión.
+    // Los documentos se pusieron a disposición el 23-12-2026: la fila dice «lo
+    // concedieron», su resumen cuándo llegaron, y ya no la da por aplazada.
     const filaComision = page.getByText(
-      /con registro GVRTE\/2026\/4267645\. El 19 de octubre de 2026 lo concedieron, con la entrega aplazada hasta que la concesión sea firme/,
+      /con registro GVRTE\/2026\/4267645\. El 19 de octubre de 2026 lo concedieron\./,
     )
     await expect(filaComision).toBeVisible()
     await expect(
       page.getByText(/el artículo 22\.2 de la Ley 19\/2013 sólo permite el acceso/),
     ).toBeVisible()
+    await expect(page.getByText(/El 23 de diciembre de 2026 puso a disposición/)).toBeVisible()
     await expect(page.getByText(/a los posibles terceros afectados/)).toBeVisible()
     // Fuera del registro de correcciones, que fecha cada una con su día: hay una
     // del 18-10-2026, y desde que el registro escribe la fecha entera se lee así.
