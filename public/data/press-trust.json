@@ -1,7 +1,24 @@
 {
-  "generatedAt": "2026-12-26T10:46:22.494Z",
+  "generatedAt": "2026-12-26T11:24:53.080Z",
   "windowDays": 30,
   "articles": [
+    {
+      "articleId": "1k0xf7c",
+      "articleFingerprint": "16yzqzo",
+      "outlet": "Levante-EMV",
+      "outletHost": "levante-emv.com",
+      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNmNGQ0ZYZ19FZXhHeVNvWF95a0NYY2M5b0NKT2VvRXlOMV9EbjlObTVBb3R1R1YtWVVldEtBUy1DN3ZSdG1mVjkwUVVhaDdBWjJGWkFmUWg1aU94aU9iRk1YVHJDQUFXZXJJdDRMUVR1LVBjVDJtbEdYbm9LNkJGcF96VlZIYzNEVjZWaFA0R2NmZTFzYXlNYlZPQVAyQ1HSAaQBQVVfeXFMUGV4Y25wWjRCZjBzZkJpWFVPd1hyMGRMM0MybzNwWHhlLTB4Ymp3eTEwb1RrY0kxc1NqMUdta0ZDM0N0aHZkRVN1dlB1Y3pINGhsZmM2Z0F0YmIzcHM5SFJxeXMtenAyZlVfMDlmRF9XOTdlZWlDRDFxRHFLM3pKU0szdDd5V1hNbFpfX2Vza3RQZEJsMTZTQmJLTWJKTVNfRTdpTkE?oc=5",
+      "date": "2026-12-26T05:01:13.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 1
+    },
     {
       "articleId": "zwzonw",
       "articleFingerprint": "1mewew6",
@@ -222,23 +239,6 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "hkkfo4",
-      "articleFingerprint": "1e3ee9w",
-      "outlet": "Comunica GVA",
-      "outletHost": "comunica.gva.es",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
-      "date": "2026-12-20T08:33:06.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
     },
     {
       "articleId": "zmwk88",
@@ -698,6 +698,23 @@
         "opinionFraction": 0
       },
       "score": 1
+    },
+    {
+      "articleId": "13sy0tc",
+      "articleFingerprint": "1tb1wgo",
+      "outlet": "Valencia News",
+      "outletHost": "valencianews.es",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOSlFyN0Q1X3RoTjRMZzN4SVRYSkhfQnMwYlk5ckxWNnRsY2I4U2FnNzJFbFBHbUJocTRRdThHS1FpUUlId1B0dmZhU184UHI3eUIwaDBYSjJFaDEzM2VyU3ZJMnZHN3Qxcl8xclptZWJKSFlkNlVKa2xsb3VQN0tkcTlkbw?oc=5",
+      "date": "2026-12-09T08:00:00.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": true,
+        "opinionFraction": 0
+      },
+      "score": 3
     },
     {
       "articleId": "1i2brt2",
@@ -1297,7 +1314,7 @@
     {
       "outlet": "Levante-EMV",
       "outletHost": "levante-emv.com",
-      "articleCount": 8,
+      "articleCount": 9,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 0,
@@ -1306,7 +1323,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 1,
-      "meanTrustScore": 1.75,
+      "meanTrustScore": 1.67,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1407,22 +1424,6 @@
       "contradictedRatio": null
     },
     {
-      "outlet": "Comunica GVA",
-      "outletHost": "comunica.gva.es",
-      "articleCount": 1,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 1,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 0,
-      "meanTrustScore": 3,
-      "verifiedRatio": null,
-      "contradictedRatio": null
-    },
-    {
       "outlet": "Diario de Sevilla",
       "outletHost": "diariodesevilla.es",
       "articleCount": 1,
@@ -1435,6 +1436,22 @@
       },
       "checkedClaims": 0,
       "meanTrustScore": 2,
+      "verifiedRatio": null,
+      "contradictedRatio": null
+    },
+    {
+      "outlet": "Valencia News",
+      "outletHost": "valencianews.es",
+      "articleCount": 1,
+      "verdictCounts": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 1,
+        "promesa-repetida": 0
+      },
+      "checkedClaims": 0,
+      "meanTrustScore": 3,
       "verifiedRatio": null,
       "contradictedRatio": null
     },
@@ -1616,9 +1633,9 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "a001612c26c3",
+    "plenos-agendas.json": "367b6ad00502",
     "press-claims-verified.json": "80351f65351f",
-    "press.json": "2a2eb697d3d3",
+    "press.json": "c05f830f39eb",
     "promises.json": "fea8947324ef"
   }
 }

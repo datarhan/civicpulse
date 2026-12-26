@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:54:24.202Z",
+  "generatedAt": "2026-12-26T11:23:23.929Z",
   "source": {
     "url": "https://www.wikidata.org/wiki/Special:EntityData/Q23701.json",
     "platform": "Wikidata"
@@ -15,8 +15,8 @@
     "elevation": 125,
     "areaKm2": 57.5,
     "population": {
-      "value": 24616,
-      "year": 2025
+      "value": 24899,
+      "year": 2026
     },
     "identifiers": {
       "ine": "46214",

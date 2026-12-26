@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T11:55:30.924Z",
+  "generatedAt": "2026-12-26T11:24:37.093Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -78,7 +78,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -108,7 +108,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -151,7 +151,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -159,7 +159,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -167,7 +167,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -196,7 +196,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -261,7 +261,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -302,6 +302,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNU0pwZXgxWklpWWtWZlRZMU55SUZ6ZFdlZTBWWXJDcHpaazNMcE43OWdYSjhtX0hna3o4c3E1QlZuc1lfcWVpSWlsWEltVWdjWXNwQVdMZ21lZGYtb0ZMZzg0NmwwcGkxcENkd0JzaTRyU0NtQ2k2M0NNbUNsYjI5MEpMbFd3VkhHOXoxaEJGc0xVckpQRk9VclUtLXV6dHQ1Rk5xX21WMllSZ0k2Znc0Q2dwTThGWTNPSWVoOGpmWlRMMUxNM3ZtSlJUM1FCNnoyc1k40gHYAUFVX3lxTFBDZnNQc2Y3TlNzbjVjWWMwTnZDVkRkcUN1MGFzcndTOF9MRkpTRnBFcDZlTEd5MEl1WEhQN0JIcnVQNVpFcy1RbDhvbkRrNHB5bTlUVFlkTkV5aEhQMFBfRmxJYU14dG44WTYwaVFsUzJDeTk2YkpiZlYxdVg0ZC1nb1NMTS1NLXlhVVBPQmJiSms5X0hwNHhuQ2RvYzBQTkx5OFRsdzlJZEFxeGk5RUg3dmJ3VE84ZjQ2Z0cwNnFwVEZNN3dvRUU3ZkloZ2I1WDRXcmhuVTZnUg?oc=5",
+          "date": "2026-10-15",
+          "quote": "Riba-roja celebra la Fira de 10 con más de 50 comercios y bonos de 20 euros",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "bono",
+            "euro"
+          ]
+        },
+        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Hacienda · TESORERÍA, Operación de Tesorería 2026-2027",
@@ -313,7 +324,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -410,7 +421,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -465,17 +476,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcnJNWjcwTm1UQWw1aGVHZkpWR0plXzBfYTNjOVhMaXRuSzB4aEZyWnZmQnBfcXFSeWxnd0ZlQThtVDBncjFqcEdjTHF5RWhFSFBqeU03aTgzRUQ1aUNid0hvT3dCUHE2TVoyQTN4U29FZXFxaE9maHJyZFFJUXU4SV94c3BySGZkeTZZRFJPT19reGtZbndJT2dUdmlCSmM2ZE9QMkdmQ0hkcG96Vkh4Ti1mUDBQRWVhcWVQV0VqcFMwcTNPNHAzcjM2Vi13MWQ2aXA3VzI2MnpXcjdQX2pvOUw1cU9GUnJlTkHSAe8BQVVfeXFMUGZwRGt4X3hWd1NqVlp1T0JZb3RvUlZ0d0d6YTNpdC1KUnRFNnRoQ3JoV2ZNQ1ZjWG1FTXc5Z0xvR1YtTWpXY2lXNmJkN1NEblN5cmt2alQxYjB3MkZsQVpIcmlCWnloOXFSWXAxbmZxUkd1dk9wMzFtREpEb0pjNlFRZ2FCNGlRUnVMYXp6Tl9ra1Fqc01mRkxCM3JKQkFuZzMwWGs1dVdVTXZuNUk1STVNQ3E3aFFUTTRjRnduaVFXa3RVSUlRSF9wcmtocVZLMFVPU1ZIZTBvdksyRE1VRTZaSzNnOHlLMmxoclhvYUE?oc=5",
-          "date": "2026-10-03",
-          "quote": "Riba-roja mejora su gestión turística y supera la mitad de los requisitos para convertirse en un destino inteligente",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "turistica",
-            "destino"
-          ]
-        },
-        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
@@ -498,7 +498,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -572,7 +572,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -620,17 +620,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
-          "date": "2026-12-20",
-          "quote": "El Plan Estratégico de Metrovalencia 2030-2050 planifica la construcción de nuevos tramos soterrados en 12 municipios del área metropolitana",
-          "kind": "press",
-          "publisher": "Comunica GVA",
-          "matchedKeywords": [
-            "nuevo",
-            "municipio"
-          ]
-        },
-        {
           "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSmFBOURma2pjQXhiMWpFR0FMQnlKSUwtenlRS3ZObUNKZG5fc01jaFFGeWFBUmpKQ0F1dFlyNmFCREF6T19xT2dIQTByNjItdW5UTHNuNXZnYUJqTFhxZ2swME8zNUdmaG8zZnloTWhLZjdLUkdxdGdUalZSZ1AwTHRycWl6YlNJdzk1bUdPa1FwTnNfTUdLeHBWUHdrWUN1ZVA0Qk5CU1lNUTRyRHRKSUJ6Mm9jclplbGo40gHAAUFVX3lxTE9TNnV6RkxKTk90aHI3MUFkRlNUb0dGcG4yWVdhQmhCRllKVldraGc4alg5MGEzSnQ5Wl9NdlRqOFFSTGpVLVY3SGQ2clJ3bk10b0ktajBwRHN1NkljYVhXdXhmVndRUExtOVU0dWdRV2Q1X2tuWnVnVFVvMzF3c2Q2WkJUT3AydTlsYTdaMUFBMHJsNkVXaG1kVkpjenJXTTdhS3J4b0JvTEw4dnMzZDBRNHVKZE4yb05PT0tNdmRDQQ?oc=5",
           "date": "2026-12-15",
           "quote": "Riba-roja reclama que el metro llegue al caso urbano tras 20 años de promesas: \"Esperamos que se cumpla de una vez por todas\"",
@@ -653,7 +642,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -745,7 +734,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -772,6 +761,22 @@
             "perdieron",
             "casa",
             "2024"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX1kzTngwTlZ4Q2FZVmV0NE9uWVNwR0kzVFNWYU1aaERVNEZVbnRyemFvX0ZSTk45N2k2LVRmWm5yV2lTTTNnaGZXWmFpdml3NjN4NUl4amZtWTA3RFA1OEJpNXlOQVRUR3pMVFdfOUxQRkk2V2lGbkxwY2NGSnpWZnJZRHFIU2JfQV80ak9MWVJzQmlmdUNrTjFxOXBBelZyTVp2SGhCTEVsVURHVFpGQUd1MEM1dHBaLUVoT19aQVdzd1RRMDdRYmVNQVlZZU1IdVlLUU1WQzJ4bUlmcnJfOXIyTGRiR2s?oc=5",
+          "date": "2026-11-09",
+          "quote": "Riba-roja construirá 40 VPP y dará prioridad a los vecinos que perdieron sus casas por la Dana",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "prioridad",
+            "dana",
+            "construira",
+            "dara",
+            "vecino",
+            "perdieron",
+            "casa"
           ]
         },
         {
@@ -811,21 +816,10 @@
             "afectado",
             "dana"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdXAxX0ZSeVRMZDZBV0UyUUxHS0pTWE1lRWVyTzdLZzl4SGZjSW5UX3RhMDh2Z2NNR0E1cGJGMXNwTDNSSEFyUEMtX2l3NVVlZUJhZDlKRWNGd005Y0pydm1McmtvZDJSdjUwYXNCZENhLVl5blhVNUNHUkRRV1hpdWgyT1g5OW95NXR2Q2w0SHhPX21OSWJmb1hlNXN3V3hNdlJyYmxpTFJMVm1TQjZ1SmRRZkI0NWvSAbwBQVVfeXFMTWU1dG5aTHAxRWhiVU1wZmpCM1NSckJKQ1ZGT3ZmU1hNTVd0ZXJDaVphN1dxQ3ZOcWs1ajZCSkpXRFNPckptaWlfRjZfTGhNeUJNMjZCcUFYS2x1Z2FWRHhWX3F4Mi1CUWlfZE9hUVYyVTUyYWgtdlhuNUktblg4UTlGeUoyZ1JRZFdueTExRFZZZVk0V256dE93UDdnZUhwWTZiNGVadUpSTFJIUXM5cTVkWHN3NVZqbzllVGk?oc=5",
-          "date": "2026-12-09",
-          "quote": "Impulsan 40 viviendas públicas industrializadas en Riba-roja",
-          "kind": "press",
-          "publisher": "Las Provincias",
-          "matchedKeywords": [
-            "vivienda",
-            "publica"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -871,7 +865,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -947,7 +941,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -969,7 +963,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -992,7 +986,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -1034,7 +1028,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -1052,18 +1046,6 @@
             "zona",
             "metro",
             "cuadrado"
-          ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hT2JUd1lnN0VRcnk5alRMMWhaZlFfVFZXaVFKUWFrWmZFa0NoVzF5MFJxU0FULUxxNzB6M3lOa3FuV0JZLTRjVld5SWJjdFVsREc0Y1Zya3pfSHZtaVhCYmlkU3Y4THNobmptQkx6SQ?oc=5",
-          "date": "2026-12-20",
-          "quote": "El Plan Estratégico de Metrovalencia 2030-2050 planifica la construcción de nuevos tramos soterrados en 12 municipios del área metropolitana",
-          "kind": "press",
-          "publisher": "Comunica GVA",
-          "matchedKeywords": [
-            "plan",
-            "municipio",
-            "nuevo"
           ]
         },
         {
@@ -1103,6 +1085,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXFzM3BIekJyYnFkQkNYeWQ3UHdMeE5ra0JOMzB3SEJXellZQktxYUFFSWpuUFpTTGkzT1N1NTI1UmxBOWpRLTRsVmJkQm9IVFdPVzdPY19lYzd2dGpKTkZvc05IazgwcG5zUHE3OTNrRVMwTFN6RnppQWdDSjRKaE1ISWNyR2xFR2ZPSE0tZDB1a2dfTEhsQWFXZVNvTklUWlJzNA?oc=5",
+          "date": "2026-12-23",
+          "quote": "El Plan Edificant financiará un nuevo colegio en Torrevieja y reformas en Riba-roja, el Pinós y San Fulgencio",
+          "kind": "press",
+          "publisher": "Noticias de la Comunidad Valenciana",
+          "matchedKeywords": [
+            "plan",
+            "nuevo"
+          ]
+        },
+        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Urbanismo · URBANISMO, Propuesta al Pleno relativa a la solicitud de expropiación de la parcela R.C 9199608YJ0799N0001FA (Sin dictaminar)",
@@ -1114,7 +1107,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     },
     {
       "promiseId": "ac-psoe-g9e6hl",
@@ -1176,7 +1169,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-25T11:55:30.810Z"
+      "generatedAt": "2026-12-26T11:24:36.980Z"
     }
   ],
   "llmEvidence": [],
