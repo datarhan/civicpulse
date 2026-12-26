@@ -589,14 +589,17 @@ export interface SubidaRetenida {
  * eso dejaría sin publicar las bajadas de esa noche y enseñaría a poner una
  * escotilla. La fila retenida conserva la verificación publicada ENTERA —
  * veredicto, explicación y evidencia van juntos—, y la declaración sale
- * compuesta: un reanclaje o un grupo firmados no dependen de esto. No hay
- * escotilla: la vía es `npm run subir-veredicto`.
+ * compuesta: un reanclaje o un grupo firmados no dependen de esto. No tiene
+ * escotilla: la vía es `npm run subir-veredicto`, que firma parcial y
+ * verificado. «Contradicho» y «promesa-repetida» no los firma ninguna, así que
+ * se quedan retenidos; si lo publicado ya no se sostiene, se baja.
  *
  * El «antes» es lo publicado, que va comiteado, así que la retención dura
  * mientras nadie firme. Lo que NO ve, dicho aquí:
  *
  *   · una declaración con id nuevo publica su primer veredicto. No hay de qué
- *     subir, pero una re-extracción rehace los ids de una sesión en bloque;
+ *     subir, pero una re-extracción rehace los ids de una sesión en bloque, y
+ *     una que falte de la base una pasada vuelve como nueva a la siguiente;
  *   · las acusaciones públicas, a propósito: ésas paran la recomposición
  *     entera (`acusacionesQueSuben`, scripts/verified-rebuild.ts), y
  *     retenerlas aquí dejaría esa guarda sin nada que ver.

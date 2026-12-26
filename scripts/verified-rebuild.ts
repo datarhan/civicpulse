@@ -412,22 +412,40 @@ export async function rebuildVerified(
 
   // Lo que la composición subiría sin la firma de nadie se queda como estaba.
   // Antes que las guardas y los recuentos: los dos miran lo que se publica.
-  const hayPublicado = existsSync(VERIFIED)
-  const { items, retenidas } = retenerSubidasSinFirma(
-    hayPublicado ? ((JSON.parse(readFileSync(VERIFIED, 'utf8')) as Snapshot).items ?? []) : [],
-    compuestas,
-    overlay,
+  // Sin publicado no hay «antes», y soltaría de golpe todo lo que espera firma:
+  // va comiteado, así que se recupera en vez de componer a ciegas.
+  const publicadas = existsSync(VERIFIED)
+    ? (JSON.parse(readFileSync(VERIFIED, 'utf8')) as Partial<Snapshot>).items
+    : undefined
+  if (!Array.isArray(publicadas)) {
+    throw new Error(
+      `[rebuild] ABORTADO: ${VERIFIED} falta o no trae declaraciones, y sin él no se ve qué ` +
+        'veredictos subirían. Va comiteado: recupéralo de git antes de recomponer.',
+    )
+  }
+  const { items, retenidas } = retenerSubidasSinFirma(publicadas, compuestas, overlay)
+  const conocidas = new Set(publicadas.map((it) => it.claim.id))
+  const estrenan = items.filter(
+    (it) =>
+      !conocidas.has(it.claim.id) &&
+      it.claim.type !== 'acusacion_publica' && // ésas las cuenta su propio aviso, abajo
+      it.verification.verdict !== 'sin-datos',
   )
-  if (!hayPublicado) {
+  if (estrenan.length > 0) {
     process.stderr.write(
-      `[rebuild] AVISO: no hay publicado con que comparar (${VERIFIED}): ninguna subida se ha ` +
-        'podido retener\n',
+      `[rebuild] AVISO: ${estrenan.length} declaración(es) con id nuevo estrenan veredicto por ` +
+        'encima de sin-datos, sin un estado anterior con que compararlas: ' +
+        `${estrenan
+          .slice(0, 5)
+          .map((it) => it.claim.id)
+          .join(', ')}${estrenan.length > 5 ? '…' : ''}\n`,
     )
   }
   if (retenidas.length > 0) {
     process.stderr.write(
       `[rebuild] ${retenidas.length} subida(s) de veredicto sin firma, retenida(s): se publica lo ` +
-        'que ya se servía. Subirlas lo hace una persona con `npm run subir-veredicto`\n' +
+        'que ya se servía. Las mira una persona: se suben con `npm run subir-veredicto` o, si lo ' +
+        'publicado ya no se sostiene, se bajan con `npm run downgrade-verdict`\n' +
         retenidas.map((r) => `  · ${r.id}: ${r.publica} → ${r.propone}\n`).join(''),
     )
   }

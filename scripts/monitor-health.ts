@@ -35,6 +35,7 @@ import {
 } from '../src/scraper/health-monitor'
 import { transcriptionPending, TRANSCRIBE_BLOCKLIST_IDS } from '../src/scraper/transcribe-blocklist'
 import { cotejarEnDisco } from './lib/cotejo-compose'
+import { subidasRetenidasEnDisco } from './lib/subidas-retenidas'
 import { medirEnDisco } from './rendimiento-plenos'
 import {
   avisoDePasada,
@@ -437,6 +438,7 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
   // Con la huella del base, como el guion: sin ella, un base regenerado cada
   // noche con el mismo contenido pintaba la cola como pendiente.
   const composeCotejo = cotejarEnDisco()
+  const retenidas = subidasRetenidasEnDisco() ?? []
 
   return {
     now,
@@ -469,6 +471,23 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
         cause:
           composeCotejo.estado === 'pendiente-de-republicar'
             ? 'el base avanzó; corre `npm run verify:pleno-claims`, REVISA la dirección y comitea'
+            : null,
+      },
+      {
+        // Lo que el verificador subiría hoy y no se publica sin la firma de una
+        // persona. Sin plazo: nadie más lo va a mirar, así que sale el primer
+        // día, y `check:veredictos` sale 0 a propósito.
+        name: 'Veredictos · subidas retenidas',
+        lastProgressAt: null,
+        pending: retenidas.length,
+        stallDays: 0,
+        cause:
+          retenidas.length > 0
+            ? `${retenidas
+                .slice(0, 5)
+                .map((r) => `${r.id} ${r.publica}→${r.propone}`)
+                .join(', ')}${retenidas.length > 5 ? '…' : ''} · la lista entera, ` +
+              '`npm run check:veredictos`; se suben con `npm run subir-veredicto`'
             : null,
       },
       {

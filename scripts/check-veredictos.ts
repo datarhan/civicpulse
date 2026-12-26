@@ -119,9 +119,7 @@ import {
   type ClaseDeFirma,
 } from '../src/scraper/firma-de-persona'
 import {
-  mergeVerified,
   overlayOutcomes,
-  retenerSubidasSinFirma,
   type EntradaPorEncima,
   type Overlay,
   type SubidaRetenida,
@@ -132,7 +130,8 @@ import {
   type CotejoDeSubidas,
   type DeclaracionCotejada,
 } from '../src/scraper/subida-firmada'
-import { BASE, VERIFIED, loadOverlay, loadReclassifications } from './verified-rebuild'
+import { BASE, VERIFIED, loadOverlay } from './verified-rebuild'
+import { subidasRetenidasEnDisco } from './lib/subidas-retenidas'
 
 const DIR = resolve('public/data/pleno-claims')
 const TENDERS = resolve('public/data/tenders.json')
@@ -413,15 +412,22 @@ function informarDelCotejoConBase(c: CotejoConBase): boolean {
 
 /** Imprime las subidas que esperan la firma de una persona. No es un fallo: sale 0. */
 function informarDeLasRetenidas(retenidas: SubidaRetenida[] | null): void {
-  if (retenidas === null) return // sin base o sin publicado: ya lo dijo el SALTADO de arriba
+  if (retenidas === null) {
+    process.stdout.write(
+      '[check-veredictos] subidas retenidas: SALTADO — falta la base o lo publicado, y no se ha ' +
+        'mirado ninguna\n',
+    )
+    return
+  }
   if (retenidas.length === 0) {
     process.stdout.write('[check-veredictos] 0 subida(s) retenida(s) a la espera de una firma\n')
     return
   }
   process.stdout.write(
     `[check-veredictos] ${retenidas.length} subida(s) retenida(s): la base de hoy diría más y ` +
-      'nadie lo ha firmado, así que se sirve lo de antes. Las sube una persona con ' +
-      '`npm run subir-veredicto`, si el registro sostiene lo dicho ' +
+      'nadie lo ha firmado, así que se sirve lo de antes. Las mira una persona: ' +
+      '`npm run subir-veredicto` si el registro sostiene lo dicho, `npm run downgrade-verdict` si ' +
+      'lo publicado ya no se sostiene ' +
       `(${retenidas.map((r) => `${r.id} ${r.publica}→${r.propone}`).join(', ')})\n`,
   )
 }
@@ -557,7 +563,7 @@ function main(): void {
     if (it.claim?.id) servidas.set(it.claim.id, String(it.visibility ?? 'sin-visibilidad'))
   }
   const base = leerJson(BASE) as { generatedAt?: unknown; items?: unknown } | null
-  const publicado = leerJson(VERIFIED) as { generatedAt?: unknown; items?: unknown } | null
+  const publicado = leerJson(VERIFIED) as { generatedAt?: unknown } | null
   const conBase = cotejarConBase({
     base:
       base && Array.isArray(base.items)
@@ -567,14 +573,7 @@ function main(): void {
     servidas,
     publicadoGeneratedAt: typeof publicado?.generatedAt === 'string' ? publicado.generatedAt : null,
   })
-  const retenidas =
-    base && Array.isArray(base.items) && publicado && Array.isArray(publicado.items)
-      ? retenerSubidasSinFirma(
-          publicado.items as VerifiedItem[],
-          mergeVerified(base.items as VerifiedItem[], loadOverlay(), loadReclassifications()),
-          loadOverlay(),
-        ).retenidas
-      : null
+  const retenidas = subidasRetenidasEnDisco()
   const tenders = leerJson(TENDERS)
   const subidasHoy = cotejarSubidasFirmadas({
     overlay: loadOverlay(),

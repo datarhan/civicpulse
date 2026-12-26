@@ -55,8 +55,8 @@ refreshes `public/data/pleno-claims/<id>.json` plus the manifest at
 `pleno-claims/index.json` — the SPA reads chunks, the CLIs read the monolith.
 
 `verify:pleno-claims` writes a base layer that an overlay preserves, so plain
-runs no longer wipe LLM verdicts and are safe unattended. Only the deprecated
-`verify:pleno-claims:llm` bypasses the overlay.
+runs no longer wipe LLM verdicts and are safe unattended. The retired
+`verify:pleno-claims:llm` bypassed the overlay and now refuses to run.
 
 **Shortlist for the LLM second pass** (`VERIFIER_SHORTLIST`): `hybrid`
 (default — union of lexical + semantic, deduped by kind + ref + snippet, so

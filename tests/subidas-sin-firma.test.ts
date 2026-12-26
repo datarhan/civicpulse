@@ -219,10 +219,33 @@ describe('rebuildVerified · la subida espera a una persona y lo demás se publi
     expect(publicadoEn(dir).items[0].verification.verdict).toBe('sin-datos')
   })
 
-  it('sin fichero publicado dice que no ha podido comparar', () => {
-    const r = correr(caja(null), rebuild)
+  it('sin lo publicado, o con un fichero sin declaraciones, se niega: soltaría todo lo retenido', () => {
+    const sin = caja(null)
+    const r = correr(sin, rebuild)
+    expect(r.status, r.salida).not.toBe(0)
+    expect(r.stderr).toMatch(/falta o no trae declaraciones/)
+    const roto = caja([])
+    const ruta = join(roto, 'public/data/pleno-claims-verified.json')
+    writeFileSync(ruta, '{}')
+    expect(correr(roto, rebuild).status).not.toBe(0)
+    expect(readFileSync(ruta, 'utf8')).toBe('{}')
+  })
+
+  it('una declaración con id nuevo estrena su veredicto, y se cuenta', () => {
+    const r = correr(caja([fila(OTRA, 'sin-datos')]), rebuild)
     expect(r.status, r.salida).toBe(0)
-    expect(r.stderr).toMatch(/no hay publicado con que comparar/)
+    expect(r.stderr).toMatch(new RegExp(`1 declaración.*id nuevo[^]*${ID}`))
+  })
+})
+
+describe('verify:pleno-claims:llm · la pasada retirada no escribe en lo publicado', () => {
+  it('se niega y no toca nada', () => {
+    const dir = caja([fila(ID, 'sin-datos'), fila(OTRA, 'parcial')])
+    const antes = publicadoEn(dir)
+    const r = correr(dir, [resolve('scripts/verify-pleno-claims-llm.ts')])
+    expect(r.status, r.salida).toBe(1)
+    expect(r.stderr).toMatch(/pasada retirada/)
+    expect(publicadoEn(dir)).toEqual(antes)
   })
 })
 
