@@ -124,9 +124,8 @@ describe('cotejarLinea · nombres', () => {
     const corrientes = palabrasCorrientes(['sí que podem fer-ho', 'un compromís ferm, anem'])
     const f = { ...todo, corrientes }
     expect(cotejarLinea(linea('Canviem. Podem.', d('nombre', 'Podem', '')), f)).toEqual([])
-    expect(cotejarLinea(linea('Tots.', d('nombre', 'Tots', 'Compromís')), f)).toEqual([
-      { tipo: 'nombre', palabras: 'Tots', tiempos: 'Compromís', desenlace: 'ninguno', consta: [] },
-    ])
+    // «Tots» no consta, pero «Compromís» no se pudo mirar: decir «ninguno» los confundiría.
+    expect(cotejarLinea(linea('Tots.', d('nombre', 'Tots', 'Compromís')), f)).toEqual([])
     expect(cotejarLinea(linea('Bé, Anem.', d('nombre', 'Anem', '')), f)).toEqual([])
   })
   it('un título en mayúsculas del acta no es un nombre propio', () => {

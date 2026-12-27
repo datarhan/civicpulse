@@ -229,6 +229,9 @@ function cotejarNombres(
     if (repetido) continue
     const p = mira(d.palabras, 'palabras', posibles)
     const t = mira(d.tiempos, 'tiempos', posibles)
+    // Un nombre que no se pudo mirar deja la disputa sin comprobar, diga lo que diga el otro lado.
+    const sinMirar = (v: string, r: Constancia[] | null) => r === null && /^\p{Lu}/u.test(v)
+    if (sinMirar(d.palabras, p) || sinMirar(d.tiempos, t)) continue
     if (p || t) out.push(hazCotejo('nombre', d.palabras, d.tiempos, [...(p ?? []), ...(t ?? [])]))
   }
   return out
