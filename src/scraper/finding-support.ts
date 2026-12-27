@@ -257,7 +257,7 @@ export const PRIOR_REVIEWS: Readonly<Record<string, PriorReview>> = {
   'f-2026-07-03-cit-df8455': {
     outcome: 'upheld',
     sourceCommit: 'c2b61c6',
-    note: 'Nombrado en la auditoría como ejemplar: «cita exactamente el expediente del que se hablaba».',
+    note: 'Nombrado en la auditoría como ejemplar: «cita exactamente el expediente del que se hablaba». Una revisión de diciembre de 2026 concluyó lo contrario: ninguno de los tres expedientes era el contrato debatido, y se retiraron.',
   },
   'f-2026-07-03-cit-1e90e0': {
     outcome: 'corrected',

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-11-23T07:51:08.146Z",
+  "generatedAt": "2026-12-27T14:30:34.095Z",
   "legalNotice": "Este registro recoge hallazgos editoriales sobre las intervenciones de los plenos. Los redacta un proceso automático a partir de declaraciones extraídas de la transcripción, salvo los que llevan la firma de una persona, y cada ficha indica quién la editó: un nombre como «auto-curation-v1» significa que el título y el resumen los escribió una máquina, no una persona. Cada hallazgo cita una o más afirmaciones literales (verbatim) del pleno y los documentos municipales que confirman o contradicen cada afirmación. Las réplicas de los grupos políticos se publican íntegras y sin editar.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new/choose",
   "methodologyUrl": "/metodologia",
@@ -134,7 +134,7 @@
       "plenoId": "1237hbp",
       "plenoDate": "2026-07-03",
       "title": "Pleno 2026-07-03: debate sobre contenedores y contrato de recogida de RSU",
-      "summary": "En el debate se afirma que el Ayuntamiento dispone de herramientas para rescindir el contrato con la empresa licitadora que, según se señala, no cumplía, y que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí. El registro municipal incluye el «Contrato administrativo para la contratación de la plataforma para la gestión de la sensorización de contenedores e información del servicio de recogida de RSU».",
+      "summary": "En el debate se afirma que el Ayuntamiento dispone de herramientas para rescindir el contrato con la empresa licitadora que, según se señala, no cumplía, y que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
       "severity": "informational",
       "sourceClaimIds": [
         "1237hbp-004-cit-df8455",
@@ -165,21 +165,6 @@
         }
       ],
       "crossChecked": [
-        {
-          "kind": "tender",
-          "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ydq0aOmEzXd7h85%2Fpmmsfw%3D%3D",
-          "snippet": "Contrato por tramitación anticipada de servicio de limpieza C.D. La Mallá por procedimiento abierto, mejor relación calidad-precio, varios criterios de adjudicación, con cláusulas medioambientales y sociales como criterio de adjudicación…"
-        },
-        {
-          "kind": "tender",
-          "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Fyy%2BTlMZfRsadbH3CysQuQ%3D%3D",
-          "snippet": "Contrato administrativo para la contratación de la plataforma para la gestión de la sensorización de contenedores e información del servicio de recogida de RSU, poda y voluminosos en el municipio de Riba-roja de Túria, incluido en el mar…"
-        },
-        {
-          "kind": "tender",
-          "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=3u5MceicW%2FxvYnTkQN0%2FZA%3D%3D",
-          "snippet": "Servicio de asistencia técnica para el impulso y la gestión de la compra pública de innovación en el Ayuntamiento de Riba-roja de Túria dentro del marco estratégico de Missions Valencia 2030 (Plan estratégico de innovación orientado a Ri…"
-        },
         {
           "kind": "pleno-video",
           "ref": "https://www.youtube.com/watch?v=L6Cy1hTrpIc",
@@ -255,6 +240,38 @@
           "reason": "El sumario atribuía a un grupo lo que dijo una intervención, según la etiqueta que puso el extractor por ventana, retirado el 10-08-2026, y que se ha retirado de sus citas; se reescribe sin atribuirlo. No se afirma que la atribución fuera errónea.",
           "editor": "civicpulse-curator",
           "correctedAt": "2026-11-21T22:12:25.688Z"
+        },
+        {
+          "field": "crossChecked.2",
+          "original": "documento cotejado · sha256:6fa629a75e84",
+          "corrected": "retirado del hallazgo",
+          "reason": "Se retira del cotejo un expediente de 2022 que encarga una asistencia técnica de compra pública. Su objeto no guarda relación con los contenedores ni con la recogida de residuos, que es lo que se debatía.",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2026-12-27T14:30:32.807Z"
+        },
+        {
+          "field": "summary",
+          "original": "En el debate se afirma que el Ayuntamiento dispone de herramientas para rescindir el contrato con la empresa licitadora que, según se señala, no cumplía, y que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí. El registro municipal incluye el «Contrato administrativo para la contratación de la plataforma para la gestión de la sensorización de contenedores e información del servicio de recogida de RSU».",
+          "corrected": "En el debate se afirma que el Ayuntamiento dispone de herramientas para rescindir el contrato con la empresa licitadora que, según se señala, no cumplía, y que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
+          "reason": "La última frase citaba un expediente para vigilar los contenedores con sensores, y junto a lo dicho sobre rescindir un contrato podía leerse como si fuera ése. Lo que se debatía era el contrato de recogida de residuos, y la transcripción de la sesión no menciona aquel expediente. Se suprime la frase; lo demás no cambia.",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2026-12-27T14:30:33.229Z"
+        },
+        {
+          "field": "crossChecked.1",
+          "original": "documento cotejado · sha256:eced0e01ef90",
+          "corrected": "retirado del hallazgo",
+          "reason": "Se retira del cotejo el expediente que nombraba la frase suprimida: trata del mismo servicio, pero no es el contrato de recogida del que se hablaba, y la transcripción de la sesión no lo menciona.",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2026-12-27T14:30:33.653Z"
+        },
+        {
+          "field": "crossChecked.0",
+          "original": "documento cotejado · sha256:b603f552dcc6",
+          "reason": "Se retira del cotejo un expediente adjudicado en 2021 para un servicio en una instalación deportiva. Su objeto no guarda relación con los contenedores ni con la recogida de residuos, que es lo que se debatía.",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2026-12-27T14:30:34.094Z",
+          "corrected": "retirado del hallazgo"
         }
       ]
     },
