@@ -225,6 +225,12 @@ describe('qué licencia lleva cada uno', () => {
 describe('lo que vio la lectura independiente', () => {
   /** La licencia que el propio fichero declara, si declara alguna. */
   const declarada = (ruta) => {
+    // Un binario no puede declararla: lo hace por él el manifiesto de la ciudad.
+    const [, deCiudad] = /^\/data\/ciudad\/(\w+)\./.exec(ruta) ?? []
+    if (deCiudad) {
+      const m = JSON.parse(readFileSync(resolve('public/data/ciudad/ciudad.json'), 'utf8'))
+      return m.ficheros[deCiudad].licencia.replace('cc-by-4.0', 'CC BY 4.0')
+    }
     const j = JSON.parse(readFileSync(resolve(`public${ruta}`), 'utf8'))
     return [
       j.license,
@@ -243,6 +249,16 @@ describe('lo que vio la lectura independiente', () => {
     // elections, incendios, incendios-perimetros y reciclaje lo declaraban el 22-11.
     expect(conCcBy.length).toBeGreaterThan(3)
     for (const r of conCcBy) expect(FICHAS[r].licencia, `${r} · ${declarada(r)}`).toBe('cc-by-4.0')
+  })
+
+  it('la licencia de cada fichero de la ciudad es la que dice su manifiesto', () => {
+    const { ficheros } = JSON.parse(readFileSync(resolve('public/data/ciudad/ciudad.json'), 'utf8'))
+    const rutas = Object.keys(FICHAS).filter((r) => r.startsWith('/data/ciudad/'))
+    expect(rutas).toHaveLength(Object.keys(ficheros).length)
+    for (const r of rutas) {
+      const f = ficheros[r.slice('/data/ciudad/'.length).split('.')[0]]
+      expect(FICHAS[r].licencia, r).toBe(f.licencia)
+    }
   })
 
   it('lo que sale del INE lleva CC BY 4.0, la licencia general de su aviso legal', () => {

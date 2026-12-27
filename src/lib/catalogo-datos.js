@@ -250,6 +250,43 @@ export const FICHAS = {
     nota: 'datos.licencia.nota.ejecucion-programas',
     periodo: { lista: 'ejercicios', campo: 'anio' },
   },
+  '/data/ciudad/edificios.bin': {
+    fila: 'datos.fila.ciudad-edificios',
+    licencia: 'propia',
+    codigo: 'scripts/build-ciudad.ts',
+    esquema: 'src/ciudad/formato.ts',
+    nota: 'datos.licencia.nota.ciudad-edificios',
+  },
+  '/data/ciudad/calles.bin': {
+    fila: 'datos.fila.ciudad-calles',
+    licencia: 'odbl',
+    codigo: 'scripts/build-ciudad.ts',
+    esquema: 'src/ciudad/formato.ts',
+  },
+  '/data/ciudad/suelo.bin': {
+    fila: 'datos.fila.ciudad-suelo',
+    licencia: 'odbl',
+    codigo: 'scripts/build-ciudad.ts',
+    esquema: 'src/ciudad/formato.ts',
+  },
+  '/data/ciudad/relieve.bin': {
+    fila: 'datos.fila.ciudad-relieve',
+    licencia: 'cc-by-4.0',
+    codigo: 'scripts/build-ciudad.ts',
+    esquema: 'src/ciudad/formato.ts',
+  },
+  '/data/ciudad/inundacion.bin': {
+    fila: 'datos.fila.ciudad-inundacion',
+    licencia: 'cc-by-4.0',
+    codigo: 'scripts/build-ciudad.ts',
+    esquema: 'src/ciudad/formato.ts',
+  },
+  '/data/ciudad/lugares.json': {
+    fila: 'datos.fila.ciudad-lugares',
+    licencia: 'odbl',
+    codigo: 'scripts/build-ciudad.ts',
+    esquema: 'src/ciudad/formato.ts',
+  },
   '/data/deuda-viva.json': {
     fila: 'datos.fila.deuda-viva',
     licencia: 'ley-37-2007',

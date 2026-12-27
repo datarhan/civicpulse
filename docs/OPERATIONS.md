@@ -296,6 +296,18 @@ databases are too heavy for the nightly. `check:cadence` reminds at 400 days.
 3. If a programme group is new, the run stops: place it in
    `src/scraper/servicios-municipales.ts`, or in `FUERA` with its reason.
 
+### By hand once a year — `build:ciudad`
+
+Rebuilds the files of the city model. `check:cadence` reminds at 400 days. It needs
+GDAL (`brew install gdal`).
+
+1. `npm run build:ciudad -- --refetch` downloads the four sources again, about
+   100 MB in all. Without the flag it uses `.cache/ciudad/crudo/`.
+2. Read what it prints: how much was dropped, and the total weight. If a check
+   fails it writes nothing and says which.
+3. A place that no longer matches a building stops it: look for it in OSM and
+   correct `scripts/lib/ciudad/lugares.ts`, with its source.
+
 ### Every pusher must appear in `deploy-vercel.yml`
 
 The `workflow_run` list held **one** workflow of six until 2026-08-12. The other

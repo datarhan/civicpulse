@@ -755,6 +755,38 @@ overwrites it. Change the bot's SQLite instead.
 - **Source** — **OSM Overpass API** — relation 342356 stitched from outer ways + `place=neighbourhood/suburb/quarter/hamlet/village` inside the muni area
 - **Surfaces** — Direction D StylizedMap: dashed boundary polyline + OSM neighborhood dots/labels
 
+### Ciudad gemela (buildings, streets, ground, relief, flood, places)
+
+- **Pipeline** — `scripts/lib/ciudad/{fuentes,transforma,lugares}.ts` →
+  `src/ciudad/formato.ts` → `build:ciudad` → `public/data/ciudad/`. By hand, once
+  a year; not nightly.
+- **Sources, one file each** — so that a licence never reaches another source's data:
+
+  | File                                      | Source                                  | Licence                  |
+  | ----------------------------------------- | --------------------------------------- | ------------------------ |
+  | `edificios.bin`                           | D.G. del Catastro, INSPIRE buildings    | ours, derived; see below |
+  | `calles.bin`, `suelo.bin`, `lugares.json` | OpenStreetMap                           | ODbL                     |
+  | `relieve.bin`                             | IGN, 5 m terrain model averaged to 40 m | CC BY 4.0 scne.es        |
+  | `inundacion.bin`                          | ICV, October 2024 flood footprint       | CC BY 4.0 Generalitat    |
+
+  `ciudad.json` is the manifest: bytes, hash, rows, credit and access date of each.
+
+- **Surfaces** — `/datos`.
+- **Format** — little-endian, magic `CPCG`, versioned. The deploy guard strips any
+  `.bin` under `dist/data` that does not carry a known magic.
+- **Catastro terms** — only transformed products may be distributed, credited to
+  the D.G. del Catastro and never presented as cadastral cartography. No cadastral
+  reference is written; a test looks for every one of them in the served bytes.
+- **46216, not 46214** — Catastro numbers municipalities its own way. Its 46214 is
+  another town.
+- **Years** — a building has the year it was built if after 2014, and 2014
+  otherwise: the page starts there. One with no year in the source says so
+  (`sinAnio`). Demolished buildings are not in the source.
+- **What is dropped** — parts under 14 m² and parts without floors. The script
+  prints how many.
+- **Places** — `lugares.ts` is a closed list, each with the official page that says
+  the council owns or runs it. OSM gives the position, never the ownership.
+
 ### Civic POIs (schools/health/parks/sport/culture/civic incl. townhall/cemetery)
 
 - **Pipeline** — `civic-poi.ts` → `civic-poi.json`

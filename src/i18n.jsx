@@ -1520,6 +1520,15 @@ export const CATALOGUE = {
     'datos.fila.pmp': 'Un trimestre del periodo medio de pago a proveedores',
     'datos.fila.ejecucion-programas':
       'Un ejercicio, con ingresos por artículo y gastos por grupo de programas y capítulo',
+    'datos.fila.ciudad-edificios':
+      'Una pieza de un edificio: contorno simplificado, plantas, uso y año desde 2015',
+    'datos.fila.ciudad-calles': 'Un tramo de calle, camino o vía de tren',
+    'datos.fila.ciudad-suelo': 'Una zona con su uso: cultivo, bosque, parque, agua…',
+    'datos.fila.ciudad-relieve': 'La altura media de una celda de 40 metros',
+    'datos.fila.ciudad-inundacion': 'Un contorno de la zona inundada en octubre de 2024',
+    'datos.fila.ciudad-lugares': 'Un lugar del Ayuntamiento, con el servicio al que corresponde',
+    'datos.licencia.nota.ciudad-edificios':
+      'A partir de datos de la D.G. del Catastro. Sin valor catastral.',
     'datos.fila.deuda-viva': 'Un año de deuda viva, con el reparto de los demás ayuntamientos',
     'datos.fila.ipc': 'La serie del índice de precios con que se deflacta',
     'datos.fila.eficiencia-findings': 'Un hallazgo de eficiencia firmado',
@@ -5427,6 +5436,15 @@ export const CATALOGUE = {
     'datos.fila.pmp': 'Un trimestre del període mitjà de pagament a proveïdors',
     'datos.fila.ejecucion-programas':
       'Un exercici, amb ingressos per article i despeses per grup de programes i capítol',
+    'datos.fila.ciudad-edificios':
+      'Una peça d’un edifici: contorn simplificat, plantes, ús i any des de 2015',
+    'datos.fila.ciudad-calles': 'Un tram de carrer, camí o via de tren',
+    'datos.fila.ciudad-suelo': 'Una zona amb el seu ús: cultiu, bosc, parc, aigua…',
+    'datos.fila.ciudad-relieve': 'L’altura mitjana d’una cel·la de 40 metres',
+    'datos.fila.ciudad-inundacion': 'Un contorn de la zona inundada l’octubre de 2024',
+    'datos.fila.ciudad-lugares': 'Un lloc de l’Ajuntament, amb el servei al qual correspon',
+    'datos.licencia.nota.ciudad-edificios':
+      'A partir de dades de la D.G. del Catastro. Sense valor cadastral.',
     'datos.fila.deuda-viva': 'Un any de deute viu, amb el repartiment dels altres ajuntaments',
     'datos.fila.ipc': 'La sèrie de l’índex de preus amb què es deflacta',
     'datos.fila.eficiencia-findings': 'Una troballa d’eficiència signada',

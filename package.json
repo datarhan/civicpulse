@@ -24,6 +24,7 @@
     "scrape:budget": "npx tsx scripts/scrape-budget.ts",
     "scrape:budget-execution": "npx tsx scripts/scrape-budget-execution.ts",
     "scrape:ejecucion-programas": "npx tsx scripts/scrape-ejecucion-programas.ts",
+    "build:ciudad": "npx tsx scripts/build-ciudad.ts",
     "scrape:obras": "npx tsx scripts/scrape-obras.ts",
     "scrape:tenders": "npx tsx scripts/scrape-tenders.ts",
     "scrape:padron": "npx tsx scripts/scrape-padron.ts",
