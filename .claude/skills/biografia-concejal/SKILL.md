@@ -59,7 +59,7 @@ under `public/data/journalist-reports/`. The draft itself never needs to be in g
 on disk and is read by path. `tests/editorial-fuera-de-git.test.js` reds if anything is
 tracked under `editorial/`.
 
-## Phase 3 — Forensic curator review (required before promote)
+## Phase 3 — Forensic curator review (MANDATORY before promote)
 
 Read the draft's sections, sources, warnings. Then:
 
