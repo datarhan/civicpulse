@@ -102,6 +102,12 @@ function Cuentas({ cuentas, ciudad }) {
   const [servicio, setServicio] = useState(null)
   const [abierto, setAbierto] = useState(() => !casa('(max-width: 900px)'))
   const [fase, setFase] = useState('espera')
+  // Quitar el relieve vuelve a montar la ciudad: los mandos siguen, y el foco con ellos.
+  const [montadaYa, setMontadaYa] = useState(false)
+  const cambiaFase = useCallback((f) => {
+    setFase(f)
+    if (f !== 'cargando') setMontadaYa(f === 'lista')
+  }, [])
   const [mandos, setMandos] = useState(false) // sólo cuenta donde no caben a la vista
   const [luz, setLuz] = useState(() =>
     document.documentElement.classList.contains('dark') ? 'noche' : 'dia',
@@ -122,6 +128,7 @@ function Cuentas({ cuentas, ciudad }) {
     [capas, inundada],
   )
   const pulsaCapa = (c) => {
+    setTocado(null)
     if (c !== 'inundacion') return setCapas({ ...capas, [c]: !capas[c] })
     if (!inundada) ponAnio(RIADA)
     setCapas({ ...capas, inundacion: !inundada })
@@ -138,7 +145,7 @@ function Cuentas({ cuentas, ciudad }) {
             capas={enEscena}
             tapada={abierto}
             alTocar={(que) => setTocado(inundada ? null : que)}
-            alCambiarFase={setFase}
+            alCambiarFase={cambiaFase}
             alMontar={montada}
           />
 
@@ -196,7 +203,7 @@ function Cuentas({ cuentas, ciudad }) {
             />
           )}
 
-          {fase === 'lista' && (
+          {montadaYa && (
             <div className="cp-ciudad__mandos" data-abiertos={mandos}>
               <button
                 type="button"
@@ -291,6 +298,7 @@ function Cuentas({ cuentas, ciudad }) {
         <h2 id="ciudad-cuentas">{t('ciudad.tabla.titulo')}</h2>
         <p>{t('ciudad.tabla.magnitudes')}</p>
         <p>{t('ciudad.dinero')}</p>
+        <p>{t('ciudad.tabla.remanente.nota')}</p>
         {tramos.slice(1).map((x) => (
           <p key={x.desde}>{vistas.find((v) => v.anio === x.desde).avisoTramo}</p>
         ))}

@@ -158,3 +158,29 @@ export function pasosDeCebra(calles, edificios) {
   }
   return sale
 }
+
+/** ¿Cae entero dentro del término? `termino` es el contorno seguido: x, y, x, y… */
+export function dentroDelTermino(p, termino) {
+  for (let i = 0; i < p.length; i += 2) if (!dentro(p[i], p[i + 1], termino)) return false
+  return true
+}
+
+/**
+ * Parte cada vía donde sale del término. El mapa enseña también lo que rodea a Riba-roja,
+ * y una calle de otro municipio no se enciende: el tramo que cruza el límite cuenta fuera.
+ */
+export function parteVias(vias, termino) {
+  const sale = []
+  for (const { c, p } of vias) {
+    let va = null
+    let antes = dentro(p[0], p[1], termino)
+    for (let i = 2; i < p.length; i += 2) {
+      const ahora = dentro(p[i], p[i + 1], termino)
+      const suya = antes && ahora
+      if (va?.suya !== suya) sale.push((va = { c, suya, p: [p[i - 2], p[i - 1]] }))
+      va.p.push(p[i], p[i + 1])
+      antes = ahora
+    }
+  }
+  return sale
+}

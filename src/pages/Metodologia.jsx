@@ -4199,15 +4199,17 @@ function ContratoEditorial() {
           (Catastro), las calles y los usos del suelo (OpenStreetMap), el relieve (IGN), la zona
           inundada en octubre de 2024 (Generalitat) y las cuentas, que publica el Ministerio de
           Hacienda. <strong>Son dibujo</strong> los tejados, las ventanas, los árboles, las farolas,
-          los pasos de cebra, el tráfico, la gente y el detalle de los monumentos. La altura supone
-          unos 3 metros por planta.
+          los pasos de cebra, el tráfico, la gente y el detalle de los monumentos, los puentes y las
+          estaciones, que se ven igual todos los años. La altura supone unos 3 metros por planta, y
+          al menos 7 en las naves.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>Los edificios.</strong> Simplificamos las formas, juntamos las partes de un
-          edificio con las mismas plantas y quitamos referencias y direcciones. No tienen valor
-          catastral. El año sólo sirve para que cada edificio aparezca en el suyo; la ficha que se
-          abre al tocarlo dice el uso y las plantas. Los edificios derribados no están en la fuente,
-          así que en los primeros años falta alguno.
+          edificio con las mismas plantas, dejamos fuera las muy pequeñas y las que no tienen
+          plantas sobre el suelo, y quitamos referencias y direcciones. No tienen valor catastral.
+          El año sólo sirve para que cada edificio aparezca en el suyo; la ficha que se abre al
+          tocarlo dice el uso y las plantas. Los edificios derribados no están en la fuente, así que
+          en los primeros años falta alguno.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>Los servicios son una agrupación nuestra.</strong> Repartimos los grupos de
@@ -4216,7 +4218,10 @@ function ContratoEditorial() {
           se comparan dentro de 2015–2018 y dentro de 2019–2025, y 2014 no se compara con ninguno.
           Lo que se enciende en el mapa dice dónde ocurre un servicio, no cuánto se gasta en cada
           sitio. Un edificio municipal sólo se enciende si una página oficial dice que es del
-          Ayuntamiento o que lo gestiona, así que puede faltar alguno.
+          Ayuntamiento o que lo gestiona, así que puede faltar alguno; esas páginas están enlazadas
+          en las fuentes. Los colegios públicos son la excepción: su titular es la Generalitat y se
+          encienden porque al Ayuntamiento le toca conservar el edificio. Fuera del término no se
+          enciende nada.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>En periodo electoral</strong> estas cuentas se siguen actualizando, como las de

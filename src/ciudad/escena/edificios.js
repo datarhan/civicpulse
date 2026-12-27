@@ -637,6 +637,9 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.62,.08),min(1.,vN*1.4)); totalEmi
   function pinta({ servicio, elegido }) {
     const lu = lin('#e87a08'),
       lu2 = lin('#f2a040'),
+      // El tocado, de otro color: en naranja parecería un sitio del servicio elegido.
+      tocado = lin('#2f8fb5'),
+      tocado2 = lin('#6cc3e0'),
       C = malla.geometry.attributes.color.array,
       gr = servicio !== null
     const g3 = (c) => {
@@ -674,8 +677,9 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.62,.08),min(1.,vN*1.4)); totalEmi
             : te || COL.techo[e.u]
       if (e.sf) w = t = SIN_ANIO
       if (on) {
-        pon(e.a, e.m, lu2, 1)
-        pon(e.m, e.b, lu, 1)
+        const suyo = e.id === elegido
+        pon(e.a, e.m, suyo ? tocado2 : lu2, 1)
+        pon(e.m, e.b, suyo ? tocado : lu, 1)
       } else {
         if (gr) {
           w = g3(w)

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T12:09:47.423Z",
+  "generatedAt": "2026-12-27T14:17:54.212Z",
   "ficheros": {
     "edificios": {
       "bytes": 258914,
@@ -62,6 +62,98 @@
       "consultado": "2026-12-26"
     }
   },
+  "lugares": [
+    {
+      "nombre": "Ayuntamiento",
+      "servicio": "gobierno",
+      "url": "https://www.ribarroja.es/es/seccion/juventut",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Jefatura de la Policía Local",
+      "servicio": "seguridad",
+      "url": "https://www.ribarroja.es/es/seguridad_ciudadana/el_cuerpo/dependencias/contenidos/8901198/5947689",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Biblioteca municipal del Trinquet",
+      "servicio": "cultura",
+      "url": "https://www.ribarroja.es/es/bibliotecas_municipales",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Biblioteca municipal Cervantes, en el Centro Social",
+      "servicio": "cultura",
+      "url": "https://www.ribarroja.es/es/aviso/apertura-biblioteca-ii%3Acervantes",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Centro de Día",
+      "servicio": "sociales",
+      "url": "https://www.ribarroja.es/es/noticia/concesi%C3%B3n-de-la-gesti%C3%B3n-del-servicio-p%C3%BAblico-de-centro-de-d%C3%ADa",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Campo Municipal Francisco Soriano",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/pagina/campo-municipal-francisco-soriano",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Estadio Municipal Roberto Gil",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-llama-a-su-estadio-municipal-roberto-gil",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Complejo Deportivo La Mallà",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/deportes/instalaciones",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Polideportivo Municipal",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/deportes/instalaciones",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Camp de Túria",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46024515",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Cervantes",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46007281",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Eres Altes",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46014984",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Mas de Escoto",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46016804",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Conservatorio Profesional de Música",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46018904",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Escuela infantil municipal Riu Túria",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46025404",
+      "consultado": "2026-12-27"
+    }
+  ],
   "cobertura": {
     "edificios": 7452,
     "piezas": 10247,

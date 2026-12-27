@@ -504,7 +504,7 @@ export const CATALOGUE = {
     'ciudad.antetitulo': 'Laboratorio · experimento',
     'ciudad.titulo': 'Ciudad gemela',
     'ciudad.entrada':
-      'Riba-roja de Túria en tres dimensiones, con lo que entró y lo que salió del Ayuntamiento cada año y en qué servicios se gastó. Es un experimento: los edificios, las calles y las cuentas salen de datos públicos; el resto es dibujo.',
+      'Riba-roja de Túria en tres dimensiones, con lo que entró y lo que salió del Ayuntamiento cada año y en qué servicios se gastó. Es un experimento: los edificios, las calles, el relieve, los usos del suelo, la zona inundada y las cuentas salen de datos públicos; tejados, árboles, tráfico y gente son dibujo.',
     'ciudad.escena': 'La ciudad y las cuentas de un año',
     'ciudad.sinCuentas':
       'No se han podido cargar las cuentas, así que no se enseña ninguna cifra. Prueba a recargar la página.',
@@ -518,7 +518,7 @@ export const CATALOGUE = {
     'ciudad.reproducir': 'Reproducir los años',
     'ciudad.pausar': 'Pausar',
     'ciudad.verTabla': 'Ver las cuentas en tabla',
-    'ciudad.panel.boton': 'Presupuesto',
+    'ciudad.panel.boton': 'Gasto por servicios',
     'ciudad.panel.titulo': 'En qué se gastó en {anio}',
     'ciudad.panel.cerrar': 'Cerrar el panel',
     'ciudad.panel.parte':
@@ -547,6 +547,8 @@ export const CATALOGUE = {
     'ciudad.tabla.noConsta': 'no consta',
     'ciudad.tabla.servicios': 'Servicios',
     'ciudad.tabla.remanente': 'Lo que quedaba al cerrar el año',
+    'ciudad.tabla.remanente.nota':
+      '«Lo que quedaba al cerrar el año» no es dinero en caja: cuenta lo que faltaba por cobrar y descuenta lo que faltaba por pagar.',
     'ciudad.mandos': 'Luz, capas y vista',
     'ciudad.luz': 'Luz',
     'ciudad.luz.dia': 'Día',
@@ -570,7 +572,8 @@ export const CATALOGUE = {
     'ciudad.ilustracion.corta': 'Tejados, árboles, tráfico y gente son ilustración',
     'ciudad.escena.teclas': 'Dibujo de la ciudad. Con el foco aquí, las flechas mueven el mapa.',
     'ciudad.escena.cargando': 'Dibujando la ciudad…',
-    'ciudad.escena.lista': 'Ciudad dibujada con los edificios que había en {anio}.',
+    'ciudad.escena.lista':
+      'Ciudad dibujada con los edificios de hoy que el Catastro fecha hasta {anio}.',
     'ciudad.escena.fallo': 'No se pudo dibujar la ciudad. Las cuentas están completas aquí abajo.',
     'ciudad.escena.sinTarjeta':
       'Este navegador no puede usar una tarjeta gráfica, así que no hemos dibujado la ciudad. Si la dibujas de todos modos, la página puede quedarse parada unos segundos. Las cuentas están completas aquí abajo.',
@@ -579,8 +582,9 @@ export const CATALOGUE = {
     'ciudad.escena.repetir': 'Volver a dibujarla',
     'ciudad.donde.ninguno': 'Este gasto no tiene un sitio en el mapa.',
     'ciudad.donde.calles':
-      'Encendidas en el mapa: las calles residenciales, las peatonales y otras vías menores. Dice dónde, no cuánto. El mapa no dice de quién es cada calle.',
-    'ciudad.donde.parques': 'Encendidos en el mapa: los parques. Dice dónde, no cuánto.',
+      'Encendidas en el mapa: las calles residenciales, las peatonales y otras vías menores de Riba-roja. Dice dónde, no cuánto. El mapa no dice de quién es cada calle.',
+    'ciudad.donde.parques':
+      'Encendidos en el mapa: los parques que caen enteros dentro del término. Dice dónde, no cuánto. El mapa no dice de quién es cada parque.',
     'ciudad.donde.lugares':
       'Encendidos en el mapa: los edificios municipales de este servicio que hemos podido comprobar. Puede faltar alguno. Dice dónde, no cuánto.',
     'ciudad.donde.colegios':
@@ -589,7 +593,7 @@ export const CATALOGUE = {
       'Zona inundada en octubre de 2024, según la Generalitat Valenciana (publicada por el Institut Cartogràfic Valencià). No indica daños en un edificio.',
     'ciudad.ficha.cerrar': 'Cerrar la ficha',
     'ciudad.ficha.uso': 'Uso',
-    'ciudad.ficha.plantas': 'Plantas',
+    'ciudad.ficha.plantas': 'Plantas, en su parte más alta',
     'ciudad.ficha.artistica': 'Versión artística: no es su forma exacta.',
     'ciudad.uso.residencial': 'Vivienda',
     'ciudad.uso.agrario': 'Agrario',
@@ -602,17 +606,18 @@ export const CATALOGUE = {
     'ciudad.limites.gasto':
       'Cuánto se gastó en un servicio no dice cómo funcionó. El mapa enseña dónde está cada servicio, no cuánto se gasta en cada sitio.',
     'ciudad.limites.edificios':
-      'Faltan los edificios derribados desde entonces. Los que no tienen año en el Catastro se ven en otro tono desde el principio.',
+      'Faltan los edificios que se han derribado y las piezas muy pequeñas. Los que no tienen año en el Catastro se ven en otro tono desde el principio.',
     'ciudad.limites.propiedad':
       'Las formas están simplificadas y no tienen valor catastral. No sirven para medir una parcela ni para saber de quién es.',
     'ciudad.limites.ilustracion':
-      'Tejados, ventanas, árboles, farolas, pasos de cebra, tráfico y gente son ilustración. Las alturas suponen unos 3 metros por planta.',
+      'Tejados, ventanas, árboles, farolas, pasos de cebra, tráfico y gente son ilustración. Las alturas suponen unos 3 metros por planta, y al menos 7 en las naves. Los monumentos, los puentes y las estaciones se dibujan igual todos los años: esta página no dice cuándo cambiaron.',
     'ciudad.fuentes.titulo': 'Fuentes y licencias',
     'ciudad.fuentes.cuentas': 'Cuentas y población.',
     'ciudad.fuentes.edificios': 'Edificios.',
     'ciudad.fuentes.calles': 'Calles y vías.',
     'ciudad.fuentes.suelo': 'Usos del suelo.',
     'ciudad.fuentes.lugares': 'Lugares municipales.',
+    'ciudad.fuentes.lugares.donde': 'En qué página oficial consta cada uno',
     'ciudad.fuentes.relieve': 'Relieve.',
     'ciudad.fuentes.inundacion': 'Zona inundada.',
     'ciudad.fuentes.consultado': 'Consultado el {dia}.',
@@ -1647,7 +1652,8 @@ export const CATALOGUE = {
     'datos.fila.ciudad-suelo': 'Una zona con su uso: cultivo, bosque, parque, agua…',
     'datos.fila.ciudad-relieve': 'La altura media de una celda de 40 metros',
     'datos.fila.ciudad-inundacion': 'Un contorno de la zona inundada en octubre de 2024',
-    'datos.fila.ciudad-lugares': 'Un lugar del Ayuntamiento, con el servicio al que corresponde',
+    'datos.fila.ciudad-lugares':
+      'Un lugar municipal o un colegio público que el Ayuntamiento conserva, con el servicio al que corresponde',
     'datos.licencia.nota.ciudad-edificios':
       'A partir de datos de la D.G. del Catastro. Sin valor catastral.',
     'datos.fila.deuda-viva': 'Un año de deuda viva, con el reparto de los demás ayuntamientos',
@@ -4636,7 +4642,7 @@ export const CATALOGUE = {
     'ciudad.antetitulo': 'Laboratori · experiment',
     'ciudad.titulo': 'Ciutat bessona',
     'ciudad.entrada':
-      'Riba-roja de Túria en tres dimensions, amb el que va entrar i el que va eixir de l’Ajuntament cada any i en quins serveis es va gastar. És un experiment: els edificis, els carrers i els comptes ixen de dades públiques; la resta és dibuix.',
+      'Riba-roja de Túria en tres dimensions, amb el que va entrar i el que va eixir de l’Ajuntament cada any i en quins serveis es va gastar. És un experiment: els edificis, els carrers, el relleu, els usos del sòl, la zona inundada i els comptes ixen de dades públiques; teulades, arbres, trànsit i gent són dibuix.',
     'ciudad.escena': 'La ciutat i els comptes d’un any',
     'ciudad.sinCuentas':
       'No s’han pogut carregar els comptes, així que no es mostra cap xifra. Prova a recarregar la pàgina.',
@@ -4650,7 +4656,7 @@ export const CATALOGUE = {
     'ciudad.reproducir': 'Reproduir els anys',
     'ciudad.pausar': 'Pausar',
     'ciudad.verTabla': 'Veure els comptes en taula',
-    'ciudad.panel.boton': 'Pressupost',
+    'ciudad.panel.boton': 'Despesa per serveis',
     'ciudad.panel.titulo': 'En què es va gastar en {anio}',
     'ciudad.panel.cerrar': 'Tancar el panell',
     'ciudad.panel.parte':
@@ -4678,6 +4684,8 @@ export const CATALOGUE = {
     'ciudad.tabla.noConsta': 'no consta',
     'ciudad.tabla.servicios': 'Serveis',
     'ciudad.tabla.remanente': 'El que quedava en tancar l’any',
+    'ciudad.tabla.remanente.nota':
+      '«El que quedava en tancar l’any» no són diners en caixa: compta el que faltava per cobrar i descompta el que faltava per pagar.',
     'ciudad.mandos': 'Llum, capes i vista',
     'ciudad.luz': 'Llum',
     'ciudad.luz.dia': 'Dia',
@@ -4700,7 +4708,8 @@ export const CATALOGUE = {
     'ciudad.ilustracion.corta': 'Teulades, arbres, trànsit i gent són il·lustració',
     'ciudad.escena.teclas': 'Dibuix de la ciutat. Amb el focus ací, les fletxes mouen el mapa.',
     'ciudad.escena.cargando': 'Dibuixant la ciutat…',
-    'ciudad.escena.lista': 'Ciutat dibuixada amb els edificis que hi havia en {anio}.',
+    'ciudad.escena.lista':
+      'Ciutat dibuixada amb els edificis de hui que el Cadastre data fins a {anio}.',
     'ciudad.escena.fallo': 'No s’ha pogut dibuixar la ciutat. Els comptes estan complets ací baix.',
     'ciudad.escena.sinTarjeta':
       'Este navegador no pot usar una targeta gràfica, així que no hem dibuixat la ciutat. Si la dibuixes de tota manera, la pàgina pot quedar-se parada uns segons. Els comptes estan complets ací baix.',
@@ -4709,8 +4718,9 @@ export const CATALOGUE = {
     'ciudad.escena.repetir': 'Tornar a dibuixar-la',
     'ciudad.donde.ninguno': 'Esta despesa no té un lloc en el mapa.',
     'ciudad.donde.calles':
-      'Encesos en el mapa: els carrers residencials, els de vianants i altres vies menors. Diu on, no quant. El mapa no diu de qui és cada carrer.',
-    'ciudad.donde.parques': 'Encesos en el mapa: els parcs. Diu on, no quant.',
+      'Encesos en el mapa: els carrers residencials, els de vianants i altres vies menors de Riba-roja. Diu on, no quant. El mapa no diu de qui és cada carrer.',
+    'ciudad.donde.parques':
+      'Encesos en el mapa: els parcs que cauen sencers dins del terme. Diu on, no quant. El mapa no diu de qui és cada parc.',
     'ciudad.donde.lugares':
       'Encesos en el mapa: els edificis municipals d’este servei que hem pogut comprovar. Pot faltar-ne algun. Diu on, no quant.',
     'ciudad.donde.colegios':
@@ -4719,30 +4729,31 @@ export const CATALOGUE = {
       'Zona inundada a l’octubre de 2024, segons la Generalitat Valenciana (publicada per l’Institut Cartogràfic Valencià). No indica danys en un edifici.',
     'ciudad.ficha.cerrar': 'Tancar la fitxa',
     'ciudad.ficha.uso': 'Ús',
-    'ciudad.ficha.plantas': 'Plantes',
+    'ciudad.ficha.plantas': 'Plantes, en la part més alta',
     'ciudad.ficha.artistica': 'Versió artística: no és la seua forma exacta.',
     'ciudad.uso.residencial': 'Vivenda',
     'ciudad.uso.agrario': 'Agrari',
     'ciudad.uso.industrial': 'Industrial',
     'ciudad.uso.oficinas': 'Oficines',
     'ciudad.uso.comercio': 'Comerç',
-    'ciudad.uso.publico': 'Servicis públics',
+    'ciudad.uso.publico': 'Serveis públics',
     'ciudad.uso.noConsta': 'ús no consta',
     'ciudad.limites.titulo': 'El que esta pàgina no pot dir-te',
     'ciudad.limites.gasto':
       'Quant es va gastar en un servei no diu com va funcionar. El mapa mostra on està cada servei, no quant es gasta en cada lloc.',
     'ciudad.limites.edificios':
-      'Falten els edificis derrocats des de llavors. Els que no tenen any en el Catastro es veuen en un altre to des del principi.',
+      'Falten els edificis que s’han derrocat i les peces molt menudes. Els que no tenen any en el Cadastre es veuen en un altre to des del principi.',
     'ciudad.limites.propiedad':
       'Les formes estan simplificades i no tenen valor cadastral. No servixen per a mesurar una parcel·la ni per a saber de qui és.',
     'ciudad.limites.ilustracion':
-      'Teulades, finestres, arbres, fanals, passos de zebra, trànsit i gent són il·lustració. Les altures suposen uns 3 metres per planta.',
+      'Teulades, finestres, arbres, fanals, passos de zebra, trànsit i gent són il·lustració. Les altures suposen uns 3 metres per planta, i almenys 7 en les naus. Els monuments, els ponts i les estacions es dibuixen igual tots els anys: esta pàgina no diu quan van canviar.',
     'ciudad.fuentes.titulo': 'Fonts i llicències',
     'ciudad.fuentes.cuentas': 'Comptes i població.',
     'ciudad.fuentes.edificios': 'Edificis.',
     'ciudad.fuentes.calles': 'Carrers i vies.',
     'ciudad.fuentes.suelo': 'Usos del sòl.',
     'ciudad.fuentes.lugares': 'Llocs municipals.',
+    'ciudad.fuentes.lugares.donde': 'En quina pàgina oficial consta cadascun',
     'ciudad.fuentes.relieve': 'Relleu.',
     'ciudad.fuentes.inundacion': 'Zona inundada.',
     'ciudad.fuentes.consultado': 'Consultat el {dia}.',
@@ -5682,7 +5693,8 @@ export const CATALOGUE = {
     'datos.fila.ciudad-suelo': 'Una zona amb el seu ús: cultiu, bosc, parc, aigua…',
     'datos.fila.ciudad-relieve': 'L’altura mitjana d’una cel·la de 40 metres',
     'datos.fila.ciudad-inundacion': 'Un contorn de la zona inundada l’octubre de 2024',
-    'datos.fila.ciudad-lugares': 'Un lloc de l’Ajuntament, amb el servei al qual correspon',
+    'datos.fila.ciudad-lugares':
+      'Un lloc municipal o un col·legi públic que l’Ajuntament conserva, amb el servei al qual correspon',
     'datos.licencia.nota.ciudad-edificios':
       'A partir de dades de la D.G. del Catastro. Sense valor cadastral.',
     'datos.fila.deuda-viva': 'Un any de deute viu, amb el repartiment dels altres ajuntaments',

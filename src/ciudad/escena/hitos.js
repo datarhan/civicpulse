@@ -39,15 +39,13 @@ varying vec3 vH; float hp(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*437
           new THREE.MeshLambertMaterial({
             vertexColors: true,
             side: THREE.DoubleSide,
-            transparent: !!o.t,
-            opacity: o.t ? 0.28 : 1,
           }),
         ),
       ),
     )
     h.position.set(x, y, z)
     h.rotation.y = ang
-    h.castShadow = !o.t
+    h.castShadow = true
     h.receiveShadow = true
     h.userData = { n, alto: o.alto || 14, ...o }
     esc.add(h)
@@ -176,8 +174,8 @@ varying vec3 vH; float hp(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*437
     for (const s of [-1, 1]) G.push(caj(0, 7.6, s * 2.3, 50, 0.9, 0.4, '#b7975f'))
     return G
   }
-  hito('Pont Vell', PV[0], PV[1], -Math.atan2(41.5, 27), yPV, gPV(), { hasta: 10, alto: 11 })
-  hito('Pont Vell', PV[0], PV[1], -Math.atan2(41.5, 27), yPV, gPV(), { desde: 11, t: 1, alto: 11 })
+  // Sin fechas: nada en este sitio dice cuándo cambió un monumento, así que no se dibuja.
+  hito('Pont Vell', PV[0], PV[1], -Math.atan2(41.5, 27), yPV, gPV(), { alto: 11 })
   {
     const [a, b] = [TAB.a, TAB.b],
       l = Math.hypot(b[0] - a[0], b[1] - a[1]),
@@ -293,7 +291,7 @@ varying vec3 vH; float hp(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*437
       )
       for (let i = -2; i <= 2; i++) G.push(caj(i * 10, 1.6, s * 7.6, 0.4, 3.8, 0.4, '#6d757b'))
     }
-    hito(n, x, z, r, alt(x, z) + 0.3, G, { desde: 1, alto: 9, metro: true })
+    hito(n, x, z, r, alt(x, z) + 0.3, G, { alto: 9, metro: true })
   }
   const casa = m.lugares.find((l) => l.nombre === 'Ayuntamiento')
   if (casa) {

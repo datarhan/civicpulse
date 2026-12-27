@@ -46,6 +46,17 @@ describe('formato de la ciudad', () => {
     expect(() => descodifica('edificios', html)).toThrow(/no es un fichero de la ciudad/)
   })
 
+  it('una cabecera correcta con otra medida también se rechaza', () => {
+    const corto = codifica(
+      'relieve',
+      Float32Array.from({ length: 10 }, () => 50),
+    )
+    expect(() => descodifica('relieve', corto.slice().buffer)).toThrow(/10 registros/)
+    expect(() => descodifica('edificios', codifica('edificios', []).slice().buffer)).toThrow(
+      /0 reg/,
+    )
+  })
+
   it('un fichero vacío, de otro tipo, de otra versión o cortado se rechaza', () => {
     expect(() => descodifica('edificios', new ArrayBuffer(0))).toThrow(
       /no es un fichero de la ciudad/,

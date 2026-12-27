@@ -46,9 +46,17 @@ describe.skipIf(!js.length)('el peso de la ciudad, en dist/', () => {
   it('three no está en ningún trozo de otra página', () => {
     const fuera = js.filter((f) => !suyos.includes(f) && lee(f).includes('WebGLRenderer'))
     expect(fuera).toEqual([])
+    // Tampoco lo carga nadie más, aunque el trozo se comparta.
+    const conThree = suyos.filter((f) => lee(f).includes('WebGLRenderer'))
+    const otras = js.filter((f) => !suyos.includes(f) && conThree.some((c) => lee(f).includes(c)))
+    expect(otras.filter((f) => ![...deTodas].includes(f))).toEqual([])
   })
 
   it('el medidor del teléfono no se publica', () => {
+    // Las palabras que se buscan tienen que seguir en el medidor.
+    const fuente = readFileSync('src/ciudad/escena/medidor.js', 'utf8')
+    expect(fuente).toContain('puerta-en-marcha')
+    expect(fuente).toContain('cp-medidor')
     const con = js.filter((f) => /puerta-en-marcha|cp-medidor/.test(lee(f)))
     expect(con).toEqual([])
   })

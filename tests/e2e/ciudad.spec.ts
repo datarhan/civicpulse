@@ -75,7 +75,7 @@ test.describe('la página, sin 3D', () => {
     await page.keyboard.press('Enter')
     await expect(page.locator('[data-detalle="deporte"]')).toContainText('342')
 
-    const panel = page.getByRole('button', { name: 'Presupuesto' })
+    const panel = page.getByRole('button', { name: 'Gasto por servicios' })
     await panel.focus()
     await page.keyboard.press('Space')
     await expect(page.locator('#ciudad-panel')).toHaveCount(0)
@@ -171,10 +171,14 @@ test.describe('la ciudad en 3D', () => {
 
     // Quitar el relieve vuelve a montarla, y sigue habiendo un lienzo.
     await page.getByRole('button', { name: 'Luz, capas y vista' }).click()
-    await page.getByRole('button', { name: 'Relieve' }).click()
+    const relieve = page.getByRole('button', { name: 'Relieve' })
+    await relieve.focus()
+    await page.keyboard.press('Enter')
     await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'cargando')
     await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
     await expect(page.locator(lienzos)).toHaveCount(1)
+    // Los mandos no se desmontan: quien va con el teclado sigue donde estaba.
+    await expect(relieve).toBeFocused()
 
     await page.evaluate(() => {
       history.pushState({}, '', '/laboratorio')
@@ -197,5 +201,10 @@ test.describe('la ciudad en 3D', () => {
     await expect(page.getByText('No se pudo dibujar la ciudad.')).toBeVisible({ timeout: 30_000 })
     await expect(page.locator(lienzos)).toHaveCount(0)
     await expect(page.locator('[data-fila="gobierno"]')).toBeAttached()
+
+    // Y si vuelve, se dibuja sin recargar la página.
+    await page.unroute('**/edificios.bin')
+    await page.getByRole('button', { name: 'Volver a dibujarla' }).click()
+    await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
   })
 })

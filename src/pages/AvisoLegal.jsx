@@ -199,13 +199,13 @@ export default function AvisoLegal() {
           <a href="/laboratorio/ciudad" style={{ color: 'var(--civic)' }}>
             ciudad gemela
           </a>{' '}
-          guarda cada fuente en su fichero, con su licencia, y todas se consultaron el 26 de
-          diciembre de 2026. Los edificios son una elaboración propia a partir de datos de la D.G.
-          del Catastro, sin referencias ni direcciones y sin valor catastral. Las calles, los usos
-          del suelo y la posición de los lugares municipales son de los colaboradores de
-          OpenStreetMap (ODbL). El relieve es una obra derivada del modelo digital del terreno MDT05
-          del Instituto Geográfico Nacional (CC BY 4.0 scne.es). La zona inundada en octubre de 2024
-          es de la Generalitat, publicada por el Institut Cartogràfic Valencià (CC BY 4.0).
+          guarda cada fuente en su fichero, con su licencia, y dice al pie qué día se consultó. Los
+          edificios son una elaboración propia a partir de datos de la D.G. del Catastro, sin
+          referencias ni direcciones y sin valor catastral. Las calles, los usos del suelo y la
+          posición de los lugares municipales son de los colaboradores de OpenStreetMap (ODbL). El
+          relieve es una obra derivada del modelo digital del terreno MDT05 del Instituto Geográfico
+          Nacional (CC BY 4.0 scne.es). La zona inundada en octubre de 2024 es de la Generalitat,
+          publicada por el Institut Cartogràfic Valencià (CC BY 4.0).
         </p>
       </Card>
 

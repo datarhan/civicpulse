@@ -208,5 +208,9 @@ export function descodifica<T extends Tipo>(tipo: T, b: ArrayBuffer): DatosDe[T]
     throw new Error(`${tipo}: fichero cortado`)
   }
   if (i !== b.byteLength) throw new Error(`${tipo}: fichero cortado o con sobrantes`)
+  // Una cabecera correcta con otra medida daría alturas vacías y una ciudad rota sin avisar.
+  const deben = REJILLA.columnas * REJILLA.filas
+  if (tipo === 'relieve' ? n !== deben : n === 0)
+    throw new Error(`${tipo}: ${n} registros${tipo === 'relieve' ? `, y son ${deben}` : ''}`)
   return (tipo === 'relieve' ? Float32Array.from(sale as number[]) : sale) as DatosDe[T]
 }

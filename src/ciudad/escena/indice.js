@@ -16,7 +16,6 @@ import { hasta, parte } from './trozos'
 import { creaVida } from './vida'
 
 /** Hueco para que la página responda entre una parte y la siguiente. */
-const respira = () => new Promise((r) => setTimeout(r))
 
 /**
  * Dibuja la ciudad dentro de `caja`. Se resuelve con la primera imagen en pantalla.
@@ -43,6 +42,11 @@ export async function montaCiudad(caja, ficheros, o) {
   let cuadro = 0
   const alFinal = []
 
+  /** Un respiro para la página, y la ocasión de dejarlo si el lector ya se ha ido. */
+  const respira = async () => {
+    await new Promise((r) => setTimeout(r))
+    if (!vivo) throw new Error('la gráfica se perdió al montar la ciudad')
+  }
   const seFue = (e) => {
     e.preventDefault()
     vivo = false
@@ -193,9 +197,6 @@ export async function montaCiudad(caja, ficheros, o) {
       // los trozos no heredan el tope del año
       for (const t of trozos.get(malla) ?? [])
         t.geometry.setDrawRange(0, hasta(t.geometry.index.array, fin[est.y]))
-      for (const h of m.hitos.HL)
-        h.visible = est.y >= (h.userData.desde ?? 0) && est.y <= (h.userData.hasta ?? Infinity)
-      vida.tren.visible = est.vida && est.y > 0
       renderer.shadowMap.needsUpdate = true
       repasaRotulos()
     }
@@ -225,11 +226,20 @@ export async function montaCiudad(caja, ficheros, o) {
       renderer.shadowMap.needsUpdate = true
     }
 
+    /** Los que se pintan de verdad: se cuentan en los trozos, no en la malla entera. */
+    function dibujados() {
+      const vertices = trozos
+        .get(malla)
+        .reduce((s, t) => s + Math.min(t.geometry.drawRange.count, t.geometry.index.count), 0)
+      return edif.filter((e) => e.a < e.b && e.b <= vertices).length
+    }
+
     const api = {
       ponAnio(anio) {
         const antes = est.y
         est.y = anio - ANIO_0
         if (est.y === antes) return
+        api.sueltaEdificio()
         repasaAnio()
         crece(antes)
         m.pinta()
@@ -244,9 +254,10 @@ export async function montaCiudad(caja, ficheros, o) {
       ponLuz: (cual) => m.luz.pon(cual),
       ponCapas({ inundacion, vida: conVida }) {
         est.inundada = inundacion
+        api.sueltaEdificio()
         est.vida = conVida && !inundacion
         m.terreno.inunda(inundacion)
-        vida.tren.visible = est.vida && est.y > 0
+        vida.tren.visible = est.vida
         vida.mueve(0)
         m.luz.repasa()
         m.pinta()
@@ -266,8 +277,7 @@ export async function montaCiudad(caja, ficheros, o) {
       quieta: () => !camara.volando() && !m.luz.cambiando() && !sube,
       estado: () => ({
         edificios: edif.length,
-        edificiosDibujados: edif.filter((e) => e.a < e.b && e.b <= malla.geometry.drawRange.count)
-          .length,
+        edificiosDibujados: dibujados(),
         lugaresEncendidos: est.servicio ? edif.filter((e) => e.s === est.servicio).length : 0,
         triangulos: ultimos,
       }),
@@ -448,7 +458,7 @@ export async function montaCiudad(caja, ficheros, o) {
     repasaAnio()
     m.luz.pon(o.luz, true)
     api.ponCapas(o.capas)
-    if (!vivo) throw new Error('la gráfica se perdió al montar la ciudad')
+    await respira()
     dibuja()
     sucio = true
     antes = performance.now()

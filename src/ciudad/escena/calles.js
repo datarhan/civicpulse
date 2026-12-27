@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { caja, dentro, rejilla } from './trazado'
+import { caja, dentro, parteVias, rejilla } from './trazado'
 
 /** Ancho de cada clase de vía, en metros: es del dibujo, no una medida. */
 export const ANCHO = [19, 11, 9, 7, 5.5, 2.6, 5, 6],
@@ -13,12 +13,12 @@ const azarM = (x, z) => {
 
 /** Las vías con su acera, bordillo, asfalto y rayas. La pintura es ilustración. */
 export function creaCalles(m) {
-  const { vias, edif, cebras, altV, urbano, enCruce, esc, conGris } = m
+  const { vias, edif, cebras, altV, urbano, enCruce, esc, conGris, termino } = m
   const mv = []
-  function cinta(filtro, ancho, alza, color, solo) {
+  function cinta(filtro, ancho, alza, color, solo, de = vias) {
     const pos = [],
       ix = []
-    for (const v of vias) {
+    for (const v of de) {
       if (!filtro(v.c)) continue
       const q = []
       for (let i = 0; i < v.p.length; i += 2) {
@@ -96,15 +96,20 @@ export function creaCalles(m) {
     '#d9d2c2',
     1,
   )
+  const partidas = parteVias(vias, termino.flat())
   for (let c = 0; c < 8; c++) {
-    const malla = cinta(
-      (q) => q === c,
-      () => ANCHO[c] / 2,
-      () => 1 + (8 - c) * 0.03,
-      COLV[c],
-    )
-    malla.c = c
-    mv.push(malla)
+    const seEnciende = c === CALLE || c === PEATONAL
+    for (const suya of seEnciende ? [true, false] : [false]) {
+      const malla = cinta(
+        (q) => q === c,
+        () => ANCHO[c] / 2,
+        () => 1 + (8 - c) * 0.03,
+        COLV[c],
+        0,
+        seEnciende ? partidas.filter((v) => v.suya === suya) : vias,
+      )
+      mv.push({ c, suya, material: malla.material })
+    }
   }
   const muelles = []
   {
@@ -212,10 +217,13 @@ export function creaCalles(m) {
     esc.add(malla)
   }
 
-  /** Enciende sólo calles y zonas peatonales: las carreteras pueden ser de otra administración. */
+  /**
+   * Enciende sólo calles y zonas peatonales de Riba-roja: las carreteras pueden ser de otra
+   * administración, y lo que cae fuera del término, de otro municipio.
+   */
   function enciende(si) {
     for (const v of mv) {
-      const q = si && (v.c === CALLE || v.c === PEATONAL)
+      const q = si && v.suya
       v.material.color.set(q ? '#ff8a00' : COLV[v.c])
       v.material.userData.luce.value = q ? 1 : 0
       v.material.emissive.set(q ? '#7a3a00' : '#000')

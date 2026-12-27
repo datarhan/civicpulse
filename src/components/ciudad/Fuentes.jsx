@@ -57,6 +57,20 @@ export function Fuentes({ ciudad, cuentas }) {
               {l.clave ? t(l.clave) : l.nombre}
             </a>
             . {rellena(t('ciudad.fuentes.consultado'), { dia: fmtDateLong(x.consultado) })}
+            {f === 'lugares' && ciudad.lugares?.length > 0 && (
+              <details>
+                <summary>{t('ciudad.fuentes.lugares.donde')}</summary>
+                <ul>
+                  {ciudad.lugares.map((l) => (
+                    <li key={l.nombre}>
+                      <a href={l.url} target="_blank" rel="noreferrer">
+                        {l.nombre}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </li>
         )
       })}

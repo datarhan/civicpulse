@@ -380,7 +380,7 @@ export function edificiosLimpios(
         sinAnio: e.anio === null,
         uso,
         plantas,
-        plantasMax: Math.min(15, Math.max(...todas.map((q) => q.plantas))),
+        plantasMax: Math.max(...todas.map((q) => q.plantas)),
         aislado: p.length === 4 && estaAislado(p, ref, vecinas),
       })
     }

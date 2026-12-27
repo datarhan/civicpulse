@@ -63,7 +63,7 @@ export default function Escena({
           import('../../ciudad/escena/indice'),
           baja(),
         ])
-        if (fuera) return suelta()
+        if (fuera) return
         const { alTocar: _, ...p } = pedido.current
         api = await montaCiudad(caja, ficheros, {
           ...p,
@@ -83,9 +83,10 @@ export default function Escena({
         setCiudad(api)
         setFase('lista')
       } catch (e) {
+        if (fuera) return
         console.warn('[ciudad] no se pudo dibujar:', e)
         suelta()
-        if (!fuera) setFase('fallo')
+        setFase((f) => (f === 'perdida' ? f : 'fallo'))
       }
     }, 60)
 
@@ -93,7 +94,8 @@ export default function Escena({
       fuera = true
       clearTimeout(espera)
       setCiudad(null)
-      if (!api) return
+      // Aún se está montando: sin gráfica, el montaje se deja en el siguiente respiro.
+      if (!api) return suelta()
       vista.current = api.guardaVista()
       api.destruye()
     }
@@ -133,7 +135,6 @@ export default function Escena({
         {fase === 'lista' && (
           <p className="cp-ciudad__oculto">{rellena(t('ciudad.escena.lista'), { anio })}</p>
         )}
-        {fase === 'fallo' && <p>{t('ciudad.escena.fallo')}</p>}
         {fase === 'sinTarjeta' && (
           <>
             <p>{t('ciudad.escena.sinTarjeta')}</p>
@@ -142,9 +143,9 @@ export default function Escena({
             </button>
           </>
         )}
-        {fase === 'perdida' && (
+        {(fase === 'perdida' || fase === 'fallo') && (
           <>
-            <p>{t('ciudad.escena.perdida')}</p>
+            <p>{t(`ciudad.escena.${fase}`)}</p>
             <button type="button" onClick={() => otraVez(intento.forzado)}>
               {t('ciudad.escena.repetir')}
             </button>

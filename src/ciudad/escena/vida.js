@@ -4,7 +4,7 @@ import { ANCHO } from './calles'
 import { dado } from './azar'
 import { esParque } from './mundo'
 import { bola, caj, cil, cono, hoja, tinta } from './piezas'
-import { dentro } from './trazado'
+import { dentro, dentroDelTermino } from './trazado'
 
 /**
  * Árboles, farolas, coches y gente. Todo es ilustración: los árboles se plantan donde
@@ -1179,8 +1179,9 @@ export function creaVida(m) {
   esc.add(parques)
   {
     const P = []
+    const limite = m.termino.flat()
     for (const s of suelo)
-      if (s.c === 7) {
+      if (s.c === 7 && dentroDelTermino(s.p, limite)) {
         const c = []
         for (let i = 0; i < s.p.length; i += 2) c.push(new THREE.Vector2(s.p[i], s.p[i + 1]))
         for (const f of THREE.ShapeUtils.triangulateShape(c, []))

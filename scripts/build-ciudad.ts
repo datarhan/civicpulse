@@ -149,6 +149,12 @@ async function main() {
       }),
       ficha('lugares', 'json', lugares.length, DE_OSM),
     ]),
+    /** En qué página oficial consta que cada lugar es municipal o que el Ayuntamiento lo lleva. */
+    lugares: LUGARES.map(({ nombre, servicio, titularidad }) => ({
+      nombre,
+      servicio,
+      ...titularidad,
+    })),
     cobertura: {
       edificios: grupos,
       piezas: edificios.length,
