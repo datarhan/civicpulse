@@ -329,6 +329,10 @@ in 2025 or services recoded from one programme to another.
   highlight says where, never how much; the euros are in the panel. A service
   without a place highlights nothing and says so. Places come from OSM (the
   existing `civic-poi.json` and street layers); no match, no highlight.
+- **Monuments, bridges and stations** are drawn the same every year: no source of this
+  page says when they changed, and the method says so (decided in step 3's review).
+- **Only Riba-roja lights up.** The map also draws the surroundings; streets, parks and
+  buildings outside the boundary are never highlighted.
 - **Click a building:** use and floors. No cadastral reference, address, dwellings
   or anything that points at a household. Municipal landmarks have a name. With the
   flood layer on, buildings cannot be clicked: the layer shows an area, not damage
@@ -541,9 +545,8 @@ failures published as failures, never generates a finding. And:
      This stops serving it from civicpulse.es. The files remain in the public
      repository, like everything else the freeze hides today.
 - **Accounts under a freeze:** the script that brings the accounts does not stop, like
-  the rest of the site's budget sources: they are official figures and name nobody. From
-  step 3 on, a run during a freeze also moves the real city, and step 3's plan
-  decides whether that waits.
+  the rest of the site's budget sources: they are official figures and name nobody. The
+  real city moves with them, also during a freeze (decided in step 3).
 - **Automation:** no scheduled job writes the AI city. A person launches the runs
   and signs the reasons.
 - `/metodologia` and `/aviso-legal` change with the PR that needs them: sources and
