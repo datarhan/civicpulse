@@ -565,6 +565,67 @@ export function esSubidaFirmada(
   )
 }
 
+/** Una subida que la composición trae y que nadie ha firmado: no se publica. */
+export interface SubidaRetenida {
+  id: string
+  /** Lo que se servía, y se sigue sirviendo. */
+  publica: ClaimVerdict
+  /** Lo que diría la composición de hoy. */
+  propone: ClaimVerdict
+}
+
+/**
+ * ── Ninguna recomposición sube un veredicto publicado sin una firma ──────────
+ *
+ * `/aviso-legal` lo dice desde el 11-10-2026: las revisiones automáticas sólo
+ * pueden bajar un veredicto, y subirlo lo hace una persona con su nombre. Los
+ * CLIs y el overlay lo cumplían; la BASE no. Una declaración sin entrada en el
+ * overlay publica lo que diga la pasada determinista de hoy, y ésa se mueve con
+ * tenders.json, bdns.json o promises.json. La tubería de /hallazgos subió así
+ * tres: dos el 09-11-2026, casadas con la limpieza del colegio del que
+ * hablaban, y una el 07-12-2026.
+ *
+ * RETIENE en vez de negarse. Un contrato nuevo casa cada poco, y abortar por
+ * eso dejaría sin publicar las bajadas de esa noche y enseñaría a poner una
+ * escotilla. La fila retenida conserva la verificación publicada ENTERA —
+ * veredicto, explicación y evidencia van juntos—, y la declaración sale
+ * compuesta: un reanclaje o un grupo firmados no dependen de esto. No tiene
+ * escotilla: la vía es `npm run subir-veredicto`, que firma parcial y
+ * verificado. «Contradicho» y «promesa-repetida» no los firma ninguna, así que
+ * se quedan retenidos; si lo publicado ya no se sostiene, se baja.
+ *
+ * El «antes» es lo publicado, que va comiteado, así que la retención dura
+ * mientras nadie firme. Lo que NO ve, dicho aquí:
+ *
+ *   · una declaración con id nuevo publica su primer veredicto. No hay de qué
+ *     subir, pero una re-extracción rehace los ids de una sesión en bloque, y
+ *     una que falte de la base una pasada vuelve como nueva a la siguiente;
+ *   · las acusaciones públicas, a propósito: ésas paran la recomposición
+ *     entera (`acusacionesQueSuben`, scripts/verified-rebuild.ts), y
+ *     retenerlas aquí dejaría esa guarda sin nada que ver.
+ */
+export function retenerSubidasSinFirma(
+  publicadas: VerifiedItem[],
+  compuestas: VerifiedItem[],
+  overlay: Overlay,
+): { items: VerifiedItem[]; retenidas: SubidaRetenida[] } {
+  const antes = new Map(publicadas.map((it) => [it.claim.id, it.verification]))
+  const retenidas: SubidaRetenida[] = []
+  const items = compuestas.map((it) => {
+    const id = it.claim.id
+    const publicada = antes.get(id)
+    if (publicada?.verdict == null || it.claim.type === 'acusacion_publica') return it
+    // «Sin datos» no afirma nada: llegar ahí nunca es subir. `esSubida` diría que
+    // sí desde `promesa-repetida`, que no tiene rango, y retendría una retirada.
+    if (it.verification.verdict === 'sin-datos') return it
+    if (!esSubida(publicada.verdict, it.verification.verdict)) return it
+    if (esSubidaFirmada(overlay?.entries?.[id])) return it
+    retenidas.push({ id, publica: publicada.verdict, propone: it.verification.verdict })
+    return { ...it, verification: publicada }
+  })
+  return { items, retenidas }
+}
+
 /** Una entrada del overlay que publica por encima de lo que dice hoy su base. */
 export interface EntradaPorEncima {
   id: string

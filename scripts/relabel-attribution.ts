@@ -42,7 +42,11 @@ import {
 import { rechazoDeFirma } from '../src/scraper/firma-de-persona'
 import { vedaActiva } from './lib/veda'
 import { formatTimecode } from '../src/scraper/quote-reanchor'
-import { cotejarCompose, type VerifiedItem } from '../src/scraper/verified-merge'
+import {
+  cotejarCompose,
+  retenerSubidasSinFirma,
+  type VerifiedItem,
+} from '../src/scraper/verified-merge'
 import {
   BASE,
   RELABELS,
@@ -243,7 +247,12 @@ async function main() {
 
   // El alcance: recomponer con el fichero nuevo sólo puede cambiar esta
   // declaración. Cualquier otra fila que se moviera la republicaría esta firma.
-  const { items: compuestas } = componer(base.items, { ...capas, firmadas })
+  // Con las subidas sin firma retenidas, como las publica `rebuildVerified`.
+  const { items: compuestas } = retenerSubidasSinFirma(
+    publicado.items,
+    componer(base.items, { ...capas, firmadas }).items,
+    capas.overlay,
+  )
   const ajenas = declaracionesCambiadas(publicado.items, compuestas).filter((id) => id !== claimId)
   if (ajenas.length > 0) {
     salir(

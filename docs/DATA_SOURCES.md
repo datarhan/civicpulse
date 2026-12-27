@@ -85,6 +85,19 @@ or reason, which would re-serve the machine prose the person replaced. Raises
 written before 2026-10-11 dropped it; `subir-veredicto --backfill-sustituye
 <commit> <claimId>…` restores it from git, stamped with the commit it came from.
 
+No rebuild raises a published verdict without that signature
+(`retenerSubidasSinFirma`, `src/scraper/verified-merge.ts`). A claim with no
+overlay entry follows the deterministic base, which moves with the
+contracts, BDNS and promises snapshots; when today's base would say more than
+what is published, `rebuildVerified` keeps the published verification, names the claim on
+stderr and goes on. Accusations still abort the rebuild. `check:veredictos` lists
+the held ones (exit 0) and `monitor:health` shows them as a queue: a person
+raises each with `subir-veredicto`, or lowers what is published if it no longer
+stands. One limit: a claim with a new id publishes its first verdict, so a
+re-extraction that rewrites a session's ids is not covered; the rebuild counts
+those on stderr. Without the published file it refuses to run, since it would
+have nothing to compare with.
+
 Nothing rewrites a signed raise, so `check:veredictos` re-derives every signed
 contract row against today's `public/data/tenders.json` (`cotejarSubidasFirmadas` in
 `src/scraper/subida-firmada.ts`): `coincide`; `movido` (same contract, amount,

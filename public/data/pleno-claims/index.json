@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T10:28:52.443Z",
+  "generatedAt": "2026-12-26T21:09:35.132Z",
   "version": "1",
   "plenos": [
     {
@@ -240,9 +240,9 @@
       "itemCount": 229,
       "toggleCount": 224,
       "byVerdict": {
-        "sin-datos": 223,
+        "sin-datos": 224,
         "verificado": 3,
-        "parcial": 3
+        "parcial": 2
       },
       "byType": {
         "afirmacion_numerica": 143,
@@ -264,7 +264,7 @@
         "empleo": 3,
         "movilidad": 1
       },
-      "bytes": 324579
+      "bytes": 324301
     },
     {
       "plenoId": "ma87e0",
@@ -329,11 +329,11 @@
       "plenoDate": "2026-02-09",
       "chunkPath": "pleno-claims/rx4hb4.json",
       "itemCount": 276,
-      "toggleCount": 273,
+      "toggleCount": 274,
       "byVerdict": {
-        "sin-datos": 273,
+        "sin-datos": 274,
         "verificado": 1,
-        "parcial": 2
+        "parcial": 1
       },
       "byType": {
         "cita_obra": 71,
@@ -356,7 +356,7 @@
         "cultura": 2,
         "vivienda": 2
       },
-      "bytes": 399020
+      "bytes": 398743
     },
     {
       "plenoId": "19gax3o",
@@ -561,9 +561,9 @@
       "itemCount": 172,
       "toggleCount": 167,
       "byVerdict": {
-        "sin-datos": 166,
+        "sin-datos": 167,
         "verificado": 4,
-        "parcial": 2
+        "parcial": 1
       },
       "byType": {
         "afirmacion_numerica": 67,
@@ -584,7 +584,7 @@
         "movilidad": 12,
         "cultura": 1
       },
-      "bytes": 251660
+      "bytes": 251296
     },
     {
       "plenoId": "rmtyr",
@@ -870,8 +870,8 @@
     "literalesDistintos": 5160,
     "plenos": 30,
     "byVerdict": {
-      "sin-datos": 5498,
-      "parcial": 22,
+      "sin-datos": 5501,
+      "parcial": 19,
       "verificado": 9
     },
     "byTopicVerdict": {
@@ -897,15 +897,13 @@
         "verificado": 5
       },
       "educacion": {
-        "sin-datos": 255,
-        "parcial": 2
+        "sin-datos": 257
       },
       "vivienda": {
         "sin-datos": 169
       },
       "other": {
-        "sin-datos": 415,
-        "parcial": 1
+        "sin-datos": 416
       },
       "social": {
         "sin-datos": 361,
@@ -933,14 +931,14 @@
         "promesa": {
           "total": 655,
           "sinCorpus": 0,
-          "comprobadoSinHallar": 611,
-          "noConsta": 44
+          "comprobadoSinHallar": 610,
+          "noConsta": 45
         },
         "cita_obra": {
           "total": 1762,
           "sinCorpus": 6,
-          "comprobadoSinHallar": 1305,
-          "noConsta": 451
+          "comprobadoSinHallar": 1303,
+          "noConsta": 453
         },
         "afirmacion_numerica": {
           "total": 2396,
@@ -995,8 +993,8 @@
         "educacion": {
           "total": 257,
           "sinCorpus": 94,
-          "comprobadoSinHallar": 142,
-          "noConsta": 21
+          "comprobadoSinHallar": 140,
+          "noConsta": 23
         },
         "vivienda": {
           "total": 169,
@@ -1007,8 +1005,8 @@
         "other": {
           "total": 416,
           "sinCorpus": 200,
-          "comprobadoSinHallar": 177,
-          "noConsta": 39
+          "comprobadoSinHallar": 176,
+          "noConsta": 40
         },
         "social": {
           "total": 365,
@@ -1042,11 +1040,11 @@
         }
       },
       "corpus": {
-        "promises": 611,
-        "tenders": 1907,
-        "tenders-ted": 1895,
+        "promises": 610,
+        "tenders": 1905,
+        "tenders-ted": 1893,
         "bdns": 616,
-        "curator-downgrade": 38,
+        "curator-downgrade": 41,
         "verdict-engine": 457,
         "plenos-agendas": 3
       },
@@ -1068,8 +1066,8 @@
       "pasadas": {
         "porMarca": {
           "curator-downgrade": {
-            "filas": 38,
-            "noConsta": 38
+            "filas": 41,
+            "noConsta": 41
           },
           "verdict-engine": {
             "filas": 718,
@@ -1080,8 +1078,8 @@
             "noConsta": 0
           }
         },
-        "filas": 772,
-        "noConsta": 756,
+        "filas": 775,
+        "noConsta": 759,
         "noConstaSinMarca": 0
       }
     },
@@ -1130,7 +1128,7 @@
     "sinDatosPorque": {
       "sinCorpus": 2251,
       "comprobadoSinHallar": 2493,
-      "noConsta": 754
+      "noConsta": 757
     }
   }
 }

@@ -182,6 +182,23 @@ const firmar = (dir: string, extra: string[] = [], editor = PERSONA) =>
   ])
 
 describe('relabel-attribution', { timeout: PLAZO }, () => {
+  it('firma aunque otra declaración tenga una subida retenida, y no la suelta', () => {
+    const dir = montar()
+    try {
+      const ruta = join(dir, 'public/data/pleno-claims-verified-base.json')
+      const base = JSON.parse(readFileSync(ruta, 'utf8'))
+      base.items[1].verification.verdict = 'parcial'
+      writeFileSync(ruta, JSON.stringify(base))
+      const r = firmar(dir)
+      expect(r.status, r.stderr).toBe(0)
+      expect(delMonolito(dir, FIRMADA).speakerGroup).toBe('PSOE')
+      const vecina = leer(dir, 'pleno-claims-verified.json').items[1]
+      expect(vecina.verification.verdict).toBe('sin-datos')
+    } finally {
+      limpiar(dir)
+    }
+  })
+
   it.each(['<nombre y apellidos>', 'Nombre Apellido', 'civicpulse-curator', 'claude-opus-5'])(
     'firmada «%s», se niega antes de leer nada',
     (editor) => {

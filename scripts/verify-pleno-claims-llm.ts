@@ -4,7 +4,9 @@
  * upgrades to the base/overlay split. This metered-LLM runner predates the split
  * and still writes pleno-claims-verified.json DIRECTLY, so its writes are NOT
  * overlay-protected and would be overwritten by the next `verify:pleno-claims`
- * rebuild. Kept for reference / A-B comparison only; do not use in the pipeline.
+ * rebuild. Kept for reference only: since 2026-12-26 it REFUSES to run while
+ * `trinquete.ts` declares its pass retired, because it raises published verdicts
+ * with nobody's signature and a rebuild now keeps what is published.
  *
  * LLM second-pass verifier — runs only on sin-datos claims and tries to
  * upgrade them by cross-referencing the open-data trail with the LLM's
@@ -40,6 +42,7 @@ import {
 } from '../src/scraper/claim-verifier'
 import { verifyClaimWithLlm, shouldSkipLlmVerification } from '../src/scraper/claim-verifier-llm'
 import { resetBudget, loadConfigFromEnv } from '../src/llm/client'
+import { TRINQUETE } from '../src/scraper/trinquete'
 
 const VERIFIED = resolve('public/data/pleno-claims-verified.json')
 const DATA = resolve('public/data')
@@ -87,6 +90,14 @@ function parseArgs(argv: string[]): CliArgs {
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2))
+
+  if (TRINQUETE.llm.retirada) {
+    process.stderr.write(
+      '[verify-llm] pasada retirada (src/scraper/trinquete.ts): escribiría subidas en lo publicado ' +
+        'sin la firma de una persona. No se ha hecho nada. Las sube `npm run subir-veredicto`.\n',
+    )
+    process.exit(1)
+  }
 
   if (!existsSync(VERIFIED)) {
     process.stderr.write(`[verify-llm] ${VERIFIED} missing — run verify:pleno-claims first\n`)

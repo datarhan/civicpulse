@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T10:28:52.443Z",
+  "generatedAt": "2026-12-26T21:09:35.132Z",
   "version": "1",
   "plenoId": "c8kr44",
   "plenoDate": "2025-09-08",
@@ -4065,20 +4065,14 @@
       },
       "verification": {
         "claimId": "c8kr44-200-pro-281aac",
-        "verdict": "parcial",
-        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
-        "evidence": [
-          {
-            "kind": "promise",
-            "ref": "https://www.ribarroja.es/es/noticia/riba-roja-activa-el-comercio-local-con-2.000-bonos-que-duplican-el-poder-de-compra%3A-por-50-euros-se-obtienen-100-para-gastar-en-los-establecimientos-del-municipio",
-            "snippet": "«El Ayuntamiento de Riba-roja de Túria ha puesto en marcha una nueva edición de la campaña del Bono Comercio, una iniciativa destinada a incentivar las compras e» · promesa ac-psoe-10lmeys (2026-12-04)",
-            "similarity": 0.5,
-            "stance": "checked"
-          }
-        ],
+        "verdict": "sin-datos",
+        "summary": "El verificador la subió sin que nadie lo firmara. La noticia municipal que cita dice que el Bono Comercio de 2026 se repartió en tarjetas prepago; si eso sostiene la frase lo tiene que firmar una persona.",
+        "evidence": [],
         "checkedAgainst": [
-          "promises"
-        ]
+          "curator-downgrade"
+        ],
+        "source": "curator-downgrade",
+        "downgradedBy": "no-consta"
       },
       "visibility": "toggle",
       "procedencia": "solo-en-sustituida"
