@@ -461,11 +461,27 @@ ended at the lowest sharpness:
 - In the whole-municipality view, sharpness no longer matters on the Mac: the limit was
   sending the trees, in 721 separate orders and 1.2 million triangles.
 
-Changed since, not yet measured on a phone: far trees go in seven orders with simpler
+Changed after that run: far trees go in seven orders with simpler
 shapes, and buildings and streets are split into pieces so that those out of view are
 skipped. Triangles per frame fall from 1.88 to 1.21 million over the town and from 2.50
 to 1.71 million in the wide view, with no visible difference in the screenshots.
-The approved look is not in question on a computer.
+
+**Third result, 2026-12-27: a steady 30, in a run that does not count.** Same iPhone, 20
+minutes later. It was already limited to 30 frames per second with the town stopped, before
+the run began, so our own rule voids it.
+
+| Measure                            | Phone |
+| ---------------------------------- | ----- |
+| Mean frames per second (30 needed) | 30.0  |
+| Last 30 seconds                    | 30.0  |
+| Whole municipality                 | 30.0  |
+| Slowest single frame               | 64 ms |
+
+- It held the most the phone allowed in every stretch, with its processor running at about
+  half the speed of the first valid run. That is a harder condition than the gate asks for.
+- It does not show how much is left above 30, nor whether an unrestricted phone heats up
+  in three minutes. The sharpness ended at its lowest, 1.
+  The approved look is not in question on a computer.
 
 ## 8. Editorial rules
 
