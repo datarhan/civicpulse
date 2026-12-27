@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:31:36.330Z",
+  "generatedAt": "2026-12-27T11:36:54.325Z",
   "version": "1",
   "plenoId": "anrfd5",
   "plenoDate": "2025-07-28",
@@ -641,7 +641,7 @@
       "verification": {
         "claimId": "anrfd5-027-cit-5b971e",
         "verdict": "sin-datos",
-        "summary": "El contrato hallado es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». Si otro contrato sostiene la frase, lo tiene que firmar una persona.",
+        "summary": "El contrato que citaba el verificador es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». No es el contrato de residuos del que habla la frase.",
         "evidence": [],
         "checkedAgainst": [
           "curator-downgrade"

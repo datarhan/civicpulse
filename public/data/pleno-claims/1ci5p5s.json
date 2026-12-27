@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:31:36.330Z",
+  "generatedAt": "2026-12-27T11:36:54.325Z",
   "version": "1",
   "plenoId": "1ci5p5s",
   "plenoDate": "2025-06-02",
@@ -2105,7 +2105,7 @@
       "verification": {
         "claimId": "1ci5p5s-102-afi-9c8573",
         "verdict": "sin-datos",
-        "summary": "El único dato hallado es un contrato de clases de inglés para personas desempleadas, de importe parecido. No trata de ayudas de alquiler.",
+        "summary": "El contrato que citaba el verificador es de clases de inglés para personas desempleadas: sólo se parece el importe. No trata de ayudas de alquiler.",
         "evidence": [],
         "checkedAgainst": [
           "curator-downgrade"
@@ -5600,7 +5600,7 @@
       "verification": {
         "claimId": "1ci5p5s-461-cit-870a5d",
         "verdict": "sin-datos",
-        "summary": "El único dato hallado es el contrato de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
+        "summary": "El contrato que citaba el verificador es el de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
         "evidence": [],
         "checkedAgainst": [
           "curator-downgrade"

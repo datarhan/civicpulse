@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:31:36.330Z",
+  "generatedAt": "2026-12-27T11:36:54.325Z",
   "version": "1",
   "plenos": [
     {
@@ -649,7 +649,7 @@
         "educacion": 9,
         "salud": 3
       },
-      "bytes": 487826
+      "bytes": 487829
     },
     {
       "plenoId": "1sk3q3c",
@@ -703,7 +703,7 @@
         "empleo": 7,
         "seguridad": 2
       },
-      "bytes": 258932
+      "bytes": 258948
     },
     {
       "plenoId": "1uqimx0",

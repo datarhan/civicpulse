@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T11:31:29.529Z",
+  "generatedAt": "2026-12-27T11:36:47.956Z",
   "entries": {
     "k4olcs-005-acu-7c0edd": {
       "verification": {
@@ -26035,46 +26035,46 @@
       "verification": {
         "claimId": "1ci5p5s-102-afi-9c8573",
         "verdict": "sin-datos",
-        "summary": "El único dato hallado es un contrato de clases de inglés para personas desempleadas, de importe parecido. No trata de ayudas de alquiler.",
+        "summary": "El contrato que citaba el verificador es de clases de inglés para personas desempleadas: sólo se parece el importe. No trata de ayudas de alquiler.",
         "evidence": [],
         "checkedAgainst": [
           "curator-downgrade"
         ]
       },
       "source": "curator-downgrade",
-      "reason": "El único dato hallado es un contrato de clases de inglés para personas desempleadas, de importe parecido. No trata de ayudas de alquiler.",
+      "reason": "El contrato que citaba el verificador es de clases de inglés para personas desempleadas: sólo se parece el importe. No trata de ayudas de alquiler.",
       "editor": "civicpulse-curator",
-      "appliedAt": "2026-12-27T11:31:15.395Z"
+      "appliedAt": "2026-12-27T11:36:34.314Z"
     },
     "1ci5p5s-461-cit-870a5d": {
       "verification": {
         "claimId": "1ci5p5s-461-cit-870a5d",
         "verdict": "sin-datos",
-        "summary": "El único dato hallado es el contrato de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
+        "summary": "El contrato que citaba el verificador es el de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
         "evidence": [],
         "checkedAgainst": [
           "curator-downgrade"
         ]
       },
       "source": "curator-downgrade",
-      "reason": "El único dato hallado es el contrato de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
+      "reason": "El contrato que citaba el verificador es el de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
       "editor": "civicpulse-curator",
-      "appliedAt": "2026-12-27T11:31:22.291Z"
+      "appliedAt": "2026-12-27T11:36:41.308Z"
     },
     "anrfd5-027-cit-5b971e": {
       "verification": {
         "claimId": "anrfd5-027-cit-5b971e",
         "verdict": "sin-datos",
-        "summary": "El contrato hallado es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». Si otro contrato sostiene la frase, lo tiene que firmar una persona.",
+        "summary": "El contrato que citaba el verificador es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». No es el contrato de residuos del que habla la frase.",
         "evidence": [],
         "checkedAgainst": [
           "curator-downgrade"
         ]
       },
       "source": "curator-downgrade",
-      "reason": "El contrato hallado es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». Si otro contrato sostiene la frase, lo tiene que firmar una persona.",
+      "reason": "El contrato que citaba el verificador es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». No es el contrato de residuos del que habla la frase.",
       "editor": "civicpulse-curator",
-      "appliedAt": "2026-12-27T11:31:29.529Z"
+      "appliedAt": "2026-12-27T11:36:47.956Z"
     }
   }
 }
