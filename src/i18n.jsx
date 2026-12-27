@@ -346,6 +346,7 @@ export const CATALOGUE = {
     'nav.despiece': 'Despiece (dev)',
     'nav.agentes': 'Periodistas',
     'nav.frontera': 'Frontera',
+    'nav.ciudad': 'Ciudad gemela',
     'nav.costeEsperado': 'Coste esperado',
     'nav.cobertura': 'Cobertura',
     'nav.section': 'Navegación',
@@ -477,6 +478,7 @@ export const CATALOGUE = {
     'nav.desc.laboratorio': 'Los experimentos, y qué mide cada uno',
     'nav.desc.prensa': 'Afirmaciones de prensa frente a los datos públicos',
     'nav.desc.frontera': 'Análisis envolvente de datos, y lo que no mide',
+    'nav.desc.ciudad': 'El pueblo dibujado con datos públicos, y sus cuentas',
     'nav.desc.costeEsperado': 'Qué coste cabría esperar según la población',
     'nav.desc.cobertura': 'Qué podemos comprobar y qué no',
     'nav.desc.agentes': 'Informes de un agente de IA, revisados antes de publicar',
@@ -485,6 +487,8 @@ export const CATALOGUE = {
       'Aquí probamos métodos. Nada de esto es una nota sobre nadie: cada experimento dice qué mide y qué no puede medir.',
     'laboratorio.pregunta.prensa': '¿Lo que publica la prensa local coincide con los datos?',
     'laboratorio.pregunta.frontera': '¿Se puede decir si Riba-roja es eficiente?',
+    'laboratorio.pregunta.ciudad':
+      '¿Qué gastó el Ayuntamiento cada año, y dónde está cada servicio?',
     'laboratorio.pregunta.costeEsperado': '¿Gasta Riba-roja más de lo normal para su tamaño?',
     'laboratorio.pregunta.cobertura': '¿Qué parte de lo dicho en pleno podemos comprobar?',
     'laboratorio.pregunta.agentes': 'Biografías de los cargos',
@@ -495,6 +499,92 @@ export const CATALOGUE = {
     // /laboratorio/prensa (LaboratorioPrensa.jsx) y la prosa que le calcula
     // src/lib/press-lab.js. Lo que el medio publicó —titular, síntesis, cita, nombre
     // del medio o del verificador— sigue en su idioma.
+    // /laboratorio/ciudad (Ciudad.jsx y components/ciudad/). Los nombres de servicios,
+    // grupos y remanente salen del fichero y no se traducen.
+    'ciudad.antetitulo': 'Laboratorio · experimento',
+    'ciudad.titulo': 'Ciudad gemela',
+    'ciudad.entrada':
+      'Riba-roja de Túria en tres dimensiones, con lo que entró y lo que salió del Ayuntamiento cada año y en qué servicios se gastó. Es un experimento: los edificios, las calles y las cuentas salen de datos públicos; el resto es dibujo.',
+    'ciudad.escena': 'La ciudad y las cuentas de un año',
+    'ciudad.sinCuentas':
+      'No se han podido cargar las cuentas, así que no se enseña ninguna cifra. Prueba a recargar la página.',
+    'ciudad.anio': 'Año',
+    'ciudad.habitantes': 'Habitantes',
+    'ciudad.entro': 'Entró',
+    'ciudad.salio': 'Salió',
+    'ciudad.provisional':
+      'Provisional: el Ministerio lo publica como avance, no como cierre definitivo.',
+    'ciudad.provisional.corto': 'provisional',
+    'ciudad.reproducir': 'Reproducir los años',
+    'ciudad.pausar': 'Pausar',
+    'ciudad.verTabla': 'Ver las cuentas en tabla',
+    'ciudad.panel.boton': 'Presupuesto',
+    'ciudad.panel.titulo': 'En qué se gastó en {anio}',
+    'ciudad.panel.cerrar': 'Cerrar el panel',
+    'ciudad.panel.parte':
+      'La barra es la parte de cada servicio en lo gastado ese año en los quince. No cuenta lo que queda fuera de los servicios.',
+    'ciudad.sinImporte': 'sin importe en ese ejercicio',
+    'ciudad.fuera': 'Fuera de los servicios',
+    'ciudad.dinero':
+      'Entró y salió rara vez coinciden. Lo que entró incluye préstamos y derechos que aún no se han cobrado, y una subvención puede llegar un año y gastarse en otro. La diferencia no es un déficit ni un superávit.',
+    'ciudad.prestamos':
+      'En {anio}, {importe} de lo que entró fueron préstamos, que hay que devolver.',
+    'ciudad.tramo.unAnio':
+      'No compares los servicios de {anio} con los de otros años: cambió la forma de anotar el gasto.',
+    'ciudad.tramo.varios':
+      'No compares los servicios de {desde}–{hasta} con los de otros años: cambió la forma de anotar el gasto. Dentro de esos años, mira el aviso de cada servicio.',
+    'ciudad.tabla.titulo': 'Las cuentas, año a año',
+    'ciudad.tabla.magnitudes':
+      '«Entró» son los derechos reconocidos netos y «Salió», las obligaciones reconocidas netas: lo que el Ayuntamiento reconoció ese año que le debían y que debía. Son las cuentas del Ayuntamiento, sin sus empresas ni otros organismos.',
+    'ciudad.tabla.pie':
+      'Los años van agrupados: los servicios sólo se comparan dentro del mismo grupo.',
+    'ciudad.tabla.agrupacion':
+      'La agrupación en servicios es de CivicPulse, no del Ministerio ni del Ayuntamiento.',
+    'ciudad.tabla.region': 'Tabla de las cuentas',
+    'ciudad.tabla.concepto': 'Concepto',
+    'ciudad.tabla.totales': 'Totales',
+    'ciudad.tabla.prestamos': 'De lo que entró, préstamos',
+    'ciudad.tabla.noConsta': 'no consta',
+    'ciudad.tabla.servicios': 'Servicios',
+    'ciudad.tabla.remanente': 'Lo que quedaba al cerrar el año',
+    'ciudad.luz': 'Luz',
+    'ciudad.luz.dia': 'Día',
+    'ciudad.luz.tarde': 'Atardecer',
+    'ciudad.luz.noche': 'Noche',
+    'ciudad.capas': 'Capas',
+    'ciudad.capas.relieve': 'Relieve',
+    'ciudad.capas.inundacion': 'Zona inundada en octubre de 2024',
+    'ciudad.capas.vida': 'Tráfico y gente (ilustración)',
+    'ciudad.vista': 'Vista',
+    'ciudad.vista.acerca': 'Acercar',
+    'ciudad.vista.aleja': 'Alejar',
+    'ciudad.vista.casco': 'Casco urbano',
+    'ciudad.vista.todo': 'Todo el término',
+    'ciudad.creditos.mapa': 'Mapa © colaboradores de',
+    'ciudad.creditos.edificios':
+      'Edificios: elaboración propia a partir de datos de la D.G. del Catastro',
+    'ciudad.creditos.relieve': 'Relieve: IGN, CC BY 4.0 scne.es',
+    'ciudad.creditos.inundacion':
+      'Inundación: CC BY 4.0 Generalitat, Institut Cartogràfic Valencià',
+    'ciudad.ilustracion.corta': 'Tejados, árboles, tráfico y gente son ilustración',
+    'ciudad.limites.titulo': 'Lo que esta página no puede decirte',
+    'ciudad.limites.gasto':
+      'Cuánto se gastó en un servicio no dice cómo funcionó. El mapa enseña dónde está cada servicio, no cuánto se gasta en cada sitio.',
+    'ciudad.limites.edificios':
+      'Faltan los edificios derribados desde entonces. Los que no tienen año en el Catastro se ven en otro tono desde el principio.',
+    'ciudad.limites.propiedad':
+      'Las formas están simplificadas y no tienen valor catastral. No sirven para medir una parcela ni para saber de quién es.',
+    'ciudad.limites.ilustracion':
+      'Tejados, ventanas, árboles, farolas, pasos de cebra, tráfico y gente son ilustración. Las alturas suponen unos 3 metros por planta.',
+    'ciudad.fuentes.titulo': 'Fuentes y licencias',
+    'ciudad.fuentes.cuentas': 'Cuentas y población.',
+    'ciudad.fuentes.edificios': 'Edificios.',
+    'ciudad.fuentes.calles': 'Calles y vías.',
+    'ciudad.fuentes.suelo': 'Usos del suelo.',
+    'ciudad.fuentes.lugares': 'Lugares municipales.',
+    'ciudad.fuentes.relieve': 'Relieve.',
+    'ciudad.fuentes.inundacion': 'Zona inundada.',
+    'ciudad.fuentes.consultado': 'Consultado el {dia}.',
     'laboratorio.prensa.cargando': 'Cargando laboratorio…',
     'laboratorio.prensa.eyebrow': 'Observatorio de medios · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratorio de verificación de prensa',
@@ -4387,6 +4477,7 @@ export const CATALOGUE = {
     'nav.despiece': 'Despiece (dev)',
     'nav.agentes': 'Periodistes',
     'nav.frontera': 'Frontera',
+    'nav.ciudad': 'Ciutat bessona',
     'nav.costeEsperado': 'Cost esperat',
     'nav.cobertura': 'Cobertura',
     'nav.section': 'Navegació',
@@ -4488,6 +4579,7 @@ export const CATALOGUE = {
     'nav.desc.laboratorio': 'Els experiments, i què mesura cadascun',
     'nav.desc.prensa': 'Afirmacions de premsa enfront de les dades públiques',
     'nav.desc.frontera': 'Anàlisi envolupant de dades, i el que no mesura',
+    'nav.desc.ciudad': 'El poble dibuixat amb dades públiques, i els seus comptes',
     'nav.desc.costeEsperado': 'Quin cost caldria esperar segons la població',
     'nav.desc.cobertura': 'Què podem comprovar i què no',
     'nav.desc.agentes': 'Informes d’un agent d’IA, revisats abans de publicar',
@@ -4495,6 +4587,7 @@ export const CATALOGUE = {
       'Ací provem mètodes. Res d’això és una nota sobre ningú: cada experiment diu què mesura i què no pot mesurar.',
     'laboratorio.pregunta.prensa': 'El que publica la premsa local coincideix amb les dades?',
     'laboratorio.pregunta.frontera': 'Es pot dir si Riba-roja és eficient?',
+    'laboratorio.pregunta.ciudad': 'Què va gastar l’Ajuntament cada any, i on està cada servei?',
     'laboratorio.pregunta.costeEsperado': 'Gasta Riba-roja més del normal per a la seua grandària?',
     'laboratorio.pregunta.cobertura': 'Quina part del que es diu al ple podem comprovar?',
     'laboratorio.pregunta.agentes': 'Biografies dels càrrecs',
@@ -4506,6 +4599,88 @@ export const CATALOGUE = {
     // /laboratorio/prensa (LaboratorioPrensa.jsx) y la prosa que le calcula
     // src/lib/press-lab.js. Lo que el medio publicó —titular, síntesis, cita, nombre
     // del medio o del verificador— sigue en su idioma.
+    'ciudad.antetitulo': 'Laboratori · experiment',
+    'ciudad.titulo': 'Ciutat bessona',
+    'ciudad.entrada':
+      'Riba-roja de Túria en tres dimensions, amb el que va entrar i el que va eixir de l’Ajuntament cada any i en quins serveis es va gastar. És un experiment: els edificis, els carrers i els comptes ixen de dades públiques; la resta és dibuix.',
+    'ciudad.escena': 'La ciutat i els comptes d’un any',
+    'ciudad.sinCuentas':
+      'No s’han pogut carregar els comptes, així que no es mostra cap xifra. Prova a recarregar la pàgina.',
+    'ciudad.anio': 'Any',
+    'ciudad.habitantes': 'Habitants',
+    'ciudad.entro': 'Va entrar',
+    'ciudad.salio': 'Va eixir',
+    'ciudad.provisional':
+      'Provisional: el Ministeri ho publica com a avanç, no com a tancament definitiu.',
+    'ciudad.provisional.corto': 'provisional',
+    'ciudad.reproducir': 'Reproduir els anys',
+    'ciudad.pausar': 'Pausar',
+    'ciudad.verTabla': 'Veure els comptes en taula',
+    'ciudad.panel.boton': 'Pressupost',
+    'ciudad.panel.titulo': 'En què es va gastar en {anio}',
+    'ciudad.panel.cerrar': 'Tancar el panell',
+    'ciudad.panel.parte':
+      'La barra és la part de cada servei en el que es va gastar eixe any en els quinze. No compta el que queda fora dels serveis.',
+    'ciudad.sinImporte': 'sense import en eixe exercici',
+    'ciudad.fuera': 'Fora dels serveis',
+    'ciudad.dinero':
+      'El que va entrar i el que va eixir rares vegades coincidixen. El que va entrar inclou préstecs i drets que encara no s’han cobrat, i una subvenció pot arribar un any i gastar-se en un altre. La diferència no és un dèficit ni un superàvit.',
+    'ciudad.prestamos': 'En {anio}, {importe} del que va entrar van ser préstecs, que cal tornar.',
+    'ciudad.tramo.unAnio':
+      'No compares els serveis de {anio} amb els d’altres anys: va canviar la manera d’anotar la despesa.',
+    'ciudad.tramo.varios':
+      'No compares els serveis de {desde}–{hasta} amb els d’altres anys: va canviar la manera d’anotar la despesa. Dins d’eixos anys, mira l’avís de cada servei.',
+    'ciudad.tabla.titulo': 'Els comptes, any a any',
+    'ciudad.tabla.magnitudes':
+      '«Va entrar» són els drets reconeguts nets i «Va eixir», les obligacions reconegudes netes: el que l’Ajuntament va reconéixer eixe any que li devien i que devia. Són els comptes de l’Ajuntament, sense les seues empreses ni altres organismes.',
+    'ciudad.tabla.pie':
+      'Els anys van agrupats: els serveis només es comparen dins del mateix grup.',
+    'ciudad.tabla.agrupacion':
+      'L’agrupació en serveis és de CivicPulse, no del Ministeri ni de l’Ajuntament.',
+    'ciudad.tabla.region': 'Taula dels comptes',
+    'ciudad.tabla.concepto': 'Concepte',
+    'ciudad.tabla.totales': 'Totals',
+    'ciudad.tabla.prestamos': 'Del que va entrar, préstecs',
+    'ciudad.tabla.noConsta': 'no consta',
+    'ciudad.tabla.servicios': 'Serveis',
+    'ciudad.tabla.remanente': 'El que quedava en tancar l’any',
+    'ciudad.luz': 'Llum',
+    'ciudad.luz.dia': 'Dia',
+    'ciudad.luz.tarde': 'Capvespre',
+    'ciudad.luz.noche': 'Nit',
+    'ciudad.capas': 'Capes',
+    'ciudad.capas.relieve': 'Relleu',
+    'ciudad.capas.inundacion': 'Zona inundada a l’octubre de 2024',
+    'ciudad.capas.vida': 'Trànsit i gent (il·lustració)',
+    'ciudad.vista': 'Vista',
+    'ciudad.vista.acerca': 'Acostar',
+    'ciudad.vista.aleja': 'Allunyar',
+    'ciudad.vista.casco': 'Nucli urbà',
+    'ciudad.vista.todo': 'Tot el terme',
+    'ciudad.creditos.mapa': 'Mapa © col·laboradors de',
+    'ciudad.creditos.edificios':
+      'Edificis: elaboració pròpia a partir de dades de la D.G. del Catastro',
+    'ciudad.creditos.relieve': 'Relleu: IGN, CC BY 4.0 scne.es',
+    'ciudad.creditos.inundacion': 'Inundació: CC BY 4.0 Generalitat, Institut Cartogràfic Valencià',
+    'ciudad.ilustracion.corta': 'Teulades, arbres, trànsit i gent són il·lustració',
+    'ciudad.limites.titulo': 'El que esta pàgina no pot dir-te',
+    'ciudad.limites.gasto':
+      'Quant es va gastar en un servei no diu com va funcionar. El mapa mostra on està cada servei, no quant es gasta en cada lloc.',
+    'ciudad.limites.edificios':
+      'Falten els edificis derrocats des de llavors. Els que no tenen any en el Catastro es veuen en un altre to des del principi.',
+    'ciudad.limites.propiedad':
+      'Les formes estan simplificades i no tenen valor cadastral. No servixen per a mesurar una parcel·la ni per a saber de qui és.',
+    'ciudad.limites.ilustracion':
+      'Teulades, finestres, arbres, fanals, passos de zebra, trànsit i gent són il·lustració. Les altures suposen uns 3 metres per planta.',
+    'ciudad.fuentes.titulo': 'Fonts i llicències',
+    'ciudad.fuentes.cuentas': 'Comptes i població.',
+    'ciudad.fuentes.edificios': 'Edificis.',
+    'ciudad.fuentes.calles': 'Carrers i vies.',
+    'ciudad.fuentes.suelo': 'Usos del sòl.',
+    'ciudad.fuentes.lugares': 'Llocs municipals.',
+    'ciudad.fuentes.relieve': 'Relleu.',
+    'ciudad.fuentes.inundacion': 'Zona inundada.',
+    'ciudad.fuentes.consultado': 'Consultat el {dia}.',
     'laboratorio.prensa.cargando': 'Carregant el laboratori…',
     'laboratorio.prensa.eyebrow': 'Observatori de mitjans · Riba-roja de Túria',
     'laboratorio.prensa.titulo': 'Laboratori de verificació de premsa',

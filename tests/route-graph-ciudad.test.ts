@@ -15,6 +15,7 @@ it.each(['edificios.bin', 'lugares.json', 'ciudad.json'])(
   (f) => {
     const rutas = rutasDeFichero(`public/data/ciudad/${f}`, grafo)
     expect(rutas).toContain('/datos')
+    expect(rutas).toContain('/laboratorio/ciudad')
     expect(rutas.length).toBeLessThan(6)
   },
 )
