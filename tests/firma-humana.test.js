@@ -82,6 +82,11 @@ describe('firma humana: lo que no firma no pregunta', () => {
     expect(decide('npm run corregir-voto --dry-run -- x 3')).toBe('ask')
   })
 
+  it('el subcomando delante del `--` sí llega al CLI', () => {
+    expect(decide('npm run opinion publicar -- --de editorial/x.json')).toBe('ask')
+    expect(decide('npm run opinion validar')).toBeNull()
+  })
+
   it('un --dry-run dentro del texto de una opción no es una opción', () => {
     expect(decide('npm run corregir-voto -- x 3 --reason "visto con --dry-run"')).toBe('ask')
   })
@@ -96,6 +101,7 @@ describe('firma humana: aprobar una réplica', () => {
   it.each([
     'gh issue edit 12 --add-label publicar',
     'gh issue edit 12 --add-label=derecho-replica,publicar',
+    'gh issue edit 12 --add-label Publicar',
     'gh -R a/b issue edit 12 --add-label "publicar"',
     'gh issue create --title x --body y --label publicar',
     'gh issue comment 12 --body "/publicar 0123456789abcdef"',
@@ -114,6 +120,16 @@ describe('firma humana: aprobar una réplica', () => {
     const orden = 'gh issue comment 12 --body-file /tmp/c.md'
     expect(decide(orden, () => '/publicar 0123456789abcdef\n')).toBe('ask')
     expect(decide(orden, () => 'Gracias, lo miramos.')).toBeNull()
+  })
+
+  it('pregunta si no puede leer lo que se comenta', () => {
+    const falla = () => {
+      throw new Error('no existe')
+    }
+    expect(decide('gh issue comment 12 --body-file /tmp/no.md', falla)).toBe('ask')
+    expect(decide('cat /tmp/c.md | gh issue comment 12 -F -', falla)).toBe('ask')
+    expect(decide('gh issue comment 12 --body "$(cat /tmp/c.md)"', falla)).toBe('ask')
+    expect(decide('gh api repos/a/b/issues/12/labels --input /tmp/no.json', falla)).toBe('ask')
   })
 
   it.each([

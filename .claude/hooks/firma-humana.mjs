@@ -26,8 +26,8 @@
  * ## Qué no ve
  *
  * Lee la orden, no lo que hace dentro: un guion propio que llame al CLI, un
- * nombre en una variable (`npm run "$x"`), un clic en el navegador o un
- * conector de GitHub pasan sin pregunta. No es una frontera de seguridad.
+ * nombre en una variable (`npm run "$x"`), `gh api graphql`, un clic en el
+ * navegador o un conector de GitHub pasan sin pregunta. No es una frontera de seguridad.
  */
 import { readFileSync } from 'node:fs'
 import { inicioDeOrden, nombreDe, ordenes } from './shell-tokens.mjs'
@@ -121,11 +121,16 @@ function firmaDe(programa, args) {
       const n = args.findIndex((a, i) => i > r && !a.startsWith('-'))
       const nombre = args[n]
       if (Object.hasOwn(FIRMAN, nombre ?? '')) {
-        // npm se queda con las opciones que van delante de `--`: el CLI no las
-        // ve, y un `--dry-run` ahí ensayaría en apariencia y escribiría de verdad.
+        // npm se queda con las opciones que van delante de `--` y deja pasar el
+        // resto: un `--dry-run` ahí ensayaría en apariencia y escribiría de verdad,
+        // y en `npm run opinion publicar -- …` el CLI sí recibe `publicar`.
         const corte = args.indexOf('--', n)
+        const antes = args.slice(n + 1, corte < 0 ? undefined : corte)
+        const detras = corte < 0 ? [] : args.slice(corte + 1)
         const suyos =
-          programa !== 'npm' ? args.slice(n + 1) : corte < 0 ? [] : args.slice(corte + 1)
+          programa === 'npm'
+            ? [...antes.filter((a) => !a.startsWith('-')), ...detras]
+            : args.slice(n + 1)
         return { nombre, ...FIRMAN[nombre], args: suyos }
       }
     }
@@ -158,17 +163,20 @@ function apruebaReplica(args, textos, leer) {
         return a.startsWith(n) && !a.startsWith('--') ? [a.slice(n.length)] : []
       }),
     )
-  /** Lo que llega por fichero o por la entrada estándar. */
+  /**
+   * Lo que llega por fichero o por la entrada estándar, más lo que otra orden de
+   * la línea escriba. Si no se puede leer no se sabe si aprueba, y `null` lo dice.
+   */
   const contenido = (rutas) =>
     rutas.flatMap((r) => {
-      if (r === '-' || textos.length) return textos
       try {
-        return [leer(r)]
+        if (r !== '-') return [leer(r), ...textos]
       } catch {
-        return []
+        // Quizá lo crea esta misma línea: quedan sus textos.
       }
+      return textos.length ? textos : [null]
     })
-  const esEtiqueta = (v) => v.split(',').some((e) => e.trim() === 'publicar')
+  const esEtiqueta = (v) => v.split(',').some((e) => e.trim().toLowerCase() === 'publicar')
 
   if (grupo === 'workflow')
     return (
@@ -179,8 +187,8 @@ function apruebaReplica(args, textos, leer) {
   if (grupo === 'issue' && sub === 'edit') return valores('--add-label').some(esEtiqueta)
   if (grupo === 'issue' && sub === 'create') return valores('--label', '-l').some(esEtiqueta)
   if (sub === 'comment')
-    return [...valores('--body', '-b'), ...contenido(valores('--body-file', '-F'))].some((t) =>
-      APRUEBA.test(t),
+    return [...valores('--body', '-b'), ...contenido(valores('--body-file', '-F'))].some(
+      (t) => t === null || /^\s*(?:\$|`)/.test(t) || APRUEBA.test(t),
     )
   if (
     grupo === 'api' &&
@@ -190,8 +198,8 @@ function apruebaReplica(args, textos, leer) {
       v.slice(v.indexOf('=') + 1),
     )
     return (
-      campos.some((v) => v === 'publicar' || APRUEBA.test(v)) ||
-      contenido(valores('--input')).some((t) => /"publicar"|"\/publicar\b/.test(t))
+      campos.some((v) => v.toLowerCase() === 'publicar' || APRUEBA.test(v)) ||
+      contenido(valores('--input')).some((t) => t === null || /"publicar"|"\/publicar\b/i.test(t))
     )
   }
   return false
