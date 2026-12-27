@@ -27,25 +27,28 @@ export default function CiudadIa() {
         <a href="/laboratorio/ciudad?ciudad=ia" style={{ color: 'var(--civic)' }}>
           la misma página
         </a>{' '}
-        se puede ver cómo reparte un modelo de lenguaje una parte del dinero del Ayuntamiento, entre
-        2015 y 2025. Son dos repartos del mismo dinero, no una nota al Ayuntamiento: no sabemos si
-        la ciudad estaría mejor o peor. De aquí no sale ningún hallazgo.
+        se puede ver, fuera del periodo electoral, cómo reparte un modelo de lenguaje una parte del
+        dinero del Ayuntamiento, entre 2015 y 2025. Son dos repartos del mismo dinero, no una nota
+        al Ayuntamiento: no sabemos si la ciudad estaría mejor o peor. De aquí no sale ningún
+        hallazgo.
       </p>
       <p style={P}>
         <strong>Qué se reparte.</strong> Lo que el Ayuntamiento gastó cada año en compras y
-        contratos (capítulo 2) y en ayudas (capítulo 4), alrededor de un tercio de todo su gasto.
-        Los sueldos, las inversiones y la deuda no se tocan. Tampoco lo que se paga al consorcio de
-        bomberos, que es una cuota. Las dos ciudades parten del reparto real de 2014. Desde 2015 el
-        modelo decide once años seguidos, cada uno sobre su propio reparto del año anterior, y el
-        total de cada año es siempre el que gastó el Ayuntamiento. Un servicio que aparece más tarde
-        empieza con el importe real.
+        contratos (capítulo 2) y en ayudas y otras transferencias (capítulo 4): entre una cuarta
+        parte y cuatro de cada diez euros de su gasto, según el año. Los sueldos, las inversiones y
+        la deuda no se tocan. Tampoco lo que se paga al consorcio de bomberos, que es una cuota. Las
+        dos ciudades parten del reparto real de 2014. Desde 2015 el modelo decide once años
+        seguidos, cada uno sobre su propio reparto del año anterior, y el total de cada año es
+        siempre el que gastó el Ayuntamiento. Un servicio que aparece más tarde empieza con el
+        importe real.
       </p>
       <p style={P}>
         <strong>Los límites son nuestros, no de la ley.</strong> En un año, un servicio puede subir
         o bajar como mucho un 15 %, o un 0,5 % de todo lo que se reparte si eso es más. Un servicio
-        con partes que la ley obliga a prestar no puede bajar del 70 % de lo que le tocaría sin
-        cambiar nada. Hicimos pasadas con la mitad y con el doble de margen para ver cuánto pesan
-        esos límites. La tabla dice también en cuántos repartos tocó uno cada servicio.
+        con partes que la ley obliga a prestar no puede bajar del 70 % de lo que tendría si el
+        reparto de 2014 se hubiera dejado como estaba. Hicimos pasadas con la mitad y con el doble
+        de margen para ver cuánto pesan esos límites. La tabla dice también en cuántos repartos tocó
+        uno cada servicio.
       </p>
       <p style={P}>
         <strong>Qué se le escribe.</strong> Estas son las instrucciones, palabra por palabra, en la
@@ -90,15 +93,16 @@ export default function CiudadIa() {
       </p>
       <p style={P}>
         <strong>Qué ciudad se enseña.</strong> Una pasada entera, no una media: la que queda más
-        cerca del medio de las 24. Al lado van siempre la que menos y la que más. La diferencia con
-        el Ayuntamiento se da en euros y nunca como una dirección, porque muchos importes reales
-        responden a cosas que las cuentas no explican. Sus cifras se pueden descargar, con todas las
-        pasadas, y <code>npm run check:ciudad-ia</code> las vuelve a calcular desde ese fichero.
+        cerca del medio de las 24, entre las que no tuvieron ningún fallo si las hay. Al lado van
+        siempre la que menos y la que más. La diferencia con el Ayuntamiento se da en euros y nunca
+        como una dirección, porque muchos importes reales responden a cosas que las cuentas no
+        explican. Fuera del periodo electoral sus cifras se pueden descargar, con todas las pasadas,
+        y <code>npm run check:ciudad-ia</code> las vuelve a calcular desde ese fichero.
       </p>
       <p style={P}>
-        <strong>Los municipios parecidos</strong> son los de 15.000 a 40.000 habitantes de las
-        provincias de Alicante, Castellón y Valencia. No los nombramos, y su cifra es sólo una
-        referencia: el modelo no la ve.
+        <strong>Los municipios de población parecida</strong> son los de 15.000 a 40.000 habitantes
+        de las provincias de Alicante, Castellón y Valencia. No los nombramos, y su cifra es sólo
+        una referencia: el modelo no la ve.
       </p>
       <p style={P}>
         <strong>Las frases.</strong> El modelo escribe una por servicio y año. Un programa aparta
@@ -107,10 +111,10 @@ export default function CiudadIa() {
         hizo.
       </p>
       <p style={P}>
-        <strong>El periodo coincide con un mismo gobierno municipal</strong>, que entró en junio de
-        2015, y parte del reparto que dejó el anterior. Por eso, en periodo electoral la ciudad con
-        IA se retira entera, con sus ficheros, en el despliegue que activa la suspensión. Este
-        apartado se queda.
+        <strong>El periodo coincide con una misma alcaldía</strong>, que empezó el 13 de junio de
+        2015 (de 2015 sólo le corresponde una parte). Se parte del reparto que dejó la corporación
+        anterior. Por eso, en periodo electoral la ciudad con IA se retira entera, con sus ficheros,
+        en el despliegue que activa la suspensión. Este apartado se queda.
       </p>
     </div>
   )

@@ -10,20 +10,21 @@
  *
  * La lanza una persona. En veda electoral no escribe nada.
  */
-import { existsSync, writeFileSync } from 'node:fs'
+import { writeFileSync } from 'node:fs'
 import type { OfficialsDoc } from '../src/scraper/corporation-seats'
 import type { EjecucionProgramasPublicada } from '../src/scraper/ejecucion-programas'
 import { ejerciciosDe } from '../src/scraper/reparto'
-import { ponFrases, resume, type Firma, type PasadasPublicas } from '../src/scraper/reparto-publica'
+import { resume, type PasadasPublicas } from '../src/scraper/reparto-publica'
 import { join } from 'node:path'
 import {
   compara,
+  conFrases,
   DESCARGA,
-  FIRMA,
   guardadas,
   HOJA,
   hojaDeLaCentral,
   hojaEscrita,
+  leeFirma,
   leeJson,
   paresPublicos,
   RESUMEN,
@@ -59,9 +60,9 @@ let c = resume(descarga, {
   fichas: g.fichas,
   generadoEl: new Date().toISOString(),
 })
-const firma = existsSync(FIRMA) ? leeJson<Firma>(FIRMA) : null
+const firma = leeFirma()
 const hojas = hojaDeLaCentral(c, g, doc)
-for (const h of hojas) c = ponFrases(c, h, firma)
+c = conFrases(c, hojas, firma)
 const mal = compara(JSON.parse(JSON.stringify(c)), descarga, doc)
 if (mal.length)
   throw new Error(`[build:ciudad-ia] no se puede rehacer: ${mal.slice(0, 5).join('\n')}`)

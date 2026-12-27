@@ -15,6 +15,7 @@ import {
   hojaDe,
   huellaDeDescarga,
   pasadaPublica,
+  ponFrases,
   porComprobar,
   publicable,
   repasaPublica,
@@ -126,6 +127,12 @@ export function frasesDe(lineas: Linea[], doc: OfficialsDoc | null): Frase[] {
 export const hojaDeLaCentral = (c: CiudadIA, g: Guardadas, doc: OfficialsDoc): Hoja[] =>
   c.modelos.map((m) => hojaDe(m.central, frasesDe(g.lineas.get(m.central)!, doc)))
 
+/** El resumen con las frases que permite la firma. Sin firma, o con la de otra hoja, ninguna. */
+export const conFrases = (c: CiudadIA, hojas: Hoja[], firma: Firma | null): CiudadIA =>
+  hojas.reduce((x, h) => ponFrases(x, h, firma), sinFrases(c))
+
+export const leeFirma = (): Firma | null => (existsSync(FIRMA) ? leeJson<Firma>(FIRMA) : null)
+
 export function hojaEscrita(h: Hoja): string {
   const n = h.frases.filter(publicable).length
   const linea = (f: Frase) => {
@@ -185,7 +192,7 @@ export function firmaDe(
 }
 
 /** En qué se distinguen dos valores, por su camino. Sólo los primeros. */
-function distintos(a: unknown, b: unknown, camino = ''): string[] {
+export function distintos(a: unknown, b: unknown, camino = ''): string[] {
   if (a && b && typeof a === 'object' && typeof b === 'object') {
     const claves = new Set([...Object.keys(a), ...Object.keys(b)])
     return [...claves].flatMap((k) =>
@@ -236,7 +243,10 @@ export function compara(c: CiudadIA, d: PasadasPublicas, doc: OfficialsDoc): str
       for (const [s, x] of Object.entries(e.servicios))
         if (
           x.frase &&
-          reparosDeFrase(x.frase, { cifras: [], doc }).some((r) => r !== 'ley' && r !== 'hecho')
+          // «cifra» la miró la hoja, con las que se le dieron al modelo ese año.
+          reparosDeFrase(x.frase, { cifras: [], doc }).some(
+            (r) => !['ley', 'hecho', 'cifra'].includes(r),
+          )
         )
           mal.push(`${m.modelo}: la frase ${e.anio}:${s} no se puede publicar`)
   }

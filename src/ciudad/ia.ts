@@ -4,11 +4,14 @@
  */
 import { ejerciciosDe } from '../scraper/reparto'
 import type { EjecucionProgramasPublicada } from '../scraper/ejecucion-programas'
-import type { ModeloIA } from '../scraper/reparto-publica'
+import type { CiudadIA, ModeloIA } from '../scraper/reparto-publica'
 import { SERVICIOS, type ServicioId } from '../scraper/servicios-municipales'
 
-/** `periodo`: con 2015–2020 no sale lo mismo. `fallos`: sin las pasadas con fallos, tampoco. */
-export type Reserva = 'periodo' | 'fallos'
+/**
+ * `periodo`: con 2015–2020 no sale lo mismo. `fallos`: sin las pasadas con fallos, tampoco.
+ * `sinLimpias`: todas tuvieron alguno, y eso no se ha podido mirar.
+ */
+export type Reserva = 'periodo' | 'fallos' | 'sinLimpias'
 interface ConReservas {
   id: ServicioId
   reservas: Reserva[]
@@ -31,7 +34,11 @@ export function titular(m: ModeloIA): Titular {
         id,
         reservas: [
           ...(hasta2020.direccion === d ? [] : ['periodo' as const]),
-          ...(Math.sign(limpias.mediana ?? 0) === Math.sign(mediana) ? [] : ['fallos' as const]),
+          ...(limpias.mediana === null
+            ? ['sinLimpias' as const]
+            : Math.sign(limpias.mediana) === Math.sign(mediana)
+              ? []
+              : ['fallos' as const]),
         ],
       }))
   return {
@@ -45,20 +52,28 @@ export function titular(m: ModeloIA): Titular {
 
 /** Un punto es 1 € de cada 100 de los que se reparten. */
 export function puntos(parte: number): string {
-  const n = Math.round(parte * 1000) / 10
-  const cifra = Math.abs(n).toLocaleString('es-ES', {
+  const n = Math.round(parte * 1000)
+  return `${n > 0 ? '+' : n < 0 ? '−' : ''}${deCada100(Math.abs(parte))}`
+}
+/** Lo mismo sin signo. */
+export const deCada100 = (parte: number): string =>
+  (Math.round(parte * 1000) / 10).toLocaleString('es-ES', {
     minimumFractionDigits: 1,
     maximumFractionDigits: 1,
   })
-  return `${n > 0 ? '+' : n < 0 ? '−' : ''}${cifra}`
-}
 
 /** Lo que gastó cada servicio en compras, contratos y ayudas según las cuentas de hoy. */
 export const decidiblesDe = (cuentas: EjecucionProgramasPublicada) =>
   new Map(ejerciciosDe(cuentas).map((e) => [e.anio, e.reparto]))
 
 /** Los años en que las cuentas de hoy ya no son las que se repartieron. */
-export const movidas = (m: ModeloIA, hoy: ReturnType<typeof decidiblesDe>): number[] =>
-  m.ejercicios
+export const movidas = (
+  c: CiudadIA,
+  m: ModeloIA,
+  hoy: ReturnType<typeof decidiblesDe>,
+): number[] => [
+  ...(SERVICIOS.some(({ id }) => c.partida[id] !== hoy.get(2014)?.[id]) ? [2014] : []),
+  ...m.ejercicios
     .filter((e) => SERVICIOS.some(({ id }) => e.servicios[id]?.real !== hoy.get(e.anio)?.[id]))
-    .map((e) => e.anio)
+    .map((e) => e.anio),
+]

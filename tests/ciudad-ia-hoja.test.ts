@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { firmaDe, frasesDe, hojaEscrita } from '../scripts/lib/ciudad-ia'
-import { hojaDe, type Frase } from '../src/scraper/reparto-publica'
+import { conFrases, firmaDe, frasesDe, hojaEscrita } from '../scripts/lib/ciudad-ia'
+import { hojaDe, type CiudadIA, type Frase } from '../src/scraper/reparto-publica'
 import type { Linea } from '../src/scraper/reparto-registro'
 
 const doc = JSON.parse(readFileSync('public/data/officials.json', 'utf8'))
@@ -44,6 +44,30 @@ describe('la hoja que lee quien firma', () => {
     const [f] = frasesDe(lineas, doc)
     expect(f.reparos).toContain('cargo')
     expect(f.reparos).toContain('ley')
+  })
+})
+
+describe('las frases que salen', () => {
+  const vacia = {
+    modelos: [
+      {
+        central: HOJA.pasada,
+        frases: null,
+        ejercicios: F.map((f) => ({ anio: f.anio, servicios: { [f.servicio]: { real: 1 } } })),
+      },
+    ],
+  } as unknown as CiudadIA
+  const salen = (c: CiudadIA) =>
+    c.modelos[0].ejercicios.flatMap((e) => Object.values(e.servicios).map((x) => x.frase))
+  it('sólo las de la firma: una puesta a mano desaparece al rehacerlas', () => {
+    const tocada = structuredClone(vacia)
+    tocada.modelos[0].ejercicios[0].servicios.sociales!.frase = 'Colada.'
+    expect(salen(conFrases(tocada, [HOJA], null))).toEqual([undefined, undefined, undefined])
+    expect(salen(conFrases(tocada, [HOJA], firma({ comprobadas: '2021:salud' })))).toEqual([
+      F[0].texto,
+      F[1].texto,
+      undefined,
+    ])
   })
 })
 

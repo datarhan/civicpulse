@@ -8,7 +8,7 @@ import { resolve } from 'node:path'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
-import { puntos, titular } from '../../src/ciudad/ia'
+import { deCada100, puntos, titular } from '../../src/ciudad/ia'
 import Ciudad from '../../src/pages/Ciudad'
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { euros } from '../../src/lib/formatters'
@@ -95,7 +95,10 @@ describe('el titular', () => {
   it('la que no se repite en 2015–2020 o sin las pasadas con fallos lo dice', () => {
     const otra = { ...mas, hasta2020: { direccion: 'sin-direccion' } }
     expect(con({ salud: otra }).mas[0].reservas).toEqual(['periodo'])
-    for (const mediana of [null, -0.01, 0])
+    expect(con({ salud: { ...mas, limpias: { mediana: null } } }).mas[0].reservas).toEqual([
+      'sinLimpias',
+    ])
+    for (const mediana of [-0.01, 0])
       expect(con({ salud: { ...mas, limpias: { mediana } } }).mas[0].reservas).toEqual(['fallos'])
   })
   it('cuenta aparte las que no se prueban, y si todas salen iguales lo dice', () => {
@@ -111,6 +114,7 @@ describe('el titular', () => {
       }
   })
   it('los puntos llevan su signo', () => {
+    expect([0.0004, 0.09].map(deCada100)).toEqual(['0,0', '9,0'])
     expect([0.0244, -0.05, 0, 0.0001].map(puntos)).toEqual(['+2,4', '−5,0', '0,0', '0,0'])
   })
 })
@@ -194,6 +198,13 @@ describe('lo que se lee', () => {
     for (const e of document.querySelectorAll('[data-hecho]')) expect(e.textContent).toMatch(que)
     expect(document.querySelectorAll('[data-hecho]')).toHaveLength(2)
   })
+  it('la columna de no tocar nada dice que es el reparto de 2014, no el año anterior', async () => {
+    pinta()
+    await seccion()
+    const cabeza = [...document.querySelectorAll('[data-tabla="anio"] thead th')]
+    expect(cabeza[4].textContent).toMatch(/reparto de 2014/)
+    expect(document.querySelector('#reparto-ia').textContent).toMatch(/2025 son un avance/)
+  })
   it('un año sin respuesta válida lo dice', async () => {
     const otra = structuredClone(c)
     otra.modelos[0].ejercicios.find((e) => e.anio === 2019).valida = false
@@ -230,6 +241,10 @@ describe('lo que se lee', () => {
     pinta({ ia: () => otra })
     await seccion()
     expect(document.querySelector('[data-movidas]').textContent).toMatch(/2017/)
+    cleanup()
+    pinta({ ia: () => ({ ...c, partida: { ...c.partida, cultura: 1 } }) })
+    await seccion()
+    expect(document.querySelector('[data-movidas]').textContent).toMatch(/: 2014\./)
     cleanup()
     pinta()
     await seccion()

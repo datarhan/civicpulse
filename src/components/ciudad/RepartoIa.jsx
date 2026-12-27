@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { movidas, puntos, titular } from '../../ciudad/ia'
+import { deCada100, movidas, puntos, titular } from '../../ciudad/ia'
 import { useLocale, useT } from '../../i18n'
 import { entero, euros, fmtDateLong, porcentajeLegible, rellena } from '../../lib/formatters'
 import { LICENCIAS } from '../../lib/licencias'
@@ -17,17 +17,18 @@ const LIMITES = [
   'peticion',
   'colegios',
   'anotacion',
+  'arrastre',
   'gobierno',
 ]
 
 /** Debajo de la escena: qué sale de las 24 pasadas, el año elegido y cómo se hizo. */
-export default function RepartoIa({ ia, m, anio, servicios, hoy }) {
+export default function RepartoIa({ ia, m, anio, servicios, hoy, avances }) {
   const t = useT()
   const { locale } = useLocale()
   const nombre = Object.fromEntries(servicios.map((s) => [s.id, s.nombre]))
   const e = m.ejercicios.find((x) => x.anio === anio)
-  const cambiadas = movidas(m, hoy)
-  const x = (clave, vars) => rellena(t(`ciudad.ia.${clave}`), vars)
+  const cambiadas = movidas(ia, m, hoy)
+  const pares = ia.pares.find((p) => p.anio === anio)
   const algunoFallo = m.ejercicios.some((y) => !y.valida)
 
   return (
@@ -38,21 +39,32 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy }) {
         <strong>{t('ciudad.ia.fija')}</strong>
       </p>
       {cambiadas.length > 0 && (
-        <p data-movidas="">{x('movidas', { anios: cambiadas.join(', ') })}</p>
+        <p data-movidas="">{rellena(t('ciudad.ia.movidas'), { anios: cambiadas.join(', ') })}</p>
       )}
 
-      <h3>{x('anio.titulo', { anio })}</h3>
+      <h3>{rellena(t('ciudad.ia.anio.titulo'), { anio })}</h3>
       <Hecho anio={anio} />
       {e && (
         <>
-          {!e.valida && <p>{x('sinValida', { anio })}</p>}
-          <p>{x('anio.nota', { parte: porcentajeLegible(ia.parte[anio], 1), anio })}</p>
-          <TablaAnio e={e} pares={ia.pares.find((p) => p.anio === anio)} servicios={servicios} />
+          {!e.valida && <p>{rellena(t('ciudad.ia.sinValida'), { anio })}</p>}
+          <p>
+            {rellena(t('ciudad.ia.anio.nota'), {
+              parte: porcentajeLegible(ia.parte[anio], 1),
+              anio,
+            })}
+          </p>
+          {pares && <p>{rellena(t('ciudad.ia.anio.pares'), { anio, n: pares.pares })}</p>}
+          <TablaAnio e={e} pares={pares} servicios={servicios} />
         </>
       )}
 
       <h3>{t('ciudad.ia.direcciones.titulo')}</h3>
-      <p>{x('direcciones.nota', { pasadas: m.pasadas, azar: entero(ia.azar.trayectorias) })}</p>
+      <p>
+        {rellena(t('ciudad.ia.direcciones.nota'), {
+          pasadas: m.pasadas,
+          azar: entero(ia.azar.trayectorias),
+        })}
+      </p>
       <TablaDirecciones m={m} servicios={servicios} />
 
       <h3>{t('ciudad.ia.pruebas.titulo')}</h3>
@@ -61,26 +73,30 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy }) {
 
       <h3>{t('ciudad.ia.como.titulo')}</h3>
       <p>
-        {x('como.pasadas', {
+        {rellena(t('ciudad.ia.como.pasadas'), {
           pasadas: m.pasadas,
           decisiones: entero(m.decisiones),
           primera: entero(m.aLaPrimera),
         })}{' '}
-        {m.sinPropuesta ? x('como.fallos', { n: m.sinPropuesta }) : t('ciudad.ia.como.sinFallos')}
+        {m.sinPropuesta
+          ? rellena(t('ciudad.ia.como.fallos'), { n: m.sinPropuesta })
+          : t('ciudad.ia.como.sinFallos')}
       </p>
       <p>
-        {x('como.central', { pasadas: m.pasadas })}{' '}
-        {t(algunoFallo ? 'ciudad.ia.como.centralFallo' : 'ciudad.ia.como.centralLimpia')}
+        {rellena(t('ciudad.ia.como.central'), { pasadas: m.pasadas })}{' '}
+        {rellena(t(algunoFallo ? 'ciudad.ia.como.centralFallo' : 'ciudad.ia.como.centralLimpia'), {
+          n: m.elegibles,
+        })}
       </p>
       <p>
-        {x('como.distancia', {
-          pasadas: puntos(m.dispersion.pasadas).slice(1),
-          azar: puntos(m.dispersion.azar).slice(1),
+        {rellena(t('ciudad.ia.como.distancia'), {
+          pasadas: deCada100(m.dispersion.pasadas),
+          azar: deCada100(m.dispersion.azar),
         })}
       </p>
       <p>
         {m.frases
-          ? x('como.frases', {
+          ? rellena(t('ciudad.ia.como.frases'), {
               firma: m.frases.firma,
               dia: fmtDateLong(m.frases.firmadoEl),
               publicadas: m.frases.publicadas,
@@ -89,7 +105,7 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy }) {
           : t('ciudad.ia.como.sinFrases')}
       </p>
       <p>
-        {x('como.ficha', {
+        {rellena(t('ciudad.ia.como.ficha'), {
           modelo: m.modelo,
           programa: m.programa,
           desde: fmtDateLong(m.desde),
@@ -103,6 +119,9 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy }) {
         {LIMITES.map((k) => (
           <li key={k}>{t(`ciudad.ia.limites.${k}`)}</li>
         ))}
+        {avances.length > 0 && (
+          <li>{rellena(t('ciudad.ia.limites.avance'), { anios: avances.join(', ') })}</li>
+        )}
       </ul>
       <p>
         {t('ciudad.ia.descarga')}{' '}
@@ -133,13 +152,13 @@ function Titular({ m, nombre, locale }) {
           : nombre[id],
       ),
     )
-  const frases = ['mas', 'menos']
-    .filter((k) => s[k].length)
-    .map((k) => rellena(t(`ciudad.ia.titular.${k}`), { lista: lista(s[k]) }))
-  const probados = s.mas.length + s.menos.length + s.sinDireccion
+  const frases = []
+  if (s.mas.length) frases.push(rellena(t('ciudad.ia.titular.mas'), { lista: lista(s.mas) }))
+  if (s.menos.length) frases.push(rellena(t('ciudad.ia.titular.menos'), { lista: lista(s.menos) }))
+  const conDireccion = s.mas.length + s.menos.length > 0
   frases.push(
-    rellena(t(`ciudad.ia.titular.${frases.length ? 'resto' : 'ninguna'}`), {
-      n: frases.length ? s.sinDireccion : probados,
+    rellena(t(conDireccion ? 'ciudad.ia.titular.resto' : 'ciudad.ia.titular.ninguna'), {
+      n: s.sinDireccion,
     }),
   )
   if (s.sinProbar) frases.push(rellena(t('ciudad.ia.titular.sinProbar'), { n: s.sinProbar }))
@@ -258,6 +277,11 @@ function TablaDirecciones({ m, servicios }) {
 
 function TablaPruebas({ m, servicios }) {
   const t = useT()
+  const rotulo = {
+    'con-nombre': (n) => rellena(t('ciudad.ia.pruebas.con-nombre'), { n }),
+    'medio-paso': (n) => rellena(t('ciudad.ia.pruebas.medio-paso'), { n }),
+    'doble-paso': (n) => rellena(t('ciudad.ia.pruebas.doble-paso'), { n }),
+  }
   const celda = (d) => `${puntos(d.mediana)} (${banda(d)})`
   return (
     <Tabla
@@ -265,7 +289,7 @@ function TablaPruebas({ m, servicios }) {
       servicios={servicios}
       columnas={[
         rellena(t('ciudad.ia.pruebas.principal'), { n: m.pasadas }),
-        ...m.pruebas.map((p) => rellena(t(`ciudad.ia.pruebas.${p.tanda}`), { n: p.pasadas })),
+        ...m.pruebas.map((p) => rotulo[p.tanda](p.pasadas)),
       ]}
       celdas={(id) => [celda(m.veredictos[id]), ...m.pruebas.map((p) => celda(p.desvios[id]))]}
     />

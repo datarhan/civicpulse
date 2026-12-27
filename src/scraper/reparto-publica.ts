@@ -140,6 +140,8 @@ export interface CiudadIA {
   azar: { trayectorias: number; semilla: number }
   /** Qué parte de lo que gastó el Ayuntamiento ese año es lo que se reparte. */
   parte: Record<string, number>
+  /** El reparto de 2014, de donde salen los dos. */
+  partida: Reparto
   pares: ParesDelEjercicio[]
   modelos: ModeloIA[]
 }
@@ -305,6 +307,7 @@ export function resume(
     limites: LIMITES,
     azar: AZAR,
     parte: Object.fromEntries(ejs.map((e) => [e.anio, e.bolsa / d.gasto[e.anio]])),
+    partida: ejs[0].reparto,
     pares: extra.pares,
     modelos: extra.fichas.map((ficha): ModeloIA => {
       const suyas = d.pasadas.filter((p) => p.modelo === ficha.modelo)

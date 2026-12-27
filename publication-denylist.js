@@ -423,7 +423,7 @@ export function vitePublicationGuard() {
       deVite = {
         root: config.root,
         outDir: config.build.outDir,
-        ciudadIa: config.env.VITE_ENABLE_CIUDAD_IA,
+        ciudadIa: config.env?.VITE_ENABLE_CIUDAD_IA,
       }
     },
     closeBundle: {

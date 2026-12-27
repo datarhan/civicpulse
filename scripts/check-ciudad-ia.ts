@@ -16,6 +16,10 @@ import type { CiudadIA, PasadasPublicas } from '../src/scraper/reparto-publica'
 import { huellaDeCuentas } from '../src/scraper/reparto-registro'
 import {
   compara,
+  conFrases,
+  distintos,
+  hojaDeLaCentral,
+  leeFirma,
   DESCARGA,
   guardadas,
   hayGuardadas,
@@ -27,7 +31,8 @@ import { RAIZ } from './lib/pasadas'
 
 const c = leeJson<CiudadIA>(RESUMEN)
 const d = leeJson<PasadasPublicas>(DESCARGA)
-const mal = compara(c, d, leeJson<OfficialsDoc>(join(RAIZ, 'public/data/officials.json')))
+const doc = leeJson<OfficialsDoc>(join(RAIZ, 'public/data/officials.json'))
+const mal = compara(c, d, doc)
 const aparte: string[] = []
 if (hayGuardadas()) {
   const g = guardadas(d.cuentas)
@@ -42,18 +47,22 @@ if (hayGuardadas()) {
     )
   )
     mal.push('el modelo, el programa o las fechas no son los guardados')
+  // Una frase añadida a mano puede llevar bien su huella: sólo la hoja y la firma la delatan.
+  const firmadas = conFrases(c, hojaDeLaCentral(c, g, doc), leeFirma())
+  mal.push(...distintos(c, JSON.parse(JSON.stringify(firmadas))).map((x) => `frases: ${x}`))
 } else
   aparte.push(
     'la cuota de los municipios parecidos',
     'el programa y las fechas',
     'que el modelo contestara eso',
+    'las frases y su firma',
   )
 
 mal.slice(0, 20).forEach((x) => console.error(`✗ ${x}`))
 if (mal.length > 20) console.error(`✗ y ${mal.length - 20} más`)
 const decisiones = d.pasadas.reduce((s, p) => s + p.ejercicios.length, 0)
 console.log(
-  `[check:ciudad-ia] ${mal.length ? 'contradice' : 'coincide'} · ${d.pasadas.length} pasadas y ${decisiones} decisiones rehechas`,
+  `[check:ciudad-ia] ${mal.length ? 'contradice' : decisiones ? 'coincide' : 'no hay nada que comparar'} · ${d.pasadas.length} pasadas y ${decisiones} decisiones rehechas`,
 )
 if (aparte.length) console.log(`  sin comparar desde aquí: ${aparte.join('; ')}`)
 const hoy = ejerciciosDe(

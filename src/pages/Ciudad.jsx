@@ -239,7 +239,7 @@ function Cuentas({ cuentas, ciudad }) {
               provisional={vista.provisional}
               servicios={vista.servicios}
               ejercicio={m.ejercicios.find((e) => e.anio === anio)}
-              partida={anio === 2014 ? hoy.get(anio) : null}
+              partida={anio === 2014 ? ia.partida : null}
               servicio={servicio}
               alElegir={(s) => {
                 setServicio(s)
@@ -348,7 +348,16 @@ function Cuentas({ cuentas, ciudad }) {
         <Creditos ciudad={ciudad} />
       </section>
 
-      {m && <RepartoIa ia={ia} m={m} anio={anio} servicios={vista.servicios} hoy={hoy} />}
+      {m && (
+        <RepartoIa
+          ia={ia}
+          m={m}
+          anio={anio}
+          servicios={vista.servicios}
+          hoy={hoy}
+          avances={vistas.filter((v) => v.provisional).map((v) => v.anio)}
+        />
+      )}
 
       {vista.prestamos > 0 && (
         <p data-prestamos="" className="cp-ciudad-nota">

@@ -51,7 +51,7 @@ const firma = firmaDe(hojas[0], {
   firma: de('--firma'),
   fuera: de('--fuera'),
   comprobadas: de('--comprobadas'),
-  dia: new Date().toISOString().slice(0, 10),
+  dia: new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Madrid' }),
 })
 writeFileSync(FIRMA, `${JSON.stringify(firma, null, 2)}\n`)
 console.log(`[ciudad:firma] firmada por ${firma.firma}. Falta publicarla: npm run build:ciudad-ia`)

@@ -637,7 +637,7 @@ export const CATALOGUE = {
     'ciudad.ia.panel.que':
       'Sólo compras, contratos y ayudas: {parte} de cada 100 € que gastó el Ayuntamiento en {anio}. Los sueldos y las inversiones no se reparten aquí.',
     'ciudad.ia.panel.barra':
-      'La cifra y la barra son lo que reparte el modelo. Al lado, la diferencia con el Ayuntamiento, que es la marca blanca.',
+      'La cifra y la barra son lo que reparte el modelo; la marca blanca, lo que gastó el Ayuntamiento. Al lado de la cifra, lo que el modelo da de más (+) o de menos (−).',
     'ciudad.ia.panel.barra2014':
       'La cifra es lo que gastó el Ayuntamiento, y de ahí parten los dos repartos.',
     'ciudad.ia.verTabla': 'Ver los dos repartos en tabla',
@@ -659,24 +659,24 @@ export const CATALOGUE = {
     'ciudad.ia.col.servicio': 'Servicio',
     'ciudad.ia.col.ayuntamiento': 'Ayuntamiento, sólo compras, contratos y ayudas',
     'ciudad.ia.col.modelo': 'Modelo',
-    'ciudad.ia.col.diferencia': 'Diferencia',
-    'ciudad.ia.col.inercia': 'Si el modelo no cambiara nada ese año',
+    'ciudad.ia.col.diferencia': 'Modelo menos Ayuntamiento',
+    'ciudad.ia.col.inercia': 'Si se hubiera dejado el reparto de 2014 como estaba',
     'ciudad.ia.col.bajo': 'La pasada que menos le da',
     'ciudad.ia.col.alto': 'La pasada que más le da',
     'ciudad.ia.col.parteReal': 'Parte en el Ayuntamiento',
     'ciudad.ia.col.parteModelo': 'Parte en el modelo',
-    'ciudad.ia.col.pares': 'Parte en municipios parecidos',
+    'ciudad.ia.col.pares': 'Parte en municipios de población parecida',
     'ciudad.ia.col.sale': 'Qué sale, 2015–2025',
     'ciudad.ia.col.mediana': 'Pasada del medio, en puntos',
     'ciudad.ia.col.extremos': 'La que menos / la que más',
     'ciudad.ia.col.signo': 'Pasadas a ese lado',
-    'ciudad.ia.col.azar': 'Lo que da el azar',
+    'ciudad.ia.col.azar': 'Donde caen 95 de cada 100 repartos al azar',
     'ciudad.ia.col.alcance': 'Hasta dónde se puede llegar',
     'ciudad.ia.col.topes': 'Repartos en que tocó un límite',
     'ciudad.ia.col.limpias': 'Sólo pasadas sin fallos',
     'ciudad.ia.col.sale2020': 'Qué sale, 2015–2020',
     'ciudad.ia.col.mediana2020': 'Pasada del medio, 2015–2020',
-    'ciudad.ia.col.azar2020': 'Lo que da el azar, 2015–2020',
+    'ciudad.ia.col.azar2020': 'Donde caen 95 de cada 100 repartos al azar, 2015–2020',
     'ciudad.ia.col.alcance2020': 'Hasta dónde se puede llegar, 2015–2020',
     'ciudad.ia.motivo': 'Motivo que eligió el modelo: {motivo}.',
     'ciudad.ia.motivo.sin-cambios': 'se queda en su punto de partida',
@@ -690,10 +690,10 @@ export const CATALOGUE = {
     'ciudad.ia.motivo.hecho-del-ejercicio': 'responde al hecho que se le cuenta de ese año',
     'ciudad.ia.motivo.limite': 'querría moverlo más, pero toca su límite',
     'ciudad.ia.motivo.otro': 'ninguno de los de la lista',
-    'ciudad.ia.tope.paso-abajo': 'Llegó a lo mínimo que nuestras reglas dejan bajar en un año.',
-    'ciudad.ia.tope.paso-arriba': 'Llegó a lo máximo que nuestras reglas dejan subir en un año.',
+    'ciudad.ia.tope.paso-abajo': 'Bajó todo lo que nuestras reglas dejan bajar en un año.',
+    'ciudad.ia.tope.paso-arriba': 'Subió todo lo que nuestras reglas dejan subir en un año.',
     'ciudad.ia.tope.suelo':
-      'Llegó al suelo que nuestras reglas ponen a los servicios con partes obligatorias.',
+      'Llegó al mínimo que nuestras reglas guardan a los servicios con partes obligatorias.',
     'ciudad.ia.frase': 'Lo que escribió el modelo:',
     'ciudad.ia.titulo': 'Qué hizo el modelo con el mismo dinero',
     'ciudad.ia.titular.iguales':
@@ -708,15 +708,15 @@ export const CATALOGUE = {
     'ciudad.ia.reserva.periodo': 'no se mantiene si sólo se miran 2015–2020',
     'ciudad.ia.reserva.fallos': 'no se mantiene sin las pasadas con fallos',
     'ciudad.ia.movidas':
-      'El Ministerio ha corregido las cuentas de estos años después del reparto: {anios}. Aquí se enseñan las que se repartieron.',
+      'Las cuentas publicadas de estos años han cambiado después del reparto: {anios}. Aquí se enseñan las que se repartieron.',
     'ciudad.ia.anio.titulo': 'Los dos repartos de {anio}',
     'ciudad.ia.anio.region': 'Tabla de los dos repartos de un año',
     'ciudad.ia.anio.nota':
-      'Es {parte} de cada 100 € que gastó el Ayuntamiento en {anio}: por eso el importe de cada servicio es menor que en la ciudad real. Las columnas de la pasada que menos y la que más no suman el total, porque cada servicio sale de una pasada distinta. Los municipios parecidos son los de 15.000 a 40.000 habitantes de la provincia de Alicante, Castellón o Valencia. Es la parte del que queda en medio, así que tampoco suma 100.',
+      'Es {parte} de cada 100 € que gastó el Ayuntamiento en {anio}: por eso el importe de cada servicio es menor que en la ciudad real. Las columnas de la pasada que menos y la que más no suman el total, porque cada servicio sale de una pasada distinta.',
     'ciudad.ia.direcciones.titulo': 'Qué se repite y qué no',
     'ciudad.ia.direcciones.region': 'Tabla de direcciones por servicio',
     'ciudad.ia.direcciones.nota':
-      'Le pedimos el mismo reparto {pasadas} veces. Cada vez es una pasada. Aquí no se compara con el Ayuntamiento, sino con dejar el reparto de 2014 como estaba. Un punto es 1 € de cada 100 de los que se reparten, de media en todos los años. Sólo hablamos de una dirección si al menos ocho de cada diez pasadas van al mismo lado, si pasa con las tres maneras de preguntar y si la pasada del medio queda fuera de lo que dan {azar} repartos hechos al azar con los mismos límites. Es exigente: «sin dirección» quiere decir muchas veces que se mueve poco, no que no se mueva.',
+      'Le pedimos el mismo reparto {pasadas} veces. Cada vez es una pasada. Aquí no se compara con el Ayuntamiento, sino con dejar el reparto de 2014 como estaba. Un punto es 1 € de cada 100 de los que se reparten, de media en todos los años. Sólo hablamos de una dirección si al menos ocho de cada diez pasadas van al mismo lado, si en cada una de las tres maneras de preguntar lo hace la mayoría y si la pasada del medio queda fuera de donde caen 95 de cada 100 de los {azar} repartos hechos al azar con los mismos límites. Es exigente: «sin dirección» quiere decir muchas veces que se mueve poco, no que no se mueva.',
     'ciudad.ia.causa.mas': 'más que dejando el reparto de 2014',
     'ciudad.ia.causa.menos': 'menos que dejando el reparto de 2014',
     'ciudad.ia.causa.iguales': 'no se prueba: las pasadas salen casi iguales',
@@ -741,10 +741,12 @@ export const CATALOGUE = {
     'ciudad.ia.como.sinFallos': 'Todos acabaron con una respuesta válida.',
     'ciudad.ia.como.central':
       'La ciudad que se enseña es una pasada entera, no una media: la más cercana al medio de las {pasadas}.',
-    'ciudad.ia.como.centralLimpia': 'Tiene los once repartos válidos.',
-    'ciudad.ia.como.centralFallo': 'Tiene algún año sin respuesta válida, y se dice en ese año.',
+    'ciudad.ia.como.centralLimpia':
+      'Se eligió entre las que no tuvieron ningún fallo, que son {n}.',
+    'ciudad.ia.como.centralFallo':
+      'Ninguna salió sin fallos, así que tiene algún año sin respuesta válida, y se dice en ese año.',
     'ciudad.ia.como.distancia':
-      'Entre dos pasadas cambian de servicio, de media, {pasadas} € de cada 100. Entre dos repartos al azar, {azar} €.',
+      'Entre dos pasadas hechas con la misma manera de preguntar cambian de servicio, de media, {pasadas} € de cada 100. Entre dos repartos al azar, {azar} €.',
     'ciudad.ia.como.frases':
       'El modelo escribió una frase por servicio y año. {firma} las leyó el {dia}: se publican {publicadas} y se quedan fuera {retenidas}.',
     'ciudad.ia.como.sinFrases':
@@ -772,11 +774,18 @@ export const CATALOGUE = {
     'ciudad.ia.limites.peticion':
       'Las tres maneras de preguntar piden un reparto «que sirva a los vecinos». Eso puede favorecer a los servicios de trato directo frente a la administración.',
     'ciudad.ia.limites.colegios':
-      'En nuestras reglas, Educación no tiene suelo, aunque el Ayuntamiento tiene que mantener los edificios de los colegios públicos.',
+      'En nuestras reglas, Educación no tiene ningún mínimo garantizado, aunque el Ayuntamiento tiene que mantener los edificios de los colegios públicos.',
     'ciudad.ia.limites.anotacion':
       'La forma de anotar el gasto cambió en esos años. El modelo parte de cómo se anotaba en 2014, y parte de una diferencia puede venir de ahí.',
     'ciudad.ia.limites.gobierno':
-      'El periodo coincide con un mismo gobierno municipal, que entró en junio de 2015, y parte del reparto que dejó el anterior en 2014. Esto compara dos maneras de repartir, no a quien repartió.',
+      'El periodo coincide con una misma alcaldía, que empezó el 13 de junio de 2015: de 2015 sólo le corresponde una parte. Se parte del reparto que dejó la corporación anterior en 2014. Esto compara dos maneras de repartir, no a quien repartió.',
+    'ciudad.ia.anio.pares':
+      'Los municipios de población parecida son los de 15.000 a 40.000 habitantes de las provincias de Alicante, Castellón y Valencia: en {anio}, {n}. En cada servicio es la parte del municipio que queda en medio, así que tampoco suma 100.',
+    'ciudad.ia.reserva.sinLimpias': 'no hay ninguna pasada sin fallos con que comprobarlo',
+    'ciudad.ia.limites.arrastre':
+      'Lo que se le cuenta al modelo en 2021 arrastra a los años siguientes, porque cada año parte del anterior. Por eso la tabla repite el resultado sólo con 2015–2020.',
+    'ciudad.ia.limites.avance':
+      'Las cuentas de {anios} son un avance: el Ministerio no ha publicado todavía las definitivas.',
     'ciudad.ia.descarga': 'Descarga:',
     'ciudad.ia.descarga.pasadas': 'todas las pasadas, con sus importes y motivos',
     'ciudad.ia.descarga.resumen': 'lo que enseña esta página',
@@ -4932,7 +4941,7 @@ export const CATALOGUE = {
     'ciudad.ia.panel.que':
       'Només compres, contractes i ajudes: {parte} de cada 100 € que va gastar l’Ajuntament en {anio}. Els sous i les inversions no es repartixen ací.',
     'ciudad.ia.panel.barra':
-      'La xifra i la barra són el que repartix el model. Al costat, la diferència amb l’Ajuntament, que és la marca blanca.',
+      'La xifra i la barra són el que repartix el model; la marca blanca, el que va gastar l’Ajuntament. Al costat de la xifra, el que el model dona de més (+) o de menys (−).',
     'ciudad.ia.panel.barra2014':
       'La xifra és el que va gastar l’Ajuntament, i d’ahí partixen els dos repartiments.',
     'ciudad.ia.verTabla': 'Veure els dos repartiments en taula',
@@ -4954,24 +4963,24 @@ export const CATALOGUE = {
     'ciudad.ia.col.servicio': 'Servei',
     'ciudad.ia.col.ayuntamiento': 'Ajuntament, només compres, contractes i ajudes',
     'ciudad.ia.col.modelo': 'Model',
-    'ciudad.ia.col.diferencia': 'Diferència',
-    'ciudad.ia.col.inercia': 'Si el model no canviara res eixe any',
+    'ciudad.ia.col.diferencia': 'Model menys Ajuntament',
+    'ciudad.ia.col.inercia': 'Si s’haguera deixat el repartiment de 2014 com estava',
     'ciudad.ia.col.bajo': 'La passada que menys li dona',
     'ciudad.ia.col.alto': 'La passada que més li dona',
     'ciudad.ia.col.parteReal': 'Part en l’Ajuntament',
     'ciudad.ia.col.parteModelo': 'Part en el model',
-    'ciudad.ia.col.pares': 'Part en municipis semblants',
+    'ciudad.ia.col.pares': 'Part en municipis de població semblant',
     'ciudad.ia.col.sale': 'Què ix, 2015–2025',
     'ciudad.ia.col.mediana': 'Passada del mig, en punts',
     'ciudad.ia.col.extremos': 'La que menys / la que més',
     'ciudad.ia.col.signo': 'Passades a eixe costat',
-    'ciudad.ia.col.azar': 'El que dona l’atzar',
+    'ciudad.ia.col.azar': 'On cauen 95 de cada 100 repartiments a l’atzar',
     'ciudad.ia.col.alcance': 'Fins on es pot arribar',
     'ciudad.ia.col.topes': 'Repartiments en què va tocar un límit',
     'ciudad.ia.col.limpias': 'Només passades sense errades',
     'ciudad.ia.col.sale2020': 'Què ix, 2015–2020',
     'ciudad.ia.col.mediana2020': 'Passada del mig, 2015–2020',
-    'ciudad.ia.col.azar2020': 'El que dona l’atzar, 2015–2020',
+    'ciudad.ia.col.azar2020': 'On cauen 95 de cada 100 repartiments a l’atzar, 2015–2020',
     'ciudad.ia.col.alcance2020': 'Fins on es pot arribar, 2015–2020',
     'ciudad.ia.motivo': 'Motiu que va triar el model: {motivo}.',
     'ciudad.ia.motivo.sin-cambios': 'es queda en el seu punt de partida',
@@ -4985,12 +4994,10 @@ export const CATALOGUE = {
     'ciudad.ia.motivo.hecho-del-ejercicio': 'respon al fet que se li conta d’eixe any',
     'ciudad.ia.motivo.limite': 'voldria moure’l més, però toca el seu límit',
     'ciudad.ia.motivo.otro': 'cap dels de la llista',
-    'ciudad.ia.tope.paso-abajo':
-      'Va arribar al mínim que les nostres regles deixen baixar en un any.',
-    'ciudad.ia.tope.paso-arriba':
-      'Va arribar al màxim que les nostres regles deixen pujar en un any.',
+    'ciudad.ia.tope.paso-abajo': 'Va baixar tot el que les nostres regles deixen baixar en un any.',
+    'ciudad.ia.tope.paso-arriba': 'Va pujar tot el que les nostres regles deixen pujar en un any.',
     'ciudad.ia.tope.suelo':
-      'Va arribar al sòl que les nostres regles posen als serveis amb parts obligatòries.',
+      'Va arribar al mínim que les nostres regles guarden als serveis amb parts obligatòries.',
     'ciudad.ia.frase': 'El que va escriure el model:',
     'ciudad.ia.titulo': 'Què va fer el model amb els mateixos diners',
     'ciudad.ia.titular.iguales':
@@ -5005,15 +5012,15 @@ export const CATALOGUE = {
     'ciudad.ia.reserva.periodo': 'no es manté si només es miren 2015–2020',
     'ciudad.ia.reserva.fallos': 'no es manté sense les passades amb errades',
     'ciudad.ia.movidas':
-      'El Ministeri ha corregit els comptes d’estos anys després del repartiment: {anios}. Ací es mostren els que es van repartir.',
+      'Els comptes publicats d’estos anys han canviat després del repartiment: {anios}. Ací es mostren els que es van repartir.',
     'ciudad.ia.anio.titulo': 'Els dos repartiments de {anio}',
     'ciudad.ia.anio.region': 'Taula dels dos repartiments d’un any',
     'ciudad.ia.anio.nota':
-      'És {parte} de cada 100 € que va gastar l’Ajuntament en {anio}: per això l’import de cada servei és menor que en la ciutat real. Les columnes de la passada que menys i la que més no sumen el total, perquè cada servei ix d’una passada distinta. Els municipis semblants són els de 15.000 a 40.000 habitants de la província d’Alacant, Castelló o València. És la part del que queda enmig, així que tampoc suma 100.',
+      'És {parte} de cada 100 € que va gastar l’Ajuntament en {anio}: per això l’import de cada servei és menor que en la ciutat real. Les columnes de la passada que menys i la que més no sumen el total, perquè cada servei ix d’una passada distinta.',
     'ciudad.ia.direcciones.titulo': 'Què es repetix i què no',
     'ciudad.ia.direcciones.region': 'Taula de direccions per servei',
     'ciudad.ia.direcciones.nota':
-      'Li vam demanar el mateix repartiment {pasadas} vegades. Cada vegada és una passada. Ací no es compara amb l’Ajuntament, sinó amb deixar el repartiment de 2014 com estava. Un punt és 1 € de cada 100 dels que es repartixen, de mitjana en tots els anys. Només parlem d’una direcció si almenys huit de cada deu passades van al mateix costat, si passa amb les tres maneres de preguntar i si la passada del mig queda fora del que donen {azar} repartiments fets a l’atzar amb els mateixos límits. És exigent: «sense direcció» vol dir moltes vegades que es mou poc, no que no es moga.',
+      'Li vam demanar el mateix repartiment {pasadas} vegades. Cada vegada és una passada. Ací no es compara amb l’Ajuntament, sinó amb deixar el repartiment de 2014 com estava. Un punt és 1 € de cada 100 dels que es repartixen, de mitjana en tots els anys. Només parlem d’una direcció si almenys huit de cada deu passades van al mateix costat, si en cada una de les tres maneres de preguntar ho fa la majoria i si la passada del mig queda fora d’on cauen 95 de cada 100 dels {azar} repartiments fets a l’atzar amb els mateixos límits. És exigent: «sense direcció» vol dir moltes vegades que es mou poc, no que no es moga.',
     'ciudad.ia.causa.mas': 'més que deixant el repartiment de 2014',
     'ciudad.ia.causa.menos': 'menys que deixant el repartiment de 2014',
     'ciudad.ia.causa.iguales': 'no es prova: les passades ixen quasi iguals',
@@ -5021,11 +5028,11 @@ export const CATALOGUE = {
     'ciudad.ia.causa.quieta': 'sense direcció: la passada del mig no es mou',
     'ciudad.ia.causa.pocas': 'sense direcció: poques passades van al mateix costat',
     'ciudad.ia.causa.redaccion': 'sense direcció: depén de com es pregunta',
-    'ciudad.ia.causa.azar': 'sense direcció: cap en el que dona l’atzar',
+    'ciudad.ia.causa.azar': 'sense direcció: queda dins del que dona l’atzar',
     'ciudad.ia.pruebas.titulo': 'Què canvia si es pregunta d’una altra manera',
     'ciudad.ia.pruebas.region': 'Taula de les proves',
     'ciudad.ia.pruebas.nota':
-      'La passada del mig, en punts respecte a deixar el repartiment de 2014 com estava, i entre parèntesis la que menys i la que més. Són poques passades: una diferència que cap entre la que menys i la que més de la primera columna no diu res. Amb altres límits, a més, es pot arribar més prop o més lluny.',
+      'La passada del mig, en punts respecte a deixar el repartiment de 2014 com estava, i entre parèntesis la que menys i la que més. Són poques passades: una diferència que queda entre la que menys i la que més de la primera columna no diu res. Amb altres límits, a més, es pot arribar més prop o més lluny.',
     'ciudad.ia.pruebas.principal': 'Les que es mostren ({n} passades)',
     'ciudad.ia.pruebas.con-nombre': 'Amb el nom del municipi i els anys ({n} passades)',
     'ciudad.ia.pruebas.medio-paso': 'Amb la mitat de marge cada any ({n} passades)',
@@ -5038,10 +5045,12 @@ export const CATALOGUE = {
     'ciudad.ia.como.sinFallos': 'Tots van acabar amb una resposta vàlida.',
     'ciudad.ia.como.central':
       'La ciutat que es mostra és una passada sencera, no una mitjana: la més pròxima al mig de les {pasadas}.',
-    'ciudad.ia.como.centralLimpia': 'Té els onze repartiments vàlids.',
-    'ciudad.ia.como.centralFallo': 'Té algun any sense resposta vàlida, i es diu en eixe any.',
+    'ciudad.ia.como.centralLimpia':
+      'Es va triar entre les que no van tindre cap errada, que són {n}.',
+    'ciudad.ia.como.centralFallo':
+      'Cap va eixir sense errades, així que té algun any sense resposta vàlida, i es diu en eixe any.',
     'ciudad.ia.como.distancia':
-      'Entre dos passades canvien de servei, de mitjana, {pasadas} € de cada 100. Entre dos repartiments a l’atzar, {azar} €.',
+      'Entre dos passades fetes amb la mateixa manera de preguntar canvien de servei, de mitjana, {pasadas} € de cada 100. Entre dos repartiments a l’atzar, {azar} €.',
     'ciudad.ia.como.frases':
       'El model va escriure una frase per servei i any. {firma} les va llegir el {dia}: se’n publiquen {publicadas} i se’n queden fora {retenidas}.',
     'ciudad.ia.como.sinFrases':
@@ -5067,13 +5076,20 @@ export const CATALOGUE = {
     'ciudad.ia.limites.reaccion':
       'El total de cada any és el que va gastar l’Ajuntament. En 2020 i en 2024 eixe total ja inclou el que va fer davant de la pandèmia i la inundació.',
     'ciudad.ia.limites.peticion':
-      'Les tres maneres de preguntar demanen un repartiment «que servisca als veïns». Això pot afavorir els serveis de tracte directe davant de l’administració.',
+      'Les tres maneres de preguntar demanen un repartiment «que servisca als veïns». Això pot afavorir els serveis de tracte directe enfront de l’administració.',
     'ciudad.ia.limites.colegios':
-      'En les nostres regles, Educació no té sòl, encara que l’Ajuntament ha de mantindre els edificis dels col·legis públics.',
+      'En les nostres regles, Educació no té cap mínim garantit, encara que l’Ajuntament ha de mantindre els edificis dels col·legis públics.',
     'ciudad.ia.limites.anotacion':
       'La manera d’anotar la despesa va canviar en eixos anys. El model partix de com s’anotava en 2014, i part d’una diferència pot vindre d’ahí.',
     'ciudad.ia.limites.gobierno':
-      'El període coincidix amb un mateix govern municipal, que va entrar al juny de 2015, i partix del repartiment que va deixar l’anterior en 2014. Això compara dos maneres de repartir, no a qui va repartir.',
+      'El període coincidix amb una mateixa alcaldia, que va començar el 13 de juny de 2015: de 2015 només li correspon una part. Es partix del repartiment que va deixar la corporació anterior en 2014. Això compara dos maneres de repartir, no a qui va repartir.',
+    'ciudad.ia.anio.pares':
+      'Els municipis de població semblant són els de 15.000 a 40.000 habitants de les províncies d’Alacant, Castelló i València: en {anio}, {n}. En cada servei és la part del municipi que queda enmig, així que tampoc suma 100.',
+    'ciudad.ia.reserva.sinLimpias': 'no hi ha cap passada sense errades amb què comprovar-ho',
+    'ciudad.ia.limites.arrastre':
+      'El que se li conta al model en 2021 arrossega als anys següents, perquè cada any partix de l’anterior. Per això la taula repetix el resultat només amb 2015–2020.',
+    'ciudad.ia.limites.avance':
+      'Els comptes de {anios} són un avanç: el Ministeri no ha publicat encara els definitius.',
     'ciudad.ia.descarga': 'Descàrrega:',
     'ciudad.ia.descarga.pasadas': 'totes les passades, amb els seus imports i motius',
     'ciudad.ia.descarga.resumen': 'el que mostra esta pàgina',
