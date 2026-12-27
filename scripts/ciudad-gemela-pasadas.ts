@@ -36,7 +36,16 @@ import {
   SONDA,
   type Gobernante,
 } from './lib/gobernantes'
-import { CARPETA, cierra, pasadasDe, RAIZ, TANDAS, type Quien, type Tanda } from './lib/pasadas'
+import {
+  CARPETA,
+  cierra,
+  cuadraConSuPlan,
+  pasadasDe,
+  RAIZ,
+  TANDAS,
+  type Quien,
+  type Tanda,
+} from './lib/pasadas'
 
 function opciones(args: string[]) {
   const v: Record<string, string> = {}
@@ -75,7 +84,7 @@ async function main() {
       const { cuela, texto } = sondea(crudo, RAIZ)
       if (cuela.length) throw new Error(`al modelo le llega algo del proyecto: ${cuela.join(', ')}`)
       ficha.contexto = texto
-      console.log('[pasadas] sonda: no le llega nada del municipio ni del proyecto')
+      console.log('[pasadas] sonda: en lo que dice que recibe no sale el municipio ni el proyecto')
     }
     // Las cuentas repartidas se guardan junto a las pasadas: si el Ministerio corrige un
     // ejercicio, se siguen repasando con las suyas.
@@ -110,6 +119,8 @@ async function main() {
         empezada: new Date().toISOString(),
         ...x.p,
       }
+      const aparte = cuadraConSuPlan(cabecera)
+      if (aparte) throw new Error(`${x.p.id}: ${aparte}`)
       for (const k of ['modelo', 'pesos', 'cuantizacion'])
         if (cabecera.ficha[k] !== ficha[k])
           throw new Error(`${x.p.id}: se empezó con otro modelo (${cabecera.ficha[k]})`)

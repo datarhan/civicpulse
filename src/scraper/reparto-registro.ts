@@ -119,10 +119,11 @@ function* ejercicios(
   let inercia = ejs[0].reparto
   const historial = [{ anio: ejs[0].anio, reparto: propio }]
   const pasos: Paso[] = []
-  for (const e of ejs.slice(1)) {
+  for (const [i, e] of ejs.slice(1).entries()) {
     const t = turno(e, propio, inercia, c.limites)
     const pregunta = consigna({
       turno: t,
+      poblacionAntes: ejs[i].poblacion,
       historial,
       redaccion: c.redaccion,
       variante: c.variante,
@@ -154,6 +155,12 @@ function resuelve(t: Turno, ultimo: Leido | undefined) {
   const { reparto, redondeo, topes } = ultimo.aplicado
   return { valida: true, redondeo, reparto, topes, motivos: ultimo.motivos, frases: ultimo.frases }
 }
+
+/** Las cifras que sí se le dieron, o que puso él, en euros. */
+const cifrasDe = (t: Turno, r: Reparto): number[] =>
+  [...[t.base, t.minimo, t.maximo, r].flatMap((x) => Object.values(x)), t.repartible].flatMap(
+    (n) => [Math.floor(n / EURO), Math.round(n / EURO), Math.ceil(n / EURO)],
+  )
 
 export async function juega(o: {
   ejs: Ejercicio[]
@@ -192,10 +199,7 @@ export async function juega(o: {
       mensaje = deVuelta(usuario, crudo, errores)
     }
     const { frases, ...r } = resuelve(t, leido)
-    const cifras = [
-      ...[t.base, t.minimo, t.maximo, r.reparto].flatMap((x) => Object.values(x)),
-      t.repartible,
-    ].flatMap((n) => [Math.floor(n / EURO), Math.round(n / EURO), Math.ceil(n / EURO)])
+    const cifras = cifrasDe(t, r.reparto)
     const d: Decision = {
       tipo: 'decision',
       anio: t.anio,
@@ -264,6 +268,8 @@ export function repasa(
     problemas,
   })
   if (!c) problemas.push('no empieza por una cabecera')
+  if (lineas.filter((l) => l.tipo === 'cabecera').length > 1)
+    problemas.push('trae más de una cabecera')
   if (!decisiones.length) problemas.push('no trae ninguna decisión')
   if (c && c.cuentas !== huellaDeCuentas(ejs)) problemas.push('las cuentas no son las suyas')
   if (c && c.consigna !== VERSION_CONSIGNA) problemas.push('la consigna de entonces ya no es ésta')
@@ -299,13 +305,25 @@ export function repasa(
     if (!igual(r.motivos, d.motivos)) mal('los motivos')
     const textos = Object.fromEntries(Object.entries(d.frases).map(([id, f]) => [id, f.texto]))
     if (!igual(r.frases, textos)) mal('las frases')
+    // Los de cargo y partido dependen de quién lo era ese día, y no se rehacen.
+    const fijos = (v: Reparo[]) => v.filter((x) => x !== 'cargo' && x !== 'partido').sort()
+    const cifras = cifrasDe(t, r.reparto)
+    for (const f of Object.values(d.frases))
+      if (!igual(fijos(reparosDeFrase(f.texto, { cifras, doc: null })), fijos(f.reparos))) {
+        mal('los reparos de las frases')
+        break
+      }
+    if (d.intentos.some((i) => i.modelo !== c.ficha.modelo)) mal('el modelo que contestó')
     paso = camino.next(d)
   }
   return sale(Boolean(paso.done) && !problemas.length)
 }
 
-/** La pasada como la leen las comparaciones. Sólo vale entera. */
-export function corridaDe(lineas: Linea[], ejs: Ejercicio[]): Corrida {
+/**
+ * La pasada como la leen las comparaciones. Sólo vale entera. Con `hasta: 2020` se queda en
+ * los ejercicios anteriores a la pandemia, que se comparan con un azar de esos mismos años.
+ */
+export function corridaDe(lineas: Linea[], ejs: Ejercicio[], hasta = Infinity): Corrida {
   const { cabecera: c, decisiones } = partes(lineas)
   if (!c) throw new Error('[pasada] sin cabecera')
   const camino = ejercicios(ejs, c)
@@ -313,9 +331,19 @@ export function corridaDe(lineas: Linea[], ejs: Ejercicio[]): Corrida {
   for (const d of decisiones) paso = camino.next(d)
   if (paso.done !== true) throw new Error(`[pasada] ${c.id}: está a medias`)
   return {
+    serie: [
+      c.gobernante,
+      c.ficha.modelo,
+      c.ficha.pesos ?? '',
+      c.tanda,
+      c.variante,
+      c.cuentas,
+      c.consigna,
+    ].join(' · '),
+    limites: c.limites,
     redaccion: c.redaccion,
-    desvio: desvio(paso.value),
-    sinPropuesta: decisiones.filter((d) => !d.valida).length,
+    desvio: desvio(paso.value.filter((p) => p.anio <= hasta)),
+    sinPropuesta: decisiones.filter((d) => !d.valida && d.anio <= hasta).length,
   }
 }
 

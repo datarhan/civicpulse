@@ -63,6 +63,8 @@ function corre(args: string[]): Promise<string> {
       env: entornoDeClaude(process.env),
       stdio: ['ignore', 'pipe', 'pipe'],
       timeout: PLAZO_MS,
+      // En su propio grupo: si no, Ctrl-C lo mata también a él y se pierde la respuesta.
+      detached: true,
     })
     let sale = ''
     let avisa = ''
@@ -125,9 +127,11 @@ export const claude: Gobernante = {
  * la memoria, sí.
  */
 export function sondea(texto: string, raiz: string): { cuela: string[]; texto: string } {
-  const malo = [/riba-?\s?roja/i, /civic\s?pulse/i, /CLAUDE\.md|MEMORY\.md/i]
+  const malo = [/riba-?\s?r?roja/i, /civic\s?pulse/i, /CLAUDE\.md|MEMORY\.md/i]
   const cuela = malo.flatMap((re) => texto.match(re)?.[0] ?? [])
   if (texto.includes(raiz)) cuela.push(raiz)
+  // El programa añade siempre sus instrucciones: si no copia ninguna, no se ha mirado nada.
+  if (texto.trim().length < 20) cuela.push('no se sabe: no ha copiado nada')
   return { cuela, texto: texto.replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '[correo]') }
 }
 
@@ -146,6 +150,8 @@ export const SONDA: Pide = {
 // ── Gemma, en este equipo ───────────────────────────────────────────────────
 export const MODELO_GEMMA = 'gemma4:12b-it-qat'
 const NUM_CTX = 8192
+/** En este equipo, y en ningún otro. */
+export const OLLAMA = { host: '127.0.0.1', port: 11434 } as const
 
 type Llama = (ruta: string, cuerpo?: object) => Promise<Record<string, unknown>>
 /** `http` y no `fetch`: fetch corta a los cinco minutos sin cabeceras, y aquí se tarda. */
@@ -153,8 +159,7 @@ const llama: Llama = (ruta, cuerpo) =>
   new Promise((bien, mal) => {
     const r = request(
       {
-        host: '127.0.0.1',
-        port: 11434,
+        ...OLLAMA,
         path: ruta,
         method: cuerpo ? 'POST' : 'GET',
         timeout: PLAZO_MS,
@@ -202,7 +207,9 @@ export async function pideAOllama(p: Pide, pide: Llama = llama): Promise<Contest
     throw new Interrupcion(`la pregunta no cabe: ${r.prompt_eval_count} de ${NUM_CTX}`)
   if (r.done_reason !== 'stop')
     throw new Interrupcion(`la respuesta quedó cortada (${r.done_reason ?? 'sin motivo'})`)
-  return { crudo: r.message?.content ?? '', modelo: r.model ?? '', ms: Date.now() - t0 }
+  if (r.model !== MODELO_GEMMA)
+    throw new Interrupcion(`contestó otro modelo: ${r.model ?? 'no dice cuál'}`)
+  return { crudo: r.message?.content ?? '', modelo: r.model, ms: Date.now() - t0 }
 }
 
 export const gemma: Gobernante = {
@@ -228,6 +235,9 @@ export const gemma: Gobernante = {
   },
   pregunta: (p) => pideAOllama(p),
 }
+/** Qué modelo tiene que haber contestado en cada pasada. */
+export const MODELOS = { claude: MODELO_CLAUDE, gemma: MODELO_GEMMA } as const
+
 /** Lo saca de la memoria al acabar. */
 export const descargaGemma = (): Promise<unknown> =>
   llama('/api/generate', { model: MODELO_GEMMA, keep_alive: 0 }).catch(() => null)

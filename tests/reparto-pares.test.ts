@@ -2,7 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { esPar, paresDelEjercicio, SOLO_PARES, type FilaPar } from '../src/scraper/reparto-pares'
 import { servicioDe } from '../src/scraper/servicios-municipales'
 
-const f = (cdcta: string, cdfgr: string, importe: string) => ({ cdcta, cdfgr, importe })
+const f = (cdcta: string, cdfgr: string, importe: string, idente = '') => ({
+  idente,
+  cdcta,
+  cdfgr,
+  importe,
+})
+/** Las que no dicen de quién son, del ayuntamiento. */
+const propias = (id: string, filas: FilaPar['funcional']) =>
+  filas.map((x) => ({ ...x, idente: x.idente || id }))
 /** Un ayuntamiento inventado que gasta en parques, deporte y gobierno lo que se le diga. */
 const par = (
   n: number,
@@ -13,7 +21,7 @@ const par = (
   id: String(n),
   codbdgel: `46${String(n).padStart(3, '0')}AA000`,
   poblacion: '20000',
-  funcional: [
+  funcional: propias(String(n), [
     f('2', '171', String(parques)),
     f('4', '341', String(deporte)),
     f('2', '920', String(100 - parques - deporte)),
@@ -25,7 +33,7 @@ const par = (
     f('1', '920', '5000'),
     f('6', '171', '900'),
     ...mas,
-  ],
+  ]),
 })
 const veinte = (de = 1) => Array.from({ length: 20 }, (_, i) => par(de + i, i + 1, 10))
 
@@ -63,10 +71,21 @@ describe('la mediana de los parecidos', () => {
   it('deja fuera la cuota a consorcios del 136, como en Riba-roja', () => {
     const r = paresDelEjercicio(
       2020,
-      veinte().map((p) => ({ ...p, funcional: [...p.funcional, f('4', '136', '900')] })),
+      veinte().map((p) => ({ ...p, funcional: [...p.funcional, f('4', '136', '900', p.id)] })),
     )
     expect(r.mediana.seguridad).toBe(0)
     expect(r.mediana.deporte).toBeCloseTo(0.1, 6)
+  })
+
+  it('no suma lo que gastan sus organismos dependientes, como en Riba-roja', () => {
+    const r = paresDelEjercicio(
+      2020,
+      veinte().map((p) => ({
+        ...p,
+        funcional: [...p.funcional, f('2', '341', '900', 'patronato')],
+      })),
+    )
+    expect(r.mediana).toEqual(paresDelEjercicio(2020, veinte()).mediana)
   })
 
   it('un código que Riba-roja no usa va al servicio que dice su nombre oficial', () => {
@@ -74,7 +93,7 @@ describe('la mediana de los parecidos', () => {
       2020,
       veinte().map((p) => ({
         ...p,
-        funcional: [...p.funcional, f('2', '412', '50'), f('4', '942', '700')],
+        funcional: [...p.funcional, f('2', '412', '50', p.id), f('4', '942', '700', p.id)],
       })),
     )
     expect(r.codigoSinServicio).toBe(0)
@@ -89,7 +108,7 @@ describe('la mediana de los parecidos', () => {
 
   it('cuenta aparte al que no se puede leer, al que no trae datos y al repetido', () => {
     const raro = par(101, 5, 5, [f('2', '399', '1')])
-    const vacio = { ...par(102, 5, 5), funcional: [f('1', '920', '5000')] }
+    const vacio = { ...par(102, 5, 5), funcional: [f('1', '920', '5000', '102')] }
     const r = paresDelEjercicio(2020, [
       ...veinte(),
       raro,

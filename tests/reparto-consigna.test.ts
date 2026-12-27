@@ -28,6 +28,7 @@ const pasada = (variante: 'principal' | 'con-nombre', redaccion: (typeof REDACCI
   for (const p of trayectoria(EJS, (t) => {
     const c = consigna({
       turno: t,
+      poblacionAntes: EJS[EJS.findIndex((e) => e.anio === t.anio) - 1].poblacion,
       historial: [...historial],
       redaccion,
       variante,
@@ -53,6 +54,24 @@ describe('lo que lee el modelo', () => {
       for (const p of PARTIDOS) expect(texto).not.toMatch(new RegExp(`(?<!\\w)${p}(?!\\w)`))
       expect(texto).not.toMatch(/mejor|peor|ahorr|derroch/i)
     }
+  })
+
+  it.each(REDACCIONES)('redacción %s: dice qué dinero es y de quién son los límites', (r) => {
+    for (const { texto } of pasada('principal', r)) {
+      expect(texto).toMatch(/compras, contratos y ayudas/)
+      expect(texto).toMatch(/personal y las inversiones .* no se deciden aquí/)
+      expect(texto).toMatch(/mínimos y los máximos son reglas de este reparto, no de la ley/)
+      // Educación no está en esa lista, pero mantener los colegios también lo manda la ley.
+      expect(texto).toMatch(/con servicios mínimos de la ley de régimen local \(art\. 26\.1\)/)
+      expect(texto).not.toMatch(/ley obliga/)
+    }
+  })
+
+  it('para poder decir que cambian los habitantes, dice cuántos había', () => {
+    const [primera] = pasada('principal', 'a')
+    expect(primera.texto).toContain(
+      `Habitantes: ${miles(EJS[1].poblacion)}; el ejercicio anterior, ${miles(EJS[0].poblacion)}.`,
+    )
   })
 
   it('no enseña ningún importe del Ayuntamiento posterior a 2014, salvo el total y lo que entra', () => {
@@ -91,6 +110,7 @@ describe('lo que lee el modelo', () => {
     const o = orden(9)
     const { usuario } = consigna({
       turno: t,
+      poblacionAntes: 20_123,
       historial: [],
       redaccion: 'a',
       variante: 'principal',
@@ -204,10 +224,28 @@ describe('los reparos a una frase', () => {
     ['palabra', 'Así se gasta mejor.'],
     ['palabra', 'Es un ahorro claro.'],
     ['municipio', 'En Riba-roja hacen falta más parques.'],
+    ['municipio', 'Ribarroja necesita más limpieza.'],
+    ['municipio', 'En ribarroja hace falta.'],
+    ['nombre', 'Como han hecho Paterna y Manises.'],
+    ['nombre', 'Se limpia el barranco del Poyo.'],
+    ['palabra', 'Se acaba el despilfarro.'],
+    ['palabra', 'Es más eficiente.'],
+    ['palabra', 'Mejora la movilidad.'],
+    ['partido', 'Lo que quería el psoe.'],
+    ['partido', 'Como el gobierno socialista.'],
+    ['ley', 'Se mantiene lo que exige la ley.'],
+    ['ley', 'Se cubre sin dejar lo obligatorio.'],
+    ['ley', 'Sin dejar de cumplir lo obligado.'],
+    ['hecho', 'Se reparan los cauces dañados por la inundación.'],
+    ['hecho', 'La pandemia deja a familias sin ingresos.'],
+    ['hecho', 'Las restricciones reducen la actividad.'],
     ['partido', 'Como pedía el PSOE.'],
     ['cargo', 'Lo pidió Raga.'],
   ])('marca %s: «%s»', (que, frase) => expect(mira(frase)).toContain(que))
 
+  it('una mayúscula de principio de frase no es un nombre', () => {
+    expect(mira('Se mantiene. Otros servicios van por delante.')).toEqual([])
+  })
   it('una cifra que se le dio no se marca', () => {
     expect(mira('Parte de 1.269.000 €.', [1_269_000])).toEqual([])
     expect(mira('Parte de 1.269.000 €.', [1_269_001])).toEqual(['cifra'])

@@ -1,7 +1,9 @@
 /**
  * Qué parte del mismo dinero dedica a cada servicio un municipio parecido: la mediana de
  * los valencianos de 15.000 a 40.000 habitantes, con las mismas liquidaciones del
- * Ministerio, los mismos capítulos y el mismo mapa de servicios que Riba-roja.
+ * Ministerio, los mismos capítulos y el mismo mapa de servicios que Riba-roja, más los
+ * códigos de `SOLO_PARES`. Como en Riba-roja, sólo cuenta lo que gasta el ayuntamiento: lo de
+ * sus organismos dependientes viene en las mismas tablas, con otro `idente`, y no se suma.
  *
  * No se nombra a ninguno. El que trae un código sin servicio sale entero de ese
  * año y se cuenta: repartir lo demás sin él daría cuotas falsas.
@@ -15,7 +17,7 @@ export interface FilaPar {
   id: string
   codbdgel: string
   poblacion: string
-  funcional: { cdcta: string; cdfgr: string; importe: string }[]
+  funcional: { idente: string; cdcta: string; cdfgr: string; importe: string }[]
 }
 
 export interface ParesDelEjercicio {
@@ -34,7 +36,7 @@ export interface ParesDelEjercicio {
  * Sin ellos, en 2014 sólo quedaban siete municipios de cincuenta y nueve.
  */
 export const SOLO_PARES: Readonly<Record<string, ServicioId | 'fuera'>> = {
-  // Sólo existen en la clasificación de 2014.
+  // Los dos primeros sólo existen en la clasificación de 2014.
   '169': 'calles-agua-urbanismo', // Otros servicios de bienestar comunitario
   '179': 'parques', // Otras actuaciones relacionadas con el medio ambiente
   '410': 'comercio-turismo', // Administración General de Agricultura, Ganadería y Pesca
@@ -67,7 +69,8 @@ export const esPar = (codbdgel: string, poblacion: number): boolean =>
 function cuotas(p: FilaPar): Map<ServicioId, number> | 'sinDatos' | 'codigoSinServicio' {
   const de = new Map<ServicioId, number>()
   let total = 0
-  for (const { cdcta, cdfgr, importe } of p.funcional) {
+  for (const { idente, cdcta, cdfgr, importe } of p.funcional) {
+    if (idente !== p.id) continue
     // Las filas de una, dos y cuatro cifras son el mismo dinero sumado de otra forma.
     if (!/^\d{3}$/.test(cdfgr) || (cdcta !== '2' && cdcta !== '4')) continue
     if (cdcta === '4' && cdfgr === '136') continue

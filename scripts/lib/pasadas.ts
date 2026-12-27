@@ -3,7 +3,13 @@ import { readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { conPaso, LIMITES, type Limites } from '../../src/scraper/reparto'
-import { REDACCIONES, type Redaccion, type Variante } from '../../src/scraper/reparto-consigna'
+import {
+  orden,
+  REDACCIONES,
+  type Redaccion,
+  type Variante,
+} from '../../src/scraper/reparto-consigna'
+import type { Cabecera } from '../../src/scraper/reparto-registro'
 
 export const RAIZ = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 /** En editorial/: no se publica ni se sube. Qué se enseña lo decide el paso siguiente. */
@@ -47,6 +53,19 @@ export const pasadasDe = (quien: Quien, tanda: Tanda): Pendiente[] =>
       limites: LIMITES_DE[tanda] ?? LIMITES,
     }
   })
+
+/** En qué se aparta una pasada guardada de la que dice el plan, o `null` si es ésa. */
+export function cuadraConSuPlan(c: Cabecera): string | null {
+  const p = TANDAS.includes(c.tanda as Tanda)
+    ? pasadasDe(c.gobernante, c.tanda as Tanda).find((x) => x.id === c.id)
+    : undefined
+  if (!p) return `${c.id} no está en el plan de ${c.gobernante} · ${c.tanda}`
+  const plan = { ...p, orden: orden(p.semilla) }
+  const otras = (['variante', 'redaccion', 'semilla', 'limites', 'orden'] as const).filter(
+    (k) => JSON.stringify(plan[k]) !== JSON.stringify(c[k]),
+  )
+  return otras.length ? `no es la del plan en ${otras.join(', ')}` : null
+}
 
 const vive = (pid: number): boolean => {
   try {

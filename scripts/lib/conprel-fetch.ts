@@ -207,8 +207,9 @@ export function filasDeLosPares(zip: string): { filas: FilaPar[]; huella: string
     const pares = lee('tb_inventario', ['id', 'codbdgel', 'poblacion']).filter((r) =>
       esPar(r.codbdgel, Number(r.poblacion)),
     )
+    // El inventario repite el `id` del ayuntamiento por cada organismo suyo; aquí sale una vez.
     const de = new Map<string, FilaPar>(pares.map((r) => [r.id, { ...r, funcional: [] }]))
-    for (const { id, ...f } of lee('tb_funcional', ['id', 'cdcta', 'cdfgr', 'importe']))
+    for (const { id, ...f } of lee('tb_funcional', ['id', 'idente', 'cdcta', 'cdfgr', 'importe']))
       de.get(id)?.funcional.push(f)
     return { filas: [...de.values()], huella }
   })

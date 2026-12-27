@@ -16,9 +16,11 @@ import {
   leeRegistro,
   repasa,
   resumen,
+  type Cabecera,
   type Linea,
 } from '../src/scraper/reparto-registro'
-import { CARPETA, RAIZ } from './lib/pasadas'
+import { MODELOS } from './lib/gobernantes'
+import { CARPETA, cuadraConSuPlan, pasadasDe, RAIZ, type Tanda } from './lib/pasadas'
 
 const hoy = huellaDeCuentas(
   ejerciciosDe(
@@ -45,8 +47,13 @@ for (const f of ficheros.sort()) {
     const ejs = JSON.parse(readFileSync(guardadas, 'utf8')) as Ejercicio[]
     const r = repasa(lineas, ejs)
     decisiones += r.decisiones
-    r.problemas.forEach(falla)
-    if (!r.problemas.length)
+    const problemas = [...r.problemas]
+    const aparte = cuadraConSuPlan(c)
+    if (aparte) problemas.push(aparte)
+    if (`${c.id}.jsonl` !== f) problemas.push(`el fichero no se llama como su pasada, ${c.id}`)
+    if (c.ficha.modelo !== MODELOS[c.gobernante]) problemas.push(`modelo ${c.ficha.modelo}`)
+    problemas.forEach(falla)
+    if (!problemas.length)
       console.log(
         `✓ ${f}: ${r.decisiones} decisiones, ${r.sinPropuesta} sin propuesta válida` +
           `${r.completa ? '' : ' · A MEDIAS'}${rota ? ' · última línea cortada' : ''}` +
@@ -60,8 +67,10 @@ for (const f of ficheros.sort()) {
 }
 for (const [k, v] of tandas) {
   const r = resumen(v)
+  const c = v[0][0] as Cabecera
+  const plan = pasadasDe(c.gobernante, c.tanda as Tanda).length
   console.log(
-    `\n${k}: ${r.decisiones} decisiones · ${r.aLaPrimera} valen a la primera · ` +
+    `\n${k}: ${v.length} de ${plan} pasadas${v.length < plan ? ' · FALTAN' : ''} · ${r.decisiones} decisiones · ${r.aLaPrimera} valen a la primera · ` +
       `${r.sinPropuesta} sin propuesta válida · ${(r.msPorDecision / 1000).toFixed(0)} s por decisión\n` +
       `  límites tocados ${JSON.stringify(r.topes)}\n  motivos ${JSON.stringify(r.motivos)}\n` +
       `  ${r.frases} frases, con reparos ${JSON.stringify(r.reparos)}`,

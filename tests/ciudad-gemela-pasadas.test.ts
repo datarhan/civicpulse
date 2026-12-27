@@ -6,10 +6,15 @@ import {
   argsDeClaude,
   entornoDeClaude,
   leeSobre,
+  MODELO_GEMMA,
+  OLLAMA,
   pideAOllama,
   sondea,
 } from '../scripts/lib/gobernantes'
-import { cierra, pasadasDe, TANDAS } from '../scripts/lib/pasadas'
+import { cierra, cuadraConSuPlan, pasadasDe, TANDAS } from '../scripts/lib/pasadas'
+import { LIMITES } from '../src/scraper/reparto'
+import { orden } from '../src/scraper/reparto-consigna'
+import type { Cabecera } from '../src/scraper/reparto-registro'
 
 let dir = ''
 beforeEach(() => (dir = mkdtempSync(join(tmpdir(), 'cp-pasadas-'))))
@@ -29,6 +34,29 @@ describe('qué pasadas tiene cada tanda', () => {
     expect(new Set(principal.map((p) => p.semilla)).size).toBe(24)
     for (const r of 'abc') expect(principal.filter((p) => p.redaccion === r)).toHaveLength(8)
     expect(pasadasDe('claude', 'medio-paso')[0].limites.paso).toBeCloseTo(0.075)
+    expect(pasadasDe('claude', 'doble-paso')[0].limites).toEqual({
+      paso: 0.3,
+      pasoMinimo: 0.01,
+      suelo: 0.7,
+    })
+    expect(pasadasDe('claude', 'con-nombre')[0].limites).toEqual(LIMITES)
+    const todas = TANDAS.flatMap((t) => pasadasDe('claude', t).map((p) => p.semilla))
+    expect(new Set(todas).size).toBe(todas.length)
+  })
+
+  it('un fichero que no es el de su plan no se retoma ni se da por bueno', () => {
+    const p = pasadasDe('claude', 'doble-paso')[0]
+    const bien = { ...p, gobernante: 'claude', orden: orden(p.semilla) } as unknown as Cabecera
+    expect(cuadraConSuPlan(bien)).toBeNull()
+    for (const [toca, que] of [
+      [{ gobernante: 'gemma' }, /plan/],
+      [{ limites: LIMITES }, /limites/],
+      [{ redaccion: 'c' }, /redaccion/],
+      [{ variante: 'principal' }, /variante/],
+      [{ orden: orden(1) }, /orden/],
+      [{ id: 'claude-principal-z-1' }, /plan/],
+    ] as const)
+      expect(cuadraConSuPlan({ ...bien, ...toca } as Cabecera), JSON.stringify(toca)).toMatch(que)
   })
 })
 
@@ -50,6 +78,7 @@ describe('Claude', () => {
     const a = argsDeClaude(pide)
     expect(a).toContain('--safe-mode')
     expect(a).toContain('--no-session-persistence')
+    expect(a[a.indexOf('--tools') + 1]).toBe('')
     expect(a[a.indexOf('--model') + 1]).toBe('claude-sonnet-5-6')
     const env = entornoDeClaude({
       PATH: '/bin',
@@ -58,6 +87,9 @@ describe('Claude', () => {
       ANTHROPIC_BASE_URL: 'x',
       CLAUDE_CODE_USE_BEDROCK: '1',
       CLAUDE_CODE_USE_VERTEX: '1',
+      CLAUDE_CODE_USE_FOUNDRY: '1',
+      ANTHROPIC_MODEL: 'x',
+      ANTHROPIC_CUSTOM_HEADERS: 'x',
     })
     expect(env).toEqual({ PATH: '/bin' })
   })
@@ -81,31 +113,50 @@ describe('Claude', () => {
       cuela: [],
       texto: 'Correo: [correo]. Hoy es 27 de diciembre.',
     })
-    for (const malo of ['Riba-roja', 'civicpulse', casa, 'CLAUDE.md', 'MEMORY.md'])
+    expect(sondea('nada', casa).cuela.join()).toMatch(/no ha copiado nada/)
+    for (const malo of [
+      'Riba-roja',
+      'ribarroja.es',
+      'Riba-rroja',
+      'Riba roja',
+      'civicpulse',
+      casa,
+      'CLAUDE.md',
+      'MEMORY.md',
+    ])
       expect(sondea(`dice ${malo} aquí`, casa).cuela, malo).not.toEqual([])
   })
 })
 
 describe('Ollama', () => {
   const bien = {
-    model: 'm',
+    model: MODELO_GEMMA,
     done: true,
     done_reason: 'stop',
     prompt_eval_count: 900,
     message: { content: '{}' },
   }
   const con = (r: object) =>
-    pideAOllama({ sistema: 's', usuario: 'u', semilla: 7, esquema: {} }, async (ruta, cuerpo) => {
-      expect(ruta).toBe('/api/chat')
-      expect(cuerpo).toMatchObject({
-        stream: false,
-        think: false,
-        options: { seed: 7, num_ctx: 8192, temperature: 1 },
-      })
-      return { ...bien, ...r }
-    })
+    pideAOllama(
+      { sistema: 's', usuario: 'u', semilla: 7, esquema: { type: 'object' } },
+      async (ruta, cuerpo) => {
+        expect(ruta).toBe('/api/chat')
+        expect(cuerpo).toMatchObject({
+          model: 'gemma4:12b-it-qat',
+          format: { type: 'object' },
+          stream: false,
+          think: false,
+          options: { seed: 7, num_ctx: 8192, temperature: 1 },
+        })
+        return { ...bien, ...r }
+      },
+    )
   it('devuelve lo que dijo', async () => {
     expect((await con({})).crudo).toBe('{}')
+    expect(OLLAMA).toEqual({ host: '127.0.0.1', port: 11434 })
+  })
+  it('si contesta otro modelo, no vale', async () => {
+    await expect(con({ model: 'llama3' })).rejects.toThrow(/otro modelo/)
   })
   it('una respuesta cortada o una pregunta que no cabe son interrupciones', async () => {
     await expect(con({ done_reason: 'length' })).rejects.toThrow(/cort/)

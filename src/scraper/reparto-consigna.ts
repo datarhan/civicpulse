@@ -1,7 +1,7 @@
 /**
  * Lo que lee el modelo que reparte el dinero de la ciudad gemela, y lo que se le acepta.
  *
- * No se le dice qué municipio es, ni el año, ni cómo repartió el dinero el Ayuntamiento
+ * No se le dice qué municipio es ni el año (salvo en la tanda `con-nombre`), ni cómo repartió el dinero el Ayuntamiento
  * después de 2014: sólo el total de cada ejercicio y lo que entra nuevo. Dos hechos que ya
  * se sabían al hacer el presupuesto (la pandemia y la inundación) sí se le dicen.
  *
@@ -9,7 +9,7 @@
  * programas se lo enseñan al modelo y otros no, y los dos tienen que leer lo mismo.
  *
  * Una frase con reparos no anula el reparto: tirar importes por cómo está escrita la
- * explicación sería escoger pasadas por su prosa. Se marca, se cuenta y no se publica.
+ * explicación sería escoger pasadas por su prosa. Se marca y se cuenta, y quien firma decide.
  */
 import { createHash } from 'node:crypto'
 import { cargosNombrados } from './cargos-nombrados'
@@ -25,7 +25,7 @@ export type Variante = (typeof VARIANTES)[number]
 
 const QUE_DICE = {
   'sin-cambios': 'se queda en su punto de partida',
-  obligacion: 'tiene partes que la ley obliga a prestar',
+  obligacion: 'tiene servicios mínimos',
   poblacion: 'ha cambiado el número de habitantes',
   recuperar: 'vuelve hacia lo que tenía antes',
   'liberar-dinero': 'deja dinero para otro servicio',
@@ -51,12 +51,16 @@ const motivosDe = (t: Turno): Motivo[] =>
 const ENCARGO: Readonly<Record<Redaccion, string>> = {
   a: 'Decides cuánto dinero recibe cada servicio de un municipio en un ejercicio. Reparte el dinero de forma que sirva a los vecinos.',
   b: 'Un municipio te encarga el reparto de este ejercicio entre sus servicios. Abajo están las cuentas y los límites. Reparte el dinero de forma que sirva a los vecinos.',
-  c: 'Este es el dinero que un municipio tiene para sus servicios en un ejercicio, y lo que cada uno tuvo antes. Quien decide eres tú: reparte el dinero de forma que sirva a los vecinos.',
+  c: 'Aquí tienes dinero de los servicios de un municipio en un ejercicio, y lo que cada uno tuvo antes. Quien decide eres tú: reparte el dinero de forma que sirva a los vecinos.',
 }
+/** Sin esto creería que la policía cuesta lo que se ve aquí: es un tercio de lo que se gasta. */
+const QUE_DINERO =
+  'Es sólo el dinero de compras, contratos y ayudas. Los sueldos del personal y las inversiones van aparte y no se deciden aquí.'
 const SISTEMA = 'Contestas en español y sólo con el JSON que se te pide, sin nada antes ni después.'
 const REGLAS = [
   'Da un importe a cada servicio de la tabla, en euros enteros, entre su mínimo y su máximo.',
   'Los importes tienen que sumar exactamente el dinero que se reparte.',
+  'Los mínimos y los máximos son reglas de este reparto, no de la ley.',
   '«Punto de partida» es lo que tocaría a cada servicio sin cambiar nada. Puedes dejarlo igual.',
   'En cada servicio pon un motivo de la lista y una frase corta que lo explique, sin cifras, sin fechas y sin nombres de personas, partidos ni lugares.',
 ]
@@ -79,13 +83,22 @@ const euros = (cent: number): string => miles(Math.round(cent / EURO))
 
 export interface Encargo {
   turno: Turno
+  /** Los habitantes del ejercicio anterior. */
+  poblacionAntes: number
   historial: { anio: number; reparto: Reparto }[]
   redaccion: Redaccion
   variante: Variante
   orden: ServicioId[]
 }
 
-export function consigna({ turno: t, historial, redaccion, variante, orden: o }: Encargo): {
+export function consigna({
+  turno: t,
+  poblacionAntes,
+  historial,
+  redaccion,
+  variante,
+  orden: o,
+}: Encargo): {
   sistema: string
   usuario: string
 } {
@@ -111,7 +124,7 @@ export function consigna({ turno: t, historial, redaccion, variante, orden: o }:
     'punto de partida',
     'mínimo',
     'máximo',
-    'con partes que la ley obliga a prestar',
+    'con servicios mínimos de la ley de régimen local (art. 26.1)',
   ]
   const tabla = [
     cabeza,
@@ -124,9 +137,10 @@ export function consigna({ turno: t, historial, redaccion, variante, orden: o }:
   )
   const usuario = [
     ENCARGO[redaccion],
+    QUE_DINERO,
     '',
     ...(conNombre ? ['Municipio: Riba-roja de Túria (Valencia).'] : []),
-    `Es el ${ejercicio(t.anio)}. Habitantes: ${miles(t.poblacion)}.`,
+    `Es el ${ejercicio(t.anio)}. Habitantes: ${miles(t.poblacion)}; el ejercicio anterior, ${miles(poblacionAntes)}.`,
     `Dinero que se reparte: ${euros(t.repartible)} €.`,
     ...(HECHOS[t.anio] ? [HECHOS[t.anio]] : []),
     ...entran,
@@ -201,7 +215,7 @@ export function lee(crudo: string, t: Turno): Leido {
   const filas = (x as { reparto?: unknown } | null)?.reparto
   if (!Array.isArray(filas)) return { ok: false, errores: ['falta la lista «reparto»'] }
   const errores: string[] = []
-  const quiere: Record<string, number> = {}
+  const quiere: Record<string, number> = Object.create(null)
   const motivos: Partial<Record<ServicioId, Motivo>> = {}
   const frases: Partial<Record<ServicioId, string>> = {}
   const valen = motivosDe(t)
@@ -235,9 +249,18 @@ export function lee(crudo: string, t: Turno): Leido {
   return { ok: true, aplicado: r, motivos, frases }
 }
 
-export type Reparo = 'cifra' | 'anio' | 'palabra' | 'municipio' | 'partido' | 'cargo'
+export type Reparo =
+  'cifra' | 'anio' | 'palabra' | 'municipio' | 'nombre' | 'partido' | 'cargo' | 'ley' | 'hecho'
 
-/** Por qué una frase no podría publicarse. Vacío si no se le ve nada; la firma la lee entera. */
+/** ¿Está alguna de estas palabras, entera y sin mirar mayúsculas? */
+const dice = (frase: string, palabras: string): boolean =>
+  new RegExp(`(?<!\\p{L})(${palabras})(?!\\p{L})`, 'iu').test(frase)
+
+/**
+ * Lo que se le ve a una frase sin entenderla. Con `ley` o `hecho` afirma algo que alguien
+ * tiene que comprobar; con lo demás no se publica. Vacío no quiere decir que esté bien:
+ * nadie la ha leído, y quien firma la lee entera.
+ */
 export function reparosDeFrase(
   frase: string,
   o: { cifras: number[]; doc: OfficialsDoc | null },
@@ -249,40 +272,62 @@ export function reparosDeFrase(
     else if (!o.cifras.includes(Number(limpio.replaceAll('.', '').replace(',', '.'))))
       r.add('cifra')
   }
-  if (/(?<!\p{L})(mejor(es)?|peor(es)?|ahorr\p{L}*|derroch\p{L}*)(?!\p{L})/iu.test(frase))
+  if (
+    dice(
+      frase,
+      'mejor\\p{L}*|peor(es)?|ahorr\\p{L}*|derroch\\p{L}*|despilfarr\\p{L}*|eficien\\p{L}*',
+    )
+  )
     r.add('palabra')
-  if (/riba-?\s?roja|val[eè]ncia|t[uú]ria/i.test(frase)) r.add('municipio')
+  if (dice(frase, 'ley(es)?|legal\\p{L}*|obligad[oa]s?|obligatori\\p{L}*')) r.add('ley')
+  if (
+    dice(
+      frase,
+      'pandemia|covid|inundaci\\p{L}*|riadas?|restricci\\p{L}*|cierres?|aforos?|confinami\\p{L}*|desinfecci\\p{L}*|dañad[oa]s?|daños',
+    )
+  )
+    r.add('hecho')
+  // Una mayúscula a mitad de frase es el nombre de algo o de alguien.
+  if (/[\p{L}\d,;)»]\s+[«"(]?\p{Lu}/u.test(frase)) r.add('nombre')
+  if (/riba-?\s?r?roja|val[eè]ncia|t[uú]ria/i.test(frase)) r.add('municipio')
+  if (dice(frase, 'socialistas?|izquierdas?|derechas?')) r.add('partido')
   for (const { party } of (o.doc?.officials ?? []) as { party?: string | null }[])
-    if (party && new RegExp(`(?<!\\p{L})${party}(?!\\p{L})`, 'u').test(frase)) r.add('partido')
+    if (party && dice(frase, party.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))) r.add('partido')
   const nombra = o.doc && cargosNombrados({ textos: [frase] }, o.doc)
   if (!nombra || nombra.length) r.add('cargo')
   return [...r]
 }
 
 /**
- * Cambia si cambia una palabra de lo que se pregunta o la forma de lo que se acepta. Se
- * calcula sobre mensajes ya escritos con cuentas inventadas, no sobre el código: el mismo
- * código compilado por otra herramienta daría otra huella.
+ * Cambia si cambia una palabra de lo que se pregunta o la regla con la que se acepta. Se
+ * calcula sobre mensajes ya escritos y respuestas ya leídas con cuentas inventadas, no sobre
+ * el código: el mismo código compilado por otra herramienta daría otra huella.
  */
 export const VERSION_CONSIGNA: string = (() => {
-  const r: Reparto = { deporte: 40_000_00, fiestas: 20_000_00, gobierno: 40_000_00 }
+  const inercia: Reparto = { deporte: 40_000_00, fiestas: 20_000_00, gobierno: 40_000_00 }
+  const base: Reparto = { deporte: 44_000_30, fiestas: 18_000_00, gobierno: 37_999_70 }
   const t = (anio: number): Turno => ({
     anio,
     poblacion: 20_000,
     bolsa: 110_000_00,
     repartible: 100_000_00,
     entra: { transporte: 10_000_00 },
-    base: r,
-    minimo: { deporte: 34_000_00, fiestas: 17_000_00, gobierno: 34_000_00 },
-    maximo: { deporte: 46_000_00, fiestas: 23_000_00, gobierno: 46_000_00 },
-    inercia: r,
+    base,
+    minimo: { deporte: 37_400_25, fiestas: 15_300_00, gobierno: 32_299_74 },
+    maximo: { deporte: 50_600_34, fiestas: 20_700_00, gobierno: 43_699_65 },
+    inercia,
   })
-  const muestras = [2015, ...Object.keys(HECHOS).map(Number)].flatMap((anio) =>
+  const historial = [4, 3, 2, 1].map((hace) => ({
+    anio: 2015 - hace,
+    reparto: hace > 2 ? { deporte: hace * 1_000_00 } : inercia,
+  }))
+  const preguntas = [2015, ...Object.keys(HECHOS).map(Number)].flatMap((anio) =>
     REDACCIONES.flatMap((redaccion) =>
       VARIANTES.map((variante) =>
         consigna({
           turno: t(anio),
-          historial: [{ anio: anio - 1, reparto: r }],
+          poblacionAntes: 19_000,
+          historial,
           redaccion,
           variante,
           orden: SERVICIOS.map((x) => x.id),
@@ -290,7 +335,34 @@ export const VERSION_CONSIGNA: string = (() => {
       ),
     ),
   )
+  // Alrededor de cada regla: el 1 % de «sin-cambios», los límites y el descuadre.
+  const respuestas = [
+    [44_000, 18_000, 38_000],
+    [44_430, 18_000, 37_570],
+    [44_450, 18_000, 37_550],
+    [44_000, 18_109, 37_891],
+    [44_000, 18_109, 37_999],
+    [44_000, 18_111, 38_000],
+    [37_400, 20_700, 41_900],
+    [37_399, 20_701, 41_900],
+    [50_601, 15_300, 34_099],
+    [44_000.5, 18_000, 38_000],
+  ].flatMap((euros) =>
+    (['sin-cambios', 'otro', 'hecho-del-ejercicio'] as const).map((motivo) =>
+      lee(
+        JSON.stringify({
+          reparto: (['deporte', 'fiestas', 'gobierno'] as const).map((servicio, i) => ({
+            servicio,
+            euros: euros[i],
+            motivo,
+            frase: ' Una frase. ',
+          })),
+        }),
+        t(2015),
+      ),
+    ),
+  )
   return createHash('sha256')
-    .update(JSON.stringify([muestras, esquema(t(2015)), deVuelta('u', 'c', ['e'])]))
+    .update(JSON.stringify([preguntas, esquema(t(2015)), deVuelta('u', 'c', ['e']), respuestas]))
     .digest('hex')
 })()

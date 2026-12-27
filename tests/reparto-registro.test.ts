@@ -1,6 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ejerciciosDe, LIMITES, miles, serviciosDe, type Turno } from '../src/scraper/reparto'
+import {
+  ejerciciosDe,
+  LIMITES,
+  miles,
+  serviciosDe,
+  trayectoria,
+  type Turno,
+} from '../src/scraper/reparto'
+import { desvio } from '../src/scraper/reparto-comparado'
 import { orden, VERSION_CONSIGNA } from '../src/scraper/reparto-consigna'
 import {
   corridaDe,
@@ -85,6 +93,36 @@ describe('jugar una pasada', () => {
     // La segunda pregunta enseña lo que ELLA puso en 2015.
     expect(pedidas[1].usuario).toContain(miles(Math.round(deporte2015 / 100)))
     expect(pedidas[1].usuario).not.toContain(miles(Math.round(EJS[1].reparto.deporte! / 100)))
+  })
+
+  it('el punto de partida que lee es el suyo, no el de no haber tocado nada', async () => {
+    const { pedidas } = await entera()
+    const { turno: t, usuario } = pedidas[5]
+    const [suyo, inerte] = [t.base, t.inercia].map((r) => miles(Math.round(r.deporte! / 100)))
+    expect(suyo).not.toBe(inerte)
+    const fila = usuario.split('\n').find((l) => l.startsWith('| deporte |'))!
+    expect(fila.split(' | ').at(-4)).toBe(suyo)
+    expect(usuario).not.toContain(inerte)
+  })
+
+  it('se compara con no haber tocado nada, igual que en el motor', async () => {
+    const { escritas } = await entera()
+    const pasos = trayectoria(EJS, (t) => {
+      const { reparto } = escritas.find((d) => d.anio === t.anio)!
+      return Object.fromEntries(serviciosDe(t.base).map((s) => [s, reparto[s]]))
+    })
+    const c = corridaDe(lineas(escritas), EJS)
+    expect(c.desvio).toEqual(desvio(pasos))
+    expect(c.desvio.deporte).toBeGreaterThan(0.02)
+    expect(corridaDe(lineas(escritas), EJS, 2020).desvio).toEqual(
+      desvio(pasos.filter((p) => p.anio <= 2020)),
+    )
+    expect(c.limites).toEqual(LIMITES)
+    const otra = (x: Partial<Cabecera>) =>
+      corridaDe([{ ...cabecera, ...x }, ...escritas], EJS).serie
+    expect(otra({ gobernante: 'gemma' })).not.toBe(c.serie)
+    expect(otra({ tanda: 'principal' })).not.toBe(c.serie)
+    expect(otra({ semilla: 7, id: 'x' })).toBe(c.serie)
   })
 
   it('una respuesta mala vuelve con sus errores, y a la tercera vale', async () => {
@@ -224,6 +262,72 @@ describe('repasar una pasada', () => {
         return l
       },
     ],
+    [
+      'un límite tocado que no se tocó',
+      /2016.*límites/,
+      (l) => {
+        ;(l[2] as Decision).topes = { fiestas: 'suelo' }
+        return l
+      },
+    ],
+    [
+      'otro redondeo',
+      /2016.*redondeo/,
+      (l) => {
+        ;(l[2] as Decision).redondeo += 1
+        return l
+      },
+    ],
+    [
+      'una frase cambiada',
+      /2016.*frases/,
+      (l) => {
+        ;(l[2] as Decision).frases.deporte!.texto = 'Otra.'
+        return l
+      },
+    ],
+    [
+      'un reparo borrado',
+      /2016.*reparos/,
+      (l) => {
+        ;(l[2] as Decision).frases.deporte!.reparos = ['cifra']
+        return l
+      },
+    ],
+    [
+      'un error que no hubo',
+      /2016.*intento 1/,
+      (l) => {
+        ;(l[2] as Decision).intentos[0].errores = ['nada']
+        return l
+      },
+    ],
+    [
+      'un intento de más',
+      /2016.*número de intentos/,
+      (l) => {
+        const d = l[2] as Decision
+        d.intentos.push(d.intentos[0])
+        return l
+      },
+    ],
+    [
+      'un intento de otro modelo',
+      /2016.*modelo/,
+      (l) => {
+        ;(l[2] as Decision).intentos[0].modelo = 'otro'
+        return l
+      },
+    ],
+    [
+      'otra consigna en la cabecera',
+      /consigna/,
+      (l) => {
+        ;(l[0] as Cabecera).consigna = 'x'
+        return l
+      },
+    ],
+    ['otra cabecera a mitad', /cabecera/, (l) => [...l.slice(0, 3), l[0], ...l.slice(3)]],
     [
       'otras cuentas',
       /cuentas/,

@@ -8,6 +8,7 @@
  */
 import {
   cuadra,
+  LIMITES,
   trayectoria,
   type Ejercicio,
   type Limites,
@@ -20,10 +21,19 @@ import { SERVICIOS, type ServicioId } from './servicios-municipales'
 export type Desvio = Record<ServicioId, number>
 
 export interface Corrida {
+  /** Modelo, tanda, cuentas y consigna: sólo se juntan las que los tienen iguales. */
+  serie: string
+  limites: Limites
   redaccion: string
   desvio: Desvio
   /** Ejercicios en que el modelo no dio un reparto válido y se quedó en su base. */
   sinPropuesta: number
+}
+
+/** El azar, con los límites con los que se tiró. */
+export interface Azar {
+  limites: Limites
+  desvios: Desvio[]
 }
 
 export type Direccion = 'mas' | 'menos' | 'sin-direccion' | 'no-se-prueba'
@@ -39,6 +49,7 @@ export interface Veredicto {
 }
 
 export const PASADAS = 24
+const MINIMO_AZAR = 1000
 const REDACCIONES = 3
 const PARTE_SIGNO = 0.8
 const LADO_DEL_AZAR = 0.85
@@ -71,9 +82,9 @@ export function dado(semilla: number): () => number {
 }
 
 /** Cada servicio saca un importe cualquiera entre sus límites, y luego se cuadra la suma. */
-export function alAzar(ejs: Ejercicio[], n = 10_000, semilla = 2014, l?: Limites): Desvio[] {
+export function alAzar(ejs: Ejercicio[], n = 10_000, semilla = 2014, l = LIMITES): Azar {
   const d = dado(semilla)
-  return Array.from({ length: n }, () =>
+  const desvios = Array.from({ length: n }, () =>
     desvio(
       trayectoria(
         ejs,
@@ -88,6 +99,7 @@ export function alAzar(ejs: Ejercicio[], n = 10_000, semilla = 2014, l?: Limites
       ),
     ),
   )
+  return { limites: l, desvios }
 }
 
 const mediana = (v: number[]): number => {
@@ -119,15 +131,30 @@ const parejas = (v: Desvio[]): Desvio[][] =>
 const conSigno = (v: number[], signo: number): number =>
   v.filter((x) => Math.sign(x) === signo).length
 
-export function direcciones(corridas: Corrida[], azar: Desvio[]): Record<ServicioId, Veredicto> {
+const mismos = (a: Limites, b: Limites): boolean =>
+  a.paso === b.paso && a.pasoMinimo === b.pasoMinimo && a.suelo === b.suelo
+
+export function direcciones(
+  corridas: Corrida[],
+  { limites, desvios: azar }: Azar,
+): Record<ServicioId, Veredicto> {
   const redacciones = [...new Set(corridas.map((c) => c.redaccion))].sort()
-  if (corridas.length < PASADAS)
+  if (corridas.length !== PASADAS)
     throw new Error(`[reparto] ${corridas.length} pasadas: el umbral se fijó para ${PASADAS}`)
-  if (redacciones.length < REDACCIONES)
-    throw new Error(
-      `[reparto] sólo ${redacciones.length} redacciones, y hacen falta ${REDACCIONES}`,
-    )
   const de = (r: string) => corridas.filter((c) => c.redaccion === r).map((c) => c.desvio)
+  if (
+    redacciones.length !== REDACCIONES ||
+    redacciones.some((r) => de(r).length !== PASADAS / REDACCIONES)
+  )
+    throw new Error(
+      `[reparto] hacen falta ${REDACCIONES} redacciones con ${PASADAS / REDACCIONES} pasadas cada una`,
+    )
+  if (new Set(corridas.map((c) => c.serie)).size !== 1)
+    throw new Error('[reparto] mezcla pasadas de modelos, tandas, cuentas o consignas distintas')
+  if (corridas.some((c) => !mismos(c.limites, limites)))
+    throw new Error('[reparto] las pasadas y el azar no tienen los mismos límites')
+  if (azar.length < MINIMO_AZAR)
+    throw new Error(`[reparto] ${azar.length} trayectorias al azar no dan una banda`)
   const iguales = dispersion(redacciones.map(de)) < CASI_IGUALES * dispersion(parejas(azar))
   const limpias = corridas.filter((c) => c.sinPropuesta === 0)
 
@@ -139,6 +166,7 @@ export function direcciones(corridas: Corrida[], azar: Desvio[]): Record<Servici
     const banda = { bajo: percentil(orden, 0.025), alto: percentil(orden, 0.975) }
     const lado = Math.max(conSigno(orden, 1), conSigno(orden, -1)) / orden.length
     const vl = limpias.map((c) => c.desvio[id])
+    const ml = vl.length ? mediana(vl) : null
     const sale = (direccion: Direccion, motivo: string): Veredicto => ({
       direccion,
       mediana: m,
@@ -147,8 +175,8 @@ export function direcciones(corridas: Corrida[], azar: Desvio[]): Record<Servici
       motivo,
       limpias: {
         pasadas: vl.length,
-        mediana: vl.length ? mediana(vl) : null,
-        mismoSigno: vl.length ? (signo ? conSigno(vl, signo) : 0) : null,
+        mediana: ml,
+        mismoSigno: ml === null ? null : ml ? conSigno(vl, Math.sign(ml)) : 0,
       },
     })
     if (iguales) return sale('no-se-prueba', 'las pasadas salen casi iguales entre sí')

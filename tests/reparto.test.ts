@@ -231,6 +231,36 @@ describe('lo que se acepta', () => {
     expect(ajustados).toBeGreaterThan(3)
   })
 
+  it('en el año en que entra un servicio, sale con su importe y cuenta en la bolsa', () => {
+    const x = turno(EJS[2], EJS[1].reparto, EJS[1].reparto)
+    const r = aplica(euros(x, x.base), x)
+    if ('errores' in r) throw new Error(r.errores.join())
+    expect(r.reparto.transporte).toBe(EJS[2].reparto.transporte)
+    expect(suma(r.reparto)).toBe(EJS[2].bolsa)
+    // El medio punto es de toda la bolsa, también lo que entra.
+    expect(x.maximo.parques! - x.base.parques!).toBe(Math.floor(EJS[2].bolsa * 0.005))
+  })
+
+  it('distingue el suelo de lo que se puede bajar en un año', () => {
+    const vistos = new Set<string>()
+    for (const p of trayectoria(EJS, (x) => {
+      const q: Reparto = {}
+      for (const s of ids(x.base)) q[s] = s === 'gobierno' ? x.maximo[s] : x.minimo[s]
+      return cuadra(q, x)
+    }))
+      for (const [s, tope] of Object.entries(p.topes)) vistos.add(`${s} ${tope}`)
+    expect(vistos).toContain('deporte suelo')
+    expect(vistos).toContain('fiestas paso-abajo')
+    expect(vistos).not.toContain('fiestas suelo')
+  })
+
+  it('un céntimo suelto va al primero de la lista de servicios', () => {
+    const r: Reparto = { deporte: 50, fiestas: 50 }
+    const x = turno({ anio: 2015, poblacion: 1, bolsa: 101, reparto: r }, r, r)
+    const primero = SERVICIOS.find((s) => s.id === 'deporte' || s.id === 'fiestas')!.id
+    expect(x.base[primero]).toBe(51)
+  })
+
   it('no inventa una suma imposible', () => {
     expect(() => cuadra({}, { ...t, repartible: t.repartible * 2 })).toThrow(/no cabe/)
   })
