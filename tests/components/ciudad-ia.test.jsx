@@ -205,6 +205,18 @@ describe('lo que se lee', () => {
     expect(cabeza[4].textContent).toMatch(/reparto de 2014/)
     expect(document.querySelector('#reparto-ia').textContent).toMatch(/2025 son un avance/)
   })
+  it('si todas las pasadas son del mismo día, dice un día; si no, los dos', async () => {
+    pinta()
+    await seccion()
+    const texto = () => document.querySelector('#reparto-ia').textContent
+    expect(texto()).toMatch(/de su programa, el 27 de diciembre de 2026\./)
+    cleanup()
+    const otra = structuredClone(c)
+    otra.modelos[0].hasta = '2026-12-29'
+    pinta({ ia: () => otra })
+    await seccion()
+    expect(texto()).toMatch(/entre el 27 de diciembre de 2026 y el 29 de diciembre de 2026\./)
+  })
   it('un año sin respuesta válida lo dice', async () => {
     const otra = structuredClone(c)
     otra.modelos[0].ejercicios.find((e) => e.anio === 2019).valida = false

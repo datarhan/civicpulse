@@ -753,6 +753,8 @@ export const CATALOGUE = {
       'El modelo escribió también una frase por servicio y año. No se publican, porque nadie las ha revisado.',
     'ciudad.ia.como.ficha':
       'Modelo {modelo}, con la versión {programa} de su programa, entre el {desde} y el {hasta}.',
+    'ciudad.ia.como.fichaUnDia':
+      'Modelo {modelo}, con la versión {programa} de su programa, el {desde}.',
     'ciudad.ia.como.metodo': 'El método completo, en la metodología',
     'ciudad.ia.limites.titulo': 'Lo que esta comparación no puede decirte',
     'ciudad.ia.limites.tercio':
@@ -5057,6 +5059,8 @@ export const CATALOGUE = {
       'El model va escriure també una frase per servei i any. No es publiquen, perquè ningú les ha revisades.',
     'ciudad.ia.como.ficha':
       'Model {modelo}, amb la versió {programa} del seu programa, entre el {desde} i el {hasta}.',
+    'ciudad.ia.como.fichaUnDia':
+      'Model {modelo}, amb la versió {programa} del seu programa, el {desde}.',
     'ciudad.ia.como.metodo': 'El mètode complet, en la metodologia',
     'ciudad.ia.limites.titulo': 'El que esta comparació no pot dir-te',
     'ciudad.ia.limites.tercio':

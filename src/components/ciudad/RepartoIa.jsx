@@ -105,7 +105,7 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy, avances }) {
           : t('ciudad.ia.como.sinFrases')}
       </p>
       <p>
-        {rellena(t('ciudad.ia.como.ficha'), {
+        {rellena(t(m.desde === m.hasta ? 'ciudad.ia.como.fichaUnDia' : 'ciudad.ia.como.ficha'), {
           modelo: m.modelo,
           programa: m.programa,
           desde: fmtDateLong(m.desde),
