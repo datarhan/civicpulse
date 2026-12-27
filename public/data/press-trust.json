@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:24:53.080Z",
+  "generatedAt": "2026-12-27T08:25:10.045Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1220,57 +1220,6 @@
         "localCoverage": false,
         "datedArticle": true,
         "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": true,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 2
-    },
-    {
-      "articleId": "byu0fc",
-      "articleFingerprint": "jlbf9k",
-      "outlet": "Levante-EMV",
-      "outletHost": "levante-emv.com",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcEl0ai1qTjVIRFE3N2dBQ2ZpYjgzRFlhSzJseXVraU5EMkZSSWdQTTM1T1RXT3JWYXppOU9YWE9xU2EyTHctWXdwaVd6YzVydnQ0c2lxT2xQVGt5OE5ISjU3OHZoQnhZd0c1WGNKMlk5bEdqazhIZnFaYXIwYWFHMEpHVk5oNDAwalE4MllkSnB4Q19OU0d5MzFVYzBXVkg1dHpEd2s5UmRoMmtZamJUUUx5b0didU56dXFBeG9QVGMtSy11STNsX0dRMEJuZGZYNjVlUDVZbWJBOTTSAeABQVVfeXFMUG9LakJZS2tOYV9QZ3dKeElSQnZicXZIVlkzaEt6Rm40b0NXcFJSRkpRVDZjVGZOVUVBVFpRRWYzSHN5WHN0cHdmRkp1eXNpNGlqWnJlbGlkRDh5NThsYU11Y2d5QWNuTzdlM2VxX3JNWE9xUGVhSmNIVHZBdlc1aHlIZjRPY1pac3pKeVBwblo1MWJwSjNna3FXSURSMWp5WFhxbmx2Z1JXNUg4cXVWLXBodkNrRTUwTGhSa0VPaUQwUGVSa2tTaC1ybmoyLU5BZ1l5UzN0c1hpbzVHUjgyNkg?oc=5",
-      "date": "2026-11-27T08:00:00.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": true,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 2
-    },
-    {
-      "articleId": "139t7yw",
-      "articleFingerprint": "6z1o74",
-      "outlet": "Valencia Plaza",
-      "outletHost": "valenciaplaza.com",
-      "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRTFiZXRxQmpxVnlaTWFfOXI0Zmt4eW01UEtVZGxzc2x2VThndVJDMTQ5TVh1Wk84MERGdU1GUzhJUHZNTEZTX3N3aThGRElkdHNLUDZCWkd1WVNmUW44Z2M1VGdEa0gzTEpaemdpemhvWUJyNTQwdmotV0hibFM3TVktRmgybm1jTzRBNG1JOVZ6dEJINUEycmphcnViT2dHamlBRzRQWmh0emxiWmM3REZoMW1DOFZRQTZfRzRYdjRuWllORzgzNjJQNjFBWHhrTllKZV9MMUc5NktsNU1JaG5RTFg?oc=5",
-      "date": "2026-11-27T08:00:00.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": true,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 2
-    },
-    {
-      "articleId": "8jv1ic",
-      "articleFingerprint": "1dm74no",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/concurso-de-belenes-y-exteriores-2026%3A-%C2%A1comparte-la-magia-de-la-navidad%21",
-      "date": "2026-11-26T11:32:56.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
         "corroboratedAcrossOutlets": null,
         "factualClaimsPresent": null,
         "opinionFraction": 0
@@ -1282,7 +1231,7 @@
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 27,
+      "articleCount": 26,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
@@ -1314,7 +1263,7 @@
     {
       "outlet": "Levante-EMV",
       "outletHost": "levante-emv.com",
-      "articleCount": 9,
+      "articleCount": 8,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 0,
@@ -1323,14 +1272,14 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 1,
-      "meanTrustScore": 1.67,
+      "meanTrustScore": 1.63,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
     {
       "outlet": "Valencia Plaza",
       "outletHost": "valenciaplaza.com",
-      "articleCount": 6,
+      "articleCount": 5,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 0,
@@ -1339,7 +1288,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 2,
-      "meanTrustScore": 2.5,
+      "meanTrustScore": 2.6,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1633,7 +1582,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "367b6ad00502",
+    "plenos-agendas.json": "b116a13add21",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "c05f830f39eb",
     "promises.json": "fea8947324ef"
