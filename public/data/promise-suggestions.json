@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:24:37.093Z",
+  "generatedAt": "2026-12-27T11:33:52.139Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -78,7 +78,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -108,7 +108,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -151,7 +151,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -159,7 +159,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -167,7 +167,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -196,7 +196,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -261,7 +261,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -324,7 +324,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -421,7 +421,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -498,7 +498,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -572,28 +572,13 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
       "proposedStatus": "en-progreso",
       "confidence": 0.7,
       "reasoning": [
-        {
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQaXhMaXQ4RVJKRllpdUNIRDRkdVV3ekNCNzFqRnhqYm1wQ3Nza0RwbDZBclY1cmhwWFY5MlVJNzdRWXJ0Q0g0bW5MTlZVWVNITkFWcjdVWnBVTjRjTUpMelNDOWJxQm9CUFVKUnVabUVhU1hSVy1kWm1tWUNHSktjcDB2NFVPNEQtODFrSmxVZ0FMaE9pV09mRjd2cXJic1VCdzF4bXh3ekpkMkw4el96MXQ1dy1UQVVQUFVn0gHAAUFVX3lxTE1heGVhaGlBUnFpRTBqU1Z2b1pvSGN4NWdYZE9XQVdfcmk1cUUxRXk1a0p5eEhwU3lLeTdTNjZEY3pmc2lNbkliRnlDZ3FSUUNCNXZwV3o2RHVlVEo5U2ROeEZORmswS2tWck5ZOFU1UnZVc2ZPOUVVNlhkdTRmRUZ5bS0yV0dzdF9SbHpUWGVMWHBZb3JXT09tRnczMTlLVG1jWjZtUmhEQ1JvQ1VLbGlsSjk3N0tSdkMtRFJuVUlsZg?oc=5",
-          "date": "2026-10-08",
-          "quote": "Riba-roja firma el nuevo contrato del agua por 17 años: 2,3 millones de euros y tarifas congeladas",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "tarifa",
-            "agua",
-            "anos",
-            "nuevo",
-            "contrato",
-            "congelada"
-          ]
-        },
         {
           "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOaFdsQmhCV1F2cHJvbHJ6RlU5bThHajduSi1BRW5ZczNXTzUzRlpYSUhndlBFOHRRZUFONzI2bFdDZFNHMDY4dUp5Yll6Rmt2UEkwdHNneUx4emltcmJKeWNTUHQ1akVqOHFOQVVIZzNXSkR5ZTc3WHJ1OXVJaGtGUUtUbmJRdHEtbGJHV2V4TXNWVmw2OXRIeDd5dzVIQXcxRExmc2ZtZHdDZjJ2RW03TG80QlFBMkZpM2ZqdUdibVc0ci1FN2dHd05HUWo4M3pZU3cwUUM3RXFIVnlRYjgxTF8yNG5mQW91cmdKcy1xbmlQZXNiRlptaEVGbDdEOWc?oc=5",
           "date": "2026-10-15",
@@ -642,7 +627,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -734,7 +719,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -761,22 +746,6 @@
             "perdieron",
             "casa",
             "2024"
-          ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX1kzTngwTlZ4Q2FZVmV0NE9uWVNwR0kzVFNWYU1aaERVNEZVbnRyemFvX0ZSTk45N2k2LVRmWm5yV2lTTTNnaGZXWmFpdml3NjN4NUl4amZtWTA3RFA1OEJpNXlOQVRUR3pMVFdfOUxQRkk2V2lGbkxwY2NGSnpWZnJZRHFIU2JfQV80ak9MWVJzQmlmdUNrTjFxOXBBelZyTVp2SGhCTEVsVURHVFpGQUd1MEM1dHBaLUVoT19aQVdzd1RRMDdRYmVNQVlZZU1IdVlLUU1WQzJ4bUlmcnJfOXIyTGRiR2s?oc=5",
-          "date": "2026-11-09",
-          "quote": "Riba-roja construirá 40 VPP y dará prioridad a los vecinos que perdieron sus casas por la Dana",
-          "kind": "press",
-          "publisher": "Valencia Plaza",
-          "matchedKeywords": [
-            "prioridad",
-            "dana",
-            "construira",
-            "dara",
-            "vecino",
-            "perdieron",
-            "casa"
           ]
         },
         {
@@ -816,10 +785,21 @@
             "afectado",
             "dana"
           ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdXAxX0ZSeVRMZDZBV0UyUUxHS0pTWE1lRWVyTzdLZzl4SGZjSW5UX3RhMDh2Z2NNR0E1cGJGMXNwTDNSSEFyUEMtX2l3NVVlZUJhZDlKRWNGd005Y0pydm1McmtvZDJSdjUwYXNCZENhLVl5blhVNUNHUkRRV1hpdWgyT1g5OW95NXR2Q2w0SHhPX21OSWJmb1hlNXN3V3hNdlJyYmxpTFJMVm1TQjZ1SmRRZkI0NWvSAbwBQVVfeXFMTWU1dG5aTHAxRWhiVU1wZmpCM1NSckJKQ1ZGT3ZmU1hNTVd0ZXJDaVphN1dxQ3ZOcWs1ajZCSkpXRFNPckptaWlfRjZfTGhNeUJNMjZCcUFYS2x1Z2FWRHhWX3F4Mi1CUWlfZE9hUVYyVTUyYWgtdlhuNUktblg4UTlGeUoyZ1JRZFdueTExRFZZZVk0V256dE93UDdnZUhwWTZiNGVadUpSTFJIUXM5cTVkWHN3NVZqbzllVGk?oc=5",
+          "date": "2026-12-09",
+          "quote": "Impulsan 40 viviendas públicas industrializadas en Riba-roja",
+          "kind": "press",
+          "publisher": "Las Provincias",
+          "matchedKeywords": [
+            "vivienda",
+            "publica"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -865,7 +845,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -941,7 +921,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -963,7 +943,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -986,7 +966,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -1028,7 +1008,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -1107,7 +1087,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     },
     {
       "promiseId": "ac-psoe-g9e6hl",
@@ -1169,7 +1149,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-26T11:24:36.980Z"
+      "generatedAt": "2026-12-27T11:33:52.013Z"
     }
   ],
   "llmEvidence": [],
