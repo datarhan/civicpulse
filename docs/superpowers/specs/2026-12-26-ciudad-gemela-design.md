@@ -383,7 +383,8 @@ published. Pass: 30 frames per second while panning and no overheating in
 three minutes. Fail: the same with fewer effects; then one block per building; then
 MapLibre; then the static image with the table.
 
-**Result, 2026-12-26: the approved version and the light one both fail.** One iPhone,
+**Result, 2026-12-26: the approved version and the light one both failed, in runs that
+do not count (see the cause below).** One iPhone,
 three minutes each, over the home network:
 
 | Frames per second         | Approved | Light    |
@@ -399,12 +400,27 @@ three minutes each, over the home network:
   map, no grass and no people, and gains 2.5 frames. It draws almost as many triangles,
   1.85 million against 1.88. What is left, shapes or the page's own work, weighs more
   than what was removed. Which of the two is not known.
-- The 90 seconds of loading would rule the page out by themselves. The Mac, in Chrome,
-  takes about two. The cause is not known.
 - Not measured: another phone, pinching, loading over mobile data, memory, a summer's day.
 
-Next: find what takes the time, in loading and in drawing, and then measure one block per
-building. The approved look is not in question on a computer.
+**Cause, found the next day: these two runs do not count.** The page was served over
+`http://` on the home network, and there Safari's engine turns off the acceleration of
+JavaScript. Reproduced in WebKit on the maintainer's Mac, same page and same network:
+
+| Served over                     | Seconds until it is ready |
+| ------------------------------- | ------------------------- |
+| `http`, protection on           | 30                        |
+| `http`, protection switched off | 3.5                       |
+| `https`, protection on          | 1.8                       |
+
+- That the phone was in the same state is inferred, not measured: the 90 seconds fit.
+- One step, the parking spaces beside the warehouses, compared each space with every
+  building and street and was most of the wait. It now looks only at its neighbours and
+  draws exactly the same: ready in 0.8 seconds on the Mac.
+- The test is now served over `https`, times the browser's own speed first and refuses
+  to measure if the acceleration is off.
+
+Next: repeat the phone run over `https`. If it still fails, one block per building.
+The approved look is not in question on a computer.
 
 ## 8. Editorial rules
 
@@ -528,5 +544,5 @@ The look was redone three times until the maintainer approved the fourth version
 - Known defects to fix in step 3: rooftop boxes are plain up close; the flood is a flat
   sheet and cars drive through it.
 - On the maintainer's Mac it runs at about 117 frames per second with 9 million
-  triangles. The phone version, with fewer trees, people and cars, does not pass on a
-  real phone (§7).
+  triangles. The phone version, with fewer trees, people and cars, has no valid run on
+  a real phone yet (§7).
