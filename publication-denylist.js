@@ -88,9 +88,10 @@ export function esBorrador(texto) {
 }
 
 /** Los binarios que se sirven a propósito. Otro formato tumba la compilación: se añade aquí. */
-const FIRMAS_DE_IMAGEN = [
+const FIRMAS_DE_BINARIO = [
   [0xff, 0xd8, 0xff], // JPEG
   [0x89, 0x50, 0x4e, 0x47], // PNG
+  [0x43, 0x50, 0x43, 0x47], // la ciudad gemela: src/ciudad/formato.ts
 ]
 
 /**
@@ -99,13 +100,13 @@ const FIRMAS_DE_IMAGEN = [
  *
  * En latin1 porque la marca es ASCII y latin1 ni falla ni sustituye nada: una
  * codificación rara se juzga igual. Un byte nulo delata lo que no es texto. Si es
- * una imagen, se busca la marca en sus bytes y ya está; si no —un comprimido, un
+ * uno de los binarios de arriba, se busca la marca en sus bytes y ya está; si no —un comprimido, un
  * UTF-16—, no encontrarla no diría nada, y darlo por limpio sería publicarlo sin
  * mirar.
  */
 export function textoDeHoja(bytes) {
-  const esImagen = FIRMAS_DE_IMAGEN.some((firma) => firma.every((b, i) => bytes[i] === b))
-  return bytes.includes(0) && !esImagen ? null : bytes.toString('latin1')
+  const esConocido = FIRMAS_DE_BINARIO.some((firma) => firma.every((b, i) => bytes[i] === b))
+  return bytes.includes(0) && !esConocido ? null : bytes.toString('latin1')
 }
 
 /**
