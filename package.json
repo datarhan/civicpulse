@@ -320,6 +320,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",
     "happy-dom": "^21.0.4",
+    "mdb-reader": "4.0.0",
     "mupdf": "^1.28.6",
     "prettier": "^3.10.1",
     "tesseract.js": "^7.0.0",
