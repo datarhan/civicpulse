@@ -196,8 +196,7 @@ For year _t_, `P(t)` is what the council really spent that year in chapters 2 an
 3. **Step:** a service moves from its base by at most 15 % of it, or 0.5 % of
    `P(t)` if that is more, so that a tiny service can grow.
 4. **Floor:** a service with obligatory parts never falls below 70 % of its
-   starting share of the money the AI distributes that year (`P(t)` less any
-   service entering that year).
+   share under inertia that year: its starting share, rescaled when a service enters.
 5. A service that first appears in a later year enters both cities with its real
    amount and is the AI's to decide from the next year.
 
@@ -246,7 +245,7 @@ One run is one eleven-year trajectory.
 
 - **Gemma 4 12B, local**, and **Claude** through the existing `claude-code`
   backend, exact model id recorded. Two governments, never averaged together.
-- The three wordings share a neutral instruction («distribuye el dinero como mejor
+- The three wordings share a neutral instruction («reparte el dinero de forma que
   sirva a los vecinos»). Temperature above 0 and a recorded seed where the backend
   accepts them; `claude-code` may not. If its runs come out nearly identical, the
   page says so and counts them as few opinions, not as 24.
@@ -285,6 +284,36 @@ trajectories is shown but not tested: today security and parks, so small in 2014
 that they can hardly go down. All results are shown, pass or not. Otherwise the
 page says «sin dirección clara» in the same type size. If none passes, that is
 the headline.
+
+**Fixed on 27 December 2026, before any model ran** (step 4's plan, corrections 1–12, explains
+each): `mas` needs the median above the chance band and `menos` below it; chance is 10,000
+trajectories from seed 2014; a service is not tested when chance leans to one side in 85 % of
+them; a model whose runs differ less than a tenth of what chance runs differ is not tested
+either; each verdict is repeated on the runs without a failed decision. The middle 95 % of
+chance, in points of the pot, with the farthest a service can go if it is pushed to its limit
+every year:
+
+| Service              | Chance band    | Farthest       |
+| -------------------- | -------------- | -------------- |
+| Seguridad            | not tested     | −0.3 to +3.2   |
+| Calles, luz, agua    | −0.51 to +1.09 | −0.8 to +4.0   |
+| Residuos y limpieza  | −3.71 to +5.34 | −4.9 to +16.6  |
+| Parques              | not tested     | −0.1 to +3.1   |
+| Servicios sociales   | −2.93 to +4.48 | −3.9 to +14.5  |
+| Empleo               | −0.53 to +1.08 | −0.8 to +3.2   |
+| Salud pública        | −0.28 to +1.10 | −0.5 to +3.1   |
+| Educación            | −2.78 to +3.15 | −5.0 to +10.8  |
+| Cultura              | −1.19 to +2.06 | −1.6 to +7.3   |
+| Fiestas              | −0.98 to +1.13 | −1.4 to +3.4   |
+| Deporte              | −2.05 to +3.34 | −2.7 to +11.3  |
+| Comercio y turismo   | −1.04 to +1.12 | −1.5 to +3.4   |
+| Transporte           | −0.89 to +0.85 | −1.5 to +2.4   |
+| Sociedad información | −0.75 to +1.10 | −1.1 to +3.2   |
+| Gobierno             | −7.98 to +6.96 | −15.4 to +16.6 |
+
+The test is demanding: to leave the band upwards a service needs about 40 % of the movement
+the limits allow, in the same direction, in all eleven years. «Sin dirección clara» will
+therefore often mean «less than that», not «nothing», and the page has to say so.
 
 The difference with the council is shown in euros, never as a direction: many
 real amounts respond to things the accounts do not label, such as flood clean-up
@@ -604,6 +633,10 @@ list of reason codes, chunk size, the exact wording of the page (through
 - The AI knows less than a council: no contracts, no complaints, no emergencies
   beyond the two it is told about.
 - Models have read about the period they are «governing».
+- Claude's program also tells it today's date, the kind of computer and the account's e-mail.
+  It does not say the town or the exercise's year.
+- `P(t)` is what was spent, so the totals of 2020 and 2024 already contain the council's
+  reaction to the pandemic and the flood. The model learns of each one exercise later.
 
 ## 13. What the reviews changed
 
