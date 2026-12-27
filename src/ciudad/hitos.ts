@@ -1,5 +1,4 @@
-import type { ServicioId } from '../scraper/servicios-municipales'
-import { FIRMA, TIPOS } from './formato'
+import { FIRMA } from './formato'
 
 /**
  * Los monumentos y edificios que modelamos en Blender (`scripts/blender/hitos.py`).
@@ -34,11 +33,11 @@ export interface Hito {
   giro: number
   /** A qué altura va el rótulo, en metros. */
   alto: number
-  servicio: ServicioId | null
   metro: boolean
   /** Se dibuja sin rótulo. */
   mudo: boolean
-  apoyo: 'suelo' | 'tablero' | 'cauce'
+  /** Dónde está su cero: el suelo medio, el puente nuevo, la orilla alta del viejo o la vía. */
+  apoyo: 'suelo' | 'tablero' | 'cauce' | 'via'
   /** Los edificios del Catastro que tienen el centro aquí dentro no se dibujan. */
   oculta: [number, number][][]
   puestas: Puesta[]
@@ -50,7 +49,8 @@ export interface Hitos {
 }
 
 const VERSION = 1
-const TIPO = TIPOS.length
+/** Escrito y no contado: un tipo nuevo en `formato.ts` no puede cambiárselo. */
+const TIPO = 5
 const CABECERA = 12
 
 export function codificaHitos({ paleta, piezas, hitos }: Hitos): Uint8Array {
@@ -62,10 +62,7 @@ export function codificaHitos({ paleta, piezas, hitos }: Hitos): Uint8Array {
     for (; z > 127; z = Math.floor(z / 128)) partes.push((z % 128) + 128)
     partes.push(z)
   }
-  const indice = (i: number, tope: number, que: string) => {
-    if (!(i >= 0 && i < tope)) throw new Error(`hitos: ${que} ${i}, y hay ${tope}`)
-    n(i)
-  }
+  const indice = (i: number, tope: number, que: string) => n(revisa(i, tope, que))
   for (const { vertices, caras } of piezas) {
     const cuantos = vertices.length / 3
     n(cuantos)
@@ -76,7 +73,7 @@ export function codificaHitos({ paleta, piezas, hitos }: Hitos): Uint8Array {
       indice(c.color, paleta.length, 'color')
       n(c.v.length)
       c.v.forEach((v, i) => {
-        if (!(v >= 0 && v < cuantos)) throw new Error(`hitos: vértice ${v}, y hay ${cuantos}`)
+        revisa(v, cuantos, 'vértice')
         n(v - (c.v[i - 1] ?? 0))
       })
     }
@@ -127,9 +124,10 @@ export function descodificaHitos(b: ArrayBuffer): Hitos {
     const vertices: number[] = []
     for (let k = n() * 3; k > 0; k--) vertices.push(n() + (vertices.at(-3) ?? 0))
     const caras = lista(n(), () => {
-      const color = n()
+      const color = revisa(n(), paleta.length, 'color')
       const c: number[] = []
-      for (let k = n(); k > 0; k--) c.push(n() + (c.at(-1) ?? 0))
+      for (let k = n(); k > 0; k--)
+        c.push(revisa(n() + (c.at(-1) ?? 0), vertices.length / 3, 'vértice'))
       return { color, v: c }
     })
     return { vertices, caras }
@@ -139,11 +137,22 @@ export function descodificaHitos(b: ArrayBuffer): Hitos {
     piezas: lista(piezas, pieza),
     hitos: hitos.map((h: Omit<Hito, 'puestas'> & { puestas: number }) => ({
       ...h,
-      puestas: lista(h.puestas, () => ({ pieza: n(), x: n(), y: n(), z: n(), giro: n() })),
+      puestas: lista(h.puestas, () => ({
+        pieza: revisa(n(), piezas, 'pieza'),
+        x: n(),
+        y: n(),
+        z: n(),
+        giro: n(),
+      })),
     })),
   }
   if (i !== b.byteLength) throw new Error('hitos: fichero con sobrantes')
   return sale
+}
+
+function revisa(i: number, tope: number, que: string) {
+  if (!(i >= 0 && i < tope)) throw new Error(`hitos: ${que} ${i}, y hay ${tope}`)
+  return i
 }
 
 /** Los triángulos de un monumento, o de todos. */

@@ -31,7 +31,7 @@ export function Creditos({ ciudad }) {
 /** Cada fuente con su licencia y el día en que se consultó. */
 export function Fuentes({ ciudad, cuentas }) {
   const t = useT()
-  const ORDEN = ['edificios', 'calles', 'suelo', 'lugares', 'relieve', 'inundacion']
+  const ORDEN = ['edificios', 'calles', 'suelo', 'lugares', 'relieve', 'inundacion', 'hitos']
   return (
     <ul className="cp-ciudad-fuentes">
       {cuentas?.fuente && (
@@ -68,6 +68,27 @@ export function Fuentes({ ciudad, cuentas }) {
                       </a>
                     </li>
                   ))}
+                </ul>
+              </details>
+            )}
+            {x.fotografias?.length > 0 && (
+              <details>
+                <summary>{t('ciudad.fuentes.hitos.fotos')}</summary>
+                <ul>
+                  {x.fotografias.map(({ autor, licencia, desde, hasta }) => (
+                    <li key={autor}>
+                      {autor}, {licencia}, {desde === hasta ? desde : `${desde}–${hasta}`}
+                    </li>
+                  ))}
+                  <li>
+                    <a
+                      href="https://commons.wikimedia.org/wiki/Category:Riba-roja_de_Túria"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Wikimedia Commons
+                    </a>
+                  </li>
                 </ul>
               </details>
             )}

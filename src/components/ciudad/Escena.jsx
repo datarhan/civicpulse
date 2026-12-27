@@ -10,6 +10,7 @@ const FICHEROS = {
   relieve: '/data/ciudad/relieve.bin',
   inundacion: '/data/ciudad/inundacion.bin',
 }
+const HITOS = '/data/ciudad/hitos.bin'
 /** Lo que ocupa el panel, a medias: la ciudad se centra en lo que queda libre. */
 const MARGEN = 176
 
@@ -123,6 +124,7 @@ export default function Escena({
         data-escena=""
         data-fase={fase}
         data-edificios-dibujados={fase === 'lista' ? dibujados : undefined}
+        data-monumentos={fase === 'lista' ? ciudad?.estado().monumentos : undefined}
         className="cp-ciudad__escena"
         {...(fase === 'lista' && {
           role: 'application',
@@ -178,19 +180,30 @@ const esMovil = (gl, caja) =>
   pantallaChica() || caja.clientWidth < 820 || gl.getParameter(gl.MAX_TEXTURE_SIZE) < 8192
 
 async function baja() {
-  const { descodifica } = await import('../../ciudad/formato')
+  const [{ descodifica }, { descodificaHitos }] = await Promise.all([
+    import('../../ciudad/formato'),
+    import('../../ciudad/hitos'),
+  ])
   const pide = async (ruta) => {
     const r = await fetch(ruta)
     if (!r.ok) throw new Error(`${ruta}: ${r.status}`)
     return r
   }
-  const [lugares, ...datos] = await Promise.all([
+  const [lugares, hitos, ...datos] = await Promise.all([
     pide('/data/ciudad/lugares.json').then((r) => r.json()),
+    // Sin los monumentos hay ciudad: quedan los edificios del Catastro que sustituyen.
+    pide(HITOS)
+      .then((r) => r.arrayBuffer())
+      .then(descodificaHitos)
+      .catch((e) => {
+        console.warn('[ciudad] sin monumentos:', e)
+        return null
+      }),
     // Si falta uno, el servidor contesta 200 con la página: `descodifica` lo rechaza.
     ...Object.entries(FICHEROS).map(async ([tipo, ruta]) => [
       tipo,
       descodifica(tipo, await (await pide(ruta)).arrayBuffer()),
     ]),
   ])
-  return { lugares, ...Object.fromEntries(datos) }
+  return { lugares, hitos, ...Object.fromEntries(datos) }
 }

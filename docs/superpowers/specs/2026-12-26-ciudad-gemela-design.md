@@ -434,10 +434,11 @@ in 2025 or services recoded from one programme to another.
 - The file carries «2014 or earlier», «unknown» or the year from 2015 on, because
   the slider shows it anyway.
 - Geometry grouped in chunks; trees, cars and lamps instanced.
-- **Blender:** ten or so landmarks (town hall, castle, bridge, metro station,
-  market, pavilion, library), trees, vehicles, lamps; exported as glTF with
-  meshopt. Scripts for ordinary buildings, never Blender, so each traces to a
-  source. Landmarks are labelled as artistic versions. No generated 3D from
+- **Blender:** eight landmarks (church, castle, town hall, old and new bridge, old
+  station, two metro stops), in the project's own binary format. The market, the
+  pavilion and the library stay as Catastro volumes: no free photograph settles
+  how they look. Trees, vehicles and lamps are drawn by code. Ordinary buildings
+  come from scripts, never Blender, so each traces to a source. Landmarks are labelled as artistic versions. No generated 3D from
   paid services without asking.
 - Credits on the page: D.G. del Catastro (transformed, with access date), ©
   OpenStreetMap contributors, IGN, ICV, INE, Ministerio de Hacienda, each in the
@@ -644,7 +645,7 @@ when what it depends on is known, not before.
 3. The real city page: `plans/2026-12-27-ciudad-gemela-3-pagina.md`.
 4. Allocation engine, baselines and pilot.
 5. Full runs, AI city, `/metodologia`.
-6. Blender landmarks and decoration. May overlap with 5.
+6. Blender landmarks: `plans/2026-12-27-ciudad-gemela-6-hitos.md`. Decoration stayed as code.
 
 Step 5 should ship well before the freeze (calculated from 30 March 2027) or wait
 until after the vote.

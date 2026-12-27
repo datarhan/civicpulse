@@ -195,6 +195,31 @@ test.describe('la ciudad en 3D', () => {
     expect(appErrors(errores)).toEqual([])
   })
 
+  test('sin los monumentos hay ciudad, con los edificios del Catastro en su sitio', async ({
+    page,
+  }) => {
+    test.slow()
+    const dibujada = async () => {
+      await page.goto(`${RUTA}?anio=2025`, { waitUntil: 'domcontentloaded' })
+      await page.getByRole('button', { name: dibujar }).click()
+      const caja = page.locator(hueco)
+      await expect(caja).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+      return {
+        monumentos: await caja.getAttribute('data-monumentos'),
+        edificios: Number(await caja.getAttribute('data-edificios-dibujados')),
+      }
+    }
+    const con = await dibujada()
+    expect(con.monumentos).toBe('8')
+    // En producción, un fichero que falta responde 200 con la página.
+    await page.route('**/hitos.bin', (r) =>
+      r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>x</title>' }),
+    )
+    const sin = await dibujada()
+    expect(sin.monumentos).toBe('0')
+    expect(sin.edificios).toBeGreaterThan(con.edificios)
+  })
+
   test('si un fichero falta, se dice y las cuentas siguen', async ({ page }) => {
     test.slow()
     await page.route('**/edificios.bin', (r) =>

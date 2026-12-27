@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { TIPOS } from '../src/ciudad/formato'
 import { type Hitos, codificaHitos, descodificaHitos, triangulos } from '../src/ciudad/hitos'
 
 const CUBO = {
@@ -20,7 +21,6 @@ const hito = {
   y: 3646.5,
   giro: 0.39,
   alto: 33,
-  servicio: null,
   metro: false,
   mudo: false,
   apoyo: 'suelo' as const,
@@ -44,7 +44,6 @@ const TODO: Hitos = {
     {
       ...hito,
       nombre: 'Ayuntamiento',
-      servicio: 'gobierno',
       puestas: [
         { pieza: 0, x: -30000, y: 12, z: 250, giro: 64 },
         { pieza: 0, x: 30000, y: 0, z: -300, giro: 255 },
@@ -82,6 +81,19 @@ describe('el fichero de los monumentos', () => {
     const largo = new Uint8Array(bytes().byteLength + 1)
     largo.set(new Uint8Array(bytes()))
     expect(() => descodificaHitos(largo.buffer)).toThrow(/sobrantes/)
+  })
+
+  it('un tipo nuevo de fichero no le cambia el número', () => {
+    expect(new Uint8Array(bytes())[5]).toBe(5)
+    expect(TIPOS).toHaveLength(5)
+  })
+
+  it('un índice que no existe tampoco se lee', () => {
+    // El último byte es el giro de la última puesta; el primero de cada puesta, su pieza.
+    const una = { ...TODO, hitos: [hito] }
+    const b = new Uint8Array(bytes(una))
+    b[b.length - 5] = 2
+    expect(() => descodificaHitos(b.buffer)).toThrow(/pieza 1, y hay 1/)
   })
 
   it('lo que no encaja no se escribe', () => {

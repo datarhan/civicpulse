@@ -13,8 +13,13 @@ const azarM = (x, z) => {
 
 /** Las vías con su acera, bordillo, asfalto y rayas. La pintura es ilustración. */
 export function creaCalles(m) {
-  const { vias, edif, cebras, altV, urbano, enCruce, esc, conGris, termino } = m
+  const { vias, edif, cebras, alt, altV, enTablero, urbano, enCruce, esc, conGris, termino } = m
   const mv = []
+  /** La acera del dibujo acompaña a la calle en el casco, y se corta en el puente: no cabe. */
+  function conAcera(x, z) {
+    const { t, d } = enTablero(x, z)
+    return urbano(x, z) && !(d < 9 && t > -0.02 && t < 1.02)
+  }
   function cinta(filtro, ancho, alza, color, solo, de = vias) {
     const pos = [],
       ix = []
@@ -38,18 +43,12 @@ export function creaCalles(m) {
         const a = q[Math.max(0, i - 1)],
           b = q[Math.min(q.length - 1, i + 1)],
           l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1,
-          ok = !solo || urbano(x, z),
+          ok = !solo || conAcera(x, z),
           nx = (-(b[1] - a[1]) / l) * w,
           nz = ((b[0] - a[0]) / l) * w,
-          up = alza(v.c) - (ok ? 0 : 3)
-        pos.push(
-          x + nx,
-          altV(x + nx, z + nz) + up,
-          z + nz,
-          x - nx,
-          altV(x - nx, z - nz) + up,
-          z - nz,
-        )
+          // Donde no la hay, va por debajo del suelo de verdad.
+          y = (X, Z) => (ok ? altV(X, Z) + alza(v.c) : alt(X, Z) - 3)
+        pos.push(x + nx, y(x + nx, z + nz), z + nz, x - nx, y(x - nx, z - nz), z - nz)
         if (i) {
           const k = b0 + i * 2
           ix.push(k - 2, k, k - 1, k, k + 1, k - 1)

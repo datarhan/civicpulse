@@ -14,7 +14,7 @@ export default function Tarjeta({ que, alCerrar }) {
         {que.tipo === 'hito' ? (
           <>
             <p className="cp-ciudad__tarjeta-nombre">{que.nombre}</p>
-            <p>{t('ciudad.ficha.artistica')}</p>
+            <p>{t(que.modelo ? 'ciudad.ficha.modelo' : 'ciudad.ficha.artistica')}</p>
           </>
         ) : (
           <dl>

@@ -38,7 +38,7 @@ const alSur = (p) => p.map((n, i) => (i % 2 ? -n : n))
  * los demás módulos: qué altura hay, si aquí hay casas, si esto es un cruce.
  */
 export function creaMundo(ficheros, { plano = false } = {}) {
-  const { edificios, calles, suelo, relieve, inundacion, lugares } = ficheros
+  const { edificios, calles, suelo, relieve, inundacion, lugares, hitos = null } = ficheros
   const { columnas: NX, filas: NZ, lado } = REJILLA
   const X0 = REJILLA.oeste + lado / 2 - ORIGEN.x
   const Z0 = ORIGEN.y - REJILLA.norte + lado / 2
@@ -65,13 +65,19 @@ export function creaMundo(ficheros, { plano = false } = {}) {
   /* El tablero del puente nuevo: ahí la calle no baja al río. */
   const TAB = { a: [-11.2, -3969.9], b: [20, -3845.9] }
   TAB.y = Math.max(alt(...TAB.a), alt(...TAB.b)) + 1
-  function altV(x, z) {
+  /** Cuánto del tablero se ha recorrido, de 0 a 1, y a cuántos metros de su eje. */
+  function enTablero(x, z) {
     const { a, b } = TAB
     const dx = b[0] - a[0]
     const dz = b[1] - a[1]
     const L = dx * dx + dz * dz
-    const t = ((x - a[0]) * dx + (z - a[1]) * dz) / L
-    const d = Math.abs((x - a[0]) * dz - (z - a[1]) * dx) / Math.sqrt(L)
+    return {
+      t: ((x - a[0]) * dx + (z - a[1]) * dz) / L,
+      d: Math.abs((x - a[0]) * dz - (z - a[1]) * dx) / Math.sqrt(L),
+    }
+  }
+  function altV(x, z) {
+    const { t, d } = enTablero(x, z)
     const h = alt(x, z)
     if (d > 9 || t < -0.35 || t > 1.35) return h
     const k = t < 0 ? 1 + t / 0.35 : t > 1 ? 1 - (t - 1) / 0.35 : 1
@@ -140,8 +146,10 @@ export function creaMundo(ficheros, { plano = false } = {}) {
     plano,
     alt,
     altV,
+    enTablero,
     TAB,
     edif,
+    modelos: hitos,
     vias,
     suelo: areas,
     agua: inundacion.map((a) => ({ p: alSur(a.contorno) })),

@@ -59,7 +59,7 @@ export default function Ciudad() {
       <section aria-labelledby="ciudad-limites">
         <h2 id="ciudad-limites">{t('ciudad.limites.titulo')}</h2>
         <ul>
-          {['gasto', 'edificios', 'propiedad', 'ilustracion'].map((k) => (
+          {['gasto', 'edificios', 'propiedad', 'ilustracion', 'monumentos'].map((k) => (
             <li key={k}>{t(`ciudad.limites.${k}`)}</li>
           ))}
         </ul>
