@@ -45,10 +45,15 @@ describe('el mapa de servicios', () => {
     const ids = SERVICIOS.map((s) => s.id)
     expect(COSTURAS.map((c) => [c.servicio, c.anio])).toEqual([
       ['residuos-limpieza', 2014],
+      ['todos', 2015],
       ['transporte', 2016],
+      ['seguridad', 2017],
+      ['cultura', 2017],
+      ['educacion', 2017],
+      ['todos', 2019],
       ['calles-agua-urbanismo', 2023],
     ])
-    expect(COSTURAS.every((c) => ids.includes(c.servicio))).toBe(true)
+    expect(COSTURAS.every((c) => c.servicio === 'todos' || ids.includes(c.servicio))).toBe(true)
   })
 })
 

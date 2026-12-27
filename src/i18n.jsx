@@ -1519,7 +1519,7 @@ export const CATALOGUE = {
       'El coste efectivo de un servicio en un año, del municipio y de sus pares',
     'datos.fila.pmp': 'Un trimestre del periodo medio de pago a proveedores',
     'datos.fila.ejecucion-programas':
-      'Un ejercicio, con ingresos por concepto y gastos por programa y capítulo',
+      'Un ejercicio, con ingresos por artículo y gastos por grupo de programas y capítulo',
     'datos.fila.deuda-viva': 'Un año de deuda viva, con el reparto de los demás ayuntamientos',
     'datos.fila.ipc': 'La serie del índice de precios con que se deflacta',
     'datos.fila.eficiencia-findings': 'Un hallazgo de eficiencia firmado',
@@ -5426,7 +5426,7 @@ export const CATALOGUE = {
       'El cost efectiu d’un servei en un any, del municipi i dels seus parells',
     'datos.fila.pmp': 'Un trimestre del període mitjà de pagament a proveïdors',
     'datos.fila.ejecucion-programas':
-      'Un exercici, amb ingressos per concepte i despeses per programa i capítol',
+      'Un exercici, amb ingressos per article i despeses per grup de programes i capítol',
     'datos.fila.deuda-viva': 'Un any de deute viu, amb el repartiment dels altres ajuntaments',
     'datos.fila.ipc': 'La sèrie de l’índex de preus amb què es deflacta',
     'datos.fila.eficiencia-findings': 'Una troballa d’eficiència signada',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:50:21.402Z",
+  "generatedAt": "2026-12-27T11:03:35.097Z",
   "fuente": {
     "nombre": "CONPREL · Liquidaciones de los presupuestos de las entidades locales",
     "url": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL",
@@ -23,6 +23,7 @@
     "devolucionesSinAplicar": "Saldo de obligaciones por devolución de ingresos pendientes de aplicar al presupuesto a 31 de diciembre",
     "gastosGeneralesAjustado": "Remanente de Tesorería para gastos generales ajustado"
   },
+  "notaRemanente": "En 2014 no hay «Partidas pendientes de aplicación»: la fuente las descuenta ese año dentro de los derechos pendientes de cobro y de las obligaciones pendientes de pago, que por eso no se comparan con los de 2015 en adelante.",
   "ejercicios": [
     {
       "anio": 2014,
@@ -72,7 +73,7 @@
             "importe": 54396.86
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -683,7 +684,7 @@
             "importe": 41600
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -1302,7 +1303,7 @@
             "importe": 39200
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -1897,7 +1898,7 @@
             "importe": 47250
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -2504,7 +2505,7 @@
             "importe": 33600
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -3114,7 +3115,7 @@
             "importe": 37300
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -3741,7 +3742,7 @@
             "importe": 13400
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -4347,7 +4348,7 @@
             "importe": 4500000
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -4992,7 +4993,7 @@
             "importe": 4500000
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -5661,7 +5662,7 @@
             "importe": 19400
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -6343,7 +6344,7 @@
             "importe": 25000
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -7017,7 +7018,7 @@
             "importe": 1783564.73
           }
         ],
-        "conceptos": [
+        "articulos": [
           {
             "codigo": "11",
             "nombre": "Impuestos sobre el capital",
@@ -7854,14 +7855,39 @@
       "nota": "En 2014 no hay fila de limpieza viaria (163): empieza en 2015. Por eso va junto a los residuos."
     },
     {
+      "servicio": "todos",
+      "anio": 2015,
+      "nota": "En 2015 cambia la clasificación por programas y algunos códigos pasan a nombrar otra cosa, como el 134 o el 324. Un mismo código de 2014 y de años posteriores puede no ser lo mismo: cada ejercicio lleva sus nombres."
+    },
+    {
       "servicio": "transporte",
       "anio": 2016,
-      "nota": "Empieza en 2016: antes no hay importe en ese grupo de programa."
+      "nota": "Empieza en 2016: antes no hay importe en ese grupo de programas."
+    },
+    {
+      "servicio": "seguridad",
+      "anio": 2017,
+      "nota": "Desde 2017 incluye las transferencias del grupo 136 (prevención y extinción de incendios). Antes, las transferencias a consorcios se anotaban en el 943, fuera de los servicios."
+    },
+    {
+      "servicio": "cultura",
+      "anio": 2017,
+      "nota": "En 2017 desaparece Administración General de Cultura (330), con su personal. Ese año aparece personal en bibliotecas, equipamientos y promoción cultural (332 a 334) y, sobre todo, en programas de Educación (323 y 326). La fuente no dice qué se reclasificó."
+    },
+    {
+      "servicio": "educacion",
+      "anio": 2017,
+      "nota": "En 2017 desaparece Administración general de educación (320) y aparece personal en los grupos 323 y 326, a la vez que se va el de Administración General de Cultura (330). La fuente no dice qué se reclasificó."
+    },
+    {
+      "servicio": "todos",
+      "anio": 2019,
+      "nota": "En 2019 el gasto de personal de Administración General (920) baja 3,4 M€ y el de todos los demás grupos con personal en 2018 sube, con el total de personal casi igual. La fuente no dice qué se reclasificó. El total de cada servicio de antes y de después de 2019 no se compara."
     },
     {
       "servicio": "calles-agua-urbanismo",
       "anio": 2023,
-      "nota": "El alumbrado público (165) salta ese año. La fuente no dice si costó más o si antes se anotaba en otro programa."
+      "nota": "En 2023 el alumbrado público (165) suma 0,68 M€ de inversión que no se repite, y sus compras pasan de 0,21 a 0,55 M€ y siguen altas. La fuente no dice si costó más o si antes se anotaba en otro programa."
     }
   ],
   "stats": {

@@ -291,7 +291,8 @@ databases are too heavy for the nightly. `check:cadence` reminds at 400 days.
 
 1. Add the year to `EJERCICIOS` (`src/scraper/ejecucion-programas.ts`).
 2. `npm run scrape:ejecucion-programas`. Read the list of published figures that
-   change: a closed year should not move.
+   change: a closed year should not move. It reads the cache; to look for a revised
+   release of a year already downloaded, add `-- --refetch` (every year again).
 3. If a programme group is new, the run stops: place it in
    `src/scraper/servicios-municipales.ts`, or in `FUERA` with its reason.
 

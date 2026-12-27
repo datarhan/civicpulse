@@ -37,7 +37,9 @@ const INE = '46214'
 
 const DIR = join('.cache', 'conprel')
 export const CACHE = {
-  access: (a: number): string => join(DIR, `liquidaciones-${a}-access.zip`),
+  /** El avance y la definitiva no comparten nombre: uno en caché no vale por el otro. */
+  access: (a: number, e: Estado): string =>
+    join(DIR, `liquidaciones-${a}-access${e === 'avance' ? '-avance' : ''}.zip`),
   hoja: (a: number, e: Estado): string =>
     join(DIR, e === 'avance' ? `liquidaciones-${a}-avance.xlsx` : `Liquidaciones_${a}.xls`),
 }
@@ -125,7 +127,14 @@ export async function filasDelMunicipio(
 ): Promise<{ filas: FilasConprel; huella: string }> {
   const dir = mkdtempSync(join(tmpdir(), 'conprel-access-'))
   try {
-    execFileSync('unzip', ['-q', '-j', zip, '-d', dir], { timeout: PLAZO_MS })
+    try {
+      execFileSync('unzip', ['-q', '-j', zip, '-d', dir], { timeout: PLAZO_MS, stdio: 'pipe' })
+    } catch (e) {
+      throw new Error(
+        `[conprel] ${zip} no se abre: si está cortado, bórralo y la pasada siguiente lo baja otra vez`,
+        { cause: e },
+      )
+    }
     const bases = readdirSync(dir).filter((n) => /^\.(accdb|mdb)$/i.test(extname(n)))
     if (bases.length !== 1)
       throw new Error(

@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * Construye public/data/ejecucion-programas.json: lo que el Ayuntamiento ingresó
- * y gastó cada año, por programa y capítulo, según las liquidaciones que publica
+ * Construye public/data/ejecucion-programas.json: ingresos y gastos del
+ * Ayuntamiento cada año, por programa y capítulo, según las liquidaciones que publica
  * el Ministerio de Hacienda (CONPREL).
  *
  *   npm run scrape:ejecucion-programas               con lo que haya en .cache/conprel/
@@ -14,7 +14,9 @@
  * es otro fichero, al céntimo; y cada grupo de programa tiene que estar en el
  * mapa de servicios. Si uno falla se dice y no se escribe ninguno.
  *
- * Antes de escribir imprime qué cifras ya publicadas cambian. La veda electoral
+ * Antes de escribir imprime qué cifras ya publicadas cambian, y si los totales
+ * coinciden con los cierres que publica el Ayuntamiento. Si nada cambia no toca el
+ * fichero: su fecha es la del último cambio, no la de la última vez que se corrió. La veda electoral
  * no lo para, como a `scrape:budget`: son cifras oficiales que no hablan de
  * nadie, y ninguna afirmación publicada sale de ellas.
  */
@@ -24,10 +26,12 @@ import { fileURLToPath } from 'node:url'
 import {
   cambios,
   comprobarEjercicio,
+  cotejarConAyuntamiento,
   EJERCICIOS,
   leerEjercicio,
   MAGNITUDES,
   NOMBRES_REMANENTE,
+  NOTA_REMANENTE,
   type EjecucionProgramasPublicada,
   type EjercicioPublicado,
   type Estado,
@@ -46,18 +50,16 @@ import {
   urlConprel,
 } from './lib/conprel-fetch'
 
-const OUT = join(
-  dirname(fileURLToPath(import.meta.url)),
-  '..',
-  'public/data/ejecucion-programas.json',
-)
+const DATOS = join(dirname(fileURLToPath(import.meta.url)), '..', 'public/data')
+const OUT = join(DATOS, 'ejecucion-programas.json')
+const CIERRES = join(DATOS, 'budget-execution.json')
 
 async function unEjercicio(
   anio: number,
   estado: Estado,
   refetch: boolean,
 ): Promise<EjercicioPublicado> {
-  const zip = CACHE.access(anio)
+  const zip = CACHE.access(anio, estado)
   await traer(urlConprel(anio, 'access'), zip, { firma: 'zip', fetch, refetch })
   const hoja = await traer(urlConprel(anio, estado), CACHE.hoja(anio, estado), {
     firma: 'hoja',
@@ -102,15 +104,11 @@ async function main() {
     for (const anio of EJERCICIOS) {
       rec.attempt()
       const estado: Estado = enAvance.includes(anio) ? 'avance' : 'definitiva'
-      // La base de datos en caché de un avance no sirve cuando sale la definitiva,
-      // y las dos se llaman igual.
-      const yaEsDefinitiva =
-        estado === 'definitiva' &&
-        antes?.ejercicios.find((e) => e.anio === anio)?.estado === 'avance'
       try {
-        ejercicios.push(await unEjercicio(anio, estado, refetch || yaEsDefinitiva))
+        const e = await unEjercicio(anio, estado, refetch)
+        ejercicios.push(e)
         rec.judge()
-        console.log(`[programas] ${anio} (${estado}): cuadra`)
+        console.log(`[programas] ${anio} (${estado}): cuadra · bajado el ${e.descargado}`)
       } catch (e) {
         fallos++
         rec.skip('no-cuadra-o-no-se-lee')
@@ -129,6 +127,7 @@ async function main() {
       ineCode: '46214',
       magnitudes: MAGNITUDES,
       nombresRemanente: NOMBRES_REMANENTE,
+      notaRemanente: NOTA_REMANENTE,
       ejercicios,
       servicios: {
         nota: 'La agrupación en servicios es de CivicPulse, no del Ministerio ni del Ayuntamiento. «obligatorio» dice que el servicio incluye partes que el artículo 26.1 de la Ley de Bases del Régimen Local obliga a prestar, no que lo sea entero.',
@@ -142,6 +141,23 @@ async function main() {
       },
     }
 
+    const { periods } = JSON.parse(readFileSync(CIERRES, 'utf8'))
+    for (const c of cotejarConAyuntamiento(ejercicios, periods)) {
+      if (c.resultado === 'coincide')
+        console.log(`[programas] ${c.anio}: coincide con el cierre del Ayuntamiento`)
+      if (c.resultado === 'difiere')
+        console.warn(
+          `[programas] ${c.anio}: el cierre del Ayuntamiento da OTROS totales: ` +
+            `gastos ${c.gastos}, ingresos ${c.ingresos}`,
+        )
+    }
+
+    const sinFecha = (d: EjecucionProgramasPublicada) => JSON.stringify({ ...d, generatedAt: '' })
+    if (antes && sinFecha(antes) === sinFecha(payload)) {
+      console.log('[programas] nada cambia: el fichero se queda como está')
+      rec.finish()
+      return
+    }
     if (antes) {
       const dichos = cambios(antes, payload)
       console.log(

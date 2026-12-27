@@ -1,16 +1,16 @@
 /**
- * Cuentas liquidadas por programa: lo que el Ayuntamiento ingresó y gastó cada
+ * Cuentas liquidadas por programa: ingresos y gastos del Ayuntamiento de cada
  * año, según la liquidación que remite al Ministerio de Hacienda (CONPREL).
  *
  * Aquí sólo hay dos magnitudes: **obligaciones reconocidas netas**, que son
- * gasto, y **derechos reconocidos netos**, que son ingreso. Los créditos del
+ * gasto, y **derechos reconocidos netos**, que son ingreso, cobrado o no. Los créditos del
  * presupuesto no pasan por este fichero.
  *
  * Tres trampas de la fuente:
  *
  * - `tb_funcional` guarda el mismo dinero a varios niveles: `15`, `153` y
  *   `1531` conviven. Se leen sólo los grupos de TRES cifras; sumar todas las
- *   filas cuenta el gasto dos o tres veces.
+ *   filas cuenta el gasto tres veces o más.
  * - En `tb_economica` el orden de las columnas cambia de un año a otro: el
  *   importe se lee por su nombre, `importer`.
  * - Una fila ausente no es un cero. Aquí queda ausente; el `0.00` que la
@@ -93,6 +93,10 @@ export const NOMBRES_REMANENTE: Record<keyof Remanente, string> = {
   gastosGeneralesAjustado: 'Remanente de Tesorería para gastos generales ajustado',
 }
 
+/** Va en el fichero publicado: sin ella, el salto de 2014 a 2015 se lee como real. */
+export const NOTA_REMANENTE =
+  'En 2014 no hay «Partidas pendientes de aplicación»: la fuente las descuenta ese año dentro de los derechos pendientes de cobro y de las obligaciones pendientes de pago, que por eso no se comparan con los de 2015 en adelante.'
+
 export interface Partida {
   codigo: string
   nombre: string
@@ -109,8 +113,8 @@ export interface EjercicioProgramas {
   anio: number
   estado: Estado
   poblacion: number
-  /** `conceptos`: los artículos de dos cifras. */
-  ingresos: { total: number; capitulos: Partida[]; conceptos: Partida[] }
+  /** `articulos`: los códigos de dos cifras. */
+  ingresos: { total: number; capitulos: Partida[]; articulos: Partida[] }
   gastos: { total: number; capitulos: Partida[]; programas: Programa[] }
   remanente: Remanente
 }
@@ -205,7 +209,7 @@ export function leerEjercicio(anio: number, estado: Estado, f: FilasConprel): Ej
     ingresos: {
       total: suma(ingresos) / 100,
       capitulos: ingresos,
-      conceptos: partidas('I', 2),
+      articulos: partidas('I', 2),
     },
     gastos: {
       total: suma(gastos) / 100,
@@ -270,11 +274,11 @@ export function comprobarEjercicio(
   )
   for (const cap of new Set([
     ...e.ingresos.capitulos.map((c) => c.codigo),
-    ...e.ingresos.conceptos.map((c) => c.codigo[0]),
+    ...e.ingresos.articulos.map((c) => c.codigo[0]),
   ]))
     iguales(
-      `los conceptos no suman el capítulo ${cap} de ingresos`,
-      suma(e.ingresos.conceptos.filter((c) => c.codigo[0] === cap)),
+      `los artículos no suman el capítulo ${cap} de ingresos`,
+      suma(e.ingresos.articulos.filter((c) => c.codigo[0] === cap)),
       suma(e.ingresos.capitulos.filter((c) => c.codigo === cap)),
     )
 
@@ -321,6 +325,7 @@ export interface EjecucionProgramasPublicada {
   ineCode: string
   magnitudes: typeof MAGNITUDES
   nombresRemanente: typeof NOMBRES_REMANENTE
+  notaRemanente: string
   ejercicios: EjercicioPublicado[]
   servicios: {
     nota: string
@@ -336,6 +341,36 @@ export interface EjecucionProgramasPublicada {
   stats: { ejercicios: number; enAvance: number }
 }
 
+export type Cotejo =
+  | { anio: number; resultado: 'coincide' | 'sin-cierre' }
+  | { anio: number; resultado: 'difiere'; gastos: number; ingresos: number }
+
+/**
+ * Los totales de cada ejercicio contra el cierre que publica el Ayuntamiento
+ * (`budget-execution.json`, cuarto trimestre). Que no haya cierre no es que
+ * coincida, y que difieran no invalida ninguna de las dos fuentes: se dice.
+ */
+export function cotejarConAyuntamiento(
+  ejercicios: readonly EjercicioProgramas[],
+  periodos: readonly {
+    year: number
+    trimestre: number | null
+    gastos: { total: { ejecutado: number } }
+    ingresos: { total: { ejecutado: number } }
+  }[],
+): Cotejo[] {
+  return ejercicios.map((e) => {
+    const cierre = periodos.find((p) => p.year === e.anio && p.trimestre === 4)
+    if (!cierre) return { anio: e.anio, resultado: 'sin-cierre' }
+    const gastos = cierre.gastos.total.ejecutado
+    const ingresos = cierre.ingresos.total.ejecutado
+    return enCentimos(gastos) === enCentimos(e.gastos.total) &&
+      enCentimos(ingresos) === enCentimos(e.ingresos.total)
+      ? { anio: e.anio, resultado: 'coincide' }
+      : { anio: e.anio, resultado: 'difiere', gastos, ingresos }
+  })
+}
+
 /** Cada cifra de un ejercicio con su ruta, para comparar dos ediciones. */
 function cifras(e: EjercicioProgramas): Map<string, string> {
   const m = new Map<string, string>([
@@ -349,7 +384,7 @@ function cifras(e: EjercicioProgramas): Map<string, string> {
   }
   pon('gastos, capítulo', e.gastos.capitulos)
   pon('ingresos, capítulo', e.ingresos.capitulos)
-  pon('ingresos, concepto', e.ingresos.conceptos)
+  pon('ingresos, artículo', e.ingresos.articulos)
   for (const p of e.gastos.programas)
     for (const [cap, v] of Object.entries(p.porCapitulo))
       m.set(`programa ${p.codigo}, capítulo ${cap}`, v.toFixed(2))
@@ -358,7 +393,7 @@ function cifras(e: EjercicioProgramas): Map<string, string> {
   return m
 }
 
-/** Qué cifras publicadas se mueven entre dos ediciones, un mensaje por cifra. */
+/** Qué cifras publicadas se mueven entre dos ediciones, un mensaje por cifra. No mira nombres ni el mapa de servicios. */
 export function cambios(
   antes: Pick<EjecucionProgramasPublicada, 'ejercicios'>,
   ahora: Pick<EjecucionProgramasPublicada, 'ejercicios'>,

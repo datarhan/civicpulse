@@ -190,29 +190,35 @@ overwrites it. Change the bot's SQLite instead.
   the same year, a separate file, which the totals must match to the cent.
 - **Surfaces** — `/datos` only.
 - **Magnitudes** — spending is _obligaciones reconocidas netas_, income
-  _derechos reconocidos netos_. No budget credit goes through this file.
+  _derechos reconocidos netos_ (`importer`), collected or not. No budget credit goes
+  through this file. The script compares both totals with the council's own
+  year-end sheets and prints whether they agree; a disagreement does not stop it.
 - **The 500 trap** — asking for a year that is still provisional as `Definitiva`
   answers 500 with an HTML page. The fetch checks the status and the first bytes
   before caching, and the first bytes again when it reads the cache.
 - **Provisional years** — the database does not say so: a provisional year carries
   the same `estado` as the rest. Only the CONPREL page does, in «Consulta datos
   avance». Its workbook also names the sheet differently.
-- **Three code lengths** — `tb_funcional` holds the same money at several levels
-  (`15`, `153`, `1531`). Only the three-digit groups are read; adding every row
-  counts the money two or three times. In `tb_economica` the column order changes
+- **Four code lengths** — `tb_funcional` holds the same money at several levels
+  (`1`, `15`, `153`, `1531`). Only the three-digit groups are read; adding every row
+  counts the money three times or more. In `tb_economica` the column order changes
   between years, so `importer` is read by name.
 - **Reserve codes** (`tb_remanente`) — `01` total = `011` cash + `012` to collect −
   `013` to pay + `2` pending items; `0` for general spending = `01` − `02` doubtful −
   `03` earmarked; `1` adjusted = `0` − `04` − `05`. In 2014 there is no `2`: the
   source nets those items inside `012` and `013`, so those two do not compare with
   later years. It is published as `null`.
-- **Seams** (`COSTURAS`) — street cleaning has no row in 2014; transport starts in
-  2016; street lighting jumps in 2023 and the source does not say why.
+- **Seams** (`COSTURAS`) — the years a series breaks because of how money was
+  coded, not because it changed. The largest: in 2019 staff costs leave group 920
+  and rise in every other group with staff, with the total almost equal; in 2017
+  groups 320 and 330 disappear and their staff reappears elsewhere, mostly in
+  education. Service totals do not compare across them. In 2015 the programme
+  classification changes and some codes name something else.
 - **An unmapped programme group fails the run**; it never falls into «otros». A
   missing row is absent from the file, never 0.
-- **Adding a year** — one entry in `EJERCICIOS`. When a provisional year becomes
-  final the script downloads its database again, and prints every published
-  figure that moves before writing.
+- **Adding a year** — one entry in `EJERCICIOS`. A provisional year and its final
+  version have different names in the cache, so the final one is always
+  downloaded. The script prints every published figure that moves before writing.
 
 ### Budget execution (ejecutado vs presupuestado, quarterly)
 

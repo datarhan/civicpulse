@@ -129,7 +129,7 @@ snapshot → hook), read against `docs/DATA_INTEGRITY.md` first.
   generales» was negative at the end of 2023 and 2024: it is printed with
   its full official name and its sign, without an adjective.
 - Snapshot: per year, state (`definitiva` | `avance`), population, income by
-  chapter and by two-digit concept, spending by programme group × chapter, reserve,
+  chapter and by two-digit article, spending by programme group × chapter, reserve,
   and a hash of the source file.
 - Fixtures are synthetic or carry only this council's rows.
 - Gate before writing: every year's programmes sum to its chapters, and to the
@@ -167,12 +167,16 @@ the 15 services exist to compare over time and for the AI.
 
 Outside the AI's reach in both cities: debt (011), pensions and staff benefits
 (211, 221), transfers to other administrations (941, 943) and the grants of group
-136, which appear in 2017 just as 943 falls by a similar amount.
+136: the fee paid to consortia (concept 467), booked under 943 until 2016.
 
 Known seams, declared in the snapshot and on the page: 2014 has no
 street-cleaning row (it moves with waste, hence the merge); transport starts in
-2016; street lighting jumps in 2023, probably because its bills were coded elsewhere before. A missing row
-reads «sin importe en ese ejercicio», never «0 €».
+2016; street lighting jumps in 2023 and the source does not say why. The data audit of
+27 December 2026 found two larger ones: in 2017 the general groups of culture (330)
+and education (320) disappear and their staff reappears mostly in education; in 2019
+staff costs leave group 920 and rise in every other group with staff, with the total
+almost equal. Total spending by service does not compare across those years, and the
+page must say so. A missing row reads «sin importe en ese ejercicio», never «0 €».
 
 ## 5. The AI city
 

@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import {
   centimos,
   comprobarEjercicio,
+  cotejarConAyuntamiento,
   leerEjercicio,
   NOMBRES_REMANENTE,
   type EjercicioProgramas,
@@ -114,9 +115,9 @@ describe('comprobarEjercicio', () => {
       /cap[ií]tulo/i,
     ],
     [
-      'un concepto de ingresos',
-      (e: EjercicioProgramas) => (e.ingresos.conceptos[0].importe += 0.01),
-      /concepto/i,
+      'un artículo de ingresos',
+      (e: EjercicioProgramas) => (e.ingresos.articulos[0].importe += 0.01),
+      /artículo/i,
     ],
     [
       'la suma del remanente',
@@ -146,5 +147,26 @@ describe('comprobarEjercicio', () => {
     [2024, 37738690.08, 36845461.01],
   ] as const)('%i cuadra consigo mismo', (a, gastos, ingresos) => {
     expect(comprobarEjercicio(leer(a), { gastos, ingresos })).toEqual([])
+  })
+})
+
+describe('cotejarConAyuntamiento', () => {
+  const cierre = (year: number, gastos: number, ingresos: number, trimestre = 4) => ({
+    year,
+    trimestre,
+    gastos: { total: { ejecutado: gastos } },
+    ingresos: { total: { ejecutado: ingresos } },
+  })
+  const desenlace = (periodos: ReturnType<typeof cierre>[]) =>
+    cotejarConAyuntamiento([leer(2025)], periodos)
+  it('tres desenlaces, sin confundir «no hay cierre» con «coincide»', () => {
+    expect(desenlace([cierre(2025, 40344388.83, 58166697.85)])).toEqual([
+      { anio: 2025, resultado: 'coincide' },
+    ])
+    expect(desenlace([cierre(2025, 40344388.83, 58166697.84)])).toEqual([
+      { anio: 2025, resultado: 'difiere', gastos: 40344388.83, ingresos: 58166697.84 },
+    ])
+    expect(desenlace([])).toEqual([{ anio: 2025, resultado: 'sin-cierre' }])
+    expect(desenlace([cierre(2025, 1, 1, 2)])).toEqual([{ anio: 2025, resultado: 'sin-cierre' }])
   })
 })

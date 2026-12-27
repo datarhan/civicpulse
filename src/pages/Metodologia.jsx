@@ -896,9 +896,11 @@ function ContratoEditorial() {
             dato», nunca como 0 €: un capítulo de verdad a cero viene escrito como 0 en el fichero.
             Un total que falta tampoco se rehace sumando capítulos, porque sería una suma nuestra
             presentada como cifra del ministerio. Aparte, /datos ofrece las cuentas ya liquidadas
-            por programa, de la base de datos de liquidaciones del mismo ministerio: lo gastado son
-            obligaciones reconocidas netas y lo ingresado, derechos reconocidos netos. El último
-            ejercicio puede ser un avance provisional, y el fichero lo dice.
+            por programa, de la base de datos de liquidaciones del mismo ministerio. Lo gastado son
+            obligaciones reconocidas netas; los ingresos, derechos reconocidos netos: lo que se
+            reconoció a favor del Ayuntamiento ese año, cobrado o no. El último ejercicio puede ser
+            un avance provisional, y el fichero lo dice, igual que dice en qué años las cuentas
+            cambiaron de sitio y no se comparan.
           </li>
           <li>
             <strong>Plataforma de Rendición de Cuentas</strong> — por ejercicio, si el Ayuntamiento

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import * as XLSX from 'xlsx'
 import {
+  CACHE,
   ejerciciosEnAvance,
   filasDelMunicipio,
   resumenDelMinisterio,
@@ -47,6 +48,13 @@ describe('ejerciciosEnAvance', () => {
   })
   it('con el bloque y sin liquidaciones, ninguno', () => {
     expect(ejerciciosEnAvance(PAGINA.replace("'2025', 'Liq", "'2025', 'Otr"))).toEqual([])
+  })
+})
+
+describe('CACHE', () => {
+  it('el avance y la definitiva de un ejercicio no comparten fichero', () => {
+    expect(CACHE.access(2025, 'avance')).not.toBe(CACHE.access(2025, 'definitiva'))
+    expect(CACHE.hoja(2025, 'avance')).not.toBe(CACHE.hoja(2025, 'definitiva'))
   })
 })
 
@@ -142,6 +150,11 @@ describe('resumenDelMinisterio', () => {
 })
 
 describe('filasDelMunicipio', () => {
+  it('un zip cortado dice qué fichero hay que borrar', async () => {
+    const roto = join(dir, 'roto.zip')
+    writeFileSync(roto, ZIP)
+    await expect(filasDelMunicipio(roto)).rejects.toThrow(/roto\.zip.*bórralo/)
+  })
   it('un zip sin base de datos se para, y no deja la carpeta temporal', async () => {
     const antes = readdirSync(tmpdir()).filter((n) => n.startsWith('conprel-access-'))
     writeFileSync(join(dir, 'leeme.txt'), 'nada')
