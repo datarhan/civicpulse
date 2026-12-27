@@ -205,6 +205,13 @@ export const DEFAULT_EXPECTATIONS: DatasetExpectation[] = [
     hint: 'npm run scrape:deuda-viva',
   },
   {
+    file: 'ejecucion-programas.json',
+    cls: 'manual' as const,
+    // Una entrega al año: el avance del ejercicio cerrado sale en noviembre.
+    maxAgeDays: 400,
+    hint: 'npm run scrape:ejecucion-programas (cada noviembre, tras el avance)',
+  },
+  {
     file: 'coste-efectivo.json',
     cls: 'manual' as const,
     // Una entrega al año, publicada en otoño; 430 cubre el ciclo con margen.

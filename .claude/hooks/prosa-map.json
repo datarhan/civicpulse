@@ -113,6 +113,9 @@
       "/eficiencia/:id",
       "/metodologia"
     ],
+    "ejecucion-programas.json": [
+      "/datos"
+    ],
     "elections.json": [
       "/cargos/:slug",
       "/datos"

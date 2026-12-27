@@ -283,6 +283,19 @@ Two properties worth keeping:
 Year-round cover comes from the same check running in `scrape:all`, which
 notices an off-season publication but does not fetch it.
 
+### By hand each November — `scrape:ejecucion-programas`
+
+The Ministry publishes the settled accounts of the closed year as a provisional
+release (_avance_) at the end of November. Nothing runs this automatically: the
+databases are too heavy for the nightly. `check:cadence` reminds at 400 days.
+
+1. Add the year to `EJERCICIOS` (`src/scraper/ejecucion-programas.ts`).
+2. `npm run scrape:ejecucion-programas`. Read the list of published figures that
+   change: a closed year should not move. It reads the cache; to look for a revised
+   release of a year already downloaded, add `-- --refetch` (every year again).
+3. If a programme group is new, the run stops: place it in
+   `src/scraper/servicios-municipales.ts`, or in `FUERA` with its reason.
+
 ### Every pusher must appear in `deploy-vercel.yml`
 
 The `workflow_run` list held **one** workflow of six until 2026-08-12. The other

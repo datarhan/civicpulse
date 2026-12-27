@@ -1486,6 +1486,8 @@ export const CATALOGUE = {
       'El texto y la foto de cada queja son de quien la envía: no los licenciamos.',
     'datos.licencia.nota.promesas':
       'La cita de cada promesa es de su fuente, que se enlaza: la licencia no la cubre.',
+    'datos.licencia.nota.ejecucion-programas':
+      'El último ejercicio puede ser un avance del Ministerio.',
     'datos.fila.officials': 'Un cargo de la corporación (quienes ya no lo son van aparte)',
     'datos.fila.budget': 'El presupuesto de un ejercicio: totales y capítulos',
     'datos.fila.tenders':
@@ -1516,6 +1518,8 @@ export const CATALOGUE = {
     'datos.fila.coste-efectivo':
       'El coste efectivo de un servicio en un año, del municipio y de sus pares',
     'datos.fila.pmp': 'Un trimestre del periodo medio de pago a proveedores',
+    'datos.fila.ejecucion-programas':
+      'Un ejercicio, con ingresos por artículo y gastos por grupo de programas y capítulo',
     'datos.fila.deuda-viva': 'Un año de deuda viva, con el reparto de los demás ayuntamientos',
     'datos.fila.ipc': 'La serie del índice de precios con que se deflacta',
     'datos.fila.eficiencia-findings': 'Un hallazgo de eficiencia firmado',
@@ -5390,6 +5394,7 @@ export const CATALOGUE = {
       'El text i la foto de cada queixa són de qui l’envia: no els llicenciem.',
     'datos.licencia.nota.promesas':
       'La cita de cada promesa és de la seua font, que s’enllaça: la llicència no la cobreix.',
+    'datos.licencia.nota.ejecucion-programas': 'L’últim exercici pot ser un avanç del Ministeri.',
     'datos.fila.officials': 'Un càrrec de la corporació (els qui ja no ho són van a banda)',
     'datos.fila.budget': 'El pressupost d’un exercici: totals i capítols',
     'datos.fila.tenders':
@@ -5420,6 +5425,8 @@ export const CATALOGUE = {
     'datos.fila.coste-efectivo':
       'El cost efectiu d’un servei en un any, del municipi i dels seus parells',
     'datos.fila.pmp': 'Un trimestre del període mitjà de pagament a proveïdors',
+    'datos.fila.ejecucion-programas':
+      'Un exercici, amb ingressos per article i despeses per grup de programes i capítol',
     'datos.fila.deuda-viva': 'Un any de deute viu, amb el repartiment dels altres ajuntaments',
     'datos.fila.ipc': 'La sèrie de l’índex de preus amb què es deflacta',
     'datos.fila.eficiencia-findings': 'Una troballa d’eficiència signada',
