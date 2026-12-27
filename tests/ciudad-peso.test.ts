@@ -30,8 +30,11 @@ function alcanza(desde: string[], tambien: boolean, sin = new Set<string>()) {
 }
 
 describe.skipIf(!js.length)('el peso de la ciudad, en dist/', () => {
-  const entrada = [...readFileSync('dist/index.html', 'utf8').matchAll(/assets\/([\w.-]+\.js)/g)]
-  const deTodas = js.length ? alcanza([...entrada.map((m) => m[1])], false) : new Set<string>()
+  // `skipIf` se salta las pruebas, no este cuerpo: sin `dist/` (el trabajo de unidad de la CI)
+  // nada de aquí puede leerlo.
+  const html = js.length ? readFileSync('dist/index.html', 'utf8') : ''
+  const entrada = [...html.matchAll(/assets\/([\w.-]+\.js)/g)]
+  const deTodas = alcanza([...entrada.map((m) => m[1])], false)
   const pagina = js.filter((f) => /^Ciudad-/.test(f))
   const suyos = [...alcanza(pagina, true, deTodas)]
 
