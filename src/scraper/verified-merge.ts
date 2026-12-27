@@ -391,9 +391,10 @@ function reclassifiedClaim(claim: PlenoClaim, type: ClaimType): PlenoClaim {
  * La verificación que publica una entrada: la suya, con lo que estampa la
  * ENTRADA —el canal, la retirada; en una bajada del curador, quién la decidió y
  * quién firmó la última enmienda del motivo; en una subida, quién la firmó y por
- * qué vale un registro posterior—, todo lo que `validateOverlay` comprueba. Sin retirada ni bajada del curador, las claves salen en el orden de
- * siempre y el monolito no cambia de bytes. Quién decidió viaja como CLASE
- * (`claseDeFirma`): la firma cruda se queda en la entrada.
+ * qué vale un registro posterior—, todo lo que `validateOverlay` comprueba. Sin
+ * retirada ni bajada del curador, las claves salen en el orden de siempre y el
+ * monolito no cambia de bytes. Quién decidió viaja como CLASE (`claseDeFirma`):
+ * la firma cruda se queda en la entrada.
  */
 function publicadaDesde(e: OverlayEntry): VerificacionPublicada {
   const {
