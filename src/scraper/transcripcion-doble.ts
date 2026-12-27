@@ -340,6 +340,11 @@ function alisarVoces(voces: (string | null)[], abreFrase: readonly boolean[]): v
   }
 }
 
+/** Una línea como se escribe en la transcripción. */
+export const lineaDeTranscripcion = (
+  l: Pick<LineaDoble, 'inicio' | 'fin' | 'voz' | 'texto'>,
+): string => `[${l.inicio.toFixed(1)} → ${l.fin.toFixed(1)}] (${l.voz}) ${l.texto}`
+
 export function unirTrozo(
   trozo: { texto: string; palabras: readonly PalabraCronometrada[]; duracion: number },
   { desplazamiento, indice }: { desplazamiento: number; indice: number },
@@ -504,9 +509,7 @@ export function unirTrozo(
   return {
     ok: true,
     lineas,
-    texto: lineas
-      .map((l) => `[${l.inicio.toFixed(1)} → ${l.fin.toFixed(1)}] (${l.voz}) ${l.texto}`)
-      .join('\n'),
+    texto: lineas.map(lineaDeTranscripcion).join('\n'),
     sostenidas: sim.filter((s) => s >= PARECIDAS).length / a.length,
   }
 }

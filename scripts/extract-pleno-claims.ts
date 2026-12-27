@@ -12,7 +12,7 @@
  * are natural-language by nature).
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs'
-import { resolve, basename } from 'node:path'
+import { join, resolve, basename } from 'node:path'
 import { extractClaimsWithLlm } from '../src/scraper/pleno-claim-llm'
 import type {
   PlenoClaim,
@@ -21,6 +21,7 @@ import type {
   ClaimTopic,
 } from '../src/scraper/pleno-claim'
 import { ALLOWED_CLAIM_TYPES, ALLOWED_CLAIM_TOPICS } from '../src/scraper/pleno-claim'
+import { buscadorDeCitas, ocultarDisputas, type Ocultacion } from '../src/scraper/citas-sin-disputa'
 import { assessTranscript } from '../src/scraper/transcript-quality'
 import { alignSpeakerMap, blocResolverFor } from '../src/scraper/speaker-map-align'
 import { parseDiarizedTranscript, transcripcionConNombres } from '../src/scraper/voice-id'
@@ -36,12 +37,13 @@ import { anotarDesenlace, decidirDesenlace } from '../src/scraper/pleno-claims-d
 import { vedaActiva } from './lib/veda'
 
 const OUT_PATH = resolve('public/data/pleno-claims-suggestions.json')
-// Both of these are read one file at a time, keyed by plenoId, so the
+// These are read one file at a time, keyed by plenoId, so the
 // data-graph scanner — which looks for literal `.json` paths — cannot see
 // them. Declared here, beside the code, so `check:data-graph` can hold the
 // graph to it.
 // data-graph: reads pleno-transcripts/
 // data-graph: reads pleno-speaker-map/
+// data-graph: reads pleno-disputas/
 const TRANSCRIPT_DIR = resolve('public/data/pleno-transcripts')
 const PLENOS_PATH = resolve('public/data/plenos.json')
 const OFFICIALS_PATH = resolve('public/data/officials.json')
@@ -82,6 +84,28 @@ function loadAgendaFor(plenoId: string) {
   }
   const p = doc.plenos?.find((x) => x.id === plenoId)
   return p?.agenda ?? []
+}
+
+/**
+ * Las líneas que el motor de dos modelos marcó, ocultas; null si la transcripción
+ * es de otro motor. Un texto de ése sin su ficha se reconoce por la copia que deja
+ * en `.cache/`: sólo en la máquina que lo hizo, así que no sustituye a publicarla.
+ */
+function sinDisputas(plenoId: string, transcript: string): Ocultacion | null {
+  const ficha = join('pleno-disputas', `${plenoId}.json`)
+  if (existsSync(resolve(ficha))) {
+    let doc: unknown = null
+    try {
+      doc = JSON.parse(readFileSync(resolve(ficha), 'utf8'))
+    } catch {
+      return { ok: false, motivo: `${ficha} no se puede leer` }
+    }
+    return ocultarDisputas(transcript, doc, plenoId)
+  }
+  const copia = resolve('.cache/transcripcion-doble', plenoId, 'transcripcion.txt')
+  if (existsSync(copia) && readFileSync(copia, 'utf8') === transcript)
+    return { ok: false, motivo: `es del motor de dos modelos y falta ${ficha}` }
+  return null
 }
 
 /**
@@ -141,6 +165,18 @@ async function runOne(
     )
     return []
   }
+  const filtro = sinDisputas(plenoId, transcript)
+  if (filtro?.ok === false) {
+    process.stderr.write(`[extract·claims] ${plenoId}: ${filtro.motivo}; no se extrae\n`)
+    return []
+  }
+  if (filtro) {
+    const o = filtro.ocultas
+    process.stdout.write(
+      `[extract·claims]   ${plenoId} · ${o.total} de ${filtro.lineas} líneas ocultas al modelo ` +
+        `(${o.disputadas} en disputa, ${o.conHoraEstimada} con hora estimada)\n`,
+    )
+  }
   const agendaItems = loadAgendaFor(plenoId)
   // En veda electoral (LOREG) no se atribuye nada: ni grupo ni persona. Una
   // sesión sin grupos todavía se extrae igual, con `speakerGroup: null`, que es lo
@@ -180,7 +216,7 @@ async function runOne(
 
   // Log every ~5% of windows processed so long runs aren't silent.
   let lastReport = -1
-  const res = await extractClaimsWithLlm(transcript, {
+  const res = await extractClaimsWithLlm(filtro?.texto ?? transcript, {
     plenoId,
     plenoDate: pleno.date,
     currentSeats,
@@ -188,6 +224,7 @@ async function runOne(
     minConfidence,
     concurrency,
     resolveBloc,
+    citaAdmitida: filtro ? buscadorDeCitas(filtro.texto) : undefined,
     onWindow: ({ index, total, claimsKept }) => {
       const pct = Math.floor(((index + 1) / total) * 20) // 5% buckets
       if (pct > lastReport) {
@@ -206,6 +243,12 @@ async function runOne(
       `${res.stats.windowsUnanswered ? `, ${res.stats.windowsUnanswered} NO ANSWER` : ''}) · ` +
       `${res.stats.claimsEmitted} kept · ${res.stats.droppedLowConfidence} dropped\n`,
   )
+  if (filtro) {
+    process.stdout.write(
+      `[extract·claims]   ${plenoId} · ${res.stats.citasNoAdmitidas} cita(s) descartada(s): no están ` +
+        'seguidas en líneas sin marcar\n',
+    )
+  }
   if (resolveBloc) {
     // Con mapa, siempre: «0 retenidas» y «no se miró» no pueden leerse igual.
     const r = res.stats.blocsRetenidos

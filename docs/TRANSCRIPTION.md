@@ -224,10 +224,16 @@ Before it could feed anything public:
 
 - a person who speaks good Valencian listens to a sample of flagged **and
   unflagged** lines; nobody has yet;
-- the claim extractor refuses to quote a flagged line or one with an estimated
-  time. It does not read `disputas.json` today, which is why the command refuses to
-  write under `public/` and neither `transcribe-pleno.sh` nor the /hallazgos
-  pipeline calls it;
+- whatever publishes a transcript of this engine leaves its `disputas.json` in
+  `pleno-disputas/<id>.json`. `extract:pleno-claims` reads it there: it hides
+  every flagged or estimated-time line from the model, drops any quote that does
+  not sit whole inside a run of clean lines, and refuses the session if the file
+  does not match the text (`src/scraper/citas-sin-disputa.ts`). A missing file is
+  only noticed on the machine that ran the engine, by its copy in `.cache/`;
+- the other readers of a transcript do the same. Votes, promise suggestions, the
+  speaker map and the agents' corpus still read flagged lines, which is why the
+  command refuses to write under `public/` and neither `transcribe-pleno.sh` nor
+  the /hallazgos pipeline calls it;
 - the session is checked for quotes already published from the old text.
 
 A line only one model heard has no voice (`UNKNOWN`): inheriting the previous one
