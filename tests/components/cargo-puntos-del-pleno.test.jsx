@@ -90,5 +90,7 @@ describe.each(['es', 'ca'])('puntos del pleno en la ficha de un cargo · %s', (l
     expect(texto).not.toMatch(/proponente|proposant/)
     expect(texto).toMatch(lang === 'es' ? /17 de junio de 2023/ : /17 de juny del? 2023/)
     expect(texto).not.toMatch(/\{fecha\}/)
+    // La nota de residuos es para quien tiene un área de medio ambiente.
+    expect(texto).not.toContain(CATALOGUE[lang]['cargos.detalle.agenda.nota.residuos'])
   })
 })

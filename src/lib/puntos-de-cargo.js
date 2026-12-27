@@ -19,6 +19,10 @@ import { canonicalizeDepartments } from '../scraper/departments'
  *    razón firmada, a otra concejalía que la de Emergencia climática. No se
  *    mueve a nadie: deducir aquí otro dueño sería nombrar sin firma.
  *
+ * Lo que NO arregla: varias áreas caen en el mismo `departmentSlug`, y un punto
+ * con la cabecera de un departamento sale también en la ficha de otro cargo que
+ * comparte ese tema (FOMENTO ECONÓMICO, en la de Fondos Europeos). La nota lo dice.
+ *
  * La portada cuenta los del alcalde con esta misma función, para que su cifra y
  * la de la ficha no se separen.
  */
@@ -29,7 +33,7 @@ export const MANDATO_DESDE = '2023-06-17'
 // Sin mirar hacia atrás (`(?<!…)`): Safari anterior a 16.4 no lo admite, y ahí
 // el fallo es de sintaxis y tumba la página. El borde evita «promoció»; el
 // singular, la cabecera «Mocions» que a veces se cuela al final de otro punto.
-const MOCION = /(?:^|[^\p{L}])moci[oó]n?(?!\p{L})/iu
+const MOCION = /(?:^|[^\p{L}])moci[oóò]n?(?!\p{L})/iu
 const RESIDUOS = /residu|basura|brossa|\brsu\b/i
 
 /** ¿Es una moción de un grupo municipal? */

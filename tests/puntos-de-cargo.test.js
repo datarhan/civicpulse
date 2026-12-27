@@ -22,6 +22,7 @@ describe('esMocion', () => {
       "Assumptes d'Urgència. 21/2025/PGRU, Moció conjunta del Grup Polític Compromís",
       'Despatx d’Urgència. 11.1. 35/2023/PGRU Moción PSPV-PSOE',
       "Despatx d'urgència. 8.1. Mocio",
+      'MOCIÒ que presenta el grup',
     ])
       expect(esMocion(t), t).toBe(true)
   })
@@ -108,8 +109,19 @@ describe('sobre los datos publicados', () => {
     expect(listas.reduce((n, [, l]) => n + l.length, 0)).toBeGreaterThan(100)
     for (const [slug, lista] of listas)
       for (const p of lista) {
+        // Sonda aparte de `esMocion`: comprobarlo sólo con ella sería circular.
+        expect(p.title, slug).not.toMatch(/gru(p|po|ps|pos) (municipal|pol[ií]tic)[^]*sobre/i)
+        expect(p.title, slug).not.toMatch(/^\s*moci/i)
         expect(esMocion(p.title), `${slug}: ${p.title}`).toBe(false)
         expect(p.plenoDate >= MANDATO_DESDE, `${slug}: ${p.plenoDate}`).toBe(true)
       }
+  })
+
+  it('ningún punto de residuos sale como medio ambiente, y los hay en los datos', () => {
+    const esResiduos = (p) =>
+      p.departmentSlug === 'medio-ambiente' &&
+      /residus? s[oò]lids|residuos s[oó]lidos/i.test(p.title)
+    expect(agendas.plenos.flatMap((p) => p.agenda).filter(esResiduos).length).toBeGreaterThan(2)
+    for (const [slug, lista] of listas) expect(lista.filter(esResiduos), slug).toEqual([])
   })
 })

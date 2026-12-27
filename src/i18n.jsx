@@ -3738,6 +3738,7 @@ export const CATALOGUE = {
     'cargos.detalle.agenda.noDisponible':
       'No se ha podido cargar el orden del día de los plenos; no significa que no haya puntos.',
     'cargos.detalle.agenda.more': '+ {n} puntos anteriores',
+    'cargos.detalle.agenda.more.uno': '+ 1 punto anterior',
     'cargos.detalle.quejas.eyebrow': 'Canal ciudadano',
     'cargos.detalle.quejas.title': 'Quejas que el canal le asigna por categoría',
     'cargos.detalle.biografia': 'Biografía →',
@@ -3747,7 +3748,9 @@ export const CATALOGUE = {
     'cargos.detalle.quejas.empty': 'Sin quejas asignadas actualmente.',
     'cargos.detalle.methodology': 'Las promesas se atribuyen al partido, no a personas.',
     'cargos.detalle.agenda.nota':
-      'El orden del día no siempre dice qué concejalía propone un punto: el área se deduce del departamento que nombra o de las palabras del título, y puede fallar. No se cuentan las mociones, que las presentan los grupos; ni las sesiones anteriores al {fecha}, cuando se constituyó esta corporación; ni la recogida de residuos como asunto de medio ambiente, porque ninguna delegación la nombra.',
+      'Se eligen por tema, con las áreas que tiene hoy. El orden del día no siempre dice qué concejalía propone un punto: el tema se deduce del departamento que figura en él o de las palabras del título. Varios cargos comparten tema, así que aquí puede haber puntos de otra concejalía. No se cuentan las mociones, que las presentan los grupos, ni las sesiones anteriores al {fecha}, cuando se constituyó esta corporación.',
+    'cargos.detalle.agenda.nota.residuos':
+      'Tampoco la recogida de residuos: ninguna delegación la menciona por su nombre, y eso no quiere decir que nadie se encargue de ella.',
     'cargos.detalle.methodology.link': 'Leer metodología →',
 
     'encaje.eyebrow': 'Encaje declarado',
@@ -7415,6 +7418,7 @@ export const CATALOGUE = {
     'cargos.detalle.agenda.noDisponible':
       'No s’ha pogut carregar l’ordre del dia dels plens; no significa que no hi haja punts.',
     'cargos.detalle.agenda.more': '+ {n} punts anteriors',
+    'cargos.detalle.agenda.more.uno': '+ 1 punt anterior',
     'cargos.detalle.quejas.eyebrow': 'Canal ciutadà',
     'cargos.detalle.quejas.title': 'Queixes que el canal li assigna per categoria',
     'cargos.detalle.biografia': 'Biografia →',
@@ -7424,7 +7428,9 @@ export const CATALOGUE = {
     'cargos.detalle.quejas.empty': 'Sense queixes assignades actualment.',
     'cargos.detalle.methodology': "Les promeses s'atribueixen al partit, no a persones.",
     'cargos.detalle.agenda.nota':
-      'L’ordre del dia no sempre diu quina regidoria proposa un punt: l’àrea es dedueix del departament que nomena o de les paraules del títol, i pot fallar. No es compten les mocions, que les presenten els grups; ni les sessions anteriors al {fecha}, quan es va constituir esta corporació; ni l’arreplega de residus com a assumpte de medi ambient, perquè cap delegació la nomena.',
+      'Es trien per tema, amb les àrees que té hui. L’ordre del dia no sempre diu quina regidoria proposa un punt: el tema es dedueix del departament que hi figura o de les paraules del títol. Diversos càrrecs comparteixen tema, així que ací pot haver-hi punts d’una altra regidoria. No es compten les mocions, que les presenten els grups, ni les sessions anteriors al {fecha}, quan es va constituir esta corporació.',
+    'cargos.detalle.agenda.nota.residuos':
+      'Tampoc la recollida de residus: cap delegació l’esmenta pel seu nom, i això no vol dir que ningú no se n’encarregue.',
     'cargos.detalle.methodology.link': 'Llegir metodologia →',
 
     'encaje.eyebrow': 'Encaix declarat',
@@ -7637,7 +7643,7 @@ export const CATALOGUE = {
     'landing.alcalde.promesas.title': 'Promeses documentades del partit {grupo}',
     'landing.alcalde.puntos': 'punts en ple',
     'landing.alcalde.puntos.title':
-      'Punts de l’orde del dia relacionats amb les àrees de l’alcalde, en esta corporació i sense comptar mocions',
+      'Punts de l’ordre del dia relacionats amb les àrees de l’alcalde, en esta corporació i sense comptar mocions',
     'landing.alcalde.gobierno': 'Govern municipal',
     'landing.alcalde.tope': 'límit del pressupost {anio}',
     'landing.alcalde.definitivo.title':

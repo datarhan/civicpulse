@@ -1170,6 +1170,7 @@ export default function CargoDetalle() {
             {rellena(t('cargos.detalle.agenda.nota'), {
               fecha: fmtDateLong(MANDATO_DESDE, locale),
             })}
+            {slugs.includes('medio-ambiente') && ` ${t('cargos.detalle.agenda.nota.residuos')}`}
           </p>
         )}
         {agendaConteo.estado !== 'listo' ? (
@@ -1214,7 +1215,9 @@ export default function CargoDetalle() {
                 className="mono"
                 style={{ fontSize: 'var(--fs-micro)', color: 'var(--ink50)', paddingTop: 4 }}
               >
-                {t('cargos.detalle.agenda.more').replace('{n}', agendaItems.length - 12)}
+                {agendaItems.length === 13
+                  ? t('cargos.detalle.agenda.more.uno')
+                  : t('cargos.detalle.agenda.more').replace('{n}', agendaItems.length - 12)}
               </div>
             )}
           </div>
