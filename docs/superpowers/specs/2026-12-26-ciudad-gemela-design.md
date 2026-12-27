@@ -481,6 +481,28 @@ the run began, so our own rule voids it.
   half the speed of the first valid run. That is a harder condition than the gate asks for.
 - It does not show how much is left above 30, nor whether an unrestricted phone heats up
   in three minutes. The sharpness ended at its lowest, 1.
+
+**Fourth result, 2026-12-27: it passes, and this run counts.** Same iPhone, not a recent
+high-end model, same version as the third run. It reached 60 with the town stopped, both
+before and after:
+
+| Measure                            | Phone  |
+| ---------------------------------- | ------ |
+| Mean frames per second (30 needed) | 34.8   |
+| Last 30 seconds                    | 36.8   |
+| Whole municipality                 | 32     |
+| Slowest ten seconds                | 31.4   |
+| Slowest single frame               | 116 ms |
+| Seconds until it is ready          | 2.9    |
+
+**Level chosen for phones: the approved look, with automatic sharpness.** Step 3 draws the
+town in three.js, and carries these over: the noise image, far trees in one order per
+species, buildings and streets in pieces, and the sharpness that lowers itself.
+
+- The sharpness ended at 1, its lowest, where edges look rougher. The margin is thin: any
+  new effect has to be measured again.
+- Not measured: another phone, an Android above all; pinching; loading over mobile data;
+  memory; a summer's day.
   The approved look is not in question on a computer.
 
 ## 8. Editorial rules
@@ -605,5 +627,5 @@ The look was redone three times until the maintainer approved the fourth version
 - Known defects to fix in step 3: rooftop boxes are plain up close; the flood is a flat
   sheet and cars drive through it.
 - On the maintainer's Mac it runs at about 117 frames per second with 9 million
-  triangles. The phone version, with fewer trees, people and cars, reaches 28.6 on a real
+  triangles. The phone version, with fewer trees, people and cars, reaches 34.8 on a real
   phone, where 30 are needed (§7).
