@@ -3,20 +3,24 @@
   "generadoDe": "src",
   "snapshots": {
     "agua-informe-anual.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "agua-pares.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "agua.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "area-fit.json": [
       "/cargos",
       "/cargos/:slug"
     ],
     "asociaciones.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "auto-curation-queue.json": [
       "/curator"
@@ -26,34 +30,49 @@
       "/cambios",
       "/contratos",
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ],
     "bibliotecas.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "boe.json": [
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ],
     "bop.json": [
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/quejas"
     ],
     "budget-execution.json": [
       "/",
       "/datos",
+      "/laboratorio/ciudad",
       "/presupuesto"
     ],
     "budget.json": [
       "/",
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/presupuesto"
+    ],
+    "ciudad/ciudad.json": [
+      "/datos",
+      "/laboratorio/ciudad"
+    ],
+    "ciudad/lugares.json": [
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "civic-poi.json": [
       "/",
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "competencias.json": [
       "/cargos",
@@ -64,13 +83,16 @@
     "consell-cv.json": [
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/quejas"
     ],
     "coste-efectivo.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "coste-esperado.json": [
       "/datos",
+      "/laboratorio/ciudad",
       "/laboratorio/coste-esperado"
     ],
     "cpv-labels.json": [
@@ -78,16 +100,19 @@
       "/contratos"
     ],
     "criminalidad.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "ctbg.json": [
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/quejas"
     ],
     "dea.json": [
       "/about",
       "/datos",
+      "/laboratorio/ciudad",
       "/laboratorio/frontera",
       "/metodologia",
       "/nosotros"
@@ -98,12 +123,14 @@
     ],
     "deuda-viva.json": [
       "/datos",
+      "/laboratorio/ciudad",
       "/presupuesto"
     ],
     "eficiencia-findings.json": [
       "/datos",
       "/eficiencia",
-      "/gestion"
+      "/gestion",
+      "/laboratorio/ciudad"
     ],
     "eficiencia-preguntas.json": [
       "/eficiencia",
@@ -114,17 +141,20 @@
       "/metodologia"
     ],
     "ejecucion-programas.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "elections.json": [
       "/cargos/:slug",
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "empleo.json": [
       "/",
       "/datos",
       "/empleo",
-      "/empleo/:id"
+      "/empleo/:id",
+      "/laboratorio/ciudad"
     ],
     "entities.json": [
       "/contratos"
@@ -152,6 +182,7 @@
       "/contratos",
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/metodologia",
       "/quejas",
       "/quejas/:id",
@@ -159,21 +190,25 @@
     ],
     "incendios-perimetros.json": [
       "/",
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "incendios.json": [
       "/",
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "indicadores.json": [
       "/datos",
       "/eficiencia",
       "/eficiencia/:id",
       "/gestion",
+      "/laboratorio/ciudad",
       "/metodologia"
     ],
     "ipc.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "ispa.json": [
       "/cargos"
@@ -201,7 +236,8 @@
     "obras.json": [
       "/",
       "/contratos",
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "officials-social.json": [
       "/cargos"
@@ -218,6 +254,7 @@
       "/eficiencia/:id",
       "/lab-health",
       "/laboratorio/agentes/:assignmentId",
+      "/laboratorio/ciudad",
       "/metodologia",
       "/promesas",
       "/quejas/:id",
@@ -229,18 +266,21 @@
     "padron.json": [
       "/",
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ],
     "paro.json": [
       "/",
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ],
     "participa.json": [
       "/",
       "/cambios",
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ],
     "plantilla.json": [
       "/empleo-publico"
@@ -251,6 +291,7 @@
       "/hallazgos",
       "/hallazgos/:id",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/metodologia",
       "/nosotros",
       "/plenos",
@@ -275,6 +316,7 @@
       "/departamentos",
       "/departamentos/:slug",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/plenos",
       "/plenos/:id"
     ],
@@ -285,6 +327,7 @@
       "/departamentos",
       "/departamentos/:slug",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/plenos",
       "/plenos/:id"
     ],
@@ -294,12 +337,14 @@
       "/datos",
       "/declaraciones",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/nosotros",
       "/plenos",
       "/plenos/:id"
     ],
     "pmp.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "press-claims-suggestions.json": [
       "/lab-health"
@@ -346,6 +391,7 @@
       "/hallazgos",
       "/hallazgos/:id",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/laboratorio/cobertura",
       "/laboratorio/coste-esperado",
       "/laboratorio/frontera",
@@ -357,7 +403,8 @@
     ],
     "procesos-selectivos.json": [
       "/datos",
-      "/empleo-publico"
+      "/empleo-publico",
+      "/laboratorio/ciudad"
     ],
     "promise-suggestions.json": [
       "/",
@@ -394,6 +441,7 @@
       "/hallazgos/:id",
       "/lab-health",
       "/laboratorio/agentes/:assignmentId",
+      "/laboratorio/ciudad",
       "/plenos/:id",
       "/promesas"
     ],
@@ -430,17 +478,20 @@
       "/departamentos",
       "/departamentos/:slug",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/nosotros",
       "/quejas",
       "/quejas/:id",
       "/quejas/dashboard"
     ],
     "reciclaje.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "rendicion-cuentas.json": [
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/presupuesto"
     ],
     "reportajes/basuras.json": [
@@ -484,6 +535,7 @@
     "sindic-expedientes.json": [
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/quejas"
     ],
     "sindic.json": [
@@ -493,6 +545,7 @@
     "sindicatura.json": [
       "/datos",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/quejas"
     ],
     "sociedades.json": [
@@ -502,7 +555,8 @@
       "/laboratorio/cobertura"
     ],
     "streets.json": [
-      "/datos"
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "temas-cargos.json": [
       "/cargos"
@@ -516,7 +570,8 @@
     "tenders-ted.json": [
       "/contratos",
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ],
     "tenders.json": [
       "/",
@@ -531,6 +586,7 @@
       "/hallazgos",
       "/hallazgos/:id",
       "/lab-health",
+      "/laboratorio/ciudad",
       "/nosotros",
       "/plenos/:id"
     ],
@@ -541,7 +597,8 @@
     ],
     "wikidata.json": [
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ]
   }
 }

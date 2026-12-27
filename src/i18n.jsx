@@ -579,7 +579,7 @@ export const CATALOGUE = {
     'ciudad.escena.repetir': 'Volver a dibujarla',
     'ciudad.donde.ninguno': 'Este gasto no tiene un sitio en el mapa.',
     'ciudad.donde.calles':
-      'Encendidas en el mapa: las calles de los barrios y las peatonales. Dice dónde, no cuánto. El mapa no dice de quién es cada calle.',
+      'Encendidas en el mapa: las calles residenciales, las peatonales y otras vías menores. Dice dónde, no cuánto. El mapa no dice de quién es cada calle.',
     'ciudad.donde.parques': 'Encendidos en el mapa: los parques. Dice dónde, no cuánto.',
     'ciudad.donde.lugares':
       'Encendidos en el mapa: los edificios municipales de este servicio que hemos podido comprobar. Puede faltar alguno. Dice dónde, no cuánto.',
@@ -3041,6 +3041,7 @@ export const CATALOGUE = {
     'metodologia.seccion.opinion-editor': 'La opinión del editor',
     'metodologia.seccion.frontera': 'La frontera',
     'metodologia.seccion.coste-esperado': 'El coste esperado',
+    'metodologia.seccion.ciudad': 'La ciudad gemela',
     'metodologia.seccion.laboratorio-prensa': 'Laboratorio de prensa',
     'metodologia.seccion.rectificacion': 'Cómo pedir una rectificación',
     'metodologia.seccion.politica-correcciones': 'Política de correcciones',
@@ -3090,6 +3091,8 @@ export const CATALOGUE = {
       'Los datos no ponen nota; la opinión del editor sí juzga, rotulada como opinión, firmada por una persona, con cada hecho enlazado y sin cifra, escala ni ranking.',
     'metodologia.frase.frontera':
       'La puntuación de la frontera sale de un modelo con decisiones nuestras dentro, así que publicamos el método entero y no nombramos a ningún otro municipio.',
+    'metodologia.frase.ciudad':
+      'El pueblo en 3D sale de datos públicos; tejados, árboles, tráfico y gente son dibujo.',
     'metodologia.frase.coste-esperado':
       'Compara los servicios en gestión directa con lo esperable para la población del municipio; es un modelo, no una fuente citable, y sigue las mismas reglas que la frontera.',
     'metodologia.frase.laboratorio-prensa':
@@ -4706,7 +4709,7 @@ export const CATALOGUE = {
     'ciudad.escena.repetir': 'Tornar a dibuixar-la',
     'ciudad.donde.ninguno': 'Esta despesa no té un lloc en el mapa.',
     'ciudad.donde.calles':
-      'Encesos en el mapa: els carrers dels barris i els de vianants. Diu on, no quant. El mapa no diu de qui és cada carrer.',
+      'Encesos en el mapa: els carrers residencials, els de vianants i altres vies menors. Diu on, no quant. El mapa no diu de qui és cada carrer.',
     'ciudad.donde.parques': 'Encesos en el mapa: els parcs. Diu on, no quant.',
     'ciudad.donde.lugares':
       'Encesos en el mapa: els edificis municipals d’este servei que hem pogut comprovar. Pot faltar-ne algun. Diu on, no quant.',
@@ -6930,6 +6933,7 @@ export const CATALOGUE = {
     'metodologia.seccion.opinion-editor': "L'opinió de l'editor",
     'metodologia.seccion.frontera': 'La frontera',
     'metodologia.seccion.coste-esperado': 'El cost esperat',
+    'metodologia.seccion.ciudad': 'La ciutat bessona',
     'metodologia.seccion.laboratorio-prensa': 'Laboratori de premsa',
     'metodologia.seccion.rectificacion': 'Com demanar una rectificació',
     'metodologia.seccion.politica-correcciones': 'Política de correccions',
@@ -6979,6 +6983,8 @@ export const CATALOGUE = {
       "Les dades no posen nota; l'opinió de l'editor sí que jutja, retolada com a opinió, signada per una persona, amb cada fet enllaçat i sense xifra, escala ni rànquing.",
     'metodologia.frase.frontera':
       "La puntuació de la frontera ix d'un model amb decisions nostres a dins, així que publiquem el mètode sencer i no nomenem cap altre municipi.",
+    'metodologia.frase.ciudad':
+      'El poble en 3D ix de dades públiques; teulades, arbres, trànsit i gent són dibuix.',
     'metodologia.frase.coste-esperado':
       'Compara els serveis en gestió directa amb el que és esperable per a la població del municipi; és un model, no una font citable, i seguix les mateixes regles que la frontera.',
     'metodologia.frase.laboratorio-prensa':

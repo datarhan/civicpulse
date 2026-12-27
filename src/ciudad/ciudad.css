@@ -579,6 +579,13 @@
   }
 }
 
+/* Con menos sitio aún, el año elegido se queda y se va el que tiene delante. */
+@container ciudad (max-width: 480px) {
+  .cp-ciudad__marcas span:has(+ [data-actual='true']) i {
+    visibility: hidden;
+  }
+}
+
 @container ciudad (max-width: 819px) {
   .cp-ciudad__arriba {
     inset: 8px 8px auto;

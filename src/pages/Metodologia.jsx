@@ -926,7 +926,12 @@ function ContratoEditorial() {
           </li>
           <li>
             <strong>Catastro (OVC)</strong> — referencia catastral y dirección, sólo en revisión
-            curatorial; no llega al verificador automático.
+            curatorial; no llega al verificador automático. Los edificios de{' '}
+            <a href="#ciudad" style={{ color: 'var(--civic)' }}>
+              la ciudad gemela
+            </a>{' '}
+            son otra cosa: salen de los datos que el Catastro publica para descargar y no llevan
+            referencia ni dirección.
           </li>
         </ul>
         <p style={{ marginTop: 8, fontSize: 'var(--fs-aux)' }}>
@@ -4174,6 +4179,49 @@ function ContratoEditorial() {
           una fuente municipal utilizable, y cada peldaño se añadirá junto al anterior, no en su
           lugar. «Dentro de la banda» no es un aprobado: con un solo impulsor las bandas son anchas,
           y el número legible es cuántas veces lo esperado, con su banda al lado.
+        </p>
+      </Card>
+
+      <Card style={{ marginTop: 14 }} id="ciudad">
+        <SectionHead
+          as="h3"
+          size="head"
+          eyebrow="Laboratorio · ciudad gemela"
+          title="Qué es dato y qué es dibujo en la ciudad en 3D"
+        />
+        <EnUnaFrase id="ciudad" />
+        <p style={{ margin: '8px 0 0', color: 'var(--ink70)' }}>
+          <a href="/laboratorio/ciudad" style={{ color: 'var(--civic)' }}>
+            /laboratorio/ciudad
+          </a>{' '}
+          dibuja Riba-roja y enseña, para cada año, lo que entró y lo que salió del Ayuntamiento.{' '}
+          <strong>Son datos</strong> la planta, el uso, las plantas y el año de cada edificio
+          (Catastro), las calles y los usos del suelo (OpenStreetMap), el relieve (IGN), la zona
+          inundada en octubre de 2024 (Generalitat) y las cuentas, que publica el Ministerio de
+          Hacienda. <strong>Son dibujo</strong> los tejados, las ventanas, los árboles, las farolas,
+          los pasos de cebra, el tráfico, la gente y el detalle de los monumentos. La altura supone
+          unos 3 metros por planta.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Los edificios.</strong> Simplificamos las formas, juntamos las partes de un
+          edificio con las mismas plantas y quitamos referencias y direcciones. No tienen valor
+          catastral. El año sólo sirve para que cada edificio aparezca en el suyo; la ficha que se
+          abre al tocarlo dice el uso y las plantas. Los edificios derribados no están en la fuente,
+          así que en los primeros años falta alguno.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Los servicios son una agrupación nuestra.</strong> Repartimos los grupos de
+          programas de las cuentas en quince servicios, y la página enseña qué grupos hay en cada
+          uno. La forma de anotar el gasto cambió dos veces, en 2015 y en 2019: los servicios sólo
+          se comparan dentro de 2015–2018 y dentro de 2019–2025, y 2014 no se compara con ninguno.
+          Lo que se enciende en el mapa dice dónde ocurre un servicio, no cuánto se gasta en cada
+          sitio. Un edificio municipal sólo se enciende si una página oficial dice que es del
+          Ayuntamiento o que lo gestiona, así que puede faltar alguno.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>En periodo electoral</strong> estas cuentas se siguen actualizando, como las de
+          /presupuesto: son cifras oficiales y la página no nombra a ningún cargo ni a ningún
+          partido.
         </p>
       </Card>
 

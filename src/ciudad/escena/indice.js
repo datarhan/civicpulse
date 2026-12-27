@@ -453,6 +453,9 @@ export async function montaCiudad(caja, ficheros, o) {
     sucio = true
     antes = performance.now()
     cuadro = requestAnimationFrame(bucle)
+    // Sólo en la compilación con la que se mide un teléfono, que no se publica.
+    if (import.meta.env.VITE_CIUDAD_MEDIDOR === 'true')
+      (await import('./medidor')).mide({ m, api, anio: o.anio })
     return api
   }
 }

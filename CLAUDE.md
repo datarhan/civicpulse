@@ -175,6 +175,8 @@ Figures are per-domain SVG components (`src/components/Charts.jsx` holds only
 thin orchestrator over `network/`, `popups/`, `layers/`, `controls/`; each
 toggleable layer is conditionally mounted so a hidden layer's rAF/WMS never
 runs. `/quejas`, `/contratos`, `/empleo`, `/reportajes/matriculas-y-moviles` and `/reportajes/reconstruccion-dana` carry their own Leaflet maps.
+`/laboratorio/ciudad` is the exception: a three.js scene (`src/ciudad/escena/`, the only
+place that imports `three`), loaded after the text and never needed by it.
 
 Map honesty rules, which are the point of every map:
 

@@ -253,8 +253,8 @@ jobs:
       # unidad no compila, así que allí se saltan solas. Hasta el 01-11-2026 no
       # las corría ningún trabajo: dos copias del corpus sin puerta se sirvieron
       # desde octubre con esta CI en verde (publication-denylist.js).
-      - name: Judge the built artifact (publication guard)
-        run: npx vitest run tests/publication-denylist.test.ts tests/publication-guard-outdir.test.ts
+      - name: Judge the built artifact (publication guard, weight of the 3D page)
+        run: npx vitest run tests/publication-denylist.test.ts tests/publication-guard-outdir.test.ts tests/ciudad-peso.test.ts
 
       - name: Run Playwright tests
         run: npm run test:e2e

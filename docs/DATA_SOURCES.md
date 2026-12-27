@@ -188,7 +188,7 @@ overwrites it. Change the bot's SQLite instead.
 - **Source** — MinHac **CONPREL**, «Liquidaciones», one Access database per year
   for the whole of Spain, read with `mdb-reader`; plus the summary workbook of
   the same year, a separate file, which the totals must match to the cent.
-- **Surfaces** — `/datos` only.
+- **Surfaces** — `/laboratorio/ciudad`, `/datos`.
 - **Magnitudes** — spending is _obligaciones reconocidas netas_, income
   _derechos reconocidos netos_ (`importer`), collected or not. No budget credit goes
   through this file. The script compares both totals with the council's own
@@ -771,7 +771,9 @@ overwrites it. Change the bot's SQLite instead.
 
   `ciudad.json` is the manifest: bytes, hash, rows, credit and access date of each.
 
-- **Surfaces** — `/datos`.
+- **Surfaces** — `/laboratorio/ciudad` (the 3D town, `src/ciudad/escena/`), `/datos`.
+  Which service a building belongs to and which side faces the street are worked out
+  in the browser, so nothing from OSM reaches the Catastro file.
 - **Format** — little-endian, magic `CPCG`, versioned. The deploy guard strips any
   `.bin` under `dist/data` that does not carry a known magic.
 - **Catastro terms** — only transformed products may be distributed, credited to
