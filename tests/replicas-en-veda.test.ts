@@ -291,6 +291,8 @@ const NO_ESCRIBEN_REPLICA: Record<string, string> = {
   'scripts/scrape-eiel.ts': 'escribe eiel.json; promises.json lo lee por la veda',
   'scripts/scrape-officials.ts': 'escribe officials.json y las fotos; lee las correcciones',
   'scripts/suggest-area-fit.ts': 'escribe la cola de editorial/; lee informes y promesas',
+  'scripts/transcribe-gemini-doble.ts':
+    'escribe en .cache/ y se niega bajo public/; competencias.json lo lee por el mandato',
   'src/scraper/journalist-agent.ts': 'escribe su caché; promises.json lo lee por la veda',
   'src/scraper/verifier-runner.ts': 'escribe la caché del modelo; lee las promesas',
   'vite-curator-plugin.js': 'escribe el estado de sus trabajos; publica lanzando las órdenes',

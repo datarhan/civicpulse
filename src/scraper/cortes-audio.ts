@@ -88,15 +88,20 @@ const redondea = (n: number) => Math.round(n * 1000) / 1000
 /**
  * Los cortes de un audio de `duracion` segundos. Cada marca se mide desde el
  * corte anterior, así que ningún trozo pasa de `TROZO_S + VENTANA_S`, y el
- * último nunca baja de `COLA_MIN_S` ni pasa de `TROZO_S + COLA_MIN_S`.
+ * último nunca baja de `COLA_MIN_S` ni pasa de `TROZO_S + COLA_MIN_S`. `trozo` y
+ * `umbral` son para un motor que admite menos audio por petición.
  */
-export function elegirCortes(duracion: number, silencios: readonly Silencio[]): Cortes {
+export function elegirCortes(
+  duracion: number,
+  silencios: readonly Silencio[],
+  { trozo = TROZO_S, umbral = UMBRAL_TROCEO_S }: { trozo?: number; umbral?: number } = {},
+): Cortes {
   const cortes: number[] = []
   let ciegos = 0
-  if (!(duracion > UMBRAL_TROCEO_S)) return { cortes, ciegos }
+  if (!(duracion > umbral)) return { cortes, ciegos }
   let previo = 0
-  while (duracion - previo > TROZO_S + COLA_MIN_S) {
-    const marca = previo + TROZO_S
+  while (duracion - previo > trozo + COLA_MIN_S) {
+    const marca = previo + trozo
     const lo = marca - VENTANA_S
     const hi = Math.min(marca + VENTANA_S, duracion - COLA_MIN_S)
     let mejor: { punto: number; largo: number } | null = null

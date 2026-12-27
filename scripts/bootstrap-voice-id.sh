@@ -239,7 +239,7 @@ echo
 if [ "${#ISSUES[@]}" -eq 0 ]; then
   echo "[bootstrap] ✓ all prerequisites satisfied — voice-id chain ready to run"
   echo "[bootstrap]   Next: enroll councillors via /curator, then run"
-  echo "[bootstrap]     WHISPER_DIARIZE=1 WHISPER_IDENTIFY=1 bash scripts/transcribe-pleno.sh <plenoId>"
+  echo "[bootstrap]     WHISPER_ENGINE=openai WHISPER_DIARIZE=1 WHISPER_IDENTIFY=1 bash scripts/transcribe-pleno.sh <plenoId>"
   exit 0
 fi
 
