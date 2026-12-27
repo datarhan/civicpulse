@@ -178,7 +178,8 @@ export function cuadra(quiere: Reparto, t: Turno): Reparto {
   return sale
 }
 
-const miles = (n: number): string => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+export const miles = (n: number): string =>
+  String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 export const EURO = 100
 
 /** Qué límites toca un reparto, con un euro de margen: el modelo contesta en euros. */
