@@ -2,6 +2,7 @@ import { useCallback, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import '../ciudad/ciudad.css'
 import { tramos as tramosDe, vistaDelAnio } from '../ciudad/cuentas'
+import { DONDE } from '../ciudad/donde'
 import { TRAZO } from '../ciudad/iconos'
 import Escena from '../components/ciudad/Escena'
 import { Creditos, Fuentes } from '../components/ciudad/Fuentes'
@@ -9,6 +10,7 @@ import Icono from '../components/ciudad/Icono'
 import Linea from '../components/ciudad/Linea'
 import Panel from '../components/ciudad/Panel'
 import Tabla from '../components/ciudad/Tabla'
+import Tarjeta from '../components/ciudad/Tarjeta'
 import { useCiudad } from '../hooks/useCiudad'
 import { useEjecucionProgramas } from '../hooks/useEjecucionProgramas'
 import { useT } from '../i18n'
@@ -26,6 +28,8 @@ import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
  */
 
 const LUCES = ['dia', 'tarde', 'noche']
+/** La inundación del 29 de octubre: la capa sólo existe en ese año. */
+const RIADA = 2024
 const casa = (consulta) => typeof window !== 'undefined' && !!window.matchMedia?.(consulta).matches
 
 export default function Ciudad() {
@@ -78,15 +82,19 @@ function Cuentas({ cuentas, ciudad }) {
   const pedido = Number(params.get('anio'))
   const anio = anios.includes(pedido) ? pedido : anios[anios.length - 1]
   const vista = vistas.find((v) => v.anio === anio)
+  const [tocado, setTocado] = useState(null)
   const ponAnio = useCallback(
-    (a) =>
+    (a) => {
+      setTocado(null)
+      if (a !== RIADA) setCapas((c) => (c.inundacion ? { ...c, inundacion: false } : c))
       setParams(
         (p) => {
           p.set('anio', String(a))
           return p
         },
         { replace: true, preventScrollReset: true },
-      ),
+      )
+    },
     [setParams],
   )
 
@@ -94,6 +102,7 @@ function Cuentas({ cuentas, ciudad }) {
   const [servicio, setServicio] = useState(null)
   const [abierto, setAbierto] = useState(() => !casa('(max-width: 900px)'))
   const [fase, setFase] = useState('espera')
+  const [mandos, setMandos] = useState(false) // sólo cuenta donde no caben a la vista
   const [luz, setLuz] = useState(() =>
     document.documentElement.classList.contains('dark') ? 'noche' : 'dia',
   )
@@ -103,7 +112,20 @@ function Cuentas({ cuentas, ciudad }) {
     vida: !casa('(max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce)'),
   }))
   const escena = useRef(null)
-  const montada = useCallback((x) => (escena.current = x), [])
+  const montada = useCallback((x) => {
+    escena.current = x
+  }, [])
+  const inundada = capas.inundacion && anio === RIADA
+  // Con el agua puesta no se dibujan coches ni gente, y no se abre ninguna ficha.
+  const enEscena = useMemo(
+    () => ({ relieve: capas.relieve, inundacion: inundada, vida: capas.vida && !inundada }),
+    [capas, inundada],
+  )
+  const pulsaCapa = (c) => {
+    if (c !== 'inundacion') return setCapas({ ...capas, [c]: !capas[c] })
+    if (!inundada) ponAnio(RIADA)
+    setCapas({ ...capas, inundacion: !inundada })
+  }
 
   return (
     <>
@@ -113,7 +135,9 @@ function Cuentas({ cuentas, ciudad }) {
             anio={anio}
             servicio={servicio}
             luz={luz}
-            capas={capas}
+            capas={enEscena}
+            tapada={abierto}
+            alTocar={(que) => setTocado(inundada ? null : que)}
             alCambiarFase={setFase}
             alMontar={montada}
           />
@@ -163,13 +187,27 @@ function Cuentas({ cuentas, ciudad }) {
               vista={vista}
               tope={tope}
               servicio={servicio}
-              alElegir={setServicio}
+              alElegir={(s) => {
+                setServicio(s)
+                setTocado(null)
+              }}
+              nota={fase === 'lista' && <EnElMapa servicio={servicio} />}
               alCerrar={() => setAbierto(false)}
             />
           )}
 
           {fase === 'lista' && (
-            <div className="cp-ciudad__mandos">
+            <div className="cp-ciudad__mandos" data-abiertos={mandos}>
+              <button
+                type="button"
+                className="cp-ciudad__mando cp-ciudad__mando--mas"
+                aria-label={t('ciudad.mandos')}
+                title={t('ciudad.mandos')}
+                aria-expanded={mandos}
+                onClick={() => setMandos(!mandos)}
+              >
+                <Icono trazo={mandos ? TRAZO.cerrar : TRAZO.mandos} />
+              </button>
               <div role="group" aria-label={t('ciudad.luz')}>
                 {LUCES.map((l) => (
                   <Mando
@@ -187,8 +225,8 @@ function Cuentas({ cuentas, ciudad }) {
                     key={c}
                     trazo={TRAZO[c]}
                     nombre={t(`ciudad.capas.${c}`)}
-                    puesto={capas[c]}
-                    alPulsar={() => setCapas({ ...capas, [c]: !capas[c] })}
+                    puesto={enEscena[c]}
+                    alPulsar={() => pulsaCapa(c)}
                   />
                 ))}
               </div>
@@ -213,6 +251,21 @@ function Cuentas({ cuentas, ciudad }) {
                 ))}
               </div>
             </div>
+          )}
+
+          {inundada && fase === 'lista' && (
+            <p data-inundacion="" role="status" className="cp-ciudad__leyenda cp-ciudad__cristal">
+              {t('ciudad.inundacion.nota')}
+            </p>
+          )}
+          {tocado && !inundada && (
+            <Tarjeta
+              que={tocado}
+              alCerrar={() => {
+                setTocado(null)
+                escena.current?.sueltaEdificio()
+              }}
+            />
           )}
 
           <Linea
@@ -244,6 +297,19 @@ function Cuentas({ cuentas, ciudad }) {
         <Tabla vistas={vistas} tramos={tramos} />
         <p className="cp-ciudad-nota">{t('ciudad.tabla.agrupacion')}</p>
       </section>
+    </>
+  )
+}
+
+/** Qué se ha encendido en el mapa al elegir un servicio. */
+function EnElMapa({ servicio }) {
+  const t = useT()
+  const donde = DONDE[servicio]
+  if (!donde) return <p>{t('ciudad.donde.ninguno')}</p>
+  return (
+    <>
+      <p>{t(`ciudad.donde.${donde}`)}</p>
+      {servicio === 'educacion' && <p>{t('ciudad.donde.colegios')}</p>}
     </>
   )
 }

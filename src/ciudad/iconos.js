@@ -52,6 +52,7 @@ export const TRAZO = {
   relieve: 'M2 19l7-12 4 7 2-3 7 8z',
   inundacion: 'M3 9c3-3 6 3 9 0s6 3 9 0M3 14c3-3 6 3 9 0s6 3 9 0M3 19c3-3 6 3 9 0s6 3 9 0',
   vida: 'M4 13l2-6h12l2 6v5H4zM4 13h16M7 18v2M17 18v2M7.5 15.5h.01M16.5 15.5h.01',
+  mandos: 'M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4M14 5v4M6 10v4M12 15v4',
   acerca: 'M12 5v14M5 12h14',
   aleja: 'M5 12h14',
 }

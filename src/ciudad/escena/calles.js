@@ -217,6 +217,7 @@ export function creaCalles(m) {
     for (const v of mv) {
       const q = si && (v.c === CALLE || v.c === PEATONAL)
       v.material.color.set(q ? '#ff8a00' : COLV[v.c])
+      v.material.userData.luce.value = q ? 1 : 0
       v.material.emissive.set(q ? '#7a3a00' : '#000')
     }
   }

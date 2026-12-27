@@ -81,6 +81,116 @@
   position: absolute;
   inset: 0;
 }
+/* El lienzo mueve la ciudad; la página se desplaza por fuera de él. */
+.cp-ciudad__escena canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.cp-ciudad__escena:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ciudad-oro);
+  pointer-events: none;
+}
+.cp-ciudad__rotulos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cp-ciudad__rotulos span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--ciudad-cristal);
+  color: var(--ciudad-tinta);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+.cp-ciudad__rotulos [data-encendido] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__aviso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 76px 24px 96px;
+  text-align: center;
+  pointer-events: none;
+}
+.cp-ciudad__aviso p {
+  margin: 0;
+  max-width: 44ch;
+  line-height: 1.5;
+}
+.cp-ciudad .cp-ciudad__aviso button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.cp-ciudad__tarjeta,
+.cp-ciudad__leyenda {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 104px;
+  width: 240px;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: var(--fs-aux);
+  line-height: 1.45;
+}
+.cp-ciudad__tarjeta > button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+}
+.cp-ciudad__tarjeta :is(p, dl) {
+  margin: 0;
+  padding-right: 34px;
+}
+.cp-ciudad__tarjeta-nombre {
+  font-weight: 600;
+}
+.cp-ciudad__tarjeta dl > div {
+  display: flex;
+  gap: 8px;
+}
+.cp-ciudad__tarjeta dt {
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__tarjeta dd {
+  margin: 0;
+}
 .cp-ciudad__cristal {
   background: var(--ciudad-cristal);
   border: 1px solid var(--ciudad-filo);
@@ -434,6 +544,9 @@
   background: var(--ciudad-oro);
   color: var(--ciudad-oro-tinta);
 }
+.cp-ciudad .cp-ciudad__mando--mas {
+  display: none;
+}
 .cp-ciudad__mando--texto {
   width: 140px;
   font-size: var(--fs-meta);
@@ -452,6 +565,12 @@
 .cp-ciudad__creditos a {
   color: var(--ciudad-tinta);
   text-decoration: underline;
+}
+
+@container ciudad (min-width: 820px) {
+  .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__aviso {
+    padding-left: 376px;
+  }
 }
 
 @container ciudad (max-width: 1060px) {
@@ -496,18 +615,23 @@
     bottom: 8px;
     padding: 6px 12px 6px 8px;
   }
+  .cp-ciudad__tarjeta,
+  .cp-ciudad__leyenda {
+    left: 8px;
+    right: 60px;
+    bottom: 92px;
+    width: auto;
+  }
   .cp-ciudad__mandos {
     right: 8px;
     top: 118px;
     gap: 6px;
   }
-  .cp-ciudad__mandos > div {
-    width: 44px;
+  .cp-ciudad .cp-ciudad__mando--mas {
+    display: grid;
   }
-  .cp-ciudad__mando--texto {
-    width: auto;
-    padding: 0 10px;
-    white-space: nowrap;
+  .cp-ciudad__mandos:not([data-abiertos='true']) > div {
+    display: none;
   }
 }
 

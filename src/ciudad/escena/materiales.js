@@ -35,12 +35,18 @@ export function creaMateriales() {
     nue: { value: 1e9 },
     alza: { value: 1 },
   }
+  /** `userData.luce` a 1 deja el material en su color aunque la ciudad esté apagada. */
   function conGris(m) {
+    m.userData.luce = { value: 0 }
     m.onBeforeCompile = (s) => {
-      s.uniforms.gris = U.gris
+      s.uniforms.grisCiudad = U.gris
+      s.uniforms.luce = m.userData.luce
       s.fragmentShader = s.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform float gris;')
-        .replace('#include <color_fragment>', '#include <color_fragment>' + GRIS)
+        .replace('#include <common>', '#include <common>\nuniform float grisCiudad, luce;')
+        .replace(
+          '#include <color_fragment>',
+          '#include <color_fragment>\n{ float gris = grisCiudad * (1. - luce);' + GRIS + '}',
+        )
     }
     return m
   }

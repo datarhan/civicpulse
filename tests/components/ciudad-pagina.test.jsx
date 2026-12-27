@@ -6,7 +6,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
 import Ciudad from '../../src/pages/Ciudad'
@@ -14,10 +14,13 @@ import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { euros } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 
+let escena // lo último que recibió la escena
 vi.mock('../../src/components/ciudad/Escena', async () => {
   const { useEffect } = await import('react')
   return {
-    default: ({ alCambiarFase }) => {
+    default: (p) => {
+      escena = p
+      const { alCambiarFase } = p
       useEffect(() => alCambiarFase('lista'), [alCambiarFase])
       return <div data-escena="" />
     },
@@ -181,10 +184,10 @@ describe('los controles', () => {
     await deslizador()
     vi.useFakeTimers()
     try {
-      const { act } = await import('@testing-library/react')
       const anio = () => screen.getByRole('slider').value
       act(() => vi.advanceTimersByTime(5000))
       expect(anio()).toBe('2023')
+      expect(boton('Reproducir los años')).toBeTruthy()
       fireEvent.click(boton('Reproducir los años'))
       act(() => vi.advanceTimersByTime(1450))
       expect(anio()).toBe('2024')
@@ -194,5 +197,71 @@ describe('los controles', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('en el mapa', () => {
+  const detalle = (id) => document.querySelector(`[data-detalle="${id}"]`).textContent
+
+  it('cada servicio dice qué se enciende, o que no tiene sitio', async () => {
+    pinta()
+    await deslizador()
+    let sinSitio = 0
+    for (const { id } of CUENTAS.servicios.lista) {
+      fireEvent.click(servicio(id))
+      if (/Este gasto no tiene un sitio en el mapa/.test(detalle(id))) sinSitio++
+      else expect(detalle(id), id).toMatch(/Dice dónde, no cuánto/)
+    }
+    expect(sinSitio).toBe(6)
+    fireEvent.click(servicio('calles-agua-urbanismo'))
+    expect(detalle('calles-agua-urbanismo')).toMatch(/El mapa no dice de quién es cada calle/)
+    fireEvent.click(servicio('educacion'))
+    expect(detalle('educacion')).toMatch(
+      /mantiene los edificios de los colegios públicos; la enseñanza es de la Generalitat/,
+    )
+  })
+
+  it('sin la ciudad dibujada no se habla de lo encendido', async () => {
+    pinta()
+    await deslizador()
+    act(() => escena.alCambiarFase('sinTarjeta'))
+    fireEvent.click(servicio('educacion'))
+    expect(detalle('educacion')).not.toMatch(/mapa|Dice dónde/)
+  })
+
+  it('la inundación es de 2024: lleva a ese año, quita el tráfico y se apaga al salir', async () => {
+    pinta({ ruta: '/laboratorio/ciudad?anio=2017' })
+    await deslizador()
+    const capa = () => boton('Zona inundada en octubre de 2024')
+    fireEvent.click(capa())
+    expect(screen.getByRole('slider').value).toBe('2024')
+    expect(capa().getAttribute('aria-pressed')).toBe('true')
+    expect(escena.capas).toMatchObject({ inundacion: true, vida: false })
+    expect(document.querySelector('[data-inundacion]').textContent).toMatch(
+      /según la Generalitat Valenciana.*No indica daños en un edificio/,
+    )
+    act(() => escena.alTocar({ tipo: 'edificio', uso: 'residencial', plantas: 3 }))
+    expect(document.querySelector('[data-tarjeta]')).toBeNull()
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '2023' } })
+    expect(capa().getAttribute('aria-pressed')).toBe('false')
+    expect(document.querySelector('[data-inundacion]')).toBeNull()
+  })
+
+  it('la ficha de un edificio lleva su uso y sus plantas, y nada más', async () => {
+    pinta()
+    await deslizador()
+    const ficha = () => document.querySelector('[data-tarjeta]')
+    const datos = () => [...ficha().querySelectorAll('dt, dd')].map((e) => e.textContent)
+    act(() => escena.alTocar({ tipo: 'edificio', uso: 'residencial', plantas: 3 }))
+    expect(datos()).toEqual(['Uso', 'Vivienda', 'Plantas', '3'])
+    act(() => escena.alTocar({ tipo: 'edificio', uso: null, plantas: 1 }))
+    expect(datos()).toEqual(['Uso', 'uso no consta', 'Plantas', '1'])
+    act(() => escena.alTocar({ tipo: 'hito', nombre: 'Pont Vell' }))
+    expect(ficha().textContent).toMatch(/Pont Vell/)
+    fireEvent.click(boton('Cerrar la ficha'))
+    expect(ficha()).toBeNull()
+    act(() => escena.alTocar({ tipo: 'hito', nombre: 'Pont Vell' }))
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '2015' } })
+    expect(ficha()).toBeNull()
   })
 })

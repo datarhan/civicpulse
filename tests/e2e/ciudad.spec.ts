@@ -113,3 +113,89 @@ test.describe('la página, sin 3D', () => {
     }
   })
 })
+
+/**
+ * La ciudad en 3D. La CI no tiene tarjeta gráfica: por eso la página no la dibuja
+ * sola, y aquí se pide con el botón. En serie, porque dibujar por software ocupa
+ * el procesador entero.
+ */
+test.describe('la ciudad en 3D', () => {
+  test.describe.configure({ mode: 'serial' })
+  test.use({ viewport: { width: 375, height: 812 } })
+  const hueco = '[data-escena]'
+  const lienzos = `${hueco} canvas`
+  const dibujar = 'Dibujar la ciudad de todos modos'
+
+  test('este navegador da un contexto por software', async ({ page }) => {
+    await page.goto('/robots.txt')
+    const hay = await page.evaluate(() => !!document.createElement('canvas').getContext('webgl2'))
+    expect(hay, 'sin WebGL2 estas pruebas no miran nada: avisa a quien mantiene el sitio').toBe(
+      true,
+    )
+  })
+
+  test('sin tarjeta gráfica no baja ni dibuja nada hasta que se lo piden', async ({ page }) => {
+    const bajado: string[] = []
+    page.on('request', (r) => bajado.push(r.url()))
+    await page.goto(RUTA, { waitUntil: 'networkidle' })
+    await expect(page.getByRole('button', { name: dibujar })).toBeVisible()
+    await expect(page.locator(lienzos)).toHaveCount(0)
+    expect(bajado.length).toBeGreaterThan(5)
+    expect(bajado.filter((u) => /\.bin|\/indice-/.test(u))).toEqual([])
+  })
+
+  test('al pedirla se dibuja, con menos edificios en 2014, y al volver hay una sola', async ({
+    page,
+  }) => {
+    test.slow()
+    const errores = collectErrors(page)
+    await page.goto(`${RUTA}?anio=2025`, { waitUntil: 'domcontentloaded' })
+    const pide = async () => {
+      await page.getByRole('button', { name: dibujar }).click()
+      await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+    }
+    await pide()
+    const cuantos = async () =>
+      Number(await page.locator(hueco).getAttribute('data-edificios-dibujados'))
+    const en2025 = await cuantos()
+    expect(en2025).toBeGreaterThan(5000)
+
+    // Sin el foco en la ciudad, las flechas mueven la página.
+    await page.locator('h1').click()
+    await page.keyboard.press('ArrowDown')
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
+
+    await page.getByRole('slider').fill('2014')
+    await expect.poll(cuantos).toBeLessThan(en2025)
+    expect(await cuantos()).toBeGreaterThan(5000)
+
+    // Quitar el relieve vuelve a montarla, y sigue habiendo un lienzo.
+    await page.getByRole('button', { name: 'Luz, capas y vista' }).click()
+    await page.getByRole('button', { name: 'Relieve' }).click()
+    await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'cargando')
+    await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+    await expect(page.locator(lienzos)).toHaveCount(1)
+
+    await page.evaluate(() => {
+      history.pushState({}, '', '/laboratorio')
+      dispatchEvent(new PopStateEvent('popstate'))
+    })
+    await expect(page.locator(hueco)).toHaveCount(0)
+    await page.goBack()
+    await pide()
+    await expect(page.locator(lienzos)).toHaveCount(1)
+    expect(appErrors(errores)).toEqual([])
+  })
+
+  test('si un fichero falta, se dice y las cuentas siguen', async ({ page }) => {
+    test.slow()
+    await page.route('**/edificios.bin', (r) =>
+      r.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html><title>x</title>' }),
+    )
+    await page.goto(RUTA, { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: dibujar }).click()
+    await expect(page.getByText('No se pudo dibujar la ciudad.')).toBeVisible({ timeout: 30_000 })
+    await expect(page.locator(lienzos)).toHaveCount(0)
+    await expect(page.locator('[data-fila="gobierno"]')).toBeAttached()
+  })
+})
