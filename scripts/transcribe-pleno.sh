@@ -82,6 +82,8 @@ REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=lib/motor-transcripcion.sh
 . "$REPO_ROOT/scripts/lib/motor-transcripcion.sh"
 exige_motor_fiel "$WHISPER_ENGINE" || exit 2
+# shellcheck source=lib/ytdlp-reintentos.sh
+. "$REPO_ROOT/scripts/lib/ytdlp-reintentos.sh"
 VIDEOS_JSON="$REPO_ROOT/public/data/pleno-videos.json"
 TRANSCRIPT_DIR="$REPO_ROOT/public/data/pleno-transcripts"
 WORKDIR="$(mktemp -d -t civicpulse-pleno-XXXXXX)"
@@ -104,18 +106,27 @@ echo "[transcribe] pleno $PLENO_ID → $VIDEO_URL"
 echo "[transcribe] workdir: $WORKDIR"
 
 # Reject live streams — yt-dlp would loop indefinitely on an ongoing broadcast.
-IS_LIVE=$(yt-dlp --print "%(is_live)s" --skip-download "$VIDEO_URL" 2>/dev/null | head -1)
+# Sin respuesta no se baja nada: no saber si es un directo no es saber que no.
+IS_LIVE=$(ytdlp_reintenta "saber si está en directo" --print "%(is_live)s" --skip-download "$VIDEO_URL") || {
+  echo "[transcribe] no se pudo saber si el vídeo está en directo — refusing to transcribe" >&2
+  exit 1
+}
+IS_LIVE="${IS_LIVE%%$'\n'*}"
 if [ "$IS_LIVE" = "True" ]; then
   echo "[transcribe] video is still LIVE — can't transcribe an ongoing stream. Retry once the recording is archived." >&2
   exit 1
 fi
 
 echo "[transcribe] downloading audio via yt-dlp…"
-yt-dlp \
+# Sin --quiet ni --no-warnings: lo que yt-dlp diga es lo único que distingue un
+# rechazo pasajero de un vídeo retirado o de un binario viejo.
+ytdlp_reintenta "descarga del audio" \
   -x --audio-format mp3 --audio-quality 5 \
   --output "$WORKDIR/audio.%(ext)s" \
-  --quiet --no-warnings \
-  "$VIDEO_URL"
+  "$VIDEO_URL" >/dev/null || {
+  echo "[transcribe] audio download failed" >&2
+  exit 1
+}
 
 AUDIO="$WORKDIR/audio.mp3"
 if [ ! -f "$AUDIO" ]; then

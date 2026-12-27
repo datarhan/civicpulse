@@ -53,6 +53,13 @@ commit the result. When OpenAI has no credit, transcription waits:
 
 The curator's `transcribe-file.ts` is a separate script and still accepts both.
 
+Each `yt-dlp` call in `transcribe-pleno.sh` (is the video live, and the audio)
+gets three attempts 30 s apart and logs why each one failed
+(`scripts/lib/ytdlp-reintentos.sh`). If it cannot tell whether the video is live
+it downloads nothing. A 403 that survives all three also logs the age of the
+`yt-dlp` binary, and `monitor:health` warns when that passes 28 days: the fix is
+`brew upgrade yt-dlp`.
+
 `WHISPER_MODEL` chooses the weights (`large-v3` default; `medium`/`small` trade
 WER for speed).
 

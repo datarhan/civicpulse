@@ -36,6 +36,7 @@ import {
 import { transcriptionPending, TRANSCRIBE_BLOCKLIST_IDS } from '../src/scraper/transcribe-blocklist'
 import { cotejarEnDisco } from './lib/cotejo-compose'
 import { subidasRetenidasEnDisco } from './lib/subidas-retenidas'
+import { ytDlpVersion } from './lib/ytdlp-version'
 import { medirEnDisco } from './rendimiento-plenos'
 import {
   avisoDePasada,
@@ -519,6 +520,7 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
       },
     ],
     nightlyFailStreak: nightlyFailStreak(),
+    ytdlp: { version: ytDlpVersion() },
     integrity,
     sinComprobar: sinComprobarHoy.map((s) => ({ ...s, desde: new Date(desde[s.check]) })),
     nadaTodavia,
@@ -588,7 +590,7 @@ async function main() {
       )
     }
     process.stdout.write(
-      `  bot=${o.botHealthy} · web=${o.siteHealthy} · nocturnas-en-rojo=${o.nightlyFailStreak}\n`,
+      `  bot=${o.botHealthy} · web=${o.siteHealthy} · nocturnas-en-rojo=${o.nightlyFailStreak} · yt-dlp=${o.ytdlp?.version ?? 'no contesta'}\n`,
     )
     for (const s2 of o.sources) {
       const d = s2.newestItemAt ? (Date.now() - s2.newestItemAt.getTime()) / 86400000 : null
