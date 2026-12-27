@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import {
+  aplica,
   conPaso,
   cuadra,
   LIMITES,
   trayectoria,
   type Ejercicio,
+  type Reparto,
   type Turno,
 } from '../src/scraper/reparto'
 import { alcance, dado, type Corrida, type Desvio } from '../src/scraper/reparto-comparado'
@@ -23,6 +25,7 @@ import {
   ponFrases,
   repasaPublica,
   resume,
+  textosIntactos,
   type CiudadIA,
   type PasadaPublica,
 } from '../src/scraper/reparto-publica'
@@ -46,6 +49,25 @@ const decide = (semilla: number, empuje = 1) => {
     return cuadra(q, t)
   }
 }
+/** Los once ejercicios como los jugaría un modelo: contesta euros enteros y se cuadran. */
+const juega = (semilla: number, empuje: number, l = LIMITES) => {
+  const contesta: Reparto[] = []
+  const pasos = trayectoria(
+    EJS,
+    (t) => {
+      const q = decide(semilla, empuje)(t)
+      const euros = Object.fromEntries(
+        Object.entries(q).map(([id, c]) => [id, Math.round(c / 100)]),
+      )
+      contesta.push(euros)
+      const r = aplica(euros, t)
+      if ('errores' in r) throw new Error(r.errores.join())
+      return Object.fromEntries(Object.entries(r.reparto).filter(([id]) => id in q))
+    },
+    l,
+  )
+  return pasos.map((p, i) => ({ ...p, euros: contesta[i] }))
+}
 const falsa = (i: number, tanda = 'principal', l = LIMITES): PasadaPublica => ({
   id: `claude-${tanda}-${'abc'[i % 3]}-${100 + i}`,
   modelo: 'claude-sonnet-5-6',
@@ -55,10 +77,11 @@ const falsa = (i: number, tanda = 'principal', l = LIMITES): PasadaPublica => ({
   limites: l,
   consigna: 'c'.repeat(64),
   huella: 'h'.repeat(64),
-  ejercicios: trayectoria(EJS, decide(i, 0.9), l).map((p) => ({
+  ejercicios: juega(i, 0.9, l).map((p) => ({
     anio: p.anio,
     valida: true,
     intentos: 1,
+    euros: p.euros,
     centimos: p.reparto,
     motivos: { sociales: 'atender-necesidad' },
   })),
@@ -66,6 +89,7 @@ const falsa = (i: number, tanda = 'principal', l = LIMITES): PasadaPublica => ({
 const principal = Array.from({ length: 24 }, (_, i) => falsa(i))
 const publicas = {
   version: 1 as const,
+  gasto: Object.fromEntries(EJS.map((e) => [e.anio, e.bolsa * 3])),
   cuentas: EJS,
   pasadas: [
     ...principal,
@@ -80,7 +104,6 @@ const ficha = {
 }
 const extra = {
   pares: [],
-  parte: { 2015: 0.3 },
   fichas: [ficha],
   generadoEl: '2026-12-27T00:00:00Z',
 }
@@ -137,11 +160,25 @@ describe('lo que sale de una pasada guardada', () => {
   }
   const lineas = [
     cabecera,
-    ...trayectoria(EJS, decide(3)).map((p) => ({
+    ...juega(3, 1).map((p) => ({
       tipo: 'decision' as const,
       anio: p.anio,
       consigna: 'x',
-      intentos: [{ crudo: 'CRUDO', errores: [], modelo: 'claude-sonnet-5-6', ms: 5 }],
+      intentos: [
+        {
+          crudo: JSON.stringify({
+            reparto: Object.entries(p.euros).map(([servicio, euros]) => ({
+              servicio,
+              euros,
+              motivo: 'otro',
+              frase: 'CRUDO',
+            })),
+          }),
+          errores: [],
+          modelo: 'claude-sonnet-5-6',
+          ms: 5,
+        },
+      ],
       valida: true,
       redondeo: 0,
       reparto: p.reparto,
@@ -175,6 +212,14 @@ describe('repasar una pasada publicada', () => {
   it('una buena no tiene problemas', () => expect(repasaPublica(principal[0], EJS)).toEqual([]))
   it('ve un céntimo de más', () => {
     expect(toca((p) => p.ejercicios[2].centimos.fiestas!++)).toMatch(/2017.*suma/)
+  })
+  it('ve un euro que ha cambiado de servicio, aunque la suma cuadre', () => {
+    expect(
+      toca((p) => {
+        p.ejercicios[2].centimos.fiestas! += 100
+        p.ejercicios[2].centimos.sociales! -= 100
+      }),
+    ).toMatch(/2017.*contestó/)
   })
   it('ve un importe fuera de sus límites aunque la suma cuadre', () => {
     expect(
@@ -221,6 +266,20 @@ describe('el resumen que lee la página', () => {
       }
     }
   })
+  it('lleva lo que hace falta para leerlo: parte del gasto, límites tocados y distancias', () => {
+    expect(r.parte['2015']).toBeCloseTo(1 / 3, 9)
+    const m = r.modelos[0]
+    expect(m.topes.sociales).toBeGreaterThanOrEqual(0)
+    expect(m.dispersion.pasadas).toBeGreaterThan(0)
+    expect(m.dispersion.azar).toBeGreaterThan(m.dispersion.pasadas)
+    expect(m.elegibles).toBe(24)
+    expect(r.descarga).toMatch(/^[0-9a-f]{64}$/)
+    const v = m.veredictos.sociales
+    expect(v.bajo).toBeLessThanOrEqual(v.mediana)
+    expect(v.alto).toBeGreaterThanOrEqual(v.mediana)
+    expect(v.hasta2020.alcance).not.toEqual(v.alcance)
+    expect(v.hasta2020.limpias.pasadas).toBe(24)
+  })
   it('en 2015 no hay transporte, y no es un cero', () => {
     const [e2015, e2016] = r.modelos[0].ejercicios
     expect(e2015.servicios.transporte).toBeUndefined()
@@ -237,7 +296,9 @@ describe('el resumen que lee la página', () => {
   it('de las pruebas da las medianas y ningún veredicto', () => {
     const [p] = r.modelos[0].pruebas
     expect(p).toMatchObject({ tanda: 'medio-paso', pasadas: 8 })
-    expect(p.mediana.sociales).toBeGreaterThan(0)
+    expect(p.desvios.sociales.mediana).toBeGreaterThan(0)
+    expect(p.desvios.sociales.bajo).toBeLessThanOrEqual(p.desvios.sociales.mediana)
+    expect(p.limites).toEqual(conPaso(0.5))
     expect(JSON.stringify(p)).not.toContain('direccion')
   })
   it('se niega a resumir una pasada que no cuadra', () => {
@@ -258,6 +319,7 @@ describe('el resumen que lee la página', () => {
       firma: 'Ana P.',
       firmadoEl: '2026-12-28',
       fuera: ['2018:sociales'],
+      comprobadas: ['2016:sociales'],
     }
     const de = (c: CiudadIA) =>
       c.modelos[0].ejercicios.map((e) => e.servicios.sociales!.frase).filter(Boolean)
@@ -265,7 +327,13 @@ describe('el resumen que lee la página', () => {
     expect(ponFrases(r, hoja, null).modelos[0].frases).toBeNull()
     const puesta = ponFrases(r, hoja, firma)
     expect(de(puesta)).toEqual(['Buena.', 'De ley.'])
+    expect(de(ponFrases(r, hoja, { ...firma, comprobadas: [] }))).toEqual(['Buena.'])
+    expect(textosIntactos(puesta.modelos[0])).toBe(true)
+    const tocada = structuredClone(puesta.modelos[0])
+    tocada.ejercicios[0].servicios.sociales!.frase = 'Buena!'
+    expect(textosIntactos(tocada)).toBe(false)
     expect(puesta.modelos[0].frases).toEqual({
+      textos: expect.stringMatching(/^[0-9a-f]{64}$/),
       firma: 'Ana P.',
       firmadoEl: '2026-12-28',
       publicadas: 2,

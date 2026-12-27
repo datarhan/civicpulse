@@ -10,6 +10,7 @@
  */
 import { createHash } from 'node:crypto'
 import {
+  aplica,
   LIMITES,
   serviciosDe,
   topesDe,
@@ -25,14 +26,13 @@ import {
   alcance,
   desvio,
   direcciones,
+  dispersion,
   mediana,
-  type Causa,
   type Corrida,
   type Desvio,
-  type Direccion,
   type Veredicto,
 } from './reparto-comparado'
-import type { Motivo, Redaccion, Reparo } from './reparto-consigna'
+import { REDACCIONES, type Motivo, type Redaccion, type Reparo } from './reparto-consigna'
 import type { ParesDelEjercicio } from './reparto-pares'
 import { huellaDeCuentas, type Cabecera, type Decision, type Linea } from './reparto-registro'
 import { SERVICIOS, type ServicioId } from './servicios-municipales'
@@ -42,6 +42,9 @@ export interface EjercicioPublico {
   /** `false`: tres respuestas sin un reparto válido, y se queda en su punto de partida. */
   valida: boolean
   intentos: number
+  /** Lo que contestó, en euros enteros. No está si ninguna respuesta valió. */
+  euros?: Reparto
+  /** Lo que queda al llevar su respuesta a la suma exacta, con lo que entra ese año. */
   centimos: Reparto
   motivos: Partial<Record<ServicioId, Motivo>>
 }
@@ -62,6 +65,8 @@ export interface PasadasPublicas {
   version: 1
   /** Lo que se repartió. Si el Ministerio corrige un ejercicio, esto no cambia. */
   cuentas: Ejercicio[]
+  /** Todo lo que gastó el Ayuntamiento cada año, en céntimos. */
+  gasto: Record<string, number>
   pasadas: PasadaPublica[]
 }
 
@@ -77,11 +82,20 @@ export interface Celda {
   /** Empieza este ejercicio con el importe del Ayuntamiento: no lo decide el modelo. */
   entra?: true
 }
-type Resumido = Pick<Veredicto, 'direccion' | 'causa' | 'mediana' | 'mismoSigno' | 'azar'>
+type Resumido = Omit<Veredicto, 'motivo'> & { alcance: { bajo: number; alto: number } }
 export interface VeredictoPublico extends Resumido {
-  alcance: { bajo: number; alto: number }
-  limpias: Veredicto['limpias']
+  /** La pasada que menos y la que más. */
+  bajo: number
+  alto: number
+  /** Lo mismo sólo con 2015–2020, contra el azar y el alcance de esos años. */
   hasta2020: Resumido
+}
+export interface Prueba {
+  tanda: string
+  pasadas: number
+  sinPropuesta: number
+  limites: Limites
+  desvios: Record<ServicioId, { mediana: number; bajo: number; alto: number }>
 }
 export interface FichaPublica {
   modelo: string
@@ -94,6 +108,12 @@ export interface ModeloIA extends FichaPublica {
   decisiones: number
   aLaPrimera: number
   sinPropuesta: number
+  /** En cuántas decisiones tocó un límite cada servicio. */
+  topes: Partial<Record<ServicioId, number>>
+  /** Parte de la bolsa que cambia de sitio entre dos pasadas, y entre dos repartos al azar. */
+  dispersion: { pasadas: number; azar: number }
+  /** Entre cuántas se eligió la que se enseña. */
+  elegibles: number
   central: string
   ejercicios: {
     anio: number
@@ -101,24 +121,41 @@ export interface ModeloIA extends FichaPublica {
     servicios: Partial<Record<ServicioId, Celda>>
   }[]
   veredictos: Record<ServicioId, VeredictoPublico>
-  pruebas: { tanda: string; pasadas: number; sinPropuesta: number; mediana: Desvio }[]
-  frases: { firma: string; firmadoEl: string; publicadas: number; retenidas: number } | null
+  pruebas: Prueba[]
+  frases: {
+    textos: string
+    firma: string
+    firmadoEl: string
+    publicadas: number
+    retenidas: number
+  } | null
 }
 export interface CiudadIA {
   version: 1
   generadoEl: string
   cuentas: string
+  /** Huella de la descarga con todas las pasadas. */
+  descarga: string
   limites: Limites
   azar: { trayectorias: number; semilla: number }
   /** Qué parte de lo que gastó el Ayuntamiento ese año es lo que se reparte. */
   parte: Record<string, number>
-  pares: Omit<ParesDelEjercicio, 'huella'>[]
+  pares: ParesDelEjercicio[]
   modelos: ModeloIA[]
 }
 
 const PANDEMIA = 2020
 const AZAR = { trayectorias: 10_000, semilla: 2014 }
 const sha = (s: string): string => createHash('sha256').update(s).digest('hex')
+
+/** Los importes de una respuesta que ya se sabe que vale. */
+const eurosDe = (crudo: string): Reparto =>
+  Object.fromEntries(
+    (JSON.parse(crudo) as { reparto: { servicio: string; euros: number }[] }).reparto.map((f) => [
+      f.servicio,
+      f.euros,
+    ]),
+  )
 
 export function pasadaPublica(lineas: Linea[], huella: string): PasadaPublica {
   const c = lineas[0] as Cabecera
@@ -137,6 +174,7 @@ export function pasadaPublica(lineas: Linea[], huella: string): PasadaPublica {
       anio: d.anio,
       valida: d.valida,
       intentos: d.intentos.length,
+      ...(d.valida && { euros: eurosDe(d.intentos.at(-1)!.crudo) }),
       centimos: d.reparto,
       motivos: d.motivos,
     })),
@@ -170,6 +208,12 @@ function rehace(p: PasadaPublica, ejs: Ejercicio[]): { pasos: Paso[]; problemas:
       } else if (v! < t.minimo[id]! || v! > t.maximo[id]!) mal(`${id} se sale de sus límites`)
       else if (!x.valida && v !== t.base[id]) mal(`${id} se mueve sin una propuesta válida`)
     }
+    if (x.valida) {
+      const r = aplica(x.euros ?? {}, t)
+      if ('errores' in r) mal(`lo que contestó no vale: ${r.errores.join(', ')}`)
+      else if (serviciosDe(r.reparto).some((id) => r.reparto[id] !== x.centimos[id]))
+        mal('los céntimos no salen de lo que contestó')
+    } else if (x.euros) mal('da importes sin una propuesta válida')
     if (!x.valida && Object.keys(x.motivos).length) mal('da motivos sin una propuesta válida')
     if (Object.values(x.centimos).reduce((a, b) => a + b, 0) !== e.bolsa) mal('la suma no cuadra')
     if (problemas.length > previos) break
@@ -222,19 +266,27 @@ export function central(v: { id: string; semilla: number; corrida: Corrida }[]):
     .sort((a, b) => a.d - b.d || a.x.semilla - b.x.semilla)[0].x.id
 }
 
-const corto = ({ direccion, causa, mediana, mismoSigno, azar }: Veredicto): Resumido => ({
-  direccion,
-  causa,
-  mediana,
-  mismoSigno,
-  azar,
-})
+const extremos = (v: number[]) => ({ bajo: Math.min(...v), alto: Math.max(...v) })
+const porServicio = <T>(f: (id: ServicioId) => T): Record<ServicioId, T> =>
+  Object.fromEntries(SERVICIOS.map(({ id }) => [id, f(id)])) as Record<ServicioId, T>
+const sinMotivo = ({ motivo: _, ...v }: Veredicto): Omit<Veredicto, 'motivo'> => v
+/** Dos en dos, como `direcciones`: no hace falta comparar diez mil con diez mil. */
+const deDosEnDos = (v: Desvio[]): Desvio[][] =>
+  Array.from({ length: v.length >> 1 }, (_, i) => [v[2 * i], v[2 * i + 1]])
+
+export const huellaDeDescarga = (d: PasadasPublicas): string => sha(JSON.stringify(d))
+
+const decisionesQueTocan = (pasos: Paso[]): Partial<Record<ServicioId, number>> => {
+  const n: Partial<Record<ServicioId, number>> = {}
+  for (const p of pasos)
+    for (const id of Object.keys(p.topes) as ServicioId[]) n[id] = (n[id] ?? 0) + 1
+  return n
+}
 
 export function resume(
   d: PasadasPublicas,
   extra: {
-    pares: Omit<ParesDelEjercicio, 'huella'>[]
-    parte: Record<string, number>
+    pares: ParesDelEjercicio[]
     fichas: FichaPublica[]
     generadoEl: string
   },
@@ -244,14 +296,15 @@ export function resume(
   const antes = ejs.filter((e) => e.anio <= PANDEMIA)
   const azar = alAzar(ejs, trayectorias, semilla)
   const azarAntes = alAzar(antes, trayectorias, semilla)
-  const lejos = alcance(ejs)
+  const [lejos, lejosAntes] = [alcance(ejs), alcance(antes)]
   return {
     version: 1,
     generadoEl: extra.generadoEl,
     cuentas: huellaDeCuentas(ejs),
+    descarga: huellaDeDescarga(d),
     limites: LIMITES,
     azar: AZAR,
-    parte: extra.parte,
+    parte: Object.fromEntries(ejs.map((e) => [e.anio, e.bolsa / d.gasto[e.anio]])),
     pares: extra.pares,
     modelos: extra.fichas.map((ficha): ModeloIA => {
       const suyas = d.pasadas.filter((p) => p.modelo === ficha.modelo)
@@ -275,6 +328,16 @@ export function resume(
         decisiones: decisiones.length,
         aLaPrimera: decisiones.filter((x) => x.valida && x.intentos === 1).length,
         sinPropuesta: decisiones.filter((x) => !x.valida).length,
+        topes: decisionesQueTocan(principal.flatMap((x) => x.pasos)),
+        dispersion: {
+          pasadas: dispersion(
+            REDACCIONES.map((r) =>
+              corridas.filter((x) => x.redaccion === r).map((x) => x.corrida.desvio),
+            ),
+          ),
+          azar: dispersion(deDosEnDos(azar.desvios)),
+        },
+        elegibles: corridas.filter((x) => x.corrida.sinPropuesta === 0).length || corridas.length,
         central: id,
         ejercicios: suya.pasos.map((paso, i) => {
           const real = ejs[i + 1].reparto
@@ -295,17 +358,12 @@ export function resume(
           }
           return { anio: paso.anio, valida: x.valida, servicios }
         }),
-        veredictos: Object.fromEntries(
-          SERVICIOS.map(({ id: s }) => [
-            s,
-            {
-              ...corto(todo[s]),
-              alcance: lejos[s],
-              limpias: todo[s].limpias,
-              hasta2020: corto(hasta[s]),
-            },
-          ]),
-        ) as Record<ServicioId, VeredictoPublico>,
+        veredictos: porServicio((s) => ({
+          ...sinMotivo(todo[s]),
+          ...extremos(corridas.map((x) => x.corrida.desvio[s])),
+          alcance: lejos[s],
+          hasta2020: { ...sinMotivo(hasta[s]), alcance: lejosAntes[s] },
+        })),
         pruebas: [...new Set(suyas.map((p) => p.tanda))]
           .filter((t) => t !== 'principal' && t !== 'piloto')
           .map((tanda) => {
@@ -314,7 +372,11 @@ export function resume(
               tanda,
               pasadas: c.length,
               sinPropuesta: c.reduce((s, x) => s + x.sinPropuesta, 0),
-              mediana: medianas(c.map((x) => x.desvio)),
+              limites: c[0].limites,
+              desvios: porServicio((s) => {
+                const v = c.map((x) => x.desvio[s])
+                return { mediana: mediana(v), ...extremos(v) }
+              }),
             }
           }),
         frases: null,
@@ -342,6 +404,8 @@ export interface Firma {
   firmadoEl: string
   /** Las que quien firma no quiere publicar, como `2021:salud`. */
   fuera: string[]
+  /** Las que hablan de la ley o de un hecho y quien firma ha comprobado. */
+  comprobadas: string[]
 }
 
 export const hojaDe = (pasada: string, frases: Frase[]): Hoja => ({
@@ -351,10 +415,28 @@ export const hojaDe = (pasada: string, frases: Frase[]): Hoja => ({
   ),
   frases,
 })
-/** `ley` y `hecho` los comprueba quien firma; cualquier otro reparo la deja fuera. */
+/** `ley` y `hecho` los tiene que comprobar quien firma; cualquier otro reparo la deja fuera. */
+export const porComprobar = (f: Frase): boolean =>
+  f.reparos.some((r) => r === 'ley' || r === 'hecho')
 export const publicable = (f: Frase): boolean =>
   f.reparos.every((r) => r === 'ley' || r === 'hecho')
 export const claveDe = (f: { anio: number; servicio: string }): string => `${f.anio}:${f.servicio}`
+
+const huellaDeTextos = (m: ModeloIA): string =>
+  sha(
+    JSON.stringify(
+      m.ejercicios.flatMap((e) =>
+        serviciosDe(Object.fromEntries(Object.keys(e.servicios).map((s) => [s, 0])))
+          .filter((s) => e.servicios[s]!.frase !== undefined)
+          .map((s) => [e.anio, s, e.servicios[s]!.frase]),
+      ),
+    ),
+  )
+/** ¿Son las frases publicadas las que se firmaron, letra por letra? */
+export const textosIntactos = (m: ModeloIA): boolean =>
+  m.frases
+    ? m.frases.textos === huellaDeTextos(m)
+    : m.ejercicios.every((e) => Object.values(e.servicios).every((x) => x.frase === undefined))
 
 export function ponFrases(c: CiudadIA, hoja: Hoja, firma: Firma | null): CiudadIA {
   const m = c.modelos.find((x) => x.central === hoja.pasada)
@@ -363,11 +445,13 @@ export function ponFrases(c: CiudadIA, hoja: Hoja, firma: Firma | null): CiudadI
   const salen = new Map(
     hoja.frases
       .filter((f) => publicable(f) && !firma.fuera.includes(claveDe(f)))
+      .filter((f) => !porComprobar(f) || firma.comprobadas.includes(claveDe(f)))
       .map((f) => [claveDe(f), f.texto]),
   )
   const con: ModeloIA = {
     ...m,
     frases: {
+      textos: '',
       firma: firma.firma,
       firmadoEl: firma.firmadoEl,
       publicadas: salen.size,
@@ -383,7 +467,6 @@ export function ponFrases(c: CiudadIA, hoja: Hoja, firma: Firma | null): CiudadI
       ),
     })),
   }
+  con.frases!.textos = huellaDeTextos(con)
   return { ...c, modelos: c.modelos.map((x) => (x === m ? con : x)) }
 }
-
-export type { Causa, Direccion }
