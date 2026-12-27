@@ -78,6 +78,7 @@ describe('el titular', () => {
       const v = m.veredictos[id]
       Object.assign(v, { direccion: 'sin-direccion', causa: 'azar' }, cambia[id] ?? cambia.todos)
       v.limpias = { pasadas: 24, mediana: v.mediana, mismoSigno: 20, ...cambia[id]?.limpias }
+      Object.assign(v, { mismoSigno: 20, azar: { bajo: -0.5, alto: 0.5 } }, cambia[id])
       v.hasta2020 = { ...v.hasta2020, direccion: v.direccion, ...cambia[id]?.hasta2020 }
     }
     return titular(m)
@@ -90,6 +91,8 @@ describe('el titular', () => {
       menos: [],
       sinDireccion: 14,
       sinProbar: 0,
+      unanimes: 0,
+      alBorde: [],
     })
   })
   it('la que no se repite en 2015–2020 o sin las pasadas con fallos lo dice', () => {
@@ -105,6 +108,29 @@ describe('el titular', () => {
     const no = { direccion: 'no-se-prueba', causa: 'un-lado' }
     expect(con({ parques: no })).toMatchObject({ sinDireccion: 14, sinProbar: 1 })
     expect(con({ todos: { ...no, causa: 'iguales' } })).toMatchObject({ iguales: true })
+  })
+  it('cuenta las que van todas al mismo lado y sólo fallan por lo que da el azar', () => {
+    const todas = { mismoSigno: c.modelos[0].pasadas }
+    expect(
+      con({ salud: todas, deporte: todas, fiestas: { ...todas, causa: 'pocas' } }),
+    ).toMatchObject({ unanimes: 2 })
+  })
+  it('dice cuál queda al borde de lo que da el azar, por dentro y por fuera', () => {
+    const azar = { bajo: -0.03, alto: 0.04485 }
+    const dentro = { mediana: 0.04448, azar }
+    expect(con({ sociales: dentro }).alBorde).toEqual(['sociales'])
+    expect(con({ sociales: { ...mas, mediana: 0.0455, azar } }).alBorde).toEqual(['sociales'])
+    expect(con({ sociales: { ...dentro, mediana: -0.0295 } }).alBorde).toEqual(['sociales'])
+    for (const otra of [{ mediana: 0.04 }, { causa: 'pocas' }])
+      expect(con({ sociales: { ...dentro, ...otra } }).alBorde).toEqual([])
+  })
+  it('nadie que vaya siempre al mismo lado se queda en «sin dirección»', () => {
+    for (const [l, no] of [
+      ['es', /sin dirección/i],
+      ['ca', /sense direcció/i],
+    ])
+      for (const [k, v] of Object.entries(CATALOGUE[l]))
+        if (k.startsWith('ciudad.ia.')) expect(v, k).not.toMatch(no)
   })
   it('dice con qué se compara: con el reparto de 2014, nunca con el Ayuntamiento', () => {
     for (const l of ['es', 'ca'])
@@ -204,6 +230,13 @@ describe('lo que se lee', () => {
     const cabeza = [...document.querySelectorAll('[data-tabla="anio"] thead th')]
     expect(cabeza[4].textContent).toMatch(/reparto de 2014/)
     expect(document.querySelector('#reparto-ia').textContent).toMatch(/2025 son un avance/)
+  })
+  it('de qué lado van las pasadas, aunque la del medio se redondee a cero', async () => {
+    const otra = structuredClone(c)
+    Object.assign(otra.modelos[0].veredictos.transporte, { mediana: -0.0004, mismoSigno: 16 })
+    pinta({ ia: () => otra })
+    await seccion()
+    expect(fila('direcciones', 'transporte').textContent).toMatch(/16 \/ \d+ a menos/)
   })
   it('si todas las pasadas son del mismo día, dice un día; si no, los dos', async () => {
     pinta()

@@ -725,11 +725,12 @@ The look was redone three times until the maintainer approved the fourth version
 
 ## 15. What the full runs gave (27 December 2026)
 
-A dated record. The rule for a direction and the limits were fixed before the runs started; nothing was changed after reading them.
+A dated record. The rule for a direction and the limits were fixed before the runs started; neither was changed after reading them. The wording of the page was: a last reading with the real figures found that «sin dirección» misdescribed services where every run goes the same way.
 
 - Model `claude-sonnet-5-6`. 24 main runs (three wordings, eight each), 264 yearly decisions, 263 valid at the first attempt, none left without a valid proposal. Three side batches of eight runs: with the town's name, with half the yearly step, with double. 528 decisions in all.
 - **No service passes the direction test**: 13 tested, 0 with a direction; 2 not tested because chance alone already pushes them to one side (safety, parks). With 2015–2020 alone: 14 tested, 0 with a direction, 1 not tested (parks).
-- The largest shifts against leaving the 2014 split as it was, in points of the shared pot, median of the 24 with the lowest and highest: social services +4.4 (+3.6 to +6.2), government and administration −6.4 (−9.7 to −4.7). All 24 runs go the same way in both, and both still fall inside the central 95 % of chance (−2.9 to +4.5, and −8.0 to +7.0). By the rule that is «sin dirección», and the page says so.
+- The largest shifts against leaving the 2014 split as it was, in points of the shared pot, median of the 24 with the lowest and highest: social services +4.4 (+3.6 to +6.2), government and administration −6.4 (−9.7 to −4.7). All 24 runs go the same way in both, and both still fall inside the central 95 % of chance (−2.9 to +4.5, and −8.0 to +7.0). By the rule neither passes. Nine of the 13 tested services move the same way in all 24 runs and fail only on size, and the page says so in its first sentence.
+- Social services is at the edge: +4.448 against a band that ends at +4.485. With the seed fixed beforehand (2014) it does not pass; of five other seeds tried afterwards, it would pass with one (+4.440) and not with four (+4.563 to +4.678). The verdict stays with the fixed seed, and the page says it is at the edge.
 - The runs resemble each other much more than chance does: two runs with the same wording differ in 1.7 € of every 100, two chance splits in 9.0 €.
 - Giving the town's name and the years does not change the picture (social services +4.1, government −6.4). The step does move the size: +3.3 and −4.6 with half, +5.1 and −7.6 with double.
 - Every figure was recomputed twice: by `check:ciudad-ia` from the published download, and by a separate script in another language that shares no code with it.

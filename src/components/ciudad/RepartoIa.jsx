@@ -161,6 +161,14 @@ function Titular({ m, nombre, locale }) {
       n: s.sinDireccion,
     }),
   )
+  if (s.unanimes)
+    frases.push(rellena(t('ciudad.ia.titular.unanimes'), { n: s.unanimes, pasadas: m.pasadas }))
+  if (s.alBorde.length)
+    frases.push(
+      rellena(t('ciudad.ia.titular.alBorde'), {
+        lista: y.format(s.alBorde.map((id) => nombre[id])),
+      }),
+    )
   if (s.sinProbar) frases.push(rellena(t('ciudad.ia.titular.sinProbar'), { n: s.sinProbar }))
   return <p data-titular="">{frases.join(' ')}</p>
 }
@@ -260,7 +268,7 @@ function TablaDirecciones({ m, servicios }) {
           que(v),
           puntos(v.mediana),
           banda(v),
-          `${v.mismoSigno} / ${m.pasadas}`,
+          `${v.mismoSigno} / ${m.pasadas}${v.mediana ? ` ${t(`ciudad.ia.lado.${v.mediana > 0 ? 'mas' : 'menos'}`)}` : ''}`,
           banda(v.azar),
           banda(v.alcance),
           `${m.topes[id] ?? 0} / ${m.decisiones}`,

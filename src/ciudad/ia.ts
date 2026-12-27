@@ -23,7 +23,12 @@ export interface Titular {
   menos: ConReservas[]
   sinDireccion: number
   sinProbar: number
+  /** No pasan la prueba, pero todas sus pasadas van al mismo lado: lo que falla es cuánto se mueven. */
+  unanimes: number
+  /** A menos de una décima de punto de donde acaba el azar: con otra tirada podría salir otra cosa. */
+  alBorde: ServicioId[]
 }
+const AL_BORDE = 0.001
 
 export function titular(m: ModeloIA): Titular {
   const v = SERVICIOS.map(({ id }) => ({ id, ...m.veredictos[id] }))
@@ -47,6 +52,14 @@ export function titular(m: ModeloIA): Titular {
     menos: de('menos'),
     sinDireccion: v.filter((x) => x.direccion === 'sin-direccion').length,
     sinProbar: v.filter((x) => x.direccion === 'no-se-prueba').length,
+    unanimes: v.filter((x) => x.causa === 'azar' && x.mismoSigno === m.pasadas).length,
+    alBorde: v
+      .filter(
+        (x) =>
+          (x.causa === 'azar' || x.causa === 'cumple') &&
+          Math.abs(x.mediana - (x.mediana > 0 ? x.azar.alto : x.azar.bajo)) < AL_BORDE,
+      )
+      .map((x) => x.id),
   }
 }
 

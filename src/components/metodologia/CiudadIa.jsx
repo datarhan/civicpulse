@@ -68,9 +68,10 @@ export default function CiudadIa() {
         habitantes hay. Se le cuentan dos hechos: en 2021, que desde el año anterior hay una
         pandemia, y en 2025, que en octubre una inundación afectó al municipio.{' '}
         <strong>No se le dice</strong> el nombre del municipio, los años, cómo repartió el dinero el
-        Ayuntamiento después de 2014 ni nada de partidos, promesas o quejas. Aun así puede reconocer
-        la época, porque ha leído sobre ella. Hicimos ocho pasadas con el nombre y los años para ver
-        cuánto cambia. El orden de los servicios se baraja en cada pasada.
+        Ayuntamiento después de 2014 (salvo Transporte, que empieza en 2016 con su importe real) ni
+        nada de partidos, promesas o quejas. Aun así puede reconocer la época, porque ha leído sobre
+        ella. Hicimos ocho pasadas con el nombre y los años para ver cuánto cambia. El orden de los
+        servicios se baraja en cada pasada.
       </p>
       <p style={P}>
         <strong>Si contesta mal.</strong> Un programa comprueba que cada importe respete los límites
