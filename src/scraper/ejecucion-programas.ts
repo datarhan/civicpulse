@@ -300,3 +300,84 @@ export function comprobarEjercicio(
   )
   return avisos
 }
+
+/** Los ejercicios que se publican. Añadir uno es esta línea, a propósito. */
+export const EJERCICIOS = [
+  2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
+] as const
+
+/** Lo que cada columna del fichero publicado es, con su nombre entero. */
+export const MAGNITUDES = {
+  gastos: 'obligaciones reconocidas netas',
+  ingresos: 'derechos reconocidos netos',
+} as const
+
+/** Un ejercicio publicado: con la huella de su base de datos y el día en que se bajó. */
+export type EjercicioPublicado = EjercicioProgramas & { huella: string; descargado: string }
+
+export interface EjecucionProgramasPublicada {
+  generatedAt: string
+  fuente: { nombre: string; url: string; atribucion: string }
+  ineCode: string
+  magnitudes: typeof MAGNITUDES
+  nombresRemanente: typeof NOMBRES_REMANENTE
+  ejercicios: EjercicioPublicado[]
+  servicios: {
+    nota: string
+    lista: readonly {
+      id: string
+      nombre: string
+      grupos: readonly string[]
+      obligatorio: boolean
+    }[]
+    fuera: Readonly<Record<string, string>>
+  }
+  costuras: readonly { servicio: string; anio: number; nota: string }[]
+  stats: { ejercicios: number; enAvance: number }
+}
+
+/** Cada cifra de un ejercicio con su ruta, para comparar dos ediciones. */
+function cifras(e: EjercicioProgramas): Map<string, string> {
+  const m = new Map<string, string>([
+    ['estado', e.estado],
+    ['población', String(e.poblacion)],
+    ['gastos, total', e.gastos.total.toFixed(2)],
+    ['ingresos, total', e.ingresos.total.toFixed(2)],
+  ])
+  const pon = (que: string, lista: Partida[]) => {
+    for (const p of lista) m.set(`${que} ${p.codigo}`, p.importe.toFixed(2))
+  }
+  pon('gastos, capítulo', e.gastos.capitulos)
+  pon('ingresos, capítulo', e.ingresos.capitulos)
+  pon('ingresos, concepto', e.ingresos.conceptos)
+  for (const p of e.gastos.programas)
+    for (const [cap, v] of Object.entries(p.porCapitulo))
+      m.set(`programa ${p.codigo}, capítulo ${cap}`, v.toFixed(2))
+  for (const [k, v] of Object.entries(e.remanente))
+    if (v !== null) m.set(`remanente, ${k}`, v.toFixed(2))
+  return m
+}
+
+/** Qué cifras publicadas se mueven entre dos ediciones, un mensaje por cifra. */
+export function cambios(
+  antes: Pick<EjecucionProgramasPublicada, 'ejercicios'>,
+  ahora: Pick<EjecucionProgramasPublicada, 'ejercicios'>,
+): string[] {
+  const deAntes = new Map(antes.ejercicios.map((e) => [e.anio, e]))
+  const deAhora = new Map(ahora.ejercicios.map((e) => [e.anio, e]))
+  const dichos: string[] = []
+  for (const anio of [...new Set([...deAntes.keys(), ...deAhora.keys()])].sort((a, b) => a - b)) {
+    const a = deAntes.get(anio)
+    const b = deAhora.get(anio)
+    if (!a || !b) {
+      dichos.push(`${anio} · ${a ? 'el ejercicio desaparece' : 'ejercicio nuevo'}`)
+      continue
+    }
+    const [ca, cb] = [cifras(a), cifras(b)]
+    for (const clave of new Set([...ca.keys(), ...cb.keys()])) {
+      const [va, vb] = [ca.get(clave) ?? 'no consta', cb.get(clave) ?? 'no consta']
+      if (va !== vb) dichos.push(`${anio} · ${clave}: ${va} → ${vb}`)
+    }
+  }
+  return dichos
+}

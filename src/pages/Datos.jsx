@@ -8,6 +8,7 @@ import { useProcesosSelectivos } from '../hooks/useProcesosSelectivos'
 import { useObras } from '../hooks/useObras'
 import { useOfficials } from '../hooks/useOfficials'
 import { useBudget } from '../hooks/useBudget'
+import { useEjecucionProgramas } from '../hooks/useEjecucionProgramas'
 import { useTenders } from '../hooks/useTenders'
 import { useBdns } from '../hooks/useBdns'
 import { useT } from '../i18n'
@@ -121,6 +122,7 @@ function DatasetsCatalog() {
   const t = useT()
   const officials = useOfficials().data
   const budget = useBudget().data
+  const programas = useEjecucionProgramas().data
   const tenders = useTenders().data
   // Memoizado porque recorre las ~800 filas del snapshot y este catálogo se
   // repinta con cada hook que resuelve.
@@ -377,6 +379,16 @@ function DatasetsCatalog() {
       fmt: ['json'],
     },
     {
+      name: 'Cuentas liquidadas por programa',
+      rows: programas?.stats?.ejercicios
+        ? cuenta(programas.stats.ejercicios, 'ejercicio', 'ejercicios')
+        : '—',
+      updated: formatDate(programas?.generatedAt),
+      source: 'MinHac CONPREL · entrega anual · refresco manual',
+      path: '/data/ejecucion-programas.json',
+      fmt: ['json'],
+    },
+    {
       name: 'Deuda viva del ayuntamiento (serie)',
       rows: deudaViva?.stats?.puntos
         ? cuenta(deudaViva.stats.puntos, 'ejercicio', 'ejercicios')
@@ -568,6 +580,7 @@ function DatasetsCatalog() {
     '/data/pleno-votes.json': votes,
     '/data/quejas.json': quejas,
     '/data/pmp.json': pmp,
+    '/data/ejecucion-programas.json': programas,
     '/data/deuda-viva.json': deudaViva,
     '/data/ipc.json': ipc,
     '/data/incendios.json': incendios,

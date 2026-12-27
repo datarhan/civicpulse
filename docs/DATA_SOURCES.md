@@ -179,6 +179,41 @@ overwrites it. Change the bot's SQLite instead.
 - **Source** — MinHac **CONPREL** XLS, sheet "Comunitat Valenciana". Parser tries 2025→2024→2023
 - **Surfaces** — `/presupuesto` (KPIs + 3 chapter charts); Direction D KPI strip
 
+### Settled accounts by programme (yearly, from 2014)
+
+- **Pipeline** — `scripts/lib/conprel-fetch.ts` → `ejecucion-programas.ts` →
+  `scrape:ejecucion-programas` → `ejecucion-programas.json`. The groups are
+  mapped to services in `servicios-municipales.ts`. Manual, each November; not
+  nightly, because each database is about 50 MB zipped and over 400 MB open.
+- **Source** — MinHac **CONPREL**, «Liquidaciones», one Access database per year
+  for the whole of Spain, read with `mdb-reader`; plus the summary workbook of
+  the same year, a separate file, which the totals must match to the cent.
+- **Surfaces** — `/datos` only.
+- **Magnitudes** — spending is _obligaciones reconocidas netas_, income
+  _derechos reconocidos netos_. No budget credit goes through this file.
+- **The 500 trap** — asking for a year that is still provisional as `Definitiva`
+  answers 500 with an HTML page. The fetch checks the status and the first bytes
+  before caching, and the first bytes again when it reads the cache.
+- **Provisional years** — the database does not say so: a provisional year carries
+  the same `estado` as the rest. Only the CONPREL page does, in «Consulta datos
+  avance». Its workbook also names the sheet differently.
+- **Three code lengths** — `tb_funcional` holds the same money at several levels
+  (`15`, `153`, `1531`). Only the three-digit groups are read; adding every row
+  counts the money two or three times. In `tb_economica` the column order changes
+  between years, so `importer` is read by name.
+- **Reserve codes** (`tb_remanente`) — `01` total = `011` cash + `012` to collect −
+  `013` to pay + `2` pending items; `0` for general spending = `01` − `02` doubtful −
+  `03` earmarked; `1` adjusted = `0` − `04` − `05`. In 2014 there is no `2`: the
+  source nets those items inside `012` and `013`, so those two do not compare with
+  later years. It is published as `null`.
+- **Seams** (`COSTURAS`) — street cleaning has no row in 2014; transport starts in
+  2016; street lighting jumps in 2023 and the source does not say why.
+- **An unmapped programme group fails the run**; it never falls into «otros». A
+  missing row is absent from the file, never 0.
+- **Adding a year** — one entry in `EJERCICIOS`. When a provisional year becomes
+  final the script downloads its database again, and prints every published
+  figure that moves before writing.
+
 ### Budget execution (ejecutado vs presupuestado, quarterly)
 
 - **Pipeline** — `budget-execution.ts` → `budget-execution.json`

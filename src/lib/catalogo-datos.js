@@ -242,6 +242,14 @@ export const FICHAS = {
     periodo: { lista: 'serie', campo: 'periodo' },
     tabla: 'serie',
   },
+  '/data/ejecucion-programas.json': {
+    fila: 'datos.fila.ejecucion-programas',
+    licencia: 'ley-37-2007',
+    codigo: 'scripts/scrape-ejecucion-programas.ts',
+    esquema: 'src/scraper/ejecucion-programas.ts',
+    nota: 'datos.licencia.nota.ejecucion-programas',
+    periodo: { lista: 'ejercicios', campo: 'anio' },
+  },
   '/data/deuda-viva.json': {
     fila: 'datos.fila.deuda-viva',
     licencia: 'ley-37-2007',
