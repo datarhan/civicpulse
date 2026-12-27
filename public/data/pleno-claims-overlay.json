@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T09:14:24.942Z",
+  "generatedAt": "2026-12-27T09:20:10.588Z",
   "entries": {
     "k4olcs-005-acu-7c0edd": {
       "verification": {
@@ -26003,7 +26003,7 @@
       "verification": {
         "claimId": "19gax3o-034-cit-8174e3",
         "verdict": "parcial",
-        "summary": "En el pleno se citó esta obra entre las del Plan de Contratación. El contrato para reurbanizar la calle Joan Martorell hasta la calle Sagunto se adjudicó el 15 de diciembre de 2026, once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
+        "summary": "En el pleno se citó esta obra entre las del Plan de Contratación. La adjudicación del contrato para reurbanizar la calle Joan Martorell a la calle Sagunto se publicó el 15 de diciembre de 2026, casi once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
         "evidence": [
           {
             "kind": "tender",
@@ -26020,15 +26020,15 @@
         ]
       },
       "source": "curator-upgrade",
-      "reason": "En el pleno se citó esta obra entre las del Plan de Contratación. El contrato para reurbanizar la calle Joan Martorell hasta la calle Sagunto se adjudicó el 15 de diciembre de 2026, once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
+      "reason": "En el pleno se citó esta obra entre las del Plan de Contratación. La adjudicación del contrato para reurbanizar la calle Joan Martorell a la calle Sagunto se publicó el 15 de diciembre de 2026, casi once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
       "editor": "Sergei Lutchenko",
-      "appliedAt": "2026-12-27T09:14:24.942Z",
+      "appliedAt": "2026-12-27T09:20:10.588Z",
       "desde": "sin-datos",
       "registroPosterior": "La frase enumera obras que se preveía contratar. El contrato es posterior y corrobora qué obra era, no que estuviera hecha cuando se dijo.",
       "sustituye": {
         "source": "curator-downgrade",
         "editor": "civicpulse-curator",
-        "appliedAt": "2026-12-27T09:14:17.869Z"
+        "appliedAt": "2026-12-27T09:20:03.543Z"
       }
     }
   }

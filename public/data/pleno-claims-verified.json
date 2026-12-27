@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-17T10:28:26.399Z",
   "baseHuella": "35ae30e29c9e",
-  "composedAt": "2026-12-27T09:14:25.280Z",
+  "composedAt": "2026-12-27T09:20:10.916Z",
   "source": {
     "description": "Fact-check verdicts for every pleno-claims-suggestions.json entry. Cross-references against tenders / BDNS / budget / promises. Pure deterministic — no LLM judgement.",
     "contract": "Machine-written verdicts; a curator reviews before surfacing contradicho or promesa-repetida editorially."
@@ -102436,7 +102436,7 @@
       "verification": {
         "claimId": "19gax3o-034-cit-8174e3",
         "verdict": "parcial",
-        "summary": "En el pleno se citó esta obra entre las del Plan de Contratación. El contrato para reurbanizar la calle Joan Martorell hasta la calle Sagunto se adjudicó el 15 de diciembre de 2026, once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
+        "summary": "En el pleno se citó esta obra entre las del Plan de Contratación. La adjudicación del contrato para reurbanizar la calle Joan Martorell a la calle Sagunto se publicó el 15 de diciembre de 2026, casi once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
         "evidence": [
           {
             "kind": "tender",
