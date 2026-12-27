@@ -294,6 +294,8 @@ export function resume(
   },
 ): CiudadIA {
   const ejs = d.cuentas
+  // Antes que el azar, que tarda segundos: una pasada que no cuadra no llega a resumirse.
+  for (const p of d.pasadas) enOrden(p, ejs)
   const { trayectorias, semilla } = AZAR
   const antes = ejs.filter((e) => e.anio <= PANDEMIA)
   const azar = alAzar(ejs, trayectorias, semilla)
