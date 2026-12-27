@@ -185,6 +185,9 @@ overwrites it. Change the bot's SQLite instead.
   `scrape:ejecucion-programas` → `ejecucion-programas.json`. The groups are
   mapped to services in `servicios-municipales.ts`. Manual, each November; not
   nightly, because each database is about 50 MB zipped and over 400 MB open.
+- **Comparison with similar councils** — `npm run compute:reparto-pares` reads the same
+  cached databases and writes the median share of each service among the Valencian councils
+  of 15,000–40,000 people to `editorial/` (not published). It names nobody.
 - **Source** — MinHac **CONPREL**, «Liquidaciones», one Access database per year
   for the whole of Spain, read with `mdb-reader`; plus the summary workbook of
   the same year, a separate file, which the totals must match to the cent.
