@@ -217,7 +217,7 @@ describe('en el mapa', () => {
     expect(detalle('calles-agua-urbanismo')).toMatch(/El mapa no dice de quién es cada calle/)
     fireEvent.click(servicio('educacion'))
     expect(detalle('educacion')).toMatch(
-      /mantiene los edificios de los colegios públicos; la enseñanza es de la Generalitat/,
+      /el Ayuntamiento mantiene sus edificios\. El conservatorio y la escuela infantil son municipales/,
     )
   })
 
