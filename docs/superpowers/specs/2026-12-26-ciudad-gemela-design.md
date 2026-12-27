@@ -257,6 +257,15 @@ One run is one eleven-year trajectory.
   time is acceptable to the maintainer. If Gemma fails, Qwen3.5 9B gets the same
   pilot. If both fail, the page says a local model could not do it and publishes
   only Claude's runs.
+- **Pilot, 27 December 2026 (dated record).** Claude (`claude-sonnet-5-6`), two runs, wordings
+  a and b: 22 decisions of 22 valid at the first attempt, none without a proposal (the ceiling
+  was 10 %), 9 seconds each. The 528 decisions of all batches would take about an hour and
+  twenty minutes. A limit was reached three times, always the same service's floor. The replay
+  gave the same cents. Of 326 sentences, 10 are marked, all for «mejor» or «ahorro»; read one
+  by one, they are plain Spanish and follow the amounts. The two runs differ in 2.8 % of the
+  pot, against 9.0 % between two chance trajectories: they are not «casi iguales», but two runs
+  with different wordings cannot settle it. No direction is stated from two runs. Gemma has not
+  been run: a person downloads and launches it.
 - Recorded: model id, weights hash, quantisation, runtime version, prompt and data
   hashes, service order, seed, temperature, raw answers, rejections, roundings.
 - **Data vintage:** the runs are tied to the hash of the accounts they used. If the
