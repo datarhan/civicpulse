@@ -369,6 +369,8 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
     // Sale 1 sólo con el sitio por detrás del repositorio; un árbol viejo o un
     // fichero ilegible avisan sin bloquear.
     'check:publicado',
+    // En veda, si el sitio sigue sirviendo la ciudad con IA porque nadie desplegó.
+    'check:ciudad-ia-servida',
     // ¿Ha entrado algo NUESTRO y privado en un repositorio público?
     //
     // Aquí mira el árbol ENTERO, que es lo que el gancho de pre-commit no puede

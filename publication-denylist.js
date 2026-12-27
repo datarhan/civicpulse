@@ -4,6 +4,7 @@ import { oneSeatBlocsOf } from './src/scraper/corporation-seats'
 import { citaRetenida } from './src/lib/cita-retenida.js'
 import { aCsv, filasDe } from './src/lib/csv-datos.js'
 import { FICHAS } from './src/lib/catalogo-datos.js'
+import { ciudadIaVisible, FICHEROS_IA } from './src/lib/ciudad-ia-visible.js'
 
 /**
  * Ficheros que viven bajo `public/` y NO deben desplegarse.
@@ -221,6 +222,35 @@ export function copiaServidaDeHallazgos(fuente, procedencia, officials) {
 }
 
 /**
+ * Quita de la salida la ciudad con IA, salvo que el interruptor esté puesto y conste que no
+ * hay veda electoral. Mira el `promises.json` de la propia salida, el que leerá la página.
+ */
+export async function retirarCiudadIaEnDist(dirDatos, interruptor, ahora = new Date()) {
+  const { readFile, rm } = await import('node:fs/promises')
+  const { join } = await import('node:path')
+  let promesas
+  try {
+    promesas = JSON.parse(await readFile(join(dirDatos, 'promises.json'), 'utf8'))
+  } catch {
+    // Sin poder leerlo no se sabe si hay veda, y se retira.
+  }
+  const visible = interruptor === 'true' && ciudadIaVisible(promesas, ahora)
+  console.log(
+    `[publication-guard] ciudad con IA: interruptor ${interruptor === 'true' ? 'puesto' : 'quitado'}, ` +
+      `${visible ? 'se sirve' : 'no se sirve'}`,
+  )
+  if (visible) return []
+  for (const f of FICHEROS_IA) {
+    try {
+      await rm(join(dirDatos, f), { force: true })
+    } catch (err) {
+      throw new Error(`[publication-guard] no se pudo retirar ${f}: ${err.message}`, { cause: err })
+    }
+  }
+  return [...FICHEROS_IA]
+}
+
+/**
  * Escribe en `dist/` la copia servida de `pleno-findings.json`
  * (`copiaServidaDeHallazgos`, arriba, cuenta qué se retira).
  *
@@ -384,13 +414,17 @@ export async function escribirCsvEnDist(dirDatos, fichas = FICHAS) {
 }
 
 export function vitePublicationGuard() {
-  /** @type {{ root: string, outDir: string } | null} */
+  /** @type {{ root: string, outDir: string, ciudadIa?: string } | null} */
   let deVite = null
   return {
     name: 'civicpulse:publication-guard',
     apply: 'build',
     configResolved(config) {
-      deVite = { root: config.root, outDir: config.build.outDir }
+      deVite = {
+        root: config.root,
+        outDir: config.build.outDir,
+        ciudadIa: config.env.VITE_ENABLE_CIUDAD_IA,
+      }
     },
     closeBundle: {
       // `sequential` + `order: post`: cualquier otro complemento que escriba
@@ -510,6 +544,8 @@ export function vitePublicationGuard() {
             `[publication-guard] no se pudo retirar de ${salida}: ${fallidos.join(', ')}`,
           )
         }
+
+        await retirarCiudadIaEnDist(resolve(salida, 'data'), deVite.ciudadIa)
 
         // Un fichero que sí se sirve, sin los campos que no deben servirse.
         await servirHallazgosEnDist(resolve(salida, 'data'))

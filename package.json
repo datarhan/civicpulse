@@ -28,6 +28,7 @@
     "build:ciudad": "npx tsx scripts/build-ciudad.ts",
     "ciudad:pasadas": "npx tsx scripts/ciudad-gemela-pasadas.ts",
     "check:ciudad-gemela": "npx tsx scripts/check-ciudad-gemela.ts",
+    "check:ciudad-ia-servida": "npx tsx scripts/check-ciudad-ia-servida.ts",
     "scrape:obras": "npx tsx scripts/scrape-obras.ts",
     "scrape:tenders": "npx tsx scripts/scrape-tenders.ts",
     "scrape:padron": "npx tsx scripts/scrape-padron.ts",
