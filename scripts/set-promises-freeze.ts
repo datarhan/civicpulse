@@ -93,6 +93,10 @@ async function main() {
     console.log(
       `[freeze] /promesas UI entrará en modo solo-lectura hasta ${nextFrozenUntil}. Las sugerencias del motor seguirán ejecutándose pero no alterarán estados.`,
     )
+    console.log(
+      '[freeze] La ciudad con IA se retira del sitio con el despliegue de este cambio: empújalo a main sin [no-deploy] ' +
+        'y compruébalo con `npm run check:ciudad-ia-servida`.',
+    )
   } else {
     console.log(`[freeze] tracker de vuelta a modo curación normal.`)
   }

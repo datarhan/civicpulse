@@ -115,7 +115,7 @@ describe('el catálogo de /datos, como tabla', () => {
         ).not.toBeNull()
         expect(tr.querySelector(`a[href="${ruta}"]`), `${ruta}: descarga`).not.toBeNull()
         // El CSV sólo donde el fichero tiene una lista que lo sostenga.
-        const csv = tr.querySelector(`a[href="${ruta.replace(/\.json$/, '.csv')}"]`)
+        const csv = tr.querySelector(`a[href="${ruta.replace(/\.\w+$/, '.csv')}"]`)
         if (f.tabla) expect(csv, `${ruta}: CSV`).not.toBeNull()
         else expect(csv, `${ruta}: sin lista, sin CSV`).toBeNull()
       }

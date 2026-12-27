@@ -212,6 +212,13 @@ export const DEFAULT_EXPECTATIONS: DatasetExpectation[] = [
     hint: 'npm run scrape:ejecucion-programas (cada noviembre, tras el avance)',
   },
   {
+    file: 'ciudad/ciudad.json',
+    cls: 'manual' as const,
+    // El Catastro y el mapa cambian despacio: una vez al año.
+    maxAgeDays: 400,
+    hint: 'npm run build:ciudad -- --refetch',
+  },
+  {
     file: 'coste-efectivo.json',
     cls: 'manual' as const,
     // Una entrega al año, publicada en otoño; 430 cubre el ciclo con margen.

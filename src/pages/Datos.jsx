@@ -8,6 +8,7 @@ import { useProcesosSelectivos } from '../hooks/useProcesosSelectivos'
 import { useObras } from '../hooks/useObras'
 import { useOfficials } from '../hooks/useOfficials'
 import { useBudget } from '../hooks/useBudget'
+import { useCiudad } from '../hooks/useCiudad'
 import { useEjecucionProgramas } from '../hooks/useEjecucionProgramas'
 import { useTenders } from '../hooks/useTenders'
 import { useBdns } from '../hooks/useBdns'
@@ -123,6 +124,7 @@ function DatasetsCatalog() {
   const officials = useOfficials().data
   const budget = useBudget().data
   const programas = useEjecucionProgramas().data
+  const ciudad = useCiudad().data
   const tenders = useTenders().data
   // Memoizado porque recorre las ~800 filas del snapshot y este catálogo se
   // repinta con cada hook que resuelve.
@@ -533,6 +535,56 @@ function DatasetsCatalog() {
       path: '/data/obras.json',
       fmt: ['json'],
     },
+    {
+      name: 'Ciudad gemela · edificios',
+      rows: ciudad?.ficheros ? cuenta(ciudad.ficheros.edificios.registros, 'pieza', 'piezas') : '—',
+      updated: formatDate(ciudad?.generatedAt),
+      source: 'Catastro (INSPIRE) · derivado',
+      path: '/data/ciudad/edificios.bin',
+      fmt: ['bin'],
+    },
+    {
+      name: 'Ciudad gemela · calles y vías',
+      rows: ciudad?.ficheros ? cuenta(ciudad.ficheros.calles.registros, 'tramo', 'tramos') : '—',
+      updated: formatDate(ciudad?.generatedAt),
+      source: 'OpenStreetMap · refresco manual',
+      path: '/data/ciudad/calles.bin',
+      fmt: ['bin'],
+    },
+    {
+      name: 'Ciudad gemela · usos del suelo',
+      rows: ciudad?.ficheros ? cuenta(ciudad.ficheros.suelo.registros, 'zona', 'zonas') : '—',
+      updated: formatDate(ciudad?.generatedAt),
+      source: 'OpenStreetMap · refresco manual',
+      path: '/data/ciudad/suelo.bin',
+      fmt: ['bin'],
+    },
+    {
+      name: 'Ciudad gemela · relieve',
+      rows: ciudad?.ficheros ? cuenta(ciudad.ficheros.relieve.registros, 'altura', 'alturas') : '—',
+      updated: formatDate(ciudad?.generatedAt),
+      source: 'IGN · MDT05 · CC BY 4.0 scne.es',
+      path: '/data/ciudad/relieve.bin',
+      fmt: ['bin'],
+    },
+    {
+      name: 'Ciudad gemela · zona inundada en 2024',
+      rows: ciudad?.ficheros
+        ? cuenta(ciudad.ficheros.inundacion.registros, 'contorno', 'contornos')
+        : '—',
+      updated: formatDate(ciudad?.generatedAt),
+      source: 'Generalitat (ICV) · CC BY 4.0',
+      path: '/data/ciudad/inundacion.bin',
+      fmt: ['bin'],
+    },
+    {
+      name: 'Ciudad gemela · lugares municipales',
+      rows: ciudad?.ficheros ? cuenta(ciudad.ficheros.lugares.registros, 'lugar', 'lugares') : '—',
+      updated: formatDate(ciudad?.generatedAt),
+      source: 'OpenStreetMap · refresco manual',
+      path: '/data/ciudad/lugares.json',
+      fmt: ['json'],
+    },
     // Added 2026-08-02. The catalogue described itself as "Catálogo de datasets"
     // while listing 20 of the snapshots the project publishes — omitting BOE,
     // BOP, elections, the Sindicatura audits, CTBG, budget execution, obras and
@@ -674,7 +726,7 @@ function DatasetsCatalog() {
                   data-rotulo={rotulos['datos.tabla.descarga']}
                 >
                   <a href={d.path} target="_blank" rel="noreferrer">
-                    JSON
+                    {d.fmt[0].toUpperCase()}
                   </a>
                   {f?.tabla && (
                     <>

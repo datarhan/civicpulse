@@ -296,6 +296,35 @@ databases are too heavy for the nightly. `check:cadence` reminds at 400 days.
 3. If a programme group is new, the run stops: place it in
    `src/scraper/servicios-municipales.ts`, or in `FUERA` with its reason.
 
+### By hand once a year — `build:ciudad`
+
+Rebuilds the files of the city model. `check:cadence` reminds at 400 days. It needs
+GDAL (`brew install gdal`).
+
+1. `npm run build:ciudad -- --refetch` downloads the four sources again, about
+   100 MB in all. Without the flag it uses `.cache/ciudad/crudo/`.
+2. Read what it prints: how much was dropped, and the total weight. If a check
+   fails it writes nothing and says which.
+3. A place that no longer matches a building stops it: look for it in OSM and
+   correct `scripts/lib/ciudad/lugares.ts`, with its source.
+
+### By hand — `build:ciudad-ia`
+
+1. `npm run ciudad:pasadas -- --modelo claude --tanda principal`, then `con-nombre`,
+   `medio-paso` and `doble-paso`. It resumes where it stopped. `npm run check:ciudad-gemela`
+   replays them.
+2. `npm run build:ciudad-ia` writes both public files and the sheet
+   `editorial/ciudad-gemela/hoja-frases.md`. A person reads every sentence there and signs with
+   `npm run ciudad:firma -- --firma "…" --fuera … --comprobadas …`; then build again. A
+   signature dies when the sheet changes.
+3. `npm run check:ciudad-ia`.
+
+To launch, add `VITE_ENABLE_CIUDAD_IA: 'true'` to `deploy-vercel.yml` and `e2e.yml` together.
+In an electoral freeze the build drops both files whatever the flag says, so the change of
+`frozenUntil` has to be deployed: never with `[no-deploy]`. `check:ciudad-ia-servida` asks the
+live site after each deploy and in the daily `monitor:health`. It covers the site, not the
+repository, which is public.
+
 ### Every pusher must appear in `deploy-vercel.yml`
 
 The `workflow_run` list held **one** workflow of six until 2026-08-12. The other

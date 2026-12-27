@@ -106,6 +106,10 @@ describe('workflows — las banderas de producción se prueban en CI', () => {
     expect(enDeploy.size).toBeGreaterThan(0)
   })
 
+  it('y al revés: ninguna se enciende sólo en e2e', () => {
+    expect([...enE2e].filter((b) => !enDeploy.has(b))).toEqual([])
+  })
+
   it('toda bandera encendida en producción lo está también en e2e', () => {
     const soloProd = [...enDeploy].filter((b) => !enE2e.has(b))
     expect(

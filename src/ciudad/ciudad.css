@@ -1,0 +1,801 @@
+/* La página de /laboratorio/ciudad. Los tamaños los decide el ancho de la escena,
+   no el de la ventana: la barra lateral le quita 220 px. Los colores están en
+   src/index.css (--ciudad-*). */
+
+.cp-ciudad-pagina {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.cp-ciudad-pagina h1 {
+  font-size: var(--fs-page);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 2px 0 0;
+}
+.cp-ciudad-pagina > section:not(.cp-ciudad) {
+  margin-top: 32px;
+}
+.cp-ciudad-pagina > section h2 {
+  font-size: var(--fs-card);
+  font-weight: 650;
+  margin: 0 0 8px;
+}
+.cp-ciudad-pagina > section:not(.cp-ciudad) :is(p, li) {
+  color: var(--ink70);
+  line-height: 1.6;
+  max-width: 76ch;
+}
+.cp-ciudad-pagina > section:not(.cp-ciudad) p {
+  margin: 0 0 8px;
+}
+.cp-ciudad-pagina > section:not(.cp-ciudad) ul {
+  margin: 0;
+  padding-left: 18px;
+}
+.cp-ciudad-pagina > section:not(.cp-ciudad) a {
+  color: var(--civic);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cp-ciudad-pagina #cuentas {
+  scroll-margin-top: 64px;
+  outline: none;
+}
+.cp-ciudad-antetitulo {
+  margin: 0;
+  font-size: var(--fs-micro);
+  color: var(--ink50);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.cp-ciudad-entrada {
+  margin: 8px 0 16px;
+  line-height: 1.6;
+  max-width: 76ch;
+}
+.cp-ciudad-nota {
+  margin: 12px 0 0;
+  font-size: var(--fs-aux);
+  color: var(--ink70);
+  line-height: 1.6;
+  max-width: 76ch;
+}
+
+/* ───────── ciudad real o ciudad con IA ───────── */
+.cp-ciudad-modos {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+/* Lo que ocupan los botones, y el párrafo de más cuando se ve la del modelo. */
+.cp-ciudad-modos ~ .cp-ciudad {
+  --antes: 356px;
+}
+.cp-ciudad-modos ~ .cp-ciudad-entrada ~ .cp-ciudad {
+  --antes: 450px;
+}
+.cp-ciudad-modos button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-input);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-aux);
+  font-weight: 500;
+  cursor: pointer;
+}
+.cp-ciudad-modos button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.cp-ciudad-pagina #reparto-ia {
+  scroll-margin-top: 64px;
+  outline: none;
+}
+.cp-ciudad-pagina #reparto-ia h3 {
+  font-size: var(--fs-head);
+  font-weight: 600;
+  margin: 28px 0 6px;
+}
+.cp-ciudad-pagina #reparto-ia :is(strong, [data-titular]) {
+  color: var(--ink);
+}
+.cp-ciudad-pagina #reparto-ia [data-titular] {
+  font-size: var(--fs-head);
+}
+
+/* ───────── la escena y sus mandos ───────── */
+.cp-ciudad {
+  container: ciudad / inline-size;
+  border-radius: var(--r-card);
+  overflow: hidden;
+  background: var(--ciudad-fondo);
+  color: var(--ciudad-tinta);
+}
+.cp-ciudad__marco {
+  position: relative;
+  /* Lo que ocupan la barra, el título y la entrada: el deslizador entra en la
+     primera pantalla, y con la escena arriba del todo se ve que la página sigue. */
+  height: clamp(500px, calc(100svh - var(--antes, 300px)), 860px);
+  overflow: hidden;
+}
+.cp-ciudad__escena {
+  position: absolute;
+  inset: 0;
+}
+/* El lienzo mueve la ciudad; la página se desplaza por fuera de él. */
+.cp-ciudad__escena canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.cp-ciudad__escena:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--ciudad-oro);
+  pointer-events: none;
+}
+.cp-ciudad__rotulos {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cp-ciudad__rotulos span {
+  position: absolute;
+  left: 0;
+  top: 0;
+  visibility: hidden;
+  padding: 3px 9px;
+  border-radius: var(--r-input);
+  background: var(--ciudad-cristal);
+  color: var(--ciudad-tinta);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+.cp-ciudad__rotulos [data-encendido] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__aviso {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  padding: 76px 24px 96px;
+  text-align: center;
+  pointer-events: none;
+}
+.cp-ciudad__aviso p {
+  margin: 0;
+  max-width: 44ch;
+  line-height: 1.5;
+}
+.cp-ciudad .cp-ciudad__aviso button {
+  pointer-events: auto;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--r-input);
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.cp-ciudad__tarjeta,
+.cp-ciudad__leyenda {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 104px;
+  width: 240px;
+  margin: 0;
+  padding: 10px 14px;
+  font-size: var(--fs-aux);
+  line-height: 1.45;
+}
+.cp-ciudad__tarjeta > button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+}
+.cp-ciudad__tarjeta :is(p, dl) {
+  margin: 0;
+  padding-right: 34px;
+}
+.cp-ciudad__tarjeta-nombre {
+  font-weight: 600;
+}
+.cp-ciudad__tarjeta dl > div {
+  display: flex;
+  gap: 8px;
+}
+.cp-ciudad__tarjeta dt {
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__tarjeta dd {
+  margin: 0;
+}
+.cp-ciudad__cristal {
+  background: var(--ciudad-cristal);
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-card);
+  color: var(--ciudad-tinta);
+}
+.cp-ciudad__icono {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cp-ciudad__icono[data-lleno='true'] path {
+  fill: currentColor;
+}
+.cp-ciudad :focus-visible {
+  outline: 3px solid var(--ciudad-oro);
+  outline-offset: 2px;
+}
+.cp-ciudad button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.cp-ciudad__arriba {
+  position: absolute;
+  inset: 12px 12px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+.cp-ciudad__arriba > * {
+  pointer-events: auto;
+}
+.cp-ciudad__totales {
+  display: flex;
+  margin: 0;
+  padding: 7px 4px;
+}
+.cp-ciudad__totales > div {
+  padding: 0 14px;
+  border-right: 1px solid var(--ciudad-filo);
+}
+.cp-ciudad__totales > div:last-child {
+  border-right: 0;
+}
+.cp-ciudad__totales dt {
+  font-size: var(--fs-meta);
+  color: var(--ciudad-apagada);
+  line-height: 1.2;
+}
+.cp-ciudad__totales dd {
+  margin: 0;
+  font-size: var(--fs-head);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cp-ciudad__accesos {
+  display: flex;
+  gap: 8px;
+}
+.cp-ciudad__boton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: var(--fs-aux);
+  font-weight: 500;
+  text-decoration: none;
+}
+.cp-ciudad__boton[aria-expanded='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+}
+
+.cp-ciudad__panel {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 76px;
+  bottom: 12px;
+  width: 340px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.cp-ciudad__panel-cabeza {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 4px 14px;
+  border-bottom: 1px solid var(--ciudad-filo);
+}
+.cp-ciudad__panel h2 {
+  margin: 0;
+  font-size: var(--fs-head);
+  font-weight: 600;
+}
+.cp-ciudad__panel h3 {
+  margin: 14px 6px 4px;
+  font-size: var(--fs-aux);
+  font-weight: 600;
+}
+.cp-ciudad__panel-cabeza button {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+}
+.cp-ciudad__panel-cuerpo {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px;
+  scrollbar-width: thin;
+}
+.cp-ciudad__panel-cuerpo p {
+  margin: 4px 6px 8px;
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__panel-cuerpo [data-provisional] {
+  color: var(--ciudad-oro);
+}
+.cp-ciudad__panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.cp-ciudad__servicio {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 2px 10px;
+  align-items: center;
+  text-align: left;
+  border: 0;
+  border-radius: var(--r-input);
+  background: none;
+  padding: 6px;
+}
+.cp-ciudad__servicio:hover {
+  background: #ffffff14;
+}
+.cp-ciudad__servicio[aria-expanded='true'] {
+  background: #ffffff1f;
+  box-shadow: inset 0 0 0 2px var(--ciudad-oro);
+}
+.cp-ciudad__ficha {
+  grid-row: 1 / 4;
+  align-self: start;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-input);
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--tono, #8b95a5) 24%, #1b212b);
+  color: color-mix(in srgb, var(--tono, #8b95a5) 72%, #fff);
+}
+.cp-ciudad__nombre {
+  font-size: var(--fs-aux);
+  line-height: 1.25;
+}
+.cp-ciudad__cifras {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-meta);
+}
+.cp-ciudad__cifras span:last-child,
+.cp-ciudad__falta {
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__falta {
+  font-size: var(--fs-meta);
+}
+.cp-ciudad__pista {
+  height: 5px;
+  border-radius: var(--r-pill);
+  background: #ffffff1f;
+}
+.cp-ciudad__pista > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: var(--tono, #8b95a5);
+  transition: width 0.4s;
+}
+/* En la ciudad con IA, dónde quedó el Ayuntamiento. */
+.cp-ciudad__pista {
+  position: relative;
+}
+.cp-ciudad__pista > i {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 11px;
+  margin-left: -1.5px;
+  background: #fff;
+  outline: 1px solid #161b24;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__fija {
+  color: var(--ciudad-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__detalle {
+  padding: 4px 0 8px;
+}
+.cp-ciudad__partidas {
+  margin: 0 6px;
+  font-size: var(--fs-meta);
+}
+.cp-ciudad__partidas > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 3px 0;
+}
+.cp-ciudad__partidas dt {
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__partidas dd {
+  margin: 0;
+  white-space: nowrap;
+}
+
+.cp-ciudad__linea {
+  position: absolute;
+  z-index: 1;
+  bottom: 12px;
+  left: 364px;
+  right: 124px;
+  max-width: 620px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 18px 8px 10px;
+}
+.cp-ciudad__andar {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+}
+.cp-ciudad .cp-ciudad__andar {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+}
+.cp-ciudad__regla {
+  flex: 1;
+  min-width: 0;
+}
+.cp-ciudad__regla input {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+}
+.cp-ciudad__regla input::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(
+    90deg,
+    var(--ciudad-oro) var(--hecho, 0%),
+    #ffffff2e var(--hecho, 0%)
+  );
+}
+.cp-ciudad__regla input::-moz-range-track {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: #ffffff2e;
+}
+.cp-ciudad__regla input::-moz-range-progress {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--ciudad-oro);
+}
+.cp-ciudad__regla input::-webkit-slider-thumb {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #fff;
+}
+.cp-ciudad__regla input::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+/* El tirador mide 24 px: su centro va de 12 px a 12 px del otro borde. */
+.cp-ciudad__marcas {
+  position: relative;
+  height: 16px;
+  margin: 0 12px;
+  font-size: var(--fs-micro);
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__marcas span {
+  position: absolute;
+  width: 0;
+  display: flex;
+  justify-content: center;
+}
+.cp-ciudad__marcas i {
+  font-style: normal;
+}
+.cp-ciudad__marcas [data-actual='true'] {
+  color: var(--ciudad-tinta);
+  font-weight: 600;
+}
+/* Entre dos años que no se comparan. */
+.cp-ciudad__marcas b {
+  position: absolute;
+  top: -22px;
+  height: 34px;
+  border-left: 2px dotted var(--ciudad-apagada);
+}
+
+.cp-ciudad__mandos {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  top: 76px;
+  display: grid;
+  gap: 10px;
+  justify-items: end;
+}
+.cp-ciudad__mandos > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  width: 140px;
+}
+.cp-ciudad__mando {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-input);
+  background: var(--ciudad-cristal);
+}
+.cp-ciudad__mando:hover {
+  background: #2e3644;
+}
+.cp-ciudad .cp-ciudad__mando[aria-pressed='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+}
+.cp-ciudad .cp-ciudad__mando--mas {
+  display: none;
+}
+.cp-ciudad__mando--texto {
+  width: 140px;
+  font-size: var(--fs-meta);
+}
+
+.cp-ciudad__creditos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  margin: 0;
+  padding: 8px 14px;
+  font-size: var(--fs-micro);
+  line-height: 1.5;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__creditos a {
+  color: var(--ciudad-tinta);
+  text-decoration: underline;
+}
+
+@container ciudad (min-width: 820px) {
+  .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__aviso {
+    padding-left: 376px;
+  }
+}
+
+@container ciudad (max-width: 1060px) {
+  .cp-ciudad__marcas span:nth-child(even):not([data-actual='true']) i {
+    visibility: hidden;
+  }
+}
+
+/* Con menos sitio aún, el año elegido se queda y se va el que tiene delante. */
+@container ciudad (max-width: 480px) {
+  .cp-ciudad__marcas span:has(+ [data-actual='true']) i {
+    visibility: hidden;
+  }
+}
+
+@container ciudad (max-width: 819px) {
+  .cp-ciudad__arriba {
+    inset: 8px 8px auto;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .cp-ciudad__totales {
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 0;
+  }
+  .cp-ciudad__totales > div {
+    padding: 0 8px;
+  }
+  .cp-ciudad__totales dt {
+    font-size: var(--fs-micro);
+  }
+  .cp-ciudad__totales dd {
+    font-size: var(--fs-body);
+  }
+  .cp-ciudad__boton {
+    padding: 0 10px;
+  }
+  .cp-ciudad__panel {
+    z-index: 3;
+    inset: auto 0 0;
+    width: auto;
+    height: 72%;
+    border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+  .cp-ciudad__linea {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    padding: 6px 12px 6px 8px;
+  }
+  .cp-ciudad__tarjeta,
+  .cp-ciudad__leyenda {
+    left: 8px;
+    right: 60px;
+    bottom: 92px;
+    width: auto;
+  }
+  .cp-ciudad__mandos {
+    right: 8px;
+    top: 118px;
+    gap: 6px;
+  }
+  .cp-ciudad .cp-ciudad__mando--mas {
+    display: grid;
+  }
+  .cp-ciudad__mandos:not([data-abiertos='true']) > div {
+    display: none;
+  }
+}
+
+/* ───────── la tabla ───────── */
+.cp-ciudad-tabla {
+  overflow-x: auto;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  background: var(--paper);
+}
+.cp-ciudad-tabla table {
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-aux);
+}
+.cp-ciudad-tabla caption {
+  text-align: left;
+  padding: 10px 12px;
+  color: var(--ink70);
+}
+.cp-ciudad-tabla :is(td, th) {
+  padding: 7px 12px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border2);
+}
+.cp-ciudad-tabla [data-falta='true'] {
+  white-space: normal;
+  min-width: 11ch;
+  color: var(--ink70);
+  font-size: var(--fs-micro);
+}
+.cp-ciudad-tabla thead th {
+  font-weight: 600;
+}
+.cp-ciudad-tabla thead th[scope='colgroup'] {
+  text-align: center;
+  border-left: 2px solid var(--border);
+}
+.cp-ciudad-tabla thead small {
+  display: block;
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  color: var(--ink70);
+}
+.cp-ciudad-tabla [data-corte='true'] {
+  border-left: 2px solid var(--border);
+}
+.cp-ciudad-tabla tr > :is(th[scope='row'], th[scope='col'], td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--paper);
+  text-align: left;
+  white-space: normal;
+  min-width: 150px;
+  max-width: 260px;
+  font-weight: 500;
+}
+.cp-ciudad-tabla th[scope='rowgroup'] {
+  text-align: left;
+  background: var(--soft);
+  font-weight: 600;
+}
+.cp-ciudad-tabla th[scope='rowgroup'] > span {
+  position: sticky;
+  left: 12px;
+}
+
+/* Rótulos largos: aquí la cabecera sí parte. */
+.cp-ciudad-tabla--ia thead th {
+  white-space: normal;
+  min-width: 11ch;
+  vertical-align: bottom;
+}
+.cp-ciudad-tabla--ia [data-dif] {
+  white-space: normal;
+}
+.cp-ciudad-tabla--ia [data-texto] {
+  display: inline-block;
+  min-width: 24ch;
+  font-family: var(--font-body);
+  white-space: normal;
+  text-align: left;
+}
+
+@media (max-width: 720px) {
+  .cp-ciudad-pagina {
+    padding: 16px 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-ciudad__pista > span {
+    transition: none;
+  }
+}

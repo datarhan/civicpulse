@@ -28,6 +28,7 @@ import { dirname, extname, join } from 'node:path'
 import MDBReader from 'mdb-reader'
 import { parseConprelBudget } from '../../src/scraper/budget'
 import { CODBDGEL, type Estado, type FilasConprel } from '../../src/scraper/ejecucion-programas'
+import { esPar, type FilaPar } from '../../src/scraper/reparto-pares'
 
 export const PAGINA_CONPREL = 'https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL'
 const UA = 'CivicPulse/1.0 (civic monitor Riba-roja; +https://github.com/datarhan/civicpulse)'
@@ -118,13 +119,10 @@ export async function traer(
 
 const limpia = (v: unknown): string => (v === null || v === undefined ? '' : String(v).trim())
 
-/**
- * Las filas de este Ayuntamiento, y la huella (sha256) de la base de datos de
- * la que salen. `zip` es el fichero de la caché.
- */
-export async function filasDelMunicipio(
-  zip: string,
-): Promise<{ filas: FilasConprel; huella: string }> {
+type Lee = <C extends string>(tabla: string, columnas: readonly C[]) => Record<C, string>[]
+
+/** Abre la base de datos de un zip de la caché, y borra lo descomprimido al acabar. */
+function conBase<T>(zip: string, usa: (lee: Lee, huella: string) => T): T {
   const dir = mkdtempSync(join(tmpdir(), 'conprel-access-'))
   try {
     try {
@@ -150,7 +148,20 @@ export async function filasDelMunicipio(
         .getData({ columns: [...columnas] })
         .map((r) => Object.fromEntries(columnas.map((c) => [c, limpia(r[c])])) as Record<C, string>)
     }
+    return usa(lee, createHash('sha256').update(bytes).digest('hex'))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
 
+/**
+ * Las filas de este Ayuntamiento, y la huella (sha256) de la base de datos de
+ * la que salen. `zip` es el fichero de la caché.
+ */
+export async function filasDelMunicipio(
+  zip: string,
+): Promise<{ filas: FilasConprel; huella: string }> {
+  return conBase(zip, (lee, huella) => {
     const inventario = lee('tb_inventario', [
       'id',
       'codbdgel',
@@ -185,11 +196,23 @@ export async function filasDelMunicipio(
           })),
         ),
       },
-      huella: createHash('sha256').update(bytes).digest('hex'),
+      huella,
     }
-  } finally {
-    rmSync(dir, { recursive: true, force: true })
-  }
+  })
+}
+
+/** Las filas de gasto por programa de los municipios parecidos, para comparar cuotas. */
+export function filasDeLosPares(zip: string): { filas: FilaPar[]; huella: string } {
+  return conBase(zip, (lee, huella) => {
+    const pares = lee('tb_inventario', ['id', 'codbdgel', 'poblacion']).filter((r) =>
+      esPar(r.codbdgel, Number(r.poblacion)),
+    )
+    // El inventario repite el `id` del ayuntamiento por cada organismo suyo; aquí sale una vez.
+    const de = new Map<string, FilaPar>(pares.map((r) => [r.id, { ...r, funcional: [] }]))
+    for (const { id, ...f } of lee('tb_funcional', ['id', 'idente', 'cdcta', 'cdfgr', 'importe']))
+      de.get(id)?.funcional.push(f)
+    return { filas: [...de.values()], huella }
+  })
 }
 
 /** Los dos totales de la hoja resumen, que el Ministerio publica en otro fichero. */

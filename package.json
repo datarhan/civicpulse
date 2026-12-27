@@ -24,6 +24,14 @@
     "scrape:budget": "npx tsx scripts/scrape-budget.ts",
     "scrape:budget-execution": "npx tsx scripts/scrape-budget-execution.ts",
     "scrape:ejecucion-programas": "npx tsx scripts/scrape-ejecucion-programas.ts",
+    "compute:reparto-pares": "npx tsx scripts/compute-reparto-pares.ts",
+    "build:ciudad": "npx tsx scripts/build-ciudad.ts",
+    "ciudad:pasadas": "npx tsx scripts/ciudad-gemela-pasadas.ts",
+    "check:ciudad-gemela": "npx tsx scripts/check-ciudad-gemela.ts",
+    "build:ciudad-ia": "npx tsx scripts/build-ciudad-ia.ts",
+    "ciudad:firma": "npx tsx scripts/ciudad-ia-firma.ts",
+    "check:ciudad-ia": "npx tsx scripts/check-ciudad-ia.ts",
+    "check:ciudad-ia-servida": "npx tsx scripts/check-ciudad-ia-servida.ts",
     "scrape:obras": "npx tsx scripts/scrape-obras.ts",
     "scrape:tenders": "npx tsx scripts/scrape-tenders.ts",
     "scrape:padron": "npx tsx scripts/scrape-padron.ts",
@@ -304,7 +312,8 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-leaflet": "^4.2.1",
-    "react-router-dom": "^7.18.6"
+    "react-router-dom": "^7.18.6",
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

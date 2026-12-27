@@ -40,6 +40,7 @@ export const SECTION_GLYPHS = {
   '/laboratorio/agentes': { glyph: '✎', tone: 'intel' }, // el periodista (familia IA)
   '/laboratorio/prensa': { glyph: '⎙', tone: 'intel' }, // la prensa: lo impreso, a contraste
   '/laboratorio/frontera': { glyph: '◺', tone: 'intel' }, // la envolvente: el borde de la nube
+  '/laboratorio/ciudad': { glyph: '⌂', tone: 'intel' }, // la casa: el pueblo dibujado
   '/laboratorio/coste-esperado': { glyph: '⟋', tone: 'intel' }, // la recta a través de la nube
   '/laboratorio/cobertura': { glyph: '◫', tone: 'intel' }, // lo cubierto y lo que no
   '/curator': { glyph: '⧉', tone: 'civic' }, // la mesa de curación (dev)

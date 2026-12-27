@@ -38,6 +38,14 @@ html.dark .d-shell {
      #4fb3bd en oscuro, así que un rgba(14, 91, 98, .3) congelado en el JSX
      pintaría petróleo oscuro sobre papel oscuro. */
   --civic-band: rgba(14, 91, 98, 0.3);
+  /* La ciudad gemela: cristal oscuro sobre la escena, igual en los dos temas. */
+  --ciudad-fondo: #0d1626;
+  --ciudad-cristal: #161b24f2;
+  --ciudad-tinta: #f3f1ea;
+  --ciudad-apagada: #b9bfc5;
+  --ciudad-filo: #ffffff24;
+  --ciudad-oro: #f0b64a;
+  --ciudad-oro-tinta: #221700;
   --ok: #16a34a;
   --ok-soft: #ecfdf3;
   --ok-ink: #15803d;

@@ -1,4 +1,5 @@
 import { Card, Pill, SectionHead } from '../components/Primitives'
+import CiudadIa from '../components/metodologia/CiudadIa'
 import EnBreveMetodologia from '../components/metodologia/EnBreveMetodologia'
 import {
   CabeceraGrupo,
@@ -6,6 +7,7 @@ import {
   IndiceLateral,
   IndicePlegado,
 } from '../components/metodologia/IndiceMetodologia'
+import { CIUDAD_IA_ENABLED } from '../flags'
 import { fmtDateLong } from '../lib/formatters'
 import { useT } from '../i18n'
 import { usePlenoFindings } from '../hooks/usePlenoFindings'
@@ -805,22 +807,29 @@ function ContratoEditorial() {
           <p style={{ marginBottom: 0 }}>
             La suspensión electoral (LOREG art. 50) prevalece sobre todo lo anterior: con{' '}
             <code>frozenUntil</code> activo no se publica ni se retracta nada de forma automática,
-            con una excepción: la puerta editorial no se apaga. Se aplica cada vez que se regeneran
-            los ficheros servidos, también en veda, y sólo puede retener: si una sesión se
-            re-transcribe en campaña, sus declaraciones pueden dejar de enseñarse sin firma.
-            Apagarla volvería a enseñar lo que ya retenía. Tampoco se atribuye a ningún grupo
-            municipal una cita de un pleno: no se reconstruye el mapa de voces, las declaraciones
-            nuevas salen sin grupo y ninguna atribución ya publicada cambia; retirarla exige una
-            persona. Fuera de la veda, cada pasada de la tarea de plenos (lunes y jueves) vuelve a
-            atribuir como mucho dos sesiones ya publicadas; las demás conservan su mapa de voces y
-            esperan a una pasada siguiente, para que un mapa defectuoso no cambie decenas de
-            sesiones antes de que alguien lo vea. En una sesión ya publicada, atribuir sólo da grupo
-            a las declaraciones que no lo tenían: no las vuelve a extraer, no cambia un grupo ya
-            puesto ni uno firmado o corregido por una persona, y no atribuye ninguna a un grupo de
-            un solo concejal. Las mediciones vigentes son públicas en el repositorio (
-            <code>.automation-measurements.json</code>) y caducan a los 90 días, porque una
-            precisión medida contra un modelo que ya no se usa es un dato histórico, no una
-            garantía.
+            con {CIUDAD_IA_ENABLED ? 'dos excepciones. La primera es que ' : 'una excepción: '}la
+            puerta editorial no se apaga. Se aplica cada vez que se regeneran los ficheros servidos,
+            también en veda, y sólo puede retener: si una sesión se re-transcribe en campaña, sus
+            declaraciones pueden dejar de enseñarse sin firma. Apagarla volvería a enseñar lo que ya
+            retenía.{' '}
+            {CIUDAD_IA_ENABLED && (
+              <>
+                La segunda es la <a href="#ciudad-ia">ciudad con IA</a>, que se retira del sitio con
+                el despliegue que activa la suspensión.{' '}
+              </>
+            )}
+            Tampoco se atribuye a ningún grupo municipal una cita de un pleno: no se reconstruye el
+            mapa de voces, las declaraciones nuevas salen sin grupo y ninguna atribución ya
+            publicada cambia; retirarla exige una persona. Fuera de la veda, cada pasada de la tarea
+            de plenos (lunes y jueves) vuelve a atribuir como mucho dos sesiones ya publicadas; las
+            demás conservan su mapa de voces y esperan a una pasada siguiente, para que un mapa
+            defectuoso no cambie decenas de sesiones antes de que alguien lo vea. En una sesión ya
+            publicada, atribuir sólo da grupo a las declaraciones que no lo tenían: no las vuelve a
+            extraer, no cambia un grupo ya puesto ni uno firmado o corregido por una persona, y no
+            atribuye ninguna a un grupo de un solo concejal. Las mediciones vigentes son públicas en
+            el repositorio (<code>.automation-measurements.json</code>) y caducan a los 90 días,
+            porque una precisión medida contra un modelo que ya no se usa es un dato histórico, no
+            una garantía.
           </p>
         </div>
       </Card>
@@ -926,7 +935,12 @@ function ContratoEditorial() {
           </li>
           <li>
             <strong>Catastro (OVC)</strong> — referencia catastral y dirección, sólo en revisión
-            curatorial; no llega al verificador automático.
+            curatorial; no llega al verificador automático. Los edificios de{' '}
+            <a href="#ciudad" style={{ color: 'var(--civic)' }}>
+              la ciudad gemela
+            </a>{' '}
+            son otra cosa: salen de los datos que el Catastro publica para descargar y no llevan
+            referencia ni dirección.
           </li>
         </ul>
         <p style={{ marginTop: 8, fontSize: 'var(--fs-aux)' }}>
@@ -4176,6 +4190,55 @@ function ContratoEditorial() {
           lugar. «Dentro de la banda» no es un aprobado: con un solo impulsor las bandas son anchas,
           y el número legible es cuántas veces lo esperado, con su banda al lado.
         </p>
+      </Card>
+
+      <Card style={{ marginTop: 14 }} id="ciudad">
+        <SectionHead
+          as="h3"
+          size="head"
+          eyebrow="Laboratorio · ciudad gemela"
+          title="Qué es dato y qué es dibujo en la ciudad en 3D"
+        />
+        <EnUnaFrase id="ciudad" />
+        <p style={{ margin: '8px 0 0', color: 'var(--ink70)' }}>
+          <a href="/laboratorio/ciudad" style={{ color: 'var(--civic)' }}>
+            /laboratorio/ciudad
+          </a>{' '}
+          dibuja Riba-roja y enseña, para cada año, lo que entró y lo que salió del Ayuntamiento.{' '}
+          <strong>Son datos</strong> la planta, el uso, las plantas y el año de cada edificio
+          (Catastro), las calles y los usos del suelo (OpenStreetMap), el relieve (IGN), la zona
+          inundada en octubre de 2024 (Generalitat) y las cuentas, que publica el Ministerio de
+          Hacienda. <strong>Son dibujo</strong> los tejados, las ventanas, los árboles, las farolas,
+          los pasos de cebra, el tráfico, la gente y el detalle de los monumentos, los puentes y las
+          estaciones, que se ven igual todos los años. La altura supone unos 3 metros por planta, y
+          al menos 7 en las naves.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Los edificios.</strong> Simplificamos las formas, juntamos las partes de un
+          edificio con las mismas plantas, dejamos fuera las muy pequeñas y las que no tienen
+          plantas sobre el suelo, y quitamos referencias y direcciones. No tienen valor catastral.
+          El año sólo sirve para que cada edificio aparezca en el suyo; la ficha que se abre al
+          tocarlo dice el uso y las plantas. Los edificios derribados no están en la fuente, así que
+          en los primeros años falta alguno.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Los servicios son una agrupación nuestra.</strong> Repartimos los grupos de
+          programas de las cuentas en quince servicios, y la página enseña qué grupos hay en cada
+          uno. La forma de anotar el gasto cambió dos veces, en 2015 y en 2019: los servicios sólo
+          se comparan dentro de 2015–2018 y dentro de 2019–2025, y 2014 no se compara con ninguno.
+          Lo que se enciende en el mapa dice dónde ocurre un servicio, no cuánto se gasta en cada
+          sitio. Un edificio municipal sólo se enciende si una página oficial dice que es del
+          Ayuntamiento o que lo gestiona, así que puede faltar alguno; esas páginas están enlazadas
+          en las fuentes. Los colegios públicos son la excepción: el titular del centro es la
+          Generalitat, pero la ley encarga al Ayuntamiento conservar, mantener y vigilar el
+          edificio, y por eso se encienden. Fuera del término no se enciende nada.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>En periodo electoral</strong> estas cuentas se siguen actualizando, como las de
+          /presupuesto: son cifras oficiales y la página no nombra a ningún cargo ni a ningún
+          partido.
+        </p>
+        {CIUDAD_IA_ENABLED && <CiudadIa />}
       </Card>
 
       <Card id="laboratorio-prensa" style={{ marginTop: 14, scrollMarginTop: 24 }}>

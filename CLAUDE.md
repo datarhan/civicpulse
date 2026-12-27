@@ -147,6 +147,8 @@ Figures are per-domain SVG components (`src/components/Charts.jsx` holds only
 thin orchestrator over `network/`, `popups/`, `layers/`, `controls/`; each
 toggleable layer is conditionally mounted so a hidden layer's rAF/WMS never
 runs. `/quejas`, `/contratos`, `/empleo`, `/reportajes/matriculas-y-moviles` and `/reportajes/reconstruccion-dana` carry their own Leaflet maps.
+`/laboratorio/ciudad` is the exception: a three.js scene (`src/ciudad/escena/`, the only
+place that imports `three`), loaded after the text and never needed by it.
 
 Map honesty rules, which are the point of every map:
 
@@ -340,6 +342,13 @@ the first two; the third is policy:
 three — its sample is published anonymous and population-sorted, failed
 specifications ship as failed, its residuals never become findings.
 `check:coste-esperado` re-fits it from the published sample alone.
+
+**`/laboratorio/ciudad?ciudad=ia`** puts a model's split of the council's money beside the real
+one, over years that coincide with one government. It names nobody and never generates a
+finding. A direction is measured against leaving the 2014 split alone, never against the
+council, whose difference is given only in euros, without colour, next to «no sabemos si la
+ciudad estaría mejor o peor». No sentence the model wrote publishes without a person's
+signature (`ciudad:firma`). The electoral freeze withdraws it whole, files included.
 
 ### What may publish
 

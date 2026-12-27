@@ -54,8 +54,12 @@ const SRC = join(ROOT, 'src')
  * su carpeta— no alcanzaba ni a su propia pieza aunque el grafo la conociera.
  * Un troceado (`pleno-claims/…`) pasa por aquí igual y no encuentra clave: el
  * mapa decide qué lleva prosa, no este regex.
+ *
+ * La ciudad gemela son varios ficheros, casi todos binarios, y un manifiesto con
+ * la huella de cada uno: un cambio en cualquiera es un cambio en el manifiesto.
  */
 function snapshotDeRuta(limpia: string): string | null {
+  if (limpia.startsWith('public/data/ciudad/')) return 'ciudad/ciudad.json'
   return /^public\/data\/((?:[\w-]+\/)?[\w-]+\.json)$/.exec(limpia)?.[1] ?? null
 }
 

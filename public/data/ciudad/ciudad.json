@@ -1,0 +1,167 @@
+{
+  "generatedAt": "2026-12-27T15:06:49.878Z",
+  "ficheros": {
+    "edificios": {
+      "bytes": 258914,
+      "sha256": "a6d36e995fa939fda01bf6e09e1e20280ea6707f5bd19bdf500784cdfc0d8cd2",
+      "registros": 10247,
+      "fuente": "Dirección General del Catastro (INSPIRE, edificios)",
+      "url": "https://www.catastro.hacienda.gob.es/INSPIRE/Buildings/46/46216-RIBA%20ROJA%20DE%20TURIA/A.ES.SDGC.BU.46216.zip",
+      "atribucion": "Elaboración propia a partir de datos de la D.G. del Catastro",
+      "licencia": "propia",
+      "consultado": "2026-12-26"
+    },
+    "calles": {
+      "bytes": 115954,
+      "sha256": "36c031e795546895fd417dc9bd571a4deaf4c833cf70f79f1e3123fa699e5b42",
+      "registros": 4118,
+      "fuente": "OpenStreetMap (Overpass)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "atribucion": "© colaboradores de OpenStreetMap",
+      "licencia": "odbl",
+      "consultado": "2026-12-26"
+    },
+    "suelo": {
+      "bytes": 46486,
+      "sha256": "1b901c22e97db17dd8ffad0dfce5b5afd89266afb0d14f8051f69d487e550837",
+      "registros": 866,
+      "fuente": "OpenStreetMap (Overpass)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "atribucion": "© colaboradores de OpenStreetMap",
+      "licencia": "odbl",
+      "consultado": "2026-12-26"
+    },
+    "relieve": {
+      "bytes": 157512,
+      "sha256": "5e2d98712ed10aef24ccb8b779a6ca4a0578ade1ffb0501e9542724fd6d38391",
+      "registros": 78750,
+      "fuente": "Modelo Digital del Terreno, malla de 5 m (servicio WCS del IGN)",
+      "url": "https://servicios.idee.es/wcs-inspire/mdt",
+      "atribucion": "Obra derivada de MDT05 (consultado el 2026-12-26) CC-BY 4.0 scne.es",
+      "licencia": "cc-by-4.0",
+      "consultado": "2026-12-26"
+    },
+    "inundacion": {
+      "bytes": 4049,
+      "sha256": "3baba7f8b9266a02d5344e776492ba27b61d4c7b2391f85a35e57fbfb4a0126c",
+      "registros": 3,
+      "fuente": "Huella de inundación de la DANA de 2024 (servicio WFS del ICV)",
+      "url": "https://terramapas.icv.gva.es/00_DANA2024",
+      "atribucion": "CC BY 4.0 Generalitat, publicado por el Institut Cartogràfic Valencià",
+      "licencia": "cc-by-4.0",
+      "consultado": "2026-12-26"
+    },
+    "lugares": {
+      "bytes": 7431,
+      "sha256": "3b3e9be27066577e7911417bb13ed13f8230866756876e363106154a51cca6fd",
+      "registros": 15,
+      "fuente": "OpenStreetMap (Overpass)",
+      "url": "https://www.openstreetmap.org/copyright",
+      "atribucion": "© colaboradores de OpenStreetMap",
+      "licencia": "odbl",
+      "consultado": "2026-12-26"
+    }
+  },
+  "lugares": [
+    {
+      "nombre": "Ayuntamiento",
+      "servicio": "gobierno",
+      "url": "https://www.ribarroja.es/es/",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Jefatura de la Policía Local",
+      "servicio": "seguridad",
+      "url": "https://www.ribarroja.es/es/seguridad_ciudadana/el_cuerpo/dependencias/contenidos/8901198/5947689",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Biblioteca municipal del Trinquet",
+      "servicio": "cultura",
+      "url": "https://www.ribarroja.es/es/bibliotecas_municipales",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Biblioteca municipal Cervantes, en el Centro Social",
+      "servicio": "cultura",
+      "url": "https://www.ribarroja.es/es/aviso/apertura-biblioteca-ii%3Acervantes",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Centro de Día",
+      "servicio": "sociales",
+      "url": "https://www.ribarroja.es/es/noticia/concesi%C3%B3n-de-la-gesti%C3%B3n-del-servicio-p%C3%BAblico-de-centro-de-d%C3%ADa",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Campo Municipal Francisco Soriano",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/pagina/campo-municipal-francisco-soriano",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Estadio Municipal Roberto Gil",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-llama-a-su-estadio-municipal-roberto-gil",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Complejo Deportivo La Mallà",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/deportes/instalaciones",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Polideportivo Municipal",
+      "servicio": "deporte",
+      "url": "https://www.ribarroja.es/es/deportes/instalaciones",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Camp de Túria",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46024515",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Cervantes",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46007281",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Eres Altes",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46014984",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "CEIP Mas de Escoto",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46016804",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Conservatorio Profesional de Música",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46018904",
+      "consultado": "2026-12-27"
+    },
+    {
+      "nombre": "Escuela infantil municipal Riu Túria",
+      "servicio": "educacion",
+      "url": "https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro=46025404",
+      "consultado": "2026-12-27"
+    }
+  ],
+  "cobertura": {
+    "edificios": 7452,
+    "piezas": 10247,
+    "sinAnio": 12,
+    "partesLeidas": 23808,
+    "partesDescartadas": {
+      "pequenas": 6360,
+      "sinPlantas": 160
+    }
+  }
+}
