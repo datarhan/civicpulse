@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T11:24:53.091Z",
+  "generatedAt": "2026-12-27T08:25:10.061Z",
   "clusters": [
     {
       "clusterId": "1fjk2rc",
@@ -99,38 +99,14 @@
         "sin-datos": 2,
         "promesa-repetida": 0
       }
-    },
-    {
-      "clusterId": "6z1o74",
-      "articleIds": [
-        "139t7yw",
-        "byu0fc",
-        "es76b4"
-      ],
-      "outlets": [
-        "Levante-EMV",
-        "Valencia Plaza"
-      ],
-      "fuentesOficiales": [
-        "Ayuntamiento de Riba-roja de Túria"
-      ],
-      "earliestDate": "2026-11-27T08:00:00.000Z",
-      "latestDate": "2026-11-27T10:21:14.000Z",
-      "verdictMix": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 0,
-        "promesa-repetida": 0
-      }
     }
   ],
   "stats": {
-    "totalClusters": 5,
+    "totalClusters": 4,
     "triangulated3Plus": 2
   },
   "builtFrom": {
-    "plenos-agendas.json": "367b6ad00502",
+    "plenos-agendas.json": "b116a13add21",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "c05f830f39eb",
     "promises.json": "fea8947324ef"

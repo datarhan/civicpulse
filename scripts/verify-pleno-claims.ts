@@ -120,8 +120,8 @@ async function main() {
   //
   // Sin la bandera, esto reescribe además verified.json, los trozos que lee la
   // SPA y factcheck.json, que sí están committeados. Que la nocturna empiece a
-  // republicar verdictos cada madrugada es una decisión editorial —los verdictos
-  // pueden subir, no sólo bajar— y no algo que deba colarse de rebote al
+  // republicar verdictos cada madrugada es una decisión editorial —bajan, y una
+  // declaración nueva estrena el suyo— y no algo que deba colarse de rebote al
   // arreglar un runner. Se decide aparte o no se decide.
   if (process.argv.includes('--base-only')) {
     process.stdout.write('[verify]   --base-only: no se tocan verified.json ni los trozos\n')
@@ -145,7 +145,8 @@ async function main() {
   try {
     const r = await rebuildVerified()
     process.stdout.write(
-      `[verify]   merged base ⊕ overlay (${r.overlayApplied} overlay entries) → verified.json + chunks\n`,
+      `[verify]   merged base ⊕ overlay (${r.overlayApplied} overlay entries) → verified.json + chunks · ` +
+        `${r.subidasRetenidas} subida(s) sin firma retenida(s)\n`,
     )
   } catch (err) {
     const monolitoReescrito =

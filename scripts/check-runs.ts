@@ -17,6 +17,7 @@ import {
   formatManifest,
   type RunManifest,
 } from '../src/scraper/run-manifest'
+import { CONSTANCIA_COLA_VACIA } from '../src/scraper/extraccion-pendiente'
 
 /**
  * Passes a scheduler is supposed to run, and how stale is too stale.
@@ -57,6 +58,12 @@ interface ExpectedPass {
    * reverso del verde por no ejecutarse.
    */
   soloCurador?: boolean
+  /**
+   * El manifiesto que deja esta pasada cuando corrió y no tenía nada que hacer.
+   * Cuenta como pasada sólo si midió cero (`owed: 0`) y salió bien; sin él, una
+   * cola vacía dos semanas seguidas es un rojo que nadie puede arreglar.
+   */
+  constancia?: string
 }
 
 export const EXPECTED_PASSES: ExpectedPass[] = [
@@ -65,6 +72,7 @@ export const EXPECTED_PASSES: ExpectedPass[] = [
     everyHours: 192,
     scheduler: 'hallazgos-pipeline (lun+jue 09:30)',
     soloCurador: true,
+    constancia: CONSTANCIA_COLA_VACIA,
   },
   {
     // Nadie la vigilaba, y falló 49 mañanas seguidas sin que nadie se enterase:
@@ -112,7 +120,14 @@ export function overduePasses(
   const out: OverduePass[] = []
   for (const e of expected) {
     const runs = all
-      .filter((m) => m.script === e.script)
+      .filter(
+        (m) =>
+          m.script === e.script ||
+          (e.constancia !== undefined &&
+            m.script === e.constancia &&
+            m.owed === 0 &&
+            m.exitCode === 0),
+      )
       .sort((a, b) => b.startedAt.localeCompare(a.startedAt))
     const last = runs[0]
     if (!last) {
@@ -162,7 +177,13 @@ function main() {
   const cutoff = Number.isFinite(args.sinceHours)
     ? Date.now() - args.sinceHours * 3600_000
     : -Infinity
-  const manifests = all.filter((m) => new Date(m.startedAt).getTime() >= cutoff)
+  // Las constancias de cola vacía no son pasadas con trabajo que juzgar: contarlas
+  // aquí cambiaría «no instrumented runs» por «0 error(es)», y la tubería guardaría
+  // ese cero como el último recuento conocido (`compararConPrevia`).
+  const constancias = new Set(EXPECTED_PASSES.flatMap((e) => e.constancia ?? []))
+  const manifests = all.filter(
+    (m) => new Date(m.startedAt).getTime() >= cutoff && !constancias.has(m.script),
+  )
 
   // No manifests AT ALL is a checkout without run history — a fresh clone, CI,
   // a machine where nothing has ever run. It is not evidence about the

@@ -349,11 +349,14 @@ not go up to compensate: raising them would spend the saving back.
 What moved with it, so the health digest does not cry wolf on a normal gap:
 `check:cron` reads `Weekday` and array-form `StartCalendarInterval`;
 `check:runs` gives these passes 192h (the Thursday→Monday gap plus one missed
-run); `DIAS_FRESCURA` and the transcription/extraction stall alerts are five
-days; and the press-lab snapshots carry a nine-day budget (`local-llm` class in
-`snapshot-cadence.ts`) so `/lab-health` does not paint them stale every Monday
-morning. The cost is latency: a new pleno video, or a sentence a data change
-has made false, can wait up to four days for its pass.
+run), and counts an extraction run that found its queue empty with claude
+answering as a run (`extraccion:pendiente --constancia` leaves the manifest,
+only when every transcript is extracted or acta text); `DIAS_FRESCURA` and the
+transcription/extraction stall alerts are five days; and the press-lab snapshots
+carry a nine-day budget (`local-llm` class in `snapshot-cadence.ts`) so
+`/lab-health` does not paint them stale every Monday morning. The cost is
+latency: a new pleno video, or a sentence a data change has made false, can wait
+up to four days for its pass.
 
 The detail routes (`/plenos/:id`, `/hallazgos/:id`, `/cargos/:slug` and the
 rest) are read through one instance each, which `scripts/lib/fichas-representativas.ts`

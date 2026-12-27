@@ -6,6 +6,13 @@
  *
  *   npm run --silent extraccion:pendiente           # ids
  *   npm run --silent extraccion:pendiente -- --why  # y por qué las demás no
+ *   npm run --silent extraccion:pendiente -- --constancia
+ *                                                  # y si no queda ninguna, deja manifiesto
+ *
+ * `--constancia` es para la tubería, que sólo llega aquí con el modelo de texto
+ * contestando: lo que acredita es «la pasada corrió y no tenía qué extraer»
+ * (`CONSTANCIA_COLA_VACIA`), y lo lee `check:runs`. No mira la transcripción:
+ * si es ella la que está atascada, lo dice `monitor:health`.
  *
  * La regla está en src/scraper/extraccion-pendiente.ts. Sale 1 si no puede leer
  * lo que necesita: «no pude mirar» no es «no hay nada pendiente».
@@ -14,10 +21,12 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { basename, resolve } from 'node:path'
 import {
   colaDeExtraccion,
+  CONSTANCIA_COLA_VACIA,
   RUTA_EXTRAIDAS_VACIAS,
   RUTA_PARCIALES,
   type Candidata,
 } from '../src/scraper/extraccion-pendiente'
+import { NO_LLM_STATS, startRun } from '../src/scraper/run-manifest'
 
 const TRANSCRIPCIONES = resolve('public/data/pleno-transcripts')
 const SUGERENCIAS = resolve('public/data/pleno-claims-suggestions.json')
@@ -65,6 +74,23 @@ function main() {
     })
 
   const cola = colaDeExtraccion(candidatas, conDeclaraciones, vacias, parciales)
+  // Sólo si todas están extraídas o son de acta. Una dada por perdida
+  // (`RUTA_EXTRAIDAS_VACIAS`) o rechazada por calidad no está en la cola, pero
+  // sigue sin declaraciones y espera a una persona; y cero transcripciones es un
+  // árbol podado, no un trabajo terminado.
+  const nadaQueExtraer =
+    candidatas.length > 0 &&
+    cola.pendientes.length === 0 &&
+    cola.fuera.every((f) => f.motivo === 'ya-extraida' || f.motivo === 'acta')
+  if (process.argv.includes('--constancia') && nadaQueExtraer) {
+    const run = startRun(CONSTANCIA_COLA_VACIA, {
+      mode: 'cola-vacia',
+      getStats: () => NO_LLM_STATS,
+    })
+    run.owe(0)
+    for (const f of cola.fuera) run.record(f.motivo)
+    run.finish()
+  }
   for (const id of cola.pendientes) process.stdout.write(`${id}\n`)
   if (porQue) {
     const cuenta: Record<string, number> = {}

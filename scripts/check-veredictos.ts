@@ -74,6 +74,10 @@
  * publicado sale de ella lo dice `check:verified-compose`; aquí se imprimen los
  * dos sellos y cuántas entradas se cotejaron.
  *
+ *   retenidas   la base de hoy las subiría y nadie lo ha firmado: se sirve lo que
+ *               ya se servía (`retenerSubidasSinFirma`, la misma función que usa
+ *               el rebuild) · se listan, sale 0: esperan a una persona
+ *
  * ── El tercer cotejo: las subidas firmadas, contra el corpus de hoy ──────────
  *
  * `subido` sale 0 porque lo firmó una persona con el registro que lo sostenía
@@ -118,6 +122,7 @@ import {
   overlayOutcomes,
   type EntradaPorEncima,
   type Overlay,
+  type SubidaRetenida,
   type VerifiedItem,
 } from '../src/scraper/verified-merge'
 import {
@@ -126,6 +131,7 @@ import {
   type DeclaracionCotejada,
 } from '../src/scraper/subida-firmada'
 import { BASE, VERIFIED, loadOverlay } from './verified-rebuild'
+import { subidasRetenidasEnDisco } from './lib/subidas-retenidas'
 
 const DIR = resolve('public/data/pleno-claims')
 const TENDERS = resolve('public/data/tenders.json')
@@ -404,6 +410,28 @@ function informarDelCotejoConBase(c: CotejoConBase): boolean {
   return true
 }
 
+/** Imprime las subidas que esperan la firma de una persona. No es un fallo: sale 0. */
+function informarDeLasRetenidas(retenidas: SubidaRetenida[] | null): void {
+  if (retenidas === null) {
+    process.stdout.write(
+      '[check-veredictos] subidas retenidas: SALTADO — falta la base o lo publicado, y no se ha ' +
+        'mirado ninguna\n',
+    )
+    return
+  }
+  if (retenidas.length === 0) {
+    process.stdout.write('[check-veredictos] 0 subida(s) retenida(s) a la espera de una firma\n')
+    return
+  }
+  process.stdout.write(
+    `[check-veredictos] ${retenidas.length} subida(s) retenida(s): la base de hoy diría más y ` +
+      'nadie lo ha firmado, así que se sirve lo de antes. Las mira una persona: ' +
+      '`npm run subir-veredicto` si el registro sostiene lo dicho, `npm run downgrade-verdict` si ' +
+      'lo publicado ya no se sostiene ' +
+      `(${retenidas.map((r) => `${r.id} ${r.publica}→${r.propone}`).join(', ')})\n`,
+  )
+}
+
 /** Un desenlace o un aviso que sale 1, con su código entre corchetes para la huella del parte. */
 const ROJOS_DE_FILA = new Set(['contradice', 'sin-registro'])
 
@@ -545,6 +573,7 @@ function main(): void {
     servidas,
     publicadoGeneratedAt: typeof publicado?.generatedAt === 'string' ? publicado.generatedAt : null,
   })
+  const retenidas = subidasRetenidasEnDisco()
   const tenders = leerJson(TENDERS)
   const subidasHoy = cotejarSubidasFirmadas({
     overlay: loadOverlay(),
@@ -569,6 +598,7 @@ function main(): void {
           retiradas,
           rotos,
           base: conBase,
+          retenidas,
           subidasFirmadas: subidasHoy,
         },
         null,
@@ -600,6 +630,7 @@ function main(): void {
     process.stderr.write(`  ✗ [${r.estado}] ${r.id}: ${r.verdict} — ${r.detalle}\n`)
   }
   const sobreLaBase = informarDelCotejoConBase(conBase)
+  informarDeLasRetenidas(retenidas)
   if (informarDeLasSubidas(subidasHoy)) process.exitCode = 1
 
   // Que la comprobación haya mirado algo de verdad: si NINGÚN veredicto fuera

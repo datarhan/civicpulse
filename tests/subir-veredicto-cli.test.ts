@@ -390,6 +390,33 @@ describe('subir-veredicto', { timeout: PLAZO }, () => {
     }
   })
 
+  it('con otra declaración retenida se puede firmar, y también subir la retenida', () => {
+    // La base de hoy subiría las dos y nadie lo ha firmado: lo publicado sigue
+    // en sin-datos. La retenida no puede impedir la firma de la otra.
+    const base = structuredClone(BASE)
+    for (const it of base.items.slice(0, 2)) it.verification.verdict = 'parcial'
+    const dir = montar({ base })
+    try {
+      const r = subir(dir)
+      expect(r.status, r.stderr).toBe(0)
+      expect(delMonolito(dir, SUBIDA).verification.verdict).toBe('parcial')
+      expect(delMonolito(dir, SUBIDA).verification.raisedBy).toBe(PERSONA)
+      expect(delMonolito(dir, VECINA).verification.verdict).toBe('sin-datos')
+      // Con lo publicado por detrás del overlay, la firmada no cuenta como a la
+      // espera; la vecina sí.
+      const ruta = join(dir, 'public/data/pleno-claims-verified.json')
+      const doc = JSON.parse(readFileSync(ruta, 'utf8'))
+      doc.items.find((it: { claim: { id: string } }) => it.claim.id === SUBIDA).verification =
+        BASE.items[0].verification
+      writeFileSync(ruta, json(doc))
+      const parte = lanzar('check-veredictos.ts', dir, ['--json'])
+      const { retenidas } = JSON.parse(parte.stdout)
+      expect(retenidas.map((x: { id: string }) => x.id)).toEqual([VECINA])
+    } finally {
+      limpiar(dir)
+    }
+  })
+
   it('una acusación no se sube por esta vía: sigue las reglas de /hallazgos', () => {
     const dir = montar()
     try {

@@ -303,8 +303,8 @@ describe('la entrada del motor de veredictos', () => {
 describe('una subida nunca sustituye una retractación', () => {
   // `verify:pleno-claims:nli` toma sus candidatas de las filas `sin-datos`
   // PUBLICADAS, y entre ellas están las que un curador o el motor retractaron
-  // a propósito. `applyOverlayEntries` sustituye la entrada que hubiera, y la
-  // única guarda del rebuild (`acusacionesQueSuben`) mira sólo acusaciones.
+  // a propósito. `applyOverlayEntries` sustituye la entrada que hubiera, y las
+  // guardas del rebuild sólo miran lo que se publica, no lo que se escribe.
 
   const MOTIVO = 'la evidencia citada no acredita el importe que se afirma'
 
