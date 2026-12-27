@@ -2,11 +2,12 @@
 # Transcribe a single pleno video via yt-dlp + whisper.
 #
 # Usage:
-#   bash scripts/transcribe-pleno.sh <plenoId>
-#   WHISPER_ENGINE=mlx    bash scripts/transcribe-pleno.sh <plenoId>   # recommended: ~5× realtime, \$0
-#   WHISPER_ENGINE=openai bash scripts/transcribe-pleno.sh <plenoId>   # fastest: ~30s, paid
-#   WHISPER_ENGINE=gemini bash scripts/transcribe-pleno.sh <plenoId>   # \$0 free tier, 25 req/day
-#   WHISPER_MODEL=medium  bash scripts/transcribe-pleno.sh <plenoId>   # 2-3× faster CPU (local)
+#   WHISPER_ENGINE=openai bash scripts/transcribe-pleno.sh <plenoId>   # the one to use: ~30s, paid
+#   WHISPER_ENGINE=gemini bash scripts/transcribe-pleno.sh <plenoId>   # \$0 free tier, 25 req/day; measured worse
+#
+# `mlx` and `local` are REFUSED: they translate Valencian into Castilian, and the
+# output feeds verbatim quotes. scripts/lib/motor-transcripcion.sh has the
+# measurement; TRANSCRIBE_ALLOW_TRANSLATING=1 runs them anyway, for experiments.
 #
 # Looks up the pleno in public/data/pleno-videos.json, downloads audio (mp3,
 # 16kHz mono), transcribes it for Spanish/Catalan mixed content, writes the
@@ -14,8 +15,11 @@
 # the inference engine to produce suggestions.
 #
 # Engine choice (WHISPER_ENGINE env):
-#   local   (default) · faster-whisper on M-series CPU int8, free, ~0.3× realtime
-#   mlx               · lightning-whisper-mlx large-v3 on Apple Neural Engine,
+#   local             · REFUSED (translates). faster-whisper on M-series CPU
+#                       int8, free, ~0.3× realtime. Still what an unset
+#                       WHISPER_ENGINE means, so say which engine you want.
+#   mlx               · REFUSED (translates).
+#                       lightning-whisper-mlx large-v3 on Apple Neural Engine,
 #                       free, ~5× realtime. Better WER on technical terms than
 #                       OpenAI's whisper-1 in our benchmark (UNE norms,
 #                       "exhaustivo" — mispronounced by OpenAI, correct by MLX).
@@ -75,6 +79,9 @@ fi
 
 PLENO_ID="$1"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=lib/motor-transcripcion.sh
+. "$REPO_ROOT/scripts/lib/motor-transcripcion.sh"
+exige_motor_fiel "$WHISPER_ENGINE" || exit 2
 VIDEOS_JSON="$REPO_ROOT/public/data/pleno-videos.json"
 TRANSCRIPT_DIR="$REPO_ROOT/public/data/pleno-transcripts"
 WORKDIR="$(mktemp -d -t civicpulse-pleno-XXXXXX)"
