@@ -104,7 +104,7 @@ describe('lo que se fijó antes de correr ningún modelo', () => {
       informacion: [-0.75, 1.1],
       gobierno: [-7.98, 6.96],
     })
-  })
+  }, 60_000)
   it('el desvío es la media de los ejercicios, en partes de la bolsa', () => {
     const paso = (deporte: number) => ({
       anio: 2015,

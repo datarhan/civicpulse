@@ -1,0 +1,389 @@
+/**
+ * Lo que se publica de las pasadas de la ciudad gemela, y cómo se rehace.
+ *
+ * Las pasadas enteras se quedan en `editorial/`: llevan cada frase que escribió el modelo,
+ * que nadie ha firmado, y la respuesta a la sonda, que habla del ordenador donde corrió. De
+ * ahí sale una lista cerrada de campos: importes, motivos y poco más. Con ella cualquiera
+ * rehace los límites, las sumas, las medianas y los veredictos (`npm run check:ciudad-ia`).
+ * Lo que no se puede rehacer desde fuera es que el modelo contestara eso; por eso va la
+ * huella de cada fichero guardado.
+ */
+import { createHash } from 'node:crypto'
+import {
+  LIMITES,
+  serviciosDe,
+  topesDe,
+  turno,
+  type Ejercicio,
+  type Limites,
+  type Paso,
+  type Reparto,
+  type Tope,
+} from './reparto'
+import {
+  alAzar,
+  alcance,
+  desvio,
+  direcciones,
+  mediana,
+  type Causa,
+  type Corrida,
+  type Desvio,
+  type Direccion,
+  type Veredicto,
+} from './reparto-comparado'
+import type { Motivo, Redaccion, Reparo } from './reparto-consigna'
+import type { ParesDelEjercicio } from './reparto-pares'
+import { huellaDeCuentas, type Cabecera, type Decision, type Linea } from './reparto-registro'
+import { SERVICIOS, type ServicioId } from './servicios-municipales'
+
+export interface EjercicioPublico {
+  anio: number
+  /** `false`: tres respuestas sin un reparto válido, y se queda en su punto de partida. */
+  valida: boolean
+  intentos: number
+  centimos: Reparto
+  motivos: Partial<Record<ServicioId, Motivo>>
+}
+export interface PasadaPublica {
+  id: string
+  modelo: string
+  tanda: string
+  redaccion: Redaccion
+  semilla: number
+  limites: Limites
+  /** Huella de lo que se le preguntaba. */
+  consigna: string
+  /** Huella del fichero con las respuestas, que no se publica. */
+  huella: string
+  ejercicios: EjercicioPublico[]
+}
+export interface PasadasPublicas {
+  version: 1
+  /** Lo que se repartió. Si el Ministerio corrige un ejercicio, esto no cambia. */
+  cuentas: Ejercicio[]
+  pasadas: PasadaPublica[]
+}
+
+export interface Celda {
+  real: number
+  central: number
+  bajo: number
+  alto: number
+  inercia: number
+  tope?: Tope
+  motivo?: Motivo
+  frase?: string
+  /** Empieza este ejercicio con el importe del Ayuntamiento: no lo decide el modelo. */
+  entra?: true
+}
+type Resumido = Pick<Veredicto, 'direccion' | 'causa' | 'mediana' | 'mismoSigno' | 'azar'>
+export interface VeredictoPublico extends Resumido {
+  alcance: { bajo: number; alto: number }
+  limpias: Veredicto['limpias']
+  hasta2020: Resumido
+}
+export interface FichaPublica {
+  modelo: string
+  programa: string
+  desde: string
+  hasta: string
+}
+export interface ModeloIA extends FichaPublica {
+  pasadas: number
+  decisiones: number
+  aLaPrimera: number
+  sinPropuesta: number
+  central: string
+  ejercicios: {
+    anio: number
+    valida: boolean
+    servicios: Partial<Record<ServicioId, Celda>>
+  }[]
+  veredictos: Record<ServicioId, VeredictoPublico>
+  pruebas: { tanda: string; pasadas: number; sinPropuesta: number; mediana: Desvio }[]
+  frases: { firma: string; firmadoEl: string; publicadas: number; retenidas: number } | null
+}
+export interface CiudadIA {
+  version: 1
+  generadoEl: string
+  cuentas: string
+  limites: Limites
+  azar: { trayectorias: number; semilla: number }
+  /** Qué parte de lo que gastó el Ayuntamiento ese año es lo que se reparte. */
+  parte: Record<string, number>
+  pares: Omit<ParesDelEjercicio, 'huella'>[]
+  modelos: ModeloIA[]
+}
+
+const PANDEMIA = 2020
+const AZAR = { trayectorias: 10_000, semilla: 2014 }
+const sha = (s: string): string => createHash('sha256').update(s).digest('hex')
+
+export function pasadaPublica(lineas: Linea[], huella: string): PasadaPublica {
+  const c = lineas[0] as Cabecera
+  const ds = lineas.slice(1) as Decision[]
+  if (ds.length !== 11) throw new Error(`[ciudad-ia] ${c.id}: ${ds.length} ejercicios, no 11`)
+  return {
+    id: c.id,
+    modelo: c.ficha.modelo,
+    tanda: c.tanda,
+    redaccion: c.redaccion,
+    semilla: c.semilla,
+    limites: c.limites,
+    consigna: c.consigna,
+    huella,
+    ejercicios: ds.map((d) => ({
+      anio: d.anio,
+      valida: d.valida,
+      intentos: d.intentos.length,
+      centimos: d.reparto,
+      motivos: d.motivos,
+    })),
+  }
+}
+
+/** Rehace los límites de cada ejercicio con lo publicado y dice qué no cumple. */
+function rehace(p: PasadaPublica, ejs: Ejercicio[]): { pasos: Paso[]; problemas: string[] } {
+  const problemas: string[] = []
+  const pasos: Paso[] = []
+  let propio = ejs[0].reparto
+  let inercia = ejs[0].reparto
+  if (p.ejercicios.length !== ejs.length - 1)
+    problemas.push(`trae ${p.ejercicios.length} ejercicios y son ${ejs.length - 1}`)
+  const previos = problemas.length
+  for (const [i, e] of ejs.slice(1).entries()) {
+    const x = p.ejercicios[i]
+    if (x?.anio !== e.anio) {
+      problemas.push(`se esperaba ${e.anio} y viene ${x?.anio ?? 'nada'}`)
+      break
+    }
+    const mal = (que: string) => problemas.push(`${e.anio}: ${que}`)
+    const t = turno(e, propio, inercia, p.limites)
+    const son = new Set([...serviciosDe(t.base), ...serviciosDe(t.entra)])
+    for (const id of new Set([...son, ...(Object.keys(x.centimos) as ServicioId[])])) {
+      const v = x.centimos[id]
+      if (!son.has(id)) mal(`${id} no se reparte`)
+      else if (!Number.isSafeInteger(v)) mal(`${id} no lleva un importe`)
+      else if (t.entra[id] !== undefined) {
+        if (v !== t.entra[id]) mal(`${id} entra con otro importe`)
+      } else if (v! < t.minimo[id]! || v! > t.maximo[id]!) mal(`${id} se sale de sus límites`)
+      else if (!x.valida && v !== t.base[id]) mal(`${id} se mueve sin una propuesta válida`)
+    }
+    if (!x.valida && Object.keys(x.motivos).length) mal('da motivos sin una propuesta válida')
+    if (Object.values(x.centimos).reduce((a, b) => a + b, 0) !== e.bolsa) mal('la suma no cuadra')
+    if (problemas.length > previos) break
+    propio = x.centimos
+    inercia = { ...t.inercia, ...t.entra }
+    pasos.push({
+      anio: e.anio,
+      reparto: propio,
+      inercia,
+      topes: x.valida ? topesDe(propio, t) : {},
+    })
+  }
+  return { pasos, problemas }
+}
+
+export const repasaPublica = (p: PasadaPublica, ejs: Ejercicio[]): string[] =>
+  rehace(p, ejs).problemas
+
+const enOrden = (p: PasadaPublica, ejs: Ejercicio[]): Paso[] => {
+  const { pasos, problemas } = rehace(p, ejs)
+  if (problemas.length) throw new Error(`[ciudad-ia] ${p.id}: ${problemas.join('; ')}`)
+  return pasos
+}
+
+export function corridaPublica(p: PasadaPublica, ejs: Ejercicio[], hasta = Infinity): Corrida {
+  return {
+    serie: [p.modelo, p.tanda, huellaDeCuentas(ejs), p.consigna].join(' · '),
+    limites: p.limites,
+    redaccion: p.redaccion,
+    desvio: desvio(enOrden(p, ejs).filter((x) => x.anio <= hasta)),
+    sinPropuesta: p.ejercicios.filter((x) => !x.valida && x.anio <= hasta).length,
+  }
+}
+
+const medianas = (v: Desvio[]): Desvio =>
+  Object.fromEntries(SERVICIOS.map(({ id }) => [id, mediana(v.map((d) => d[id]))])) as Desvio
+
+/**
+ * La pasada que se enseña: la que menos se aparta, sumando los quince servicios, de la
+ * mediana de todas. Si alguna no tuvo ningún ejercicio fallido, se elige entre ésas. A
+ * igualdad, la de semilla menor. La regla se escribió antes de leer ningún resultado.
+ */
+export function central(v: { id: string; semilla: number; corrida: Corrida }[]): string {
+  const m = medianas(v.map((x) => x.corrida.desvio))
+  const enteras = v.filter((x) => x.corrida.sinPropuesta === 0)
+  const lejos = (x: (typeof v)[number]) =>
+    SERVICIOS.reduce((s, { id }) => s + Math.abs(x.corrida.desvio[id] - m[id]), 0)
+  return (enteras.length ? enteras : v)
+    .map((x) => ({ x, d: lejos(x) }))
+    .sort((a, b) => a.d - b.d || a.x.semilla - b.x.semilla)[0].x.id
+}
+
+const corto = ({ direccion, causa, mediana, mismoSigno, azar }: Veredicto): Resumido => ({
+  direccion,
+  causa,
+  mediana,
+  mismoSigno,
+  azar,
+})
+
+export function resume(
+  d: PasadasPublicas,
+  extra: {
+    pares: Omit<ParesDelEjercicio, 'huella'>[]
+    parte: Record<string, number>
+    fichas: FichaPublica[]
+    generadoEl: string
+  },
+): CiudadIA {
+  const ejs = d.cuentas
+  const { trayectorias, semilla } = AZAR
+  const antes = ejs.filter((e) => e.anio <= PANDEMIA)
+  const azar = alAzar(ejs, trayectorias, semilla)
+  const azarAntes = alAzar(antes, trayectorias, semilla)
+  const lejos = alcance(ejs)
+  return {
+    version: 1,
+    generadoEl: extra.generadoEl,
+    cuentas: huellaDeCuentas(ejs),
+    limites: LIMITES,
+    azar: AZAR,
+    parte: extra.parte,
+    pares: extra.pares,
+    modelos: extra.fichas.map((ficha): ModeloIA => {
+      const suyas = d.pasadas.filter((p) => p.modelo === ficha.modelo)
+      const de = (tanda: string) => suyas.filter((p) => p.tanda === tanda)
+      const principal = de('principal').map((p) => ({ p, pasos: enOrden(p, ejs) }))
+      const corridas = principal.map(({ p }) => ({ ...p, corrida: corridaPublica(p, ejs) }))
+      const todo = direcciones(
+        corridas.map((x) => x.corrida),
+        azar,
+      )
+      const hasta = direcciones(
+        principal.map(({ p }) => corridaPublica(p, ejs, PANDEMIA)),
+        azarAntes,
+      )
+      const id = central(corridas)
+      const suya = principal.find((x) => x.p.id === id)!
+      const decisiones = principal.flatMap((x) => x.p.ejercicios)
+      return {
+        ...ficha,
+        pasadas: principal.length,
+        decisiones: decisiones.length,
+        aLaPrimera: decisiones.filter((x) => x.valida && x.intentos === 1).length,
+        sinPropuesta: decisiones.filter((x) => !x.valida).length,
+        central: id,
+        ejercicios: suya.pasos.map((paso, i) => {
+          const real = ejs[i + 1].reparto
+          const x = suya.p.ejercicios[i]
+          const servicios: Partial<Record<ServicioId, Celda>> = {}
+          for (const s of serviciosDe(paso.reparto)) {
+            const todas = principal.map((q) => q.pasos[i].reparto[s]!)
+            servicios[s] = {
+              real: real[s]!,
+              central: paso.reparto[s]!,
+              bajo: Math.min(...todas),
+              alto: Math.max(...todas),
+              inercia: paso.inercia[s]!,
+              ...(paso.topes[s] && { tope: paso.topes[s] }),
+              ...(x.motivos[s] && { motivo: x.motivos[s] }),
+              ...(ejs[i].reparto[s] === undefined && { entra: true as const }),
+            }
+          }
+          return { anio: paso.anio, valida: x.valida, servicios }
+        }),
+        veredictos: Object.fromEntries(
+          SERVICIOS.map(({ id: s }) => [
+            s,
+            {
+              ...corto(todo[s]),
+              alcance: lejos[s],
+              limpias: todo[s].limpias,
+              hasta2020: corto(hasta[s]),
+            },
+          ]),
+        ) as Record<ServicioId, VeredictoPublico>,
+        pruebas: [...new Set(suyas.map((p) => p.tanda))]
+          .filter((t) => t !== 'principal' && t !== 'piloto')
+          .map((tanda) => {
+            const c = de(tanda).map((p) => corridaPublica(p, ejs))
+            return {
+              tanda,
+              pasadas: c.length,
+              sinPropuesta: c.reduce((s, x) => s + x.sinPropuesta, 0),
+              mediana: medianas(c.map((x) => x.desvio)),
+            }
+          }),
+        frases: null,
+      }
+    }),
+  }
+}
+
+export interface Frase {
+  anio: number
+  servicio: ServicioId
+  texto: string
+  reparos: Reparo[]
+}
+/** Las frases de la pasada que se enseña, como las lee quien firma. */
+export interface Hoja {
+  pasada: string
+  huella: string
+  frases: Frase[]
+}
+export interface Firma {
+  /** Huella de la hoja que se leyó. Con otra hoja, la firma no vale. */
+  hoja: string
+  firma: string
+  firmadoEl: string
+  /** Las que quien firma no quiere publicar, como `2021:salud`. */
+  fuera: string[]
+}
+
+export const hojaDe = (pasada: string, frases: Frase[]): Hoja => ({
+  pasada,
+  huella: sha(
+    JSON.stringify([pasada, frases.map((f) => [f.anio, f.servicio, f.texto, f.reparos])]),
+  ),
+  frases,
+})
+/** `ley` y `hecho` los comprueba quien firma; cualquier otro reparo la deja fuera. */
+export const publicable = (f: Frase): boolean =>
+  f.reparos.every((r) => r === 'ley' || r === 'hecho')
+export const claveDe = (f: { anio: number; servicio: string }): string => `${f.anio}:${f.servicio}`
+
+export function ponFrases(c: CiudadIA, hoja: Hoja, firma: Firma | null): CiudadIA {
+  const m = c.modelos.find((x) => x.central === hoja.pasada)
+  if (!m) throw new Error(`[ciudad-ia] la hoja es de ${hoja.pasada}, que no es la que se enseña`)
+  if (firma?.hoja !== hoja.huella) return c
+  const salen = new Map(
+    hoja.frases
+      .filter((f) => publicable(f) && !firma.fuera.includes(claveDe(f)))
+      .map((f) => [claveDe(f), f.texto]),
+  )
+  const con: ModeloIA = {
+    ...m,
+    frases: {
+      firma: firma.firma,
+      firmadoEl: firma.firmadoEl,
+      publicadas: salen.size,
+      retenidas: hoja.frases.length - salen.size,
+    },
+    ejercicios: m.ejercicios.map((e) => ({
+      ...e,
+      servicios: Object.fromEntries(
+        Object.entries(e.servicios).map(([servicio, celda]) => {
+          const frase = salen.get(claveDe({ anio: e.anio, servicio }))
+          return [servicio, frase ? { ...celda, frase } : celda]
+        }),
+      ),
+    })),
+  }
+  return { ...c, modelos: c.modelos.map((x) => (x === m ? con : x)) }
+}
+
+export type { Causa, Direccion }

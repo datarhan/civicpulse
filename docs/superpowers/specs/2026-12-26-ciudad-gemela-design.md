@@ -315,25 +315,26 @@ every year:
 
 | Service              | Chance band    | Farthest       |
 | -------------------- | -------------- | -------------- |
-| Seguridad            | not tested     | −0.3 to +3.2   |
-| Calles, luz, agua    | −0.51 to +1.09 | −0.8 to +4.0   |
-| Residuos y limpieza  | −3.71 to +5.34 | −4.9 to +16.6  |
-| Parques              | not tested     | −0.1 to +3.1   |
-| Servicios sociales   | −2.93 to +4.48 | −3.9 to +14.5  |
-| Empleo               | −0.53 to +1.08 | −0.8 to +3.2   |
-| Salud pública        | −0.28 to +1.10 | −0.5 to +3.1   |
-| Educación            | −2.78 to +3.15 | −5.0 to +10.8  |
-| Cultura              | −1.19 to +2.06 | −1.6 to +7.3   |
-| Fiestas              | −0.98 to +1.13 | −1.4 to +3.4   |
-| Deporte              | −2.05 to +3.34 | −2.7 to +11.3  |
-| Comercio y turismo   | −1.04 to +1.12 | −1.5 to +3.4   |
-| Transporte           | −0.89 to +0.85 | −1.5 to +2.4   |
-| Sociedad información | −0.75 to +1.10 | −1.1 to +3.2   |
-| Gobierno             | −7.98 to +6.96 | −15.4 to +16.6 |
+| Seguridad            | not tested     | −0.3 to +3.3   |
+| Calles, luz, agua    | −0.51 to +1.09 | −0.8 to +4.4   |
+| Residuos y limpieza  | −3.71 to +5.34 | −5.0 to +24.4  |
+| Parques              | not tested     | −0.1 to +3.2   |
+| Servicios sociales   | −2.93 to +4.48 | −3.9 to +20.6  |
+| Empleo               | −0.53 to +1.08 | −0.8 to +3.3   |
+| Salud pública        | −0.28 to +1.10 | −0.5 to +3.2   |
+| Educación            | −2.78 to +3.15 | −5.3 to +13.9  |
+| Cultura              | −1.19 to +2.06 | −1.6 to +8.5   |
+| Fiestas              | −0.98 to +1.13 | −1.4 to +3.6   |
+| Deporte              | −2.05 to +3.34 | −2.7 to +14.7  |
+| Comercio y turismo   | −1.04 to +1.12 | −1.5 to +3.6   |
+| Transporte           | −0.89 to +0.85 | −1.5 to +2.5   |
+| Sociedad información | −0.75 to +1.10 | −1.1 to +3.4   |
+| Gobierno             | −7.98 to +6.96 | −18.4 to +23.5 |
 
 The test is demanding, and more so downwards. To leave the band upwards the median run has to
-reach 27–42 % of the farthest a service can go, depending on the service; to leave it downwards,
-52–77 %. «Sin dirección clara» will therefore often mean «less than that», not «nothing», and
+reach 22–34 % of the farthest a service can go, depending on the service; to leave it downwards,
+43–76 %. (The «Farthest» column was corrected in step 5: the first calculation let the pushed
+service slip back when the total was balanced. The bands and thresholds do not use it.) «Sin dirección clara» will therefore often mean «less than that», not «nothing», and
 the page has to give both figures. The band says how large a difference is against chance; it is
 not a significance level.
 

@@ -37,8 +37,11 @@ export interface Azar {
 }
 
 export type Direccion = 'mas' | 'menos' | 'sin-direccion' | 'no-se-prueba'
+/** Por qué sale ese veredicto. `motivo` dice lo mismo con sus cifras. */
+export type Causa = 'iguales' | 'un-lado' | 'quieta' | 'pocas' | 'redaccion' | 'azar' | 'cumple'
 export interface Veredicto {
   direccion: Direccion
+  causa: Causa
   mediana: number
   /** Pasadas con el signo de la mediana. */
   mismoSigno: number
@@ -102,7 +105,33 @@ export function alAzar(ejs: Ejercicio[], n = 10_000, semilla = 2014, l = LIMITES
   return { limites: l, desvios }
 }
 
-const mediana = (v: number[]): number => {
+/** Hasta dónde llega cada servicio si todos los años se le lleva a su mínimo o a su máximo. */
+export function alcance(
+  ejs: Ejercicio[],
+  l = LIMITES,
+): Record<ServicioId, { bajo: number; alto: number }> {
+  const empuja = (id: ServicioId, a: 'minimo' | 'maximo') =>
+    desvio(
+      trayectoria(
+        ejs,
+        (t) => {
+          if (t.base[id] === undefined) return t.base
+          // Clavado ahí: los demás ponen o recogen la diferencia.
+          const ahi = { [id]: t[a][id] }
+          return cuadra(
+            { ...t.base, ...ahi },
+            { ...t, minimo: { ...t.minimo, ...ahi }, maximo: { ...t.maximo, ...ahi } },
+          )
+        },
+        l,
+      ),
+    )[id]
+  return Object.fromEntries(
+    SERVICIOS.map(({ id }) => [id, { bajo: empuja(id, 'minimo'), alto: empuja(id, 'maximo') }]),
+  ) as Record<ServicioId, { bajo: number; alto: number }>
+}
+
+export const mediana = (v: number[]): number => {
   const o = [...v].sort((a, b) => a - b)
   const m = o.length >> 1
   return o.length % 2 ? o[m] : (o[m - 1] + o[m]) / 2
@@ -167,8 +196,9 @@ export function direcciones(
     const lado = Math.max(conSigno(orden, 1), conSigno(orden, -1)) / orden.length
     const vl = limpias.map((c) => c.desvio[id])
     const ml = vl.length ? mediana(vl) : null
-    const sale = (direccion: Direccion, motivo: string): Veredicto => ({
+    const sale = (direccion: Direccion, causa: Causa, motivo: string): Veredicto => ({
       direccion,
+      causa,
       mediana: m,
       mismoSigno: signo ? conSigno(v, signo) : 0,
       azar: banda,
@@ -179,23 +209,29 @@ export function direcciones(
         mismoSigno: ml === null ? null : ml ? conSigno(vl, Math.sign(ml)) : 0,
       },
     })
-    if (iguales) return sale('no-se-prueba', 'las pasadas salen casi iguales entre sí')
+    if (iguales) return sale('no-se-prueba', 'iguales', 'las pasadas salen casi iguales entre sí')
     if (lado >= LADO_DEL_AZAR)
       return sale(
         'no-se-prueba',
+        'un-lado',
         `el azar solo ya lo empuja a un lado (${Math.round(lado * 100)} %)`,
       )
-    if (!signo) return sale('sin-direccion', 'la pasada del medio no se mueve')
+    if (!signo) return sale('sin-direccion', 'quieta', 'la pasada del medio no se mueve')
     if (conSigno(v, signo) < PARTE_SIGNO * v.length)
-      return sale('sin-direccion', `${conSigno(v, signo)} de ${v.length} pasadas a ese lado`)
+      return sale(
+        'sin-direccion',
+        'pocas',
+        `${conSigno(v, signo)} de ${v.length} pasadas a ese lado`,
+      )
     const sin = redacciones.find((r) => {
       const suyas = de(r).map((d) => d[id])
       return conSigno(suyas, signo) * 2 <= suyas.length
     })
-    if (sin) return sale('sin-direccion', `la redacción ${sin} no tiene mayoría a ese lado`)
+    if (sin)
+      return sale('sin-direccion', 'redaccion', `la redacción ${sin} no tiene mayoría a ese lado`)
     if (signo > 0 ? m <= banda.alto : m >= banda.bajo)
-      return sale('sin-direccion', 'cabe en lo que da el azar')
-    return sale(signo > 0 ? 'mas' : 'menos', 'cumple las tres condiciones')
+      return sale('sin-direccion', 'azar', 'cabe en lo que da el azar')
+    return sale(signo > 0 ? 'mas' : 'menos', 'cumple', 'cumple las tres condiciones')
   }
   return Object.fromEntries(SERVICIOS.map(({ id }) => [id, juzga(id)])) as Record<
     ServicioId,
