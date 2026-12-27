@@ -165,7 +165,9 @@ jobs:
       # el paso `npm ci`, de 24 a 42 s), así que este paso cae por tiempo, sin una
       # prueba roja, antes en unas pasadas que en otras. Si pasa, la suite ha
       # crecido: lo que dio margen antes del reparto está en
-      # `tests/entorno-por-extension.test.ts` y en `tests/setup/tsx-directo.ts`.
+      # `tests/entorno-por-extension.test.ts` y en `tests/setup/tsx-directo.ts`. Y
+      # mira antes si un solo fichero se lleva el tiempo: vitest reparte ficheros, y
+      # ninguna mitad acaba antes que el más largo (`tests/setup/arenero-cron.ts`).
       - name: Unit tests (npm test)
         timeout-minutes: 10
         run: npm test -- --shard=${{ matrix.parte }}/${{ strategy.job-total }}

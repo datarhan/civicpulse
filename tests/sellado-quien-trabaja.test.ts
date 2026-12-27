@@ -64,7 +64,7 @@ describe('dónde va el sello dentro de la tubería', () => {
   // pleno recién transcrito y la re-extracción tras un mapa. Hasta el
   // 06-10-2026 se llamaba `NEW`, y el parte lo rotulaba «transcribed»; qué abre
   // de verdad esta puerta lo comprueba, corriendo la tubería,
-  // tests/scripts/cron-git-safety.test.ts («cada recuento del parte…»).
+  // tests/scripts/hallazgos-pipeline-noche.test.ts («cada recuento del parte…»).
   const PUERTA = 'if [ "$EXTRACTIONS" -gt 0 ]; then'
 
   it('el fichero existe y trae el sello', () => {
