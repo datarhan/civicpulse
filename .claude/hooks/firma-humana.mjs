@@ -27,7 +27,8 @@
  *
  * Lee la orden, no lo que hace dentro: un guion propio que llame al CLI, un
  * nombre en una variable (`npm run "$x"`), `gh api graphql`, un clic en el
- * navegador o un conector de GitHub pasan sin pregunta. No es una frontera de seguridad.
+ * navegador o un conector de GitHub pasan sin pregunta. Tampoco ve un fichero de
+ * comentario que la misma línea cambie con `cp` o `mv` después de leerlo aquí. No es una frontera de seguridad.
  */
 import { readFileSync } from 'node:fs'
 import { inicioDeOrden, nombreDe, ordenes } from './shell-tokens.mjs'
@@ -148,57 +149,71 @@ function firmaDe(programa, args) {
 const APRUEBA = /^\s*\/publicar\b/m
 const leeFichero = (ruta) => readFileSync(ruta, 'utf8')
 
-/** ¿Pone este `gh …` la etiqueta `publicar`, o la orden que confirma? */
-function apruebaReplica(args, textos, leer) {
+/** El principio de una línea lo pone el shell: no se sabe si es la orden. */
+const EXPANDE = /^\s*(?:\$|`)/m
+
+/**
+ * ¿Pone este `gh …` la etiqueta `publicar`, o la orden que confirma? Lo que no se
+ * puede saber desde la orden (una variable, un fichero ilegible) cuenta como sí.
+ */
+function apruebaReplica(palabras, propios, textos, leer) {
+  const args = palabras.map((t) => t.texto)
   const i = args.findIndex((a) => ['issue', 'pr', 'api', 'workflow'].includes(a))
   if (i < 0) return false
   const [grupo, sub] = [args[i], args[i + 1]]
   const resto = args.slice(i + 1)
-  /** El valor de una opción: `--x v`, `--x=v` o `-xv`. */
+  /** El valor de una opción: `--x v`, `--x=v` o `-xv`, y si el shell lo expande. */
   const valores = (...nombres) =>
-    resto.flatMap((a, k) =>
-      nombres.flatMap((n) => {
-        if (a === n) return [resto[k + 1] ?? '']
-        if (n.startsWith('--')) return a.startsWith(`${n}=`) ? [a.slice(n.length + 1)] : []
-        return a.startsWith(n) && !a.startsWith('--') ? [a.slice(n.length)] : []
-      }),
-    )
+    resto.flatMap((a, k) => {
+      const opaco = (n) => Boolean(palabras[i + 1 + n]?.opaco)
+      return nombres.flatMap((n) => {
+        if (a === n) return [{ v: resto[k + 1] ?? '', opaco: opaco(k + 1) }]
+        const pegado = n.startsWith('--') ? `${n}=` : n
+        const vale = a.startsWith(pegado) && (n.startsWith('--') || !a.startsWith('--'))
+        return vale ? [{ v: a.slice(pegado.length), opaco: opaco(k) }] : []
+      })
+    })
   /**
    * Lo que llega por fichero o por la entrada estándar, más lo que otra orden de
-   * la línea escriba. Si no se puede leer no se sabe si aprueba, y `null` lo dice.
+   * la línea escriba. `null` es «no se ha podido leer».
    */
   const contenido = (rutas) =>
-    rutas.flatMap((r) => {
+    rutas.flatMap(({ v }) => {
+      if (/^(?:-|\/dev\/(?:stdin|fd\/.*))$/.test(v))
+        return propios.length ? propios : [...textos, null]
       try {
-        if (r !== '-') return [leer(r), ...textos]
+        return [leer(v), ...textos]
       } catch {
-        // Quizá lo crea esta misma línea: quedan sus textos.
+        return [...textos, null]
       }
-      return textos.length ? textos : [null]
     })
-  const esEtiqueta = (v) => v.split(',').some((e) => e.trim().toLowerCase() === 'publicar')
+  const esEtiqueta = ({ v, opaco }) =>
+    opaco || v.split(',').some((e) => e.trim().toLowerCase() === 'publicar')
+  const confirma = ({ v, opaco }) => APRUEBA.test(v) || (opaco && EXPANDE.test(v))
+  const campos = () => valores('-f', '-F', '--raw-field', '--field')
 
   if (grupo === 'workflow')
     return (
       sub === 'run' &&
       resto.some((a) => a.includes('ingest-')) &&
-      valores('-f', '-F', '--raw-field', '--field').some((v) => /^confirmacion=./.test(v))
+      campos().some(({ v }) => /^confirmacion=./.test(v))
     )
   if (grupo === 'issue' && sub === 'edit') return valores('--add-label').some(esEtiqueta)
   if (grupo === 'issue' && sub === 'create') return valores('--label', '-l').some(esEtiqueta)
   if (sub === 'comment')
-    return [...valores('--body', '-b'), ...contenido(valores('--body-file', '-F'))].some(
-      (t) => t === null || /^\s*(?:\$|`)/.test(t) || APRUEBA.test(t),
+    return (
+      valores('--body', '-b').some(confirma) ||
+      contenido(valores('--body-file', '-F')).some((t) => t === null || APRUEBA.test(t))
     )
   if (
     grupo === 'api' &&
     resto.some((a) => /issues\/.*(?:labels|comments)|issues\/[^/]+$/.test(a))
   ) {
-    const campos = valores('-f', '-F', '--raw-field', '--field').map((v) =>
-      v.slice(v.indexOf('=') + 1),
-    )
+    const datos = campos().map(({ v, opaco }) => ({ v: v.slice(v.indexOf('=') + 1), opaco }))
+    const ficheros = datos.filter((d) => d.v.startsWith('@')).map((d) => ({ v: d.v.slice(1) }))
     return (
-      campos.some((v) => v.toLowerCase() === 'publicar' || APRUEBA.test(v)) ||
+      datos.some((d) => d.v.toLowerCase() === 'publicar' || confirma(d)) ||
+      contenido(ficheros).some((t) => t === null || APRUEBA.test(t) || esEtiqueta({ v: t })) ||
       contenido(valores('--input')).some((t) => t === null || /"publicar"|"\/publicar\b/i.test(t))
     )
   }
@@ -236,7 +251,8 @@ export const decideFirmaBash = (command, leer = leeFichero) => {
     const programa = nombreDe(o.palabras[i])
     const args = o.palabras.slice(i + 1).map((t) => t.texto)
     if (programa === 'gh') {
-      if (apruebaReplica(args, textos, leer)) motivos.push({ que: 'aprobar una réplica o un voto' })
+      if (apruebaReplica(o.palabras.slice(i + 1), o.heredocs, textos, leer))
+        motivos.push({ que: 'aprobar una réplica o un voto' })
       continue
     }
     const f = firmaDe(programa, args)

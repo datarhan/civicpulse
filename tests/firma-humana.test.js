@@ -129,6 +129,11 @@ describe('firma humana: aprobar una réplica', () => {
     expect(decide('gh issue comment 12 --body-file /tmp/no.md', falla)).toBe('ask')
     expect(decide('cat /tmp/c.md | gh issue comment 12 -F -', falla)).toBe('ask')
     expect(decide('gh issue comment 12 --body "$(cat /tmp/c.md)"', falla)).toBe('ask')
+    expect(decide('echo hola; cat /tmp/c.md | gh issue comment 12 -F -', falla)).toBe('ask')
+    expect(decide('gh issue comment 12 --body "Hola\n$ORDEN"', falla)).toBe('ask')
+    expect(decide('gh issue edit 12 --add-label "$ETIQUETA"', falla)).toBe('ask')
+    expect(decide('gh api repos/a/b/issues/12/comments -f body="$B"', falla)).toBe('ask')
+    expect(decide('gh api repos/a/b/issues/12/comments -F body=@/tmp/c.md', falla)).toBe('ask')
     expect(decide('gh api repos/a/b/issues/12/labels --input /tmp/no.json', falla)).toBe('ask')
   })
 
@@ -140,6 +145,9 @@ describe('firma humana: aprobar una réplica', () => {
     'gh pr create --title x --body "El comentario /publicar <código>"',
     'gh workflow run ingest-finding-responses.yml -f issue_number=12',
     'gh workflow run e2e.yml',
+    "gh issue comment 12 --body '`x` cuesta $3'",
+    "gh issue comment 12 -F - <<'EOF'\nGracias.\nEOF",
+    'gh issue comment 12 --body "Falta el dato de $FECHA"',
   ])('calla: %s', (orden) => {
     expect(decide(orden)).toBeNull()
   })
