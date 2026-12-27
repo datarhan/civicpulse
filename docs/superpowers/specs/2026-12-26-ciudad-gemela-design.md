@@ -429,9 +429,42 @@ over `https`, with the acceleration on:
 | Whole municipality                 | about 19 |
 | Seconds until it is ready          | 1.4      |
 
-Loading is solved, and the speed does not fall with time. What limits the drawing is not
-known. Next: on the phone, take away one part of the town at a time and measure each.
-One block per building only if that finds nothing cheaper.
+Loading is solved, and the speed does not fall with time.
+
+**What limited the drawing.** Taking parts away one at a time gained nothing: no single
+part was to blame. Exact times on the phone, in milliseconds per frame:
+
+| What is drawn                      | Phone         |
+| ---------------------------------- | ------------- |
+| Everything, first and last measure | 29.5 and 25.2 |
+| The same shapes, plain and unlit   | 11.7          |
+| Everything, no screen effects      | 18.8          |
+| Ground alone                       | 18.2          |
+
+The cost was painting detailed surfaces, so one block per building would have missed it.
+The surfaces' random texture is now read from a small image, water is only worked out
+where there is water, and phones take fewer samples in the screen effects. A phone that
+does not reach 30 lowers its own sharpness, from 1.5 to 1 at most.
+
+**Second valid result, 2026-12-27: still a fail, close to the line.** Same iPhone, which
+ended at the lowest sharpness:
+
+| Measure                            | Phone |
+| ---------------------------------- | ----- |
+| Mean frames per second (30 needed) | 28.6  |
+| Last 30 seconds                    | 29.6  |
+| Whole municipality                 | 21    |
+
+- With the town stopped, the phone gave 60 before the run and only 30 after it. That is
+  heat protection or low-power mode; which one is not known. It was the fifth
+  test in 25 minutes.
+- In the whole-municipality view, sharpness no longer matters on the Mac: the limit was
+  sending the trees, in 721 separate orders and 1.2 million triangles.
+
+Changed since, not yet measured on a phone: far trees go in seven orders with simpler
+shapes, and buildings and streets are split into pieces so that those out of view are
+skipped. Triangles per frame fall from 1.88 to 1.21 million over the town and from 2.50
+to 1.71 million in the wide view, with no visible difference in the screenshots.
 The approved look is not in question on a computer.
 
 ## 8. Editorial rules
@@ -556,5 +589,5 @@ The look was redone three times until the maintainer approved the fourth version
 - Known defects to fix in step 3: rooftop boxes are plain up close; the flood is a flat
   sheet and cars drive through it.
 - On the maintainer's Mac it runs at about 117 frames per second with 9 million
-  triangles. The phone version, with fewer trees, people and cars, reaches 21 on a real
+  triangles. The phone version, with fewer trees, people and cars, reaches 28.6 on a real
   phone, where 30 are needed (§7).
