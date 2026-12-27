@@ -10,6 +10,7 @@ import { useQuejas } from '../hooks/useQuejas'
 import { useBioReportRoutes } from '../hooks/useBioReportRoutes'
 import { useDedicaciones, estadoRetribucion, desgloseAntiguedad } from '../hooks/useDedicaciones'
 import { conteoFicha } from '../lib/conteo-ficha'
+import { MANDATO_DESDE, puntosDeCargo } from '../lib/puntos-de-cargo'
 import { useDepartmentStats } from '../hooks/useDepartmentStats'
 import { useElections } from '../hooks/useElections'
 import { useTransparencyDocs } from '../hooks/useTransparencyDocs'
@@ -36,17 +37,6 @@ const CORREO_ESTILO = {
   textDecoration: 'underline',
   overflowWrap: 'anywhere',
   minWidth: 0,
-}
-
-function flattenAgendas(snap) {
-  if (!snap?.plenos) return []
-  const out = []
-  for (const p of snap.plenos) {
-    for (const it of p.agenda || []) {
-      out.push({ plenoId: p.id, plenoDate: p.date, plenoTitle: p.title, ...it })
-    }
-  }
-  return out
 }
 
 function portfolioSlugs(official) {
@@ -763,7 +753,6 @@ export default function CargoDetalle() {
     )
   }
   const slugs = portfolioSlugs(official)
-  const slugsSet = new Set(slugs)
   // Las áreas delegadas cuyo nombre no llega a ninguna ficha de /departamentos.
   const sinFicha = (official.portfolios ?? []).filter(
     (p) => canonicalizeDepartments(p).length === 0,
@@ -773,12 +762,9 @@ export default function CargoDetalle() {
   // councillor — even the mayor. The card shows N promesas del grupo X.
   const partyPromises = (promisesSnap.data?.items ?? []).filter((p) => p.party === official.party)
 
-  // Agenda items whose canonical departmentSlug is in this official's
-  // portfolio set. Count + flat list (trimmed).
-  const agendaItems = flattenAgendas(agendasSnap.data).filter(
-    (it) => it.departmentSlug && slugsSet.has(it.departmentSlug),
-  )
-  agendaItems.sort((a, b) => b.plenoDate.localeCompare(a.plenoDate))
+  // Los puntos del pleno que se relacionan con sus áreas; qué entra y qué no, en
+  // la cabecera de lib/puntos-de-cargo.js.
+  const agendaItems = puntosDeCargo(agendasSnap.data, official.portfolios)
 
   // Las dos cuentas de arriba salían de `data ?? []`: mientras los ficheros
   // cargaban, o si fallaban, la ficha decía «Puntos en pleno 0» y «Sin promesas
@@ -1170,6 +1156,22 @@ export default function CargoDetalle() {
           eyebrow={t('cargos.detalle.agenda.eyebrow')}
           title={t('cargos.detalle.agenda.title')}
         />
+        {/* Junto a la lista, y no al pie: es lo que dice cómo se ha elegido. */}
+        {slugs.length > 0 && (
+          <p
+            style={{
+              fontSize: 'var(--fs-aux)',
+              color: 'var(--ink50)',
+              lineHeight: 1.55,
+              maxWidth: '65ch',
+              margin: '8px 0 0',
+            }}
+          >
+            {rellena(t('cargos.detalle.agenda.nota'), {
+              fecha: fmtDateLong(MANDATO_DESDE, locale),
+            })}
+          </p>
+        )}
         {agendaConteo.estado !== 'listo' ? (
           <p
             data-estado={agendaConteo.estado}
