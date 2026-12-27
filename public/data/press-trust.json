@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:54:09.126Z",
+  "generatedAt": "2026-12-27T11:34:07.497Z",
   "windowDays": 30,
   "articles": [
     {
@@ -111,6 +111,23 @@
       "outletHost": "ribarroja.es",
       "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
       "date": "2026-12-22T12:57:31.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 1
+    },
+    {
+      "articleId": "iva5gc",
+      "articleFingerprint": "1szlpb4",
+      "outlet": "Actualidad Valencia",
+      "outletHost": "actualidadvalencia.com",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMy1nZWlHcE9iNlU0a2FQSmppVnVQSlE1LTYzQUdYbnRMMzRuOW91dmpyRlZ3ckhfcEtVS2tjNk9SV3dCVnU5blh2Ny1taE5QWkU3X0x6ZHZ4RU4taGJKUnMzdXMyZTZia1ZxYmc0MGtTbklaNjFXWFkwa2w0VFQ5V0pBa04wSFVxYXc?oc=5",
+      "date": "2026-12-22T12:23:49.000Z",
       "indicators": {
         "localCoverage": false,
         "datedArticle": true,
@@ -1191,30 +1208,13 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "4ta6o2",
-      "articleFingerprint": "11tus0w",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/listado-de-alumnado-trabajador-preseleccionado-para-participar-en-el-proceso-de-selecci%C3%B3n-del-programa-talent-jove-ribactiva%2C-correspondiente-al-expediente-fotav/2026/17/46",
-      "date": "2026-11-27T11:12:56.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 25,
+      "articleCount": 24,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 1,
@@ -1223,7 +1223,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 9,
-      "meanTrustScore": 2.08,
+      "meanTrustScore": 2.13,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1326,6 +1326,22 @@
     {
       "outlet": "Noticias de la Comunidad Valenciana",
       "outletHost": "noticiascv.com",
+      "articleCount": 1,
+      "verdictCounts": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      },
+      "checkedClaims": 0,
+      "meanTrustScore": 1,
+      "verifiedRatio": null,
+      "contradictedRatio": null
+    },
+    {
+      "outlet": "Actualidad Valencia",
+      "outletHost": "actualidadvalencia.com",
       "articleCount": 1,
       "verdictCounts": {
         "verificado": 0,
@@ -1565,9 +1581,9 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "2656dd51cf9c",
+    "plenos-agendas.json": "4708a0ee5fb1",
     "press-claims-verified.json": "80351f65351f",
-    "press.json": "c05f830f39eb",
+    "press.json": "f2036b9f385e",
     "promises.json": "fea8947324ef"
   }
 }
