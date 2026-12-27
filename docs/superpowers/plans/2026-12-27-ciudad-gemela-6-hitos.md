@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** nine landmarks of the real city modelled in Blender from openly licensed photographs and the IGN orthophoto, in place of the boxes of `hitos.js`, without exceeding the page's weight limits.
+**Goal:** eight landmarks of the real city modelled in Blender from openly licensed photographs and the IGN orthophoto, in place of the boxes of `hitos.js`, without exceeding the page's weight limits.
 
 **Architecture:** a Python script builds every landmark in headless Blender and writes a plain mesh file. A TypeScript script packs it into `public/data/ciudad/hitos.bin` with our own compact format and registers it in `ciudad.json`. The scene reads it, hides the Catastro volumes each landmark replaces, and draws the landmark. If the file is missing or broken, the city is drawn with its Catastro volumes and no landmark.
 
 **Tech Stack:** Blender 5.2 LTS (headless, `bpy`), TypeScript, three (already in the page), Vitest, Playwright.
 
-**Spec:** `docs/superpowers/specs/2026-12-26-ciudad-gemela-design.md` (§9 «Blender», §11)
+**Spec:** `docs/superpowers/specs/2026-12-26-ciudad-gemela-design.md` (§7 «Blender», §11)
 
 ## What the references showed (27 December 2026)
 
@@ -23,16 +23,22 @@ Photographs: the Commons categories of each place. Plan and orientation: Catastr
 
 ## Decisions
 
-1. **Nine landmarks:** Església de l'Assumpció, Castell, Ajuntament, Pont Vell, Pont Nou, Antiga Estació, Metro Riba-roja de Túria, Metro Masia de Traver, Biblioteca del Trinquet.
-2. **Left out, and why:** the market and the pavilion (no open photographs found); the flour mill (photographs exist, but their coordinates do not settle which building it is); the Cervantes school (its Catastro volume already shows it well enough, and replacing traced volumes needs a reason). The Porxinos aqueduct has no open photograph either: it stays as `hitos.js` draws it.
-3. **Decoration is not touched.** The spec also lists trees, vehicles and lamps for Blender. They are instanced by the thousand, they passed the phone test as they are, and the request is the landmarks.
-4. **No glTF.** The spec says glTF with meshopt. It needs a loader and a decoder in the page, and a compressor that is not among our dependencies. Own format instead: about a hundred lines, tested, same header as the other city files.
-5. **Heights are estimated** from the photographs, by proportion with a known plan width. Plans come from Catastro or OSM outlines. The page already says «Versión artística: no es su forma exacta»; it gains one sentence on how they were made.
-6. **No texture and no pixel of any photograph is used or published.** Colours are a fixed palette of ours. Photographers are thanked by name and licence anyway, and the orthophoto carries its attribution.
-7. **Weight:** the city's files stay at or under 600,000 raw bytes, all together. Today they are 596,461. `relieve.bin` changes to differences between neighbours (lossless, about half), which makes the room. `hitos.bin` has its own ceiling: 60,000 bytes. Script ceiling stays at 260 KB.
-8. **Triangles:** at most 40,000 for the nine together, and at most 9,000 in one.
-9. **What a landmark replaces is lit with its service.** The town hall and the library replace a municipal building: with «Gobierno» or «Cultura» chosen, the landmark keeps its colour as the Catastro volume did.
-10. The `.blend` is saved in `editorial/ciudad-gemela/hitos/` (not published) so the maintainer can open it. The script is the source of truth.
+Amended on 27 December 2026 after two independent reviews (engineering; fidelity, licences and honesty).
+
+1. **Eight landmarks:** Església de l'Assumpció, Castell de Riba-roja, Ayuntamiento, Pont Vell, Pont Nou, Antiga Estació, Metro Riba-roja de Túria, Metro Masia de Traver.
+2. **Left out, and why:** the library (one open photograph, of one façade, and nothing settles which side it is: three walls would be invented); the market and the pavilion (no open photograph); the flour mill (its coordinates do not settle which building it is); the Cervantes school (its Catastro volume is enough). The Porxinos aqueduct has no open photograph either: it stays as the code draws it, keeps the old «versión artística» card, and is not counted among the eight.
+3. **Decoration is not touched.** Trees, vehicles and lamps are instanced by the thousand and passed the phone test as they are.
+4. **No glTF.** It needs a loader and a decoder in the page and a compressor we do not have. Own format, same header as the other city files.
+5. **Where the shapes come from.** Plans: the Catastro outlines (the ones already published in `edificios.bin`) and measurements on the IGN orthophoto (flown May–June 2024). **Never an OpenStreetMap outline**, so ODbL stays in its own files. The Pont Nou and the stops take their position and angle in the page, from the road and the track, and nothing of that is written into `hitos.bin`. Heights and details: estimated from the photographs by proportion. `oculta` polygons are loose boxes drawn by hand.
+6. **No photograph is reproduced**, whole or in part: not in the file, not in the repository, not in the `.blend`. The photographs are listed as «consulted», with author and licence; that is courtesy, not a derived work. Licence of the file: ours (CC BY 4.0), like the buildings.
+7. **Weight:** all the city's files at or under 600,000 raw bytes. After Task 1 they weigh 522,060. `hitos.bin` at most 60,000. Script ceiling stays at 260 KB.
+8. **Triangles:** at most 40,000 drawn for the eight, at most 9,000 in one. A box that is not repeated costs about 90 bytes; what repeats is a placement.
+9. **Ground.** z = 0 is: for `suelo`, the mean ground at the corners of what the model occupies, with a skirt down to the lowest one minus 2 m, as the Catastro volumes do (the lowest ground would bury the uphill doors 4–5 m); for `tablero`, `TAB.y`; for `cauce` (Pont Vell), the higher of its two ends; for `via`, the ground at the stop.
+10. **Pieces are hidden one by one**, by their centre, not by group: the town hall's annex and rear block have no photograph and stay as Catastro volumes. The castle replaces group 5628 only; its neighbours 5630–5632 stay.
+11. **Service light.** The format carries no service. When the page mounts, a landmark takes it from the pieces it hides, and is tinted orange like them.
+12. **The castle's click.** The special case for its courtyard goes: the courtyard floor is now a face.
+13. **Without the file** the city keeps its Catastro volumes, the aqueduct and a plain deck for the Pont Nou, so the road does not hang over the river. No stops, no Pont Vell.
+14. The `.blend` is saved in `editorial/ciudad-gemela/hitos/` (not published). The script is the source of truth.
 
 ## Global Constraints
 
@@ -87,10 +93,9 @@ export interface Hito {
   y: number /* m from ORIGEN, north up */
   giro: number /* rad */
   alto: number /* m, for the label */
-  servicio: ServicioId | null
   metro: boolean
   mudo: boolean
-  apoyo: 'suelo' | 'tablero' | 'cauce'
+  apoyo: 'suelo' | 'tablero' | 'cauce' | 'via'
   oculta: [number, number][][]
   puestas: Puesta[]
 }
@@ -104,18 +109,19 @@ export function descodificaHitos(b: ArrayBuffer): Hitos
 export function triangulos(h: Hitos, i?: number): number
 ```
 
-Layout: the city header (`FIRMA`, version 1, type 5), a JSON head with its length, then pieces and placements as zigzag varints. Faces are convex polygons, fanned on reading.
+Layout: the city header (`FIRMA`, version 1, type 5, written as a literal so that a new type in `TIPOS` cannot renumber it), a JSON head with its length, then pieces and placements as zigzag varints. Faces are convex polygons, fanned on reading.
 
-- [ ] Tests: round trip; HTML and a cut file are refused; an index out of range is refused; `triangulos` of a cube is 12 and of two placements 24; a colour out of the palette is refused.
+- [ ] Tests: round trip; HTML and a cut file are refused; an index out of range is refused on writing **and on reading**; `triangulos` of a cube is 12 and of two placements 24; a colour out of the palette is refused.
 - [ ] RED, implement, GREEN, commit.
 
 ### Task 3: the models
 
 **Files:** Create `scripts/blender/hitos.py` (builds, renders, writes the mesh JSON), `scripts/build-ciudad-hitos.ts` (`npm run build:ciudad-hitos`), `scripts/lib/ciudad-hitos.ts` (manifest entry, shared with `build-ciudad.ts` so that rebuilding the city keeps the landmarks). Create `public/data/ciudad/hitos.bin`; modify `ciudad.json`, `package.json`. Test `tests/ciudad-publicada.test.ts`.
 
-Axes in Blender: local metres, x along the front to the right seen from outside, y inwards, z up, 0 at the lowest ground. Each landmark is a collection of objects; objects that share a mesh become placements. Hidden faces (undersides on the ground, faces inside another volume) are not modelled.
+Axes in Blender: local metres, x along the front to the right seen from outside, y inwards, z up, 0 as decision 9 says. Each landmark is a collection of objects; objects that share a mesh become placements. Hidden faces (undersides on the ground, faces inside another volume) are not modelled.
 
-- [ ] Tests on the served file: the nine names, exactly; ceiling of bytes and triangles; every landmark inside its plan (the footprint of the model does not leave the outline it replaces by more than 2.5 m, bridges and stops aside); the church's towers are east of its dome; every `oculta` hides at least one Catastro volume, and no volume of `uso` residential.
+- [ ] Tests on the served file: the eight names, exactly; ceiling of bytes and triangles; the four on the ground do not leave what they replace by more than 2.5 m (the station's canopy aside); the Pont Vell measures 60–75 m; in the scene's axes, the church's towers are east of its dome, and the town hall's tower is north of its front's midpoint and its front faces west; every `oculta` hides at least one Catastro piece, and none of `uso` residential; the town hall's annex stays.
+- [ ] In the same commit, everything that reads the manifest: `src/lib/catalogo-datos.js`, `src/pages/Datos.jsx`, `Fuentes.jsx`, `tests/ciudad-publicada.test.ts`, `tests/catalogo-datos.test.js`, and the total weight in `build-ciudad.ts`. `build:ciudad-hitos` does not touch `generatedAt`: the page reads it as the date of every file.
 - [ ] Model one by one. After each, render it from the photograph's point of view and compare the two side by side; note in the ledger what does not match.
 - [ ] Pack, write the manifest entry (source, attribution, licence, date), GREEN, commit.
 
@@ -123,17 +129,18 @@ Axes in Blender: local metres, x along the front to the right seen from outside,
 
 **Files:** Modify `src/ciudad/escena/hitos.js`, `edificios.js` (drop `HITOS_P`; take the outlines to hide), `indice.js`, `mundo.js`, `src/components/ciudad/Escena.jsx`. Test `tests/ciudad-hitos.test.ts`, `tests/e2e/ciudad.spec.ts`.
 
-- [ ] Tests: `ocultos(edificios, hitos)` returns the groups to hide, by centroid, and none when `hitos` is null; base height is the lowest ground under the plan for `suelo`; e2e: the page with `hitos.bin` answered 404 still reaches `lista` with **more** buildings drawn than with it, and with the file the scene reports nine landmarks.
+- [ ] Tests: `oculto(x, y, hitos)` by centre, with a group of two pieces where only one goes, and false when `hitos` is null; e2e: with `hitos.bin` answered 200 with the SPA's HTML (what production does) and with 404, the page still reaches `lista` with **more** buildings drawn than with it; with the file the scene reports eight landmarks; a click on the castle's courtyard opens its card.
 - [ ] One mesh and one shared material family per landmark (they need their own `luce`), geometry merged. The stone pattern follows the wall's own direction (from its normal) and is drawn only on `piedra`; `teja` gets rows down the slope; `lisa` nothing.
-- [ ] A plinth of 3 m below ground for `suelo`, so no slope shows a gap.
+- [ ] The skirt of decision 9.
 - [ ] Metro, bridges: same anchors as today for the train and the river road (`via9`, `TAB`).
 - [ ] Commit.
 
 ### Task 5: words, credits, checks
 
-**Files:** Modify `src/i18n.jsx`, `src/components/ciudad/Fuentes.jsx`, `src/lib/catalogo-datos.js`, `src/pages/AvisoLegal.jsx`, `docs/DATA_SOURCES.md`, spec §9 and §15. Test `tests/components/ciudad-pagina.test.jsx`, `tests/catalogo-datos.test.js`.
+**Files:** Modify `src/i18n.jsx`, `src/components/ciudad/{Fuentes,Tarjeta}.jsx`, `src/pages/AvisoLegal.jsx`, `docs/DATA_SOURCES.md`, spec §7, §9 and §15. Test `tests/components/ciudad-pagina.test.jsx`.
 
-- [ ] Sources list: «Monumentos y edificios singulares», how they were made, IGN orthophoto attribution, photographers with licence, licence of the file. Same in Valencian.
-- [ ] `ciudad.limites.ilustracion`: shapes are ours, heights estimated from photographs, drawn the same in every year.
-- [ ] Look at the city in light, dusk, night, flood, with each of the two services, at 375 px, and each landmark close up; compare triangles and time to first picture before and after.
+- [ ] Sources list: «Monumentos y edificios singulares», made by us; Catastro and PNOA attribution (derived work, 2024); «fotografías consultadas» with author and licence. Same in Valencian.
+- [ ] `ciudad.limites.ilustracion`: plan from Catastro and orthophoto; heights and details estimated from photographs taken between two years (from the manifest); can be off by several metres; drawn the same in every year; the houses around them are still Catastro volumes.
+- [ ] Card of the eight: made by hand from photographs, heights and details estimated, not for measuring. The aqueduct keeps its card.
+- [ ] Look at the city in light, dusk, night, flood, with «Gobierno» lit, at 375 px, and each landmark close up; compare triangles and time to first picture before and after.
 - [ ] Weight tests, full suite, e2e with the AI switch off and on, lint, format, types. Commit.
