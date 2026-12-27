@@ -69,6 +69,23 @@ describe('formato de la ciudad', () => {
       expect(() => descodifica(t as 'edificios', bytes(t).slice(0, -2))).toThrow(/cortado/)
   })
 
+  it('el relieve guarda diferencias: aguanta un salto de lado a lado y ocupa menos de dos bytes', () => {
+    const n = REJILLA.columnas * REJILLA.filas
+    const h = Float32Array.from({ length: n }, (_, i) => (i % 900) / 10)
+    h[5] = 600
+    h[6] = 0
+    h[REJILLA.columnas] = 6553.5
+    const b = codifica('relieve', h)
+    expect(descodifica('relieve', b.buffer as ArrayBuffer)).toEqual(h)
+    expect(b.length).toBeLessThan(1.2 * n)
+  })
+
+  it('un relieve de la versión anterior se rechaza, no se lee mal', () => {
+    const b = new Uint8Array(bytes('relieve').slice(0))
+    b[4] = 1
+    expect(() => descodifica('relieve', b.buffer)).toThrow(/versión 1 desconocida/)
+  })
+
   it('una coordenada fuera de alcance falla, no da la vuelta', () => {
     const lejos = [{ clase: 0, contorno: punto(0, 0, 8200, 0, 0, 5) }]
     expect(() => codifica('suelo', lejos)).toThrow(/alcance/)

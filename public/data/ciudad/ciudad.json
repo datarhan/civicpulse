@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T15:06:49.878Z",
+  "generatedAt": "2026-12-27T17:58:26.576Z",
   "ficheros": {
     "edificios": {
       "bytes": 258914,
@@ -32,8 +32,8 @@
       "consultado": "2026-12-26"
     },
     "relieve": {
-      "bytes": 157512,
-      "sha256": "5e2d98712ed10aef24ccb8b779a6ca4a0578ade1ffb0501e9542724fd6d38391",
+      "bytes": 83112,
+      "sha256": "e694aced0a3e67cada38a7f3fb660b1b478f032af62fdb0977be6c29b8a9bc06",
       "registros": 78750,
       "fuente": "Modelo Digital del Terreno, malla de 5 m (servicio WCS del IGN)",
       "url": "https://servicios.idee.es/wcs-inspire/mdt",

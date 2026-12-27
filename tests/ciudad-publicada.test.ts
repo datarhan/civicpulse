@@ -39,6 +39,7 @@ describe('los ficheros de la ciudad', () => {
   it('caben en el presupuesto, todos juntos', () => {
     const total = readdirSync(DIR).reduce((s, f) => s + statSync(`${DIR}/${f}`).size, 0)
     expect(total).toBeLessThanOrEqual(600_000)
+    expect(lee('relieve.bin').length).toBeLessThan(100_000)
   })
 
   it('hay edificios de después de 2014, y casi todos tienen año', () => {
