@@ -40,9 +40,10 @@ const RESIDUOS = /residu|basura|brossa|\brsu\b/i
 
 /**
  * Los departamentos que encabezan los títulos, y por qué área delegada se lleva
- * cada uno. Todo en minúsculas y sin tildes. `nuestra` marca las filas en que la
- * delegación no usa el nombre del departamento y la equivalencia es una lectura
- * nuestra: sirven para no quitar un punto, nunca para añadirlo.
+ * cada uno. Todo en minúsculas y sin tildes. En seis filas la delegación no usa el
+ * nombre del departamento y la equivalencia es una lectura nuestra: servicios
+ * sociales, finanzas, contratación, policía local, medio ambiente y secretaría.
+ * La tabla sólo quita puntos de una ficha; nunca lleva uno a otra.
  */
 export const DEPARTAMENTOS = [
   { id: 'fomento', titulo: /foment(?:o)? economic(?:o)?/, areas: /fomento economico/ },
@@ -52,12 +53,15 @@ export const DEPARTAMENTOS = [
     areas: /participacion|transparencia/,
   },
   { id: 'integridad', titulo: /integri[dt]a[dt]/, areas: /integridad/ },
-  { id: 'servicios-sociales', titulo: /servici(?:o)?s social(?:e)?s/, areas: /accion social/ },
+  {
+    id: 'servicios-sociales',
+    titulo: /(?:servici(?:o)?s|serveis) social(?:e)?s|inclusio(?:n)? social/,
+    areas: /accion social/,
+  },
   {
     id: 'finanzas',
-    titulo: /intervencio(?:n)?|t(?:e|re)soreria|gestio(?:n)? tributaria/,
+    titulo: /intervencio(?:n)?|t(?:e|re)soreria|gestio(?:n)? tributaria|hacienda|hisenda/,
     areas: /finanzas publicas/,
-    nuestra: true,
   },
   { id: 'contratacion', titulo: /contra(?:c)?tacio(?:n)?/, areas: /compra publica|contratacion/ },
   { id: 'recursos-humanos', titulo: /recursos human(?:o)?s|rrhh/, areas: /recursos humanos/ },
@@ -66,7 +70,7 @@ export const DEPARTAMENTOS = [
   { id: 'seguridad', titulo: /policia local/, areas: /seguridad/ },
   { id: 'bienestar-animal', titulo: /b(?:i)?enestar animal/, areas: /bienestar animal/ },
   { id: 'educacion', titulo: /educacio(?:n)?/, areas: /educacion/ },
-  { id: 'cultura', titulo: /cultura/, areas: /cultura/ },
+  { id: 'cultura', titulo: /\bcultura/, areas: /\bcultura/ },
   { id: 'innovacion', titulo: /innovacio(?:n)?/, areas: /innovacion/ },
   { id: 'juventud', titulo: /joventut|juventud/, areas: /juventud/ },
   { id: 'urbanismo', titulo: /urbanism(?:e|o)/, areas: /urbanismo/ },
@@ -75,17 +79,15 @@ export const DEPARTAMENTOS = [
     id: 'medio-ambiente',
     titulo: /medi(?:o)? ambient(?:e)?/,
     areas: /emergencia climatica|medio ambiente/,
-    nuestra: true,
   },
   {
     id: 'secretaria',
     titulo: /secretaria/,
     areas: /administracion|secretaria/,
-    nuestra: true,
   },
   {
     id: 'servicios-juridicos',
-    titulo: /serv(?:ei|icio|icis|icios) juridic(?:o)?(?:s)?/,
+    titulo: /serv(?:ei|eis|ici|icio|icis|icios) juridic(?:o)?(?:s)?/,
     areas: /servicios juridicos/,
   },
 ]
@@ -95,30 +97,46 @@ const llano = (s) =>
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLowerCase()
+    .replace(/rr\.\s?hh\.?/g, 'rrhh')
+
+// Una comisión de infancia que encabeza Servicios Sociales es también de quien
+// lleva Infancia y Adolescencia: el título nombra su área entera.
+const INFANCIA = /infancia [iy] adolescencia/
 
 // «Assumptes d'urgència. 8.1.», «ASUNTO DE URGENCIA», «Urgencia 8.1.»
 const PREAMBULO =
-  /^\s*(?:(?:assumptes?|asuntos?|despatx|despacho)\s+d(?:e\s+|['’]\s*))?urgencia[\s.\d]*/
+  /^\s*(?:(?:assumptes?|asuntos?|despatx|despacho)\s+)?(?:d(?:e\s+|['’]\s*))?(?:urgencia|urgentes|urgents)[\s.:\d]*/
+
+/** Los departamentos de un trozo de cabecera, o ninguno si dice algo más. */
+function soloDepartamentos(trozo) {
+  let resto = trozo
+  const ids = []
+  for (const d of DEPARTAMENTOS) {
+    const sin = resto.replace(new RegExp(d.titulo, 'g'), ' ')
+    if (sin !== resto) ids.push(d.id)
+    resto = sin
+  }
+  return /^(?:[\s()]|\b[yie]\b)*$/.test(resto) ? ids : []
+}
 
 /**
  * Los departamentos que nombra la CABECERA de un título. Sólo cuenta si la
  * cabecera es eso y nada más: «CONTRATACIÓN, …» sí, «Contratación del servicio
- * de deportes, …» no.
+ * de deportes, …» no. Una lista —«Educació, Cultura i Joventut, …»— se lee
+ * entera, hasta el primer trozo que ya no es un departamento.
  *
  * @returns {string[]} ids de `DEPARTAMENTOS`; vacío si no nombra ninguno
  */
 export function departamentosDelTitulo(title) {
-  const cabecera = llano(title)
+  const ids = new Set()
+  for (const trozo of llano(title)
     .replace(PREAMBULO, '')
-    .split(/[,.:–\d]|\bexp/)[0]
-  let resto = cabecera
-  const ids = []
-  for (const d of DEPARTAMENTOS) {
-    const sin = resto.replace(d.titulo, ' ')
-    if (sin !== resto) ids.push(d.id)
-    resto = sin
+    .split(/[,.:–/\d]|\s-\s|\bexp/)) {
+    const suyos = soloDepartamentos(trozo)
+    if (suyos.length === 0) break
+    for (const id of suyos) ids.add(id)
   }
-  return /^(?:[\s()]|\b[yi]\b)*$/.test(resto) ? ids : []
+  return [...ids]
 }
 
 /** ¿Nombra el título un departamento que estas áreas no llevan? */
@@ -131,6 +149,7 @@ function esDeOtroDepartamento(it, areas) {
       (d) => /^(secretaria|servicios-juridicos)$/.test(d.id) && d.titulo.test(llano(it.title)),
     ).map((d) => d.id)
   if (ids.length === 0) return false
+  if (INFANCIA.test(llano(it.title)) && areas.some((a) => INFANCIA.test(llano(a)))) return false
   return !DEPARTAMENTOS.some((d) => ids.includes(d.id) && areas.some((a) => d.areas.test(llano(a))))
 }
 

@@ -110,6 +110,12 @@ describe('departamentosDelTitulo', () => {
       ["Assumptes d'urgència. INTERVENCIÓ, Expedient 295/2025/GEN", ['finanzas']],
       ['SECRETARÍA (RECURSOS HUMANOS), Aprobación', ['recursos-humanos', 'secretaria']],
       ['SECRETARIA Y SERVEI JURÍDIC, Dació compta', ['secretaria', 'servicios-juridicos']],
+      ['Educació, Cultura i Joventut, Conveni', ['cultura', 'educacion', 'juventud']],
+      ['GESTIÓ TRIBUTÀRIA I INTERVENCIÓ, Ordenança', ['finanzas']],
+      ['CULTURA E IGUALDAD, Convenio', ['cultura', 'igualdad']],
+      ['URBANISMO - Plan parcial', ['urbanismo']],
+      ['ASUNTOS URGENTES. RR.HH., Plantilla', ['recursos-humanos']],
+      ['Urgència: SERVEIS SOCIALS, Ordenança', ['servicios-sociales']],
     ])
       expect(departamentosDelTitulo(t).sort(), t).toEqual(d)
   })
@@ -138,6 +144,16 @@ describe('puntosDeCargo · el departamento que nombra el título', () => {
       'Expedient: 1/2026/GEN, Programa de fondos',
     ])
     expect(titulos(agendas, ['Fomento económico'])).toHaveLength(2)
+  })
+
+  it('una comisión de infancia de Servicios Sociales sigue en la de Infancia y Adolescencia', () => {
+    const inf = pleno(
+      '2025-10-06',
+      punto("SERVICIS SOCIALS, Comissió Tècnica d'Infància i Adolescència", 'servicios-sociales'),
+      punto('SERVICIS SOCIALS, Prestacions', 'servicios-sociales', 2),
+    )
+    expect(titulos(inf, ['Infancia y Adolescencia y Memoria Histórica'])).toHaveLength(1)
+    expect(titulos(inf, ['Acción social y políticas inclusivas'])).toHaveLength(2)
   })
 
   it('Secretaría no llega a «Servicios públicos municipales», tampoco sin cabecera', () => {
@@ -200,14 +216,22 @@ describe('sobre los datos publicados', () => {
   })
 
   it('ninguna ficha lista el departamento de otra: los casos medidos', () => {
-    const de = (slug) => listas.find(([s]) => s === slug)[1].map((p) => p.title)
-    expect(de('jose-luis-ramos-march').join('\n')).not.toMatch(/^(foment|participaci|transpar)/im)
-    expect(de('jose-luis-ramos-march').join('\n')).toMatch(/^medi ambient/im)
-    expect(de('rafael-gomez-sanchez').join('\n')).not.toMatch(/secretar|jur[ií]dic/i)
-    expect(de('eva-lara-catala').join('\n')).not.toMatch(/^servicis socials/im)
+    // Por área y no por nombre: quien la lleve puede cambiar.
+    const de = (area) =>
+      cargos
+        .filter((o) => o.portfolios.some((a) => area.test(a)))
+        .flatMap((o) => puntosDeCargo(agendas, o.portfolios).map((p) => p.title))
+    expect(de(/fondos europeos/i).join('\n')).not.toMatch(
+      /^(fomento? econ|participaci[oó]n? ciu|transpar[eè]ncia,)/im,
+    )
+    expect(de(/fondos europeos/i).join('\n')).toMatch(/^medi ambient/im)
+    expect(de(/^servicios públicos/i).join('\n')).not.toMatch(
+      /^(secretar[ií]a|servicis jur[ií]dics),/im,
+    )
+    expect(de(/^educación/i).join('\n')).not.toMatch(/^servicis socials.*habitatges/im)
     // Y siguen en la de quien sí lo lleva.
-    expect(de('jose-angel-hernandez-carrizosa').join('\n')).toMatch(/^foment/im)
-    expect(de('maria-esther-gomez-laredo').join('\n')).toMatch(/^participaci/im)
-    expect(de('david-barbancho-martinez').join('\n')).toMatch(/^servicis socials/im)
+    expect(de(/^fomento econ/i).join('\n')).toMatch(/^fomento? econ/im)
+    expect(de(/^participación/i).join('\n')).toMatch(/^participaci/im)
+    expect(de(/^acción social/i).join('\n')).toMatch(/^servicis socials/im)
   })
 })
