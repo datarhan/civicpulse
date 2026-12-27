@@ -453,7 +453,7 @@ ended at the lowest sharpness:
 | ---------------------------------- | ----- |
 | Mean frames per second (30 needed) | 28.6  |
 | Last 30 seconds                    | 29.6  |
-| Whole municipality                 | 21    |
+| Whole municipality                 | 21.6  |
 
 - With the town stopped, the phone gave 60 before the run and only 30 after it. That is
   heat protection or low-power mode; which one is not known. It was the fifth
@@ -490,8 +490,8 @@ before and after:
 | ---------------------------------- | ------ |
 | Mean frames per second (30 needed) | 34.8   |
 | Last 30 seconds                    | 36.8   |
-| Whole municipality                 | 32     |
-| Slowest ten seconds                | 31.4   |
+| Whole municipality                 | 31.6   |
+| Slowest ten seconds                | 30.5   |
 | Slowest single frame               | 116 ms |
 | Seconds until it is ready          | 2.9    |
 
@@ -499,8 +499,15 @@ before and after:
 town in three.js, and carries these over: the noise image, far trees in one order per
 species, buildings and streets in pieces, and the sharpness that lowers itself.
 
-- The sharpness ended at 1, its lowest, where edges look rougher. The margin is thin: any
-  new effect has to be measured again.
+- The sharpness ended at 1, its lowest, where edges look rougher. When it got there was
+  not recorded. The margin is thin: any new effect has to be measured again.
+- The meter passes from 29.4 frames per second, to allow for rounding.
+- Nobody noted how warm the phone felt. It still reached 60 right after the run.
+- A review found that splitting the buildings had stopped the year slider from hiding
+  those not built yet. Fixed after this run, with a test; it now draws the same or fewer
+  triangles, and was not measured again.
+- For step 3: the sharpness must not drop because of one hitch on a phone limited to 30,
+  and must be able to recover. Today it does the first and not the second.
 - Not measured: another phone, an Android above all; pinching; loading over mobile data;
   memory; a summer's day.
   The approved look is not in question on a computer.
