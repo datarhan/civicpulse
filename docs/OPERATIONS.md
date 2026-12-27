@@ -963,6 +963,9 @@ reports «not exercised» rather than a silence it did not measure.
 
 ### The health digest: red, clean, or «sin comprobar»
 
+Besides the guards, the digest warns when `yt-dlp` is over 28 days old or does
+not answer. It does not know whether a newer release exists.
+
 `monitor:health` runs every guard in its list and reads each one four ways
 (`clasificarGuarda` in `src/scraper/health-monitor.ts`): **red**, exit ≠ 0 — a 🔴
 integrity alert, even when the output also says SALTADO; **clean**, exit 0;
