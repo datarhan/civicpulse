@@ -89,9 +89,20 @@ jobs:
       - name: Typecheck (tsc --noEmit)
         run: npm run typecheck
 
+  # En dos mitades, cada una en su runner. El 27-12-2026 la suite cayó por tiempo
+  # sin una prueba roja (ejecución 52103288745, #652), la segunda vez en 39
+  # ejecuciones, y una de cada tres pasaba de 480 s de los 600 que tiene. Un
+  # trabajador más en el mismo runner no lo arregla, porque manda la CPU que hay
+  # (`vitest.config.ts`); otro runner trae la suya. vitest reparte los ficheros, y
+  # `tests/workflows-unidad-en-pr.test.js` comprueba que no falta ninguna mitad.
+  # Con `fail-fast` apagado, el fallo de una no esconde el de la otra.
   unidad:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        parte: [1, 2]
     steps:
       - uses: actions/checkout@v5
 
@@ -149,15 +160,15 @@ jobs:
       # `tests/workflows-unidad-en-pr.test.js` fija el paso, su directorio y su
       # orden dentro del trabajo.
       #
-      # Los diez minutos son una alarma y no un margen que subir. Un runner lento
-      # tarda casi 1,8 veces lo que uno rápido (se ve en el paso `npm ci`, de 24 a
-      # 42 s), así que este paso cae por tiempo, sin una prueba roja, antes en unas
-      # pasadas que en otras. Si pasa, la suite ha crecido: lo que dio margen la
-      # última vez está en `tests/entorno-por-extension.test.ts` y en
-      # `tests/setup/tsx-directo.ts`.
+      # Los diez minutos, que ahora son por mitad, son una alarma y no un margen
+      # que subir. Un runner lento tarda casi 1,8 veces lo que uno rápido (se ve en
+      # el paso `npm ci`, de 24 a 42 s), así que este paso cae por tiempo, sin una
+      # prueba roja, antes en unas pasadas que en otras. Si pasa, la suite ha
+      # crecido: lo que dio margen antes del reparto está en
+      # `tests/entorno-por-extension.test.ts` y en `tests/setup/tsx-directo.ts`.
       - name: Unit tests (npm test)
         timeout-minutes: 10
-        run: npm test
+        run: npm test -- --shard=${{ matrix.parte }}/${{ strategy.job-total }}
 
   playwright:
     runs-on: ubuntu-24.04
