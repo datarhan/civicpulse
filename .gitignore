@@ -13,6 +13,7 @@ dist/
 !.claude/skills/
 !.claude/hooks/
 !.claude/settings.json
+!.claude/rules/
 playwright-report/
 test-results/
 .llm-cache/
