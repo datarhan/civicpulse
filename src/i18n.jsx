@@ -1988,6 +1988,8 @@ export const CATALOGUE = {
     'ledger.corpus.factcheck': 'verificaciones de prensa',
     'ledger.corpus.boe': 'BOE',
     'ledger.corpus.plenos-agendas': 'órdenes del día de los plenos',
+    // El motivo lo escribe quien firma y no se traduce (MotivoDeRegistroPosterior.jsx).
+    'ledger.registroPosterior': 'Por qué se cita un registro posterior a la frase:',
     'ledger.veredicto': 'Veredicto: {verificador}',
     'verificador.llm': 'verificador LLM',
     'verificador.nli': 'verificador NLI',
@@ -5851,6 +5853,7 @@ export const CATALOGUE = {
     'ledger.corpus.factcheck': 'verificacions de premsa',
     'ledger.corpus.boe': 'BOE',
     'ledger.corpus.plenos-agendas': 'ordres del dia dels plens',
+    'ledger.registroPosterior': 'Per què se cita un registre posterior a la frase:',
     'ledger.veredicto': 'Veredicte: {verificador}',
     'verificador.llm': 'verificador LLM',
     'verificador.nli': 'verificador NLI',

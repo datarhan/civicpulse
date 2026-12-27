@@ -96,6 +96,12 @@ export interface VerificacionPublicada extends ClaimVerification {
    */
   raisedBy?: string
   /**
+   * Sólo en una subida firmada que cita un registro posterior a lo dicho: por
+   * qué lo sostiene igualmente, el `registroPosterior` de su entrada. La
+   * tarjeta lo imprime junto al registro; /metodologia promete que se publica.
+   */
+  registroPosterior?: string
+  /**
    * La retirada que firmó una persona, estampada desde la entrada como el
    * canal: la puerta la lee aquí (`motivoDeRetirada`, declaracion-retirada.ts).
    */
@@ -383,9 +389,9 @@ function reclassifiedClaim(claim: PlenoClaim, type: ClaimType): PlenoClaim {
 
 /**
  * La verificación que publica una entrada: la suya, con lo que estampa la
- * ENTRADA —el canal, la retirada y, en una bajada del curador, quién la decidió
- * y quién firmó la última enmienda del motivo—, todo lo que `validateOverlay`
- * comprueba. Sin retirada ni bajada del curador, las claves salen en el orden de
+ * ENTRADA —el canal, la retirada; en una bajada del curador, quién la decidió y
+ * quién firmó la última enmienda del motivo; en una subida, quién la firmó y por
+ * qué vale un registro posterior—, todo lo que `validateOverlay` comprueba. Sin retirada ni bajada del curador, las claves salen en el orden de
  * siempre y el monolito no cambia de bytes. Quién decidió viaja como CLASE
  * (`claseDeFirma`): la firma cruda se queda en la entrada.
  */
@@ -395,6 +401,7 @@ function publicadaDesde(e: OverlayEntry): VerificacionPublicada {
     downgradedBy: _decidio,
     reasonSignedBy: _firmo,
     raisedBy: _subio,
+    registroPosterior: _motivo,
     ...propia
   } = e.verification as VerificacionPublicada
   const v: VerificacionPublicada = {
@@ -406,7 +413,11 @@ function publicadaDesde(e: OverlayEntry): VerificacionPublicada {
   // con el nombre de una persona, y quien la lee —la tarjeta, check:veredictos—
   // vuelve a mirar que lo sea.
   if (e.source === 'curator-upgrade') {
-    return typeof e.editor === 'string' ? { ...v, raisedBy: e.editor } : v
+    return {
+      ...v,
+      ...(typeof e.editor === 'string' ? { raisedBy: e.editor } : {}),
+      ...(e.registroPosterior ? { registroPosterior: e.registroPosterior } : {}),
+    }
   }
   const ultima = e.reasonAmendments?.[e.reasonAmendments.length - 1]
   // La explicación de una retractación del motor que reescribió una persona:
