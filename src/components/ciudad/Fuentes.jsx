@@ -1,6 +1,6 @@
 import { useT } from '../../i18n'
 import { fmtDateLong, rellena } from '../../lib/formatters'
-import { LICENCIAS } from '../../lib/catalogo-datos'
+import { LICENCIAS } from '../../lib/licencias'
 
 const Osm = () => (
   <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">

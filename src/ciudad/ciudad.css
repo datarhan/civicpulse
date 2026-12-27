@@ -107,7 +107,7 @@
   top: 0;
   visibility: hidden;
   padding: 3px 9px;
-  border-radius: 6px;
+  border-radius: var(--r-input);
   background: var(--ciudad-cristal);
   color: var(--ciudad-tinta);
   font-size: var(--fs-meta);
@@ -139,7 +139,7 @@
   min-height: 44px;
   padding: 0 18px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--r-input);
   background: var(--ciudad-oro);
   color: var(--ciudad-oro-tinta);
   font-weight: 600;
@@ -194,7 +194,7 @@
 .cp-ciudad__cristal {
   background: var(--ciudad-cristal);
   border: 1px solid var(--ciudad-filo);
-  border-radius: 10px;
+  border-radius: var(--r-card);
   color: var(--ciudad-tinta);
 }
 .cp-ciudad__icono {
@@ -339,7 +339,7 @@
   align-items: center;
   text-align: left;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--r-input);
   background: none;
   padding: 6px;
 }
@@ -355,7 +355,7 @@
   align-self: start;
   width: 32px;
   height: 32px;
-  border-radius: 8px;
+  border-radius: var(--r-input);
   display: grid;
   place-items: center;
   background: color-mix(in srgb, var(--tono, #8b95a5) 24%, #1b212b);
@@ -379,13 +379,13 @@
 }
 .cp-ciudad__pista {
   height: 5px;
-  border-radius: 3px;
+  border-radius: var(--r-pill);
   background: #ffffff1f;
 }
 .cp-ciudad__pista > span {
   display: block;
   height: 100%;
-  border-radius: 3px;
+  border-radius: var(--r-pill);
   background: var(--tono, #8b95a5);
   transition: width 0.4s;
 }
@@ -451,7 +451,7 @@
 }
 .cp-ciudad__regla input::-webkit-slider-runnable-track {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--r-pill);
   background: linear-gradient(
     90deg,
     var(--ciudad-oro) var(--hecho, 0%),
@@ -460,12 +460,12 @@
 }
 .cp-ciudad__regla input::-moz-range-track {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--r-pill);
   background: #ffffff2e;
 }
 .cp-ciudad__regla input::-moz-range-progress {
   height: 8px;
-  border-radius: 4px;
+  border-radius: var(--r-pill);
   background: var(--ciudad-oro);
 }
 .cp-ciudad__regla input::-webkit-slider-thumb {
@@ -534,7 +534,7 @@
   display: grid;
   place-items: center;
   border: 1px solid var(--ciudad-filo);
-  border-radius: 9px;
+  border-radius: var(--r-input);
   background: var(--ciudad-cristal);
 }
 .cp-ciudad__mando:hover {
@@ -614,7 +614,7 @@
     inset: auto 0 0;
     width: auto;
     height: 72%;
-    border-radius: 14px 14px 0 0;
+    border-radius: var(--r-card) var(--r-card) 0 0;
   }
   .cp-ciudad__linea {
     left: 8px;

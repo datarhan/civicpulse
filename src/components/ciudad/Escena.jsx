@@ -2,7 +2,14 @@ import { useEffect, useRef, useState } from 'react'
 import { useT } from '../../i18n'
 import { rellena } from '../../lib/formatters'
 
-const FICHEROS = ['edificios', 'calles', 'suelo', 'relieve', 'inundacion']
+// Con la ruta entera: así un cambio en uno de ellos lleva a esta página.
+const FICHEROS = {
+  edificios: '/data/ciudad/edificios.bin',
+  calles: '/data/ciudad/calles.bin',
+  suelo: '/data/ciudad/suelo.bin',
+  relieve: '/data/ciudad/relieve.bin',
+  inundacion: '/data/ciudad/inundacion.bin',
+}
 /** Lo que ocupa el panel, a medias: la ciudad se centra en lo que queda libre. */
 const MARGEN = 176
 
@@ -171,15 +178,18 @@ const esMovil = (gl, caja) =>
 
 async function baja() {
   const { descodifica } = await import('../../ciudad/formato')
-  const pide = async (f) => {
-    const r = await fetch(`/data/ciudad/${f}`)
-    if (!r.ok) throw new Error(`${f}: ${r.status}`)
+  const pide = async (ruta) => {
+    const r = await fetch(ruta)
+    if (!r.ok) throw new Error(`${ruta}: ${r.status}`)
     return r
   }
   const [lugares, ...datos] = await Promise.all([
-    pide('lugares.json').then((r) => r.json()),
+    pide('/data/ciudad/lugares.json').then((r) => r.json()),
     // Si falta uno, el servidor contesta 200 con la página: `descodifica` lo rechaza.
-    ...FICHEROS.map(async (f) => descodifica(f, await (await pide(`${f}.bin`)).arrayBuffer())),
+    ...Object.entries(FICHEROS).map(async ([tipo, ruta]) => [
+      tipo,
+      descodifica(tipo, await (await pide(ruta)).arrayBuffer()),
+    ]),
   ])
-  return { lugares, ...Object.fromEntries(FICHEROS.map((f, i) => [f, datos[i]])) }
+  return { lugares, ...Object.fromEntries(datos) }
 }

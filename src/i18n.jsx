@@ -3092,7 +3092,7 @@ export const CATALOGUE = {
     'metodologia.frase.frontera':
       'La puntuación de la frontera sale de un modelo con decisiones nuestras dentro, así que publicamos el método entero y no nombramos a ningún otro municipio.',
     'metodologia.frase.ciudad':
-      'El pueblo en 3D sale de datos públicos; tejados, árboles, tráfico y gente son dibujo.',
+      'El pueblo dibujado sale de datos públicos; los tejados, los árboles, el tráfico y la gente son ilustración.',
     'metodologia.frase.coste-esperado':
       'Compara los servicios en gestión directa con lo esperable para la población del municipio; es un modelo, no una fuente citable, y sigue las mismas reglas que la frontera.',
     'metodologia.frase.laboratorio-prensa':
@@ -6984,7 +6984,7 @@ export const CATALOGUE = {
     'metodologia.frase.frontera':
       "La puntuació de la frontera ix d'un model amb decisions nostres a dins, així que publiquem el mètode sencer i no nomenem cap altre municipi.",
     'metodologia.frase.ciudad':
-      'El poble en 3D ix de dades públiques; teulades, arbres, trànsit i gent són dibuix.',
+      'El poble dibuixat ix de dades públiques; les teulades, els arbres, el trànsit i la gent són il·lustració.',
     'metodologia.frase.coste-esperado':
       'Compara els serveis en gestió directa amb el que és esperable per a la població del municipi; és un model, no una font citable, i seguix les mateixes regles que la frontera.',
     'metodologia.frase.laboratorio-prensa':

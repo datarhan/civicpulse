@@ -37,7 +37,7 @@ export function mide({ m, api, anio }) {
   const caja = document.createElement('section')
   caja.className = 'cp-medidor'
   caja.style.cssText =
-    'position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;padding:16px;border-radius:12px;background:#161b24;color:#fff;font-size:16px;line-height:1.45'
+    'position:fixed;z-index:9999;left:12px;right:12px;bottom:12px;padding:16px;border-radius:var(--r-card);background:#161b24;color:#fff;font-size:var(--fs-body);line-height:1.45'
   document.body.append(caja)
   const di = (...lineas) =>
     caja.replaceChildren(
@@ -203,7 +203,7 @@ export function mide({ m, api, anio }) {
   const boton = document.createElement('button')
   boton.textContent = 'Empezar'
   boton.style.cssText =
-    'width:100%;min-height:52px;border:0;border-radius:9px;background:#f0b44c;color:#221700;font:600 18px inherit'
+    'width:100%;min-height:52px;border:0;border-radius:var(--r-input);background:#f0b44c;color:#221700;font-weight:600'
   boton.onclick = async () => {
     document.querySelector('.cp-ciudad__marco')?.scrollIntoView({ block: 'start' })
     await corre()
