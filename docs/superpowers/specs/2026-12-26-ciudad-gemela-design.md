@@ -217,8 +217,11 @@ the duty to keep certain services, not municipal law: the page never says
 ### 5.2 What the model sees and returns
 
 - Sees: its own amounts per service for the previous three years, `P(t)`, the
-  minimum and maximum per service, population, which services have obligatory
-  parts and, as neutral facts known when a budget is drawn up, the pandemic (for 2021) and the October 2024 flood (for 2025). The council knew them too.
+  minimum and maximum per service, population, which services have minimum
+  services under art. 26.1 of the LRBRL, last year's population and, as neutral facts known when a budget is drawn up, the pandemic (for 2021) and the October 2024 flood (for 2025). The council knew them too.
+- Is told what the money is (purchases, contracts and grants; staff and investment go apart)
+  and that the limits are ours, not the law's. Both were added after the first pilot, whose
+  sentences spoke of works this money does not pay for and of «lo que exige la ley».
 - **Never sees how the council split the money after 2014**, only each year's total
   and the first amount of a service that enters (transport, 2016). Nor does it see the town's name, calendar
   years («ejercicio 3»), parties, names, promises, complaints or news. The two facts
@@ -243,8 +246,8 @@ One run is one eleven-year trajectory.
 | Real name and years       | 8              | 88        |
 | Half steps / double steps | 8 + 8          | 176       |
 
-- **Gemma 4 12B, local**, and **Claude** through the existing `claude-code`
-  backend, exact model id recorded. Two governments, never averaged together.
+- **Gemma 4 12B, local**, and **Claude** through the `claude` program,
+  outside `callLLM` (`docs/LLM_BACKENDS.md`), exact model id recorded. Two governments, never averaged together.
 - The three wordings share a neutral instruction («reparte el dinero de forma que
   sirva a los vecinos»). Temperature above 0 and a recorded seed where the backend
   accepts them; `claude-code` may not. If its runs come out nearly identical, the
@@ -257,15 +260,21 @@ One run is one eleven-year trajectory.
   time is acceptable to the maintainer. If Gemma fails, Qwen3.5 9B gets the same
   pilot. If both fail, the page says a local model could not do it and publishes
   only Claude's runs.
-- **Pilot, 27 December 2026 (dated record).** Claude (`claude-sonnet-5-6`), two runs, wordings
-  a and b: 22 decisions of 22 valid at the first attempt, none without a proposal (the ceiling
-  was 10 %), 9 seconds each. The 528 decisions of all batches would take about an hour and
-  twenty minutes. A limit was reached three times, always the same service's floor. The replay
-  gave the same cents. Of 326 sentences, 10 are marked, all for «mejor» or «ahorro»; read one
-  by one, they are plain Spanish and follow the amounts. The two runs differ in 2.8 % of the
-  pot, against 9.0 % between two chance trajectories: they are not «casi iguales», but two runs
-  with different wordings cannot settle it. No direction is stated from two runs. Gemma has not
-  been run: a person downloads and launches it.
+- **Pilots, 27 December 2026 (dated record).** Claude (`claude-sonnet-5-6`), two runs each time,
+  wordings a and b. The first gave 22 valid decisions of 22, all at the first attempt. The review
+  of its 326 sentences found that the prompt let the model take our limits for the law's and
+  purchases for the whole budget, so the prompt was corrected (§5.2) and piloted again. The
+  thresholds of §5.4 did not change. The first pilot is kept in `editorial/`; it replays with the
+  code of commit 9c1d6e847.
+- **Second pilot, the one that counts.** 22 valid of 22, 20 of them at the first attempt (twice a
+  service came repeated); the ceiling without a valid proposal was 10 %. Ten seconds per
+  decision: the 528 of all batches would take about an hour and a half. Five limits recorded:
+  one service's floor four times and one upper step. The replay gives the same cents. Of 326
+  sentences, 58 are marked: 24 for a banned word, 3 about the law and 31 about the pandemic or
+  the flood. They are readable Spanish. The amounts hardly moved from one prompt to the other:
+  each service's difference with inertia keeps its size. The two runs differ in 3.9 % of the pot,
+  against 9.0 % between two chance trajectories. No direction is stated from two runs. Gemma has
+  not been run: a person downloads and launches it.
 - Recorded: model id, weights hash, quantisation, runtime version, prompt and data
   hashes, service order, seed, temperature, raw answers, rejections, roundings.
 - **Data vintage:** the runs are tied to the hash of the accounts they used. If the
@@ -277,18 +286,20 @@ One run is one eleven-year trajectory.
 
 - **Inertia:** the same engine with no moves: 2014's shares, rescaled when a
   service enters.
-- **Chance:** 1,000 trajectories. Each year every service draws a uniform amount
+- **Chance:** 10,000 trajectories. Each year every service draws a uniform amount
   between its minimum and maximum, then all shift by the same proportion of their
   base, within limits, until they add up to `P(t)`. This recipe is fixed here.
 - **Peers:** the median share of the CV 15,000–40,000 band, built in step 4 from
-  the same Ministry files. No municipality is named. An unmapped code drops that
-  council for that year and is counted; the page states how many remain.
+  the same Ministry files. No municipality is named. Seventeen codes
+  this town does not use are mapped by their official name, for peers only; any other
+  unmapped code drops that council for that year and is counted. Only the council's own
+  spending counts, not its dependent bodies', as for this town. The page states how many remain.
 
 **What counts as a direction.** One figure per service and run: its mean share
 of the pot over 2015–2025 minus the mean share under inertia. «Este modelo pone
 más en X» is stated only if at least 80 % of the 24 runs have that sign, each
 wording has a majority with it, and the median run falls outside the middle 95 %
-of chance. A service that chance alone pushes to the same side in 90 % of
+of chance. A service that chance alone pushes to the same side in 85 % of
 trajectories is shown but not tested: today security and parks, so small in 2014
 that they can hardly go down. All results are shown, pass or not. Otherwise the
 page says «sin dirección clara» in the same type size. If none passes, that is
@@ -320,9 +331,18 @@ every year:
 | Sociedad información | −0.75 to +1.10 | −1.1 to +3.2   |
 | Gobierno             | −7.98 to +6.96 | −15.4 to +16.6 |
 
-The test is demanding: to leave the band upwards a service needs about 40 % of the movement
-the limits allow, in the same direction, in all eleven years. «Sin dirección clara» will
-therefore often mean «less than that», not «nothing», and the page has to say so.
+The test is demanding, and more so downwards. To leave the band upwards the median run has to
+reach 27–42 % of the farthest a service can go, depending on the service; to leave it downwards,
+52–77 %. «Sin dirección clara» will therefore often mean «less than that», not «nothing», and
+the page has to give both figures. The band says how large a difference is against chance; it is
+not a significance level.
+
+**Also fixed on 27 December 2026, before the main batch:** each verdict is repeated on
+2015–2020 alone, against chance over those same years. The 2021 fact is told once and never
+withdrawn, and every budget starts from the previous one, so part of what a run does after 2021
+is carried over and not chosen again. Where the two periods disagree, the page shows both.
+`direcciones` refuses anything but 24 runs, eight per wording, of one model, one batch, one set
+of accounts and one prompt, compared with chance under the same limits.
 
 The difference with the council is shown in euros, never as a direction: many
 real amounts respond to things the accounts do not label, such as flood clean-up
@@ -333,11 +353,15 @@ in 2025 or services recoded from one programme to another.
 - Published reasons: only those of one run per model, the one closest to that
   model's median. A person reads and signs them before they ship.
 - The rest of the prose stays in `editorial/` with its hash in the snapshot. The
-  downloadable runs carry the numbers and the reason codes, without sentences.
-- The validator rejects a reason with a figure not supplied, a party, a banned
-  word (§8) or a cargo, using `cargos-nombrados.ts`, whose `null` counts as a
-  rejection. That module knows this term's cargos, not people: the signature is
-  the real gate.
+  downloadable runs carry the numbers and the reason codes, without sentences. Step 5 defines
+  that format as a list of allowed fields: never the raw answer, which holds every unsigned
+  sentence, nor the probe's text, which holds this computer's paths. The public replay runs
+  from amounts and codes; the full one, from raw answers, stays with us.
+- Code marks each sentence; it does not reject the budget for it. Not publishable: a figure
+  not supplied, a year, a banned word (§8), a party, a cargo (`cargos-nombrados.ts`, whose
+  `null` counts as a mark), the town, or any name in mid-sentence. To be checked by whoever
+  signs: a claim about the law (`ley`) or about the pandemic or the flood (`hecho`). **No mark
+  means nothing was seen, not that the sentence is right:** the signature is the real gate.
 - Reasons are shown as «lo que escribió el modelo», never as an explanation of
   what happened inside it.
 
@@ -564,7 +588,7 @@ Inherits `/laboratorio/frontera`'s three rules: no other municipality named,
 failures published as failures, never generates a finding. And:
 
 - **Nobody is named** and no party appears, in either city. The slider crosses
-  several terms of office and marks none of them.
+  several terms of office and marks none of them. §12 says what the period coincides with.
 - **Never «mejor», «peor», «ahorro» or «derroche»** about the difference. A test
   scans the page's strings and the signed reasons.
 - **No link from this page to `competencias.json` or to a councillor.** One service
@@ -642,10 +666,23 @@ list of reason codes, chunk size, the exact wording of the page (through
 - The AI knows less than a council: no contracts, no complaints, no emergencies
   beyond the two it is told about.
 - Models have read about the period they are «governing».
-- Claude's program also tells it today's date, the kind of computer and the account's e-mail.
-  It does not say the town or the exercise's year.
+- Claude's program adds its own instructions, today's date, the kind of computer, a temporary
+  folder and the account's e-mail. We know this because we ask the model to copy what it
+  receives: it is its account, not a capture. The town and the exercise's year do not appear in
+  it. Today's date, with a flood «last October», does narrow the place in the last exercise.
 - `P(t)` is what was spent, so the totals of 2020 and 2024 already contain the council's
   reaction to the pandemic and the flood. The model learns of each one exercise later.
+- What a year is told stays in the base of the next ones: see the 2015–2020 verdicts in §5.4.
+- The three wordings share «de forma que sirva a los vecinos». No batch varies it, and it may
+  favour services with direct contact over administration.
+- Educación is shown without minimum services because art. 26.1 does not list it. The law does
+  charge the council with keeping public school buildings (art. 25.2.n), and part of this money
+  pays for it: in our rules it has no floor.
+- **The period coincides with one government.** The present one took office on 13 June 2015
+  (minutes of the constitutive session), so the comparison covers its years (2015 only in part), measured from the
+  split its predecessor left in 2014. The page says so without naming anyone, and says that the
+  difference is between two ways of sharing out money, not a mark. Whether that is enough, a few
+  months before a vote, is for the maintainer to decide before step 5 ships.
 
 ## 13. What the reviews changed
 
