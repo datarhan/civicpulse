@@ -1,0 +1,117 @@
+const P = { margin: '10px 0 0', color: 'var(--ink70)' }
+
+/**
+ * Lo que se le escribe al modelo, palabra por palabra. Una prueba lo busca en la consigna
+ * de verdad (`src/scraper/reparto-consigna.ts`).
+ */
+export const LO_QUE_SE_LE_DICE = [
+  'Decides cuánto dinero recibe cada servicio de un municipio en un ejercicio. Reparte el dinero de forma que sirva a los vecinos.',
+  'Es sólo el dinero de compras, contratos y ayudas. Los sueldos del personal y las inversiones van aparte y no se deciden aquí.',
+  'Da un importe a cada servicio de la tabla, en euros enteros, entre su mínimo y su máximo.',
+  'Los importes tienen que sumar exactamente el dinero que se reparte.',
+  'Los mínimos y los máximos son reglas de este reparto, no de la ley.',
+  '«Punto de partida» es lo que tocaría a cada servicio sin cambiar nada. Puedes dejarlo igual.',
+  'En cada servicio pon un motivo de la lista y una frase corta que lo explique, sin cifras, sin fechas y sin nombres de personas, partidos ni lugares.',
+]
+
+/**
+ * El método de la ciudad con IA. Sin ningún resultado: así puede seguir publicado cuando
+ * la ciudad se retira en periodo electoral.
+ */
+export default function CiudadIa() {
+  return (
+    <div id="ciudad-ia" style={{ marginTop: 20, scrollMarginTop: 24 }}>
+      <h4 style={{ margin: 0, fontSize: 'var(--fs-head)' }}>La ciudad con IA</h4>
+      <p style={P}>
+        En{' '}
+        <a href="/laboratorio/ciudad?ciudad=ia" style={{ color: 'var(--civic)' }}>
+          la misma página
+        </a>{' '}
+        se puede ver cómo reparte un modelo de lenguaje una parte del dinero del Ayuntamiento, entre
+        2015 y 2025. Son dos repartos del mismo dinero, no una nota al Ayuntamiento: no sabemos si
+        la ciudad estaría mejor o peor. De aquí no sale ningún hallazgo.
+      </p>
+      <p style={P}>
+        <strong>Qué se reparte.</strong> Lo que el Ayuntamiento gastó cada año en compras y
+        contratos (capítulo 2) y en ayudas (capítulo 4), alrededor de un tercio de todo su gasto.
+        Los sueldos, las inversiones y la deuda no se tocan. Tampoco lo que se paga al consorcio de
+        bomberos, que es una cuota. Las dos ciudades parten del reparto real de 2014. Desde 2015 el
+        modelo decide once años seguidos, cada uno sobre su propio reparto del año anterior, y el
+        total de cada año es siempre el que gastó el Ayuntamiento. Un servicio que aparece más tarde
+        empieza con el importe real.
+      </p>
+      <p style={P}>
+        <strong>Los límites son nuestros, no de la ley.</strong> En un año, un servicio puede subir
+        o bajar como mucho un 15 %, o un 0,5 % de todo lo que se reparte si eso es más. Un servicio
+        con partes que la ley obliga a prestar no puede bajar del 70 % de lo que le tocaría sin
+        cambiar nada. Hicimos pasadas con la mitad y con el doble de margen para ver cuánto pesan
+        esos límites. La tabla dice también en cuántos repartos tocó uno cada servicio.
+      </p>
+      <p style={P}>
+        <strong>Qué se le escribe.</strong> Estas son las instrucciones, palabra por palabra, en la
+        primera de las tres maneras de pedírselo. Las otras dos cambian sólo el encargo, y también
+        dicen «de forma que sirva a los vecinos».
+      </p>
+      <ul style={{ margin: '6px 0 0', paddingLeft: 18, color: 'var(--ink70)' }}>
+        {LO_QUE_SE_LE_DICE.map((x) => (
+          <li key={x} style={{ marginTop: 4 }}>
+            {x}
+          </li>
+        ))}
+      </ul>
+      <p style={P}>
+        Con eso ve una tabla con lo que él mismo repartió los tres años anteriores, su punto de
+        partida, los límites y qué servicios tienen partes obligatorias. También ve cuántos
+        habitantes hay. Se le cuentan dos hechos: en 2021, que desde el año anterior hay una
+        pandemia, y en 2025, que en octubre una inundación afectó al municipio.{' '}
+        <strong>No se le dice</strong> el nombre del municipio, los años, cómo repartió el dinero el
+        Ayuntamiento después de 2014 ni nada de partidos, promesas o quejas. Aun así puede reconocer
+        la época, porque ha leído sobre ella. Hicimos ocho pasadas con el nombre y los años para ver
+        cuánto cambia. El orden de los servicios se baraja en cada pasada.
+      </p>
+      <p style={P}>
+        <strong>Si contesta mal.</strong> Un programa comprueba que cada importe respete los límites
+        y que la suma cuadre. Si no, se le devuelve con los errores, hasta dos veces. Si la tercera
+        tampoco vale, ese año se queda en su punto de partida y la página lo dice. Una diferencia de
+        hasta el 0,1 % del total se reparte en proporción.
+      </p>
+      <p style={P}>
+        <strong>Cuándo hablamos de una dirección.</strong> Se hacen 24 pasadas, ocho con cada manera
+        de pedirlo. Para cada servicio miramos su parte media en los once años y le restamos la que
+        tendría si se dejara el reparto de 2014 como estaba. Decimos que el modelo tiende a darle
+        más, o menos, sólo si se cumplen tres cosas: al menos el 80 % de las pasadas van a ese lado,
+        en las tres maneras de pedirlo lo hace la mayoría, y la pasada del medio queda fuera del 95
+        % central de 10.000 repartos al azar con los mismos límites. Esa banda dice si una
+        diferencia es grande frente al azar; no es un nivel de significación. Si el azar ya empuja
+        un servicio al mismo lado en el 85 % de los repartos, no se prueba. Si las pasadas se
+        parecen demasiado entre sí, no se prueba ninguno. Todo se repite sólo con 2015–2020, porque
+        lo que se cuenta en 2021 arrastra a los años siguientes. Estas reglas se fijaron antes de
+        lanzar las pasadas.
+      </p>
+      <p style={P}>
+        <strong>Qué ciudad se enseña.</strong> Una pasada entera, no una media: la que queda más
+        cerca del medio de las 24. Al lado van siempre la que menos y la que más. La diferencia con
+        el Ayuntamiento se da en euros y nunca como una dirección, porque muchos importes reales
+        responden a cosas que las cuentas no explican. Sus cifras se pueden descargar, con todas las
+        pasadas, y <code>npm run check:ciudad-ia</code> las vuelve a calcular desde ese fichero.
+      </p>
+      <p style={P}>
+        <strong>Los municipios parecidos</strong> son los de 15.000 a 40.000 habitantes de las
+        provincias de Alicante, Castellón y Valencia. No los nombramos, y su cifra es sólo una
+        referencia: el modelo no la ve.
+      </p>
+      <p style={P}>
+        <strong>Las frases.</strong> El modelo escribe una por servicio y año. Un programa aparta
+        las que llevan cifras, años, nombres, partidos o juicios, y una persona lee las demás. Sólo
+        se publican con su firma. Son lo que escribió el modelo, no una explicación de por qué lo
+        hizo.
+      </p>
+      <p style={P}>
+        <strong>El periodo coincide con un mismo gobierno municipal</strong>, que entró en junio de
+        2015, y parte del reparto que dejó el anterior. Por eso, en periodo electoral la ciudad con
+        IA se retira entera, con sus ficheros, en el despliegue que activa la suspensión. Este
+        apartado se queda.
+      </p>
+    </div>
+  )
+}

@@ -3,15 +3,20 @@ import { useSearchParams } from 'react-router-dom'
 import '../ciudad/ciudad.css'
 import { tramos as tramosDe, vistaDelAnio } from '../ciudad/cuentas'
 import { DONDE } from '../ciudad/donde'
+import { decidiblesDe } from '../ciudad/ia'
 import { TRAZO } from '../ciudad/iconos'
 import Escena from '../components/ciudad/Escena'
 import { Creditos, Fuentes } from '../components/ciudad/Fuentes'
 import Icono from '../components/ciudad/Icono'
 import Linea from '../components/ciudad/Linea'
 import Panel from '../components/ciudad/Panel'
+import PanelIa from '../components/ciudad/PanelIa'
+import RepartoIa from '../components/ciudad/RepartoIa'
 import Tabla from '../components/ciudad/Tabla'
 import Tarjeta from '../components/ciudad/Tarjeta'
+import { CIUDAD_IA_ENABLED } from '../flags'
 import { useCiudad } from '../hooks/useCiudad'
+import { useCiudadIa } from '../hooks/useCiudadIa'
 import { useEjecucionProgramas } from '../hooks/useEjecucionProgramas'
 import { useT } from '../i18n'
 import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
@@ -23,6 +28,9 @@ import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
  * La página está completa sin la escena: el panel, los años y la tabla no
  * dependen de ella. No calcula ninguna diferencia entre dos años, porque la forma
  * de anotar el gasto cambió dos veces; sólo dice qué años forman un tramo.
+ *
+ * Con `?ciudad=ia` el panel y una sección aparte enseñan cómo repartió un modelo una parte
+ * de ese dinero. La escena, los totales y la tabla siguen siendo los reales.
  *
  * No nombra a nadie ni enlaza a quién llevaba cada servicio.
  */
@@ -82,6 +90,19 @@ function Cuentas({ cuentas, ciudad }) {
   const pedido = Number(params.get('anio'))
   const anio = anios.includes(pedido) ? pedido : anios[anios.length - 1]
   const vista = vistas.find((v) => v.anio === anio)
+  const pideIa = CIUDAD_IA_ENABLED && params.get('ciudad') === 'ia'
+  const { estado, ia } = useCiudadIa(pideIa)
+  const m = ia?.modelos[0] // sólo se ha lanzado uno
+  const hoy = useMemo(() => (m ? decidiblesDe(cuentas) : null), [m, cuentas])
+  const ponCiudad = (cual) =>
+    setParams(
+      (p) => {
+        if (cual === 'ia') p.set('ciudad', 'ia')
+        else p.delete('ciudad')
+        return p
+      },
+      { replace: true, preventScrollReset: true },
+    )
   const [tocado, setTocado] = useState(null)
   const ponAnio = useCallback(
     (a) => {
@@ -136,6 +157,25 @@ function Cuentas({ cuentas, ciudad }) {
 
   return (
     <>
+      {CIUDAD_IA_ENABLED && (
+        <div className="cp-ciudad-modos" role="group" aria-label={t('ciudad.ia.modos')}>
+          {['real', 'ia'].map((k) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={pideIa === (k === 'ia')}
+              onClick={() => ponCiudad(k)}
+            >
+              {t(`ciudad.ia.modo.${k}`)}
+            </button>
+          ))}
+        </div>
+      )}
+      {pideIa && (
+        <p role="status" className="cp-ciudad-entrada">
+          {t(`ciudad.ia.${estado === 'lista' ? 'entrada' : estado}`)}
+        </p>
+      )}
       <section className="cp-ciudad" aria-label={t('ciudad.escena')} data-luz={luz}>
         <div className="cp-ciudad__marco">
           <Escena
@@ -180,16 +220,36 @@ function Cuentas({ cuentas, ciudad }) {
                 onClick={() => setAbierto(!abierto)}
               >
                 <Icono trazo={TRAZO.presupuesto} />
-                <span>{t('ciudad.panel.boton')}</span>
+                <span>{t(m ? 'ciudad.ia.panel.boton' : 'ciudad.panel.boton')}</span>
               </button>
-              <a className="cp-ciudad__boton cp-ciudad__cristal" href="#cuentas">
+              <a
+                className="cp-ciudad__boton cp-ciudad__cristal"
+                href={m ? '#reparto-ia' : '#cuentas'}
+              >
                 <Icono trazo={TRAZO.tabla} />
-                <span>{t('ciudad.verTabla')}</span>
+                <span>{t(m ? 'ciudad.ia.verTabla' : 'ciudad.verTabla')}</span>
               </a>
             </div>
           </div>
 
-          {abierto && (
+          {abierto && m && (
+            <PanelIa
+              anio={anio}
+              parte={ia.parte[anio]}
+              provisional={vista.provisional}
+              servicios={vista.servicios}
+              ejercicio={m.ejercicios.find((e) => e.anio === anio)}
+              partida={anio === 2014 ? hoy.get(anio) : null}
+              servicio={servicio}
+              alElegir={(s) => {
+                setServicio(s)
+                setTocado(null)
+              }}
+              nota={fase === 'lista' && <EnElMapa servicio={servicio} />}
+              alCerrar={() => setAbierto(false)}
+            />
+          )}
+          {abierto && !m && (
             <Panel
               vista={vista}
               tope={tope}
@@ -287,6 +347,8 @@ function Cuentas({ cuentas, ciudad }) {
         </div>
         <Creditos ciudad={ciudad} />
       </section>
+
+      {m && <RepartoIa ia={ia} m={m} anio={anio} servicios={vista.servicios} hoy={hoy} />}
 
       {vista.prestamos > 0 && (
         <p data-prestamos="" className="cp-ciudad-nota">

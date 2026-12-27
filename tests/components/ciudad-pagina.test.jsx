@@ -149,6 +149,8 @@ describe('las palabras', () => {
     for (const l of ['es', 'ca'])
       for (const k of claves) {
         expect(CATALOGUE[l][k], `${l} ${k}`).toBeTruthy()
+        // La única que dice las palabras, para decir que no se sabe.
+        if (k === 'ciudad.ia.fija') continue
         expect(CATALOGUE[l][k], `${l} ${k}`).not.toMatch(
           /\b(mejor|peor|ahorro|derroche|millor|pitjor|estalvi|malbaratament)\b/i,
         )

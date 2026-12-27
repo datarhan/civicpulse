@@ -3,10 +3,14 @@
  * publicado y se comparan con cada celda.
  */
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { euros } from '../../src/lib/formatters'
+import { resume } from '../../src/scraper/reparto-publica'
+import { extra, publicas } from '../fixtures/ciudad-ia-falsa'
 import { appErrors, collectErrors } from './_console'
+
+const ENCENDIDA = process.env.VITE_ENABLE_CIUDAD_IA === 'true'
 
 const D = JSON.parse(readFileSync('public/data/ejecucion-programas.json', 'utf8'))
 const RUTA = '/laboratorio/ciudad'
@@ -206,5 +210,107 @@ test.describe('la ciudad en 3D', () => {
     await page.unroute('**/edificios.bin')
     await page.getByRole('button', { name: 'Volver a dibujarla' }).click()
     await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+  })
+})
+
+/**
+ * La ciudad con IA. El reparto es el inventado de las pruebas: aquí se mira que la página
+ * escriba lo que trae el fichero. Con el interruptor quitado se mira que no haya nada.
+ */
+test.describe('la ciudad con IA', () => {
+  const IA = JSON.parse(JSON.stringify(resume(publicas, extra)))
+  const pon = async (page: Page, { cuerpo = JSON.stringify(IA), veda = null as string | null }) => {
+    await page.route('**/data/ciudad-ia.json', (r) =>
+      r.fulfill({
+        contentType: cuerpo.startsWith('<') ? 'text/html' : 'application/json',
+        body: cuerpo,
+      }),
+    )
+    if (veda)
+      await page.route('**/data/promises.json', (r) =>
+        r.fulfill({ json: { frozenUntil: veda, promises: [] } }),
+      )
+  }
+  const URL_IA = `${RUTA}?anio=2019&ciudad=ia`
+
+  test('sin el interruptor no hay botón ni rastro', async ({ page }) => {
+    test.skip(ENCENDIDA, 'el interruptor está puesto')
+    await pon(page, {})
+    await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('[data-fila="gobierno"]')).toBeAttached()
+    await expect(page.getByRole('button', { name: 'Ciudad con IA' })).toHaveCount(0)
+    await expect(page.locator('#reparto-ia')).toHaveCount(0)
+  })
+
+  test.describe('encendida', () => {
+    test.skip(!ENCENDIDA, 'VITE_ENABLE_CIUDAD_IA no está puesto')
+
+    test('cada celda del año es la del fichero', async ({ page }) => {
+      const errores = collectErrors(page)
+      await pon(page, {})
+      await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+      const filas = page.locator('[data-tabla="anio"] tbody tr')
+      await expect(filas).toHaveCount(15)
+      const hay = await filas.evaluateAll((trs) =>
+        trs.map((tr) => [
+          (tr as HTMLElement).dataset.fila,
+          ...[...tr.querySelectorAll('td')].map((td) => td.textContent),
+        ]),
+      )
+      const { servicios } = IA.modelos[0].ejercicios.find((e: { anio: number }) => e.anio === 2019)
+      let comparadas = 0
+      for (const [id, real, central, , inercia, bajo, alto] of hay) {
+        const c = servicios[id!]
+        expect([real, central, inercia, bajo, alto], id).toEqual(
+          [c.real, c.central, c.inercia, c.bajo, c.alto].map((v) => euros(v / 100)),
+        )
+        comparadas++
+      }
+      expect(comparadas).toBe(15)
+      expect(appErrors(errores)).toEqual([])
+    })
+
+    for (const [que, o, dice] of [
+      ['en veda', { veda: '2999-01-01' }, /se retira durante el periodo electoral/],
+      ['si el sitio contesta su HTML', { cuerpo: '<!doctype html>' }, /No se ha podido cargar/],
+    ] as const)
+      test(`${que} no enseña ninguna cifra`, async ({ page }) => {
+        await pon(page, o)
+        await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+        await expect(page.getByText(dice)).toBeVisible()
+        await expect(page.locator('#reparto-ia')).toHaveCount(0)
+        await expect(page.getByRole('heading', { name: 'En qué se gastó en 2019' })).toBeVisible()
+      })
+
+    for (const tema of ['claro', 'oscuro'])
+      test(`axe no encuentra nada, en ${tema}`, async ({ page }) => {
+        if (tema === 'oscuro')
+          await page.addInitScript(() =>
+            localStorage.setItem('cp:tweaks', JSON.stringify({ dark: true })),
+          )
+        await pon(page, {})
+        await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+        await page.locator('[data-servicio="cultura"]').click()
+        await page.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
+        const r = await new AxeBuilder({ page }).include('.cp-ciudad-pagina').analyze()
+        expect(r.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
+        const contraste = r.passes.find((p) => p.id === 'color-contrast')
+        expect(contraste?.nodes.length ?? 0).toBeGreaterThan(200)
+      })
+
+    test('a 375 px no se sale nada, y con el teclado se cambia de ciudad', async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 })
+      await pon(page, {})
+      await page.goto(`${RUTA}?anio=2019`, { waitUntil: 'domcontentloaded' })
+      await page.getByRole('button', { name: 'Ciudad con IA' }).focus()
+      await page.keyboard.press('Enter')
+      await expect(page).toHaveURL(/anio=2019&ciudad=ia/)
+      await expect(page.locator('[data-tabla="pruebas"]')).toBeAttached()
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(375)
+      await page.getByRole('link', { name: 'Ver los dos repartos en tabla' }).click()
+      await expect(
+        page.getByRole('heading', { name: 'Qué hizo el modelo con el mismo dinero' }),
+      ).toBeInViewport()
+    })
   })
 })

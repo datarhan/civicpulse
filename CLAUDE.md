@@ -387,6 +387,13 @@ three — its sample is published anonymous and population-sorted, failed
 specifications ship as failed, its residuals never become findings.
 `check:coste-esperado` re-fits it from the published sample alone.
 
+**`/laboratorio/ciudad?ciudad=ia`** puts a model's split of the council's money beside the real
+one, over years that coincide with one government. It names nobody and never generates a
+finding. A direction is measured against leaving the 2014 split alone, never against the
+council, whose difference is given only in euros, without colour, next to «no sabemos si la
+ciudad estaría mejor o peor». No sentence the model wrote publishes without a person's
+signature (`ciudad:firma`). The electoral freeze withdraws it whole, files included.
+
 ### What may publish
 
 **Curated files are never written by automation.** Route algorithmic output

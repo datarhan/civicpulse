@@ -1,4 +1,5 @@
 import { Card, Pill, SectionHead } from '../components/Primitives'
+import CiudadIa from '../components/metodologia/CiudadIa'
 import EnBreveMetodologia from '../components/metodologia/EnBreveMetodologia'
 import {
   CabeceraGrupo,
@@ -6,6 +7,7 @@ import {
   IndiceLateral,
   IndicePlegado,
 } from '../components/metodologia/IndiceMetodologia'
+import { CIUDAD_IA_ENABLED } from '../flags'
 import { fmtDateLong } from '../lib/formatters'
 import { useT } from '../i18n'
 import { usePlenoFindings } from '../hooks/usePlenoFindings'
@@ -805,22 +807,29 @@ function ContratoEditorial() {
           <p style={{ marginBottom: 0 }}>
             La suspensión electoral (LOREG art. 50) prevalece sobre todo lo anterior: con{' '}
             <code>frozenUntil</code> activo no se publica ni se retracta nada de forma automática,
-            con una excepción: la puerta editorial no se apaga. Se aplica cada vez que se regeneran
-            los ficheros servidos, también en veda, y sólo puede retener: si una sesión se
-            re-transcribe en campaña, sus declaraciones pueden dejar de enseñarse sin firma.
-            Apagarla volvería a enseñar lo que ya retenía. Tampoco se atribuye a ningún grupo
-            municipal una cita de un pleno: no se reconstruye el mapa de voces, las declaraciones
-            nuevas salen sin grupo y ninguna atribución ya publicada cambia; retirarla exige una
-            persona. Fuera de la veda, cada pasada de la tarea de plenos (lunes y jueves) vuelve a
-            atribuir como mucho dos sesiones ya publicadas; las demás conservan su mapa de voces y
-            esperan a una pasada siguiente, para que un mapa defectuoso no cambie decenas de
-            sesiones antes de que alguien lo vea. En una sesión ya publicada, atribuir sólo da grupo
-            a las declaraciones que no lo tenían: no las vuelve a extraer, no cambia un grupo ya
-            puesto ni uno firmado o corregido por una persona, y no atribuye ninguna a un grupo de
-            un solo concejal. Las mediciones vigentes son públicas en el repositorio (
-            <code>.automation-measurements.json</code>) y caducan a los 90 días, porque una
-            precisión medida contra un modelo que ya no se usa es un dato histórico, no una
-            garantía.
+            con {CIUDAD_IA_ENABLED ? 'dos excepciones. La primera es que ' : 'una excepción: '}la
+            puerta editorial no se apaga. Se aplica cada vez que se regeneran los ficheros servidos,
+            también en veda, y sólo puede retener: si una sesión se re-transcribe en campaña, sus
+            declaraciones pueden dejar de enseñarse sin firma. Apagarla volvería a enseñar lo que ya
+            retenía.{' '}
+            {CIUDAD_IA_ENABLED && (
+              <>
+                La segunda es la <a href="#ciudad-ia">ciudad con IA</a>, que se retira del sitio con
+                el despliegue que activa la suspensión.{' '}
+              </>
+            )}
+            Tampoco se atribuye a ningún grupo municipal una cita de un pleno: no se reconstruye el
+            mapa de voces, las declaraciones nuevas salen sin grupo y ninguna atribución ya
+            publicada cambia; retirarla exige una persona. Fuera de la veda, cada pasada de la tarea
+            de plenos (lunes y jueves) vuelve a atribuir como mucho dos sesiones ya publicadas; las
+            demás conservan su mapa de voces y esperan a una pasada siguiente, para que un mapa
+            defectuoso no cambie decenas de sesiones antes de que alguien lo vea. En una sesión ya
+            publicada, atribuir sólo da grupo a las declaraciones que no lo tenían: no las vuelve a
+            extraer, no cambia un grupo ya puesto ni uno firmado o corregido por una persona, y no
+            atribuye ninguna a un grupo de un solo concejal. Las mediciones vigentes son públicas en
+            el repositorio (<code>.automation-measurements.json</code>) y caducan a los 90 días,
+            porque una precisión medida contra un modelo que ya no se usa es un dato histórico, no
+            una garantía.
           </p>
         </div>
       </Card>
@@ -4228,6 +4237,7 @@ function ContratoEditorial() {
           /presupuesto: son cifras oficiales y la página no nombra a ningún cargo ni a ningún
           partido.
         </p>
+        {CIUDAD_IA_ENABLED && <CiudadIa />}
       </Card>
 
       <Card id="laboratorio-prensa" style={{ marginTop: 14, scrollMarginTop: 24 }}>

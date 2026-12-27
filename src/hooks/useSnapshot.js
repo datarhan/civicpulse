@@ -25,7 +25,8 @@ export function useSnapshot(path, fallback = null, { htmlEsAusente = false } = {
   useEffect(() => {
     // Once per mount: starts the first load, and retries when the cached
     // entry is an error (ensureSnapshot refetches on 'error' status).
-    ensureSnapshot(path, { htmlEsAusente })
+    // Sin ruta no hay nada que pedir todavía, y se queda en «cargando».
+    if (path) ensureSnapshot(path, { htmlEsAusente })
   }, [path, htmlEsAusente])
   return useMemo(() => {
     if (!entry || entry.status === 'loading') return LOADING_STATE

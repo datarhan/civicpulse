@@ -967,6 +967,22 @@ overwrites it. Change the bot's SQLite instead.
 - **Surfaces** — `/quejas` `SindicCard`, contadas aparte de los expedientes del índice para que un 0 firmado nunca se lea como «no hay nada», and the «¿Y si no contestan?» card, where «se dirigió al Ayuntamiento» counts these fichas and never the index's resolutions (one of those goes to the Conselleria)
 - **El índice es un suelo, no un techo** — la cifra de resoluciones de consideraciones de `/quejas` es la UNIÓN por PDF de lo que el buscador lista y lo que una ficha firmada cita (`src/lib/sindic-consideraciones.js`), no el bloque `stats` del índice. El 18-09-2026 el Síndic reindexó tres expedientes: durante unas horas su buscador declaró menos resultados y la página publicó más fichas que resoluciones; después uno volvió listando sólo su cierre. Una ficha cotejada cada noche contra su PDF (`check:sindic-fichas`) es conocimiento que el índice no puede restar, y cuando el buscador deja de listar una, la tarjeta lo dice con el número de expediente.
 
+### Ciudad con IA (what a model did with the same money)
+
+- **Pipeline** — `ciudad:pasadas` (private runs in `editorial/ciudad-gemela/pasadas/`) →
+  `src/scraper/reparto-publica.ts` → `build:ciudad-ia` → `ciudad-ia.json` (what the page
+  reads) and `ciudad-ia-pasadas.json` (every run: amounts and reason codes, no sentences).
+  By hand; no scheduled job writes them.
+- **Sources** — `ejecucion-programas.json` (Hacienda) for the money shared out, frozen inside
+  the download; the model's answers; the median share of similar councils, unnamed.
+- **Sentences** — published only with a person's signature over the exact sheet
+  (`ciudad:firma`). Code withholds the ones it marks.
+- **Check** — `check:ciudad-ia` rebuilds every figure from the two public files and says what
+  it cannot rebuild from them.
+- **Surfaces** — `/laboratorio/ciudad?ciudad=ia`, `/metodologia#ciudad-ia`, behind
+  `VITE_ENABLE_CIUDAD_IA`. Not in `/datos`: the build drops both files when the flag is off
+  and during the electoral freeze (`retirarCiudadIaEnDist`).
+
 ### Quejas ciudadanas (Telegram-captured, SQLite-backed)
 
 - **Pipeline** — **bot-owned** · `bot/src/services/snapshot.ts`

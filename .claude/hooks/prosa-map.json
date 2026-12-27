@@ -51,6 +51,12 @@
       "/lab-health",
       "/presupuesto"
     ],
+    "ciudad-ia-pasadas.json": [
+      "/laboratorio/ciudad"
+    ],
+    "ciudad-ia.json": [
+      "/laboratorio/ciudad"
+    ],
     "ciudad/ciudad.json": [
       "/datos",
       "/laboratorio/ciudad"
@@ -403,6 +409,7 @@
       "/hallazgos/:id",
       "/lab-health",
       "/laboratorio/agentes/:assignmentId",
+      "/laboratorio/ciudad",
       "/plenos/:id",
       "/promesas"
     ],

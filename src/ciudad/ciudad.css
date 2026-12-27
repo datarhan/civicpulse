@@ -62,6 +62,52 @@
   max-width: 76ch;
 }
 
+/* ───────── ciudad real o ciudad con IA ───────── */
+.cp-ciudad-modos {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+/* Lo que ocupan los botones, y el párrafo de más cuando se ve la del modelo. */
+.cp-ciudad-modos ~ .cp-ciudad {
+  --antes: 356px;
+}
+.cp-ciudad-modos ~ .cp-ciudad-entrada ~ .cp-ciudad {
+  --antes: 450px;
+}
+.cp-ciudad-modos button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-input);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: var(--fs-aux);
+  font-weight: 500;
+  cursor: pointer;
+}
+.cp-ciudad-modos button[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.cp-ciudad-pagina #reparto-ia {
+  scroll-margin-top: 64px;
+  outline: none;
+}
+.cp-ciudad-pagina #reparto-ia h3 {
+  font-size: var(--fs-head);
+  font-weight: 600;
+  margin: 28px 0 6px;
+}
+.cp-ciudad-pagina #reparto-ia :is(strong, [data-titular]) {
+  color: var(--ink);
+}
+.cp-ciudad-pagina #reparto-ia [data-titular] {
+  font-size: var(--fs-head);
+}
+
 /* ───────── la escena y sus mandos ───────── */
 .cp-ciudad {
   container: ciudad / inline-size;
@@ -74,7 +120,7 @@
   position: relative;
   /* Lo que ocupan la barra, el título y la entrada: el deslizador entra en la
      primera pantalla, y con la escena arriba del todo se ve que la página sigue. */
-  height: clamp(500px, calc(100svh - 300px), 860px);
+  height: clamp(500px, calc(100svh - var(--antes, 300px)), 860px);
   overflow: hidden;
 }
 .cp-ciudad__escena {
@@ -388,6 +434,23 @@
   border-radius: var(--r-pill);
   background: var(--tono, #8b95a5);
   transition: width 0.4s;
+}
+/* En la ciudad con IA, dónde quedó el Ayuntamiento. */
+.cp-ciudad__pista {
+  position: relative;
+}
+.cp-ciudad__pista > i {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 11px;
+  margin-left: -1.5px;
+  background: #fff;
+  outline: 1px solid #161b24;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__fija {
+  color: var(--ciudad-tinta);
+  font-weight: 600;
 }
 .cp-ciudad__detalle {
   padding: 4px 0 8px;
@@ -707,6 +770,23 @@
 .cp-ciudad-tabla th[scope='rowgroup'] > span {
   position: sticky;
   left: 12px;
+}
+
+/* Rótulos largos: aquí la cabecera sí parte. */
+.cp-ciudad-tabla--ia thead th {
+  white-space: normal;
+  min-width: 11ch;
+  vertical-align: bottom;
+}
+.cp-ciudad-tabla--ia [data-dif] {
+  white-space: normal;
+}
+.cp-ciudad-tabla--ia [data-texto] {
+  display: inline-block;
+  min-width: 24ch;
+  font-family: var(--font-body);
+  white-space: normal;
+  text-align: left;
 }
 
 @media (max-width: 720px) {
