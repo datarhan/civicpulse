@@ -24,7 +24,12 @@
  * puerta editorial descargándose del sitio.
  */
 import { describe, it, expect } from 'vitest'
-import { esBorrador, referenciasDelNavegador, repartir } from '../publication-denylist.js'
+import {
+  esBorrador,
+  referenciasDelNavegador,
+  repartir,
+  textoDeHoja,
+} from '../publication-denylist.js'
 
 describe('esBorrador', () => {
   it('reconoce una fila pendiente de aprobación', () => {
@@ -131,5 +136,22 @@ describe('repartir · cuatro suertes, nunca dos', () => {
     expect(r.ilegibles).toEqual(['data/roto.json'])
     expect(r.limpias).toEqual([])
     expect(r.denegar).toEqual([])
+  })
+})
+
+describe('textoDeHoja', () => {
+  const ciudad = Buffer.from([0x43, 0x50, 0x43, 0x47, 1, 0, 0, 0])
+
+  it('lee los binarios de la ciudad gemela', () => {
+    expect(textoDeHoja(ciudad)).toMatch(/^CPCG/)
+  })
+
+  it('otro binario sigue siendo ilegible', () => {
+    expect(textoDeHoja(Buffer.from([0x50, 0x4b, 3, 4, 0, 0]))).toBeNull()
+  })
+
+  it('la firma no avala lo que lleva dentro', () => {
+    const conMarca = Buffer.concat([ciudad, Buffer.from('"requiresHumanApproval": true')])
+    expect(esBorrador(textoDeHoja(conMarca)!)).toBe(true)
   })
 })
