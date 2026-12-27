@@ -137,11 +137,11 @@ describe('lo que se le acepta', () => {
     f(x)
     return lee(JSON.stringify({ reparto: x }), t)
   }
-  const errores = (r: ReturnType<typeof lee>) => (r.ok ? '' : r.errores.join('\n'))
+  const errores = (r: ReturnType<typeof lee>) => (r.ok === false ? r.errores.join('\n') : '')
 
   it('un reparto bueno, con sus motivos y sus frases', () => {
     const r = con(() => {})
-    if (!r.ok) throw new Error(r.errores.join())
+    if (r.ok === false) throw new Error(r.errores.join())
     expect(Object.values(r.aplicado.reparto as Reparto).reduce((a, b) => a + b, 0)).toBe(t.bolsa)
     expect(r.motivos.deporte).toBe('sin-cambios')
     expect(r.frases.deporte).toBe('Se queda como estaba.')
