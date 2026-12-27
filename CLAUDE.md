@@ -66,19 +66,10 @@ clone or a cloud session runs none of them. There, run `lint`, `format:check`
 and `typecheck` yourself; CI's `e2e.yml` runs them too, with the four scans,
 over the whole tree.
 
-The e2e suite covers per-route specs, `chrome.spec.ts` (Cmd+K, dark mode, i18n,
-sidebar), a 375px mobile shell, and an axe-core WCAG 2.1 AA strict pass. The
-launch flags in `src/flags.js` (`VITE_ENABLE_PERIODISTAS`,
-`VITE_ENABLE_EFICIENCIA`) are always on in `npm run dev` but read at BUILD time
-by a production build, which is what e2e serves. CI builds with both `true`;
-locally they are absent, so the specs that follow a Biografía link (in
-`cargos.spec.ts` and `chrome.spec.ts`) fail — that is the flag, not a defect —
-and the `/eficiencia` and `/gestion` specs skip. `vite preview` is reused
-between runs, so rebuild before expecting a gated spec to run.
-
-**A launch flag belongs in both `deploy-vercel.yml` and `e2e.yml` or neither.**
-In the first alone, a route ships to the public while its whole spec skips
-itself in CI — green by not running. `tests/deploy-triggers.test.js` reds on it.
+The e2e suite and the launch flags in `src/flags.js`: locally the flag-gated
+specs fail or skip by design, and a flag belongs in both `deploy-vercel.yml`
+and `e2e.yml` or neither. The full rule is `.claude/rules/e2e.md`, which loads
+with e2e specs, the flags file and the workflows.
 
 ## Architecture
 
@@ -121,28 +112,9 @@ The shell:
 
 ### Reportajes
 
-Each pieza is an **explicit route**, not a `:slug` param, with its figures
-frozen in `public/data/reportajes/<slug>.json`. `src/reportajes.js` lists the
-slugs; the index, the landing teaser and «Más reportajes» show a pieza only when
-`meta.estado === 'publicado'`, but its own URL renders before then under a
-«Borrador editorial» banner — unlisted, not private.
-
-- What every pieza shares lives once: the layout route
-  `pages/reportajes/Armazon.jsx` (reading bar, «Más reportajes» — outside the
-  pieza's container, because the corrections log must stay its last block) and
-  `components/reportajes/Pieza.jsx` (`SecHead`, the section index read from the
-  DOM, the reveal-on-view hook).
-- Figure motion animates marks, never text, and the resting state is the
-  complete figure.
-- Body text sits on a ~70-character reading measure (`.cp-pieza`); boxed
-  elements and headline-size type keep the full column, and everything shares
-  one left edge — never centre the measure. `.cp-pie`, `.cp-texto` and
-  `.cp-ancho` mark the exceptions; `src/index.css` explains each beside
-  `.cp-pieza`.
-- A header card whose value the figure prints verbatim hides where the figure
-  shows (`cifrasDelEmblema`, guarded by a test that reads the drawn SVG).
-- In a figure, red (`fallo`) marks only what the piece documents as a failure;
-  what it merely looks at is petrol (`foco`).
+Each pieza is an explicit route with frozen figures. Its layout, motion,
+measure and colour rules are in `.claude/rules/reportajes.md`, which loads
+with reportaje files.
 
 ### Styling
 
@@ -218,25 +190,9 @@ per-pleno chunk set.
 
 ### TDD cadence
 
-Three commits per adapter:
-
-1. `test: add reproducer for <adapter> (RED)` — commit a real payload to
-   `tests/fixtures/<source>_<date>.<ext>` and pin the parser contract. It should
-   fail; the module does not exist yet.
-2. `fix: implement <adapter> (GREEN)` — the minimal pure parser.
-3. `feat(<domain>): wire real <domain>` — CLI, hook, UI, and the generated
-   `public/data/*.json` committed alongside the code.
-
-Fixtures are the RED contract; commit them — without anyone's name in their
-metadata: a real download carries its author in `LastAuthor`, `meta.xml` or
-a BIFF `WRITEACCESS` record that SheetJS `Props` never shows.
-`check:metadatos` catches it at commit time, and `npm run fixture:sin-autoria`
-blanks it in place, because re-saving the file would stop it being the real
-download. Shared primitives live in
-`src/scraper/normalize.ts` and `src/scraper/hash.ts` — `fnv32` / `sha256Short`
-are the stable IDs rows key on, so never fork a local copy. Nor "correct" them:
-`fnv32` multiplies without `Math.imul`, so it is not textbook FNV-1a, and making
-it so would re-key every row ID.
+Three commits per adapter (RED fixture, GREEN parser, wire), fixtures without
+authorship metadata, and never fork or "correct" `fnv32`: the full rule is
+`.claude/rules/adaptadores.md`, which loads with scraper files.
 
 ### Data integrity
 
@@ -518,8 +474,9 @@ Beyond those:
   told «Ya está publicada». What is approved is the extract, not the issue: the
   plain-text refusals are a first filter, not a proof, and every extract carries a new code, so after a new label read the extract again. A reply whose form has no date field is dated the day it is confirmed; a `resultado-response` that leaves its date blank takes the day the issue was opened, and the extract shows it. The extract is trusted because the workflow
   wrote it, so no other workflow may comment on an issue with text taken from
-  it. None of this has run on GitHub until it is on `main`: `issue_comment`
-  runs only from the default branch. `ingest-pleno-votes.yml` publishes a vote
+  it. `issue_comment` runs only from the default branch, so a pull request
+  cannot exercise a change to this gate: it takes effect once it is on `main`.
+  `ingest-pleno-votes.yml` publishes a vote
   record, not a reply, through the same gate and reader. Promise, competencia,
   opinion and roster-correction replies have no workflow: a maintainer runs
   `npm run reply`, `competencia-reply`, `opinion replica` or

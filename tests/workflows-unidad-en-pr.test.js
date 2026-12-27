@@ -73,6 +73,7 @@ function pasosDeLaSuite({ nombre, doc }) {
       out.push({
         nombre,
         idTrabajo,
+        trabajo,
         i,
         paso,
         pasos,
@@ -96,6 +97,21 @@ const puertas = (lista) =>
     .filter((w) => disparaEnTodoPR(w.doc))
     .flatMap(pasosDeLaSuite)
     .filter((p) => p.enLaRaiz && !p.tragaFallo && !p.condicionado)
+
+/**
+ * Por qué un paso con `--shard` no cubre la suite entera, o `null` si la cubre.
+ * Se admite una sola forma: la matriz con `parte: [1..N]` y nada más, y el total
+ * sacado de `strategy.job-total`, que no se puede quedar atrás al añadir una.
+ */
+function faltaAlgunaParte({ paso, trabajo }) {
+  if (!/--shard=\$\{\{ matrix\.parte \}\}\/\$\{\{ strategy\.job-total \}\}/.test(paso.run)) {
+    return `reparto escrito a mano: «${paso.run}»`
+  }
+  const { parte, ...otras } = trabajo?.strategy?.matrix ?? {}
+  if (Object.keys(otras).length > 0) return `la matriz lleva algo más: ${Object.keys(otras)}`
+  if (!Array.isArray(parte) || !parte.every((n, i) => n === i + 1)) return `partes: ${parte}`
+  return null
+}
 
 const describe_ = (p) => `${p.nombre} · ${p.idTrabajo} · «${p.paso.name ?? p.paso.run}»`
 
@@ -162,5 +178,28 @@ describe('la suite de unidad es una puerta de PR', () => {
       conNavegador.map(describe_),
       'la suite corre antes de instalar Chromium: reader-review-resiliencia fallará por no tener navegador',
     ).not.toEqual([])
+  })
+
+  // Desde el 27-12-2026 la suite va repartida entre runners. Un reparto al que le
+  // falta una parte deja pruebas sin correr y todo en verde.
+  it('repartida, corren todas las partes', () => {
+    const repartidas = puertas(workflows).filter((p) => /--shard\b/.test(p.paso.run))
+    expect(repartidas.map(faltaAlgunaParte)).toEqual(repartidas.map(() => null))
+    // Que haya mirado el reparto que existe hoy.
+    expect(repartidas.map((p) => `${p.nombre}:${p.idTrabajo}`)).toContain('e2e.yml:unidad')
+  })
+
+  it('y reconoce un reparto al que le falta una parte', () => {
+    const con = (run, strategy) => faltaAlgunaParte({ paso: { run }, trabajo: { strategy } })
+    const total = 'npm test -- --shard=${{ matrix.parte }}/${{ strategy.job-total }}'
+    expect(con(total, { matrix: { parte: [1, 2] } })).toBeNull()
+    expect(con(total, { matrix: { parte: [1, 3] } }), 'falta la 2').not.toBeNull()
+    expect(con(total, { matrix: { parte: [2] } }), 'falta la 1').not.toBeNull()
+    expect(con(total, { matrix: { parte: [1, 2], node: [20, 22] } })).not.toBeNull()
+    expect(con(total, { matrix: { parte: [1, 2], exclude: [{ parte: 2 }] } })).not.toBeNull()
+    expect(con('npm test -- --shard=1/2', undefined), 'sólo la mitad').not.toBeNull()
+    expect(
+      con('npm test -- --shard=${{ matrix.parte }}/3', { matrix: { parte: [1, 2] } }),
+    ).not.toBeNull()
   })
 })

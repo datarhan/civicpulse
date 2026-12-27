@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T21:09:28.876Z",
+  "generatedAt": "2026-12-27T09:20:10.588Z",
   "entries": {
     "k4olcs-005-acu-7c0edd": {
       "verification": {
@@ -25998,6 +25998,38 @@
       "reason": "El verificador la subió sin que nadie lo firmara. La noticia municipal que cita dice que el Bono Comercio de 2026 se repartió en tarjetas prepago; si eso sostiene la frase lo tiene que firmar una persona.",
       "editor": "civicpulse-curator",
       "appliedAt": "2026-12-26T21:09:28.876Z"
+    },
+    "19gax3o-034-cit-8174e3": {
+      "verification": {
+        "claimId": "19gax3o-034-cit-8174e3",
+        "verdict": "parcial",
+        "summary": "En el pleno se citó esta obra entre las del Plan de Contratación. La adjudicación del contrato para reurbanizar la calle Joan Martorell a la calle Sagunto se publicó el 15 de diciembre de 2026, casi once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
+        "evidence": [
+          {
+            "kind": "tender",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FkhmkNb0THlJ8Trn0ZPzLw%3D%3D",
+            "snippet": "Contratación de las Obras de reurbanización y mejora de la calle Joan Martorell a la calle Sagunto por proce… · expediente 37/2026 · adjudicado a REBOGAR OBRAS Y SERVICIOS S.L. por 991.125,99 € con IVA · adjudicación publicada el 15-12-2026",
+            "stance": "checked"
+          }
+        ],
+        "checkedAgainst": [
+          "tenders"
+        ],
+        "derivedBy": [
+          "curator-upgrade"
+        ]
+      },
+      "source": "curator-upgrade",
+      "reason": "En el pleno se citó esta obra entre las del Plan de Contratación. La adjudicación del contrato para reurbanizar la calle Joan Martorell a la calle Sagunto se publicó el 15 de diciembre de 2026, casi once meses después de la frase. Consta la adjudicación, no que las obras estén hechas.",
+      "editor": "Sergei Lutchenko",
+      "appliedAt": "2026-12-27T09:20:10.588Z",
+      "desde": "sin-datos",
+      "registroPosterior": "La frase enumera obras que se preveía contratar. El contrato es posterior y corrobora qué obra era, no que estuviera hecha cuando se dijo.",
+      "sustituye": {
+        "source": "curator-downgrade",
+        "editor": "civicpulse-curator",
+        "appliedAt": "2026-12-27T09:20:03.543Z"
+      }
     }
   }
 }
