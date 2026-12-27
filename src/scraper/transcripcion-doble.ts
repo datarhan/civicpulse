@@ -51,6 +51,12 @@ export interface LineaDoble {
   voz: string
   texto: string
   disputas: Disputa[]
+  /**
+   * El que cronometra se saltó un tramo aquí: la hora sale de repartir las
+   * palabras por el hueco y puede fallar en bastantes segundos. No sirve para
+   * enlazar una cita a su segundo del vídeo.
+   */
+  horaEstimada: boolean
 }
 
 export type ResultadoDoble =
@@ -72,6 +78,14 @@ export const TRAMO_MINIMO = 4
 const PARECIDAS = 0.6
 /** Lo que se le supone a una palabra que nadie cronometró. */
 const S_POR_PALABRA = 0.5
+/** Una palabra que «dura» más está tapando lo que el modelo se saltó. Una cifra larga, no. */
+const MAX_S_POR_PALABRA = 2
+/** Por debajo de esto nadie habla: esas palabras no se dijeron ahí. */
+const MIN_S_POR_PALABRA = 0.2
+/** Palabras a cada lado entre las que se busca el hueco de un tramo saltado. */
+const ALCANCE = 60
+/** Lo que cuesta, en segundos, desechar la hora de una palabra más al buscarlo. */
+const COSTE_POR_PALABRA = 0.05
 
 const NUMEROS: Record<string, number> = {}
 for (const [n, formas] of Object.entries({
@@ -188,6 +202,71 @@ export function juntarMillares(textos: readonly string[]): string[] {
   }
   return out
 }
+
+/**
+ * Tramos de `a` cuya hora hay que estimar: `[de, a]`, ambos incluidos.
+ *
+ * El dedicado no deja un hueco donde se salta algo: estira la palabra de al lado
+ * o retoma tarde. Un tramo sin pareja que no cabe entre sus dos vecinas dice que
+ * la hora de las vecinas tampoco vale, así que se busca alrededor la ventana más
+ * corta que les venga justa al ritmo del trozo. Que sobre sitio cuesta igual que
+ * que falte: si no, un silencio largo al final del trozo se lo llevaría todo.
+ */
+function tramosSaltados(
+  pareja: readonly number[],
+  crono: readonly PalabraCronometrada[],
+  duracion: number,
+): { de: number; a: number; inicio: number; fin: number }[] {
+  const n = pareja.length
+  const ritmo =
+    crono.reduce(
+      (t, p, j) => t + Math.min(MAX_S_POR_PALABRA, (crono[j + 1]?.inicio ?? p.fin) - p.inicio),
+      0,
+    ) / crono.length
+  /** Donde empieza la ventana que abre en `i`, o `null` si ahí no hay hora. */
+  const abre = (i: number) => (i <= 0 ? 0 : pareja[i] >= 0 ? crono[pareja[i]].inicio : null)
+  /** Donde acaba la que cierra en `i`: al empezar la siguiente, no al acabar ésta. */
+  const cierra = (i: number) =>
+    i >= n - 1 ? duracion : pareja[i + 1] >= 0 ? crono[pareja[i + 1]].inicio : null
+  const out: { de: number; a: number; inicio: number; fin: number }[] = []
+  for (let i = 0; i < n; i++) {
+    if (pareja[i] >= 0) continue
+    let q = i
+    while (q + 1 < n && pareja[q + 1] < 0) q++
+    const p = i
+    i = q
+    const cuantas = q - p + 1
+    const desde = p > 0 ? finCreible(crono[pareja[p - 1]]) : 0
+    const hasta = cierra(q) ?? duracion
+    if (cuantas < TRAMO_MINIMO || hasta - desde >= MIN_S_POR_PALABRA * cuantas) continue
+    let mejor = { coste: Infinity, de: p, a: q, inicio: desde, fin: hasta }
+    for (let de = p; de >= Math.max(0, p - ALCANCE); de--) {
+      const inicio = abre(de)
+      if (inicio === null) continue
+      for (let a = q; a <= Math.min(n - 1, q + ALCANCE); a++) {
+        const fin = cierra(a)
+        if (fin === null) continue
+        const palabras = a - de + 1
+        const coste = Math.abs(ritmo * palabras - (fin - inicio)) + COSTE_POR_PALABRA * palabras
+        if (coste < mejor.coste) mejor = { coste, de, a, inicio, fin }
+      }
+    }
+    const previo = out.at(-1)
+    if (previo && mejor.de <= previo.a) {
+      previo.a = Math.max(previo.a, mejor.a)
+      previo.fin = Math.max(previo.fin, mejor.fin)
+      if (mejor.de < previo.de) {
+        previo.de = mejor.de
+        previo.inicio = mejor.inicio
+      }
+    } else out.push({ de: mejor.de, a: mejor.a, inicio: mejor.inicio, fin: mejor.fin })
+  }
+  return out
+}
+
+/** El fin de una palabra sin el tramo que tapa cuando está estirada. */
+const finCreible = (p: PalabraCronometrada) =>
+  /\d/.test(p.texto) ? p.fin : Math.min(p.fin, p.inicio + MAX_S_POR_PALABRA)
 
 function fichas(textos: readonly string[]): Ficha[] {
   const out: Ficha[] = []
@@ -323,14 +402,21 @@ export function unirTrozo(
   })
 
   // ── Tiempo ──
+  const saltados = tramosSaltados(pareja, crono, trozo.duracion)
+  const saltadoEn = (i: number) => saltados.find((s) => i >= s.de && i <= s.a)
   const tiempo = (i: number): { inicio: number; fin: number } => {
-    if (pareja[i] >= 0) return crono[pareja[i]]
+    const s = saltadoEn(i)
+    if (s) {
+      const cada = (s.fin - s.inicio) / (s.a - s.de + 1)
+      return { inicio: s.inicio + cada * (i - s.de), fin: s.inicio + cada * (i - s.de + 1) }
+    }
+    if (pareja[i] >= 0) return { ...crono[pareja[i]], fin: finCreible(crono[pareja[i]]) }
     let p = i
     while (p >= 0 && pareja[p] < 0) p--
     let q = i
     while (q < a.length && pareja[q] < 0) q++
-    const desde = p >= 0 ? crono[pareja[p]].fin : 0
-    const hasta = q < a.length ? crono[pareja[q]].inicio : trozo.duracion
+    const desde = p >= 0 ? tiempo(p).fin : 0
+    const hasta = q < a.length ? tiempo(q).inicio : trozo.duracion
     const cada = Math.max(0, Math.min(S_POR_PALABRA, (hasta - desde) / (q - p - 1)))
     return { inicio: desde + cada * (i - p - 1), fin: desde + cada * (i - p) }
   }
@@ -412,6 +498,7 @@ export function unirTrozo(
       voz: sinApoyo(t) ? 'UNKNOWN' : etiqueta(voces[t.de]),
       texto,
       disputas: disputas[k],
+      horaEstimada: saltados.some((s) => s.de <= t.a && s.a >= t.de),
     }
   })
   return {

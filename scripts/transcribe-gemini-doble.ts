@@ -11,7 +11,10 @@
  * src/scraper/transcripcion-doble.ts.
  *
  * Salida: `transcripcion.txt` (formato de `pleno-transcripts/`) y
- * `disputas.json`, las líneas en que los dos modelos no coinciden.
+ * `disputas.json`, las líneas en que los dos modelos no coinciden o cuya hora es
+ * estimada. Cada cifra y cada nombre en disputa se coteja con el acta de la sesión
+ * (`.cache/pleno-actas/`, la deja `scrape:pleno-actas`) y con la lista de cargos;
+ * el cotejo se apunta, no corrige nada: src/scraper/cotejo-oficial.ts.
  *
  * Cada respuesta se guarda, así que una pasada cortada por la cuota sigue donde
  * se quedó. Si falta un trozo no se escribe la transcripción: una a medias es el
@@ -30,6 +33,15 @@ import {
   elegirCortes,
   parseSilencios,
 } from '../src/scraper/cortes-audio'
+import { vigenteEn } from '../src/scraper/competencias'
+import type { OfficialsDoc } from '../src/scraper/corporation-seats'
+import {
+  DESENLACES_COTEJO,
+  cotejarLinea,
+  palabrasCorrientes,
+  type CotejoOficial,
+  type FuentesOficiales,
+} from '../src/scraper/cotejo-oficial'
 import { redactSecrets } from '../src/scraper/redact-secrets'
 import {
   TIPOS_DE_DISPUTA,
@@ -290,6 +302,42 @@ if (faltan.length) {
 }
 const lineas: LineaDoble[] = hechos.flatMap((r) => r!.lineas)
 const disputadas = lineas.filter((l) => l.disputas.length)
+const estimadas = lineas.filter((l) => l.horaEstimada)
+
+// ── Cotejo con lo que publica el Ayuntamiento ──
+const lee = (f: string) => JSON.parse(readFileSync(resolve('public/data', f), 'utf8'))
+/** Los cargos de la fecha de la sesión; fuera de este mandato la lista es otra y no está. */
+function cargosDeLaSesion(): FuentesOficiales['cargos'] {
+  const fecha = (lee('plenos.json').items as { id: string; date: string }[]).find(
+    (p) => p.id === id,
+  )?.date
+  if (!fecha || !vigenteEn(lee('competencias.json').mandato, fecha)) return []
+  const doc = lee('officials.json') as OfficialsDoc
+  const seFueron = (doc.formerOfficials ?? []).filter((o) => !o.until || o.until >= fecha)
+  return [...(doc.officials ?? []), ...seFueron]
+}
+const actaPath = join('.cache/pleno-actas', `${id}.txt`)
+const fuentes: FuentesOficiales = {
+  cargos: cargosDeLaSesion(),
+  acta: existsSync(actaPath) ? readFileSync(actaPath, 'utf8') : null,
+  corrientes: palabrasCorrientes(lineas.map((l) => l.texto)),
+}
+const items = lineas
+  .filter((l) => l.disputas.length || l.horaEstimada)
+  .map((l) => ({ ...l, cotejo: cotejarLinea(l, fuentes) }))
+const cotejos: CotejoOficial[] = items.flatMap((l) => l.cotejo)
+const conCifraONombre = items.filter((l) =>
+  l.disputas.some((d) => d.tipo === 'cifra' || d.tipo === 'nombre'),
+)
+const cotejo = {
+  acta: fuentes.acta === null ? 'sin acta en caché' : 'cotejada',
+  cargos: fuentes.cargos.length,
+  lineasConCifraONombre: conCifraONombre.length,
+  sinComprobar: conCifraONombre.filter((l) => l.cotejo.length === 0).length,
+  porDesenlace: Object.fromEntries(
+    DESENLACES_COTEJO.map((d) => [d, cotejos.filter((c) => c.desenlace === d).length]),
+  ),
+}
 const porTipo = Object.fromEntries(
   TIPOS_DE_DISPUTA.map((t) => [
     t,
@@ -307,7 +355,9 @@ writeFileSync(
       lineas: lineas.length,
       disputadas: disputadas.length,
       porTipo,
-      items: disputadas,
+      conHoraEstimada: estimadas.length,
+      cotejo,
+      items,
     },
     null,
     2,
@@ -315,5 +365,10 @@ writeFileSync(
 )
 console.log(
   `[doble] ${lineas.length} líneas · ${disputadas.length} con disputa · ${JSON.stringify(porTipo)}`,
+)
+console.log(`[doble] ${estimadas.length} líneas con hora estimada`)
+console.log(
+  `[doble] cotejo: acta ${cotejo.acta} · ${cotejo.cargos} cargos · ${JSON.stringify(cotejo.porDesenlace)} · ` +
+    `${cotejo.sinComprobar} de ${cotejo.lineasConCifraONombre} líneas con cifra o nombre en disputa, sin comprobar`,
 )
 console.log(`[doble] ${relative(process.cwd(), salida)}/`)

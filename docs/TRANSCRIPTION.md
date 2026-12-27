@@ -172,15 +172,37 @@ OpenAI text. That text has 45 lines with English words in them; this one has 1. 
 writes the town's name correctly 40 times against 2. 350 of 2,356 lines carry a
 flag, 33 of them on a number. The flags earn their place: at 1:28:13 Flash wrote
 «12.000» where the other two transcripts have «200.000», and at 1:48:49 «17 dies»
-where they have 7. **Nobody has listened to the audio**: these are differences
-between machines, not error rates.
+where they have 7. These are differences between machines, not
+error rates.
+
+**Agreement proves nothing; the minutes do a little (2026-12-27).** Each disputed
+number and name is checked against the session's acta (`.cache/pleno-actas/`, left
+by `scrape:pleno-actas`) and the roster (`src/scraper/cotejo-oficial.ts`), and the
+result goes into `disputas.json` as `cotejo`. It never changes the text, lifts a
+flag or proposes a third name. In the same session, two engines agreed on
+«1.115 €» where the acta says 115.043,41; the vote count, the resolution numbers
+and «Compromís, Rafa» were settled for Flash, and 46.702 against its «46.712».
+`ninguno` means neither version is in the source, not that nobody said it. What
+cannot be judged is counted apart as `sinComprobar`: small numbers, ordinary words
+with a capital («Podem» is also «we can»), a first name two councillors share.
+That was 72 of 117 lines. A session's acta can take a year to appear; without it
+only the roster is checked.
+
+**Lines with an estimated time.** `gemini-transcribe-1` leaves no gap where it skips
+speech: it stretches the next word over it, or resumes late. At 40:19 it lost about
+85 seconds and every skipped sentence landed on the same second. Those words are now
+spread over the shortest nearby window that fits them, and the line carries
+`horaEstimada`: right to within seconds at best, so not good enough to link a quote
+to its moment in the video.
 
 Before it could feed anything public:
 
-- a person listens to a sample of flagged **and unflagged** lines;
-- the claim extractor refuses to quote a flagged line. It does not read
-  `disputas.json` today, which is why the command refuses to write under `public/`
-  and neither `transcribe-pleno.sh` nor the /hallazgos pipeline calls it;
+- a person who speaks good Valencian listens to a sample of flagged **and
+  unflagged** lines; nobody has yet;
+- the claim extractor refuses to quote a flagged line or one with an estimated
+  time. It does not read `disputas.json` today, which is why the command refuses to
+  write under `public/` and neither `transcribe-pleno.sh` nor the /hallazgos
+  pipeline calls it;
 - the session is checked for quotes already published from the old text.
 
 A line only one model heard has no voice (`UNKNOWN`): inheriting the previous one

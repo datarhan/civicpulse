@@ -177,6 +177,74 @@ describe('unirTrozo · las disputas', () => {
   })
 })
 
+describe('unirTrozo · cuando el que cronometra se salta un tramo', () => {
+  const largo = Array.from({ length: 60 }, (_, i) => `paraula${'abcdefghij'[i % 10]}${i % 7}x`)
+  const anchura = (l: { inicio: number; fin: number }) => l.fin - l.inicio
+
+  it('una palabra estirada deja sitio a lo que tapa', () => {
+    // `1sk3q3c`, 12124 s: «favor.» duraba 13 s y «Falta un vot.» caía dentro.
+    const r = une('Votem per favor. Falta un vot encara ací. Passem al següent.', [
+      ...cronometra('Votem per', 'spk:0', 0),
+      { texto: 'favor.', inicio: 2, fin: 14, voz: 'spk:0' },
+      ...cronometra('Passem al següent.', 'spk:0', 14),
+    ])
+    const [votem, falta, passem] = r.lineas
+    expect(votem.fin).toBeLessThanOrEqual(4)
+    expect(anchura(falta)).toBeGreaterThan(1)
+    expect(falta.inicio).toBeGreaterThanOrEqual(votem.fin)
+    expect(falta.fin).toBeLessThanOrEqual(14)
+    expect(passem.inicio).toBe(14)
+  })
+
+  it('una cifra larga sí puede durar: no se recorta', () => {
+    const r = une('Són 114.873,62.', [
+      { texto: 'Són', inicio: 0, fin: 0.5, voz: 'spk:0' },
+      { texto: '114.873,62.', inicio: 0.6, fin: 5, voz: 'spk:0' },
+    ])
+    expect(r.lineas[0].fin).toBe(5)
+  })
+
+  it('si lo saltado no cabe donde cae, se reparte por el hueco de al lado y se dice', () => {
+    // `1sk3q3c`, 8907 s: 39 s de silencio y, detrás, 127 palabras en 0,4 s.
+    const r = une(
+      `És lamentable tot açò. Vale, a nivell mundial. ${largo.join(' ')}. I ja per a acabar simplement esta moció.`,
+      [
+        ...cronometra('És lamentable tot açò.', 'spk:0', 0),
+        ...cronometra('Vale, a nivell mundial.', 'spk:1', 40),
+        ...cronometra('I ja per a acabar simplement esta moció.', 'spk:0', 44),
+      ],
+    )
+    const vale = r.lineas.find((l) => l.texto.startsWith('Vale'))!
+    const saltada = r.lineas.find((l) => l.texto.startsWith('paraula'))!
+    const ultima = r.lineas.at(-1)!
+    expect(vale.inicio).toBeLessThan(12)
+    expect(vale.horaEstimada).toBe(true)
+    expect(anchura(saltada)).toBeGreaterThan(25)
+    expect(saltada.horaEstimada).toBe(true)
+    expect(ultima.inicio).toBe(44)
+    expect(ultima.horaEstimada).toBe(false)
+    expect(r.lineas[0].inicio).toBe(0)
+  })
+
+  it('los tiempos nunca van hacia atrás', () => {
+    const r = une(`Hola a tots. ${largo.join(' ')}. Adéu a tots.`, [
+      ...cronometra('Hola a tots.', 'spk:0', 30),
+      ...cronometra('Adéu a tots.', 'spk:0', 33),
+    ])
+    r.lineas.forEach((l, i) => {
+      expect(l.fin).toBeGreaterThanOrEqual(l.inicio)
+      if (i) expect(l.inicio).toBeGreaterThanOrEqual(r.lineas[i - 1].inicio)
+    })
+  })
+
+  it('con las palabras bien cronometradas no estima nada (el control)', () => {
+    const t = 'Bona vesprada a tots. Comencem el ple ordinari de juliol.'
+    const r = une(t, cronometra(t))
+    expect(r.lineas.map((l) => l.horaEstimada)).toEqual([false, false])
+    expect(r.lineas.map((l) => l.inicio)).toEqual([0, 4])
+  })
+})
+
 describe('unirTrozo · lo que no se publica', () => {
   const base = cronometra('Bona vesprada a tots els presents en este ple ordinari')
   it.each([
