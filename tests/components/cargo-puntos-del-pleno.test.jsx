@@ -40,6 +40,7 @@ function monta(lang) {
           title: 'Sesión',
           agenda: [
             { number: 1, title: 'URBANISMO, Plan parcial', departmentSlug: 'urbanismo' },
+            { number: 3, title: 'GESTIÓN TRIBUTARIA, Impuesto', departmentSlug: 'urbanismo' },
             {
               number: 2,
               title: 'Moción del Grupo Municipal Popular sobre urbanismo',
@@ -81,6 +82,7 @@ describe.each(['es', 'ca'])('puntos del pleno en la ficha de un cargo · %s', (l
     await screen.findByText('URBANISMO, Plan parcial')
     expect(screen.queryByText(/Moción del Grupo/)).toBeNull()
     expect(screen.queryByText('URBANISMO, Antiguo')).toBeNull()
+    expect(screen.queryByText('GESTIÓN TRIBUTARIA, Impuesto')).toBeNull()
 
     const rotulo = screen.getByText(CATALOGUE[lang]['cargos.detalle.stat.agendaItems'])
     expect(rotulo.parentElement.textContent).toMatch(/1/)

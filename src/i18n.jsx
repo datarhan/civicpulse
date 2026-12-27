@@ -3748,7 +3748,7 @@ export const CATALOGUE = {
     'cargos.detalle.quejas.empty': 'Sin quejas asignadas actualmente.',
     'cargos.detalle.methodology': 'Las promesas se atribuyen al partido, no a personas.',
     'cargos.detalle.agenda.nota':
-      'Se eligen por tema, con las áreas que tiene hoy. El orden del día no siempre dice qué concejalía propone un punto: el tema se deduce del departamento que figura en él o de las palabras del título. Varios cargos comparten tema, así que aquí puede haber puntos de otra concejalía. No se cuentan las mociones, que las presentan los grupos, ni las sesiones anteriores al {fecha}, cuando se constituyó esta corporación.',
+      'Se eligen por tema, con las áreas que tiene hoy. El orden del día no siempre dice qué concejalía propone un punto: el tema se deduce del departamento que figura en él o de las palabras del título. Varios cargos comparten tema: si el título no nombra ningún departamento, el punto puede ser de otra concejalía. No se cuentan los que nombran un departamento que este cargo no lleva, ni las mociones, que las presentan los grupos, ni las sesiones anteriores al {fecha}, cuando se constituyó esta corporación.',
     'cargos.detalle.agenda.nota.residuos':
       'Tampoco la recogida de residuos: ninguna delegación la menciona por su nombre, y eso no quiere decir que nadie se encargue de ella.',
     'cargos.detalle.methodology.link': 'Leer metodología →',
@@ -7428,7 +7428,7 @@ export const CATALOGUE = {
     'cargos.detalle.quejas.empty': 'Sense queixes assignades actualment.',
     'cargos.detalle.methodology': "Les promeses s'atribueixen al partit, no a persones.",
     'cargos.detalle.agenda.nota':
-      'Es trien per tema, amb les àrees que té hui. L’ordre del dia no sempre diu quina regidoria proposa un punt: el tema es dedueix del departament que hi figura o de les paraules del títol. Diversos càrrecs comparteixen tema, així que ací pot haver-hi punts d’una altra regidoria. No es compten les mocions, que les presenten els grups, ni les sessions anteriors al {fecha}, quan es va constituir esta corporació.',
+      'Es trien per tema, amb les àrees que té hui. L’ordre del dia no sempre diu quina regidoria proposa un punt: el tema es dedueix del departament que hi figura o de les paraules del títol. Diversos càrrecs comparteixen tema: si el títol no nomena cap departament, el punt pot ser d’una altra regidoria. No es compten els que nomenen un departament que este càrrec no porta, ni les mocions, que les presenten els grups, ni les sessions anteriors al {fecha}, quan es va constituir esta corporació.',
     'cargos.detalle.agenda.nota.residuos':
       'Tampoc la recollida de residus: cap delegació l’esmenta pel seu nom, i això no vol dir que ningú no se n’encarregue.',
     'cargos.detalle.methodology.link': 'Llegir metodologia →',

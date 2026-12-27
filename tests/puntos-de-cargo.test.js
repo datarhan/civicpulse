@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-import { esMocion, MANDATO_DESDE, puntosDeCargo } from '../src/lib/puntos-de-cargo'
+import {
+  DEPARTAMENTOS,
+  departamentosDelTitulo,
+  esMocion,
+  MANDATO_DESDE,
+  puntosDeCargo,
+} from '../src/lib/puntos-de-cargo'
 
 /**
  * Qué puntos del orden del día salen junto al nombre de un cargo. La cabecera de
@@ -90,6 +96,63 @@ describe('puntosDeCargo', () => {
   })
 })
 
+describe('departamentosDelTitulo', () => {
+  it('lee la cabecera en las dos lenguas, también tras el preámbulo de urgencia', () => {
+    for (const [t, d] of [
+      ['FOMENTO ECONÓMICO, Acuerdo relativo al Día del comercio', ['fomento']],
+      ['Foment Econòmic , Expedient 4147/2024/GEN – Acord', ['fomento']],
+      ['PARTICIPACION CIUTADANA Expedient: 5363/2023/GEN Nomenament', ['participacion']],
+      ['PARTICIPACIÓ CIUTADANA: 5530/2023/GEN, Nomenament', ['participacion']],
+      ['Urgencia 8.1.RRHH, Aumento cantidades de la Policía Local', ['recursos-humanos']],
+      ['ASUNTO DE URGENCIA RECURSOS HUMANOS, Acuerdo', ['recursos-humanos']],
+      ['Asuntos de Urgencia 7.1. URBANISMO, Modificación', ['urbanismo']],
+      ["ASSUMPTE D'URGÈNCIA JOVENTUT, Expedient: 5160/2023/GEN", ['juventud']],
+      ["Assumptes d'urgència. INTERVENCIÓ, Expedient 295/2025/GEN", ['finanzas']],
+      ['SECRETARÍA (RECURSOS HUMANOS), Aprobación', ['recursos-humanos', 'secretaria']],
+      ['SECRETARIA Y SERVEI JURÍDIC, Dació compta', ['secretaria', 'servicios-juridicos']],
+    ])
+      expect(departamentosDelTitulo(t).sort(), t).toEqual(d)
+  })
+
+  it('no toma por cabecera una frase que empieza con la misma palabra', () => {
+    for (const t of [
+      'Contratación del servicio de deportes, lote 1',
+      'Adecuación al Esquema Nacional de Seguridad',
+      "Expedient: 6549/2023/GEN, Dació compta de l'informe d'intervenció",
+      '',
+      null,
+    ])
+      expect(departamentosDelTitulo(t), String(t)).toEqual([])
+  })
+})
+
+describe('puntosDeCargo · el departamento que nombra el título', () => {
+  const agendas = pleno(
+    '2026-07-27',
+    punto('FOMENTO ECONÓMICO, Calendario laboral', 'empleo-economia'),
+    punto('Expedient: 1/2026/GEN, Programa de fondos', 'empleo-economia', 2),
+  )
+
+  it('no sale en la ficha de quien no lo lleva, aunque comparta el tema', () => {
+    expect(titulos(agendas, ['Fondos Europeos'])).toEqual([
+      'Expedient: 1/2026/GEN, Programa de fondos',
+    ])
+    expect(titulos(agendas, ['Fomento económico'])).toHaveLength(2)
+  })
+
+  it('Secretaría no llega a «Servicios públicos municipales», tampoco sin cabecera', () => {
+    const sec = pleno(
+      '2025-12-01',
+      punto('SECRETARÍA, Sorteo de miembros de mesa', 'servicios-generales'),
+      punto('Expedient: 307/2025/GEN, Memòria de Secretaria', 'servicios-generales', 2),
+      punto('Expedient: 680/2025/GEN, Reglament dels servicis jurídics', 'servicios-generales', 3),
+    )
+    expect(titulos(sec, ['Servicios públicos municipales'])).toEqual([])
+    expect(titulos(sec, ['Administración y Servicios Generales'])).toHaveLength(2)
+    expect(titulos(sec, ['Juventud y Servicios Jurídicos'])).toHaveLength(1)
+  })
+})
+
 describe('sobre los datos publicados', () => {
   const agendas = lee('plenos-agendas.json')
   const cargos = lee('officials.json').officials.filter((o) => o.portfolios?.length)
@@ -123,5 +186,28 @@ describe('sobre los datos publicados', () => {
       /residus? s[oò]lids|residuos s[oó]lidos/i.test(p.title)
     expect(agendas.plenos.flatMap((p) => p.agenda).filter(esResiduos).length).toBeGreaterThan(2)
     for (const [slug, lista] of listas) expect(lista.filter(esResiduos), slug).toEqual([])
+  })
+
+  it('cada departamento de la tabla lo lleva alguien por la delegación de hoy', () => {
+    // Si una delegación cambia de nombre, sus puntos desaparecerían de todas las
+    // fichas sin que nada lo dijera. Esto lo dice, y pide releer la tabla.
+    const areas = cargos.flatMap((o) => o.portfolios)
+    for (const d of DEPARTAMENTOS)
+      expect(
+        areas.some((a) => d.areas.test(a.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase())),
+        d.id,
+      ).toBe(true)
+  })
+
+  it('ninguna ficha lista el departamento de otra: los casos medidos', () => {
+    const de = (slug) => listas.find(([s]) => s === slug)[1].map((p) => p.title)
+    expect(de('jose-luis-ramos-march').join('\n')).not.toMatch(/^(foment|participaci|transpar)/im)
+    expect(de('jose-luis-ramos-march').join('\n')).toMatch(/^medi ambient/im)
+    expect(de('rafael-gomez-sanchez').join('\n')).not.toMatch(/secretar|jur[ií]dic/i)
+    expect(de('eva-lara-catala').join('\n')).not.toMatch(/^servicis socials/im)
+    // Y siguen en la de quien sí lo lleva.
+    expect(de('jose-angel-hernandez-carrizosa').join('\n')).toMatch(/^foment/im)
+    expect(de('maria-esther-gomez-laredo').join('\n')).toMatch(/^participaci/im)
+    expect(de('david-barbancho-martinez').join('\n')).toMatch(/^servicis socials/im)
   })
 })

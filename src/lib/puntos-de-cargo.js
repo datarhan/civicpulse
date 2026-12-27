@@ -19,9 +19,11 @@ import { canonicalizeDepartments } from '../scraper/departments'
  *    razón firmada, a otra concejalía que la de Emergencia climática. No se
  *    mueve a nadie: deducir aquí otro dueño sería nombrar sin firma.
  *
- * Lo que NO arregla: varias áreas caen en el mismo `departmentSlug`, y un punto
- * con la cabecera de un departamento sale también en la ficha de otro cargo que
- * comparte ese tema (FOMENTO ECONÓMICO, en la de Fondos Europeos). La nota lo dice.
+ * Y un cuarto filtro. Varias áreas caen en el mismo `departmentSlug` —Fondos
+ * Europeos y Fomento económico, en `empleo-economia`—, así que ocho de los trece
+ * puntos de una ficha llevaban la cabecera del departamento de otro cargo. Si el
+ * título nombra un departamento que este cargo no lleva, el punto no sale. Si no
+ * nombra ninguno, sale en todas las que comparten el tema, y la nota lo dice.
  *
  * La portada cuenta los del alcalde con esta misma función, para que su cifra y
  * la de la ficha no se separen.
@@ -35,6 +37,102 @@ export const MANDATO_DESDE = '2023-06-17'
 // singular, la cabecera «Mocions» que a veces se cuela al final de otro punto.
 const MOCION = /(?:^|[^\p{L}])moci[oóò]n?(?!\p{L})/iu
 const RESIDUOS = /residu|basura|brossa|\brsu\b/i
+
+/**
+ * Los departamentos que encabezan los títulos, y por qué área delegada se lleva
+ * cada uno. Todo en minúsculas y sin tildes. `nuestra` marca las filas en que la
+ * delegación no usa el nombre del departamento y la equivalencia es una lectura
+ * nuestra: sirven para no quitar un punto, nunca para añadirlo.
+ */
+export const DEPARTAMENTOS = [
+  { id: 'fomento', titulo: /foment(?:o)? economic(?:o)?/, areas: /fomento economico/ },
+  {
+    id: 'participacion',
+    titulo: /participacio(?:n)? ciu[dt]adana|transparencia/,
+    areas: /participacion|transparencia/,
+  },
+  { id: 'integridad', titulo: /integri[dt]a[dt]/, areas: /integridad/ },
+  { id: 'servicios-sociales', titulo: /servici(?:o)?s social(?:e)?s/, areas: /accion social/ },
+  {
+    id: 'finanzas',
+    titulo: /intervencio(?:n)?|t(?:e|re)soreria|gestio(?:n)? tributaria/,
+    areas: /finanzas publicas/,
+    nuestra: true,
+  },
+  { id: 'contratacion', titulo: /contra(?:c)?tacio(?:n)?/, areas: /compra publica|contratacion/ },
+  { id: 'recursos-humanos', titulo: /recursos human(?:o)?s|rrhh/, areas: /recursos humanos/ },
+  { id: 'comercio', titulo: /comerc(?:io)?/, areas: /comercio/ },
+  { id: 'igualdad', titulo: /igual[dt]a[dt]/, areas: /igualdad/ },
+  { id: 'seguridad', titulo: /policia local/, areas: /seguridad/ },
+  { id: 'bienestar-animal', titulo: /b(?:i)?enestar animal/, areas: /bienestar animal/ },
+  { id: 'educacion', titulo: /educacio(?:n)?/, areas: /educacion/ },
+  { id: 'cultura', titulo: /cultura/, areas: /cultura/ },
+  { id: 'innovacion', titulo: /innovacio(?:n)?/, areas: /innovacion/ },
+  { id: 'juventud', titulo: /joventut|juventud/, areas: /juventud/ },
+  { id: 'urbanismo', titulo: /urbanism(?:e|o)/, areas: /urbanismo/ },
+  { id: 'actividades', titulo: /activitats|actividades/, areas: /actividades/ },
+  {
+    id: 'medio-ambiente',
+    titulo: /medi(?:o)? ambient(?:e)?/,
+    areas: /emergencia climatica|medio ambiente/,
+    nuestra: true,
+  },
+  {
+    id: 'secretaria',
+    titulo: /secretaria/,
+    areas: /administracion|secretaria/,
+    nuestra: true,
+  },
+  {
+    id: 'servicios-juridicos',
+    titulo: /serv(?:ei|icio|icis|icios) juridic(?:o)?(?:s)?/,
+    areas: /servicios juridicos/,
+  },
+]
+
+const llano = (s) =>
+  String(s ?? '')
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+
+// «Assumptes d'urgència. 8.1.», «ASUNTO DE URGENCIA», «Urgencia 8.1.»
+const PREAMBULO =
+  /^\s*(?:(?:assumptes?|asuntos?|despatx|despacho)\s+d(?:e\s+|['’]\s*))?urgencia[\s.\d]*/
+
+/**
+ * Los departamentos que nombra la CABECERA de un título. Sólo cuenta si la
+ * cabecera es eso y nada más: «CONTRATACIÓN, …» sí, «Contratación del servicio
+ * de deportes, …» no.
+ *
+ * @returns {string[]} ids de `DEPARTAMENTOS`; vacío si no nombra ninguno
+ */
+export function departamentosDelTitulo(title) {
+  const cabecera = llano(title)
+    .replace(PREAMBULO, '')
+    .split(/[,.:–\d]|\bexp/)[0]
+  let resto = cabecera
+  const ids = []
+  for (const d of DEPARTAMENTOS) {
+    const sin = resto.replace(d.titulo, ' ')
+    if (sin !== resto) ids.push(d.id)
+    resto = sin
+  }
+  return /^(?:[\s()]|\b[yi]\b)*$/.test(resto) ? ids : []
+}
+
+/** ¿Nombra el título un departamento que estas áreas no llevan? */
+function esDeOtroDepartamento(it, areas) {
+  let ids = departamentosDelTitulo(it.title)
+  // En «servicios generales» caben Secretaría, los servicios jurídicos y los
+  // públicos, de tres cargos distintos; ahí vale también que lo nombre dentro.
+  if (ids.length === 0 && it.departmentSlug === 'servicios-generales')
+    ids = DEPARTAMENTOS.filter(
+      (d) => /^(secretaria|servicios-juridicos)$/.test(d.id) && d.titulo.test(llano(it.title)),
+    ).map((d) => d.id)
+  if (ids.length === 0) return false
+  return !DEPARTAMENTOS.some((d) => ids.includes(d.id) && areas.some((a) => d.areas.test(llano(a))))
+}
 
 /** ¿Es una moción de un grupo municipal? */
 export function esMocion(title) {
@@ -57,6 +155,7 @@ export function puntosDeCargo(agendas, portfolios) {
     for (const it of p.agenda ?? []) {
       if (!it.departmentSlug || !slugs.has(it.departmentSlug)) continue
       if (esMocion(it.title)) continue
+      if (esDeOtroDepartamento(it, areas)) continue
       if (it.departmentSlug === 'medio-ambiente' && RESIDUOS.test(it.title) && !llevaResiduos)
         continue
       out.push({ plenoId: p.id, plenoDate: p.date, plenoTitle: p.title, ...it })
