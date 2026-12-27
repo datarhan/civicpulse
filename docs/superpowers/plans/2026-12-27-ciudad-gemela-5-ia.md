@@ -31,9 +31,31 @@ This file is committed while the main batch runs and before its output is opened
 5. **Every service is shown**, passed or not, in the fixed order of the list.
 6. **Gemma has not run.** The page says one model was tried. The format holds a list of models, so a second one needs data and no new code.
 
+### Amended after two reviews of this plan, still before opening any result
+
+Where this list and a task differ, this list holds.
+
+1. **Headline cases, all of them.** (a) A service is named as «más» or «menos» without a caveat only if the 2015–2020 verdict says the same and the median of the runs without failures has the same sign. (b) If it passes for the whole period but not (a), it is named in the headline with «no se mantiene si sólo se miran 2015–2020», or «no se mantiene sin las pasadas con fallos». (c) With no direction: «Sin dirección clara en ninguno de los N servicios probados; otros M no se prueban». (d) If every verdict is «casi iguales»: «Las pasadas salen casi iguales entre sí: no se prueba ninguna dirección». Services not tested are always counted in the headline.
+2. **Central run:** the medians are over all 24. If none is free of failures, the page says the run shown has one. It is chosen on the eleven-year mean and shown year by year.
+3. **2015–2020** is measured against its own chance (10,000 new trajectories on those years, same seed), its own reach and its own clean runs.
+4. **Reach** is what the engine gives when a service is held at its minimum or maximum every year. It is a recipe, not a proven limit.
+5. **Also published:** the whole euros the model answered (so the check repeats the rounding), each year's total spending (so the share is rebuilt), how many decisions touched a limit per service, the distance between runs beside the distance between chance runs, the lowest and highest deviation of every batch, and the hash of the download inside the summary.
+6. **The check says what it did not compare:** peers, dates and sentences cannot be rebuilt from public files. On this computer it also compares the download with the private runs. The pilot is not published.
+7. **Beside the figures, not at the bottom:** the panel and the year's table carry «No sabemos si la ciudad estaría mejor o peor» and «son dos repartos del mismo dinero, no una nota al Ayuntamiento». The difference has no colour. 2020, 2021, 2024 and 2025 say what happened, because the council was answering to it.
+8. **Same words, same money:** the column is «Ayuntamiento, sólo compras, contratos y ayudas», because the real city shows each service's whole spending. A service that enters says «empieza con el importe del Ayuntamiento» instead of a zero difference. Peers are a share, next to the shares of both repartos, never euros. The page says the lowest and highest do not add up.
+9. **Three notices, not one:** withdrawn for the election (only when `promises.json` says so), could not be loaded, and loading.
+10. **Changed accounts:** the page compares the real cells with today's file.
+11. **Sentences:** a sentence about the law or a fact is published only if whoever signs lists it as checked (`--comprobadas`). Marks are recomputed with today's `officials.json`. The summary carries a hash of the published texts and the check verifies it.
+12. **`/metodologia#ciudad-ia` has no results,** only the method, so it stays during a freeze and says the city goes. The sentence there about nothing being withdrawn automatically gains this exception.
+13. **The site is asked too:** `check:ciudad-ia-servida` runs after a deploy and in `monitor:health`, because a `[no-deploy]` commit or a red build would leave the old site up.
+14. **Not in `/datos`:** the catalogue would advertise files that are withdrawn. The link and its licence are on the page. Building and signing stop during a freeze (`vedaActiva`).
+15. **Kept:** the button says «Ciudad con IA» and the text at once says it is one model. The files are not in the curated list: a script writes them and a unit test replays them in CI, so a hand edit reds.
+
 ## The switch, and why it ships off
 
-`VITE_ENABLE_CIUDAD_IA` goes in neither workflow. The maintainer still has to choose a launch date and sign or discard the sentences. Launching is adding the variable to `deploy-vercel.yml` and `e2e.yml` in the same change; `tests/deploy-triggers.test.js` reds on one alone. With it off, the page, `/metodologia` and the data files show nothing of the AI city.
+`VITE_ENABLE_CIUDAD_IA` goes in neither workflow. The maintainer still has to choose a launch date and sign or discard the sentences. Launching is adding the variable to `deploy-vercel.yml` and `e2e.yml` in the same change; `tests/deploy-triggers.test.js` reds on one alone. With it off, the site shows nothing of the AI city. The repository is public: committing the two data files publishes them there whatever the switch says.
+
+**Before launch the maintainer decides, and the launch commit says so:** (1) whether saying that the period coincides with one government is enough, so close to a vote; (2) the sentences, signed or left out; (3) the date.
 
 ## Review Focus
 
