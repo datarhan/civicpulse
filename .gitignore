@@ -74,3 +74,6 @@ public/data/pleno-claims-regrounding-flags.json
 # monitor-health-cron.sh) llevan dentro el pid de quien los tiene desde el
 # 22-11-2026: sin esto salían como sin rastrear durante cada pasada.
 scripts/.*.lock/
+
+# Lo que Python compila: lleva dentro la ruta de esta máquina.
+__pycache__/

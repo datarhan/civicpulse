@@ -1,31 +1,7 @@
 import * as THREE from 'three'
+import { sustituido } from './hitos'
 import { dentro } from './trazado'
 
-const HITOS_P = [
-  [
-    [-598.8, -3667],
-    [-587.7, -3662.1],
-    [-556.7, -3648.5],
-    [-565.3, -3626.5],
-    [-597.6, -3637.6],
-    [-608.6, -3643],
-  ],
-  [
-    [-374.7, -3739.9],
-    [-392.3, -3731.8],
-    [-404.5, -3727.3],
-    [-398.1, -3707.6],
-    [-389.5, -3701.2],
-    [-354.5, -3709],
-  ],
-  [
-    [-777, -3313.6],
-    [-765.2, -3313.7],
-    [-765.1, -3305.1],
-    [-776.9, -3305.1],
-  ],
-]
-const HF = HITOS_P.map((p) => p.flat())
 const azar = (id, k) =>
   (((Math.imul(id + 1, 2654435761) ^ Math.imul(k + 7, 1597334677)) >>> 8) % 1000) / 1000
 const lin = (h) => {
@@ -153,7 +129,7 @@ export function creaEdificios(m) {
     e.cz = cz
     e.x = ex = []
     e.m = k
-    if (HF.some((h) => dentro(cx, cz, h))) {
+    if (sustituido(cx, -cz, m.modelos)) {
       e.b = k
     } else {
       let ar = 0,

@@ -585,6 +585,16 @@ function DatasetsCatalog() {
       path: '/data/ciudad/lugares.json',
       fmt: ['json'],
     },
+    {
+      name: 'Ciudad gemela · monumentos',
+      rows: ciudad?.ficheros?.hitos
+        ? cuenta(ciudad.ficheros.hitos.registros, 'modelo', 'modelos')
+        : '—',
+      updated: formatDate(ciudad?.ficheros?.hitos?.consultado),
+      source: 'Modelo propio sobre Catastro y PNOA',
+      path: '/data/ciudad/hitos.bin',
+      fmt: ['bin'],
+    },
     // Added 2026-08-02. The catalogue described itself as "Catálogo de datasets"
     // while listing 20 of the snapshots the project publishes — omitting BOE,
     // BOP, elections, the Sindicatura audits, CTBG, budget execution, obras and

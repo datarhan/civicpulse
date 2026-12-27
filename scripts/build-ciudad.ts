@@ -19,6 +19,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { type Edificio, REJILLA, type Tipo, codifica } from '../src/ciudad/formato'
 import { FUENTES, traeCatastro, traeInundacion, traeOsm, traeRelieve } from './lib/ciudad/fuentes'
+import { fichaDeHitos } from './lib/ciudad/hitos'
 import { LUGARES } from './lib/ciudad/lugares'
 import {
   type Punto,
@@ -122,6 +123,8 @@ async function main() {
     const sha256 = createHash('sha256').update(b).digest('hex')
     return [nombre, { bytes: b.length, sha256, registros, ...de }] as const
   }
+  // Los hace `build:ciudad-hitos`: aquí se quedan como están.
+  const hitos = readFileSync(join(SALIDA, 'hitos.bin'))
   const manifiesto = {
     ficheros: Object.fromEntries([
       ficha('edificios', 'bin', edificios.length, {
@@ -148,6 +151,7 @@ async function main() {
         consultado: dana.consultado,
       }),
       ficha('lugares', 'json', lugares.length, DE_OSM),
+      ['hitos', fichaDeHitos(hitos)],
     ]),
     /** En qué página oficial consta que cada lugar es municipal o que el Ayuntamiento lo lleva. */
     lugares: LUGARES.map(({ nombre, servicio, titularidad }) => ({
@@ -163,7 +167,7 @@ async function main() {
       partesDescartadas: descartadas,
     },
   }
-  const total = Object.values(bytes).reduce((s, b) => s + b.length, 0)
+  const total = Object.values(bytes).reduce((s, b) => s + b.length, hitos.length)
   // El manifiesto también se descarga. 200 bytes de margen para su fecha.
   const peso = total + JSON.stringify(manifiesto, null, 2).length + 200
   if (peso > TOPE) fallos.push(`pesa ${peso} bytes, más de ${TOPE}`)

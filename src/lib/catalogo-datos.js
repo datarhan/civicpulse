@@ -270,6 +270,13 @@ export const FICHAS = {
     codigo: 'scripts/build-ciudad.ts',
     esquema: 'src/ciudad/formato.ts',
   },
+  '/data/ciudad/hitos.bin': {
+    fila: 'datos.fila.ciudad-hitos',
+    licencia: 'propia',
+    codigo: 'scripts/build-ciudad-hitos.ts',
+    esquema: 'src/ciudad/hitos.ts',
+    nota: 'datos.licencia.nota.ciudad-hitos',
+  },
   '/data/deuda-viva.json': {
     fila: 'datos.fila.deuda-viva',
     licencia: 'ley-37-2007',

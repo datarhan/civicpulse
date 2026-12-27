@@ -1,11 +1,116 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { arcos, caj, cil, cono, gable, tinta } from './piezas'
+import { arcos, caj } from './piezas'
 import { dentro } from './trazado'
 
+const TEXTURAS = ['lisa', 'piedra', 'teja']
+
+/** ¿Hay un monumento que sustituya a este edificio? `x, y`, su centro, con el norte arriba. */
+export function sustituido(x, y, hitos) {
+  return Boolean(hitos?.hitos.some((h) => h.oculta.some((o) => dentro(x, y, o.flat()))))
+}
+
 /**
- * Los lugares que se reconocen de lejos. El sitio y la planta salen de OpenStreetMap;
- * el detalle es una versión artística.
+ * La malla de un monumento, en sus ejes: x a lo largo, y hacia arriba, z al sur. Con el
+ * color y la textura de cada cara, y los polígonos en triángulos.
+ */
+export function mallaDe({ paleta, piezas, hitos }, i) {
+  const pos = []
+  const col = []
+  const tex = []
+  const colores = paleta.map((p) => new THREE.Color(p.color))
+  for (const { pieza, x, y, z, giro } of hitos[i].puestas) {
+    const { vertices: v, caras } = piezas[pieza]
+    const c = Math.cos((giro / 128) * Math.PI)
+    const s = Math.sin((giro / 128) * Math.PI)
+    for (const { color, v: cara } of caras) {
+      const k = colores[color]
+      const t = TEXTURAS.indexOf(paleta[color].textura)
+      for (let j = 2; j < cara.length; j++)
+        for (const n of [cara[0], cara[j - 1], cara[j]]) {
+          const a = v[3 * n]
+          const b = v[3 * n + 1]
+          pos.push((a * c - b * s + x) / 100, (v[3 * n + 2] + z) / 100, -(a * s + b * c + y) / 100)
+          col.push(k.r, k.g, k.b)
+          tex.push(t)
+        }
+    }
+  }
+  const g = new THREE.BufferGeometry()
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3))
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3))
+  g.setAttribute('textura', new THREE.Float32BufferAttribute(tex, 1))
+  g.computeVertexNormals()
+  return g
+}
+
+/**
+ * Dónde va un monumento: x, z, altura del suelo y, si pisa tierra, cuánto tiene que bajar
+ * su zócalo para que ninguna esquina quede en el aire.
+ *
+ * El suelo de un edificio es el medio de su planta, como el de los demás edificios: con el
+ * más bajo, en una cuesta las puertas de arriba quedarían enterradas.
+ */
+export function asiento(h, caja3, { alt, TAB, en9, s9 }) {
+  const x = h.x
+  const z = -h.y
+  if (h.apoyo === 'tablero') {
+    const { a, b, y } = TAB
+    const largo = Math.hypot(b[0] - a[0], b[1] - a[1])
+    return {
+      x: (a[0] + b[0]) / 2,
+      z: (a[1] + b[1]) / 2,
+      y,
+      giro: -Math.atan2(b[1] - a[1], b[0] - a[0]),
+      estira: largo / (caja3.max.x - caja3.min.x),
+    }
+  }
+  if (h.apoyo === 'via') {
+    const [vx, vz, giro] = en9(s9(x, z))
+    return { x: vx, z: vz, y: alt(vx, vz) + 0.3, giro }
+  }
+  const c = Math.cos(h.giro)
+  const s = Math.sin(h.giro)
+  const suelo = (u, w) => alt(x + u * c + w * s, z - u * s + w * c)
+  const { min, max } = caja3
+  if (h.apoyo === 'cauce')
+    return { x, z, y: Math.max(suelo(min.x, 0), suelo(max.x, 0)) + 3.4, giro: h.giro }
+  const esquinas = [min.x, (min.x + max.x) / 2, max.x].flatMap((u) =>
+    [min.z, (min.z + max.z) / 2, max.z].map((w) => suelo(u, w)),
+  )
+  const y = esquinas.reduce((m, v) => m + v, 0) / esquinas.length
+  return { x, z, y, giro: h.giro, zocalo: y - Math.min(...esquinas) + 2 }
+}
+
+/** A qué distancia del principio de la vía, `[x, z, distancia]`, queda su punto más cercano. */
+export function masCerca(via, x, z) {
+  let cerca = [Infinity, 0]
+  for (let i = 1; i < via.length; i++) {
+    const [ax, az, s] = via[i - 1]
+    const [bx, bz, s2] = via[i]
+    const l = (bx - ax) ** 2 + (bz - az) ** 2 || 1
+    const t = Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / l))
+    const d = Math.hypot(x - ax - t * (bx - ax), z - az - t * (bz - az))
+    if (d < cerca[0]) cerca = [d, s + t * (s2 - s)]
+  }
+  return cerca[1]
+}
+
+/** Las paredes que tocan el suelo, alargadas hacia abajo. */
+export function alarga(g, cuanto) {
+  const p = g.attributes.position
+  const u = g.attributes.normal
+  for (let i = 0; i < p.count; i++)
+    if (p.getY(i) < 0.02 && Math.abs(u.getY(i)) < 0.5) p.setY(i, -cuanto)
+  return g
+}
+
+/**
+ * Los monumentos. Los ocho del fichero están hechos en Blender; el acueducto de Porxinos,
+ * del que no hay fotografías libres, lo dibuja el código. Sin el fichero, se queda además
+ * un tablero liso donde el puente nuevo, para que la calle no cruce el río en el aire.
+ *
+ * El sitio exacto de las paradas y del puente nuevo sale aquí de la vía y de la calle.
  */
 export function creaHitos(m) {
   const { alt, TAB, vias, edif, esc, conGris } = m
@@ -15,208 +120,63 @@ export function creaHitos(m) {
     mat.onBeforeCompile = (s) => {
       antes(s)
       s.vertexShader = s.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vH;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvH = position;')
+        .replace(
+          '#include <common>',
+          `#include <common>
+attribute float textura; varying vec3 vH, vN9; varying float vT;`,
+        )
+        .replace(
+          '#include <begin_vertex>',
+          `#include <begin_vertex>
+vH = position; vN9 = normal; vT = textura;`,
+        )
       s.fragmentShader = s.fragmentShader
         .replace(
           '#include <common>',
           `#include <common>
-varying vec3 vH; float hp(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float np(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hp(i),hp(i+vec2(1,0)),f.x),mix(hp(i+vec2(0,1)),hp(i+vec2(1,1)),f.x),f.y);}`,
+varying vec3 vH, vN9; varying float vT; float hp(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);} float np(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hp(i),hp(i+vec2(1,0)),f.x),mix(hp(i+vec2(0,1)),hp(i+vec2(1,1)),f.x),f.y);}`,
         )
+        // Las hiladas siguen a la pared, mire a donde mire, y las tejas bajan por la pendiente.
         .replace(
           '#include <color_fragment>',
           `#include <color_fragment>
-{ vec2 u=vec2(vH.x+vH.z,vH.y); float fila=floor(u.y*1.5); vec2 b=vec2(u.x*.75+mod(fila,2.)*.5,u.y*1.5), q=fract(b); float d=1.-smoothstep(.1,.5,max(fwidth(b.x),fwidth(b.y))); diffuseColor.rgb*=.82+.3*np(u*.45)+d*.16*(hp(floor(b))-.5); diffuseColor.rgb*=1.-.22*d*(1.-step(.05,q.x)*step(.08,q.y)); }`,
+{ vec2 lado=normalize(vec2(-vN9.z,vN9.x)+vec2(1e-5,0.)); float u=dot(vH.xz,lado);
+  diffuseColor.rgb*=.93+.12*np(vec2(u*.45,vH.y*.45));
+  if (vT>1.5) { float d=1.-smoothstep(.15,.6,fwidth(u*2.4)); diffuseColor.rgb*=1.-.3*d*(.5+.5*cos(u*2.4*6.2832)); }
+  else if (vT>.5) { float fila=floor(vH.y*1.5); vec2 b=vec2(u*.75+mod(fila,2.)*.5,vH.y*1.5), q=fract(b); float d=1.-smoothstep(.1,.5,max(fwidth(b.x),fwidth(b.y))); diffuseColor.rgb*=1.+d*.16*(hp(floor(b))-.5); diffuseColor.rgb*=1.-.2*d*(1.-step(.05,q.x)*step(.08,q.y)); } }`,
+        )
+        // Encendido con su servicio, se tiñe como los edificios encendidos.
+        .replace(
+          '#include <emissivemap_fragment>',
+          `#include <emissivemap_fragment>
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.42,.06)*(.45+dot(diffuseColor.rgb,vec3(.3,.59,.11))),luce*.72);`,
         )
     }
     return mat
   }
-  function hito(n, x, z, ang, y, G, o = {}) {
+  function hito(n, { x, z, y, giro }, g, o = {}) {
     const h = new THREE.Mesh(
-      mergeGeometries(G),
+      g,
       piedra(
-        conGris(
-          new THREE.MeshLambertMaterial({
-            vertexColors: true,
-            side: THREE.DoubleSide,
-          }),
-        ),
+        conGris(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })),
       ),
     )
     h.position.set(x, y, z)
-    h.rotation.y = ang
+    h.rotation.y = giro
     h.castShadow = true
     h.receiveShadow = true
-    h.userData = { n, alto: o.alto || 14, ...o }
+    h.userData = { n, alto: 14, ...o }
     esc.add(h)
     HL.push(h)
+    return h
   }
-  {
-    /* iglesia: neoclásica, dos torres */
-    const x = -582,
-      z = -3646.5,
-      a = -Math.atan2(17, 41),
-      y = alt(x, z) - 0.5,
-      P = '#efe0c2',
-      Q = '#d8c096',
-      T = '#9a5a3e',
-      G = [
-        caj(3, 0, 0, 40, 12.5, 15, P),
-        gable(3, 12.5, 0, 40.6, 4.4, 16, T),
-        caj(5, 0, 0, 34, 7, 22, P),
-        caj(5, 7, 0, 34.4, 0.5, 22.4, Q),
-        caj(-17.5, 0, 0, 2.4, 17, 13, P),
-        gable(-17.5, 17, 0, 2.4, 3.2, 13, Q),
-        caj(-18.9, 0, 0, 0.5, 5.4, 3, '#5a3a24'),
-        caj(-18.85, 8.5, 0, 0.4, 3.2, 2.2, '#4d6674'),
-        caj(-18.9, 0, -4.8, 0.7, 13, 1, Q),
-        caj(-18.9, 0, 4.8, 0.7, 13, 1, Q),
-        caj(-17.6, 13, 0, 3, 0.7, 14, Q),
-      ]
-    for (const [s, h] of [
-      [-1, 24],
-      [1, 21],
-    ]) {
-      const w = s * 9.4
-      G.push(
-        caj(-16.5, 0, w, 6, h, 6, P),
-        caj(-16.5, h - 7.4, w, 6.7, 0.6, 6.7, Q),
-        caj(-16.5, h, w, 6.8, 0.7, 6.8, Q),
-        cil(-16.5, h + 0.7, w, 2.5, 2.4, 8, P),
-        cono(-16.5, h + 3.1, w, 2.9, 2.6, 8, s < 0 ? '#3f7fa6' : T),
-        cil(-16.5, h + 5.5, w, 0.12, 2, 5, '#444'),
-      )
-      for (const [p, q, d, e] of [
-        [-3.05, 0, 0.2, 2.1],
-        [3.05, 0, 0.2, 2.1],
-        [0, -3.05, 2.1, 0.2],
-        [0, 3.05, 2.1, 0.2],
-      ])
-        G.push(caj(-16.5 + p, h - 6, w + q, d, 4.2, e, '#3a3330'))
-    }
-    hito("Església de l'Assumpció", x, z, a, y, G, { alto: 29 })
+  /** Lo que se dibuja a mano, con la textura que le toque. */
+  const aMano = (G, textura) => {
+    const g = mergeGeometries(G)
+    const t = new Float32Array(g.attributes.position.count).fill(TEXTURAS.indexOf(textura))
+    return g.setAttribute('textura', new THREE.BufferAttribute(t, 1))
   }
-  {
-    /* castillo: planta de OSM con patio */
-    const p = [
-        [-374.7, -3739.9],
-        [-386.9, -3731.2],
-        [-392.3, -3731.8],
-        [-404.5, -3727.3],
-        [-403.6, -3720],
-        [-399.9, -3710.9],
-        [-389.5, -3701.2],
-        [-381.2, -3705.9],
-        [-354.5, -3709],
-      ],
-      cx = -383,
-      cz = -3717,
-      y = alt(cx, cz) - 1,
-      S = '#cfae7c',
-      D2 = '#b8945f'
-    const s = new THREE.Shape(p.map(([a, b]) => new THREE.Vector2(a - cx, b - cz)))
-    s.holes.push(
-      new THREE.Path(p.map(([a, b]) => new THREE.Vector2((a - cx) * 0.42 + 1, (b - cz) * 0.42))),
-    )
-    const g = new THREE.ExtrudeGeometry(s, { depth: 10, bevelEnabled: false })
-    g.rotateX(Math.PI / 2)
-    g.translate(0, 10, 0)
-    const G = [tinta(g, S)]
-    p.forEach(([a, b], i) => {
-      const [c, d] = p[(i + 1) % p.length],
-        l = Math.hypot(c - a, d - b),
-        n = Math.floor(l / 2.3),
-        r = -Math.atan2(d - b, c - a)
-      for (let k = 0; k < n; k++) {
-        const t = (k + 0.5) / n
-        G.push(
-          caj(
-            (a + (c - a) * t - cx) * 0.975,
-            10,
-            (b + (d - b) * t - cz) * 0.975,
-            1.25,
-            1.3,
-            0.7,
-            S,
-            r,
-          ),
-        )
-        if (k % 2 && l > 9)
-          G.push(
-            caj(
-              (a + (c - a) * t - cx) * 1.002,
-              5.6,
-              (b + (d - b) * t - cz) * 1.002,
-              0.8,
-              1.6,
-              0.5,
-              '#4a3a2a',
-              r,
-            ),
-          )
-      }
-    })
-    const torre = (u, v, w, h) => {
-      G.push(caj(u, 0, v, w, h, w, D2), caj(u, h, v, w + 0.8, 0.5, w + 0.8, S))
-      for (const i of [-1, 0, 1])
-        for (const j of [-1, 0, 1])
-          if (i || j) G.push(caj(u + i * w * 0.42, h + 0.5, v + j * w * 0.42, 1.3, 1.4, 1.3, S))
-    }
-    torre(-14.5, -5.5, 8.5, 18)
-    G.push(caj(1.2, 0, 14.2, 3.4, 5, 1.2, '#5a3d25', 0.1))
-    hito('Castell de Riba-roja', cx, cz, 0, y, G, { alto: 21, patio: true })
-  }
-  /* puentes */
-  const PV = [-25.4, -3876.9, 50.3, Math.atan2(-42, 30)],
-    yPV = Math.max(alt(-38.5, -3898), alt(-11.5, -3856)) - 5.2
-  const gPV = () => {
-    const G = [arcos(50, 7.6, 6, 5, '#c7ab7c', 2)]
-    for (const s of [-1, 1]) G.push(caj(0, 7.6, s * 2.3, 50, 0.9, 0.4, '#b7975f'))
-    return G
-  }
-  // Sin fechas: nada en este sitio dice cuándo cambió un monumento, así que no se dibuja.
-  hito('Pont Vell', PV[0], PV[1], -Math.atan2(41.5, 27), yPV, gPV(), { alto: 11 })
-  {
-    const [a, b] = [TAB.a, TAB.b],
-      l = Math.hypot(b[0] - a[0], b[1] - a[1]),
-      G = [caj(0, -1.5, 0, l, 1.4, 12.6, '#c9c4b8')]
-    for (const s of [-1, 1]) G.push(caj(0, 0, s * 6, l, 1.1, 0.3, '#8f9aa0'))
-    for (let i = -2; i <= 2; i++) G.push(caj((i * l) / 5.2, -13, 0, 2, 12, 8.5, '#b7b1a3'))
-    hito(
-      'Pont Nou',
-      (a[0] + b[0]) / 2,
-      (a[1] + b[1]) / 2,
-      -Math.atan2(b[1] - a[1], b[0] - a[0]),
-      TAB.y,
-      G,
-      { mudo: 1, alto: 6 },
-    )
-  }
-  hito(
-    'Antiga Estació',
-    -771,
-    -3309.4,
-    0,
-    alt(-771, -3309.4) - 0.3,
-    [
-      caj(0, 0, 0, 12, 7, 8.6, '#f0dfb4'),
-      gable(0, 7, 0, 12.8, 2.6, 9.6, '#9a5a3e'),
-      caj(0, 3.3, 5.4, 14, 0.25, 2.4, '#7a4a30'),
-      caj(-3, 0, 4.35, 1.6, 2.8, 0.2, '#5a3a24'),
-      caj(3, 0, 4.35, 1.6, 2.8, 0.2, '#5a3a24'),
-      caj(0, 4.6, 4.35, 1.4, 1.4, 0.2, '#fff'),
-    ],
-    { mudo: 1, alto: 11 },
-  )
-  hito(
-    'Aqüeducte de Porxinos',
-    -2526.4,
-    -3511,
-    Math.atan2(33, 4.5),
-    alt(-2526, -3511) - 1,
-    [arcos(33, 8, 5, 2.8, '#c4a878', 1.6)],
-    { alto: 10 },
-  )
+
   /* metro: la línea 9 llega en 2015 */
   const via9 = (() => {
     let L = vias
@@ -270,48 +230,51 @@ varying vec3 vH; float hp(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*437
       Math.atan2(-(b[1] - a[1]), b[0] - a[0]),
     ]
   }
-  const s9 = (x, z) =>
-    via9.reduce(
-      (m, p) => {
-        const k = Math.hypot(p[0] - x, p[1] - z)
-        return k < m[0] ? [k, p[2]] : m
-      },
-      [1e9, 0],
-    )[1]
-  for (const [n, x, z] of [
-    ['Metro Riba-roja de Túria', 119.9, -3215.4],
-    ['Metro Masia de Traver', 1234.7, -2685.7],
-  ]) {
-    const [, , r] = en9(s9(x, z)),
-      G = []
-    for (const s of [-1, 1]) {
-      G.push(
-        caj(0, 0, s * 6.4, 62, 1.6, 5, '#d5d3cc'),
-        caj(0, 5.4, s * 6.4, 46, 0.45, 5.4, '#c8323c'),
-      )
-      for (let i = -2; i <= 2; i++) G.push(caj(i * 10, 1.6, s * 7.6, 0.4, 3.8, 0.4, '#6d757b'))
-    }
-    hito(n, x, z, r, alt(x, z) + 0.3, G, { alto: 9, metro: true })
-  }
-  const casa = m.lugares.find((l) => l.nombre === 'Ayuntamiento')
-  if (casa) {
-    const [x, z] = casa.punto,
-      e = edif.filter((q) => dentro(x, z, q.p)).sort((a, b) => b.top - a.top)[0],
-      y = e ? e.top + 0.7 : alt(x, z) + 9,
-      G = [
-        cil(0, 0, 0, 0.16, 8, 6, '#e8e8e8'),
-        cil(2.4, 0, 0, 0.14, 7, 6, '#e8e8e8'),
-        cil(-2.4, 0, 0, 0.14, 7, 6, '#e8e8e8'),
-      ]
-    const b = (u, h, K) =>
-      K.forEach((c, i) => G.push(caj(u + 1.35, h - 2.1 + i * 0.62, 0, 2.5, 0.62, 0.1, c)))
-    b(0, 8, ['#c8202c', '#f3c21b', '#c8202c'])
-    b(2.4, 6.8, ['#f3c21b', '#c8202c', '#f3c21b'])
-    b(-2.4, 6.8, ['#1d4fa3', '#1d4fa3', '#1d4fa3'])
-    hito('Ayuntamiento', x, z, 0.5, y, G, {
-      alto: 9,
+  const s9 = (x, z) => masCerca(via9, x, z)
+
+  const doy = { alt, TAB, en9, s9 }
+  m.modelos?.hitos.forEach((h, i) => {
+    const g = mallaDe(m.modelos, i)
+    g.computeBoundingBox()
+    const sitio = asiento(h, g.boundingBox, doy)
+    if (sitio.zocalo) alarga(g, sitio.zocalo)
+    if (sitio.estira) g.scale(sitio.estira, 1, 1)
+    hito(h.nombre, sitio, g, {
+      alto: h.alto,
+      mudo: h.mudo,
+      metro: h.metro,
+      modelo: true,
+      // El servicio del edificio al que sustituye: el fichero de los monumentos no lo dice.
+      servicio: edif.find((e) => e.s && sustituido(...centroDe(e), { hitos: [h] }))?.s ?? null,
+    })
+  })
+  if (!m.modelos) {
+    const l = Math.hypot(TAB.b[0] - TAB.a[0], TAB.b[1] - TAB.a[1])
+    const caja3 = new THREE.Box3(new THREE.Vector3(-l / 2, 0, 0), new THREE.Vector3(l / 2, 0, 0))
+    const G = [caj(0, -0.3, 0, l, 1.4, 11.8, '#c9c4b8')]
+    for (let i = -2; i <= 2; i++) G.push(caj((i * l) / 5, -14, 0, 1.2, 13.7, 8, '#b7b1a3'))
+    hito('Pont Nou', asiento({ apoyo: 'tablero' }, caja3, doy), aMano(G, 'lisa'), {
+      mudo: true,
+      alto: 6,
     })
   }
+  hito(
+    'Aqüeducte de Porxinos',
+    { x: -2526.4, z: -3511, y: alt(-2526, -3511) - 1, giro: Math.atan2(33, 4.5) },
+    aMano([arcos(33, 8, 5, 2.8, '#c4a878', 1.6)], 'piedra'),
+    { alto: 10 },
+  )
 
   return { HL, via9, en9 }
+}
+
+/** El centro de un edificio de la escena, otra vez con el norte arriba. */
+function centroDe(e) {
+  let x = 0
+  let z = 0
+  for (let i = 0; i < e.p.length; i += 2) {
+    x += e.p[i]
+    z += e.p[i + 1]
+  }
+  return [(2 * x) / e.p.length, (-2 * z) / e.p.length]
 }

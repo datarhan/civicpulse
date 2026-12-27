@@ -11,13 +11,16 @@
  *  · calles     clase (3 bits) | nº de cruces (5) · nº de puntos · qué puntos
  *               son cruce · puntos
  *  · suelo e inundación   clase · nº de puntos (16) · puntos
- *  · relieve    decímetros (16), por filas de oeste a este desde el norte
+ *  · relieve    decímetros, por filas de oeste a este desde el norte. Cada altura es
+ *               la diferencia con la de su izquierda (la primera de una fila, con la de
+ *               encima), de 7 en 7 bits: casi todas caben en un byte
  *
  * El alojamiento contesta 200 con el HTML de la página a un fichero que no
  * está. Por eso se comprueba la firma antes de leer nada.
  */
 export const FIRMA = [0x43, 0x50, 0x43, 0x47] as const // «CPCG»
-const VERSION = 1
+/** El relieve va por la 2: hasta el 27-12-2026 llevaba la altura entera, en 16 bits. */
+const VERSION = { edificios: 1, calles: 1, suelo: 1, relieve: 2, inundacion: 1 }
 const CABECERA = 12
 
 export const TIPOS = ['edificios', 'calles', 'suelo', 'relieve', 'inundacion'] as const
@@ -122,7 +125,12 @@ export function codifica<T extends Tipo>(tipo: T, datos: DatosDe[T]): Uint8Array
   }
   for (let i = 0; i < lista.length; i++) {
     if (tipo === 'relieve') {
-      u16(Math.round((lista[i] as number) * 10), 'altura')
+      const dm = (k: number) =>
+        k < 0 ? 0 : entero(Math.round((lista[k] as number) * 10), 65535, 'altura')
+      const d = dm(i) - dm(i % REJILLA.columnas ? i - 1 : i - REJILLA.columnas)
+      let z = d < 0 ? -2 * d - 1 : 2 * d
+      for (; z > 127; z >>= 7) partes.push((z & 127) | 128)
+      partes.push(z)
     } else if (tipo === 'edificios') {
       const e = lista[i] as Edificio
       const anio = entero(e.aparece - PRIMER_ANIO, 15, `año ${e.aparece}`)
@@ -147,7 +155,7 @@ export function codifica<T extends Tipo>(tipo: T, datos: DatosDe[T]): Uint8Array
     }
   }
   const sale = new Uint8Array(CABECERA + partes.length)
-  sale.set([...FIRMA, VERSION, TIPOS.indexOf(tipo)])
+  sale.set([...FIRMA, VERSION[tipo], TIPOS.indexOf(tipo)])
   new DataView(sale.buffer).setUint32(8, lista.length, true)
   sale.set(partes, CABECERA)
   return sale
@@ -157,9 +165,10 @@ export function descodifica<T extends Tipo>(tipo: T, b: ArrayBuffer): DatosDe[T]
   const v = new DataView(b)
   if (b.byteLength < CABECERA || FIRMA.some((f, i) => v.getUint8(i) !== f))
     throw new Error(`${tipo}: no es un fichero de la ciudad`)
-  if (v.getUint8(4) !== VERSION) throw new Error(`${tipo}: versión ${v.getUint8(4)} desconocida`)
   if (v.getUint8(5) !== TIPOS.indexOf(tipo))
     throw new Error(`${tipo}: el fichero es de ${TIPOS[v.getUint8(5)] ?? 'otro tipo'}`)
+  if (v.getUint8(4) !== VERSION[tipo])
+    throw new Error(`${tipo}: versión ${v.getUint8(4)} desconocida`)
 
   let i = CABECERA
   const u8 = () => v.getUint8(i++)
@@ -172,8 +181,18 @@ export function descodifica<T extends Tipo>(tipo: T, b: ArrayBuffer): DatosDe[T]
       i += 2
       return v.getInt16(i - 2, true) / 4
     })
+  const sale: unknown[] = []
+  const dm: number[] = []
   const lee = {
-    relieve: () => u16() / 10,
+    relieve: () => {
+      let z = 0
+      let b = 128
+      for (let s = 0; b & 128; s += 7) z |= ((b = u8()) & 127) << s
+      const k = sale.length
+      const antes = k % REJILLA.columnas ? k - 1 : k - REJILLA.columnas
+      dm.push((z & 1 ? -(z + 1) / 2 : z / 2) + (dm[antes] ?? 0))
+      return dm[k] / 10
+    },
     edificios: (): Edificio => {
       const a = u8()
       const u = u8()
@@ -201,7 +220,6 @@ export function descodifica<T extends Tipo>(tipo: T, b: ArrayBuffer): DatosDe[T]
   }[tipo] as () => unknown
 
   const n = v.getUint32(8, true)
-  const sale: unknown[] = []
   try {
     for (let k = 0; k < n; k++) sale.push(lee())
   } catch {

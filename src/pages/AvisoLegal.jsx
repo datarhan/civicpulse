@@ -205,7 +205,9 @@ export default function AvisoLegal() {
           posición de los lugares municipales son de los colaboradores de OpenStreetMap (ODbL). El
           relieve es una obra derivada del modelo digital del terreno MDT05 del Instituto Geográfico
           Nacional (CC BY 4.0 scne.es). La zona inundada en octubre de 2024 es de la Generalitat,
-          publicada por el Institut Cartogràfic Valencià (CC BY 4.0).
+          publicada por el Institut Cartogràfic Valencià (CC BY 4.0). Los monumentos son modelos
+          propios: su planta sale del Catastro y es obra derivada de PNOA 2024 CC-BY 4.0 scne.es, y
+          sus alturas se estimaron mirando fotografías de Wikimedia Commons, que no se reproducen.
         </p>
       </Card>
 

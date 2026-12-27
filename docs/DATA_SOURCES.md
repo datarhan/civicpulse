@@ -771,6 +771,7 @@ overwrites it. Change the bot's SQLite instead.
   | `calles.bin`, `suelo.bin`, `lugares.json` | OpenStreetMap                           | ODbL                     |
   | `relieve.bin`                             | IGN, 5 m terrain model averaged to 40 m | CC BY 4.0 scne.es        |
   | `inundacion.bin`                          | ICV, October 2024 flood footprint       | CC BY 4.0 Generalitat    |
+  | `hitos.bin`                               | our own Blender models of landmarks     | ours; see below          |
 
   `ciudad.json` is the manifest: bytes, hash, rows, credit and access date of each.
 
@@ -789,6 +790,13 @@ overwrites it. Change the bot's SQLite instead.
   (`sinAnio`). Demolished buildings are not in the source.
 - **What is dropped** — parts under 14 m² and parts without floors. The script
   prints how many.
+- **Landmarks** — `scripts/blender/hitos.py` → `build:ciudad-hitos` (needs Blender
+  5.2) → `src/ciudad/hitos.ts` format. Plans from the Catastro, orientation and
+  sizes from the PNOA orthophoto, heights and details estimated by looking at
+  Commons photographs, none of them copied; the manifest lists their authors.
+  Each says which Catastro pieces it hides; the published-file test checks it
+  hides only its own building. `build:ciudad` keeps the file as it is. Without
+  it the page draws the Catastro volumes instead.
 - **Places** — `lugares.ts` is a closed list, each with the official page that says
   the council owns or runs it. OSM gives the position, never the ownership.
 

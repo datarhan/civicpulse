@@ -504,7 +504,7 @@ export const CATALOGUE = {
     'ciudad.antetitulo': 'Laboratorio · experimento',
     'ciudad.titulo': 'Ciudad gemela',
     'ciudad.entrada':
-      'Riba-roja de Túria en tres dimensiones, con lo que entró y lo que salió del Ayuntamiento cada año y en qué servicios se gastó. Es un experimento: los edificios, las calles, el relieve, los usos del suelo, la zona inundada y las cuentas salen de datos públicos; tejados, árboles, tráfico y gente son dibujo.',
+      'Riba-roja de Túria en tres dimensiones, con lo que entró y lo que salió del Ayuntamiento cada año y en qué servicios se gastó. Es un experimento: los edificios, las calles, el relieve, los usos del suelo, la zona inundada y las cuentas salen de datos públicos; tejados, árboles, tráfico y gente son dibujo, y los monumentos, los puentes y las estaciones son modelos hechos a mano.',
     'ciudad.escena': 'La ciudad y las cuentas de un año',
     'ciudad.sinCuentas':
       'No se han podido cargar las cuentas, así que no se enseña ninguna cifra. Prueba a recargar la página.',
@@ -569,7 +569,8 @@ export const CATALOGUE = {
     'ciudad.creditos.relieve': 'Relieve: IGN, CC BY 4.0 scne.es',
     'ciudad.creditos.inundacion':
       'Inundación: CC BY 4.0 Generalitat, Institut Cartogràfic Valencià',
-    'ciudad.ilustracion.corta': 'Tejados, árboles, tráfico y gente son ilustración',
+    'ciudad.ilustracion.corta':
+      'Tejados, árboles, tráfico y gente son ilustración; los monumentos, modelos hechos a mano',
     'ciudad.escena.teclas': 'Dibujo de la ciudad. Con el foco aquí, las flechas mueven el mapa.',
     'ciudad.escena.cargando': 'Dibujando la ciudad…',
     'ciudad.escena.lista':
@@ -595,6 +596,8 @@ export const CATALOGUE = {
     'ciudad.ficha.uso': 'Uso',
     'ciudad.ficha.plantas': 'Plantas, en su parte más alta',
     'ciudad.ficha.artistica': 'Versión artística: no es su forma exacta.',
+    'ciudad.ficha.modelo':
+      'Modelo hecho a mano sobre la planta del Catastro o la vista aérea, mirando fotografías. Las alturas y los detalles son estimados: no sirve para medir.',
     'ciudad.uso.residencial': 'Vivienda',
     'ciudad.uso.agrario': 'Agrario',
     'ciudad.uso.industrial': 'Industrial',
@@ -611,6 +614,8 @@ export const CATALOGUE = {
       'Las formas están simplificadas y no tienen valor catastral. No sirven para medir una parcela ni para saber de quién es.',
     'ciudad.limites.ilustracion':
       'Tejados, ventanas, árboles, farolas, pasos de cebra, tráfico y gente son ilustración. Las alturas suponen unos 3 metros por planta, y al menos 7 en las naves. Los monumentos, los puentes y las estaciones se dibujan igual todos los años: esta página no dice cuándo cambiaron.',
+    'ciudad.limites.monumentos':
+      'La iglesia, el castillo, el Ayuntamiento, los dos puentes, la antigua estación y las dos paradas de metro son modelos hechos a mano mirando fotografías y la vista aérea. Las alturas están estimadas y pueden fallar en varios metros. El acueducto de Porxinos es un dibujo, sin medidas. Las casas de alrededor salen del Catastro.',
     'ciudad.fuentes.titulo': 'Fuentes y licencias',
     'ciudad.fuentes.cuentas': 'Cuentas y población.',
     'ciudad.fuentes.edificios': 'Edificios.',
@@ -620,6 +625,8 @@ export const CATALOGUE = {
     'ciudad.fuentes.lugares.donde': 'En qué fuente oficial consta cada uno',
     'ciudad.fuentes.relieve': 'Relieve.',
     'ciudad.fuentes.inundacion': 'Zona inundada.',
+    'ciudad.fuentes.hitos': 'Monumentos y edificios singulares.',
+    'ciudad.fuentes.hitos.fotos': 'Fotografías que se miraron, sin reproducir ninguna',
     'ciudad.fuentes.consultado': 'Consultado el {dia}.',
     'ciudad.ia.modos': 'Qué ciudad ves',
     'ciudad.ia.modo.real': 'Ciudad real',
@@ -1831,8 +1838,11 @@ export const CATALOGUE = {
     'datos.fila.ciudad-inundacion': 'Un contorno de la zona inundada en octubre de 2024',
     'datos.fila.ciudad-lugares':
       'Un lugar municipal o un colegio público que el Ayuntamiento conserva, con el servicio al que corresponde',
+    'datos.fila.ciudad-hitos': 'Un monumento, un puente o una estación, modelado a mano',
     'datos.licencia.nota.ciudad-edificios':
       'A partir de datos de la D.G. del Catastro. Sin valor catastral.',
+    'datos.licencia.nota.ciudad-hitos':
+      'La planta sale del Catastro y de PNOA 2024 CC-BY 4.0 scne.es. Las alturas son estimadas.',
     'datos.fila.deuda-viva': 'Un año de deuda viva, con el reparto de los demás ayuntamientos',
     'datos.fila.ipc': 'La serie del índice de precios con que se deflacta',
     'datos.fila.eficiencia-findings': 'Un hallazgo de eficiencia firmado',
@@ -4819,7 +4829,7 @@ export const CATALOGUE = {
     'ciudad.antetitulo': 'Laboratori · experiment',
     'ciudad.titulo': 'Ciutat bessona',
     'ciudad.entrada':
-      'Riba-roja de Túria en tres dimensions, amb el que va entrar i el que va eixir de l’Ajuntament cada any i en quins serveis es va gastar. És un experiment: els edificis, els carrers, el relleu, els usos del sòl, la zona inundada i els comptes ixen de dades públiques; teulades, arbres, trànsit i gent són dibuix.',
+      'Riba-roja de Túria en tres dimensions, amb el que va entrar i el que va eixir de l’Ajuntament cada any i en quins serveis es va gastar. És un experiment: els edificis, els carrers, el relleu, els usos del sòl, la zona inundada i els comptes ixen de dades públiques; teulades, arbres, trànsit i gent són dibuix, i els monuments, els ponts i les estacions són models fets a mà.',
     'ciudad.escena': 'La ciutat i els comptes d’un any',
     'ciudad.sinCuentas':
       'No s’han pogut carregar els comptes, així que no es mostra cap xifra. Prova a recarregar la pàgina.',
@@ -4882,7 +4892,8 @@ export const CATALOGUE = {
       'Edificis: elaboració pròpia a partir de dades de la D.G. del Catastro',
     'ciudad.creditos.relieve': 'Relleu: IGN, CC BY 4.0 scne.es',
     'ciudad.creditos.inundacion': 'Inundació: CC BY 4.0 Generalitat, Institut Cartogràfic Valencià',
-    'ciudad.ilustracion.corta': 'Teulades, arbres, trànsit i gent són il·lustració',
+    'ciudad.ilustracion.corta':
+      'Teulades, arbres, trànsit i gent són il·lustració; els monuments, models fets a mà',
     'ciudad.escena.teclas': 'Dibuix de la ciutat. Amb el focus ací, les fletxes mouen el mapa.',
     'ciudad.escena.cargando': 'Dibuixant la ciutat…',
     'ciudad.escena.lista':
@@ -4908,6 +4919,8 @@ export const CATALOGUE = {
     'ciudad.ficha.uso': 'Ús',
     'ciudad.ficha.plantas': 'Plantes, en la part més alta',
     'ciudad.ficha.artistica': 'Versió artística: no és la seua forma exacta.',
+    'ciudad.ficha.modelo':
+      'Model fet a mà sobre la planta del Cadastre o la vista aèria, mirant fotografies. Les altures i els detalls són estimats: no servix per a mesurar.',
     'ciudad.uso.residencial': 'Vivenda',
     'ciudad.uso.agrario': 'Agrari',
     'ciudad.uso.industrial': 'Industrial',
@@ -4924,6 +4937,8 @@ export const CATALOGUE = {
       'Les formes estan simplificades i no tenen valor cadastral. No servixen per a mesurar una parcel·la ni per a saber de qui és.',
     'ciudad.limites.ilustracion':
       'Teulades, finestres, arbres, fanals, passos de zebra, trànsit i gent són il·lustració. Les altures suposen uns 3 metres per planta, i almenys 7 en les naus. Els monuments, els ponts i les estacions es dibuixen igual tots els anys: esta pàgina no diu quan van canviar.',
+    'ciudad.limites.monumentos':
+      'L’església, el castell, l’Ajuntament, els dos ponts, l’antiga estació i les dos parades de metro són models fets a mà mirant fotografies i la vista aèria. Les altures estan estimades i poden fallar en uns quants metres. L’aqüeducte de Porxinos és un dibuix, sense mesures. Les cases del voltant ixen del Cadastre.',
     'ciudad.fuentes.titulo': 'Fonts i llicències',
     'ciudad.fuentes.cuentas': 'Comptes i població.',
     'ciudad.fuentes.edificios': 'Edificis.',
@@ -4933,6 +4948,8 @@ export const CATALOGUE = {
     'ciudad.fuentes.lugares.donde': 'En quina font oficial consta cadascun',
     'ciudad.fuentes.relieve': 'Relleu.',
     'ciudad.fuentes.inundacion': 'Zona inundada.',
+    'ciudad.fuentes.hitos': 'Monuments i edificis singulars.',
+    'ciudad.fuentes.hitos.fotos': 'Fotografies que es van mirar, sense reproduir-ne cap',
     'ciudad.fuentes.consultado': 'Consultat el {dia}.',
     'ciudad.ia.modos': 'Quina ciutat veus',
     'ciudad.ia.modo.real': 'Ciutat real',
@@ -6049,8 +6066,11 @@ export const CATALOGUE = {
     'datos.fila.ciudad-inundacion': 'Un contorn de la zona inundada l’octubre de 2024',
     'datos.fila.ciudad-lugares':
       'Un lloc municipal o un col·legi públic que l’Ajuntament conserva, amb el servei al qual correspon',
+    'datos.fila.ciudad-hitos': 'Un monument, un pont o una estació, modelat a mà',
     'datos.licencia.nota.ciudad-edificios':
       'A partir de dades de la D.G. del Catastro. Sense valor cadastral.',
+    'datos.licencia.nota.ciudad-hitos':
+      'La planta ix del Cadastre i de PNOA 2024 CC-BY 4.0 scne.es. Les altures són estimades.',
     'datos.fila.deuda-viva': 'Un any de deute viu, amb el repartiment dels altres ajuntaments',
     'datos.fila.ipc': 'La sèrie de l’índex de preus amb què es deflacta',
     'datos.fila.eficiencia-findings': 'Una troballa d’eficiència signada',

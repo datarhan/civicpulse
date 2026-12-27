@@ -280,6 +280,7 @@ export async function montaCiudad(caja, ficheros, o) {
         edificiosDibujados: dibujados(),
         lugaresEncendidos: est.servicio ? edif.filter((e) => e.s === est.servicio).length : 0,
         triangulos: ultimos,
+        monumentos: m.hitos.HL.filter((h) => h.userData.modelo).length,
       }),
       destruye,
     }
@@ -288,6 +289,8 @@ export async function montaCiudad(caja, ficheros, o) {
       U.gris.value = est.servicio ? 0.82 : 0
       m.calles.enciende(donde === 'calles')
       vida.parques.visible = donde === 'parques'
+      for (const { material, userData } of m.hitos.HL)
+        material.userData.luce.value = est.servicio && userData.servicio === est.servicio ? 1 : 0
       pintaEdificios({ servicio: est.servicio, elegido: est.elegido })
       repasaRotulos()
       m.pinta()
@@ -350,16 +353,11 @@ export async function montaCiudad(caja, ficheros, o) {
     function toca(e) {
       if (est.inundada) return
       const casa = busca(e)
-      let hito = ray.intersectObjects(m.hitos.HL.filter((h) => h.visible))[0]
-      const castillo = m.hitos.HL.find((h) => h.userData.patio)
-      if (!casa && !hito && castillo) {
-        const caja3 = new THREE.Box3().setFromObject(castillo)
-        if (ray.ray.intersectBox(caja3, new THREE.Vector3()))
-          hito = { object: castillo, distance: 0 }
-      }
+      const hito = ray.intersectObjects(m.hitos.HL.filter((h) => h.visible))[0]
       if (hito && (!casa || hito.distance < casa.a + 2)) {
         est.elegido = -1
-        o.alTocar({ tipo: 'hito', nombre: hito.object.userData.n })
+        const { n, modelo } = hito.object.userData
+        o.alTocar({ tipo: 'hito', nombre: n, modelo })
       } else if (casa) {
         est.elegido = casa.e.id
         o.alTocar({ tipo: 'edificio', uso: casa.e.uso, plantas: casa.e.mf })
