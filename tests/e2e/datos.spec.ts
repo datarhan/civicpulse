@@ -78,6 +78,62 @@ test.describe('Datos (/datos)', () => {
     await expect(page.locator('[data-ficha-catalogo]').getByText(/^1 \S+s$/)).toHaveCount(0)
   })
 
+  // El catálogo nació con ocho columnas y pasó a diez sin que se moviera el ancho
+  // al que deja de ser tabla: de 1240 a 1620 px de ventana, un portátil, la
+  // página entera se desplazaba de lado hasta 362 px (medido el 27-12-2026).
+  // mobile.spec.ts no lo veía: su barrido con la barra lateral acaba en 1100. La
+  // densidad amplia va porque ensancha el texto más que la fuente de la CI.
+  for (const idioma of ['es', 'ca']) {
+    for (const density of ['comfortable', 'spacious']) {
+      test(`el catálogo cabe junto a la barra lateral (${idioma}, ${density})`, async ({
+        page,
+      }) => {
+        await page.addInitScript(
+          ([l, d]) => {
+            localStorage.setItem('cp:lang', l)
+            localStorage.setItem('cp:tweaks', JSON.stringify({ density: d }))
+          },
+          [idioma, density],
+        )
+        await page.goto('/datos', { waitUntil: 'networkidle' })
+        await expect(page.locator('html')).toHaveAttribute('lang', idioma)
+        await expect(page.locator('[data-ficha-catalogo]').first()).toBeVisible()
+
+        const modos = new Set<string>()
+        for (const width of [768, 1024, 1239, 1280, 1366, 1440, 1536, 1679, 1680, 1920]) {
+          await page.setViewportSize({ width, height: 900 })
+          const m = await page.evaluate(() => {
+            const caja = document.querySelector('.cp-catalogo-caja')!.getBoundingClientRect()
+            const celdas = [...document.querySelectorAll('.cp-catalogo tbody :is(th, td)')]
+            return {
+              sobra: document.documentElement.scrollWidth - window.innerWidth,
+              modo: getComputedStyle(document.querySelector('.cp-catalogo')!).display,
+              celdas: celdas.length,
+              // Una celda fuera de la caja, o un texto fuera de su celda.
+              fuera: celdas
+                .filter((c) => {
+                  const r = c.getBoundingClientRect()
+                  return (
+                    r.width === 0 ||
+                    r.left < caja.left - 1 ||
+                    r.right > caja.right + 1 ||
+                    c.scrollWidth > c.clientWidth + 1
+                  )
+                })
+                .map((c) => c.textContent),
+            }
+          })
+          modos.add(m.modo)
+          expect(m.celdas, `${width} px: diez celdas por fichero`).toBeGreaterThan(300)
+          expect(m.sobra, `${width} px: la página se desplaza de lado`).toBe(0)
+          expect(m.fuera, `${width} px: celdas que se salen`).toEqual([])
+        }
+        // Que haya medido las dos maquetas: los bloques y la tabla.
+        expect([...modos].sort()).toEqual(['block', 'table'])
+      })
+    }
+  }
+
   // Del 13-jul al 4-oct-2026 la tarjeta del registro de asociaciones pintó
   // correos dentro del nombre de una entidad: el PDF de julio estrenó una columna
   // CIF que el parser no conocía. Las pruebas del parser miran el JSON; ésta mira
