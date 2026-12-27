@@ -465,8 +465,9 @@ Beyond those:
   told «Ya está publicada». What is approved is the extract, not the issue: the
   plain-text refusals are a first filter, not a proof, and every extract carries a new code, so after a new label read the extract again. A reply whose form has no date field is dated the day it is confirmed; a `resultado-response` that leaves its date blank takes the day the issue was opened, and the extract shows it. The extract is trusted because the workflow
   wrote it, so no other workflow may comment on an issue with text taken from
-  it. None of this has run on GitHub until it is on `main`: `issue_comment`
-  runs only from the default branch. `ingest-pleno-votes.yml` publishes a vote
+  it. `issue_comment` runs only from the default branch, so a pull request
+  cannot exercise a change to this gate: it takes effect once it is on `main`.
+  `ingest-pleno-votes.yml` publishes a vote
   record, not a reply, through the same gate and reader. Promise, competencia,
   opinion and roster-correction replies have no workflow: a maintainer runs
   `npm run reply`, `competencia-reply`, `opinion replica` or

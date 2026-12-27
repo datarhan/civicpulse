@@ -5,17 +5,15 @@ description: Use when asked to create, update, re-run or publish a journalist-ag
 
 # Biografía de concejal (journalist agent, end to end)
 
-Operating procedure distilled from the Robert Raga (v4) and Rafael Gómez Sánchez
-arcs (2026-07). The pipeline generates the draft; the CURATOR REVIEW is where the
+The pipeline generates the draft; the curator review is where the
 editorial value and libel safety live — never skip it, never promote a raw draft.
 
 **Input:** the councillor's name or slug (`$ARGUMENTS`). Resolve against
 `public/data/officials.json` first — get exact `slug`, `name`, `party`, `portfolios`.
-NEVER pattern-guess the slug from the acta name: officials slugs drop middle names
+Don't guess the slug from the acta name: officials slugs drop middle names
 (`alberto-gimeno-calvo`, not `alberto-jose-gimeno-calvo`) and a wrong `--subject-slug`
-silently breaks BOTH the agent's officials enrichment and the /cargos bioReportRoutes
-join (2026-07-31: Gimeno run had to be killed, the assignment slug-fixed via one-shot
-script, the stale draft purged, and the run relaunched).
+silently breaks both the agent's officials enrichment and the /cargos bioReportRoutes
+join, and the run has to be repeated.
 
 ## Phase 0 — Prerequisites
 
@@ -24,7 +22,7 @@ script, the stale draft purged, and the run relaunched).
 - Env: the repo has NO dotenv — always `set -a && source .env && set +a` before metered/LLM commands.
 - Backend policy: `LLM_BACKEND=claude-code LLM_CONCURRENCY=1` (coste cero, plan Max — avoid
   dollar-number literals in this file; the skill runtime interpolates them as positional args).
-  NEVER default to metered openai for curation; NEVER auto-start ollama.
+  Don't use metered openai for curation, and don't auto-start ollama.
 - Embed corpus for semantic recall exists (`.embed-cache/agent-corpus.jsonl`); rebuild only if stale.
 
 ## Phase 1 — Assign
@@ -41,12 +39,13 @@ npm run journalist:assign -- --id <assignmentId> --kind biography \
 ## Phase 2 — Run (background, 15–40 min)
 
 ```bash
-set -a && source .env && set +a && LLM_BACKEND=claude-code LLM_CONCURRENCY=1 \
+set -a && source .env && set +a && \
+  LLM_BACKEND=claude-code LLM_ZERO_COST_ONLY=1 LLM_CONCURRENCY=1 \
   npm run journalist:run -- <assignmentId> 2>&1 | tee "${TMPDIR:-/tmp}/journalist-run-<slug>.log"
 ```
 
 Output: draft in `editorial/journalist-drafts/journalist-reports-suggestions.json` + chunk
-`editorial/journalist-drafts/<assignmentId>.draft.json` (gitignored dir; NEVER under `public/`, which
+`editorial/journalist-drafts/<assignmentId>.draft.json` (gitignored dir; never under `public/`, which
 is served). Pass `--seed editorial/investigaciones/<slug>/fuentes.json` when the investigative
 pass (skill `investigar-cargo`) has located sources the planner would miss.
 
@@ -57,11 +56,10 @@ safe in a private repo does not announce itself when visibility changes.
 
 A draft is promoted with `npm run promote-report`, which is what puts the **reviewed** version
 under `public/data/journalist-reports/`. The draft itself never needs to be in git — it lives
-on disk and is read by path. The 27 drafts that were public were untracked on 2026-09-25
-(`git rm --cached`; history purge is the operator's call, see `docs/REVIEW_2026-09.md`), so
-`tests/editorial-fuera-de-git.test.js` now reds if **anything** is tracked under `editorial/`.
+on disk and is read by path. `tests/editorial-fuera-de-git.test.js` reds if anything is
+tracked under `editorial/`.
 
-## Phase 3 — Forensic curator review (MANDATORY before promote)
+## Phase 3 — Forensic curator review (required before promote)
 
 Read the draft's sections, sources, warnings. Then:
 
@@ -86,7 +84,7 @@ Read the draft's sections, sources, warnings. Then:
    pair must appear in any cited excerpt.
    **Garble propagation:** when you remove a Whisper-garbled quote card or homonym row, grep the
    NARRATIVE BODIES for the same strings — synth propagates garbles into prose with invented
-   glosses (2026-07-31: «Edifican Heredado» → published as a «plan de rehabilitación de
+   glosses (example: «Edifican Heredado» → published as a «plan de rehabilitación de
    vivienda» when Pla Edificant is the schools program). Also check that «intervenciones suyas»
    claims trace to a nominal floor-call in the transcript, not just a bloc-level claim row.
 5. **Apply fixes to the DRAFT** via a one-shot validated script (pattern: read
@@ -130,10 +128,10 @@ are in it — slice the subject's rows:
 
 **B2. Corroboration sources for the recurring lagunas.** The maintained source matrix —
 what each source gives, how it is reached today, its limit and how it is cited — is
-`.claude/skills/investigar-cargo/references/fuentes.md`, re-measured since this list was written
-(2026-07-31); when the two disagree, it wins. What stays here is biography-specific:
+`.claude/skills/investigar-cargo/references/fuentes.md`; when the two disagree, it wins.
+What stays here is biography-specific:
 
-- **Mandate starts pre-2023 — SOLVED.** The historic actas archive is at
+- **Mandate starts pre-2023.** The historic actas archive is at
   `https://www.ribarroja.es/es/1_transparencia_activa_e_informacion_sobre_la_corporacion_municipal/plenos`
   → per-year pages `/es/plenos/<2013-2019>` and `/es/ayuntamiento/plenos/<2008-2011>/…`. Key
   documents already fetched and cited: **acta constitutiva 13-06-2015**
@@ -144,7 +142,7 @@ what each source gives, how it is reached today, its limit and how it is cited �
   **acta 10-03-2010** (Raga + Hernández concejales 2007-2011). The 2019 delegation decree was
   withdrawn from the 25-06-2019 session (redone later) — per-área 2019 delegations need the
   following pleno's acta.
-- **List positions per election — SOLVED for every municipal election 2003–2023.** The BOP
+- **List positions per election, 2003–2023.** The BOP
   issue or anuncio for each year, and why 2003, 2007 and 2023 are not in the daily bulletin
   (they ran in a supplement), are in `fuentes.md` (its «BOP de València — cómo se busca de verdad» paragraph); old bulletins need
   `buscar-bop-historico.ts --texto` (shifted glyphs). Beware in-town homonyms on OTHER lists
@@ -159,7 +157,7 @@ what each source gives, how it is reached today, its limit and how it is cited �
   a current colegiada; absence ≠ no título). Log as attempted.
 - Birth dates and family: NO lawful public source — these stay honest gaps, never «covered».
 
-**C. Comprobaciones (conflict checks — contracts-first, NEVER social-graph-first).**
+**C. Comprobaciones (conflict checks — start from contracts, never from the social graph).**
 
 - Nominal sweep: subject surnames vs all contract assignees in `tenders.json`.
 - Competition indicators of the subject's áreas vs corpus baseline (fields `numberOfProposals`,
@@ -189,7 +187,7 @@ npm run promote-report -- <assignmentId> --curator "Sergei Lutchenko" \
 - Promote auto-prunes uncited ledger rows (published contract = cited sources).
 - **`curatorNotes` RENDER PUBLICLY** in the `/laboratorio/agentes` CuratorNotesBlock expander
   (any note opening with `REVISIÓN DE CURADURÍA` / `CORRECCIÓN` / `AMPLIACIÓN` / `VIGILANCIA` …).
-  So describe what you DID, but **NEVER quote back the content you EXCLUDED** — not homonym
+  So describe what you did, but never quote back the content you excluded — not homonym
   search noise, not removed ASR floor-quotes, not accusatory exchanges you dropped. Write «se
   retiraron citas de floor ASR no verificables» / «ruido web de baja confianza por homonimia» /
   «un intercambio de tono acusatorio», NOT the strings themselves: a note that names the
