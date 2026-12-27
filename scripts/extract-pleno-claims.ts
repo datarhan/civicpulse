@@ -204,7 +204,12 @@ async function runOne(
     const map = JSON.parse(readFileSync(mapPath, 'utf8')) as SpeakerMap
     const published = parseDiarizedTranscript(transcript)
     const alignment = alignSpeakerMap({ published, map })
-    resolveBloc = blocResolverFor(published, alignment)
+    // Se busca la cita en lo que leyó el modelo: una línea oculta con las mismas
+    // palabras no puede poner el grupo. Son las mismas líneas y en el mismo orden.
+    resolveBloc = blocResolverFor(
+      filtro ? parseDiarizedTranscript(filtro.texto) : published,
+      alignment,
+    )
     process.stdout.write(
       `[extract·claims]   ${plenoId} · speaker map: ${map.rows.filter((r) => !r.weak).length} ` +
         `vouched row(s), ${alignment.stats.aligned}/${published.length} transcript line(s) attributed\n`,

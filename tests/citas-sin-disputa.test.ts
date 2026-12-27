@@ -80,6 +80,8 @@ describe('ocultarDisputas', () => {
     ['tiene otro número de líneas', TEXTO.replace(/\n[^\n]*\n$/, '\n'), FICHA],
     ['habla de una línea que el texto no trae', TEXTO.replace('1.115', '115'), FICHA],
     ['trae menos filas marcadas de las que cuenta', TEXTO, { ...FICHA, items: [FICHA.items[1]] }],
+    ['trae menos horas estimadas de las que cuenta', TEXTO, { ...FICHA, items: [FICHA.items[0]] }],
+    ['trae filas sin forma', TEXTO, { ...FICHA, items: [{}, {}] }],
     ['no es una ficha', TEXTO, {}],
     ['es ilegible', TEXTO, null],
   ])('se niega si la ficha %s', (_, texto, ficha) => {
@@ -266,8 +268,61 @@ describe('extract-pleno-claims, la orden de verdad', () => {
     expect(r.items).toEqual([])
     expect(r.salida).toMatch(/px: .*no se extrae/)
     // Ni vacía ni backend caído: saltada, con su motivo, y no sale 0.
-    expect(r.salida).toMatch(/attempted 0 · .*skipped .*disputas.*=1/)
+    expect(r.salida).toMatch(/(^|[^-])attempted 0 · .*skipped .*disputas.*=1/m)
     expect(r.codigo).toBe(1)
+  }, 60_000)
+
+  it('una ficha ilegible: no pregunta a nadie', async () => {
+    const r = await corre((raiz) => {
+      mkdirSync(join(raiz, 'pleno-disputas'))
+      writeFileSync(join(raiz, 'pleno-disputas/px.json'), '{')
+    })
+    expect(r.preguntas).toEqual([])
+    expect(r.codigo).toBe(1)
+  }, 60_000)
+
+  it('el grupo sale de la línea limpia, no de una oculta con las mismas palabras', async () => {
+    // A más de ALIGN_DRIFT_SECONDS, para que el mapa dé a cada línea su grupo.
+    const oculta = l(10, `Diuen: ${LIMPIA_1.texto}`, 'SPEAKER_02')
+    const limpia = { ...LIMPIA_1, inicio: 1000, fin: 1005 }
+    const lineas = [oculta, limpia, { ...LIMPIA_3, inicio: 1010, fin: 1015 }]
+    const fila = (label: string, bloc: string) => ({
+      label,
+      bloc,
+      slug: null,
+      heardAs: null,
+      evidence: [],
+      namesIndividual: false,
+      weak: false,
+    })
+    const segmento = (x: typeof oculta) => ({
+      start: x.inicio,
+      end: x.fin,
+      speaker: x.voz,
+      text: x.texto,
+    })
+    const r = await corre((raiz) => {
+      writeFileSync(
+        join(raiz, 'public/data/pleno-transcripts/px.txt'),
+        lineas.map(lineaDeTranscripcion).join('\n') + '\n',
+      )
+      conFicha({
+        ...FICHA,
+        lineas: 3,
+        conHoraEstimada: 0,
+        items: [{ ...FICHA.items[0], ...oculta }],
+      })(raiz)
+      mkdirSync(join(raiz, 'pleno-speaker-map'))
+      writeFileSync(
+        join(raiz, 'pleno-speaker-map/px.json'),
+        JSON.stringify({
+          segments: lineas.map(segmento),
+          rows: [fila('SPEAKER_02', 'PP'), fila('SPEAKER_01', 'PSOE')],
+        }),
+      )
+    })
+    expect(r.salida).toMatch(/3\/3 transcript line\(s\) attributed/)
+    expect(r.items).toMatchObject([{ verbatim: LIMPIA_1.texto, speakerGroup: 'PSOE' }])
   }, 60_000)
 
   it('la negativa conserva las declaraciones que ya había', async () => {
@@ -295,5 +350,6 @@ describe('extract-pleno-claims, la orden de verdad', () => {
     })
     expect(r.preguntas).toEqual([])
     expect(r.salida).toMatch(/px: .*pleno-disputas\/px\.json/)
+    expect(r.codigo).toBe(1)
   }, 60_000)
 })
