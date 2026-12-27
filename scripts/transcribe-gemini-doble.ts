@@ -42,6 +42,7 @@ import {
   type CotejoOficial,
   type FuentesOficiales,
 } from '../src/scraper/cotejo-oficial'
+import type { FichaDeDisputas } from '../src/scraper/citas-sin-disputa'
 import { redactSecrets } from '../src/scraper/redact-secrets'
 import {
   TIPOS_DE_DISPUTA,
@@ -345,23 +346,21 @@ const porTipo = Object.fromEntries(
   ]),
 )
 writeFileSync(join(salida, 'transcripcion.txt'), hechos.map((r) => r!.texto).join('\n') + '\n')
+const ficha = {
+  id,
+  modeloPalabras,
+  modeloTiempos: MODELO_TIEMPOS,
+  lineas: lineas.length,
+  disputadas: disputadas.length,
+  porTipo,
+  conHoraEstimada: estimadas.length,
+  cotejo,
+  items,
+}
+// Con el tipo de quien la lee: `extract-pleno-claims` se niega si no casa.
 writeFileSync(
   join(salida, 'disputas.json'),
-  JSON.stringify(
-    {
-      id,
-      modeloPalabras,
-      modeloTiempos: MODELO_TIEMPOS,
-      lineas: lineas.length,
-      disputadas: disputadas.length,
-      porTipo,
-      conHoraEstimada: estimadas.length,
-      cotejo,
-      items,
-    },
-    null,
-    2,
-  ),
+  JSON.stringify(ficha satisfies FichaDeDisputas, null, 2),
 )
 console.log(
   `[doble] ${lineas.length} líneas · ${disputadas.length} con disputa · ${JSON.stringify(porTipo)}`,
