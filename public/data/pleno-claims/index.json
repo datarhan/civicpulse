@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T21:09:35.132Z",
+  "generatedAt": "2026-12-27T09:20:17.064Z",
   "version": "1",
   "plenos": [
     {
@@ -389,7 +389,7 @@
         "cultura": 6,
         "educacion": 2
       },
-      "bytes": 347200
+      "bytes": 347264
     },
     {
       "plenoId": "1pe3qs8",
@@ -1042,7 +1042,7 @@
       "corpus": {
         "promises": 610,
         "tenders": 1905,
-        "tenders-ted": 1893,
+        "tenders-ted": 1892,
         "bdns": 616,
         "curator-downgrade": 41,
         "verdict-engine": 457,
@@ -1074,11 +1074,11 @@
             "noConsta": 718
           },
           "curator-upgrade": {
-            "filas": 16,
+            "filas": 17,
             "noConsta": 0
           }
         },
-        "filas": 775,
+        "filas": 776,
         "noConsta": 759,
         "noConstaSinMarca": 0
       }

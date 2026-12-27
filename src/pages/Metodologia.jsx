@@ -2200,7 +2200,8 @@ function ContratoEditorial() {
           citado era de limpieza y no trataba de lo que decía la frase; la tercera no la había
           firmado nadie. Las tres han vuelto a «sin datos», con el motivo escrito. Otra había subido
           así el 1 de septiembre, antes de que esta página dijera que sólo sube un veredicto una
-          persona, y sigue en «parcial» hasta que alguien la revise.
+          persona. Alguien del equipo la revisó el 27 de diciembre y la firmó como «parcial», con el
+          contrato que la respalda.
         </p>
         <p style={{ margin: '8px 0 0', color: 'var(--ink70)' }}>
           La tabla se dibuja desde la misma declaración que el código aplica, y una prueba comprueba
