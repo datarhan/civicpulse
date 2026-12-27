@@ -419,7 +419,19 @@ JavaScript. Reproduced in WebKit on the maintainer's Mac, same page and same net
 - The test is now served over `https`, times the browser's own speed first and refuses
   to measure if the acceleration is off.
 
-Next: repeat the phone run over `https`. If it still fails, one block per building.
+**Valid result, 2026-12-27: the approved version still fails, by less.** Same iPhone,
+over `https`, with the acceleration on:
+
+| Measure                            | Phone    |
+| ---------------------------------- | -------- |
+| Mean frames per second (30 needed) | 21.4     |
+| Last 30 seconds                    | 20.8     |
+| Whole municipality                 | about 19 |
+| Seconds until it is ready          | 1.4      |
+
+Loading is solved, and the speed does not fall with time. What limits the drawing is not
+known. Next: on the phone, take away one part of the town at a time and measure each.
+One block per building only if that finds nothing cheaper.
 The approved look is not in question on a computer.
 
 ## 8. Editorial rules
@@ -544,5 +556,5 @@ The look was redone three times until the maintainer approved the fourth version
 - Known defects to fix in step 3: rooftop boxes are plain up close; the flood is a flat
   sheet and cars drive through it.
 - On the maintainer's Mac it runs at about 117 frames per second with 9 million
-  triangles. The phone version, with fewer trees, people and cars, has no valid run on
-  a real phone yet (§7).
+  triangles. The phone version, with fewer trees, people and cars, reaches 21 on a real
+  phone, where 30 are needed (§7).
