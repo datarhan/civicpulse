@@ -98,7 +98,8 @@ export default function CiudadIa() {
         siempre la que menos y la que más. La diferencia con el Ayuntamiento se da en euros y nunca
         como una dirección, porque muchos importes reales responden a cosas que las cuentas no
         explican. Fuera del periodo electoral sus cifras se pueden descargar, con todas las pasadas,
-        y <code>npm run check:ciudad-ia</code> las vuelve a calcular desde ese fichero.
+        y una comprobación nuestra las vuelve a calcular todas desde ese fichero cada vez que cambia
+        el código.
       </p>
       <p style={P}>
         <strong>Los municipios de población parecida</strong> son los de 15.000 a 40.000 habitantes
