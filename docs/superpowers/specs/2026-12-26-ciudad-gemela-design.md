@@ -575,8 +575,7 @@ when what it depends on is known, not before.
 1. Phone gate (throwaway): `plans/2026-12-26-ciudad-gemela-1-puerta-del-movil.md`.
 2. The money adapter and its snapshot, useful on its own for `/presupuesto`:
    `plans/2026-12-26-ciudad-gemela-2-cuentas-por-programa.md`. Independent of 1.
-3. The real city page. Its plan waits for a version that passes 1, which decides how
-   the town is drawn on a phone.
+3. The real city page: `plans/2026-12-27-ciudad-gemela-3-pagina.md`.
 4. Allocation engine, baselines and pilot.
 5. Full runs, AI city, `/metodologia`.
 6. Blender landmarks and decoration. May overlap with 5.
