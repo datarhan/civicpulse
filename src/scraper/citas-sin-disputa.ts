@@ -10,7 +10,7 @@
  * de una línea oculta en una frase que nadie dijo.
  *
  * El motor sigue en pruebas y no publica nada. Quien lo publique tiene que dejar
- * su `disputas.json` en `pleno-disputas/<id>.json` junto a la transcripción.
+ * su `disputas.json` en `pleno-disputas/<id>.json`, en la raíz del repositorio.
  */
 import { normaliseForQuoteMatch } from './quote-match'
 import { lineaDeTranscripcion, type Disputa } from './transcripcion-doble'

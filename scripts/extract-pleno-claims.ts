@@ -118,6 +118,9 @@ function sinDisputas(plenoId: string, transcript: string): Ocultacion | null {
  */
 const windowTally = { answered: 0, unanswered: 0 }
 
+/** La sesión no se extrae por su ficha de disputas. No es «salió vacía». */
+class NegadaPorDisputas extends Error {}
+
 async function runOne(
   plenoId: string,
   plenos: PlenoMeta[],
@@ -167,8 +170,7 @@ async function runOne(
   }
   const filtro = sinDisputas(plenoId, transcript)
   if (filtro?.ok === false) {
-    process.stderr.write(`[extract·claims] ${plenoId}: ${filtro.motivo}; no se extrae\n`)
-    return []
+    throw new NegadaPorDisputas(filtro.motivo)
   }
   if (filtro) {
     const o = filtro.ocultas
@@ -246,7 +248,7 @@ async function runOne(
   if (filtro) {
     process.stdout.write(
       `[extract·claims]   ${plenoId} · ${res.stats.citasNoAdmitidas} cita(s) descartada(s): no están ` +
-        'seguidas en líneas sin marcar\n',
+        'palabra por palabra en un tramo sin marcar\n',
     )
   }
   if (resolveBloc) {
@@ -608,6 +610,17 @@ async function main() {
         `[extract·claims] checkpoint ${completed}/${ids.length}: ${id} · ${fresh.length} claim(s) · snapshot=${total} total\n`,
       )
     } catch (err) {
+      if (err instanceof NegadaPorDisputas) {
+        process.stderr.write(
+          `[extract·claims] ${id}: ${err.message}; no se extrae, y lo que ya había se conserva\n`,
+        )
+        accumulated.push(...(previousByPleno.get(id) ?? []))
+        anotarDesenlace(run, { tipo: 'negada-disputas' })
+        process.exitCode = 1
+        completed += 1
+        writeSnapshot()
+        continue
+      }
       process.stderr.write(
         `[extract·claims] ${id} FAILED: ${err instanceof Error ? err.message : String(err)}\n`,
       )

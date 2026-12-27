@@ -265,6 +265,27 @@ describe('extract-pleno-claims, la orden de verdad', () => {
     expect(r.preguntas).toEqual([])
     expect(r.items).toEqual([])
     expect(r.salida).toMatch(/px: .*no se extrae/)
+    // Ni vacía ni backend caído: saltada, con su motivo, y no sale 0.
+    expect(r.salida).toMatch(/attempted 0 · .*skipped .*disputas.*=1/)
+    expect(r.codigo).toBe(1)
+  }, 60_000)
+
+  it('la negativa conserva las declaraciones que ya había', async () => {
+    const vieja = {
+      ...declaracion('una de antes'),
+      id: 'v1',
+      plenoId: 'px',
+      plenoDate: '2026-01-01',
+    }
+    const r = await corre((raiz) => {
+      conFicha({ ...FICHA, lineas: 9 })(raiz)
+      writeFileSync(
+        join(raiz, 'public/data/pleno-claims-suggestions.json'),
+        JSON.stringify({ items: [vieja] }),
+      )
+    })
+    expect(r.items.map((c) => c.verbatim)).toEqual(['una de antes'])
+    expect(r.salida).not.toMatch(/dead backend/)
   }, 60_000)
 
   it('un texto del motor sin su ficha: no pregunta a nadie', async () => {
