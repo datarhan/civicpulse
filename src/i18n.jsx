@@ -573,7 +573,7 @@ export const CATALOGUE = {
     'ciudad.escena.teclas': 'Dibujo de la ciudad. Con el foco aquí, las flechas mueven el mapa.',
     'ciudad.escena.cargando': 'Dibujando la ciudad…',
     'ciudad.escena.lista':
-      'Ciudad dibujada con los edificios de hoy que el Catastro fecha hasta {anio}.',
+      'Ciudad dibujada con los edificios de hoy que el Catastro fecha hasta {anio}, más los que no tienen fecha.',
     'ciudad.escena.fallo': 'No se pudo dibujar la ciudad. Las cuentas están completas aquí abajo.',
     'ciudad.escena.sinTarjeta':
       'Este navegador no puede usar una tarjeta gráfica, así que no hemos dibujado la ciudad. Si la dibujas de todos modos, la página puede quedarse parada unos segundos. Las cuentas están completas aquí abajo.',
@@ -588,7 +588,7 @@ export const CATALOGUE = {
     'ciudad.donde.lugares':
       'Encendidos en el mapa: los edificios municipales de este servicio que hemos podido comprobar. Puede faltar alguno. Dice dónde, no cuánto.',
     'ciudad.donde.colegios':
-      'El Ayuntamiento mantiene los edificios de los colegios públicos; la enseñanza es de la Generalitat.',
+      'Los colegios públicos son de la Generalitat; el Ayuntamiento mantiene sus edificios. El conservatorio y la escuela infantil son municipales.',
     'ciudad.inundacion.nota':
       'Zona inundada en octubre de 2024, según la Generalitat Valenciana (publicada por el Institut Cartogràfic Valencià). No indica daños en un edificio.',
     'ciudad.ficha.cerrar': 'Cerrar la ficha',
@@ -617,7 +617,7 @@ export const CATALOGUE = {
     'ciudad.fuentes.calles': 'Calles y vías.',
     'ciudad.fuentes.suelo': 'Usos del suelo.',
     'ciudad.fuentes.lugares': 'Lugares municipales.',
-    'ciudad.fuentes.lugares.donde': 'En qué página oficial consta cada uno',
+    'ciudad.fuentes.lugares.donde': 'En qué fuente oficial consta cada uno',
     'ciudad.fuentes.relieve': 'Relieve.',
     'ciudad.fuentes.inundacion': 'Zona inundada.',
     'ciudad.fuentes.consultado': 'Consultado el {dia}.',
@@ -4709,7 +4709,7 @@ export const CATALOGUE = {
     'ciudad.escena.teclas': 'Dibuix de la ciutat. Amb el focus ací, les fletxes mouen el mapa.',
     'ciudad.escena.cargando': 'Dibuixant la ciutat…',
     'ciudad.escena.lista':
-      'Ciutat dibuixada amb els edificis de hui que el Cadastre data fins a {anio}.',
+      'Ciutat dibuixada amb els edificis de hui que el Cadastre data fins a {anio}, més els que no tenen data.',
     'ciudad.escena.fallo': 'No s’ha pogut dibuixar la ciutat. Els comptes estan complets ací baix.',
     'ciudad.escena.sinTarjeta':
       'Este navegador no pot usar una targeta gràfica, així que no hem dibuixat la ciutat. Si la dibuixes de tota manera, la pàgina pot quedar-se parada uns segons. Els comptes estan complets ací baix.',
@@ -4724,7 +4724,7 @@ export const CATALOGUE = {
     'ciudad.donde.lugares':
       'Encesos en el mapa: els edificis municipals d’este servei que hem pogut comprovar. Pot faltar-ne algun. Diu on, no quant.',
     'ciudad.donde.colegios':
-      'L’Ajuntament manté els edificis dels col·legis públics; l’ensenyament és de la Generalitat.',
+      'Els col·legis públics són de la Generalitat; l’Ajuntament manté els seus edificis. El conservatori i l’escola infantil són municipals.',
     'ciudad.inundacion.nota':
       'Zona inundada a l’octubre de 2024, segons la Generalitat Valenciana (publicada per l’Institut Cartogràfic Valencià). No indica danys en un edifici.',
     'ciudad.ficha.cerrar': 'Tancar la fitxa',
@@ -4753,7 +4753,7 @@ export const CATALOGUE = {
     'ciudad.fuentes.calles': 'Carrers i vies.',
     'ciudad.fuentes.suelo': 'Usos del sòl.',
     'ciudad.fuentes.lugares': 'Llocs municipals.',
-    'ciudad.fuentes.lugares.donde': 'En quina pàgina oficial consta cadascun',
+    'ciudad.fuentes.lugares.donde': 'En quina font oficial consta cadascun',
     'ciudad.fuentes.relieve': 'Relleu.',
     'ciudad.fuentes.inundacion': 'Zona inundada.',
     'ciudad.fuentes.consultado': 'Consultat el {dia}.',

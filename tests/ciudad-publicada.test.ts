@@ -31,6 +31,11 @@ describe('los ficheros de la ciudad', () => {
     }
   })
 
+  it('el Ayuntamiento se enlaza a su portada, no a la página de una concejalía', () => {
+    const l = manifiesto.lugares.find((x: { nombre: string }) => x.nombre === 'Ayuntamiento')
+    expect(l.url).toBe('https://www.ribarroja.es/es/')
+  })
+
   it('caben en el presupuesto, todos juntos', () => {
     const total = readdirSync(DIR).reduce((s, f) => s + statSync(`${DIR}/${f}`).size, 0)
     expect(total).toBeLessThanOrEqual(600_000)

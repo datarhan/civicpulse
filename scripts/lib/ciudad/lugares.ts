@@ -12,6 +12,9 @@
  * porque al Ayuntamiento le toca conservar y vigilar el edificio (art. 25.2.n de
  * la LRBRL): la página lo dice al elegir Educación. El Centro de Día es un
  * servicio público municipal con la gestión concedida a una empresa.
+ *
+ * De los centros educativos se enlaza la ficha que da el registro (JSON): su web
+ * contesta la misma página a cualquier código, exista o no.
  */
 import type { ServicioId } from '../../../src/scraper/servicios-municipales'
 
@@ -35,7 +38,7 @@ const CENTRO =
   'https://xacen-backend.gva.es/xacen-backend/api/v1/centro/datosGenerales?idioma=es&codCentro='
 
 export const LUGARES: readonly Lugar[] = [
-  lugar('node/5809597354', 'Ayuntamiento', 'gobierno', AYUNTAMIENTO + 'seccion/juventut'),
+  lugar('node/5809597354', 'Ayuntamiento', 'gobierno', AYUNTAMIENTO),
   lugar(
     'node/473144158',
     'Jefatura de la Policía Local',

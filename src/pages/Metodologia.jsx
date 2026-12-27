@@ -4219,9 +4219,9 @@ function ContratoEditorial() {
           Lo que se enciende en el mapa dice dónde ocurre un servicio, no cuánto se gasta en cada
           sitio. Un edificio municipal sólo se enciende si una página oficial dice que es del
           Ayuntamiento o que lo gestiona, así que puede faltar alguno; esas páginas están enlazadas
-          en las fuentes. Los colegios públicos son la excepción: su titular es la Generalitat y se
-          encienden porque al Ayuntamiento le toca conservar el edificio. Fuera del término no se
-          enciende nada.
+          en las fuentes. Los colegios públicos son la excepción: el titular del centro es la
+          Generalitat, pero la ley encarga al Ayuntamiento conservar, mantener y vigilar el
+          edificio, y por eso se encienden. Fuera del término no se enciende nada.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>En periodo electoral</strong> estas cuentas se siguen actualizando, como las de
