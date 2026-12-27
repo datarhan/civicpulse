@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:46:08.460Z",
+  "generatedAt": "2026-12-27T11:31:36.330Z",
   "version": "1",
   "plenoId": "anrfd5",
   "plenoDate": "2025-07-28",
@@ -640,23 +640,16 @@
       },
       "verification": {
         "claimId": "anrfd5-027-cit-5b971e",
-        "verdict": "parcial",
-        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
-        "evidence": [
-          {
-            "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CoZqWyIbimMBPRBxZ4nJ%2Fg%3D%3D",
-            "snippet": "Contrato de obras, de REURBANIZACIÓN ACERAS CARRER MIGUEL DE CERVANTES, por procedimiento abierto súper simplificado, un solo criterio de adjudicación, con condición especial de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 8 relativo al trabajo decente para todos. · Ayuntamiento de Riba-roja de Túria · GESTION INTEGRAL DE RESIDUOS SÓLIDOS, S.A. · construction · estado: awarded",
-            "similarity": 1,
-            "stance": "checked"
-          }
-        ],
+        "verdict": "sin-datos",
+        "summary": "El contrato hallado es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». Si otro contrato sostiene la frase, lo tiene que firmar una persona.",
+        "evidence": [],
         "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
+          "curator-downgrade"
+        ],
+        "source": "curator-downgrade",
+        "downgradedBy": "no-consta"
       },
-      "visibility": "shown",
+      "visibility": "toggle",
       "procedencia": "en-vigente"
     },
     {

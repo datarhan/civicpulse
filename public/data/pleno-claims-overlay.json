@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-27T09:20:10.588Z",
+  "generatedAt": "2026-12-27T11:31:29.529Z",
   "entries": {
     "k4olcs-005-acu-7c0edd": {
       "verification": {
@@ -26030,6 +26030,51 @@
         "editor": "civicpulse-curator",
         "appliedAt": "2026-12-27T09:20:03.543Z"
       }
+    },
+    "1ci5p5s-102-afi-9c8573": {
+      "verification": {
+        "claimId": "1ci5p5s-102-afi-9c8573",
+        "verdict": "sin-datos",
+        "summary": "El único dato hallado es un contrato de clases de inglés para personas desempleadas, de importe parecido. No trata de ayudas de alquiler.",
+        "evidence": [],
+        "checkedAgainst": [
+          "curator-downgrade"
+        ]
+      },
+      "source": "curator-downgrade",
+      "reason": "El único dato hallado es un contrato de clases de inglés para personas desempleadas, de importe parecido. No trata de ayudas de alquiler.",
+      "editor": "civicpulse-curator",
+      "appliedAt": "2026-12-27T11:31:15.395Z"
+    },
+    "1ci5p5s-461-cit-870a5d": {
+      "verification": {
+        "claimId": "1ci5p5s-461-cit-870a5d",
+        "verdict": "sin-datos",
+        "summary": "El único dato hallado es el contrato de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
+        "evidence": [],
+        "checkedAgainst": [
+          "curator-downgrade"
+        ]
+      },
+      "source": "curator-downgrade",
+      "reason": "El único dato hallado es el contrato de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
+      "editor": "civicpulse-curator",
+      "appliedAt": "2026-12-27T11:31:22.291Z"
+    },
+    "anrfd5-027-cit-5b971e": {
+      "verification": {
+        "claimId": "anrfd5-027-cit-5b971e",
+        "verdict": "sin-datos",
+        "summary": "El contrato hallado es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». Si otro contrato sostiene la frase, lo tiene que firmar una persona.",
+        "evidence": [],
+        "checkedAgainst": [
+          "curator-downgrade"
+        ]
+      },
+      "source": "curator-downgrade",
+      "reason": "El contrato hallado es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». Si otro contrato sostiene la frase, lo tiene que firmar una persona.",
+      "editor": "civicpulse-curator",
+      "appliedAt": "2026-12-27T11:31:29.529Z"
     }
   }
 }

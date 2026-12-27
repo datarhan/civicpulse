@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T10:46:08.460Z",
+  "generatedAt": "2026-12-27T11:31:36.330Z",
   "version": "1",
   "plenos": [
     {
@@ -624,10 +624,10 @@
       "plenoDate": "2025-07-28",
       "chunkPath": "pleno-claims/anrfd5.json",
       "itemCount": 299,
-      "toggleCount": 297,
+      "toggleCount": 298,
       "byVerdict": {
-        "sin-datos": 297,
-        "parcial": 2
+        "sin-datos": 298,
+        "parcial": 1
       },
       "byType": {
         "afirmacion_numerica": 125,
@@ -649,7 +649,7 @@
         "educacion": 9,
         "salud": 3
       },
-      "bytes": 488322
+      "bytes": 487826
     },
     {
       "plenoId": "1sk3q3c",
@@ -678,10 +678,10 @@
       "plenoDate": "2025-06-02",
       "chunkPath": "pleno-claims/1ci5p5s.json",
       "itemCount": 159,
-      "toggleCount": 156,
+      "toggleCount": 158,
       "byVerdict": {
-        "sin-datos": 156,
-        "parcial": 3
+        "sin-datos": 158,
+        "parcial": 1
       },
       "byType": {
         "cita_obra": 34,
@@ -703,7 +703,7 @@
         "empleo": 7,
         "seguridad": 2
       },
-      "bytes": 260017
+      "bytes": 258932
     },
     {
       "plenoId": "1uqimx0",
@@ -870,8 +870,8 @@
     "literalesDistintos": 5160,
     "plenos": 30,
     "byVerdict": {
-      "sin-datos": 5501,
-      "parcial": 19,
+      "sin-datos": 5504,
+      "parcial": 16,
       "verificado": 9
     },
     "byTopicVerdict": {
@@ -906,12 +906,11 @@
         "sin-datos": 416
       },
       "social": {
-        "sin-datos": 361,
-        "parcial": 4
+        "sin-datos": 362,
+        "parcial": 3
       },
       "seguridad": {
-        "sin-datos": 179,
-        "parcial": 1
+        "sin-datos": 180
       },
       "salud": {
         "sin-datos": 144
@@ -921,8 +920,8 @@
         "parcial": 2
       },
       "medio-ambiente": {
-        "sin-datos": 638,
-        "parcial": 4,
+        "sin-datos": 639,
+        "parcial": 3,
         "verificado": 1
       }
     },
@@ -937,14 +936,14 @@
         "cita_obra": {
           "total": 1762,
           "sinCorpus": 6,
-          "comprobadoSinHallar": 1303,
-          "noConsta": 453
+          "comprobadoSinHallar": 1301,
+          "noConsta": 455
         },
         "afirmacion_numerica": {
           "total": 2396,
           "sinCorpus": 1660,
-          "comprobadoSinHallar": 536,
-          "noConsta": 200
+          "comprobadoSinHallar": 535,
+          "noConsta": 201
         },
         "cita_convenio": {
           "total": 713,
@@ -1011,14 +1010,14 @@
         "social": {
           "total": 365,
           "sinCorpus": 152,
-          "comprobadoSinHallar": 173,
-          "noConsta": 40
+          "comprobadoSinHallar": 172,
+          "noConsta": 41
         },
         "seguridad": {
           "total": 180,
           "sinCorpus": 88,
-          "comprobadoSinHallar": 56,
-          "noConsta": 36
+          "comprobadoSinHallar": 55,
+          "noConsta": 37
         },
         "salud": {
           "total": 144,
@@ -1035,16 +1034,16 @@
         "medio-ambiente": {
           "total": 643,
           "sinCorpus": 199,
-          "comprobadoSinHallar": 350,
-          "noConsta": 94
+          "comprobadoSinHallar": 349,
+          "noConsta": 95
         }
       },
       "corpus": {
         "promises": 610,
-        "tenders": 1905,
-        "tenders-ted": 1892,
-        "bdns": 616,
-        "curator-downgrade": 41,
+        "tenders": 1902,
+        "tenders-ted": 1889,
+        "bdns": 615,
+        "curator-downgrade": 44,
         "verdict-engine": 457,
         "plenos-agendas": 3
       },
@@ -1066,8 +1065,8 @@
       "pasadas": {
         "porMarca": {
           "curator-downgrade": {
-            "filas": 41,
-            "noConsta": 41
+            "filas": 44,
+            "noConsta": 44
           },
           "verdict-engine": {
             "filas": 718,
@@ -1078,8 +1077,8 @@
             "noConsta": 0
           }
         },
-        "filas": 776,
-        "noConsta": 759,
+        "filas": 779,
+        "noConsta": 762,
         "noConstaSinMarca": 0
       }
     },
@@ -1128,7 +1127,7 @@
     "sinDatosPorque": {
       "sinCorpus": 2251,
       "comprobadoSinHallar": 2493,
-      "noConsta": 757
+      "noConsta": 760
     }
   }
 }
