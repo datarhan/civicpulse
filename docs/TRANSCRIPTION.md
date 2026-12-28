@@ -287,9 +287,33 @@ without a list:
 
 So a list can put a wrong name on a real person, the defect that rejected OpenAI's
 `keywords` (below). If one is ever used, the timing model must not see it, and a roster
-match no longer counts as support. The safer use is after transcription: propose a likely
-name beside a flagged one, for a person to check. One session, one repeat, and nobody
-listened to the audio.
+match no longer counts as support. The safer use is after transcription, below. One
+session, one repeat, and nobody listened to the audio.
+
+**Possible names are proposed afterwards, to a person (2026-12-28).** The models see no
+list; their two versions are compared with the roster and the map once they are done
+(`src/scraper/sugerencia-nombre.ts`). Taking the closest name was tried first and was
+noise: «Pero» gave «Pedro». So it asks for more, and stays silent when in doubt:
+
+- **a councillor**: a first name nobody disputes, right before the disputed surname, and
+  a surname that resembles that of exactly one councillor with that first name;
+- **a place**: one model wrote a one-word place name exactly as on the map, the other
+  something similar, and that other word is not itself a councillor or another place.
+
+On `1sk3q3c` that gives 2 proposals for the 86 lines with a disputed name. «Pedro
+Tortajada Raga» for «Pedro Torremocha Dárraga» is right: the acta has him taking office.
+«La Reva · Poio de Reva» for «Riba» is **open**: the acta check in the same run backs
+«Riba», also the town's short name, while BSC's model heard «reba». Each proposal carries
+that check beside it.
+
+**No proposal does not mean the name is right.** A wrong name both models agree on is not
+flagged, so it gets none, and a visitor who shares a councillor's first name and has a
+similar surname would get a wrong one. The two-surname and the place thresholds were each
+set looking at one case, and no other session has been tried.
+
+They go to `sugerencias.json`, not to `disputas.json`: the second would travel with a
+published transcript, and a proposed councillor is a name neither model wrote. Nothing
+reads the new file yet: it is for whoever listens to the flagged lines.
 
 ### BSC's Whisper models: not an engine (2026-12-25), nor a useful third vote (2026-12-27)
 
