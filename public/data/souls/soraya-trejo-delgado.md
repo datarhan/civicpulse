@@ -28,7 +28,7 @@ Sin dedicación exclusiva ni parcial, su retribución municipal fue por **asiste
   - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
 
 ## Trayectoria y actividad declarada
-Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. El perfil es el de una carrera profesional en su inicio, coherente con el patrimonio declarado más bajo de la corporación (14.736,27 € de activo, sin deudas).
+Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. Su declaración de bienes consigna 14.736,27 € de activo y ninguna deuda.
 
 Al no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales. [^10][^8][^2]
 
@@ -51,7 +51,7 @@ Límites declarados: la naturaleza y composición del despacho E.A.U. Llorens, F
 - **2023-06-08** — Se incorpora como becaria al despacho E.A.U. Llorens, Fornés y Navarro — nueve días antes de la toma de posesión (declaración de actividades) [^10]
 - **2023-06-17** — Proclamada concejal electa y juramento en la sesión constitutiva; primera candidatura documentada (n.º 2 del PP) [^3][^4]
 - **2023-07-07** — N.º 2 y portavoz suplente del Grupo Municipal Popular, registrada «(Independiente)»; titular en comisiones; sin dedicación (asistencias) [^1][^5][^6]
-- **2023-09-05** — Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023) [^8][^9]
+- **2023-09-05** — Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023) [^8][^9]
 
 ## Lagunas detectadas
 - **CV no publicado en el portal municipal:** El portal de transparencia publica CV de 17 miembros de la corporación, pero no de Soraya Trejo ni de otros tres concejales del PP (Guzmán, Boix, Navarro Sanfeliu). Sin CV, no consta fecha de nacimiento, formación académica ni trayectoria previa — este perfil se limita a actas, boletines y declaración estatutaria.
@@ -72,6 +72,14 @@ Límites declarados: la naturaleza y composición del despacho E.A.U. Llorens, F
   - antes: «La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019 (la única «Trejo» de 2015 es una candidata homónima de Foios). Entró como n.…»
   - después: «La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019 (la única «Trejo» de 2015 es una candidata homónima de Foios). Entró como n.…»
   - motivo: Tiempo verbal: el régimen de asistencias dejó de aplicarle al renunciar al acta en 2025 (el Pleno tomó razón el 02-06-2025).
+- **2026-12-28** · Sergei Lutchenko · `narrative.Trayectoria y actividad declarada.bodyMarkdown`
+  - antes: «Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión*…»
+  - después: «Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión*…»
+  - motivo: La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor. Se quita también la conclusión que se sacaba de ello.
+- **2026-12-28** · Sergei Lutchenko · `timeline[3].label`
+  - antes: «Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023)»
+  - después: «Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023)»
+  - motivo: La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 € — el más bajo de la corporación —, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.

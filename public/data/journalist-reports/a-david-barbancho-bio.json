@@ -340,7 +340,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Patrimonio y actividades declaradas",
-        "bodyMarkdown": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €** — el mayor endeudamiento declarado de la corporación 2023, compatible con la compra de vivienda habitual con hipoteca, aunque el documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea — su situación no plantea la tensión exclusividad/actividad que concurre en otros miembros del equipo de gobierno.",
+        "bodyMarkdown": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €**. El documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea.",
         "sourceIds": [
           "src-068",
           "src-069",
@@ -506,7 +506,7 @@
           },
           {
             "field": "Naturaleza del pasivo declarado (78.000 €)",
-            "reason": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Es el mayor pasivo declarado de la corporación 2023; sin el detalle, la cifra se publica sin interpretación."
+            "reason": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Sin ese detalle, la cifra se publica sin interpretación."
           },
           {
             "field": "Errata «2029» en el documento oficial",
@@ -761,6 +761,22 @@
       "reason": "Riba Actua (expediente 16/2022, adjudicación publicada el 01-07-2022) es anterior a la delegación del área, que le atribuye el punto 11 de la Resolución 2513/2023, de 17 de junio. Las dos ediciones bajo su mandato son los dos lotes del expediente 69/2025, acordados el 23-07-2025: Fundación Juan Ignacio Muñoz Bastide y AUCA Projectes Educatius.",
       "editor": "Sergei Lutchenko",
       "correctedAt": "2026-10-28"
+    },
+    {
+      "field": "narrative.Patrimonio y actividades declaradas.bodyMarkdown",
+      "original": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €** — el mayor endeudamiento declarado de la corporación 2023, compatible con la compra de vivienda habitual con hipoteca, aunque el documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea — su situación no plantea la tensión exclusividad/actividad que concurre en otros miembros del equipo de gobierno.",
+      "corrected": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €**. El documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor. Se quita también la conjetura sobre una hipoteca, que el documento no menciona, y una alusión a otros miembros del gobierno sin fuente en este informe.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "gaps.Naturaleza del pasivo declarado (78.000 €).reason",
+      "original": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Es el mayor pasivo declarado de la corporación 2023; sin el detalle, la cifra se publica sin interpretación.",
+      "corrected": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Sin ese detalle, la cifra se publica sin interpretación.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
     }
   ],
   "response": null
