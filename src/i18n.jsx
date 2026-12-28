@@ -730,7 +730,7 @@ export const CATALOGUE = {
     'ciudad.ia.anio.titulo': 'Los dos repartos de {anio}',
     'ciudad.ia.anio.region': 'Tabla de los dos repartos de un año',
     'ciudad.ia.anio.nota':
-      'Es {parte} de cada 100 € que gastó el Ayuntamiento en {anio}: por eso el importe de cada servicio es menor que en la ciudad real, o igual. Las columnas de la pasada que menos y la que más no suman el total, porque cada servicio sale de una pasada distinta.',
+      'Esta tabla lleva sólo compras, contratos y ayudas: {parte} de cada 100 € que gastó el Ayuntamiento en {anio}. En la ciudad real, la cifra de cada servicio incluye también sus sueldos y sus inversiones, así que no se puede comparar con las de aquí. El modelo parte del reparto de 2014 y la forma de anotar el gasto cambió en 2015 y en 2019: parte de una diferencia puede venir de ahí. Las columnas de la pasada que menos y la que más no suman el total, porque cada servicio sale de una pasada distinta.',
     'ciudad.ia.direcciones.titulo': 'Qué se repite y qué no',
     'ciudad.ia.direcciones.region': 'Tabla de direcciones por servicio',
     'ciudad.ia.direcciones.nota':
@@ -776,7 +776,7 @@ export const CATALOGUE = {
     'ciudad.ia.como.metodo': 'El método completo, en la metodología',
     'ciudad.ia.limites.titulo': 'Lo que esta comparación no puede decirte',
     'ciudad.ia.limites.tercio':
-      'Sólo se reparten compras, contratos y ayudas. Los sueldos, las inversiones y la deuda son los mismos en las dos ciudades.',
+      'Sólo se reparten compras, contratos y ayudas. Los sueldos, las inversiones y la deuda son los mismos en las dos ciudades. También la cuota del consorcio de bomberos, las transferencias a otras administraciones y las prestaciones al personal.',
     'ciudad.ia.limites.atado':
       'Parte de ese dinero estaba atado a contratos firmados o a subvenciones con destino fijo. Las cuentas no dicen cuál, así que el modelo mueve dinero que quizá no se podía mover.',
     'ciudad.ia.limites.reglas':
@@ -5039,7 +5039,7 @@ export const CATALOGUE = {
     'ciudad.ia.tope.paso-arriba': 'Va pujar tot el que les nostres regles deixen pujar en un any.',
     'ciudad.ia.tope.suelo':
       'Va arribar al mínim que les nostres regles guarden als serveis amb parts obligatòries.',
-    'ciudad.ia.frase': 'El que va escriure el model:',
+    'ciudad.ia.frase': 'El que va escriure el model, en castellà:',
     'ciudad.ia.titulo': 'Què va fer el model amb els mateixos diners',
     'ciudad.ia.titular.iguales':
       'Les passades ixen quasi iguals entre si: no es prova cap direcció.',
@@ -5063,7 +5063,7 @@ export const CATALOGUE = {
     'ciudad.ia.anio.titulo': 'Els dos repartiments de {anio}',
     'ciudad.ia.anio.region': 'Taula dels dos repartiments d’un any',
     'ciudad.ia.anio.nota':
-      'És {parte} de cada 100 € que va gastar l’Ajuntament en {anio}: per això l’import de cada servei és menor que en la ciutat real, o igual. Les columnes de la passada que menys i la que més no sumen el total, perquè cada servei ix d’una passada distinta.',
+      'Esta taula porta només compres, contractes i ajudes: {parte} de cada 100 € que va gastar l’Ajuntament en {anio}. En la ciutat real, la xifra de cada servei inclou també els seus sous i les seues inversions, així que no es pot comparar amb les d’ací. El model partix del repartiment de 2014 i la manera d’anotar la despesa va canviar en 2015 i en 2019: part d’una diferència pot vindre d’ací. Les columnes de la passada que menys i la que més no sumen el total, perquè cada servei ix d’una passada distinta.',
     'ciudad.ia.direcciones.titulo': 'Què es repetix i què no',
     'ciudad.ia.direcciones.region': 'Taula de direccions per servei',
     'ciudad.ia.direcciones.nota':
@@ -5109,7 +5109,7 @@ export const CATALOGUE = {
     'ciudad.ia.como.metodo': 'El mètode complet, en la metodologia',
     'ciudad.ia.limites.titulo': 'El que esta comparació no pot dir-te',
     'ciudad.ia.limites.tercio':
-      'Només es repartixen compres, contractes i ajudes. Els sous, les inversions i el deute són els mateixos en les dos ciutats.',
+      'Només es repartixen compres, contractes i ajudes. Els sous, les inversions i el deute són els mateixos en les dos ciutats. També la quota del consorci de bombers, les transferències a altres administracions i les prestacions al personal.',
     'ciudad.ia.limites.atado':
       'Part d’eixos diners estava lligada a contractes firmats o a subvencions amb destí fix. Els comptes no diuen quina, així que el model mou diners que potser no es podien moure.',
     'ciudad.ia.limites.reglas':

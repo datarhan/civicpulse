@@ -36,11 +36,12 @@ export default function CiudadIa() {
         <strong>Qué se reparte.</strong> Lo que el Ayuntamiento gastó cada año en compras y
         contratos (capítulo 2) y en ayudas y otras transferencias (capítulo 4): entre una cuarta
         parte y cuatro de cada diez euros de su gasto, según el año. Los sueldos, las inversiones y
-        la deuda no se tocan. Tampoco lo que se paga al consorcio de bomberos, que es una cuota. Las
-        dos ciudades parten del reparto real de 2014. Desde 2015 el modelo decide once años
-        seguidos, cada uno sobre su propio reparto del año anterior, y el total de cada año es
-        siempre el que gastó el Ayuntamiento. Un servicio que aparece más tarde empieza con el
-        importe real.
+        la deuda no se tocan. Tampoco lo que se paga al consorcio de bomberos, que es una cuota, ni
+        las transferencias a otras administraciones y las prestaciones al personal, que no son de
+        ningún servicio. Las dos ciudades parten del reparto real de 2014. Desde 2015 el modelo
+        decide once años seguidos, cada uno sobre su propio reparto del año anterior, y el total de
+        cada año es siempre el que gastó el Ayuntamiento. Un servicio que aparece más tarde empieza
+        con el importe real.
       </p>
       <p style={P}>
         <strong>Los límites son nuestros, no de la ley.</strong> En un año, un servicio puede subir
@@ -70,8 +71,10 @@ export default function CiudadIa() {
         <strong>No se le dice</strong> el nombre del municipio, los años, cómo repartió el dinero el
         Ayuntamiento después de 2014 (salvo Transporte, que empieza en 2016 con su importe real) ni
         nada de partidos, promesas o quejas. Aun así puede reconocer la época, porque ha leído sobre
-        ella. Hicimos ocho pasadas con el nombre y los años para ver cuánto cambia. El orden de los
-        servicios se baraja en cada pasada.
+        ella. Además, su programa añade por su cuenta la fecha del día en que se lanzó: con una
+        inundación «en octubre», esa fecha da una pista del lugar en el último año. Hicimos ocho
+        pasadas con el nombre y los años para ver cuánto cambia. El orden de los servicios se baraja
+        en cada pasada.
       </p>
       <p style={P}>
         <strong>Si contesta mal.</strong> Un programa comprueba que cada importe respete los límites
@@ -97,9 +100,10 @@ export default function CiudadIa() {
         cerca del medio de las 24, entre las que no tuvieron ningún fallo si las hay. Al lado van
         siempre la que menos y la que más. La diferencia con el Ayuntamiento se da en euros y nunca
         como una dirección, porque muchos importes reales responden a cosas que las cuentas no
-        explican. Fuera del periodo electoral sus cifras se pueden descargar, con todas las pasadas,
-        y una comprobación nuestra las vuelve a calcular todas desde ese fichero cada vez que cambia
-        el código.
+        explican. Además, la forma de anotar el gasto cambió en 2015 y en 2019 y el modelo parte de
+        cómo se anotaba en 2014: parte de una diferencia puede venir de ahí. Fuera del periodo
+        electoral sus cifras se pueden descargar, con todas las pasadas, y una comprobación nuestra
+        las vuelve a calcular todas desde ese fichero cada vez que cambia el código.
       </p>
       <p style={P}>
         <strong>Los municipios de población parecida</strong> son los de 15.000 a 40.000 habitantes

@@ -138,8 +138,8 @@ describe('workflows — las banderas de producción se prueban en CI', () => {
     expect([...leidas].filter((b) => enDeploy.has(b) && paso.env[b] !== 'true')).toEqual([])
   })
 
-  // Las dos lecturas locales compilan por su cuenta. Sin una bandera leen otra página, o
-  // ninguna, y dicen «nada que señalar».
+  // Las dos lecturas locales compilan por su cuenta. Sin una bandera leen una página que no
+  // es la que se sirve. La ciudad con IA entera sólo la abre el barrido (`[ia]`).
   it.each(['.husky/pre-push', 'scripts/review-sweep.sh'])('%s compila con todas', (f) => {
     const orden = readFileSync(f, 'utf8')
       .replace(/\\\n\s*/g, '')

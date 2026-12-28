@@ -5,6 +5,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { estadoDeVeda } from '../../src/lib/ciudad-ia-visible'
 import { euros } from '../../src/lib/formatters'
 import { resume } from '../../src/scraper/reparto-publica'
 import { extra, publicas } from '../fixtures/ciudad-ia-falsa'
@@ -269,6 +270,19 @@ test.describe('la ciudad con IA', () => {
 
   test.describe('encendida', () => {
     test.skip(!ENCENDIDA, 'VITE_ENABLE_CIUDAD_IA no está puesto')
+
+    // Las demás ponen un fichero de prueba. Si la bandera no llegara a la build, el sitio
+    // saldría sin los de verdad y sólo lo vería ésta.
+    test('con lo que sirve la build se ve entera, o dice que hay veda', async ({ page }) => {
+      const veda = estadoDeVeda(JSON.parse(readFileSync('public/data/promises.json', 'utf8')))
+      await page.goto(RUTA, { waitUntil: 'domcontentloaded' })
+      await page.locator('[data-ciudad="ia"]').click()
+      const dicho = page.locator('[data-ciudad-ia]')
+      await expect(dicho).toHaveAttribute('data-ciudad-ia', veda === 'no' ? 'lista' : 'veda')
+      await expect(page.locator('#reparto-ia')).toHaveCount(veda === 'no' ? 1 : 0)
+      const pasadas = await page.request.get('/data/ciudad-ia-pasadas.json')
+      expect((await pasadas.text()).startsWith('{')).toBe(veda === 'no')
+    })
 
     test('cada celda del año es la del fichero', async ({ page }) => {
       const errores = collectErrors(page)
