@@ -76,10 +76,11 @@ export const PUBLICATION_DENYLIST = Object.freeze([
   // `requiresHumanApproval: true` y ninguna ha sido revisada.
   'public/data/pleno-claims-suggestions.json',
   // Registro de decisiones sobre los veredictos (`verified-merge.ts`). Sus
-  // motivos y extractos citan trozos de declaraciones que la puerta editorial no
+  // motivos citan a veces trozos de declaraciones que la puerta editorial no
   // enseña, y un trozo suelto puede decir lo contrario que la frase entera. Se
-  // sirvió hasta el 28-12-2026 sin que lo pidiera ninguna página. No lleva la
-  // marca de borrador, así que `repartir` no lo ve: lo retira este renglón.
+  // sirvió hasta finales de diciembre de 2026 sin que lo pidiera ninguna página.
+  // No lleva la marca de borrador, así que `repartir` no lo ve: lo retira este
+  // renglón.
   'public/data/pleno-claims-overlay.json',
 ])
 

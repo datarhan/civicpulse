@@ -1923,8 +1923,9 @@ function ContratoEditorial() {
             pocas que todavía guardan la frase estándar del comparador —«No se encontró registro…»—
             no son del modelo ni hablan de ninguna lista, y la tarjeta las trata como las del
             comparador. El veredicto, «Fuentes comprobadas» y el rótulo del verificador no cambian.
-            El texto del motor sigue en el registro de decisiones del repositorio público (el
-            overlay), que este sitio no sirve desde el 28 de diciembre de 2026.
+            El texto del motor no se borra: sigue en el fichero de datos de cada pleno, que este
+            sitio sirve, y en el registro de decisiones del repositorio público (el overlay), que el
+            sitio dejó de servir a finales de diciembre de 2026.
           </li>
           {/* La vía nació el 10-10-2026: cuatro retractaciones del motor publicaban
               «Explicación retirada», y la explicación que una lectura del 06-10
@@ -2715,7 +2716,10 @@ function ContratoEditorial() {
             por la puerta, que el sitio sirvió por error, una desde el 12 de octubre de 2026 y otra
             desde el 15, hasta el 1 de noviembre de 2026: ninguna página las enlazaba, pero se
             descargaban por su dirección, con 2.604 y 2.709 declaraciones clasificadas como
-            acusación y sus literales.
+            acusación y sus literales. El registro de decisiones (el overlay) sigue también en el
+            repositorio; el sitio lo sirvió hasta finales de diciembre de 2026 sin que ninguna
+            página lo enlazara, y algunos de sus motivos citan trozos de declaraciones que la puerta
+            no enseña.
           </li>
         </ul>
       </Card>
