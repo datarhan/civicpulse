@@ -1,4 +1,4 @@
-import { useT } from '../../i18n'
+import { useLocale, useT } from '../../i18n'
 import { fmtDateLong, rellena } from '../../lib/formatters'
 import { LICENCIAS } from '../../lib/licencias'
 
@@ -11,7 +11,8 @@ const Osm = () => (
 /** El renglón que está siempre bajo la escena. */
 export function Creditos({ ciudad }) {
   const t = useT()
-  const dia = fmtDateLong(ciudad?.ficheros?.edificios?.consultado)
+  const { locale } = useLocale()
+  const dia = fmtDateLong(ciudad?.ficheros?.edificios?.consultado, locale)
   return (
     <p className="cp-ciudad__creditos" data-creditos="">
       <span>
@@ -31,6 +32,7 @@ export function Creditos({ ciudad }) {
 /** Cada fuente con su licencia y el día en que se consultó. */
 export function Fuentes({ ciudad, cuentas }) {
   const t = useT()
+  const { locale } = useLocale()
   const ORDEN = ['edificios', 'calles', 'suelo', 'lugares', 'relieve', 'inundacion', 'hitos']
   return (
     <ul className="cp-ciudad-fuentes">
@@ -56,7 +58,7 @@ export function Fuentes({ ciudad, cuentas }) {
             <a href={l.url} target="_blank" rel="noreferrer">
               {l.clave ? t(l.clave) : l.nombre}
             </a>
-            . {rellena(t('ciudad.fuentes.consultado'), { dia: fmtDateLong(x.consultado) })}
+            . {rellena(t('ciudad.fuentes.consultado'), { dia: fmtDateLong(x.consultado, locale) })}
             {f === 'lugares' && ciudad.lugares?.length > 0 && (
               <details>
                 <summary>{t('ciudad.fuentes.lugares.donde')}</summary>

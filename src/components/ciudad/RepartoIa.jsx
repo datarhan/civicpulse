@@ -98,7 +98,7 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy, avances }) {
         {m.frases
           ? rellena(t('ciudad.ia.como.frases'), {
               firma: m.frases.firma,
-              dia: fmtDateLong(m.frases.firmadoEl),
+              dia: fmtDateLong(m.frases.firmadoEl, locale),
               publicadas: m.frases.publicadas,
               retenidas: m.frases.retenidas,
             })
@@ -108,8 +108,8 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy, avances }) {
         {rellena(t(m.desde === m.hasta ? 'ciudad.ia.como.fichaUnDia' : 'ciudad.ia.como.ficha'), {
           modelo: m.modelo,
           programa: m.programa,
-          desde: fmtDateLong(m.desde),
-          hasta: fmtDateLong(m.hasta),
+          desde: fmtDateLong(m.desde, locale),
+          hasta: fmtDateLong(m.hasta, locale),
         })}{' '}
         <Link to="/metodologia#ciudad-ia">{t('ciudad.ia.como.metodo')}</Link>
       </p>
