@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:28:20.460Z",
+  "generatedAt": "2026-12-28T13:42:53.341Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
@@ -9,15 +9,93 @@
     "total": 41,
     "openTotal": 41,
     "inRibaRoja": 30,
-    "closingSoon": 5,
+    "closingSoon": 7,
     "withDetail": 41,
     "byMonth": {
-      "2026-12": 19,
+      "2026-12": 20,
       "2026-11": 16,
-      "2026-10": 6
+      "2026-10": 5
     }
   },
   "items": [
+    {
+      "id": "2275",
+      "fo": 2275,
+      "codigo": "2025/00305",
+      "titulo": "Mecánico/a de Taller - Montaje de neumáticos",
+      "publishedAt": "2026-12-28",
+      "deadline": "2027-02-28",
+      "location": "Riba-roja de Túria",
+      "status": "Abierta",
+      "statusTone": "ok",
+      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2275",
+      "inRibaRoja": true,
+      "detail": {
+        "fields": [
+          {
+            "label": "Código",
+            "value": "2025/00305"
+          },
+          {
+            "label": "Nombre de la oferta",
+            "value": "Mecánico/a de Taller - Montaje de neumáticos"
+          },
+          {
+            "label": "Observaciones",
+            "value": "Incorporación inmediata. Formación en buenas prácticas y seguridad. Persona responsable, comprometida y con ganas de aprender. Requisitos : - Educación mínima. ESO o equivalente (valorables estudios técnicos en automoción) - Experiencia mínima: 1 año en talleres mecánicos o en servicios de neumáticos. - Conocimientos básicos en seguridad laboral. - Capacidad de trabajo en equipo y atención al cliente. - Vehículo propio ."
+          },
+          {
+            "label": "Tipo de contrato",
+            "value": "CONTRATO INDEFINIDO"
+          },
+          {
+            "label": "Duración del contrato",
+            "value": "Más de 6 meses"
+          },
+          {
+            "label": "Número de puestos",
+            "value": "1"
+          },
+          {
+            "label": "Lugar puesto de trabajo",
+            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
+          },
+          {
+            "label": "Tipo de jornada laboral",
+            "value": "Completa"
+          },
+          {
+            "label": "Observaciones jornada",
+            "value": "Contrato estable tras periodo de prueba"
+          },
+          {
+            "label": "Salario",
+            "value": "18.000€ - 24.000€"
+          },
+          {
+            "label": "Funciones",
+            "value": "- Montaje y desmontaje de neumáticos con maquinaria especializada. - Balanceo dinámico y estático, asegurando un correcto rendimiento del vehículo. - Alineación de dirección (si aplica) con equipos específicos. - Reparación segura de pinchazos y daños en neumáticos. - Revisión técnica del estado de los neumáticos (presión, dibujo, deformaciones). - Mantenimiento y cuidado de herramientas y equipos. - Atención al cliente en taller, ofreciendo un servicio profesional y cordial."
+          },
+          {
+            "label": "Requiere vehículo propio",
+            "value": "Sí"
+          },
+          {
+            "label": "Habilidades",
+            "value": "- Experiencia en neumáticos de automóvil, SUV y camión (valorable). - Organización y limpieza en el trabajo. - Buen trato al cliente y habilidades de comunicación."
+          }
+        ],
+        "tipoContrato": "CONTRATO INDEFINIDO",
+        "duracion": "Más de 6 meses",
+        "numPuestos": "1",
+        "observaciones": "Incorporación inmediata. Formación en buenas prácticas y seguridad. Persona responsable, comprometida y con ganas de aprender. Requisitos : - Educación mínima. ESO o equivalente (valorables estudios técnicos en automoción) - Experiencia mínima: 1 año en talleres mecánicos o en servicios de neumáticos. - Conocimientos básicos en seguridad laboral. - Capacidad de trabajo en equipo y atención al cliente. - Vehículo propio .",
+        "jornada": "Completa",
+        "salario": "18.000€ - 24.000€",
+        "funciones": "- Montaje y desmontaje de neumáticos con maquinaria especializada. - Balanceo dinámico y estático, asegurando un correcto rendimiento del vehículo. - Alineación de dirección (si aplica) con equipos específicos. - Reparación segura de pinchazos y daños en neumáticos. - Revisión técnica del estado de los neumáticos (presión, dibujo, deformaciones). - Mantenimiento y cuidado de herramientas y equipos. - Atención al cliente en taller, ofreciendo un servicio profesional y cordial.",
+        "vehiculo": "Sí",
+        "ocupaciones": []
+      }
+    },
     {
       "id": "2591",
       "fo": 2591,
@@ -3218,76 +3296,6 @@
             "nombre": "OPERADORES DE PLANTA DE PROSPECCIONES Y SONDEOS"
           }
         ]
-      }
-    },
-    {
-      "id": "2551",
-      "fo": 2551,
-      "codigo": "2026/00249",
-      "titulo": "Personal de limpieza",
-      "publishedAt": "2026-10-27",
-      "deadline": "2026-12-27",
-      "location": "Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2551",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00249"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Personal de limpieza"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Jornada total: 17 horas y 30 minutos semanales. IMPRESCINDIBLE VEHÍCULO para acceder a las distintas zonas de trabajo."
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO A TIEMPO PARCIAL"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "De 1 a 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Municipio: Riba-roja de Túria, Provincia: Valencia"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Parcial"
-          },
-          {
-            "label": "Horario",
-            "value": "Jornada total: 17 horas y 30 minutos semanales."
-          },
-          {
-            "label": "Salario",
-            "value": "SEGUN CONVENIO"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          }
-        ],
-        "tipoContrato": "CONTRATO A TIEMPO PARCIAL",
-        "duracion": "De 1 a 6 meses",
-        "numPuestos": "1",
-        "observaciones": "Jornada total: 17 horas y 30 minutos semanales. IMPRESCINDIBLE VEHÍCULO para acceder a las distintas zonas de trabajo.",
-        "jornada": "Parcial",
-        "horario": "Jornada total: 17 horas y 30 minutos semanales.",
-        "salario": "SEGUN CONVENIO",
-        "vehiculo": "Sí",
-        "ocupaciones": []
       }
     }
   ]
