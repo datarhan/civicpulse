@@ -151,8 +151,8 @@ import {
   esRedactable,
   huellaDeTexto,
   loRetirado,
+  motivoReproduce,
   rechazoDeRecorte,
-  reproduce,
 } from '../src/scraper/journalist/redaccion'
 import {
   ALLOWED_CITATION_KINDS,
@@ -617,8 +617,10 @@ export function aplicarRedaccion(
   if (original.trim() === newValue.trim())
     throw new Error(`${fieldPath} already reads that — nothing would be redacted`)
 
-  const quitado = loRetirado(original, newValue)
-  if (reproduce(firma.reason, quitado, 1))
+  const retrato = report.sections.find((s) => s.kind === 'portrait')
+  const propio = retrato ? retrato.payload.officialSlug.split('-') : []
+  const quitado = loRetirado(original, newValue, propio)
+  if (motivoReproduce(firma.reason, quitado))
     throw new Error('--reason repeats part of what this redaction takes off: describe it instead')
 
   let barridas = 0

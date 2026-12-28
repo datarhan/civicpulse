@@ -120,6 +120,24 @@ describe('--redact', () => {
     expect(aplicarRedaccion(limpio, campo, LIMPIO, firma).quedan).toEqual([])
   })
 
+  // Con palabras sueltas señalaba una docena de campos sanos en el primer ensayo
+  // (años, meses, los apellidos de la propia concejala), y un aviso así no se lee.
+  it('no señala años, palabras sueltas ni el nombre de la persona del informe', () => {
+    const { r, campo, fuente } = conDato()
+    const nar = r.sections.find((s) => s.kind === 'narrative')!
+    if (nar.kind !== 'narrative') throw new Error('sin narrativa')
+    nar.payload.bodyMarkdown =
+      'En 2013, Aurelia Pozuelo Martín figura en la lista de la Universidad.'
+    expect(JSON.stringify(r.sections)).toMatch(/Pozuelo Mart[ií]n/)
+    r.curatorNotes = 'Comprobado en 2013: la Universidad no lo confirma.'
+    const limpio = { ...r, sources: r.sources.filter((s) => !fuente.includes(`.${s.id}.`)) }
+    expect(aplicarRedaccion(limpio, campo, 'No consta ninguna mención.', firma).quedan).toEqual([])
+    r.curatorNotes = 'La persona es Aurelia  Pozuelo.'
+    expect(
+      aplicarRedaccion({ ...limpio, curatorNotes: r.curatorNotes }, campo, 'Nada.', firma).quedan,
+    ).toEqual(['curatorNotes'])
+  })
+
   it('la firma una persona, y sólo sobre texto', () => {
     const { r, campo } = conDato()
     expect(() =>

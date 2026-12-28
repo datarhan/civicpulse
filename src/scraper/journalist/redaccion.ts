@@ -60,41 +60,68 @@ export function rechazoDeRecorte(antes: string, despues: string): string | null 
 }
 
 const plegar = (s: string): string => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-const palabras = (s: string): string[] => s.match(/[\p{L}\p{N}@._*+-]{3,}/gu) ?? []
+const pelar = (w: string): string => w.replace(/^[.\-_+]+|[.\-_+]+$/g, '')
+/** Las palabras, tal como se escriben; sin espacios ni puntuación alrededor. */
+const palabras = (s: string): string[] =>
+  (s.match(/[\p{L}\p{N}@._*+-]+/gu) ?? []).map(pelar).filter(Boolean)
+/** «Nombre Apellido», «Apellido de la Sierra»: dos mayúsculas seguidas, sin contar partículas. */
+const PARTICULA = /^(?:de|del|la|las|los|el|i|y|d)$/i
+const seguidas = (s: string): string[][] => {
+  const w = palabras(s).filter((p) => !PARTICULA.test(p))
+  return w.slice(1).map((p, i) => [w[i], p])
+}
 
 export interface Retirado {
-  /** Una sola basta para reconocer el dato: un correo, un número de cuatro cifras o más. */
+  /** Un correo, un número de cinco cifras o más, uno enmascarado con asteriscos. */
   fuertes: Set<string>
-  /** Palabras con mayúscula: un nombre se reconoce por dos juntas en el mismo campo. */
+  /** Palabras con mayúscula inicial, de cuatro letras o más. */
   nombres: Set<string>
+  /** Dos de esas palabras seguidas: así se reconoce un nombre en otro campo. */
+  parejas: Set<string>
 }
 
-/** Las palabras que la redacción quita y que podrían identificar a alguien. */
-export function loRetirado(antes: string, despues: string): Retirado {
-  const siguen = new Set(palabras(despues).map(plegar))
+/**
+ * Lo que la redacción quita y que podría identificar a alguien. `propio` es el
+ * nombre de la persona del informe, que sale en todos sus campos y no es el dato.
+ */
+export function loRetirado(antes: string, despues: string, propio: string[] = []): Retirado {
+  const siguen = new Set([...palabras(despues), ...propio].map(plegar))
+  const suyo = new Set(propio.map(plegar))
   const fuertes = new Set<string>()
   const nombres = new Set<string>()
+  const parejas = new Set<string>()
   for (const p of palabras(antes)) {
-    const w = plegar(p).replace(/^[.\-_]+|[.\-_]+$/g, '')
-    if (!w || siguen.has(plegar(p)) || siguen.has(w)) continue
-    if (/@/.test(w) || /\d{4}/.test(w)) fuertes.add(w)
+    const w = plegar(p)
+    if (siguen.has(w)) continue
+    if (/@/.test(w) || /\d{5}/.test(w) || /\*+\d{3}/.test(w)) fuertes.add(w)
     else if (w.length >= 4 && /^\p{Lu}/u.test(p)) nombres.add(w)
   }
-  return { fuertes, nombres }
+  const quedan = new Set(seguidas(despues).map(([a, b]) => plegar(`${a} ${b}`)))
+  for (const [a, b] of seguidas(antes)) {
+    if (![a, b].every((p) => /^\p{Lu}\p{L}/u.test(p))) continue
+    const pareja = plegar(`${a} ${b}`)
+    if (quedan.has(pareja) || (suyo.has(plegar(a)) && suyo.has(plegar(b)))) continue
+    parejas.add(pareja)
+  }
+  return { fuertes, nombres, parejas }
 }
 
-/** Con `minNombres` 1 para el motivo; 2 para el resto del informe. */
-export function reproduce(texto: string, r: Retirado, minNombres: number): boolean {
-  const hay = new Set(palabras(texto).map((p) => plegar(p).replace(/^[.\-_]+|[.\-_]+$/g, '')))
-  if ([...r.fuertes].some((w) => hay.has(w))) return true
-  return [...r.nombres].filter((w) => hay.has(w)).length >= minNombres
-}
+const llevaFuerte = (texto: string, r: Retirado): boolean =>
+  palabras(texto).some((p) => r.fuertes.has(plegar(p)))
+
+/** En el motivo basta una palabra: lo escribe quien redacta, y se imprime al lado. */
+export const motivoReproduce = (motivo: string, r: Retirado): boolean =>
+  llevaFuerte(motivo, r) || palabras(motivo).some((p) => r.nombres.has(plegar(p)))
+
+/** En el resto del informe, el dato entero: un nombre son dos palabras seguidas. */
+const reproduce = (texto: string, r: Retirado): boolean =>
+  llevaFuerte(texto, r) || seguidas(texto).some(([a, b]) => r.parejas.has(plegar(`${a} ${b}`)))
 
 /** Los campos del informe donde sigue lo retirado, por su dirección; nunca el texto. */
 export function dondeSigue(report: JournalistReport, r: Retirado): string[] {
   const en: string[] = []
   const mirar = (direccion: string, texto: string | undefined) => {
-    if (texto && reproduce(texto, r, 2)) en.push(direccion)
+    if (texto && reproduce(texto, r)) en.push(direccion)
   }
   const recorrer = (direccion: string, v: unknown): void => {
     if (typeof v === 'string') mirar(direccion, v)
