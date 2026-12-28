@@ -34,7 +34,7 @@ cron_require_main "scrape-ci-blocked"
 
 # Lo que este cron publica: el pathspec del commit de abajo y, a la vez, lo que
 # puede tomar de origin cuando un rebase choca, porque lo vuelve a raspar. Una
-# sola lista, y sin curados: lo comprueba tests/scripts/cron-git-safety.test.ts.
+# sola lista, y sin curados: lo comprueba tests/scripts/cron-git-push.test.ts.
 SNAPSHOTS=(
   public/data/paro.json
   public/data/plenos-agendas.json
