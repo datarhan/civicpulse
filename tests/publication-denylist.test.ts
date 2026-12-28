@@ -65,6 +65,8 @@ function walk(dir: string): string[] {
   return out
 }
 
+const sinPrefijo = (ruta: string) => ruta.replace(/^\/?(public\/)?/, '')
+
 describe('lista de no publicación', () => {
   it('nombra rutas relativas dentro de public/', () => {
     expect(PUBLICATION_DENYLIST.length).toBeGreaterThan(0)
@@ -72,6 +74,28 @@ describe('lista de no publicación', () => {
       expect(rel, `«${rel}» debe ser relativa`).not.toMatch(/^[/.]/)
       expect(rel, `«${rel}» debe vivir bajo public/`).toMatch(/^public\//)
     }
+  })
+
+  /**
+   * El registro de decisiones se sirvió hasta finales de diciembre de 2026. No
+   * lleva la marca de borrador, así que la guarda derivada no lo ve: sólo lo
+   * retira su renglón, y nada más se enteraría si alguien lo borrase.
+   */
+  it('nombra el registro de decisiones', () => {
+    expect(PUBLICATION_DENYLIST).toContain('public/data/pleno-claims-overlay.json')
+  })
+
+  // La otra mitad: retirar un fichero que una página sí pide la rompería.
+  it('no retira ningún fichero que una página pida', () => {
+    const textos = walk(join(REPO, 'src'))
+      .filter((p) => /\.(jsx?|tsx?)$/.test(p))
+      .map((p) => readFileSync(p, 'utf8'))
+    const pedidas = [...referenciasDelNavegador(textos)]
+    expect(pedidas.length).toBeGreaterThan(50)
+    // Mismo formato en los dos lados, o la comparación no podría fallar.
+    expect(pedidas.some((r) => sinPrefijo(r) === 'data/officials.json')).toBe(true)
+    const retiradas = new Set(PUBLICATION_DENYLIST.map(sinPrefijo))
+    expect(pedidas.filter((r) => retiradas.has(sinPrefijo(r)))).toEqual([])
   })
 })
 
