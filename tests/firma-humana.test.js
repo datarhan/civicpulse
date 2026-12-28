@@ -183,6 +183,7 @@ describe('firma humana: la aprobación a medio escribir', () => {
     `gh api repos/a/b/issues/1/comments -f "body=/publi${E}car 12"`,
     // la confirmación que no se ve
     `${LANZA} -f "$X"`,
+    `${LANZA} -f nota=e2e.yml -f "$X"`,
     `${LANZA} -f con${E}firmacion=12`,
     `${LANZA} --json <<< "$J"`,
     `echo '{"confirmacion":"12"}' | ${LANZA} --json`,

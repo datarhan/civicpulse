@@ -238,7 +238,7 @@ function apruebaReplica(palabras, propios, textos, leer) {
    */
   const lanzaConfirmando = (json) => {
     const esOtro = resto.some((a, k) => {
-      const yml = /([^/]+\.ya?ml)(?:\/dispatches)?$/.exec(a)?.[1]
+      const yml = /^(?:[^=]*\/)?([^/=]+\.ya?ml)(?:\/dispatches)?$/.exec(a)?.[1]
       return yml && !yml.includes('ingest-') && !palabras[i + 1 + k].opaco
     })
     const cs = campos()
