@@ -29,7 +29,14 @@ export const GRUPOS_METODOLOGIA = [
   { id: 'quejas', secciones: ['camino-de-una-queja', 'relacion-quejas-contratos'] },
   {
     id: 'eficiencia',
-    secciones: ['eficiencia', 'opinion-editor', 'frontera', 'coste-esperado', 'laboratorio-prensa'],
+    secciones: [
+      'eficiencia',
+      'opinion-editor',
+      'frontera',
+      'coste-esperado',
+      'ciudad',
+      'laboratorio-prensa',
+    ],
   },
   { id: 'correcciones', secciones: ['rectificacion', 'politica-correcciones'] },
 ]

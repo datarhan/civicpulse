@@ -135,6 +135,7 @@ export const STRICT_ROUTES = [
   '/laboratorio/prensa',
   '/laboratorio/agentes',
   '/laboratorio/frontera',
+  '/laboratorio/ciudad',
   '/laboratorio/coste-esperado',
   '/laboratorio/cobertura',
   '/nosotros',

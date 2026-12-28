@@ -21,6 +21,7 @@ import { glyphFor } from '../components/SectionGlyph'
 export const PREGUNTA_DE = {
   '/laboratorio/prensa': 'laboratorio.pregunta.prensa',
   '/laboratorio/frontera': 'laboratorio.pregunta.frontera',
+  '/laboratorio/ciudad': 'laboratorio.pregunta.ciudad',
   '/laboratorio/coste-esperado': 'laboratorio.pregunta.costeEsperado',
   '/laboratorio/cobertura': 'laboratorio.pregunta.cobertura',
   '/laboratorio/agentes': 'laboratorio.pregunta.agentes',

@@ -693,3 +693,45 @@ describe('el bloque «Sin comprobar» de un parte que sale', () => {
     expect(alertFingerprint(conSalto)).toBe(alertFingerprint(sinSalto))
   })
 })
+
+/**
+ * El aviso de yt-dlp viejo existía y sólo lo decía el log de la tubería. Estuvo
+ * ahí, pasada tras pasada, hasta los 127 días del 24-12-2026, con las descargas
+ * rechazadas, y el parte no lo llevó nunca.
+ */
+describe('yt-dlp viejo sale en el parte', () => {
+  const con = (version: string | null) => obs({ ytdlp: { version } })
+
+  it('calla con uno reciente y con quien no lo ha mirado', () => {
+    expect(codes(con('2026.07.20'))).toEqual([])
+    expect(codes(obs())).toEqual([])
+  })
+
+  it('justo en el umbral calla y al día siguiente avisa', () => {
+    expect(codes(con('2026.07.06'))).toEqual([])
+    expect(codes(con('2026.07.05'))).toEqual(['ytdlp-viejo'])
+  })
+
+  it('avisa, sin rojo, con la edad y la orden que lo arregla', () => {
+    const [a] = evaluateHealth(con('2026.03.29'))
+    expect(a.severity).toBe('warning')
+    expect(a.detail).toContain('127 días')
+    expect(a.remedy).toContain('brew upgrade yt-dlp')
+  })
+
+  it('la huella no cambia con los días, o sonaría cada mañana', () => {
+    const uno = evaluateHealth(con('2026.03.29'))
+    const otro = evaluateHealth(con('2026.03.28'))
+    expect(alertFingerprint(uno)).toBe(alertFingerprint(otro))
+  })
+
+  it('no contesta, o su versión no se lee: lo dice, no lo da por bueno', () => {
+    expect(codes(con(null))).toEqual(['ytdlp-sin-medir'])
+    expect(codes(con('nightly'))).toEqual(['ytdlp-sin-medir'])
+  })
+
+  it('monitor-health lo recoge de verdad', () => {
+    const t = readFileSync('scripts/monitor-health.ts', 'utf8')
+    expect(t).toMatch(/ytdlp: \{ version: ytDlpVersion\(\) \}/)
+  })
+})

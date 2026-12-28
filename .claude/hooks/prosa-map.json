@@ -51,6 +51,20 @@
       "/lab-health",
       "/presupuesto"
     ],
+    "ciudad-ia-pasadas.json": [
+      "/laboratorio/ciudad"
+    ],
+    "ciudad-ia.json": [
+      "/laboratorio/ciudad"
+    ],
+    "ciudad/ciudad.json": [
+      "/datos",
+      "/laboratorio/ciudad"
+    ],
+    "ciudad/lugares.json": [
+      "/datos",
+      "/laboratorio/ciudad"
+    ],
     "civic-poi.json": [
       "/",
       "/datos"
@@ -112,6 +126,10 @@
     "eiel.json": [
       "/eficiencia/:id",
       "/metodologia"
+    ],
+    "ejecucion-programas.json": [
+      "/datos",
+      "/laboratorio/ciudad"
     ],
     "elections.json": [
       "/cargos/:slug",
@@ -391,6 +409,7 @@
       "/hallazgos/:id",
       "/lab-health",
       "/laboratorio/agentes/:assignmentId",
+      "/laboratorio/ciudad",
       "/plenos/:id",
       "/promesas"
     ],

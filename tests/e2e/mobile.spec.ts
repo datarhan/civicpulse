@@ -218,6 +218,7 @@ const ROUTES: Route[] = [
   // vive dentro de un componente caduca en cuanto ese componente cambia.
   { path: '/gestion', ready: /Cómo funciona la casa por dentro/, flag: 'VITE_ENABLE_EFICIENCIA' },
   { path: '/laboratorio/frontera', ready: /series de unidad física/ },
+  { path: '/laboratorio/ciudad', ready: /Remanente de Tesorería para gastos generales/ },
   {
     path: '/laboratorio/coste-esperado',
     ready: /veces\s+lo esperado|municipios en gestión directa/,

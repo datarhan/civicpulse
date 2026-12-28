@@ -223,6 +223,16 @@ export const NAV = [
     group: 'laboratorio',
     descKey: 'nav.desc.frontera',
   },
+  // Sin bandera: cuentas oficiales y mapas públicos, y no nombra a nadie.
+  {
+    to: '/laboratorio/ciudad',
+    id: 'ciudad',
+    labelKey: 'nav.ciudad',
+    label: 'Ciudad gemela',
+    icon: Ic.lab,
+    group: 'laboratorio',
+    descKey: 'nav.desc.ciudad',
+  },
   // Mismo criterio que la frontera: veredicto de modelo, sin bandera, con la
   // página entera construida para decir lo que no es. No nombra a nadie salvo
   // a Riba-roja y el aviso va antes que ninguna cifra.

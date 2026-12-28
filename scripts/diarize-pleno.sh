@@ -54,7 +54,7 @@ AUDIO="$WORKDIR/audio.mp3"
 if [ ! -f "$TRANSCRIPT" ]; then
   echo "[diarize] transcript missing: $TRANSCRIPT" >&2
   echo "[diarize]   run transcribe-pleno first:" >&2
-  echo "[diarize]   bash scripts/transcribe-pleno.sh $PLENO_ID" >&2
+  echo "[diarize]   WHISPER_ENGINE=openai bash scripts/transcribe-pleno.sh $PLENO_ID" >&2
   exit 1
 fi
 if [ ! -f "$AUDIO" ]; then

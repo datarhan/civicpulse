@@ -76,6 +76,11 @@ export interface ClaimExtractionOptions {
    * Build one with `blocResolverFor` in `speaker-map-align.ts`.
    */
   resolveBloc?: (verbatim: string) => string | null
+  /**
+   * ¿Puede citarse este literal? Sólo la pasa quien extrae de una transcripción
+   * con líneas marcadas (`citas-sin-disputa.ts`); sin ella no se descarta nada.
+   */
+  citaAdmitida?: (verbatim: string) => boolean
 }
 
 export interface ClaimExtractionResult {
@@ -86,6 +91,8 @@ export interface ClaimExtractionResult {
     segmentsScanned: number
     claimsEmitted: number
     droppedLowConfidence: number
+    /** Emitidas y descartadas porque `citaAdmitida` dijo que no. */
+    citasNoAdmitidas: number
     /** Windows the model actually answered, with or without claims. */
     windowsAnswered: number
     /**
@@ -321,6 +328,7 @@ export async function extractClaimsConProcedencia(
   const seen = new Set<string>()
   const items: PlenoClaim[] = []
   let droppedLowConfidence = 0
+  let citasNoAdmitidas = 0
   const unidadesDescartadas: Record<MotivoDeDescarte, number> = { 'fragmento-json': 0, moneda: 0 }
   const contestadasPor: Record<string, number> = {}
 
@@ -362,6 +370,11 @@ export async function extractClaimsConProcedencia(
     for (const raw of response.claims) {
       if (raw.confidence < minConfidence) {
         droppedLowConfidence += 1
+        continue
+      }
+      // Antes de la clave: una descartada no puede tapar a la buena que empieza igual.
+      if (opts.citaAdmitida && !opts.citaAdmitida(raw.verbatim)) {
+        citasNoAdmitidas += 1
         continue
       }
       const key = claimKey(raw)
@@ -448,6 +461,7 @@ export async function extractClaimsConProcedencia(
       segmentsScanned: windows.length,
       claimsEmitted: collapsed.length,
       droppedLowConfidence,
+      citasNoAdmitidas,
       windowsAnswered,
       windowsUnanswered,
       blocsRetenidos,

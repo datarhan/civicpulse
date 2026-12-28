@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T08:24:16.135Z",
+  "generatedAt": "2026-12-28T08:26:58.787Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "description": "Vídeo que incrusta la página de cada sesión de pleno del Ayuntamiento de Riba-roja de Túria en regmeet.com (aytoribarroja): el `#videoId` que su reproductor de YouTube lee. Una fila por sesión leída, con el día en que se descargó su página; una sesión sin fila no se ha leído, que no es «sin vídeo». generatedAt es la descarga de la página más reciente, no la hora de la pasada. No alimenta la cola de transcripción."
@@ -25,7 +25,7 @@
       "lectura": "con-video",
       "ytId": "bwspq4CJRGA",
       "url": "https://www.youtube.com/watch?v=bwspq4CJRGA",
-      "comprobadoEl": "2026-12-27"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "51k7yx",
@@ -33,7 +33,7 @@
       "lectura": "con-video",
       "ytId": "xjTF1WQcvmI",
       "url": "https://www.youtube.com/watch?v=xjTF1WQcvmI",
-      "comprobadoEl": "2026-12-27"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "zrbgic",
@@ -41,7 +41,7 @@
       "lectura": "con-video",
       "ytId": "C7SSTb7q0ys",
       "url": "https://www.youtube.com/watch?v=C7SSTb7q0ys",
-      "comprobadoEl": "2026-12-27"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "1xmr0do",
@@ -49,7 +49,7 @@
       "lectura": "con-video",
       "ytId": "uogftiK6-fM",
       "url": "https://www.youtube.com/watch?v=uogftiK6-fM",
-      "comprobadoEl": "2026-12-27"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "15uvjew",
@@ -57,7 +57,7 @@
       "lectura": "con-video",
       "ytId": "nZK1v9ZnKDc",
       "url": "https://www.youtube.com/watch?v=nZK1v9ZnKDc",
-      "comprobadoEl": "2026-12-27"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "brxx5g",
@@ -65,7 +65,7 @@
       "lectura": "con-video",
       "ytId": "dTFyPL7FkVE",
       "url": "https://www.youtube.com/watch?v=dTFyPL7FkVE",
-      "comprobadoEl": "2026-12-27"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "1237hbp",
@@ -257,7 +257,7 @@
       "lectura": "con-video",
       "ytId": "f4Y_dp0H8R4",
       "url": "https://www.youtube.com/watch?v=f4Y_dp0H8R4",
-      "comprobadoEl": "2026-12-16"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "1e0jjw",
@@ -265,7 +265,7 @@
       "lectura": "con-video",
       "ytId": "zDi99e9-CcQ",
       "url": "https://www.youtube.com/watch?v=zDi99e9-CcQ",
-      "comprobadoEl": "2026-12-16"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "19m20g0",
@@ -273,7 +273,7 @@
       "lectura": "con-video",
       "ytId": "DveLRugIT3c",
       "url": "https://www.youtube.com/watch?v=DveLRugIT3c",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "o48cdr",
@@ -281,7 +281,7 @@
       "lectura": "con-video",
       "ytId": "KUEL1W34kCs",
       "url": "https://www.youtube.com/watch?v=KUEL1W34kCs",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "18ei96g",
@@ -289,7 +289,7 @@
       "lectura": "con-video",
       "ytId": "j2EGFiyMzuw",
       "url": "https://www.youtube.com/watch?v=j2EGFiyMzuw",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "lpwudo",
@@ -297,7 +297,7 @@
       "lectura": "con-video",
       "ytId": "5rswAjxOPcg",
       "url": "https://www.youtube.com/watch?v=5rswAjxOPcg",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "19xkzxw",
@@ -305,7 +305,7 @@
       "lectura": "con-video",
       "ytId": "as17tOqHIN0",
       "url": "https://www.youtube.com/watch?v=as17tOqHIN0",
-      "comprobadoEl": "2026-12-21"
+      "comprobadoEl": "2026-12-28"
     },
     {
       "plenoId": "1tgd1h4",

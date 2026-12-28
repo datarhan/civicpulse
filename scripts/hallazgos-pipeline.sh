@@ -9,7 +9,7 @@
 #   scrape:pleno-videos          refresh the YouTube video index (cheap)
 #   → for each pleno that HAS a video but NO transcript (newest first,
 #     capped at MAX_PLENOS per run):
-#         transcribe             Whisper mlx · $0 · ~20 min/pleno · local
+#         transcribe             OpenAI API · ~$0.36 per hour of audio
 #         extract:pleno-claims   claude-code · sonnet · $0 (Max plan)
 #   → verify:pleno-claims        overlay-safe deterministic re-verify
 #   → commit + push              deploy-vercel.yml redeploys on push-to-main
@@ -27,7 +27,7 @@
 #     batch continues. The extract checkpoint preserves completed plenos.
 #
 # Host-only: the claude CLI needs an interactive login (can't containerize). (Whisper now
-# defaults to the OpenAI API; the mlx/ANE path remains as an env override.)
+# runs on the OpenAI API; the local engines translate Valencian and are refused.)
 # macOS TCC: cron needs Full Disk Access on
 # /usr/sbin/cron + node + git, and origin must be SSH — same gauntlet as the
 # quejas + promises crons (see project memory).
@@ -284,7 +284,8 @@ sugiere_votos() {
 # openai (API, metered ~$0.006/min ≈ $0.72 per 2h pleno) replaced mlx as the
 # default on 2026-07-07: MLX large-v3 pinned the local GPU for ~30 min/run and
 # tripped the Metal watchdog on long sessions. Requires OPENAI_API_KEY (from
-# .env above). Override via env for a local run: WHISPER_ENGINE=mlx.
+# .env above). There is no local fallback: mlx translates Valencian into
+# Castilian, so transcribe-pleno.sh refuses it (lib/motor-transcripcion.sh).
 export WHISPER_ENGINE="${WHISPER_ENGINE:-openai}"
 
 log "starting · MAX_PLENOS=$MAX_PLENOS · llm=$LLM_BACKEND/${CLAUDE_CODE_MODEL:-$AGY_MODEL} · whisper=$WHISPER_ENGINE · blocklist=[${TRANSCRIBE_BLOCKLIST:-none}]"

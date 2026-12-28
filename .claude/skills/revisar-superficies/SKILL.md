@@ -146,4 +146,4 @@ siempre esta revisión, y por eso el procedimiento vive aquí.
 ## Coste
 
 claude-code sobre el plan Max: coste cero facturado. Una ruta ≈ 2 llamadas. El
-set por defecto son 6 rutas.
+set por defecto es `DEFAULT_ROUTES`, en `scripts/review-surfaces.ts`.
