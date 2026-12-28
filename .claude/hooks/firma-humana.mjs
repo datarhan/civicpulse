@@ -170,12 +170,12 @@ const confirma = ({ v, opaco }) =>
 /** Una variable puede traer su propia coma y otra etiqueta detrás. */
 const esEtiqueta = ({ v, opaco }) =>
   opaco || v.split(',').some((e) => e.trim().toLowerCase() === 'publicar')
-/** En un JSON, el valor empieza tras la comilla, o es la expansión entera. */
-const apruebaEnJson = ({ v, opaco }) =>
-  /"publicar"|"\/publicar\b/i.test(v) ||
-  (opaco &&
-    (/[:[,]\s*[$`]/.test(v) ||
-      v.split('"').some((c) => puedeSer('publicar', c) || puedeSer('/publicar', c))))
+/** `\u0070` y `\/` son en un JSON la misma letra escrita de otro modo. */
+const sinEscapes = (v) =>
+  v
+    .replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\\//g, '/')
+const apruebaEnJson = ({ v, opaco }) => opaco || /"publicar"|"\/publicar\b/i.test(sinEscapes(v))
 
 /**
  * El cuerpo de un heredoc sin comillas: `\$` y `` \` `` son texto y una barra a
@@ -183,10 +183,18 @@ const apruebaEnJson = ({ v, opaco }) =>
  */
 const deHeredoc = (cuerpo, expande) => {
   if (!expande) return { v: cuerpo, opaco: false }
-  const v = cuerpo.replace(/\\\n/g, '').replace(/\\[$`\\]/g, '·')
+  const v = cuerpo.replace(/\\\n/g, '').replace(/\\([$`\\])/g, (_, c) => (c === '\\' ? c : '·'))
   return { v, opaco: EXPANSION.test(v) }
 }
 const heredocsDe = (o) => o.heredocs.map((c, n) => deHeredoc(c, o.expanden[n]))
+
+/** Opciones de `gh workflow run` y `gh api` que se comen la palabra siguiente. */
+const CON_VALOR = new Set(
+  (
+    '-f --raw-field -F --field -r --ref -R --repo -X --method -H --header --input ' +
+    '-q --jq -t --template -p --preview --cache --hostname'
+  ).split(' '),
+)
 
 /**
  * ¿Pone este `gh …` la etiqueta `publicar`, o la orden que confirma? Lo que no se
@@ -223,6 +231,13 @@ function apruebaReplica(palabras, propios, textos, leer) {
         return [...textos, null]
       }
     })
+  /** La primera palabra que no es una opción ni el valor de una. */
+  const operando = (desde) => {
+    for (let k = desde; k < resto.length; k++) {
+      if (!resto[k].startsWith('-')) return palabras[i + 1 + k]
+      if (CON_VALOR.has(resto[k])) k++
+    }
+  }
   const alguno = (rutas, prueba) => contenido(rutas).some((c) => c === null || prueba(c))
   /** `clave=valor`; sin `=` legible, lo que haya cuenta como las dos cosas. */
   const campos = () =>
@@ -237,14 +252,13 @@ function apruebaReplica(palabras, propios, textos, leer) {
    * se ve qué entradas lleva, pregunta salvo que se vea que es otro.
    */
   const lanzaConfirmando = (json) => {
-    const esOtro = resto.some((a, k) => {
-      const yml = /^(?:[^=]*\/)?([^/=]+\.ya?ml)(?:\/dispatches)?$/.exec(a)?.[1]
-      return yml && !yml.includes('ingest-') && !palabras[i + 1 + k].opaco
-    })
+    const destino = operando(grupo === 'workflow' ? 1 : 0)
+    const yml = /(?:^|\/)([^/]+\.ya?ml)(?:\/dispatches)?$/.exec(destino?.texto)?.[1]
+    const esOtro = yml && !yml.includes('ingest-') && !destino.opaco
     const cs = campos()
     if (cs.some((c) => /^(?:inputs\[)?confirmacion\]?$/.test(c.clave) && c.v !== '')) return true
     const cuerpos = contenido(json)
-    if (cuerpos.some((c) => c && /"confirmacion"/.test(c.v))) return true
+    if (cuerpos.some((c) => c && /"confirmacion"/.test(sinEscapes(c.v)))) return true
     return (
       !esOtro &&
       (cs.some((c) => c.opaco && EXPANSION.test(c.clave)) ||
@@ -253,7 +267,10 @@ function apruebaReplica(palabras, propios, textos, leer) {
   }
 
   if (grupo === 'workflow')
-    return sub === 'run' && lanzaConfirmando(resto.includes('--json') ? [{ v: '-' }] : [])
+    return (
+      sub === 'run' &&
+      lanzaConfirmando(resto.some((a) => /^--json(?:=|$)/.test(a)) ? [{ v: '-' }] : [])
+    )
   if (grupo === 'issue' && sub === 'edit') return valores('--add-label').some(esEtiqueta)
   if (grupo === 'issue' && sub === 'create') return valores('--label', '-l').some(esEtiqueta)
   if (sub === 'comment')
