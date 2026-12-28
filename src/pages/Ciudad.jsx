@@ -163,6 +163,7 @@ function Cuentas({ cuentas, ciudad }) {
             <button
               key={k}
               type="button"
+              data-ciudad={k}
               aria-pressed={pideIa === (k === 'ia')}
               onClick={() => ponCiudad(k)}
             >
@@ -172,7 +173,7 @@ function Cuentas({ cuentas, ciudad }) {
         </div>
       )}
       {pideIa && (
-        <p role="status" className="cp-ciudad-entrada">
+        <p role="status" className="cp-ciudad-entrada" data-ciudad-ia={estado}>
           {t(`ciudad.ia.${estado === 'lista' ? 'entrada' : estado}`)}
         </p>
       )}

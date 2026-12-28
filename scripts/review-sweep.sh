@@ -80,7 +80,7 @@ fi
 # (arreglado en ff65bad). `review-surfaces` además compara dónde aterriza con
 # lo que pidió y lo canta como NO MONTADA, así que son dos capas.
 log "construyendo con las banderas de lanzamiento…"
-if ! VITE_ENABLE_PERIODISTAS=true VITE_ENABLE_EFICIENCIA=true npm run build >/dev/null 2>&1; then
+if ! VITE_ENABLE_PERIODISTAS=true VITE_ENABLE_EFICIENCIA=true VITE_ENABLE_CIUDAD_IA=true npm run build >/dev/null 2>&1; then
   log "la build falló — barrido OMITIDO (omitido ≠ limpio)"
   exit 0
 fi

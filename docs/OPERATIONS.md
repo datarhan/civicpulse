@@ -319,7 +319,8 @@ GDAL (`brew install gdal`).
    signature dies when the sheet changes.
 3. `npm run check:ciudad-ia`.
 
-To launch, add `VITE_ENABLE_CIUDAD_IA: 'true'` to `deploy-vercel.yml` and `e2e.yml` together.
+Launched on 2026-12-28 with `VITE_ENABLE_CIUDAD_IA: 'true'` in `deploy-vercel.yml` and
+`e2e.yml` (there in two steps: the build and Playwright). To switch it off, remove it from both.
 In an electoral freeze the build drops both files whatever the flag says, so the change of
 `frozenUntil` has to be deployed: never with `[no-deploy]`. `check:ciudad-ia-servida` asks the
 live site after each deploy and in the daily `monitor:health`. It covers the site, not the
@@ -1112,7 +1113,8 @@ waits an extra day.
   never buys silence — routes the clock did not reach are named, half-read
   pages are not cached, and `npm run review:surfaces -- <route>` is the
   unhurried pass. The build uses the launch flags the deploy uses
-  (`VITE_ENABLE_PERIODISTAS`, `VITE_ENABLE_EFICIENCIA`): without them
+  (`VITE_ENABLE_PERIODISTAS`, `VITE_ENABLE_EFICIENCIA`,
+  `VITE_ENABLE_CIUDAD_IA`; `tests/deploy-triggers.test.js` compares them): without them
   `/eficiencia` redirects to `/`, and the review read the landing page believing
   it was the route it had asked for. The hook takes its own free port from 4189
   up, so a `npm run preview` on 4173 neither kills it nor gets silently reviewed

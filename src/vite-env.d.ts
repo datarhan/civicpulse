@@ -12,6 +12,7 @@ interface ImportMetaEnv {
   /** Banderas de lanzamiento; ver `src/flags.js` y los dos workflows. */
   readonly VITE_ENABLE_PERIODISTAS?: string
   readonly VITE_ENABLE_EFICIENCIA?: string
+  readonly VITE_ENABLE_CIUDAD_IA?: string
   /** Clave de las teselas de CARTO; ver `src/lib/basemap.js`. */
   readonly VITE_CARTO_API_KEY?: string
   /** `vercel` monta el recuento de visitas sin cookies; ver `src/components/Analitica.jsx`. */

@@ -583,6 +583,7 @@ describe('claves de ruta con estado', () => {
       expect(rutaBase(clave).startsWith('/')).toBe(true)
     }
     expect(RUTAS_CON_ESTADO.length).toBeGreaterThan(0)
+    expect(RUTAS_CON_ESTADO).toContain('/laboratorio/ciudad [ia]')
   })
 
   it('una ficha con estado se descompone igual que una ruta', () => {

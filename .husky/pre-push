@@ -205,7 +205,7 @@ echo "[pre-push] leyendo esas páginas como un lector (hasta ${PRESUPUESTO}s)…
 # /dev/null, así que el gancho sabía que había fallado y no decía ni una palabra
 # de la causa.
 BUILD_LOG="${TMPDIR:-/tmp}/prepush-build.$$.log"
-if ! VITE_ENABLE_PERIODISTAS=true VITE_ENABLE_EFICIENCIA=true \
+if ! VITE_ENABLE_PERIODISTAS=true VITE_ENABLE_EFICIENCIA=true VITE_ENABLE_CIUDAD_IA=true \
      npm run build >"$BUILD_LOG" 2>&1; then
   echo "[pre-push] ⚠︎ LA BUILD FALLÓ — revisión OMITIDA (omitida ≠ limpia)."
   echo "[pre-push]   leídas 0 de $N_RUTAS ruta(s): $LISTA_RUTAS"

@@ -130,6 +130,11 @@ jobs:
           # at all. The guard is commit-then-gate: the nightly verifies and
           # reds the run, which blocks the next deploy.
           VITE_ENABLE_EFICIENCIA: 'true'
+          # Interruptor de la ciudad con IA (/laboratorio/ciudad?ciudad=ia), desde el
+          # 2026-12-28 por decisión del operador, con sus frases firmadas por una persona.
+          # En veda electoral la build retira sus ficheros aunque esto siga puesto. Para
+          # apagarla se quita de aquí y de e2e.yml.
+          VITE_ENABLE_CIUDAD_IA: 'true'
           # Clave del mapa base. NO es una bandera de lanzamiento: no enciende
           # ninguna ruta, así que `tests/deploy-triggers.test.js` no la compara
           # y no va en e2e.yml — allí no hay nada que ejercitarla, porque
