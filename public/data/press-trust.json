@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T07:56:50.865Z",
+  "generatedAt": "2026-12-28T08:32:02.561Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1191,23 +1191,6 @@
         "opinionFraction": 0
       },
       "score": 2
-    },
-    {
-      "articleId": "1xf61bk",
-      "articleFingerprint": "1f8ygbw",
-      "outlet": "Turisme Comunitat Valenciana",
-      "outletHost": "comunitatvalenciana.com",
-      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWHhfR1pqNnkxV0wwSF93XzZlN2IzTXJjSlZMNkw0VFZ3T0hkQVEzV3RKRTI1RHdabEtBNzVwaXBCbUdBZjlaZlFsZ2NCal9VY1NuVGx0ZnpzSXlkcG4wck5QVjl5bjY0RFpMMHUtTnMyR0ljX1hyYVVIdW5USFlCcWNBQXU3aDFHZlNrRDdmZnpoQWhmWEE?oc=5",
-      "date": "2026-11-28T08:00:00.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
     }
   ],
   "outlets": [
@@ -1562,26 +1545,10 @@
       "meanTrustScore": 3,
       "verifiedRatio": null,
       "contradictedRatio": null
-    },
-    {
-      "outlet": "Turisme Comunitat Valenciana",
-      "outletHost": "comunitatvalenciana.com",
-      "articleCount": 1,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 0,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 0,
-      "meanTrustScore": 1,
-      "verifiedRatio": null,
-      "contradictedRatio": null
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "332e88878b9d",
+    "plenos-agendas.json": "4160fbf55a88",
     "press-claims-verified.json": "80351f65351f",
     "press.json": "f2036b9f385e",
     "promises.json": "fea8947324ef"
