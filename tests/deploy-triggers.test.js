@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { load } from 'js-yaml'
 import { ficheros as listarWorkflows, leer, nombreDe, empujaAMain } from './setup/workflows.js'
@@ -116,5 +117,36 @@ describe('workflows — las banderas de producción se prueban en CI', () => {
       soloProd,
       'se despliegan en producción y su spec se salta en CI — la ruta llega al público sin que nada la ejercite',
     ).toEqual([])
+  })
+
+  // Playwright corre en otro paso que la build. Una spec que pregunta por la bandera con
+  // `process.env` creería que está quitada y mediría lo contrario de lo que se sirve.
+  it('las que una spec lee con `process.env` están también en el paso que la corre', () => {
+    const dir = 'tests/e2e'
+    const leidas = new Set(
+      readdirSync(dir)
+        .filter((f) => f.endsWith('.ts'))
+        .flatMap((f) => [
+          ...readFileSync(`${dir}/${f}`, 'utf8').matchAll(/process\.env\.(VITE_ENABLE_[A-Z_]+)/g),
+        ])
+        .map((m) => m[1]),
+    )
+    expect(leidas.size).toBeGreaterThan(0)
+    const paso = load(leer('e2e.yml')).jobs.playwright.steps.find(
+      (s) => s.run === 'npm run test:e2e',
+    )
+    expect([...leidas].filter((b) => enDeploy.has(b) && paso.env[b] !== 'true')).toEqual([])
+  })
+
+  // Las dos lecturas locales compilan por su cuenta. Sin una bandera leen una página que no
+  // es la que se sirve. La ciudad con IA entera sólo la abre el barrido (`[ia]`).
+  it.each(['.husky/pre-push', 'scripts/review-sweep.sh'])('%s compila con todas', (f) => {
+    const orden = readFileSync(f, 'utf8')
+      .replace(/\\\n\s*/g, '')
+      .match(/^if ! (VITE_.*)npm run build/m)
+    const puestas = new Set(
+      [...(orden?.[1] ?? '').matchAll(/(VITE_ENABLE_[A-Z_]+)=true/g)].map((m) => m[1]),
+    )
+    expect([...enDeploy].filter((b) => !puestas.has(b))).toEqual([])
   })
 })

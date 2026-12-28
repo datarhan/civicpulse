@@ -719,10 +719,13 @@ export function estadoDe(clave: string): string | null {
   return SEPARADOR_ESTADO.exec(clave)?.[1] ?? null
 }
 
+/** `/laboratorio/ciudad` con la ciudad con IA puesta: sin pulsarla, su texto no existe. */
+export const ESTADO_CIUDAD_IA = 'ia'
+
 /**
  * Las claves con estado que entran en la pasada completa y en el parte.
  *
- * UNA sola, y combinada a propósito: cada estado es un render y una lectura
+ * Una por página, y combinada a propósito: cada estado es un render y una lectura
  * enteros de la página (~3-5 min medidos), y el barrido nocturno ya corre
  * entre 17 min y 2 h. Con las cuatro capas encendidas a la vez, las cuatro
  * leyendas están en el DOM en una sola pasada.
@@ -730,7 +733,10 @@ export function estadoDe(clave: string): string | null {
  * Vive aquí, y no en el CLI, para que `check:surfaces` lea la MISMA lista: una
  * clave que el barrido lee pero el parte no conoce nunca se reportaría rancia.
  */
-export const RUTAS_CON_ESTADO = [conEstado('/', 'capas')]
+export const RUTAS_CON_ESTADO = [
+  conEstado('/', 'capas'),
+  conEstado('/laboratorio/ciudad', ESTADO_CIUDAD_IA),
+]
 
 /**
  * ## El estado `pestanas`: lo que la carga de la página no abre

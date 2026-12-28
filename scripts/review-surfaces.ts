@@ -80,6 +80,7 @@ import {
   MARCAS_DE_TARJETA,
   sinMarcas,
   abrirLoPlegado,
+  ESTADO_CIUDAD_IA,
   ESTADO_PESTANAS,
 } from '../src/scraper/reader-review'
 import {
@@ -822,6 +823,24 @@ async function main() {
           cabeceraPuesta = true
         }
         console.log(`   capas encendidas para leer su prosa: ${encendidas.join(', ')}`)
+      }
+    }
+
+    if (estado === ESTADO_CIUDAD_IA) {
+      // En veda la página dice que se retira, y eso también se lee. Si no hay botón o el
+      // fichero no carga, se leería la ciudad real creyendo leer la otra.
+      const puesta = await page
+        .click('[data-ciudad="ia"]', { timeout: 5000 })
+        .then(() => page.waitForSelector('[data-ciudad-ia="lista"], [data-ciudad-ia="veda"]'))
+        .catch(() => null)
+      if (!puesta) {
+        const motivo = 'la clave pide la ciudad con IA y la página no la enseña'
+        noResueltas.push({ route, motivo })
+        if (!asJson) {
+          console.log(`\n── ${route}`)
+          console.log(`   NO RESUELTA: ${motivo}. No se ha revisado.`)
+        }
+        continue
       }
     }
 

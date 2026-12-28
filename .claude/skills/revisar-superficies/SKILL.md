@@ -23,7 +23,7 @@ defecto.
    banderas de lanzamiento y en un puerto libre de 127.0.0.1:
 
    ```bash
-   VITE_ENABLE_PERIODISTAS=true VITE_ENABLE_EFICIENCIA=true npm run build
+   VITE_ENABLE_PERIODISTAS=true VITE_ENABLE_EFICIENCIA=true VITE_ENABLE_CIUDAD_IA=true npm run build
    PORT=4189
    while curl -s -o /dev/null --max-time 1 "http://127.0.0.1:$PORT/"; do PORT=$((PORT + 1)); done
    npx vite preview --host 127.0.0.1 --port "$PORT" --strictPort &

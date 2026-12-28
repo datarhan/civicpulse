@@ -261,6 +261,9 @@ jobs:
           # keeps paying for. tests/deploy-triggers.test.js compares the two
           # workflows so the pair cannot drift apart again.
           VITE_ENABLE_EFICIENCIA: 'true'
+          # La ciudad con IA. Va también en el paso que corre Playwright: su spec
+          # pregunta por ella para saber cuál de los dos estados mide.
+          VITE_ENABLE_CIUDAD_IA: 'true'
 
       # Aquí y no en `npm test`: estas pruebas juzgan `dist/`, y el trabajo de
       # unidad no compila, así que allí se saltan solas. Hasta el 01-11-2026 no
@@ -273,6 +276,7 @@ jobs:
         run: npm run test:e2e
         env:
           CI: '1'
+          VITE_ENABLE_CIUDAD_IA: 'true'
 
       - name: Upload Playwright report
         if: always()

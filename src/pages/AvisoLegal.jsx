@@ -1,4 +1,5 @@
 import { Card, SectionHead } from '../components/Primitives'
+import { CIUDAD_IA_ENABLED } from '../flags'
 import { fmtDateLong } from '../lib/formatters'
 import { CONSERVACION_COPIAS_DIAS, CONSERVACION_QUEJAS_ANIOS } from '../scraper/plazos-retencion'
 import { useT } from '../i18n'
@@ -209,6 +210,18 @@ export default function AvisoLegal() {
           propios: su planta sale del Catastro y es obra derivada de PNOA 2024 CC-BY 4.0 scne.es, y
           sus alturas se estimaron mirando fotografías de Wikimedia Commons, que no se reproducen.
         </p>
+        {CIUDAD_IA_ENABLED && (
+          <p>
+            Esa página enseña también, fuera del periodo electoral, cómo reparte un modelo de
+            lenguaje una parte del dinero del Ayuntamiento. Ese reparto y las frases que lo
+            acompañan son del modelo, y las frases sólo se publican con la firma de una persona. No
+            es una valoración del Ayuntamiento. El método está en{' '}
+            <a href="/metodologia#ciudad-ia" style={{ color: 'var(--civic)' }}>
+              la metodología
+            </a>
+            , y para pedir una corrección o responder vale el apartado siguiente.
+          </p>
+        )}
       </Card>
 
       <Card id="rectificacion" style={{ marginTop: 14 }}>
