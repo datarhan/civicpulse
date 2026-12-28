@@ -45,8 +45,8 @@ afterEach(() => {
 
 describe('las fechas de la ciudad', () => {
   it.each([
-    ['es', /de enero/g, /gener/],
-    ['ca', /de gener/g, /enero/],
+    ['es', /de enero/g, /de gener/],
+    ['ca', /de gener/g, /de enero/],
   ])('en %s, todas en su idioma', (idioma, suyo, ajeno) => {
     const texto = pinta(idioma)
     expect(texto).toContain(fmtDateLong('2026-01-04', idioma))

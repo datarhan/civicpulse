@@ -666,6 +666,7 @@ export const CATALOGUE = {
     'ciudad.ia.col.servicio': 'Servicio',
     'ciudad.ia.col.ayuntamiento': 'Ayuntamiento, sólo compras, contratos y ayudas',
     'ciudad.ia.col.modelo': 'Modelo',
+    'ciudad.ia.col.partida': 'Punto de partida del modelo',
     'ciudad.ia.col.diferencia': 'Modelo menos Ayuntamiento',
     'ciudad.ia.col.inercia': 'Si se hubiera dejado el reparto de 2014 como estaba',
     'ciudad.ia.col.bajo': 'La pasada que menos le da',
@@ -685,8 +686,11 @@ export const CATALOGUE = {
     'ciudad.ia.col.mediana2020': 'Pasada del medio, 2015–2020',
     'ciudad.ia.col.azar2020': 'Donde caen 95 de cada 100 repartos al azar, 2015–2020',
     'ciudad.ia.col.alcance2020': 'Hasta dónde se puede llegar, 2015–2020',
-    'ciudad.ia.motivo':
-      'Motivo que eligió el modelo, respecto a su propio reparto del año anterior: {motivo}.',
+    'ciudad.ia.partida':
+      'Su punto de partida es lo que le tocaría a este servicio al aplicar su propio reparto de {antes} al dinero de {anio}. Si el modelo habla de subir, bajar o mantener, es frente a eso, no frente al Ayuntamiento.',
+    'ciudad.ia.partida2015':
+      'Su punto de partida es lo que le tocaría a este servicio al aplicar el reparto del Ayuntamiento en 2014 al dinero de 2015. Si el modelo habla de subir, bajar o mantener, es frente a eso, no frente al Ayuntamiento.',
+    'ciudad.ia.motivo': 'Motivo que eligió el modelo: {motivo}.',
     'ciudad.ia.motivo.sin-cambios': 'se queda en su punto de partida',
     'ciudad.ia.motivo.obligacion': 'tiene servicios mínimos',
     'ciudad.ia.motivo.poblacion': 'ha cambiado el número de habitantes',
@@ -4989,6 +4993,7 @@ export const CATALOGUE = {
     'ciudad.ia.col.servicio': 'Servei',
     'ciudad.ia.col.ayuntamiento': 'Ajuntament, només compres, contractes i ajudes',
     'ciudad.ia.col.modelo': 'Model',
+    'ciudad.ia.col.partida': 'Punt de partida del model',
     'ciudad.ia.col.diferencia': 'Model menys Ajuntament',
     'ciudad.ia.col.inercia': 'Si s’haguera deixat el repartiment de 2014 com estava',
     'ciudad.ia.col.bajo': 'La passada que menys li dona',
@@ -5008,8 +5013,11 @@ export const CATALOGUE = {
     'ciudad.ia.col.mediana2020': 'Passada del mig, 2015–2020',
     'ciudad.ia.col.azar2020': 'On cauen 95 de cada 100 repartiments a l’atzar, 2015–2020',
     'ciudad.ia.col.alcance2020': 'Fins on es pot arribar, 2015–2020',
-    'ciudad.ia.motivo':
-      'Motiu que va triar el model, respecte al seu propi repartiment de l’any anterior: {motivo}.',
+    'ciudad.ia.partida':
+      'El seu punt de partida és el que li tocaria a este servei en aplicar el seu propi repartiment de {antes} als diners de {anio}. Si el model parla de pujar, baixar o mantindre, és respecte a això, no respecte a l’Ajuntament.',
+    'ciudad.ia.partida2015':
+      'El seu punt de partida és el que li tocaria a este servei en aplicar el repartiment de l’Ajuntament en 2014 als diners de 2015. Si el model parla de pujar, baixar o mantindre, és respecte a això, no respecte a l’Ajuntament.',
+    'ciudad.ia.motivo': 'Motiu que va triar el model: {motivo}.',
     'ciudad.ia.motivo.sin-cambios': 'es queda en el seu punt de partida',
     'ciudad.ia.motivo.obligacion': 'té serveis mínims',
     'ciudad.ia.motivo.poblacion': 'ha canviat el nombre d’habitants',

@@ -2,7 +2,7 @@
  * Lo que la página dice de la ciudad con IA, a partir del fichero publicado. No vuelve a
  * juzgar nada: los veredictos vienen hechos, y aquí sólo se decide con qué reserva se dicen.
  */
-import { ejerciciosDe } from '../scraper/reparto'
+import { ejerciciosDe, serviciosDe, turno, type Reparto } from '../scraper/reparto'
 import type { EjecucionProgramasPublicada } from '../scraper/ejecucion-programas'
 import type { CiudadIA, ModeloIA } from '../scraper/reparto-publica'
 import { SERVICIOS, type ServicioId } from '../scraper/servicios-municipales'
@@ -78,6 +78,24 @@ export const deCada100 = (parte: number): string =>
 /** Lo que gastó cada servicio en compras, contratos y ayudas según las cuentas de hoy. */
 export const decidiblesDe = (cuentas: EjecucionProgramasPublicada) =>
   new Map(ejerciciosDe(cuentas).map((e) => [e.anio, e.reparto]))
+
+/**
+ * De dónde partía el modelo ese año: su reparto del anterior (en 2015, el del Ayuntamiento en
+ * 2014) aplicado al dinero de éste. Es con lo que comparan su motivo y su frase. Un servicio
+ * que entra ese año no tiene, y 2014 tampoco.
+ */
+export function puntoDePartida(c: CiudadIA, m: ModeloIA, anio: number): Reparto {
+  const de = (y: number, k: 'real' | 'central'): Reparto | undefined => {
+    const e = m.ejercicios.find((x) => x.anio === y)
+    return e && Object.fromEntries(Object.entries(e.servicios).map(([s, x]) => [s, x[k]]))
+  }
+  const reparto = de(anio, 'real')
+  const propio = anio === 2015 ? c.partida : de(anio - 1, 'central')
+  if (!reparto || !propio) return {}
+  const bolsa = serviciosDe(reparto).reduce((n, id) => n + reparto[id]!, 0)
+  // La inercia y la población no cuentan para la base.
+  return turno({ anio, poblacion: 0, bolsa, reparto }, propio, propio).base
+}
 
 /** Los años en que las cuentas de hoy ya no son las que se repartieron. */
 export const movidas = (
