@@ -154,6 +154,68 @@ describe('firma humana: aprobar una réplica', () => {
 })
 
 /**
+ * Lo que el shell completa no se lee aquí: basta con que pueda acabar siendo la
+ * orden que aprueba para preguntar.
+ */
+describe('firma humana: la aprobación a medio escribir', () => {
+  const E = '${E}'
+  const LANZA = 'gh workflow run ingest-finding-responses.yml -f issue_number=1'
+  const DESPACHA = 'gh api repos/a/b/actions/workflows/ingest-finding-responses.yml/dispatches'
+
+  it.each([
+    // un heredoc sin comillas se expande
+    'gh issue comment 1 -F - <<EOF\n$ORDEN\nEOF',
+    'gh issue comment 1 -F - <<EOF\nHola\n$(cat /tmp/c)\nEOF',
+    `gh issue comment 1 -F - <<-EOF\n\t/publi${E}car 12\n\tEOF`,
+    'cat > /tmp/c <<EOF\n$X\nEOF\ngh issue comment 1 -F /tmp/c',
+    `echo "/publi${E}car 12" > /tmp/c && gh issue comment 1 -F /tmp/c`,
+    'gh api repos/a/b/issues/1/comments --input - <<EOF\n{"body":"$B"}\nEOF',
+    `gh api repos/a/b/issues/1/labels --input - <<EOF\n{"labels":["publi${E}car"]}\nEOF`,
+    'gh api repos/a/b/issues/1/labels --input - <<EOF\n{"labels":$L}\nEOF',
+    // la palabra partida
+    `gh issue comment 1 --body "/publi${E}car 12"`,
+    `gh issue comment 1 --body "Hola\n/${E}publicar 12"`,
+    'gh issue comment 1 --body "/publi`printf car` 12"',
+    `gh issue edit 1 --add-label publi${E}car`,
+    'gh issue edit 1 --add-label "hallazgo$X"',
+    `gh api repos/a/b/issues/1/labels -f "labels[]=Publi${E}car"`,
+    `echo publi${E}car > /tmp/e; gh api repos/a/b/issues/1/labels -F "labels[]=@/tmp/e"`,
+    `gh api repos/a/b/issues/1/comments -f "body=/publi${E}car 12"`,
+    // la confirmación que no se ve
+    `${LANZA} -f "$X"`,
+    `${LANZA} -f con${E}firmacion=12`,
+    `${LANZA} --json <<< "$J"`,
+    `echo '{"confirmacion":"12"}' | ${LANZA} --json`,
+    `${LANZA} --json <<'EOF'\n{"confirmacion":"12"}\nEOF`,
+    `${LANZA} --json <<EOF\n{"$K":"12"}\nEOF`,
+    'gh workflow run "$W" -f confirmacion=12',
+    'gh workflow run 12345 -f confirmacion=12',
+    `${DESPACHA} -f ref=main -f "inputs[confirmacion]=12"`,
+    `${DESPACHA} --input - <<'EOF'\n{"ref":"main","inputs":{"confirmacion":"12"}}\nEOF`,
+  ])('pregunta: %s', (orden) => {
+    expect(decide(orden, () => '')).toBe('ask')
+  })
+
+  it.each([
+    "gh issue comment 1 -F - <<'EOF'\n$ORDEN\nEOF",
+    'gh issue comment 1 -F - <<\\EOF\n$ORDEN\nEOF',
+    'gh issue comment 1 -F - <<EOF\nFalta el dato de $FECHA\nEOF',
+    'gh issue comment 1 -F - <<EOF\n\\`npm test\\` sale verde\n\\$3\nEOF',
+    'gh issue comment 1 --body "/tmp/$F no existe"',
+    'gh issue edit 1 --add-label derecho-replica,hallazgo',
+    'gh api repos/a/b/issues/1 -X PATCH -f "title=Acta de $FECHA"',
+    `${LANZA} --json <<'EOF'\n{"issue_number":"1"}\nEOF`,
+    `${LANZA} -f confirmacion=`,
+    'gh workflow run ingest-finding-responses.yml -f "issue_number=$N"',
+    'gh workflow run e2e.yml --ref "$RAMA" -f "$X"',
+    'gh workflow run e2e.yml --json < /tmp/e.json',
+    'gh api repos/a/b/actions/workflows/e2e.yml/dispatches -f ref=main',
+  ])('calla: %s', (orden) => {
+    expect(decide(orden, () => '')).toBeNull()
+  })
+})
+
+/**
  * La lista es una copia a mano de algo que vive en package.json, así que se
  * coteja con él: un CLI nuevo que pida firma y no esté en ninguna de las dos
  * listas no preguntaría, y nada lo diría.

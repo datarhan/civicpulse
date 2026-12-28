@@ -76,6 +76,15 @@ describe('shell-tokens: un heredoc es DATOS, y el resto de su línea sigue siend
     expect(o.heredocs).toEqual(['\tuno'])
   })
 
+  it('dice si el shell expande el cuerpo: sólo con el marcador sin comillas', () => {
+    const expande = (marca) => ordenes(`cat <<${marca}\n$X\nEOF`)[0].expanden
+    expect(expande('EOF')).toEqual([true])
+    expect(expande('-EOF')).toEqual([true])
+    expect(expande("'EOF'")).toEqual([false])
+    expect(expande('"EOF"')).toEqual([false])
+    expect(expande('\\EOF')).toEqual([false])
+  })
+
   it('dos heredocs en la misma línea se consumen en orden', () => {
     const [o] = ordenes('cmd <<A <<B\na\nA\nb\nB\n')
     expect(o.heredocs).toEqual(['a', 'b'])
