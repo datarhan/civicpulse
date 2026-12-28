@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-28T18:23:56.268Z",
+  "generatedAt": "2026-12-28T23:11:50.548Z",
   "legalNotice": "Informes periodísticos elaborados por un agente automático y revisados por curación humana antes de su publicación. Cada afirmación incluye cita verbatim, enlace de archivo cuando procede y derecho de réplica abierto vía formulario público en github.com/datarhan/civicpulse.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new/choose",
   "methodologyUrl": "/metodologia",
@@ -5034,7 +5034,7 @@
                 "year": 2023,
                 "metric": "declared-assets",
                 "amountEuros": 42078.85,
-                "description": "Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo), compatible con un préstamo empresarial o hipotecario, aunque el documento no detalla su naturaleza. La casilla de total activo imprime «0,00» pese a los 42.078,85 € en inmuebles: errata evidente del formulario. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+                "description": "Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo). El documento no detalla la naturaleza de la deuda. La casilla de total activo imprime «0,00» pese a los 42.078,85 € en inmuebles: errata evidente del formulario. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
                 "sourceIds": [
                   "src-073",
                   "src-075"
@@ -5052,7 +5052,7 @@
               {
                 "year": 2023,
                 "metric": "salary",
-                "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+                "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión o por Junta de Gobierno Local; la actualización de 2026 está en «Tres candidaturas y un paso por el gobierno». El total anual percibido no consta en los snapshots consultados.",
                 "sourceIds": [
                   "src-068"
                 ]
@@ -5064,7 +5064,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y cargo público",
-            "bodyMarkdown": "Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, es también el opositor con más recorrido institucional: ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
+            "bodyMarkdown": "Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
             "sourceIds": [
               "src-060",
               "src-069",
@@ -5077,7 +5077,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Tres candidaturas y un paso por el gobierno",
-            "bodyMarkdown": "Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo registra como candidato a la Alcaldía— y, según su CV, durante aquel mandato asumió la **delegación de Fomento Económico, Empleo, Actividades y Agricultura**: es decir, formó parte del gobierno municipal, no de la oposición.\n\nEn 2023 vuelve a la corporación: la sesión constitutiva de 17-06-2023 lo proclama concejal electo, presta juramento o promesa y, como cabeza de lista, presenta **candidatura a la Alcaldía**, obteniendo **1 voto** (el suyo) frente a los 11 de Robert Raga.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Compromís**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+            "bodyMarkdown": "Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo registra como candidato a la Alcaldía— y, según su CV, durante aquel mandato asumió la **delegación de Fomento Económico, Empleo, Actividades y Agricultura**: es decir, formó parte del gobierno municipal, no de la oposición.\n\nEn 2023 vuelve a la corporación: la sesión constitutiva de 17-06-2023 lo proclama concejal electo, presta juramento o promesa y, como cabeza de lista, presenta **candidatura a la Alcaldía**, obteniendo **1 voto** frente a los 11 de Robert Raga.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Compromís**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión o por Junta de Gobierno Local, de la que la Alcaldía lo nombró miembro por la Resolución 2640/2023, de 28 de junio; el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
             "sourceIds": [
               "src-072",
               "src-071",
@@ -5089,7 +5089,8 @@
               "src-065",
               "src-067",
               "src-068",
-              "src-062"
+              "src-062",
+              "src-077"
             ]
           }
         },
@@ -5430,6 +5431,16 @@
           "localPath": "public/data/tenders.json",
           "trust": "high",
           "selfDeclared": false
+        },
+        {
+          "id": "src-077",
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+          "publishedAt": "2026-03-16",
+          "retrievedAt": "2026-12-28T23:11:46.245Z",
+          "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 € […] JUNTA GOVERN 162,31 € 200,00 €",
+          "trust": "high"
         }
       ],
       "warnings": [
@@ -5441,7 +5452,48 @@
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T19:26:08.687Z",
       "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no construyó identidad/formación/carrera pese al CV y sí una narrativa de intervenciones atribuida a un genérico «Rafael» no confirmado (podría ser Rafael Gómez) — retirada. Reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 13-02-1964; hombre de la bicicleta (gerente del negocio familiar Ciclos Folgado + profesor de FP del módulo de conducción en bicicleta, IFP Cheste 2000-2012). TRAYECTORIA INSTITUCIONAL AMPLIA: cabeza de Compromís en Riba-roja en 2015, 2019 Y 2023 (tres consecutivas, verificadas en BOP n.º 79/2015, n.º 82/2019 y actas 2023); en el mandato 2015-2019 fue concejal (electo corroborado por acta constitutiva 13-06-2015 + candidato a alcalde 2015) con la delegación de Fomento Económico según su CV — es decir, estuvo en el gobierno, no en la oposición. 2023: electo, candidato a alcalde con 1 voto, grupo unipersonal + portavoz de Compromís, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 42.078,85 € (inmuebles; la casilla de total imprime «0,00» — errata del formulario señalada [sic]), pasivo 49.226,71 € (SUPERIOR al activo, patrimonio neto negativo); autónomo de Ciclos Folgado desde 2021. GATE DE APELLIDO COMÚN aplicado y publicado en el cuerpo: «Ciclos Folgado» 0 adjudicaciones; empresas homónimas (apellido muy común en el municipio — el acta 2015 recoge a otro concejal, José Luis Folgado Correa) NO se atribuyen al concejal sin documento. legalSensitivity medium. Con este dossier se completan los 21 concejales de la corporación.",
-      "corrections": [],
+      "corrections": [
+        {
+          "field": "narrative.Tres candidaturas y un paso por el gobierno.bodyMarkdown",
+          "original": "Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo registra como candidato a la Alcaldía— y, según su CV, durante aquel mandato asumió la **delegación de Fomento Económico, Empleo, Actividades y Agricultura**: es decir, formó parte del gobierno municipal, no de la oposición.\n\nEn 2023 vuelve a la corporación: la sesión constitutiva de 17-06-2023 lo proclama concejal electo, presta juramento o promesa y, como cabeza de lista, presenta **candidatura a la Alcaldía**, obteniendo **1 voto** (el suyo) frente a los 11 de Robert Raga.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Compromís**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+          "corrected": "Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo registra como candidato a la Alcaldía— y, según su CV, durante aquel mandato asumió la **delegación de Fomento Económico, Empleo, Actividades y Agricultura**: es decir, formó parte del gobierno municipal, no de la oposición.\n\nEn 2023 vuelve a la corporación: la sesión constitutiva de 17-06-2023 lo proclama concejal electo, presta juramento o promesa y, como cabeza de lista, presenta **candidatura a la Alcaldía**, obteniendo **1 voto** frente a los 11 de Robert Raga.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Compromís**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión o por Junta de Gobierno Local, de la que la Alcaldía lo nombró miembro por la Resolución 2640/2023, de 28 de junio; el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
+          "reason": "Se quita de quién era el voto a la Alcaldía, porque se votó en urna. Las asistencias se actualizaron el 16-03-2026, y faltaba la Junta de Gobierno Local, de la que la Alcaldía lo nombró miembro en junio de 2023 (acta del Pleno de 07-07-2023).",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-077",
+          "original": "",
+          "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[2].description",
+          "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+          "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión o por Junta de Gobierno Local; la actualización de 2026 está en «Tres candidaturas y un paso por el gobierno». El total anual percibido no consta en los snapshots consultados.",
+          "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[0].description",
+          "original": "Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo), compatible con un préstamo empresarial o hipotecario, aunque el documento no detalla su naturaleza. La casilla de total activo imprime «0,00» pese a los 42.078,85 € en inmuebles: errata evidente del formulario. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "corrected": "Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo). El documento no detalla la naturaleza de la deuda. La casilla de total activo imprime «0,00» pese a los 42.078,85 € en inmuebles: errata evidente del formulario. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "reason": "Se quita la conjetura sobre un préstamo, que el documento no menciona.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "narrative.Identidad y cargo público.bodyMarkdown",
+          "original": "Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, es también el opositor con más recorrido institucional: ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
+          "corrected": "Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
+          "reason": "Se quita una comparación con el resto de la oposición que no llevaba fuente.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        }
+      ],
       "response": null
     },
     {
@@ -5567,7 +5619,7 @@
                 "year": 2023,
                 "metric": "declared-assets",
                 "amountEuros": 5505.72,
-                "description": "Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Es, tras la declaración a cero de Paula Navarro, el patrimonio más modesto de la corporación — sin inmuebles y sin deudas. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+                "description": "Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
                 "sourceIds": [
                   "src-070",
                   "src-073"
@@ -5585,7 +5637,7 @@
               {
                 "year": 2023,
                 "metric": "salary",
-                "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+                "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.",
                 "sourceIds": [
                   "src-069"
                 ]
@@ -5597,7 +5649,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y cargo público",
-            "bodyMarkdown": "José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio municipio y **trabajador social de profesión**, es el concejal más joven de la oposición y el de perfil más especializado en servicios sociales: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
+            "bodyMarkdown": "José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -5609,7 +5661,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Elección y nombramiento",
-            "bodyMarkdown": "Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del concejal socialista Rafael Gómez Sánchez —, sin obtener entonces el acta. En 2023 encabezó la lista de Esquerra Unida-Podem y logró el escaño.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **0 votos** en la votación de investidura (la coalición cuenta con un solo concejal), en la que fue proclamado alcalde Robert Raga con 11 votos.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Esquerra Unida-Podem**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+            "bodyMarkdown": "Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del concejal socialista Rafael Gómez Sánchez —, sin obtener entonces el acta. En 2023 encabezó la lista de Esquerra Unida-Podem y logró el escaño.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **0 votos** en la votación de investidura (la coalición cuenta con un solo concejal), en la que fue proclamado alcalde Robert Raga con 11 votos.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Esquerra Unida-Podem**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
             "sourceIds": [
               "src-072",
               "src-064",
@@ -5617,7 +5669,8 @@
               "src-067",
               "src-066",
               "src-068",
-              "src-069"
+              "src-069",
+              "src-075"
             ]
           }
         },
@@ -5625,7 +5678,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Un trabajador social en la oposición",
-            "bodyMarkdown": "La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato Intermunicipal Francisco Esteve (2017-2018) y, en 2016, coordinó el **Plan de Ocio y Formación para personas con diversidad funcional de Riba-roja** a través de la Asociación Orilla-Actúa. Desde 2019 es **trabajador social en la Asociación APRODIS** (intervención familiar, dependencia y diversidad funcional) y desde 2022 en la **Fundación FESORD CV** (atención a personas sordas).\n\nEse perfil —un profesional de los servicios sociales que se sienta en la oposición— es infrecuente en la corporación y hace de él un concejal especializado precisamente en las materias que su formación y su empleo cubren a diario.",
+            "bodyMarkdown": "La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato Intermunicipal Francisco Esteve (2017-2018) y, en 2016, coordinó el **Plan de Ocio y Formación para personas con diversidad funcional de Riba-roja** a través de la Asociación Orilla-Actúa. Desde 2019 es **trabajador social en la Asociación APRODIS** (intervención familiar, dependencia y diversidad funcional) y desde 2022 en la **Fundación FESORD CV** (atención a personas sordas).",
             "sourceIds": [
               "src-063",
               "src-062",
@@ -5941,6 +5994,16 @@
           "localPath": "public/data/tenders.json",
           "trust": "high",
           "selfDeclared": false
+        },
+        {
+          "id": "src-075",
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+          "publishedAt": "2026-03-16",
+          "retrievedAt": "2026-12-28T23:11:36.530Z",
+          "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+          "trust": "high"
         }
       ],
       "warnings": [
@@ -5952,7 +6015,56 @@
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T19:13:32.303Z",
       "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que no construyó identidad/formación/carrera pese al CV disponible; reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 02-02-1993 — trabajador social de profesión (grado Trabajo Social UV + máster bienestar social + máster profesorado + técnico integración social), con trayectoria en el tercer sector local: coordinación del plan municipal de diversidad funcional vía Asociación Orilla-Actúa (2016), integrador social en el Patronato Fco Esteve (2017-2018), trabajador social en APRODIS (desde 2019) y FESORD CV (desde 2022). Actas: cabeza de Esquerra Unida-Podem, electo+juramento, candidato a alcalde con 0 votos, grupo unipersonal+portavoz, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 5.505,72 € (0 inmuebles + 5.505,72 otros — el segundo más modesto tras el 0 de Navarro), pasivo 0. HOMONIMIA gestionada: descartadas una a una las coincidencias web del nombre común; y el cabeza de su lista de EUPV 2019 (BOP n.º 82, puesto 2), Rafael Gómez MUÑOZ, se distingue explícitamente del concejal socialista Rafael Gómez Sánchez. Sus empleadores del tercer sector no constan como adjudicatarios municipales (nombres distintos de cualquier contratista; sin documento que los vincule). Barridos: 0 Gallardo/APRODIS/FESORD/Orilla. Eliminada la narrativa de «Menciones en boletines» (src-019 = boilerplate de navegación BOE). legalSensitivity medium (0 tokens judiciales). Nota pública genérica, sin citar contenido excluido.",
-      "corrections": [],
+      "corrections": [
+        {
+          "field": "narrative.Identidad y cargo público.bodyMarkdown",
+          "original": "José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio municipio y **trabajador social de profesión**, es el concejal más joven de la oposición y el de perfil más especializado en servicios sociales: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
+          "corrected": "José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
+          "reason": "No es el más joven de la oposición: en la Mesa de Edad de 17-06-2023 estuvo, como la de menor edad, una concejala de otro grupo de la oposición. Se quita también una comparación de perfiles sin fuente.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "narrative.Elección y nombramiento.bodyMarkdown",
+          "original": "Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del concejal socialista Rafael Gómez Sánchez —, sin obtener entonces el acta. En 2023 encabezó la lista de Esquerra Unida-Podem y logró el escaño.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **0 votos** en la votación de investidura (la coalición cuenta con un solo concejal), en la que fue proclamado alcalde Robert Raga con 11 votos.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Esquerra Unida-Podem**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+          "corrected": "Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del concejal socialista Rafael Gómez Sánchez —, sin obtener entonces el acta. En 2023 encabezó la lista de Esquerra Unida-Podem y logró el escaño.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **0 votos** en la votación de investidura (la coalición cuenta con un solo concejal), en la que fue proclamado alcalde Robert Raga con 11 votos.\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Esquerra Unida-Podem**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
+          "reason": "Las asistencias se actualizaron el 16-03-2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-075",
+          "original": "",
+          "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[2].description",
+          "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+          "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.",
+          "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[0].description",
+          "original": "Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Es, tras la declaración a cero de Paula Navarro, el patrimonio más modesto de la corporación — sin inmuebles y sin deudas. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "corrected": "Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "reason": "La comparación sólo valía para el activo: descontadas las deudas, la tabla del BOP n.º 180, de 15-09-2023, recoge patrimonios menores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "narrative.Un trabajador social en la oposición.bodyMarkdown",
+          "original": "La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato Intermunicipal Francisco Esteve (2017-2018) y, en 2016, coordinó el **Plan de Ocio y Formación para personas con diversidad funcional de Riba-roja** a través de la Asociación Orilla-Actúa. Desde 2019 es **trabajador social en la Asociación APRODIS** (intervención familiar, dependencia y diversidad funcional) y desde 2022 en la **Fundación FESORD CV** (atención a personas sordas).\n\nEse perfil —un profesional de los servicios sociales que se sienta en la oposición— es infrecuente en la corporación y hace de él un concejal especializado precisamente en las materias que su formación y su empleo cubren a diario.",
+          "corrected": "La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato Intermunicipal Francisco Esteve (2017-2018) y, en 2016, coordinó el **Plan de Ocio y Formación para personas con diversidad funcional de Riba-roja** a través de la Asociación Orilla-Actúa. Desde 2019 es **trabajador social en la Asociación APRODIS** (intervención familiar, dependencia y diversidad funcional) y desde 2022 en la **Fundación FESORD CV** (atención a personas sordas).",
+          "reason": "Se quita un párrafo que comparaba su perfil con el del resto de la corporación sin una fuente que lo sostenga.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        }
+      ],
       "response": null
     },
     {
@@ -6081,7 +6193,7 @@
               {
                 "year": 2023,
                 "metric": "salary",
-                "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+                "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.",
                 "sourceIds": [
                   "src-069"
                 ]
@@ -6302,7 +6414,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/VOX-Jose-Luis-Fernandez-Santamaria.pdf",
           "title": "CV publicado en el portal municipal — presentación (nacimiento) (autodeclarado)",
           "retrievedAt": "2026-07-31T19:00:08.952Z",
-          "excerpt": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID jlsantamaria08@gmail.com",
+          "excerpt": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -6460,14 +6572,14 @@
           "trust": "high"
         },
         {
-          "kind": "official-doc",
-          "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
-          "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
-          "publishedAt": "2026-03-16",
-          "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
-          "trust": "high",
           "id": "src-075",
-          "retrievedAt": "2026-12-28T18:23:56.268Z"
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+          "publishedAt": "2026-03-16",
+          "retrievedAt": "2026-12-28T18:23:56.268Z",
+          "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+          "trust": "high"
         }
       ],
       "warnings": [
@@ -6501,6 +6613,22 @@
           "original": "",
           "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
           "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[2].description",
+          "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+          "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.",
+          "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-060.excerpt",
+          "original": "texto · no se reproduce",
+          "corrected": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]",
+          "reason": "El extracto reproducía un dato de contacto personal que no hace falta para lo que la fuente sostiene.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
         }
@@ -6918,7 +7046,7 @@
           "payload": {
             "items": [
               {
-                "role": "Concejal, n.º 5 del Grupo Municipal Popular («Independiente»); titular en tres comisiones informativas",
+                "role": "Concejal del Grupo Municipal Popular («Independiente»)",
                 "org": "Ayuntamiento de Riba-roja de Túria",
                 "startYear": 2023,
                 "sourceIds": [
@@ -6938,7 +7066,7 @@
                 "year": 2023,
                 "metric": "declared-assets",
                 "amountEuros": 329314.73,
-                "description": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Es el mayor activo total declarado de la corporación 2023, con un endeudamiento casi nulo. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+                "description": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
                 "sourceIds": [
                   "src-065",
                   "src-067"
@@ -6955,7 +7083,7 @@
               {
                 "year": 2023,
                 "metric": "salary",
-                "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+                "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección, cargo y patrimonio». El total anual percibido no consta en los snapshots consultados.",
                 "sourceIds": [
                   "src-064"
                 ]
@@ -6986,13 +7114,13 @@
               },
               {
                 "id": "n2",
-                "label": "Grupo Municipal Popular (5/7 «Independiente»)",
+                "label": "Grupo Municipal Popular",
                 "tone": "civic",
                 "kind": "party"
               },
               {
                 "id": "n3",
-                "label": "Comisiones informativas (Innovación · Educación · Inclusión)",
+                "label": "Comisiones informativas (2023: Innovación · Educación · Inclusión)",
                 "tone": "neutral",
                 "kind": "entity"
               }
@@ -7009,7 +7137,7 @@
               {
                 "from": "n1",
                 "to": "n3",
-                "relation": "titular por su grupo en tres comisiones informativas",
+                "relation": "titular por su grupo en tres comisiones informativas (acta 07-07-2023)",
                 "sourceIds": [
                   "src-063"
                 ]
@@ -7223,7 +7351,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T18:35:11.894Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros) — el MAYOR patrimonio total de toda la corporación — con pasivo casi nulo (3.626 €); actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros), con pasivo de 3.626 €; actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
       "corrections": [
         {
           "field": "narrative.Identidad y cargo municipal.bodyMarkdown",
@@ -7280,6 +7408,62 @@
           "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[0].description",
+          "original": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Es el mayor activo total declarado de la corporación 2023, con un endeudamiento casi nulo. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "corrected": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[2].description",
+          "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+          "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección, cargo y patrimonio». El total anual percibido no consta en los snapshots consultados.",
+          "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "career-political[0].role",
+          "original": "Concejal, n.º 5 del Grupo Municipal Popular («Independiente»); titular en tres comisiones informativas",
+          "corrected": "Concejal del Grupo Municipal Popular («Independiente»)",
+          "reason": "El orden en el grupo y las tres comisiones eran los de julio de 2023. El acta del Pleno de 07-07-2025 lo sitúa en otro orden y como titular en dos comisiones.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "relationships.nodes[1].label",
+          "original": "Grupo Municipal Popular (5/7 «Independiente»)",
+          "corrected": "Grupo Municipal Popular",
+          "reason": "La cuenta «5/7» era la del grupo en julio de 2023; el grupo cambió en 2025.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "relationships.edges[1].relation",
+          "original": "titular por su grupo en tres comisiones informativas",
+          "corrected": "titular por su grupo en tres comisiones informativas (acta 07-07-2023)",
+          "reason": "Las tres comisiones eran las de julio de 2023; el acta del Pleno de 07-07-2025 lo recoge como titular en dos.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "curatorNotes",
+          "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros) — el MAYOR patrimonio total de toda la corporación — con pasivo casi nulo (3.626 €); actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
+          "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros), con pasivo de 3.626 €; actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "relationships.nodes[2].label",
+          "original": "Comisiones informativas (Innovación · Educación · Inclusión)",
+          "corrected": "Comisiones informativas (2023: Innovación · Educación · Inclusión)",
+          "reason": "Las tres comisiones eran las de julio de 2023; el acta del Pleno de 07-07-2025 lo recoge como titular en dos.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
         }
       ],
       "response": null
@@ -7307,7 +7491,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y cargo municipal",
-            "bodyMarkdown": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figura en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+            "bodyMarkdown": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figuraba en julio de 2023 en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
             "sourceIds": [
               "src-062",
               "src-068"
@@ -7318,14 +7502,17 @@
           "kind": "narrative",
           "payload": {
             "heading": "Elección y trayectoria",
-            "bodyMarkdown": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 6 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión). Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
+            "bodyMarkdown": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 5 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €. Desde el 07-07-2025 es titular en tres comisiones informativas. Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
             "sourceIds": [
               "src-067",
               "src-060",
               "src-061",
               "src-062",
               "src-063",
-              "src-065"
+              "src-065",
+              "src-070",
+              "src-071",
+              "src-072"
             ]
           }
         },
@@ -7343,7 +7530,7 @@
                 ]
               },
               {
-                "role": "Concejal, n.º 6 del Grupo Municipal Popular",
+                "role": "Concejal del Grupo Municipal Popular",
                 "org": "Ayuntamiento de Riba-roja de Túria",
                 "startYear": 2023,
                 "sourceIds": [
@@ -7363,7 +7550,7 @@
                 "year": 2023,
                 "metric": "declared-assets",
                 "amountEuros": 174573,
-                "description": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición, compatible con una hipoteca, aunque el documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+                "description": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición. El documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
                 "sourceIds": [
                   "src-064",
                   "src-066"
@@ -7380,7 +7567,7 @@
               {
                 "year": 2023,
                 "metric": "salary",
-                "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+                "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y trayectoria». El total anual percibido no consta en los snapshots consultados.",
                 "sourceIds": [
                   "src-063"
                 ]
@@ -7426,7 +7613,7 @@
               {
                 "from": "n1",
                 "to": "n2",
-                "relation": "concejal n.º 6 del grupo; candidata n.º 11 en 2019 (actas + BOP)",
+                "relation": "concejal, n.º 6 del grupo en julio de 2023; candidata n.º 11 en 2019 (actas + BOP)",
                 "sourceIds": [
                   "src-062",
                   "src-067"
@@ -7463,7 +7650,7 @@
               },
               {
                 "date": "2023-06-17",
-                "label": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 6 del PP)",
+                "label": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 5 de la lista del PP)",
                 "sourceIds": [
                   "src-060",
                   "src-061"
@@ -7620,6 +7807,36 @@
           "localPath": "public/data/tenders.json",
           "trust": "high",
           "selfDeclared": false
+        },
+        {
+          "id": "src-070",
+          "kind": "official-doc",
+          "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+          "title": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas",
+          "publishedAt": "2023-05-02",
+          "retrievedAt": "2026-12-28T23:11:42.227Z",
+          "excerpt": "PARTIDO POPULAR (PP) […] 5. Doña LAURA GUZMAN BRUNO",
+          "trust": "high"
+        },
+        {
+          "id": "src-071",
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+          "publishedAt": "2026-03-16",
+          "retrievedAt": "2026-12-28T23:11:42.612Z",
+          "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+          "trust": "high"
+        },
+        {
+          "id": "src-072",
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+          "title": "Acta del Pleno de 07-07-2025 — composición del grupo popular y de las comisiones informativas",
+          "publishedAt": "2025-07-07",
+          "retrievedAt": "2026-12-28T23:11:45.514Z",
+          "excerpt": "5. Doña Laura Guzmán Bruno […] 3.- Comisión Informativa de Área de Territorio, Agenda Urbana, Servicios Públicos y […] Titular: Dª Laura Guzmán Bruno […] 5. Comisión Informativa de Inclusión Social, Igualdad, Promoción de la Salud y Bienestar […] Titular: Dª Laura Guzmán Bruno",
+          "trust": "high"
         }
       ],
       "warnings": [
@@ -7629,8 +7846,97 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T18:25:14.650Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). No es titular de ninguna comisión (verificado en el acta de organización). Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
-      "corrections": [],
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). En julio de 2023 no era titular de ninguna comisión (acta de organización); desde el 07-07-2025 lo es en tres. Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
+      "corrections": [
+        {
+          "field": "narrative.Elección y trayectoria.bodyMarkdown",
+          "original": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 6 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión). Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
+          "corrected": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 5 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €. Desde el 07-07-2025 es titular en tres comisiones informativas. Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
+          "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) la sitúa en el puesto 5; el 6 era su orden en el grupo municipal. Las asistencias se actualizaron el 16-03-2026, y el acta del Pleno de 07-07-2025 la recoge como titular en tres comisiones.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-070",
+          "original": "",
+          "corrected": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas · https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+          "reason": "Lista de candidaturas proclamadas de 2023, que da el puesto en la lista.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-071",
+          "original": "",
+          "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "timeline[2].label",
+          "original": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 6 del PP)",
+          "corrected": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 5 de la lista del PP)",
+          "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) la sitúa en el puesto 5, no en el 6.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[0].description",
+          "original": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición, compatible con una hipoteca, aunque el documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "corrected": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición. El documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "reason": "Se quita la conjetura sobre una hipoteca, que el documento no menciona.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[2].description",
+          "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+          "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y trayectoria». El total anual percibido no consta en los snapshots consultados.",
+          "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "career-political[1].role",
+          "original": "Concejal, n.º 6 del Grupo Municipal Popular",
+          "corrected": "Concejal del Grupo Municipal Popular",
+          "reason": "El 6 era su orden en el grupo en julio de 2023; el acta del Pleno de 07-07-2025 la sitúa en el 5.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "relationships.edges[0].relation",
+          "original": "concejal n.º 6 del grupo; candidata n.º 11 en 2019 (actas + BOP)",
+          "corrected": "concejal, n.º 6 del grupo en julio de 2023; candidata n.º 11 en 2019 (actas + BOP)",
+          "reason": "El 6 era su orden en el grupo en julio de 2023; el acta del Pleno de 07-07-2025 la sitúa en el 5.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "narrative.Identidad y cargo municipal.bodyMarkdown",
+          "original": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figura en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+          "corrected": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figuraba en julio de 2023 en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+          "reason": "El 6 era su orden en el grupo en julio de 2023; el acta del Pleno de 07-07-2025 la sitúa en el 5.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "curatorNotes",
+          "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). No es titular de ninguna comisión (verificado en el acta de organización). Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
+          "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). En julio de 2023 no era titular de ninguna comisión (acta de organización); desde el 07-07-2025 lo es en tres. Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
+          "reason": "El acta del Pleno de 07-07-2025 la recoge como titular en tres comisiones informativas.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-072",
+          "original": "",
+          "corrected": "Acta del Pleno de 07-07-2025 — composición del grupo popular y de las comisiones informativas · https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+          "reason": "Acta que da su orden en el grupo y sus comisiones desde el 07-07-2025.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        }
+      ],
       "response": null
     },
     {
@@ -8758,7 +9064,8 @@
               "src-062",
               "src-063",
               "src-064",
-              "src-069"
+              "src-069",
+              "src-070"
             ]
           }
         },
@@ -8788,7 +9095,7 @@
                 "year": 2023,
                 "metric": "declared-assets",
                 "amountEuros": 14736.27,
-                "description": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Es el patrimonio declarado más bajo de la corporación 2023 — coherente con el inicio de una carrera profesional. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+                "description": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
                 "sourceIds": [
                   "src-065",
                   "src-067"
@@ -8806,7 +9113,7 @@
               {
                 "year": 2023,
                 "metric": "salary",
-                "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+                "description": "Sin dedicación exclusiva ni parcial: hasta su renuncia al acta en 2025, el importe de sus asistencias fue el fijado por el acuerdo de 07-07-2023: 221,82 € por sesión del Pleno y 162,31 € por comisión. El total anual percibido no consta en los snapshots consultados.",
                 "sourceIds": [
                   "src-064"
                 ]
@@ -8848,7 +9155,7 @@
               },
               {
                 "id": "n2",
-                "label": "Grupo Municipal Popular (5/7 «Independiente»)",
+                "label": "Grupo Municipal Popular",
                 "tone": "civic",
                 "kind": "party"
               },
@@ -8956,7 +9263,7 @@
               },
               {
                 "field": "Ingresos por asistencias",
-                "reason": "Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal."
+                "reason": "Su retribución municipal dependió de las sesiones a las que asistió hasta su renuncia en 2025; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal."
               },
               {
                 "field": "Familia y relaciones personales",
@@ -9076,6 +9383,16 @@
           "localPath": "public/data/tenders.json",
           "trust": "high",
           "selfDeclared": false
+        },
+        {
+          "id": "src-070",
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+          "title": "Acta del Pleno de 07-07-2025 — renuncia de Soraya Trejo al acta de concejala",
+          "publishedAt": "2025-07-07",
+          "retrievedAt": "2026-12-28T23:11:49.477Z",
+          "excerpt": "Dª Soraya Trejo Delgado, Concejala del Ayuntamiento de Riba-roja de Túria […] presentaba su renuncia al cargo de Concejala del Ayuntamiento. […] En fecha 02 de junio de 2025 el Pleno Municipal de Riba-roja de Túria tomó razón de la renuncia […]",
+          "trust": "high"
         }
       ],
       "warnings": [
@@ -9085,7 +9402,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T17:34:21.887Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 € — el más bajo de la corporación —, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 €, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
       "corrections": [
         {
           "field": "career-political[0].endYear",
@@ -9124,6 +9441,54 @@
           "original": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023)",
           "corrected": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023)",
           "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[0].description",
+          "original": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Es el patrimonio declarado más bajo de la corporación 2023 — coherente con el inicio de una carrera profesional. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "corrected": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor. Se quita también la conclusión que se sacaba de ello.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[2].description",
+          "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+          "corrected": "Sin dedicación exclusiva ni parcial: hasta su renuncia al acta en 2025, el importe de sus asistencias fue el fijado por el acuerdo de 07-07-2023: 221,82 € por sesión del Pleno y 162,31 € por comisión. El total anual percibido no consta en los snapshots consultados.",
+          "reason": "La tarjeta decía «percibe» en presente; el Pleno tomó razón de su renuncia al acta el 02-06-2025.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "gaps.Ingresos por asistencias.reason",
+          "original": "Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.",
+          "corrected": "Su retribución municipal dependió de las sesiones a las que asistió hasta su renuncia en 2025; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.",
+          "reason": "La laguna hablaba en presente; el Pleno tomó razón de su renuncia al acta el 02-06-2025.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "relationships.nodes[1].label",
+          "original": "Grupo Municipal Popular (5/7 «Independiente»)",
+          "corrected": "Grupo Municipal Popular",
+          "reason": "La cuenta «5/7» era la del grupo en julio de 2023; el grupo cambió en 2025.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "curatorNotes",
+          "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 € — el más bajo de la corporación —, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
+          "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 €, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-070",
+          "original": "",
+          "corrected": "Acta del Pleno de 07-07-2025 — renuncia de Soraya Trejo al acta de concejala · https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+          "reason": "Acta que recoge que el Pleno tomó razón de la renuncia el 02-06-2025.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
         }
@@ -9340,7 +9705,7 @@
                 "year": 2023,
                 "metric": "declared-assets",
                 "amountEuros": 108594.2,
-                "description": "Activo declarado al tomar posesión (2023): 95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes = 108.594,20 €; pasivo declarado: 78.000,00 € — el mayor endeudamiento declarado de la corporación 2023. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+                "description": "Activo declarado al tomar posesión (2023): 95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes = 108.594,20 €; pasivo declarado: 78.000,00 €. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
                 "sourceIds": [
                   "src-068",
                   "src-071"
@@ -9876,7 +10241,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T13:14:19.350Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València — el concejal más joven —, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 € — el mayor de la corporación; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
       "corrections": [
         {
           "field": "narrative.Retribución.bodyMarkdown",
@@ -9907,6 +10272,22 @@
           "original": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Es el mayor pasivo declarado de la corporación 2023; sin el detalle, la cifra se publica sin interpretación.",
           "corrected": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Sin ese detalle, la cifra se publica sin interpretación.",
           "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "financial[0].description",
+          "original": "Activo declarado al tomar posesión (2023): 95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes = 108.594,20 €; pasivo declarado: 78.000,00 € — el mayor endeudamiento declarado de la corporación 2023. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "corrected": "Activo declarado al tomar posesión (2023): 95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes = 108.594,20 €; pasivo declarado: 78.000,00 €. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "curatorNotes",
+          "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València — el concejal más joven —, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 € — el mayor de la corporación; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
+          "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor. Tampoco es el más joven: en la Mesa de Edad de 17-06-2023 estuvo, como la de menor edad, una concejala de otro grupo.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
         }
@@ -14387,7 +14768,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Menciones en boletines oficiales",
-            "bodyMarkdown": "Las búsquedas en boletines oficiales (BOE) relacionadas con su nombre devuelven resultados de personas homónimas: una referencia de 1938 a Sebastián Pozuelo Martín y un listado de 2026 de admitidos a examen de patrón de embarcaciones a nombre de Martín-Pozuelo Martín de la Sierra. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín.",
+            "bodyMarkdown": "Las búsquedas en el BOE y en otros listados oficiales relacionadas con su nombre devuelven resultados de otras personas con apellidos parecidos. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín.",
             "sourceIds": [
               "src-003",
               "src-004"
@@ -14733,7 +15114,7 @@
           "url": "https://www.boe.es/gazeta/dias/1938/01/04/pdfs/GRP-1938-4.pdf",
           "title": "•42. PRESIDENCIA. DEL ' ' CONSEJO, DE MINISTROS - BOE.es",
           "retrievedAt": "2026-07-30T22:20:54.998Z",
-          "excerpt": "Universidad de Barcelona. *.•. 77® Gregorio González Ramos '. Aduana de Farga ... Sebastián Pozuelo Martín. San Lorenzo Calatrava ido. ' - ®. ' 1.500. -Ángel ...",
+          "excerpt": "Universidad de Barcelona. […]",
           "trust": "high"
         },
         {
@@ -14742,7 +15123,7 @@
           "url": "https://www.transportes.gob.es/recursos_mfom/paginabasica/recursos/listado_definitivo_admitidos_per_junio_2026_vi.pdf",
           "title": "LISTA DE ADMITIDOS PARA PATRÓN DE EMBARCACIONES DE ...",
           "retrievedAt": "2026-07-30T22:20:54.998Z",
-          "excerpt": "19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. Hora ... MARTIN-POZUELO MARTIN DE LA SIERRA. ***0718**. ANGEL. 349. MASJUAN GINEL.",
+          "excerpt": "19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. […]",
           "trust": "high"
         },
         {
@@ -15059,6 +15440,30 @@
               "amendedAt": "2026-10-30"
             }
           ]
+        },
+        {
+          "field": "narrative.Menciones en boletines oficiales.bodyMarkdown",
+          "original": "texto · no se reproduce",
+          "corrected": "Las búsquedas en el BOE y en otros listados oficiales relacionadas con su nombre devuelven resultados de otras personas con apellidos parecidos. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín.",
+          "reason": "El párrafo nombraba a dos particulares ajenos a la corporación, que no hacen falta para decir que no hay menciones.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-003.excerpt",
+          "original": "texto · no se reproduce",
+          "corrected": "Universidad de Barcelona. […]",
+          "reason": "El extracto nombraba a particulares ajenos a la corporación.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-004.excerpt",
+          "original": "texto · no se reproduce",
+          "corrected": "19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. […]",
+          "reason": "El extracto reproducía datos identificativos de particulares ajenos a la corporación.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
         }
       ],
       "response": null

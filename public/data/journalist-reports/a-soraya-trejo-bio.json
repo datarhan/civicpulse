@@ -39,7 +39,8 @@
           "src-062",
           "src-063",
           "src-064",
-          "src-069"
+          "src-069",
+          "src-070"
         ]
       }
     },
@@ -69,7 +70,7 @@
             "year": 2023,
             "metric": "declared-assets",
             "amountEuros": 14736.27,
-            "description": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Es el patrimonio declarado más bajo de la corporación 2023 — coherente con el inicio de una carrera profesional. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+            "description": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
             "sourceIds": [
               "src-065",
               "src-067"
@@ -87,7 +88,7 @@
           {
             "year": 2023,
             "metric": "salary",
-            "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+            "description": "Sin dedicación exclusiva ni parcial: hasta su renuncia al acta en 2025, el importe de sus asistencias fue el fijado por el acuerdo de 07-07-2023: 221,82 € por sesión del Pleno y 162,31 € por comisión. El total anual percibido no consta en los snapshots consultados.",
             "sourceIds": [
               "src-064"
             ]
@@ -129,7 +130,7 @@
           },
           {
             "id": "n2",
-            "label": "Grupo Municipal Popular (5/7 «Independiente»)",
+            "label": "Grupo Municipal Popular",
             "tone": "civic",
             "kind": "party"
           },
@@ -237,7 +238,7 @@
           },
           {
             "field": "Ingresos por asistencias",
-            "reason": "Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal."
+            "reason": "Su retribución municipal dependió de las sesiones a las que asistió hasta su renuncia en 2025; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal."
           },
           {
             "field": "Familia y relaciones personales",
@@ -357,6 +358,16 @@
       "localPath": "public/data/tenders.json",
       "trust": "high",
       "selfDeclared": false
+    },
+    {
+      "kind": "official-doc",
+      "title": "Acta del Pleno de 07-07-2025 — renuncia de Soraya Trejo al acta de concejala",
+      "url": "https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+      "publishedAt": "2025-07-07",
+      "excerpt": "Dª Soraya Trejo Delgado, Concejala del Ayuntamiento de Riba-roja de Túria […] presentaba su renuncia al cargo de Concejala del Ayuntamiento. […] En fecha 02 de junio de 2025 el Pleno Municipal de Riba-roja de Túria tomó razón de la renuncia […]",
+      "trust": "high",
+      "id": "src-070",
+      "retrievedAt": "2026-12-28T23:11:49.477Z"
     }
   ],
   "warnings": [
@@ -366,7 +377,7 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T17:34:21.887Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 € — el más bajo de la corporación —, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
+  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 €, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
   "corrections": [
     {
       "field": "career-political[0].endYear",
@@ -405,6 +416,54 @@
       "original": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023)",
       "corrected": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023)",
       "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "financial[0].description",
+      "original": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Es el patrimonio declarado más bajo de la corporación 2023 — coherente con el inicio de una carrera profesional. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+      "corrected": "Activo declarado al tomar posesión (2023): 7.546,00 € en bienes inmuebles + 7.190,27 € en otros bienes = 14.736,27 €; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor. Se quita también la conclusión que se sacaba de ello.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "financial[2].description",
+      "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+      "corrected": "Sin dedicación exclusiva ni parcial: hasta su renuncia al acta en 2025, el importe de sus asistencias fue el fijado por el acuerdo de 07-07-2023: 221,82 € por sesión del Pleno y 162,31 € por comisión. El total anual percibido no consta en los snapshots consultados.",
+      "reason": "La tarjeta decía «percibe» en presente; el Pleno tomó razón de su renuncia al acta el 02-06-2025.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "gaps.Ingresos por asistencias.reason",
+      "original": "Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.",
+      "corrected": "Su retribución municipal dependió de las sesiones a las que asistió hasta su renuncia en 2025; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.",
+      "reason": "La laguna hablaba en presente; el Pleno tomó razón de su renuncia al acta el 02-06-2025.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "relationships.nodes[1].label",
+      "original": "Grupo Municipal Popular (5/7 «Independiente»)",
+      "corrected": "Grupo Municipal Popular",
+      "reason": "La cuenta «5/7» era la del grupo en julio de 2023; el grupo cambió en 2025.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "curatorNotes",
+      "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 € — el más bajo de la corporación —, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
+      "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) por ausencia de CV publicado — el listado del portal (17 PDF) no incluye a Trejo ni a otros 3 concejales del PP (Guzmán, Boix, Navarro Sanfeliu): esa carencia de transparencia se documenta como fuente y laguna. Perfil construido íntegramente sobre primarios: actas (electa + juramento 17-06-2023; grupo PP n.º 2 «(Independiente)» + portavoz suplente + titular comisión de Gestión Municipal y Gobierno Abierto, acta 07-07-2023; asistencias 221,82/162,31), BOP (candidaturas 2015/2019: 0 apariciones — la única «TREJO» de 2015 verificada como homónima de la circunscripción de FOIOS, fuera de Riba-roja) y declaración estatutaria verificada contra PDF + render visual (activo 14.736,27 €, pasivo 0; becaria E.A.U. Llorens Fornés y Navarro con incorporación 08-06-2023, nueve días antes de la toma — hecho fechado con línea de no-irregularidad). HOMÓNIMOS PURGADOS: el draft traía como fuentes la Wikipedia de Soraya la cantautora (src-003) y un agregador low-trust (src-004, citado por career-political — sustituido por las actas); ambos quedan sin citar y el promote los poda. Advertencias del verificador adjudicadas: bio-floor real (sin CV → laguna publicada); «en la oposición inferido» documentado vía actas; narrativa de contexto sustituida por la cadena persona-céntrica. Barridos: 0 TREJO y 0 Llorens/Fornés en adjudicatarios.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-070",
+      "original": "",
+      "corrected": "Acta del Pleno de 07-07-2025 — renuncia de Soraya Trejo al acta de concejala · https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+      "reason": "Acta que recoge que el Pleno tomó razón de la renuncia el 02-06-2025.",
       "editor": "Sergei Lutchenko",
       "correctedAt": "2026-12-28"
     }

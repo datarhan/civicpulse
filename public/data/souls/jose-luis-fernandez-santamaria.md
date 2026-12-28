@@ -27,7 +27,7 @@
 - **2023** — Actividad empresarial [^7][^4]
   - Su declaración de actividades consigna un único cargo, «apoderado» en entidades de crédito, entre diciembre de 1990 y diciembre de 2021 — coherente con su carrera en Bankia y Caixabank. Su CV añade una consultoría financiera externa en APROA Consultoría y Gestión desde enero de 2022 que no figura en la declaración estatutaria de 2023 (véase «Lagunas detectadas»).
 - **2023** — Salario público [^8]
-  - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
+  - Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.
 
 ## Identidad y cargo público
 José Luis Fernández Santamaría (Madrid, 2 de septiembre de 1964) es **concejal y portavoz del Grupo Municipal Vox** en el Ayuntamiento de Riba-roja de Túria — el único concejal de esa formación, que constituye por sí solo el grupo. Licenciado en Ciencias Económicas y Empresariales por la Universidad de Valencia (1989), con un máster en gestión y dirección bancaria y una larga lista de titulaciones financieras, es el perfil más marcadamente ligado al sector financiero de la corporación. [^1][^2][^9]
@@ -86,6 +86,14 @@ Límites declarados: su relación con la banca y con APROA es de empleo o presta
   - antes: «»
   - después: «Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf»
   - motivo: Acta que actualiza el importe de las asistencias en marzo de 2026.
+- **2026-12-28** · Sergei Lutchenko · `financial[2].description`
+  - antes: «Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.»
+  - después: «Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percib…»
+  - motivo: La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.
+- **2026-12-28** · Sergei Lutchenko · `sources.src-060.excerpt`
+  - antes: no se reproduce
+  - después: «PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]»
+  - motivo: El extracto reproducía un dato de contacto personal que no hace falta para lo que la fuente sostiene.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no construyó identidad/formación/carrera pese al CV disponible y sí una narrativa de intervenciones plenarias con citas de floor no verificables (transcripción automática sin diarización) — esa narrativa y sus quote-cards se retiraron. Perfil reconstruido sobre el CV publicado + primarios: nacido en Madrid el 02-09-1964; licenciado en Ciencias Económicas y Empresariales (UV, 1989), máster en gestión y dirección bancaria (UAM, 2006) y varias titulaciones financieras; carrera en banca inmobiliaria (Bankia 2016-2021 → Caixabank hasta el 31-12-2021; la declaración la resume como «apoderado» en entidades de crédito, 1990-2021), consultor en APROA desde 2022 y vicesecretario provincial de VOX. Actas: cabeza de VOX, electo y juramento, candidato a la alcaldía con 1 voto (frente a 11 de Raga y 7 de Gimeno), grupo unipersonal y portavoz, titular en las cinco comisiones, régimen de asistencias. Declaración verificada contra el render de la página de bienes: activo 607.435 € (370.000 inmuebles + 237.435 otros) — el mayor de toda la corporación — y pasivo 19.237 €. Se publica como hecho fechado que la consultoría APROA (CV, desde 2022) no figura en la declaración de actividades de 2023, sin afirmar incumplimiento. Barridos de adjudicatarios limpios (0 para el concejal, su consultoría y su banca; la única coincidencia «Caixabank» es una filial de leasing). legalSensitivity recalculado a medium tras retirar las fuentes ASR. BOP 2015/2019: 0.
@@ -97,7 +105,7 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no const
 
 ## Fuentes consultadas
 [^1]: CV publicado en el portal municipal — presentación (nacimiento) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/VOX-Jose-Luis-Fernandez-Santamaria.pdf>
-    «PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID jlsantamaria08@gmail.com»
+    «PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]»
 [^2]: CV publicado en el portal municipal — formación (economía y banca) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/VOX-Jose-Luis-Fernandez-Santamaria.pdf>
     «MÁSTER EN GESTION Y DIRECCION BANCARIA, por la Universidad Autónoma de Madrid, año 2006 DIPLOMADO EN URBANISMO, por Asprima, año 2005 MÁSTER EGEI, por la Universidad Politécnica de Valencia, graduado en el año 1.992. GRADUADO EN COMERCIO EXTERIOR, por la Universidad Politécnica…»
 [^3]: CV publicado en el portal municipal — etapa en Bankia (2016-2021) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/VOX-Jose-Luis-Fernandez-Santamaria.pdf>

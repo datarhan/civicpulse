@@ -21,7 +21,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Identidad y cargo municipal",
-        "bodyMarkdown": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figura en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+        "bodyMarkdown": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figuraba en julio de 2023 en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
         "sourceIds": [
           "src-062",
           "src-068"
@@ -32,14 +32,17 @@
       "kind": "narrative",
       "payload": {
         "heading": "Elección y trayectoria",
-        "bodyMarkdown": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 6 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión). Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
+        "bodyMarkdown": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 5 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €. Desde el 07-07-2025 es titular en tres comisiones informativas. Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
         "sourceIds": [
           "src-067",
           "src-060",
           "src-061",
           "src-062",
           "src-063",
-          "src-065"
+          "src-065",
+          "src-070",
+          "src-071",
+          "src-072"
         ]
       }
     },
@@ -57,7 +60,7 @@
             ]
           },
           {
-            "role": "Concejal, n.º 6 del Grupo Municipal Popular",
+            "role": "Concejal del Grupo Municipal Popular",
             "org": "Ayuntamiento de Riba-roja de Túria",
             "startYear": 2023,
             "sourceIds": [
@@ -77,7 +80,7 @@
             "year": 2023,
             "metric": "declared-assets",
             "amountEuros": 174573,
-            "description": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición, compatible con una hipoteca, aunque el documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+            "description": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición. El documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
             "sourceIds": [
               "src-064",
               "src-066"
@@ -94,7 +97,7 @@
           {
             "year": 2023,
             "metric": "salary",
-            "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+            "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y trayectoria». El total anual percibido no consta en los snapshots consultados.",
             "sourceIds": [
               "src-063"
             ]
@@ -140,7 +143,7 @@
           {
             "from": "n1",
             "to": "n2",
-            "relation": "concejal n.º 6 del grupo; candidata n.º 11 en 2019 (actas + BOP)",
+            "relation": "concejal, n.º 6 del grupo en julio de 2023; candidata n.º 11 en 2019 (actas + BOP)",
             "sourceIds": [
               "src-062",
               "src-067"
@@ -177,7 +180,7 @@
           },
           {
             "date": "2023-06-17",
-            "label": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 6 del PP)",
+            "label": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 5 de la lista del PP)",
             "sourceIds": [
               "src-060",
               "src-061"
@@ -235,9 +238,9 @@
       "retrievedAt": "2026-07-31T18:24:55.727Z",
       "excerpt": "Jose Manuel Vila Oltra\nRaquel Pamblanco Paredes\nAlfredo Pla Gimenez\nDavid Barbancho Martínez\nAlberto Jose Gimeno Calvo\nSoraya Trejo Delgado\nMaria Jose Pradas Ramo\nSalvador Evaristo Ferrer Cortina\nLaura Guzman Bruno",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-061",
@@ -247,9 +250,9 @@
       "retrievedAt": "2026-07-31T18:24:55.728Z",
       "excerpt": "- Laura Guzman Bruno\n- Salvador Evaristo Ferrer Cortina\n- Maria Jose Pradas Ramo\n2\n- Soraya Trejo Delgado\n- Alberto Jose Gimeno Calvo\n- David Barbancho Martínez\n- Alfredo Pla Gimenez\n- Raquel Pamblanco Paredes",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-062",
@@ -259,9 +262,9 @@
       "retrievedAt": "2026-07-31T18:24:55.728Z",
       "excerpt": "Túria, son:\n1. Don Alberto José Gimeno Calvo (Independiente)\n2. Doña Soraya Trejo Delgado (Independiente)\n3. Doña Maria José Pradas Ramo (Independiente)\n4. Don Salvador Evaristo Ferrer Cortina (Independiente)\n5. Don Juan Boix Martínez (Independiente)\n6. Doña Laura Guzmán Bruno\n7. Paula Navarro Sanfeliu\nSiendo su Portavoz: Don Alberto José Gimeno Calvo\nPortavoz suplente: Doña Soraya Trejo Delgado\nPor el Grupo político municipal con la denominación de Grupo Municipal Vox Riba roja de Túria, es:",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-063",
@@ -271,9 +274,9 @@
       "retrievedAt": "2026-07-31T18:24:55.728Z",
       "excerpt": "TERCERO. Fijar el siguiente régimen de indemnizaciones y asistencias:\n- Por asistencia a sesiones del Pleno: 221,82 euros por sesión (solo podrán percibir este\nimporte los miembros de la Corporación que desempeñen sus cargos sin dedicación exclusiva ni\nparcial).\n- Por asistencia a sesiones de la Junta de Gobierno Local: 162,31 €/sesión (solo podrán\npercibir este importe los miembros de la Corporación que formen parte de la misma que\ndesempeñen sus cargos sin dedicación exclusiva ni parcial).",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-064",
@@ -334,6 +337,36 @@
       "localPath": "public/data/tenders.json",
       "trust": "high",
       "selfDeclared": false
+    },
+    {
+      "id": "src-070",
+      "kind": "official-doc",
+      "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+      "title": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas",
+      "publishedAt": "2023-05-02",
+      "retrievedAt": "2026-12-28T23:11:42.227Z",
+      "excerpt": "PARTIDO POPULAR (PP) […] 5. Doña LAURA GUZMAN BRUNO",
+      "trust": "high"
+    },
+    {
+      "id": "src-071",
+      "kind": "official-doc",
+      "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+      "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+      "publishedAt": "2026-03-16",
+      "retrievedAt": "2026-12-28T23:11:42.612Z",
+      "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+      "trust": "high"
+    },
+    {
+      "kind": "official-doc",
+      "title": "Acta del Pleno de 07-07-2025 — composición del grupo popular y de las comisiones informativas",
+      "url": "https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+      "publishedAt": "2025-07-07",
+      "excerpt": "5. Doña Laura Guzmán Bruno […] 3.- Comisión Informativa de Área de Territorio, Agenda Urbana, Servicios Públicos y […] Titular: Dª Laura Guzmán Bruno […] 5. Comisión Informativa de Inclusión Social, Igualdad, Promoción de la Salud y Bienestar […] Titular: Dª Laura Guzmán Bruno",
+      "trust": "high",
+      "id": "src-072",
+      "retrievedAt": "2026-12-28T23:11:45.514Z"
     }
   ],
   "warnings": [
@@ -343,7 +376,96 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T18:25:14.650Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). No es titular de ninguna comisión (verificado en el acta de organización). Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
-  "corrections": [],
+  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). En julio de 2023 no era titular de ninguna comisión (acta de organización); desde el 07-07-2025 lo es en tres. Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
+  "corrections": [
+    {
+      "field": "narrative.Elección y trayectoria.bodyMarkdown",
+      "original": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 6 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión). Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
+      "corrected": "Guzmán tiene recorrido previo en las listas del PP: en 2019 ya concurrió en el **puesto n.º 11** de la candidatura del Partido Popular por Riba-roja (BOP de València n.º 82, 30-04-2019) sin obtener escaño. En 2023, con el PP como segunda fuerza, entró en la corporación como n.º 5 de la lista.\n\nLa sesión constitutiva de 17-06-2023 la proclama concejal electa con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. En el pleno de organización de 07-07-2023 queda adscrita al Grupo Municipal Popular. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €. Desde el 07-07-2025 es titular en tres comisiones informativas. Según su declaración estatutaria, es **gestora en Caixabank desde el año 2000** — una carrera en el sector financiero previa y ajena a su acta.",
+      "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) la sitúa en el puesto 5; el 6 era su orden en el grupo municipal. Las asistencias se actualizaron el 16-03-2026, y el acta del Pleno de 07-07-2025 la recoge como titular en tres comisiones.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-070",
+      "original": "",
+      "corrected": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas · https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+      "reason": "Lista de candidaturas proclamadas de 2023, que da el puesto en la lista.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-071",
+      "original": "",
+      "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+      "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "timeline[2].label",
+      "original": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 6 del PP)",
+      "corrected": "Proclamada concejal electa y juramento en la sesión constitutiva (n.º 5 de la lista del PP)",
+      "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) la sitúa en el puesto 5, no en el 6.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "financial[0].description",
+      "original": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición, compatible con una hipoteca, aunque el documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+      "corrected": "Activo declarado al tomar posesión (2023): 153.773,00 € en bienes inmuebles + 20.800,00 € en otros bienes = 174.573,00 €; pasivo declarado: 169.000,00 € — el mayor endeudamiento declarado de los concejales de la oposición. El documento no detalla la naturaleza de la deuda. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+      "reason": "Se quita la conjetura sobre una hipoteca, que el documento no menciona.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "financial[2].description",
+      "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+      "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y trayectoria». El total anual percibido no consta en los snapshots consultados.",
+      "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "career-political[1].role",
+      "original": "Concejal, n.º 6 del Grupo Municipal Popular",
+      "corrected": "Concejal del Grupo Municipal Popular",
+      "reason": "El 6 era su orden en el grupo en julio de 2023; el acta del Pleno de 07-07-2025 la sitúa en el 5.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "relationships.edges[0].relation",
+      "original": "concejal n.º 6 del grupo; candidata n.º 11 en 2019 (actas + BOP)",
+      "corrected": "concejal, n.º 6 del grupo en julio de 2023; candidata n.º 11 en 2019 (actas + BOP)",
+      "reason": "El 6 era su orden en el grupo en julio de 2023; el acta del Pleno de 07-07-2025 la sitúa en el 5.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "narrative.Identidad y cargo municipal.bodyMarkdown",
+      "original": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figura en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+      "corrected": "Laura Guzmán Bruno es concejal del Ayuntamiento de Riba-roja de Túria por el Partido Popular, en cuyo grupo figuraba en julio de 2023 en el **puesto n.º 6** — y, a diferencia de cinco de los siete miembros del grupo, sin la marca «(Independiente)» junto a su nombre en el acta, es decir, como integrante del propio partido. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+      "reason": "El 6 era su orden en el grupo en julio de 2023; el acta del Pleno de 07-07-2025 la sitúa en el 5.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "curatorNotes",
+      "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). No es titular de ninguna comisión (verificado en el acta de organización). Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
+      "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (7 secciones) con fuerte ruido de homonimia por tratarse de un nombre común sin CV publicado; se retiró todo el material web de baja confianza (podado por el promote) y el perfil se reconstruyó íntegramente sobre primarios, patrón Trejo: actas (electa+juramento 17-06-2023; grupo PP n.º 6 SIN la marca «Independiente» = miembro del propio partido, a diferencia de 5 de los 7 del grupo; régimen de asistencias), BOP (candidata PP n.º 11 en 2019 sin escaño, ventana verbatim dentro del bloque de Riba-roja; 2015: 0) y declaración verificada contra el PDF consolidado + el render de la página de bienes (activo 174.573 € [153.773 inmuebles + 20.800 otros], pasivo 169.000 € — el mayor de la oposición; actividad: gestora en Caixabank desde 2000). Se eliminaron las secciones de prensa (titulares de homónimas) y de promesas (nivel de partido, sin vínculo individual). Comprobación del empleador (Caixabank): barrido de adjudicatarios 0, con nota neutral (empleada por cuenta ajena, no órgano decisor, concejal de la oposición). En julio de 2023 no era titular de ninguna comisión (acta de organización); desde el 07-07-2025 lo es en tres. Sin CV en el portal: documentado como fuente y laguna (afecta a 4 concejales del PP).",
+      "reason": "El acta del Pleno de 07-07-2025 la recoge como titular en tres comisiones informativas.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-072",
+      "original": "",
+      "corrected": "Acta del Pleno de 07-07-2025 — composición del grupo popular y de las comisiones informativas · https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+      "reason": "Acta que da su orden en el grupo y sus comisiones desde el 07-07-2025.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    }
+  ],
   "response": null
 }

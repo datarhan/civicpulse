@@ -43,7 +43,7 @@ Como comprobación rutinaria, esta redacción ha cruzado su apellido y sus emple
 El registro municipal de asociaciones no publica directivos y la BDNS no publica beneficiarios nominales; el Registro Mercantil no se ha consultado de forma independiente, y las relaciones estrictamente personales no constan en fuentes públicas y no se publican sin constancia documental. [^24][^4]
 
 ## Menciones en boletines oficiales
-Las búsquedas en boletines oficiales (BOE) relacionadas con su nombre devuelven resultados de personas homónimas: una referencia de 1938 a Sebastián Pozuelo Martín y un listado de 2026 de admitidos a examen de patrón de embarcaciones a nombre de Martín-Pozuelo Martín de la Sierra. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín. [^25][^26]
+Las búsquedas en el BOE y en otros listados oficiales relacionadas con su nombre devuelven resultados de otras personas con apellidos parecidos. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín. [^25][^26]
 
 ## Formación
 1. Arquitecto Técnico — Universitat Politècnica de València (?–1998) [^1]
@@ -123,6 +123,18 @@ Las búsquedas en boletines oficiales (BOE) relacionadas con su nombre devuelven
   - después: «La declaración oficial no recoge actividad empresarial. El Registro Mercantil no se ha consultado de forma independiente y las relaciones personales no constan en fuentes públicas. Las comprobaciones nominales (804 expedientes de contratac…»
   - motivo (enmendado el 2026-10-30): Los 804 eran todos los expedientes de contratación del corpus municipal en julio de 2026, adjudicados o no —711 de ellos adjudicados o formalizados según el estado que les daba la fuente el 28-10-2026—, y no 804 contratos. La narrativa de esta biografía se corrigió el 28-10-2026 con las mismas palabras; esta laguna seguía con las de antes.
   - motivo enmendado: 2026-10-30 · Sergei Lutchenko. El motivo daba los 711 como el estado que la fuente les da hoy, sin decir qué día se contó, y ese estado puede cambiar sin que nadie toque la página: la revisión lectora del 29-10-2026 lo leyó como el recuento vigente de todo el corpus. Se fecha la medición —el 28-10-2026, sobre los 804 expedientes de julio— y se dice que los 711 son parte de ellos. La cifra no cambia. El motivo anterior no se reproduce; queda su huella, que cualquiera con una copia anterior puede rehacer: sha256:db57e3b10ee2.
+- **2026-12-28** · Sergei Lutchenko · `narrative.Menciones en boletines oficiales.bodyMarkdown`
+  - antes: no se reproduce
+  - después: «Las búsquedas en el BOE y en otros listados oficiales relacionadas con su nombre devuelven resultados de otras personas con apellidos parecidos. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Po…»
+  - motivo: El párrafo nombraba a dos particulares ajenos a la corporación, que no hacen falta para decir que no hay menciones.
+- **2026-12-28** · Sergei Lutchenko · `sources.src-003.excerpt`
+  - antes: no se reproduce
+  - después: «Universidad de Barcelona. […]»
+  - motivo: El extracto nombraba a particulares ajenos a la corporación.
+- **2026-12-28** · Sergei Lutchenko · `sources.src-004.excerpt`
+  - antes: no se reproduce
+  - después: «19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. […]»
+  - motivo: El extracto reproducía datos identificativos de particulares ajenos a la corporación.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la ficha CV en PDF SÍ existe en el portal con patrón de nombre nuevo (20250817-CV-TERESA-POZUELO.pdf) que el agente no localizó — descargada, verificada e integrada manualmente (identidad, formación en edificación/arquitectura técnica UPV, trayectoria en Grupo Tremon SA y Pavituria SL, regidora desde 2015). Cadena de nombramiento verificada contra las actas íntegras: proclamada electa y toma de posesión (9jatoj, 17-06-2023, con intervención como representante del PSOE), portavoz del grupo, Primera Tenencia de Alcaldía, primera integrante de la JGL y delegación del punto 2 del decreto de áreas (16ujrlm, 07-07-2023, ventanas literales). Declaración estatutaria integrada (activo 394.118,84 €, el tercero más alto de la corporación; pasivo 90.759,21 €; sin actividad empresarial). DISCREPANCIA publicada sin resolver: regidora desde 2015 según su CV, 15/06/2019 según su declaración — ambos autodeclarados. Comprobaciones: 0 de 804 contratos con su apellido; sus antiguos empleadores declarados (Grupo Tremon SA, Pavituria SL — sector construcción, coincidente con sus áreas de Urbanismo y Obra Pública) NO constan como adjudicatarios municipales; indicadores de competencia de sus áreas mejores que la media (44% licitador único frente a 55%). Retiradas por homonimia las secciones de LinkedIn (coincidencia solo nominal) y press-sparkline (una novela de ficción); 9 advertencias del verificador reducidas a 3 reales. CORROBORACIÓN 2026-07-31 (revisión del operador sobre lagunas recurrentes): localizado y verificado el anuncio del BOP de València n.º 180 (15-09-2023, 2023/12011) que publica las declaraciones de actividades y bienes de la legislatura — los cinco sujetos constan en su texto; añadido como fuente y citado en la narrativa de patrimonio (la naturaleza autodeclarada del contenido no cambia; la publicación oficial en boletín queda ahora acreditada con identificadores de gaceta). CORROBORACIÓN INDEPENDIENTE 2026-07-31: BOP n.º 79/2015 (puesto 2, como independiente) + acta constitutiva 13-06-2015 (electa) RESUELVEN la discrepancia 2015/2019 a favor de 2015; BOP n.º 82/2019 (puesto 2) y acta de organización de 25-06-2019 (Primera Teniente y portavoz ya en aquel mandato) añadidos.
@@ -182,9 +194,9 @@ REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la ficha CV en PDF 
 [^24]: public/data/tenders.json · comprobación nominal sobre el corpus de contratación · recuperado 2026-07-30 · local: `public/data/tenders.json`
     «804 expedientes de contratación examinados, adjudicados o no: ningún adjudicatario coincide con «Pozuelo», y sus antiguos empleadores declarados (Grupo Tremon SA, Pavituria SL) no constan como adjudicatarios. Contratos en materias de sus áreas desde julio de 2023 (urbanismo, viv…»
 [^25]: •42. PRESIDENCIA. DEL ' ' CONSEJO, DE MINISTROS - BOE.es · recuperado 2026-07-30 · <https://www.boe.es/gazeta/dias/1938/01/04/pdfs/GRP-1938-4.pdf>
-    «Universidad de Barcelona. *.•. 77® Gregorio González Ramos '. Aduana de Farga ... Sebastián Pozuelo Martín. San Lorenzo Calatrava ido. ' - ®. ' 1.500. -Ángel ...»
+    «Universidad de Barcelona. […]»
 [^26]: LISTA DE ADMITIDOS PARA PATRÓN DE EMBARCACIONES DE ... · recuperado 2026-07-30 · <https://www.transportes.gob.es/recursos_mfom/paginabasica/recursos/listado_definitivo_admitidos_per_junio_2026_vi.pdf>
-    «19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. Hora ... MARTIN-POZUELO MARTIN DE LA SIERRA. ***0718**. ANGEL. 349. MASJUAN GINEL.»
+    «19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. […]»
 
 ---
 > _Asignación: `a-teresa-pozuelo-bio` · Informe: `r-teresa-pozuelo-bio-2026-07-30` · 26 fuentes consultadas en total. Para correcciones o derecho de réplica, abrir una issue en github.com/datarhan/civicpulse._
