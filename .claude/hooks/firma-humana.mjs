@@ -26,9 +26,11 @@
  * ## Qué no ve
  *
  * Lee la orden, no lo que hace dentro: un guion propio que llame al CLI, un
- * nombre en una variable (`npm run "$x"`), `gh api graphql`, un clic en el
- * navegador o un conector de GitHub pasan sin pregunta. Tampoco ve un fichero de
- * comentario que la misma línea cambie con `cp` o `mv` después de leerlo aquí. No es una frontera de seguridad.
+ * nombre en una variable (`npm run "$x"`, `gh issue "$sub"`), `gh api graphql`, un
+ * clic en el navegador o un conector de GitHub pasan sin pregunta. Tampoco ve un
+ * fichero de comentario que la misma línea cambie con `cp` o `mv` después de leerlo
+ * aquí, ni una variable a media línea que traiga dentro un salto y `/publicar`. No
+ * es una frontera de seguridad.
  */
 import { readFileSync } from 'node:fs'
 import { inicioDeOrden, nombreDe, ordenes } from './shell-tokens.mjs'
@@ -149,8 +151,50 @@ function firmaDe(programa, args) {
 const APRUEBA = /^\s*\/publicar\b/m
 const leeFichero = (ruta) => readFileSync(ruta, 'utf8')
 
-/** El principio de una línea lo pone el shell: no se sabe si es la orden. */
-const EXPANDE = /^\s*(?:\$|`)/m
+/** Donde el shell pone algo que aquí no se lee. */
+const EXPANSION = /[$`]/
+
+/** ¿Puede acabar siendo `meta` algo que sólo se lee hasta su primera expansión? */
+const puedeSer = (meta, v) => {
+  const n = v.search(EXPANSION)
+  return n >= 0 && meta.startsWith(v.slice(0, n).trimStart().toLowerCase())
+}
+
+/**
+ * Todo lo que sigue recibe `{ v, opaco }`: el texto y si el shell lo completa.
+ * Un trozo opaco cuenta como sí en cuanto PUEDE ser lo que se busca, también
+ * partido (`/publi${X}car`).
+ */
+const confirma = ({ v, opaco }) =>
+  APRUEBA.test(v) || (opaco && v.split('\n').some((l) => puedeSer('/publicar', l)))
+/** Una variable puede traer su propia coma y otra etiqueta detrás. */
+const esEtiqueta = ({ v, opaco }) =>
+  opaco || v.split(',').some((e) => e.trim().toLowerCase() === 'publicar')
+/** `\u0070` y `\/` son en un JSON la misma letra escrita de otro modo. */
+const sinEscapes = (v) =>
+  v
+    .replace(/\\u([0-9a-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/\\\//g, '/')
+const apruebaEnJson = ({ v, opaco }) => opaco || /"publicar"|"\/publicar\b/i.test(sinEscapes(v))
+
+/**
+ * El cuerpo de un heredoc sin comillas: `\$` y `` \` `` son texto y una barra a
+ * final de línea la une con la siguiente.
+ */
+const deHeredoc = (cuerpo, expande) => {
+  if (!expande) return { v: cuerpo, opaco: false }
+  const v = cuerpo.replace(/\\([$`\\\n])/g, (_, c) => (c === '\n' ? '' : c === '\\' ? c : '·'))
+  return { v, opaco: EXPANSION.test(v) }
+}
+const heredocsDe = (o) => o.heredocs.map((c, n) => deHeredoc(c, o.expanden[n]))
+
+/** Opciones de `gh workflow run` y `gh api` que se comen la palabra siguiente. */
+const CON_VALOR = new Set(
+  (
+    '-f --raw-field -F --field -r --ref -R --repo -X --method -H --header --input ' +
+    '-q --jq -t --template -p --preview --cache --hostname'
+  ).split(' '),
+)
 
 /**
  * ¿Pone este `gh …` la etiqueta `publicar`, o la orden que confirma? Lo que no se
@@ -182,39 +226,72 @@ function apruebaReplica(palabras, propios, textos, leer) {
       if (/^(?:-|\/dev\/(?:stdin|fd\/.*))$/.test(v))
         return propios.length ? propios : [...textos, null]
       try {
-        return [leer(v), ...textos]
+        return [{ v: leer(v), opaco: false }, ...textos]
       } catch {
         return [...textos, null]
       }
     })
-  const esEtiqueta = ({ v, opaco }) =>
-    opaco || v.split(',').some((e) => e.trim().toLowerCase() === 'publicar')
-  const confirma = ({ v, opaco }) => APRUEBA.test(v) || (opaco && EXPANDE.test(v))
-  const campos = () => valores('-f', '-F', '--raw-field', '--field')
+  /** La primera palabra que no es una opción ni el valor de una. */
+  const operando = (desde) => {
+    for (let k = desde; k < resto.length; k++) {
+      if (!resto[k].startsWith('-')) return palabras[i + 1 + k]
+      if (CON_VALOR.has(resto[k])) k++
+    }
+  }
+  const alguno = (rutas, prueba) => contenido(rutas).some((c) => c === null || prueba(c))
+  /** `clave=valor`; sin `=` legible, lo que haya cuenta como las dos cosas. */
+  const campos = () =>
+    valores('-f', '-F', '--raw-field', '--field').map(({ v, opaco }) => {
+      const n = v.indexOf('=')
+      return { clave: n < 0 ? v : v.slice(0, n), v: v.slice(n + 1), opaco }
+    })
+
+  /**
+   * ¿Lanza a mano una ingesta con su código? `confirmacion` es una entrada que sólo
+   * tienen los `ingest-*`, así que escrita pregunta sea cual sea el workflow; si no
+   * se ve qué entradas lleva, pregunta salvo que se vea que es otro.
+   */
+  const lanzaConfirmando = (json) => {
+    const destino = operando(grupo === 'workflow' ? 1 : 0)
+    const yml = /(?:^|\/)([^/]+\.ya?ml)(?:\/dispatches)?$/.exec(destino?.texto)?.[1]
+    const esOtro = yml && !yml.includes('ingest-') && !destino.opaco
+    const cs = campos()
+    if (cs.some((c) => /^(?:inputs\[)?confirmacion\]?$/.test(c.clave) && c.v !== '')) return true
+    const cuerpos = contenido(json)
+    if (cuerpos.some((c) => c && /"confirmacion"/.test(sinEscapes(c.v)))) return true
+    return (
+      !esOtro &&
+      (cs.some((c) => c.opaco && EXPANSION.test(c.clave)) ||
+        cuerpos.some((c) => c === null || c.opaco))
+    )
+  }
 
   if (grupo === 'workflow')
     return (
       sub === 'run' &&
-      resto.some((a) => a.includes('ingest-')) &&
-      campos().some(({ v }) => /^confirmacion=./.test(v))
+      lanzaConfirmando(resto.some((a) => /^--json(?:=|$)/.test(a)) ? [{ v: '-' }] : [])
     )
   if (grupo === 'issue' && sub === 'edit') return valores('--add-label').some(esEtiqueta)
   if (grupo === 'issue' && sub === 'create') return valores('--label', '-l').some(esEtiqueta)
   if (sub === 'comment')
-    return (
-      valores('--body', '-b').some(confirma) ||
-      contenido(valores('--body-file', '-F')).some((t) => t === null || APRUEBA.test(t))
-    )
+    return valores('--body', '-b').some(confirma) || alguno(valores('--body-file', '-F'), confirma)
+  if (
+    grupo === 'api' &&
+    resto.some((a) => /actions\/workflows\/.*dispatches/.test(a)) &&
+    lanzaConfirmando(valores('--input'))
+  )
+    return true
   if (
     grupo === 'api' &&
     resto.some((a) => /issues\/.*(?:labels|comments)|issues\/[^/]+$/.test(a))
   ) {
-    const datos = campos().map(({ v, opaco }) => ({ v: v.slice(v.indexOf('=') + 1), opaco }))
-    const ficheros = datos.filter((d) => d.v.startsWith('@')).map((d) => ({ v: d.v.slice(1) }))
+    const deEtiqueta = (d) => /^labels/.test(d.clave) || (d.opaco && EXPANSION.test(d.clave))
     return (
-      datos.some((d) => d.v.toLowerCase() === 'publicar' || confirma(d)) ||
-      contenido(ficheros).some((t) => t === null || APRUEBA.test(t) || esEtiqueta({ v: t })) ||
-      contenido(valores('--input')).some((t) => t === null || /"publicar"|"\/publicar\b/i.test(t))
+      campos().some((d) => {
+        const prueba = (c) => confirma(c) || (deEtiqueta(d) && esEtiqueta(c))
+        if (d.v.toLowerCase() === 'publicar' || prueba(d)) return true
+        return d.v.startsWith('@') && alguno([{ v: d.v.slice(1) }], prueba)
+      }) || alguno(valores('--input'), apruebaEnJson)
     )
   }
   return false
@@ -241,7 +318,8 @@ export const decideFirmaBash = (command, leer = leeFichero) => {
   const textos = lista.flatMap((o) => {
     const i = inicioDeOrden(o.palabras)
     const eco = i >= 0 && ['echo', 'printf'].includes(nombreDe(o.palabras[i]))
-    return [...o.heredocs, ...(eco ? o.palabras.slice(i + 1).map((t) => t.texto) : [])]
+    const dichos = eco ? o.palabras.slice(i + 1).map((t) => ({ v: t.texto, opaco: t.opaco })) : []
+    return [...heredocsDe(o), ...dichos]
   })
 
   const motivos = []
@@ -251,7 +329,7 @@ export const decideFirmaBash = (command, leer = leeFichero) => {
     const programa = nombreDe(o.palabras[i])
     const args = o.palabras.slice(i + 1).map((t) => t.texto)
     if (programa === 'gh') {
-      if (apruebaReplica(o.palabras.slice(i + 1), o.heredocs, textos, leer))
+      if (apruebaReplica(o.palabras.slice(i + 1), heredocsDe(o), textos, leer))
         motivos.push({ que: 'aprobar una réplica o un voto' })
       continue
     }
