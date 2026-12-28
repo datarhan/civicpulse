@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-17T10:28:26.399Z",
   "baseHuella": "35ae30e29c9e",
-  "composedAt": "2026-12-27T10:46:01.631Z",
+  "composedAt": "2026-12-27T11:36:48.201Z",
   "source": {
     "description": "Fact-check verdicts for every pleno-claims-suggestions.json entry. Cross-references against tenders / BDNS / budget / promises. Pure deterministic — no LLM judgement.",
     "contract": "Machine-written verdicts; a curator reviews before surfacing contradicho or promesa-repetida editorially."
@@ -10,15 +10,15 @@
     "total": 9776,
     "byVerdict": {
       "verificado": 9,
-      "parcial": 21,
+      "parcial": 18,
       "contradicho": 2,
-      "sin-datos": 9744,
+      "sin-datos": 9747,
       "promesa-repetida": 0
     },
     "sinDatosPorque": {
       "sinCorpus": 4153,
       "comprobadoSinHallar": 4417,
-      "noConsta": 1174
+      "noConsta": 1177
     }
   },
   "items": [
@@ -199282,21 +199282,14 @@
       },
       "verification": {
         "claimId": "anrfd5-027-cit-5b971e",
-        "verdict": "parcial",
-        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
-        "evidence": [
-          {
-            "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CoZqWyIbimMBPRBxZ4nJ%2Fg%3D%3D",
-            "snippet": "Contrato de obras, de REURBANIZACIÓN ACERAS CARRER MIGUEL DE CERVANTES, por procedimiento abierto súper simplificado, un solo criterio de adjudicación, con condición especial de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 8 relativo al trabajo decente para todos. · Ayuntamiento de Riba-roja de Túria · GESTION INTEGRAL DE RESIDUOS SÓLIDOS, S.A. · construction · estado: awarded",
-            "similarity": 1,
-            "stance": "checked"
-          }
-        ],
+        "verdict": "sin-datos",
+        "summary": "El contrato que citaba el verificador es una obra de aceras en la calle Miguel de Cervantes: sólo coincide el nombre de la empresa, «Gestión Integral de Residuos Sólidos». No es el contrato de residuos del que habla la frase.",
+        "evidence": [],
         "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
+          "curator-downgrade"
+        ],
+        "source": "curator-downgrade",
+        "downgradedBy": "no-consta"
       }
     },
     {
@@ -220308,22 +220301,14 @@
       },
       "verification": {
         "claimId": "1ci5p5s-102-afi-9c8573",
-        "verdict": "parcial",
-        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
-        "evidence": [
-          {
-            "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Mti9xeCyICarz3GQd5r6SQ%3D%3D",
-            "snippet": "Contratos de servicios para impartir clases de idioma inglés en su modalidad presencial a personas desempleadas de Riba-Roja de Túria por procedimiento abierto simplificado · Ayuntamiento de Riba-roja de Túria · education · 24.606 €",
-            "similarity": 0.61,
-            "stance": "checked"
-          }
-        ],
+        "verdict": "sin-datos",
+        "summary": "El contrato que citaba el verificador es de clases de inglés para personas desempleadas: sólo se parece el importe. No trata de ayudas de alquiler.",
+        "evidence": [],
         "checkedAgainst": [
-          "tenders",
-          "tenders-ted",
-          "bdns"
-        ]
+          "curator-downgrade"
+        ],
+        "source": "curator-downgrade",
+        "downgradedBy": "no-consta"
       }
     },
     {
@@ -234589,21 +234574,14 @@
       },
       "verification": {
         "claimId": "1ci5p5s-461-cit-870a5d",
-        "verdict": "parcial",
-        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
-        "evidence": [
-          {
-            "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=ydq0aOmEzXd7h85%2Fpmmsfw%3D%3D",
-            "snippet": "Contrato por tramitación anticipada de servicio de limpieza C.D. La Mallá por procedimiento abierto, mejor relación calidad-precio, varios criterios de adjudicación, con cláusulas medioambientales y sociales como criterio de adjudicación y con CEE de carácter social y medioambiental, con mejoras vinculadas al objeto del contrato, y contribuyendo al cumplimiento del ODS 8.8. SARA · Ayuntamiento de Riba-roja de Túria · VARESER 96 SOCIEDAD LIMITADA · environment · estado: formalized",
-            "similarity": 1,
-            "stance": "checked"
-          }
-        ],
+        "verdict": "sin-datos",
+        "summary": "El contrato que citaba el verificador es el de limpieza del C.D. La Mallá. No trata de las mejoras que pedía el vídeo.",
+        "evidence": [],
         "checkedAgainst": [
-          "tenders",
-          "tenders-ted"
-        ]
+          "curator-downgrade"
+        ],
+        "source": "curator-downgrade",
+        "downgradedBy": "no-consta"
       }
     },
     {
