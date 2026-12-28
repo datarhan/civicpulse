@@ -148,14 +148,16 @@
       "kind": "narrative",
       "payload": {
         "heading": "Elección y nombramiento",
-        "bodyMarkdown": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo el acta que dio a la formación su primer concejal en el municipio.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto** (el suyo), frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+        "bodyMarkdown": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo la única acta de concejal de la formación, que ya tenía representación en la corporación anterior.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto**, frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
         "sourceIds": [
           "src-064",
           "src-065",
           "src-067",
           "src-066",
           "src-068",
-          "src-069"
+          "src-069",
+          "src-074",
+          "src-075"
         ]
       }
     },
@@ -385,9 +387,9 @@
       "retrievedAt": "2026-07-31T19:00:08.953Z",
       "excerpt": "Alberto Jose Gimeno Calvo\nSoraya Trejo Delgado\nMaria Jose Pradas Ramo\nSalvador Evaristo Ferrer Cortina\nLaura Guzman Bruno\nJuan Boix Martínez\nPaula Navarro Sanfeliu\nJose Luis Fernández Santamaria",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-065",
@@ -397,9 +399,9 @@
       "retrievedAt": "2026-07-31T19:00:08.953Z",
       "excerpt": "- Rafael Folgado Navarro\n- Jose Manuel Gallardo Martínez\n- Jose Luis Fernández Santamaria\n- Paula Navarro Sanfeliu\n- Juan Boix Martínez\n- Laura Guzman Bruno\n- Salvador Evaristo Ferrer Cortina\n- Maria Jose Pradas Ramo",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-066",
@@ -409,9 +411,9 @@
       "retrievedAt": "2026-07-31T19:00:08.953Z",
       "excerpt": "Por el Grupo político municipal con la denominación de Grupo Municipal Vox Riba roja de Túria, es:\n1. Don José Luis Fernández Santamaría\nSiendo su Portavoz: Don José Luis Fernández Santamaría",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-067",
@@ -421,9 +423,9 @@
       "retrievedAt": "2026-07-31T19:00:08.953Z",
       "excerpt": "Votos a favor de D. Alberto Jose Gimeno Calvo\nVotos a favor de __7\nVotos a favor de D. Jose Luis Fernández Santamaria.\nVotos a favor de __1\nVotos a favor de D. Jose Manuel Gallardo Martínez\nVotos a favor de __0",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-068",
@@ -433,9 +435,9 @@
       "retrievedAt": "2026-07-31T19:00:08.953Z",
       "excerpt": "Grupo Municipal Vox Riba roja de Túria\nTitular: D. José Luis Fernández Santamaría.",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-069",
@@ -445,9 +447,9 @@
       "retrievedAt": "2026-07-31T19:00:08.953Z",
       "excerpt": "TERCERO. Fijar el siguiente régimen de indemnizaciones y asistencias:\n- Por asistencia a sesiones del Pleno: 221,82 euros por sesión (solo podrán percibir este\nimporte los miembros de la Corporación que desempeñen sus cargos sin dedicación exclusiva ni\nparcial).\n- Por asistencia a sesiones de la Junta de Gobierno Local: 162,31 €/sesión (solo podrán\npercibir este importe los miembros de la Corporación que formen parte de la misma que\ndesempeñen sus cargos sin dedicación exclusiva ni parcial).",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-070",
@@ -489,6 +491,26 @@
       "localPath": "public/data/tenders.json",
       "trust": "high",
       "selfDeclared": false
+    },
+    {
+      "id": "src-074",
+      "kind": "official-doc",
+      "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/5010032/filesGroup/20221212-15-P.pdf",
+      "title": "Acta del Pleno ordinario de 12-12-2022 — asistentes por grupo",
+      "publishedAt": "2022-12-12",
+      "retrievedAt": "2026-12-28T18:23:55.853Z",
+      "excerpt": "ACTA SESIÓN ORDINARIA CELEBRADA POR EL AYUNTAMIENTO PLENO EL DÍA 12 DE DICIEMBRE DE 2022 […] 1 en contra de (1 VOX)",
+      "trust": "high"
+    },
+    {
+      "kind": "official-doc",
+      "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+      "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+      "publishedAt": "2026-03-16",
+      "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+      "trust": "high",
+      "id": "src-075",
+      "retrievedAt": "2026-12-28T18:23:56.268Z"
     }
   ],
   "warnings": [
@@ -500,6 +522,31 @@
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T19:00:52.206Z",
   "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no construyó identidad/formación/carrera pese al CV disponible y sí una narrativa de intervenciones plenarias con citas de floor no verificables (transcripción automática sin diarización) — esa narrativa y sus quote-cards se retiraron. Perfil reconstruido sobre el CV publicado + primarios: nacido en Madrid el 02-09-1964; licenciado en Ciencias Económicas y Empresariales (UV, 1989), máster en gestión y dirección bancaria (UAM, 2006) y varias titulaciones financieras; carrera en banca inmobiliaria (Bankia 2016-2021 → Caixabank hasta el 31-12-2021; la declaración la resume como «apoderado» en entidades de crédito, 1990-2021), consultor en APROA desde 2022 y vicesecretario provincial de VOX. Actas: cabeza de VOX, electo y juramento, candidato a la alcaldía con 1 voto (frente a 11 de Raga y 7 de Gimeno), grupo unipersonal y portavoz, titular en las cinco comisiones, régimen de asistencias. Declaración verificada contra el render de la página de bienes: activo 607.435 € (370.000 inmuebles + 237.435 otros) — el mayor de toda la corporación — y pasivo 19.237 €. Se publica como hecho fechado que la consultoría APROA (CV, desde 2022) no figura en la declaración de actividades de 2023, sin afirmar incumplimiento. Barridos de adjudicatarios limpios (0 para el concejal, su consultoría y su banca; la única coincidencia «Caixabank» es una filial de leasing). legalSensitivity recalculado a medium tras retirar las fuentes ASR. BOP 2015/2019: 0.",
-  "corrections": [],
+  "corrections": [
+    {
+      "field": "narrative.Elección y nombramiento.bodyMarkdown",
+      "original": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo el acta que dio a la formación su primer concejal en el municipio.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto** (el suyo), frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+      "corrected": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo la única acta de concejal de la formación, que ya tenía representación en la corporación anterior.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto**, frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
+      "reason": "El acta del Pleno de 12-12-2022 ya recoge a Vox entre los grupos de la corporación 2019-2023, así que no fue su primer concejal. Se quita de quién era el voto a la Alcaldía, porque se votó en urna. Las asistencias se actualizaron el 16-03-2026.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-074",
+      "original": "",
+      "corrected": "Acta del Pleno ordinario de 12-12-2022 — asistentes por grupo · https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/5010032/filesGroup/20221212-15-P.pdf",
+      "reason": "Acta que recoge a Vox entre los grupos de la corporación anterior.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-075",
+      "original": "",
+      "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+      "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    }
+  ],
   "response": null
 }

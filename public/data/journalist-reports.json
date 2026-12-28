@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-10-30T06:57:24.934Z",
+  "generatedAt": "2026-12-28T18:23:56.268Z",
   "legalNotice": "Informes periodísticos elaborados por un agente automático y revisados por curación humana antes de su publicación. Cada afirmación incluye cita verbatim, enlace de archivo cuando procede y derecho de réplica abierto vía formulario público en github.com/datarhan/civicpulse.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new/choose",
   "methodologyUrl": "/metodologia",
@@ -6105,14 +6105,16 @@
           "kind": "narrative",
           "payload": {
             "heading": "Elección y nombramiento",
-            "bodyMarkdown": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo el acta que dio a la formación su primer concejal en el municipio.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto** (el suyo), frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+            "bodyMarkdown": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo la única acta de concejal de la formación, que ya tenía representación en la corporación anterior.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto**, frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
             "sourceIds": [
               "src-064",
               "src-065",
               "src-067",
               "src-066",
               "src-068",
-              "src-069"
+              "src-069",
+              "src-074",
+              "src-075"
             ]
           }
         },
@@ -6446,6 +6448,26 @@
           "localPath": "public/data/tenders.json",
           "trust": "high",
           "selfDeclared": false
+        },
+        {
+          "id": "src-074",
+          "kind": "official-doc",
+          "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/5010032/filesGroup/20221212-15-P.pdf",
+          "title": "Acta del Pleno ordinario de 12-12-2022 — asistentes por grupo",
+          "publishedAt": "2022-12-12",
+          "retrievedAt": "2026-12-28T18:23:55.853Z",
+          "excerpt": "ACTA SESIÓN ORDINARIA CELEBRADA POR EL AYUNTAMIENTO PLENO EL DÍA 12 DE DICIEMBRE DE 2022 […] 1 en contra de (1 VOX)",
+          "trust": "high"
+        },
+        {
+          "kind": "official-doc",
+          "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "publishedAt": "2026-03-16",
+          "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+          "trust": "high",
+          "id": "src-075",
+          "retrievedAt": "2026-12-28T18:23:56.268Z"
         }
       ],
       "warnings": [
@@ -6457,7 +6479,32 @@
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T19:00:52.206Z",
       "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no construyó identidad/formación/carrera pese al CV disponible y sí una narrativa de intervenciones plenarias con citas de floor no verificables (transcripción automática sin diarización) — esa narrativa y sus quote-cards se retiraron. Perfil reconstruido sobre el CV publicado + primarios: nacido en Madrid el 02-09-1964; licenciado en Ciencias Económicas y Empresariales (UV, 1989), máster en gestión y dirección bancaria (UAM, 2006) y varias titulaciones financieras; carrera en banca inmobiliaria (Bankia 2016-2021 → Caixabank hasta el 31-12-2021; la declaración la resume como «apoderado» en entidades de crédito, 1990-2021), consultor en APROA desde 2022 y vicesecretario provincial de VOX. Actas: cabeza de VOX, electo y juramento, candidato a la alcaldía con 1 voto (frente a 11 de Raga y 7 de Gimeno), grupo unipersonal y portavoz, titular en las cinco comisiones, régimen de asistencias. Declaración verificada contra el render de la página de bienes: activo 607.435 € (370.000 inmuebles + 237.435 otros) — el mayor de toda la corporación — y pasivo 19.237 €. Se publica como hecho fechado que la consultoría APROA (CV, desde 2022) no figura en la declaración de actividades de 2023, sin afirmar incumplimiento. Barridos de adjudicatarios limpios (0 para el concejal, su consultoría y su banca; la única coincidencia «Caixabank» es una filial de leasing). legalSensitivity recalculado a medium tras retirar las fuentes ASR. BOP 2015/2019: 0.",
-      "corrections": [],
+      "corrections": [
+        {
+          "field": "narrative.Elección y nombramiento.bodyMarkdown",
+          "original": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo el acta que dio a la formación su primer concejal en el municipio.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto** (el suyo), frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).",
+          "corrected": "La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo la única acta de concejal de la formación, que ya tenía representación en la corporación anterior.\n\nLa sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto**, frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).\n\nEn el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.",
+          "reason": "El acta del Pleno de 12-12-2022 ya recoge a Vox entre los grupos de la corporación 2019-2023, así que no fue su primer concejal. Se quita de quién era el voto a la Alcaldía, porque se votó en urna. Las asistencias se actualizaron el 16-03-2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-074",
+          "original": "",
+          "corrected": "Acta del Pleno ordinario de 12-12-2022 — asistentes por grupo · https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/5010032/filesGroup/20221212-15-P.pdf",
+          "reason": "Acta que recoge a Vox entre los grupos de la corporación anterior.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-075",
+          "original": "",
+          "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        }
+      ],
       "response": null
     },
     {
@@ -6840,10 +6887,11 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y cargo municipal",
-            "bodyMarkdown": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 5** y registrado como **«(Independiente)»** — como cinco de los siete miembros del grupo. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+            "bodyMarkdown": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 6** y registrado como **«(Independiente)»** — como cinco de los siete concejales que obtuvo la lista en 2023. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
             "sourceIds": [
               "src-062",
-              "src-068"
+              "src-068",
+              "src-070"
             ]
           }
         },
@@ -6851,7 +6899,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Elección, cargo y patrimonio",
-            "bodyMarkdown": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 queda adscrito al Grupo Municipal Popular y es **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social) — de los concejales del grupo, uno de los de mayor presencia en comisiones. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y el **mayor patrimonio declarado de toda la corporación**: 329.314,73 € de activo (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a apenas 3.626,00 € de pasivo. Es, en los números que él mismo declara, el concejal con la posición patrimonial más holgada del pleno.",
+            "bodyMarkdown": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 quedó adscrito al Grupo Municipal Popular y fue **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social). El acta del Pleno de 07-07-2025 lo recoge como titular en dos: la de Innovación y la de Educación. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y un patrimonio de **329.314,73 € de activo** (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a 3.626,00 € de pasivo.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -6859,7 +6907,9 @@
               "src-063",
               "src-064",
               "src-065",
-              "src-066"
+              "src-066",
+              "src-071",
+              "src-072"
             ]
           }
         },
@@ -6973,7 +7023,7 @@
             "events": [
               {
                 "date": "2023-06-17",
-                "label": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 5 del PP, «Independiente»); primera candidatura documentada",
+                "label": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 6 de la lista del PP, «Independiente»); primera candidatura documentada",
                 "sourceIds": [
                   "src-060",
                   "src-061"
@@ -6990,7 +7040,7 @@
               },
               {
                 "date": "2023-09-05",
-                "label": "Declaración de bienes: activo 329.314,73 € (el mayor de la corporación) · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
+                "label": "Declaración de bienes: activo 329.314,73 € · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
                 "sourceIds": [
                   "src-065",
                   "src-066",
@@ -7134,6 +7184,36 @@
           "localPath": "public/data/tenders.json",
           "trust": "high",
           "selfDeclared": false
+        },
+        {
+          "id": "src-070",
+          "kind": "official-doc",
+          "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+          "title": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas",
+          "publishedAt": "2023-05-02",
+          "retrievedAt": "2026-12-28T18:23:50.750Z",
+          "excerpt": "PARTIDO POPULAR (PP) […] 6. Don JUAN BOIX MARTINEZ (Independiente)",
+          "trust": "high"
+        },
+        {
+          "id": "src-071",
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+          "title": "Acta del Pleno de 07-07-2025 — composición de las comisiones informativas",
+          "publishedAt": "2025-07-07",
+          "retrievedAt": "2026-12-28T18:23:51.528Z",
+          "excerpt": "4. Don Juan Boix Martínez […] Comisión Informativa de Innovación, Proyectos Europeos, Integridad, Agenda 2030 […] Titular: D. Juan Boix Martínez […] Comisión Informativa de Educación, Cultura, Deportes y Fiestas […] Titular: D. Juan Boix Martínez",
+          "trust": "high"
+        },
+        {
+          "id": "src-072",
+          "kind": "official-doc",
+          "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+          "publishedAt": "2026-03-16",
+          "retrievedAt": "2026-12-28T18:23:52.033Z",
+          "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+          "trust": "high"
         }
       ],
       "warnings": [
@@ -7144,7 +7224,64 @@
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T18:35:11.894Z",
       "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros) — el MAYOR patrimonio total de toda la corporación — con pasivo casi nulo (3.626 €); actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
-      "corrections": [],
+      "corrections": [
+        {
+          "field": "narrative.Identidad y cargo municipal.bodyMarkdown",
+          "original": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 5** y registrado como **«(Independiente)»** — como cinco de los siete miembros del grupo. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+          "corrected": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 6** y registrado como **«(Independiente)»** — como cinco de los siete concejales que obtuvo la lista en 2023. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+          "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) lo sitúa en el puesto 6. El 5 era su orden en el grupo municipal en julio de 2023. El recuento de independientes se fecha, porque el grupo cambió en 2025.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-070",
+          "original": "",
+          "corrected": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas · https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+          "reason": "Lista de candidaturas proclamadas de 2023, que da el puesto en la lista.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "narrative.Elección, cargo y patrimonio.bodyMarkdown",
+          "original": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 queda adscrito al Grupo Municipal Popular y es **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social) — de los concejales del grupo, uno de los de mayor presencia en comisiones. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y el **mayor patrimonio declarado de toda la corporación**: 329.314,73 € de activo (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a apenas 3.626,00 € de pasivo. Es, en los números que él mismo declara, el concejal con la posición patrimonial más holgada del pleno.",
+          "corrected": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 quedó adscrito al Grupo Municipal Popular y fue **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social). El acta del Pleno de 07-07-2025 lo recoge como titular en dos: la de Innovación y la de Educación. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y un patrimonio de **329.314,73 € de activo** (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a 3.626,00 € de pasivo.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor. Además, el acta de 07-07-2025 lo recoge como titular en dos comisiones, y las asistencias se actualizaron el 16-03-2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-071",
+          "original": "",
+          "corrected": "Acta del Pleno de 07-07-2025 — composición de las comisiones informativas · https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+          "reason": "Acta que recoge la composición de las comisiones desde julio de 2025.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "sources.src-072",
+          "original": "",
+          "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+          "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "timeline[0].label",
+          "original": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 5 del PP, «Independiente»); primera candidatura documentada",
+          "corrected": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 6 de la lista del PP, «Independiente»); primera candidatura documentada",
+          "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) lo sitúa en el puesto 6, no en el 5.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "timeline[2].label",
+          "original": "Declaración de bienes: activo 329.314,73 € (el mayor de la corporación) · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
+          "corrected": "Declaración de bienes: activo 329.314,73 € · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        }
+      ],
       "response": null
     },
     {
@@ -8681,7 +8818,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Trayectoria y actividad declarada",
-            "bodyMarkdown": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. El perfil es el de una carrera profesional en su inicio, coherente con el patrimonio declarado más bajo de la corporación (14.736,27 € de activo, sin deudas).\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
+            "bodyMarkdown": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. Su declaración de bienes consigna 14.736,27 € de activo y ninguna deuda.\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
             "sourceIds": [
               "src-066",
               "src-065",
@@ -8796,7 +8933,7 @@
               },
               {
                 "date": "2023-09-05",
-                "label": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023)",
+                "label": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023)",
                 "sourceIds": [
                   "src-065",
                   "src-067"
@@ -8973,6 +9110,22 @@
           "reason": "Tiempo verbal: el régimen de asistencias dejó de aplicarle al renunciar al acta en 2025 (el Pleno tomó razón el 02-06-2025).",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-09-06"
+        },
+        {
+          "field": "narrative.Trayectoria y actividad declarada.bodyMarkdown",
+          "original": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. El perfil es el de una carrera profesional en su inicio, coherente con el patrimonio declarado más bajo de la corporación (14.736,27 € de activo, sin deudas).\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
+          "corrected": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. Su declaración de bienes consigna 14.736,27 € de activo y ninguna deuda.\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor. Se quita también la conclusión que se sacaba de ello.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "timeline[3].label",
+          "original": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023)",
+          "corrected": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023)",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
         }
       ],
       "response": null
@@ -9319,7 +9472,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Patrimonio y actividades declaradas",
-            "bodyMarkdown": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €** — el mayor endeudamiento declarado de la corporación 2023, compatible con la compra de vivienda habitual con hipoteca, aunque el documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea — su situación no plantea la tensión exclusividad/actividad que concurre en otros miembros del equipo de gobierno.",
+            "bodyMarkdown": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €**. El documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea.",
             "sourceIds": [
               "src-068",
               "src-069",
@@ -9485,7 +9638,7 @@
               },
               {
                 "field": "Naturaleza del pasivo declarado (78.000 €)",
-                "reason": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Es el mayor pasivo declarado de la corporación 2023; sin el detalle, la cifra se publica sin interpretación."
+                "reason": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Sin ese detalle, la cifra se publica sin interpretación."
               },
               {
                 "field": "Errata «2029» en el documento oficial",
@@ -9740,6 +9893,22 @@
           "reason": "Riba Actua (expediente 16/2022, adjudicación publicada el 01-07-2022) es anterior a la delegación del área, que le atribuye el punto 11 de la Resolución 2513/2023, de 17 de junio. Las dos ediciones bajo su mandato son los dos lotes del expediente 69/2025, acordados el 23-07-2025: Fundación Juan Ignacio Muñoz Bastide y AUCA Projectes Educatius.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-10-28"
+        },
+        {
+          "field": "narrative.Patrimonio y actividades declaradas.bodyMarkdown",
+          "original": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €** — el mayor endeudamiento declarado de la corporación 2023, compatible con la compra de vivienda habitual con hipoteca, aunque el documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea — su situación no plantea la tensión exclusividad/actividad que concurre en otros miembros del equipo de gobierno.",
+          "corrected": "Su declaración de bienes al tomar posesión (septiembre de 2023, expte. 3971/2023/GEN conforme al Decreto 191/2010 del Consell, publicada en el BOP n.º 180 de 15-09-2023) consigna un **activo de 108.594,20 €** (95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes) y un **pasivo de 78.000,00 €**. El documento no detalla la naturaleza de la deuda.\n\nEn actividades declara dos etapas ya cesadas: personal eventual del Ayuntamiento (hasta 2023) y directivo de Juntsumem, S.L. (2017-2019). La casilla de inicio de la etapa de eventual imprime **«2029»** — una errata evidente del documento oficial (el cese es 2023 y la etapa anterior termina en 2019; su CV data el ingreso en 2019). Con **dedicación exclusiva** desde julio de 2023, no consta actividad privada simultánea.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor. Se quita también la conjetura sobre una hipoteca, que el documento no menciona, y una alusión a otros miembros del gobierno sin fuente en este informe.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "gaps.Naturaleza del pasivo declarado (78.000 €).reason",
+          "original": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Es el mayor pasivo declarado de la corporación 2023; sin el detalle, la cifra se publica sin interpretación.",
+          "corrected": "La declaración consigna el importe pero no la naturaleza de la deuda (hipoteca, préstamo personal…). Sin ese detalle, la cifra se publica sin interpretación.",
+          "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-28"
         }
       ],
       "response": null

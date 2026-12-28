@@ -99,7 +99,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Trayectoria y actividad declarada",
-        "bodyMarkdown": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. El perfil es el de una carrera profesional en su inicio, coherente con el patrimonio declarado más bajo de la corporación (14.736,27 € de activo, sin deudas).\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
+        "bodyMarkdown": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. Su declaración de bienes consigna 14.736,27 € de activo y ninguna deuda.\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
         "sourceIds": [
           "src-066",
           "src-065",
@@ -214,7 +214,7 @@
           },
           {
             "date": "2023-09-05",
-            "label": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023)",
+            "label": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023)",
             "sourceIds": [
               "src-065",
               "src-067"
@@ -391,6 +391,22 @@
       "reason": "Tiempo verbal: el régimen de asistencias dejó de aplicarle al renunciar al acta en 2025 (el Pleno tomó razón el 02-06-2025).",
       "editor": "Sergei Lutchenko",
       "correctedAt": "2026-09-06"
+    },
+    {
+      "field": "narrative.Trayectoria y actividad declarada.bodyMarkdown",
+      "original": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. El perfil es el de una carrera profesional en su inicio, coherente con el patrimonio declarado más bajo de la corporación (14.736,27 € de activo, sin deudas).\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
+      "corrected": "Su única actividad profesional documentada es la que consigna su declaración estatutaria: **becaria en el despacho E.A.U. Llorens, Fornés y Navarro**, con fecha de incorporación el **8 de junio de 2023 — nueve días antes de tomar posesión** como concejal. Su declaración de bienes consigna 14.736,27 € de activo y ninguna deuda.\n\nAl no publicar el portal municipal CV suyo, no consta formación académica ni trayectoria anterior verificable. Este medio no completa ese vacío con fuentes no documentales.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor. Se quita también la conclusión que se sacaba de ello.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "timeline[3].label",
+      "original": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € — el más bajo de la corporación (BOP n.º 180, 15-09-2023)",
+      "corrected": "Declaración de bienes: activo 14.736,27 € · pasivo 0,00 € (BOP n.º 180, 15-09-2023)",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: al menos tres miembros de la corporación declararon un activo menor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
     }
   ],
   "response": null

@@ -21,10 +21,11 @@
       "kind": "narrative",
       "payload": {
         "heading": "Identidad y cargo municipal",
-        "bodyMarkdown": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 5** y registrado como **«(Independiente)»** — como cinco de los siete miembros del grupo. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+        "bodyMarkdown": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 6** y registrado como **«(Independiente)»** — como cinco de los siete concejales que obtuvo la lista en 2023. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
         "sourceIds": [
           "src-062",
-          "src-068"
+          "src-068",
+          "src-070"
         ]
       }
     },
@@ -32,7 +33,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Elección, cargo y patrimonio",
-        "bodyMarkdown": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 queda adscrito al Grupo Municipal Popular y es **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social) — de los concejales del grupo, uno de los de mayor presencia en comisiones. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y el **mayor patrimonio declarado de toda la corporación**: 329.314,73 € de activo (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a apenas 3.626,00 € de pasivo. Es, en los números que él mismo declara, el concejal con la posición patrimonial más holgada del pleno.",
+        "bodyMarkdown": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 quedó adscrito al Grupo Municipal Popular y fue **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social). El acta del Pleno de 07-07-2025 lo recoge como titular en dos: la de Innovación y la de Educación. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y un patrimonio de **329.314,73 € de activo** (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a 3.626,00 € de pasivo.",
         "sourceIds": [
           "src-060",
           "src-061",
@@ -40,7 +41,9 @@
           "src-063",
           "src-064",
           "src-065",
-          "src-066"
+          "src-066",
+          "src-071",
+          "src-072"
         ]
       }
     },
@@ -154,7 +157,7 @@
         "events": [
           {
             "date": "2023-06-17",
-            "label": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 5 del PP, «Independiente»); primera candidatura documentada",
+            "label": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 6 de la lista del PP, «Independiente»); primera candidatura documentada",
             "sourceIds": [
               "src-060",
               "src-061"
@@ -171,7 +174,7 @@
           },
           {
             "date": "2023-09-05",
-            "label": "Declaración de bienes: activo 329.314,73 € (el mayor de la corporación) · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
+            "label": "Declaración de bienes: activo 329.314,73 € · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
             "sourceIds": [
               "src-065",
               "src-066",
@@ -214,9 +217,9 @@
       "retrievedAt": "2026-07-31T18:34:52.031Z",
       "excerpt": "Alfredo Pla Gimenez\nDavid Barbancho Martínez\nAlberto Jose Gimeno Calvo\nSoraya Trejo Delgado\nMaria Jose Pradas Ramo\nSalvador Evaristo Ferrer Cortina\nLaura Guzman Bruno\nJuan Boix Martínez",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-061",
@@ -226,9 +229,9 @@
       "retrievedAt": "2026-07-31T18:34:52.032Z",
       "excerpt": "- Jose Manuel Gallardo Martínez\n- Jose Luis Fernández Santamaria\n- Paula Navarro Sanfeliu\n- Juan Boix Martínez\n- Laura Guzman Bruno\n- Salvador Evaristo Ferrer Cortina\n- Maria Jose Pradas Ramo\n2\n- Soraya Trejo Delgado",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-062",
@@ -238,9 +241,9 @@
       "retrievedAt": "2026-07-31T18:34:52.032Z",
       "excerpt": "Túria, son:\n1. Don Alberto José Gimeno Calvo (Independiente)\n2. Doña Soraya Trejo Delgado (Independiente)\n3. Doña Maria José Pradas Ramo (Independiente)\n4. Don Salvador Evaristo Ferrer Cortina (Independiente)\n5. Don Juan Boix Martínez (Independiente)\n6. Doña Laura Guzmán Bruno\n7. Paula Navarro Sanfeliu\nSiendo su Portavoz: Don Alberto José Gimeno Calvo\nPortavoz suplente: Doña Soraya Trejo Delgado\nPor el Grupo político municipal con la denominación de Grupo Municipal Vox Riba roja de Túria, es:",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-063",
@@ -250,9 +253,9 @@
       "retrievedAt": "2026-07-31T18:34:52.032Z",
       "excerpt": "Grupo Municipal Partido Popular Riba-roja de Túria\nTitular: D. Alberto José Gimeno Calvo\nTitular: Dª Mª José Pradas Ramo\nTitular: D. Juan Boix Martínez\nTitular: Dª Paula Navarro Sanfeliu",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-064",
@@ -262,9 +265,9 @@
       "retrievedAt": "2026-07-31T18:34:52.032Z",
       "excerpt": "TERCERO. Fijar el siguiente régimen de indemnizaciones y asistencias:\n- Por asistencia a sesiones del Pleno: 221,82 euros por sesión (solo podrán percibir este\nimporte los miembros de la Corporación que desempeñen sus cargos sin dedicación exclusiva ni\nparcial).\n- Por asistencia a sesiones de la Junta de Gobierno Local: 162,31 €/sesión (solo podrán\npercibir este importe los miembros de la Corporación que formen parte de la misma que\ndesempeñen sus cargos sin dedicación exclusiva ni parcial).",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-065",
@@ -315,6 +318,36 @@
       "localPath": "public/data/tenders.json",
       "trust": "high",
       "selfDeclared": false
+    },
+    {
+      "id": "src-070",
+      "kind": "official-doc",
+      "url": "https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+      "title": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas",
+      "publishedAt": "2023-05-02",
+      "retrievedAt": "2026-12-28T18:23:50.750Z",
+      "excerpt": "PARTIDO POPULAR (PP) […] 6. Don JUAN BOIX MARTINEZ (Independiente)",
+      "trust": "high"
+    },
+    {
+      "id": "src-071",
+      "kind": "official-doc",
+      "url": "https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+      "title": "Acta del Pleno de 07-07-2025 — composición de las comisiones informativas",
+      "publishedAt": "2025-07-07",
+      "retrievedAt": "2026-12-28T18:23:51.528Z",
+      "excerpt": "4. Don Juan Boix Martínez […] Comisión Informativa de Innovación, Proyectos Europeos, Integridad, Agenda 2030 […] Titular: D. Juan Boix Martínez […] Comisión Informativa de Educación, Cultura, Deportes y Fiestas […] Titular: D. Juan Boix Martínez",
+      "trust": "high"
+    },
+    {
+      "id": "src-072",
+      "kind": "official-doc",
+      "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+      "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+      "publishedAt": "2026-03-16",
+      "retrievedAt": "2026-12-28T18:23:52.033Z",
+      "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+      "trust": "high"
     }
   ],
   "warnings": [
@@ -325,6 +358,63 @@
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T18:35:11.894Z",
   "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros) — el MAYOR patrimonio total de toda la corporación — con pasivo casi nulo (3.626 €); actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
-  "corrections": [],
+  "corrections": [
+    {
+      "field": "narrative.Identidad y cargo municipal.bodyMarkdown",
+      "original": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 5** y registrado como **«(Independiente)»** — como cinco de los siete miembros del grupo. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+      "corrected": "Juan Boix Martínez es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura en el **puesto n.º 6** y registrado como **«(Independiente)»** — como cinco de los siete concejales que obtuvo la lista en 2023. El portal de transparencia municipal no publica CV suyo (sí lo hace de 17 miembros de la corporación), por lo que este perfil se limita a lo que consta en actas, boletines y su declaración estatutaria.",
+      "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) lo sitúa en el puesto 6. El 5 era su orden en el grupo municipal en julio de 2023. El recuento de independientes se fecha, porque el grupo cambió en 2025.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-070",
+      "original": "",
+      "corrected": "BOP de València n.º 83, suplemento 1, 02-05-2023 (anuncio 2023/05884) — candidaturas proclamadas · https://bop.dival.es/bop/downloads?anuncioNumReg=2023/05884",
+      "reason": "Lista de candidaturas proclamadas de 2023, que da el puesto en la lista.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "narrative.Elección, cargo y patrimonio.bodyMarkdown",
+      "original": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 queda adscrito al Grupo Municipal Popular y es **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social) — de los concejales del grupo, uno de los de mayor presencia en comisiones. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión).\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y el **mayor patrimonio declarado de toda la corporación**: 329.314,73 € de activo (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a apenas 3.626,00 € de pasivo. Es, en los números que él mismo declara, el concejal con la posición patrimonial más holgada del pleno.",
+      "corrected": "La de 2023 es su **primera candidatura documentada**: no aparece en las candidaturas de la circunscripción de Riba-roja publicadas en el BOP ni en 2015 ni en 2019. La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación.\n\nEn el pleno de organización de 07-07-2023 quedó adscrito al Grupo Municipal Popular y fue **titular por su grupo en tres comisiones informativas** (Innovación, Proyectos Europeos e Integridad; Educación, Cultura, Deportes y Fiestas; e Inclusión Social). El acta del Pleno de 07-07-2025 lo recoge como titular en dos: la de Innovación y la de Educación. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €.\n\nSu declaración estatutaria consigna una única condición — **prejubilado** — y un patrimonio de **329.314,73 € de activo** (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a 3.626,00 € de pasivo.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor. Además, el acta de 07-07-2025 lo recoge como titular en dos comisiones, y las asistencias se actualizaron el 16-03-2026.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-071",
+      "original": "",
+      "corrected": "Acta del Pleno de 07-07-2025 — composición de las comisiones informativas · https://regmeet.com/files/uploads/aytoribarroja/07-07-2025.Pleno2025-07-25_19-06-16/documentos/2026-07-30_15-32-54_0.pdf",
+      "reason": "Acta que recoge la composición de las comisiones desde julio de 2025.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-072",
+      "original": "",
+      "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+      "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "timeline[0].label",
+      "original": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 5 del PP, «Independiente»); primera candidatura documentada",
+      "corrected": "Proclamado concejal electo y juramento en la sesión constitutiva (n.º 6 de la lista del PP, «Independiente»); primera candidatura documentada",
+      "reason": "La lista proclamada (BOP n.º 83, suplemento 1, de 02-05-2023) lo sitúa en el puesto 6, no en el 5.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "timeline[2].label",
+      "original": "Declaración de bienes: activo 329.314,73 € (el mayor de la corporación) · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
+      "corrected": "Declaración de bienes: activo 329.314,73 € · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    }
+  ],
   "response": null
 }

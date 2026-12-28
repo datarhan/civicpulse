@@ -33,11 +33,11 @@
 José Luis Fernández Santamaría (Madrid, 2 de septiembre de 1964) es **concejal y portavoz del Grupo Municipal Vox** en el Ayuntamiento de Riba-roja de Túria — el único concejal de esa formación, que constituye por sí solo el grupo. Licenciado en Ciencias Económicas y Empresariales por la Universidad de Valencia (1989), con un máster en gestión y dirección bancaria y una larga lista de titulaciones financieras, es el perfil más marcadamente ligado al sector financiero de la corporación. [^1][^2][^9]
 
 ## Elección y nombramiento
-La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo el acta que dio a la formación su primer concejal en el municipio.
+La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo la única acta de concejal de la formación, que ya tenía representación en la corporación anterior.
 
-La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto** (el suyo), frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).
+La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **1 voto**, frente a los 11 de Robert Raga (PSPV-PSOE), proclamado alcalde, y los 7 de Alberto Gimeno (PP).
 
-En el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión). [^10][^11][^12][^9][^13][^8]
+En el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Vox**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €. [^10][^11][^12][^9][^13][^8][^14][^15]
 
 ## Una carrera en la banca inmobiliaria
 El grueso de la trayectoria profesional que declara Fernández transcurre en la **banca**: gerente de segmento empresarial y, después, de la dirección de financiación inmobiliaria de **Bankia** para la Comunidad Valenciana (2016-2021) y, tras la absorción de Bankia, gerente de negocio inmobiliario de la Comunidad Valenciana en **Caixabank** hasta el 31 de diciembre de 2021. Su declaración estatutaria resume esa etapa como «apoderado» en entidades de crédito entre 1990 y 2021.
@@ -47,7 +47,7 @@ Desde enero de 2022, su CV lo sitúa como **consultor financiero externo en el d
 ## Conexiones documentadas y comprobaciones de este medio
 Comprobaciones deterministas sobre los datos abiertos municipales: el barrido nominal de la totalidad de adjudicatarios registrados (contratos y licitaciones del mirror Gobierto/PLACSP) devuelve **0 coincidencias** para «Fernández Santamaría», **0** para «APROA» (su consultoría desde 2022) y **0** para «Bankia»; la única coincidencia con «Caixabank» es una filial de leasing sin relación personal con el concejal. Ni él ni sus entidades constan como adjudicatarios del Ayuntamiento.
 
-Límites declarados: su relación con la banca y con APROA es de empleo o prestación de servicios entre entidades privadas, que no deja rastro en la contratación pública municipal; y las relaciones personales no dejan rastro en fuentes públicas — este medio no publica asociaciones sin documento. [^14][^4]
+Límites declarados: su relación con la banca y con APROA es de empleo o prestación de servicios entre entidades privadas, que no deja rastro en la contratación pública municipal; y las relaciones personales no dejan rastro en fuentes públicas — este medio no publica asociaciones sin documento. [^16][^4]
 
 ## Relaciones
 - concejal único y portavoz de Vox; cabeza de lista, candidato a la Alcaldía (1 voto) → **Grupo Municipal Vox (unipersonal)** _(partido)_ [^9][^12]
@@ -72,6 +72,20 @@ Límites declarados: su relación con la banca y con APROA es de empleo o presta
 - **Ingresos por asistencias:** Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.
 - **Composición del patrimonio:** Declara el mayor activo de la corporación (607.435 €), del que 237.435 € son «otros bienes» sin desglose de naturaleza en el documento.
 - **Familia y relaciones personales:** Sin fuente pública lícita; este medio no las investiga ni publica.
+
+## Bitácora de correcciones
+- **2026-12-28** · Sergei Lutchenko · `narrative.Elección y nombramiento.bodyMarkdown`
+  - antes: «La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo el acta que dio a la…»
+  - después: «La de 2023 es su **primera candidatura documentada** en Riba-roja: no aparece en las candidaturas de la circunscripción publicadas en el BOP ni en 2015 ni en 2019. Concurrió como **cabeza de la lista de Vox** y obtuvo la única acta de conc…»
+  - motivo: El acta del Pleno de 12-12-2022 ya recoge a Vox entre los grupos de la corporación 2019-2023, así que no fue su primer concejal. Se quita de quién era el voto a la Alcaldía, porque se votó en urna. Las asistencias se actualizaron el 16-03-2026.
+- **2026-12-28** · Sergei Lutchenko · `sources.src-074`
+  - antes: «»
+  - después: «Acta del Pleno ordinario de 12-12-2022 — asistentes por grupo · https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/5010032/filesGroup/20221212-15-P.pdf»
+  - motivo: Acta que recoge a Vox entre los grupos de la corporación anterior.
+- **2026-12-28** · Sergei Lutchenko · `sources.src-075`
+  - antes: «»
+  - después: «Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf»
+  - motivo: Acta que actualiza el importe de las asistencias en marzo de 2026.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no construyó identidad/formación/carrera pese al CV disponible y sí una narrativa de intervenciones plenarias con citas de floor no verificables (transcripción automática sin diarización) — esa narrativa y sus quote-cards se retiraron. Perfil reconstruido sobre el CV publicado + primarios: nacido en Madrid el 02-09-1964; licenciado en Ciencias Económicas y Empresariales (UV, 1989), máster en gestión y dirección bancaria (UAM, 2006) y varias titulaciones financieras; carrera en banca inmobiliaria (Bankia 2016-2021 → Caixabank hasta el 31-12-2021; la declaración la resume como «apoderado» en entidades de crédito, 1990-2021), consultor en APROA desde 2022 y vicesecretario provincial de VOX. Actas: cabeza de VOX, electo y juramento, candidato a la alcaldía con 1 voto (frente a 11 de Raga y 7 de Gimeno), grupo unipersonal y portavoz, titular en las cinco comisiones, régimen de asistencias. Declaración verificada contra el render de la página de bienes: activo 607.435 € (370.000 inmuebles + 237.435 otros) — el mayor de toda la corporación — y pasivo 19.237 €. Se publica como hecho fechado que la consultoría APROA (CV, desde 2022) no figura en la declaración de actividades de 2023, sin afirmar incumplimiento. Barridos de adjudicatarios limpios (0 para el concejal, su consultoría y su banca; la única coincidencia «Caixabank» es una filial de leasing). legalSensitivity recalculado a medium tras retirar las fuentes ASR. BOP 2015/2019: 0.
@@ -108,8 +122,12 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no const
     «Votos a favor de D. Alberto Jose Gimeno Calvo Votos a favor de __7 Votos a favor de D. Jose Luis Fernández Santamaria. Votos a favor de __1 Votos a favor de D. Jose Manuel Gallardo Martínez Votos a favor de __0»
 [^13]: Acta organización 07-07-2023 — Comisión Informativa: Vox, titular Fernández (único miembro, en las cinco comisiones) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/2172018/filesGroup/20230707-10-P.pdf>
     «Grupo Municipal Vox Riba roja de Túria Titular: D. José Luis Fernández Santamaría.»
-[^14]: Barrido determinista de adjudicatarios en tenders.json (comprobación de este medio) · recuperado 2026-07-31 · <https://www.civicpulse.es/data/tenders.json> · local: `public/data/tenders.json`
+[^14]: Acta del Pleno ordinario de 12-12-2022 — asistentes por grupo · publicado 2022-12-12 · recuperado 2026-12-28 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/5010032/filesGroup/20221212-15-P.pdf>
+    «ACTA SESIÓN ORDINARIA CELEBRADA POR EL AYUNTAMIENTO PLENO EL DÍA 12 DE DICIEMBRE DE 2022 […] 1 en contra de (1 VOX)»
+[^15]: Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · publicado 2026-03-16 · recuperado 2026-12-28 · <https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf>
+    «Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €»
+[^16]: Barrido determinista de adjudicatarios en tenders.json (comprobación de este medio) · recuperado 2026-07-31 · <https://www.civicpulse.es/data/tenders.json> · local: `public/data/tenders.json`
     «Barrido nominal sobre todos los adjudicatarios registrados (contratos + licitaciones Gobierto/PLACSP): 0 coincidencias para «Fernández Santamaría», 0 para «APROA» (su consultoría desde 2022) y 0 para «Bankia». La única coincidencia «Caixabank» es una filial de leasing (Caixabank…»
 
 ---
-> _Asignación: `a-jlfernandez-bio` · Informe: `r-jlfernandez-bio-2026-07-31` · 14 fuentes consultadas en total. Para correcciones o derecho de réplica, abrir una issue en github.com/datarhan/civicpulse._
+> _Asignación: `a-jlfernandez-bio` · Informe: `r-jlfernandez-bio-2026-07-31` · 16 fuentes consultadas en total. Para correcciones o derecho de réplica, abrir una issue en github.com/datarhan/civicpulse._
