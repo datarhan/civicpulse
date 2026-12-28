@@ -194,6 +194,21 @@ export default function AvisoLegal() {
           Valenciana de residuos, de incendios forestales y de resultados electorales (CC BY 4.0);
           OpenStreetMap (ODbL) y Wikidata (CC0).
         </p>
+        <p>
+          La{' '}
+          <a href="/laboratorio/ciudad" style={{ color: 'var(--civic)' }}>
+            ciudad gemela
+          </a>{' '}
+          guarda cada fuente en su fichero, con su licencia, y dice al pie qué día se consultó. Los
+          edificios son una elaboración propia a partir de datos de la D.G. del Catastro, sin
+          referencias ni direcciones y sin valor catastral. Las calles, los usos del suelo y la
+          posición de los lugares municipales son de los colaboradores de OpenStreetMap (ODbL). El
+          relieve es una obra derivada del modelo digital del terreno MDT05 del Instituto Geográfico
+          Nacional (CC BY 4.0 scne.es). La zona inundada en octubre de 2024 es de la Generalitat,
+          publicada por el Institut Cartogràfic Valencià (CC BY 4.0). Los monumentos son modelos
+          propios: su planta sale del Catastro y es obra derivada de PNOA 2024 CC-BY 4.0 scne.es, y
+          sus alturas se estimaron mirando fotografías de Wikimedia Commons, que no se reproducen.
+        </p>
       </Card>
 
       <Card id="rectificacion" style={{ marginTop: 14 }}>

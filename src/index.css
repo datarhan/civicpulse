@@ -38,6 +38,14 @@ html.dark .d-shell {
      #4fb3bd en oscuro, así que un rgba(14, 91, 98, .3) congelado en el JSX
      pintaría petróleo oscuro sobre papel oscuro. */
   --civic-band: rgba(14, 91, 98, 0.3);
+  /* La ciudad gemela: cristal oscuro sobre la escena, igual en los dos temas. */
+  --ciudad-fondo: #0d1626;
+  --ciudad-cristal: #161b24f2;
+  --ciudad-tinta: #f3f1ea;
+  --ciudad-apagada: #b9bfc5;
+  --ciudad-filo: #ffffff24;
+  --ciudad-oro: #f0b64a;
+  --ciudad-oro-tinta: #221700;
   --ok: #16a34a;
   --ok-soft: #ecfdf3;
   --ok-ink: #15803d;
@@ -919,12 +927,19 @@ body.cp-kiosk .cp-live-container {
   }
 }
 
-/* /datos — el catálogo como tabla (auditoría de las dos lecturas, §22). Ocho
-   columnas no caben en una caja estrecha —un móvil, o el escritorio con la
-   barra lateral a media anchura—: ahí cada fichero es un bloque y cada celda
-   lleva su rótulo delante (`data-rotulo`). Se mide la caja y no la ventana,
-   porque es la caja la que se queda corta. La cabecera se esconde a la vista
-   pero no a un lector de pantalla. */
+/* /datos — el catálogo como tabla (auditoría de las dos lecturas, §22). Diez
+   columnas no caben en una caja estrecha —un móvil, o un portátil con la barra
+   lateral—: ahí cada fichero es un bloque y cada celda lleva su rótulo delante
+   (`data-rotulo`). Se mide la caja y no la ventana, porque es la caja la que se
+   queda corta. La cabecera se esconde a la vista pero no a un lector de pantalla.
+
+   El corte sale de dos medidas del 27-12-2026. El ancho mínimo de la tabla, que
+   ponen palabras que no se parten (dominios, nombres de fichero): de 1151 px en
+   castellano a 1225 en valenciano con la densidad amplia. Y lo más que llega a
+   medir la caja: 1352, porque la página se queda en 1400; con un corte mayor la
+   tabla no saldría nunca. Estuvo en 960, de cuando eran ocho columnas, y con diez
+   la página entera se desplazaba de lado entre 1240 y 1620 px de ventana. Quien
+   añada una columna mueve el corte; lo recorre tests/e2e/datos.spec.ts. */
 .cp-catalogo-caja {
   container: catalogo / inline-size;
 }
@@ -946,6 +961,12 @@ body.cp-kiosk .cp-live-container {
 }
 .cp-catalogo .cp-catalogo-corta {
   white-space: nowrap;
+}
+/* «2008–2026, sin 2016, 2017»: la lista de años que faltan crece y puede bajar de
+   línea; el tramo, no, y para eso el mínimo es lo que él ocupa. */
+.cp-catalogo td[data-periodo] {
+  white-space: normal;
+  min-width: calc(10ch + 20px);
 }
 .cp-catalogo thead th {
   font-size: var(--fs-micro);
@@ -985,7 +1006,7 @@ body.cp-kiosk .cp-live-container {
   padding-left: 18px;
   line-height: 1.5;
 }
-@container catalogo (max-width: 959px) {
+@container catalogo (max-width: 1299px) {
   .cp-catalogo thead {
     position: absolute;
     width: 1px;
@@ -1022,6 +1043,24 @@ body.cp-kiosk .cp-live-container {
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--ink50);
+  }
+}
+/* Con sitio de sobra, los ocho datos cortos del bloque van en columnas, y el
+   nombre y «qué es una fila» encima, a todo el ancho. Sólo las filas de `tbody`:
+   la cabecera escondida mide 1 px y no es una rejilla. */
+@container catalogo (min-width: 600px) and (max-width: 1299px) {
+  .cp-catalogo tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cp-catalogo tbody th,
+  .cp-catalogo td:nth-of-type(1) {
+    grid-column: 1 / -1;
+  }
+}
+@container catalogo (min-width: 960px) and (max-width: 1299px) {
+  .cp-catalogo tbody tr {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

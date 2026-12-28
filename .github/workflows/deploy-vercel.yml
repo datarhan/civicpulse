@@ -156,3 +156,7 @@ jobs:
           VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
           VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
         run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+
+      # Sólo mira algo en veda electoral. En rojo no deshace el despliegue: avisa.
+      - name: Check the AI city is not served during an electoral freeze
+        run: node --experimental-strip-types scripts/check-ciudad-ia-servida.ts

@@ -179,6 +179,50 @@ overwrites it. Change the bot's SQLite instead.
 - **Source** — MinHac **CONPREL** XLS, sheet "Comunitat Valenciana". Parser tries 2025→2024→2023
 - **Surfaces** — `/presupuesto` (KPIs + 3 chapter charts); Direction D KPI strip
 
+### Settled accounts by programme (yearly, from 2014)
+
+- **Pipeline** — `scripts/lib/conprel-fetch.ts` → `ejecucion-programas.ts` →
+  `scrape:ejecucion-programas` → `ejecucion-programas.json`. The groups are
+  mapped to services in `servicios-municipales.ts`. Manual, each November; not
+  nightly, because each database is about 50 MB zipped and over 400 MB open.
+- **Comparison with similar councils** — `npm run compute:reparto-pares` reads the same
+  cached databases and writes the median share of each service among the Valencian councils
+  of 15,000–40,000 people to `editorial/` (not published). It names nobody.
+- **Source** — MinHac **CONPREL**, «Liquidaciones», one Access database per year
+  for the whole of Spain, read with `mdb-reader`; plus the summary workbook of
+  the same year, a separate file, which the totals must match to the cent.
+- **Surfaces** — `/laboratorio/ciudad`, `/datos`.
+- **Magnitudes** — spending is _obligaciones reconocidas netas_, income
+  _derechos reconocidos netos_ (`importer`), collected or not. No budget credit goes
+  through this file. The script compares both totals with the council's own
+  year-end sheets and prints whether they agree; a disagreement does not stop it.
+- **The 500 trap** — asking for a year that is still provisional as `Definitiva`
+  answers 500 with an HTML page. The fetch checks the status and the first bytes
+  before caching, and the first bytes again when it reads the cache.
+- **Provisional years** — the database does not say so: a provisional year carries
+  the same `estado` as the rest. Only the CONPREL page does, in «Consulta datos
+  avance». Its workbook also names the sheet differently.
+- **Four code lengths** — `tb_funcional` holds the same money at several levels
+  (`1`, `15`, `153`, `1531`). Only the three-digit groups are read; adding every row
+  counts the money three times or more. In `tb_economica` the column order changes
+  between years, so `importer` is read by name.
+- **Reserve codes** (`tb_remanente`) — `01` total = `011` cash + `012` to collect −
+  `013` to pay + `2` pending items; `0` for general spending = `01` − `02` doubtful −
+  `03` earmarked; `1` adjusted = `0` − `04` − `05`. In 2014 there is no `2`: the
+  source nets those items inside `012` and `013`, so those two do not compare with
+  later years. It is published as `null`.
+- **Seams** (`COSTURAS`) — the years a series breaks because of how money was
+  coded, not because it changed. The largest: in 2019 staff costs leave group 920
+  and rise in every other group with staff, with the total almost equal; in 2017
+  groups 320 and 330 disappear and their staff reappears elsewhere, mostly in
+  education. Service totals do not compare across them. In 2015 the programme
+  classification changes and some codes name something else.
+- **An unmapped programme group fails the run**; it never falls into «otros». A
+  missing row is absent from the file, never 0.
+- **Adding a year** — one entry in `EJERCICIOS`. A provisional year and its final
+  version have different names in the cache, so the final one is always
+  downloaded. The script prints every published figure that moves before writing.
+
 ### Budget execution (ejecutado vs presupuestado, quarterly)
 
 - **Pipeline** — `budget-execution.ts` → `budget-execution.json`
@@ -714,6 +758,48 @@ overwrites it. Change the bot's SQLite instead.
 - **Source** — **OSM Overpass API** — relation 342356 stitched from outer ways + `place=neighbourhood/suburb/quarter/hamlet/village` inside the muni area
 - **Surfaces** — Direction D StylizedMap: dashed boundary polyline + OSM neighborhood dots/labels
 
+### Ciudad gemela (buildings, streets, ground, relief, flood, places)
+
+- **Pipeline** — `scripts/lib/ciudad/{fuentes,transforma,lugares}.ts` →
+  `src/ciudad/formato.ts` → `build:ciudad` → `public/data/ciudad/`. By hand, once
+  a year; not nightly.
+- **Sources, one file each** — so that a licence never reaches another source's data:
+
+  | File                                      | Source                                  | Licence                  |
+  | ----------------------------------------- | --------------------------------------- | ------------------------ |
+  | `edificios.bin`                           | D.G. del Catastro, INSPIRE buildings    | ours, derived; see below |
+  | `calles.bin`, `suelo.bin`, `lugares.json` | OpenStreetMap                           | ODbL                     |
+  | `relieve.bin`                             | IGN, 5 m terrain model averaged to 40 m | CC BY 4.0 scne.es        |
+  | `inundacion.bin`                          | ICV, October 2024 flood footprint       | CC BY 4.0 Generalitat    |
+  | `hitos.bin`                               | our own Blender models of landmarks     | ours; see below          |
+
+  `ciudad.json` is the manifest: bytes, hash, rows, credit and access date of each.
+
+- **Surfaces** — `/laboratorio/ciudad` (the 3D town, `src/ciudad/escena/`), `/datos`.
+  Which service a building belongs to and which side faces the street are worked out
+  in the browser, so nothing from OSM reaches the Catastro file.
+- **Format** — little-endian, magic `CPCG`, versioned. The deploy guard strips any
+  `.bin` under `dist/data` that does not carry a known magic.
+- **Catastro terms** — only transformed products may be distributed, credited to
+  the D.G. del Catastro and never presented as cadastral cartography. No cadastral
+  reference is written; a test looks for every one of them in the served bytes.
+- **46216, not 46214** — Catastro numbers municipalities its own way. Its 46214 is
+  another town.
+- **Years** — a building has the year it was built if after 2014, and 2014
+  otherwise: the page starts there. One with no year in the source says so
+  (`sinAnio`). Demolished buildings are not in the source.
+- **What is dropped** — parts under 14 m² and parts without floors. The script
+  prints how many.
+- **Landmarks** — `scripts/blender/hitos.py` → `build:ciudad-hitos` (needs Blender
+  5.2) → `src/ciudad/hitos.ts` format. Plans from the Catastro, orientation and
+  sizes from the PNOA orthophoto, heights and details estimated by looking at
+  Commons photographs, none of them copied; the manifest lists their authors.
+  Each says which Catastro pieces it hides; the published-file test checks it
+  hides only its own building. `build:ciudad` keeps the file as it is. Without
+  it the page draws the Catastro volumes instead.
+- **Places** — `lugares.ts` is a closed list, each with the official page that says
+  the council owns or runs it. OSM gives the position, never the ownership.
+
 ### Civic POIs (schools/health/parks/sport/culture/civic incl. townhall/cemetery)
 
 - **Pipeline** — `civic-poi.ts` → `civic-poi.json`
@@ -888,6 +974,22 @@ overwrites it. Change the bot's SQLite instead.
 - **Source** — Added via `npm run sindic:add` after a curator READS the resolución PDF. La división con el índice de arriba es la que importa: aquél transcribe un registro público sin emitir juicio y puede ser automático; una ficha de aquí lleva el `resumen` **verbatim** y un `sentido` que alguien ha decidido, y eso no lo escribe un cron. El `id` se **deriva** del expediente + el documento del PDF (`idResolucion`) y el validador comprueba la derivación: `sindic-<expediente>` colisionaba entre las dos resoluciones de un mismo expediente
 - **Surfaces** — `/quejas` `SindicCard`, contadas aparte de los expedientes del índice para que un 0 firmado nunca se lea como «no hay nada», and the «¿Y si no contestan?» card, where «se dirigió al Ayuntamiento» counts these fichas and never the index's resolutions (one of those goes to the Conselleria)
 - **El índice es un suelo, no un techo** — la cifra de resoluciones de consideraciones de `/quejas` es la UNIÓN por PDF de lo que el buscador lista y lo que una ficha firmada cita (`src/lib/sindic-consideraciones.js`), no el bloque `stats` del índice. El 18-09-2026 el Síndic reindexó tres expedientes: durante unas horas su buscador declaró menos resultados y la página publicó más fichas que resoluciones; después uno volvió listando sólo su cierre. Una ficha cotejada cada noche contra su PDF (`check:sindic-fichas`) es conocimiento que el índice no puede restar, y cuando el buscador deja de listar una, la tarjeta lo dice con el número de expediente.
+
+### Ciudad con IA (what a model did with the same money)
+
+- **Pipeline** — `ciudad:pasadas` (private runs in `editorial/ciudad-gemela/pasadas/`) →
+  `src/scraper/reparto-publica.ts` → `build:ciudad-ia` → `ciudad-ia.json` (what the page
+  reads) and `ciudad-ia-pasadas.json` (every run: amounts and reason codes, no sentences).
+  By hand; no scheduled job writes them.
+- **Sources** — `ejecucion-programas.json` (Hacienda) for the money shared out, frozen inside
+  the download; the model's answers; the median share of similar councils, unnamed.
+- **Sentences** — published only with a person's signature over the exact sheet
+  (`ciudad:firma`). Code withholds the ones it marks.
+- **Check** — `check:ciudad-ia` rebuilds every figure from the two public files and says what
+  it cannot rebuild from them.
+- **Surfaces** — `/laboratorio/ciudad?ciudad=ia`, `/metodologia#ciudad-ia`, behind
+  `VITE_ENABLE_CIUDAD_IA`. Not in `/datos`: the build drops both files when the flag is off
+  and during the electoral freeze (`retirarCiudadIaEnDist`).
 
 ### Quejas ciudadanas (Telegram-captured, SQLite-backed)
 

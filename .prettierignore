@@ -1,4 +1,5 @@
 dist/
+dist-medidor/
 node_modules/
 public/data/
 playwright-report/

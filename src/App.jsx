@@ -44,6 +44,7 @@ const Declaraciones = lazy(() => import('./pages/Declaraciones'))
 const Laboratorio = lazy(() => import('./pages/Laboratorio'))
 const LaboratorioPrensa = lazy(() => import('./pages/LaboratorioPrensa'))
 const Frontera = lazy(() => import('./pages/Frontera'))
+const Ciudad = lazy(() => import('./pages/Ciudad'))
 const CosteEsperado = lazy(() => import('./pages/CosteEsperado'))
 const Cobertura = lazy(() => import('./pages/Cobertura'))
 const Metodologia = lazy(() => import('./pages/Metodologia'))
@@ -180,6 +181,7 @@ function InnerShell({ onOpenCmdK, tweaksOpen, onToggleTweaks }) {
                 <Route path="/laboratorio" element={<Laboratorio />} />
                 <Route path="/laboratorio/prensa" element={<LaboratorioPrensa />} />
                 <Route path="/laboratorio/frontera" element={<Frontera />} />
+                <Route path="/laboratorio/ciudad" element={<Ciudad />} />
                 <Route path="/laboratorio/coste-esperado" element={<CosteEsperado />} />
                 <Route path="/laboratorio/cobertura" element={<Cobertura />} />
                 {Agentes && <Route path="/laboratorio/agentes" element={<Agentes />} />}

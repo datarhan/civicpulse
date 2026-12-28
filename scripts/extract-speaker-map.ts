@@ -82,6 +82,7 @@ import {
   SPEAKER_MAP_THINKING_LEVEL,
 } from '../src/scraper/speaker-map-prompt'
 import { staleYtDlpNote, looksLikeClientRejection } from '../src/scraper/ytdlp-age'
+import { ytDlpVersion } from './lib/ytdlp-version'
 import { decideSnapshotWrite } from '../src/scraper/snapshot-write'
 import {
   adjudicateWeakRows,
@@ -242,12 +243,6 @@ const DOWNLOAD_ATTEMPTS = 3
  * nobody runs.
  */
 const DOWNLOAD_RETRY_MS = Number(process.env.SPEAKER_MAP_DOWNLOAD_RETRY_MS ?? 30_000)
-
-/** `yt-dlp --version`, o null si no está o no contesta. Nunca lanza. */
-function ytDlpVersion(): string | null {
-  const r = spawnSync('yt-dlp', ['--version'], { encoding: 'utf8' })
-  return r.status === 0 ? r.stdout.trim() || null : null
-}
 
 function waitSync(ms: number): void {
   if (!(ms > 0)) return

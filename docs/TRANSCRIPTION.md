@@ -21,17 +21,49 @@ one (`docs/DATA_SOURCES.md`, «Pleno videos»).
 
 ## 1 · Whisper engine (`WHISPER_ENGINE`)
 
-| Value    | Cost / speed                                  | Notes                                                                                                                                                                                                                                                                                                                                   |
-| -------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `openai` | per-minute, cents per pleno, 30–60 s          | **The `hallazgos-pipeline` cron default since 2026-07-07.** Plenos go to `gpt-4o-transcribe-diarize` (`OPENAI_TRANSCRIBE_MODEL`), the curator's `transcribe-file.ts` to `gpt-transcribe` (`OPENAI_TRANSCRIBE_FILE_MODEL`) — see below. Zero local GPU/CPU. Needs `OPENAI_API_KEY`.                                                      |
-| `mlx`    | ~5–10× realtime, $0, local                    | lightning-whisper-mlx on the Apple Neural Engine. Better WER on technical terms than the old whisper-1 (it gets "UNE 93200:2008" where whisper-1 produced "norma 1 en 93.200"). Was the nightly default until 2026-07-07 — retired from cron because it pins the local GPU (~30 min/run) and trips the Metal watchdog on 5 h+ sessions. |
-| `local`  | ~0.3× realtime, $0                            | faster-whisper CPU int8. The fallback when MLX is not bootstrapped.                                                                                                                                                                                                                                                                     |
-| `gemini` | **$0** free tier (25 req/day), ~1-2 min/chunk | Gemini 3.5 Transcribe via the Interactions API, verbatim mode + word timestamps. Needs `GEMINI_API_KEY`. **Opt-in only, never a fallback — and MEASURED WORSE than `openai` on the markers that carry attribution; read the A/B result below before using it.**                                                                         |
+| Value    | Cost / speed                                  | Notes                                                                                                                                                                                                                                                                              |
+| -------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openai` | per-minute, cents per pleno, 30–60 s          | **The `hallazgos-pipeline` cron default since 2026-07-07.** Plenos go to `gpt-4o-transcribe-diarize` (`OPENAI_TRANSCRIBE_MODEL`), the curator's `transcribe-file.ts` to `gpt-transcribe` (`OPENAI_TRANSCRIBE_FILE_MODEL`) — see below. Zero local GPU/CPU. Needs `OPENAI_API_KEY`. |
+| `mlx`    | ~5–10× realtime, $0, local                    | **Refused for plenos: it translates Valencian into Castilian (below).** lightning-whisper-mlx on the Apple Neural Engine. Was the nightly default until 2026-07-07. Pins the local GPU and trips the Metal watchdog on 5 h+ sessions.                                              |
+| `local`  | ~0.3× realtime, $0                            | **Refused for plenos, for the same reason.** faster-whisper CPU int8.                                                                                                                                                                                                              |
+| `gemini` | **$0** free tier (25 req/day), ~1-2 min/chunk | Gemini 3.5 Transcribe via the Interactions API, verbatim mode + word timestamps. Needs `GEMINI_API_KEY`. **Opt-in only, never a fallback — and MEASURED WORSE than `openai` on the markers that carry attribution; read the A/B result below before using it.**                    |
+
+### The local engines translate, so plenos refuse them (2026-12-25)
+
+`mlx` and `local` run Whisper large-v3 with `language='es'`. On this bilingual
+chamber that does not transcribe the Valencian, it translates it, and the
+transcript is where published verbatim quotes come from. Same recording
+(`1xmr0do`), both engines:
+
+- `gpt-4o-transcribe-diarize`: «la radiografia de la gestió deixa molt que desitjar»
+- `mlx`: «la radiografía de la gestión dice mucho que desechar»
+
+Another setting does not fix it. On two 6-minute windows of `1sk3q3c`, `ca`
+translated part of the Castilian instead, and detecting the language every 30 s added
+«Gràcies» the published transcript does not have and dropped sentences. `local`
+was not measured; it is the same weights with the same forced language. No human
+transcript exists to score any engine against, so this compares two machines.
+
+`transcribe-pleno.sh` therefore accepts only `openai` and `gemini`, and stops
+before downloading anything otherwise — including when `WHISPER_ENGINE` is unset
+or misspelt, which used to mean `local`. `TRANSCRIBE_ALLOW_TRANSLATING=1` runs a
+local engine anyway, for experiments; it writes to the published path, so do not
+commit the result. When OpenAI has no credit, transcription waits:
+`monitor:health` says so.
+
+The curator's `transcribe-file.ts` is a separate script and still accepts both.
+
+Each `yt-dlp` call in `transcribe-pleno.sh` (is the video live, and the audio)
+gets three attempts 30 s apart and logs why each one failed
+(`scripts/lib/ytdlp-reintentos.sh`). If it cannot tell whether the video is live
+it downloads nothing. A 403 that survives all three also logs the age of the
+`yt-dlp` binary, and `monitor:health` warns when that passes 28 days: the fix is
+`brew upgrade yt-dlp`.
 
 `WHISPER_MODEL` chooses the weights (`large-v3` default; `medium`/`small` trade
 WER for speed).
 
-`mlx` needs a one-time bootstrap. Both `transcribe-pleno.sh` and the curator's
+For `transcribe-file.ts` or an experiment, `mlx` needs a one-time bootstrap. Both `transcribe-pleno.sh` and the curator's
 `transcribe-file.ts` look for the venv at exactly this path:
 
 ```bash
@@ -146,6 +178,166 @@ Caveat kept honest: **n = 1 window.** The free-tier quota ran out before a secon
 one could run. That is enough to stop an adoption, not enough to close the
 question — and the cheap next step is `--start 5400`, since the audio is already
 cached.
+
+### Two Gemini models at once: on trial, publishes nothing (2026-12-25)
+
+```bash
+npm run transcribe:doble -- <id> --audio <file>   # → .cache/transcripcion-doble/<id>/
+```
+
+Neither model is usable alone. `gemini-3.8-flash` writes each sentence in the
+language it was said in and hears the turn grants, but its timestamps drift (in
+one of two identical runs, by 120 s). `gemini-transcribe-1` times every word and
+separates voices, but moves Castilian speech into Valencian. So the **text always
+comes from the first and the time and voice from the second**
+(`src/scraper/transcripcion-doble.ts`).
+
+Where they disagree the line is marked, never corrected, and listed in
+`disputas.json` as `cifra`, `nombre`, `lengua`, `solo-uno` or `texto`. A flag does
+not say who is right: it says one machine alone holds that sentence, so it cannot
+be quoted until someone listens. Both models are Google's, so agreement is not
+independent verification.
+
+**What one full session said** (`1sk3q3c`, 270 min, 27 chunks, free tier): every
+chunk came back, the sanity gate passed, and it was not poorer than the published
+OpenAI text. That text has 45 lines with English words in them; this one has 1. It
+writes the town's name correctly 40 times against 2. 350 of 2,356 lines carry a
+flag, 33 of them on a number. The flags earn their place: at 1:28:13 Flash wrote
+«12.000» where the other two transcripts have «200.000», and at 1:48:49 «17 dies»
+where they have 7. These are differences between machines, not
+error rates.
+
+**Agreement proves nothing; the minutes do a little (2026-12-27).** Each disputed
+number and name is checked against the session's acta (`.cache/pleno-actas/`, left
+by `scrape:pleno-actas`) and the roster (`src/scraper/cotejo-oficial.ts`), and the
+result goes into `disputas.json` as `cotejo`. It never changes the text, lifts a
+flag or proposes a third name. In the same session, two engines agreed on
+«1.115 €» where the acta says 115.043,41; the vote count, the resolution numbers
+and «Compromís, Rafa» were settled for Flash, and 46.702 against its «46.712».
+`ninguno` means neither version is in the source, not that nobody said it. What
+cannot be judged is counted apart as `sinComprobar`: small numbers, ordinary words
+with a capital («Podem» is also «we can»), a first name two councillors share.
+That was 72 of 117 lines. It can also back the wrong name («Riba» for «Reva», in the BSC
+trial below). A session's acta can take a year to appear; without it
+only the roster is checked.
+
+**Lines with an estimated time.** `gemini-transcribe-1` leaves no gap where it skips
+speech: it stretches the next word over it, or resumes late. At 40:19 it lost about
+85 seconds and every skipped sentence landed on the same second. Those words are now
+spread over the shortest nearby window that fits them, and the line carries
+`horaEstimada`: right to within seconds at best, so not good enough to link a quote
+to its moment in the video.
+
+Before it could feed anything public:
+
+- a person who speaks good Valencian listens to a sample of flagged **and
+  unflagged** lines; nobody has yet;
+- whatever publishes a transcript of this engine leaves its `disputas.json` in
+  `pleno-disputas/<id>.json`. `extract:pleno-claims` reads it there: it hides
+  every flagged or estimated-time line from the model, drops any quote that does
+  not sit whole inside a run of clean lines, and refuses the session if the file
+  does not match the text (`src/scraper/citas-sin-disputa.ts`). A missing file is
+  only noticed on the machine that ran the engine, by its copy in `.cache/`;
+- every other reader of a transcript is looked at. None knows about the flags:
+  not the session page, which serves the raw text; not votes, promise
+  suggestions, the speaker map or the agents' corpus; not the checks that a
+  published quote is in its transcript, which would confirm one resting on a
+  flagged line. That is why the command refuses to write under `public/` and
+  neither `transcribe-pleno.sh` nor the /hallazgos pipeline calls it;
+- the session is checked for quotes already published from the old text.
+
+A line only one model heard has no voice (`UNKNOWN`): inheriting the previous one
+would put the chair's «Vox.» in the mouth of whoever had just spoken. Responses are
+cached per chunk, so a run cut short by the daily quota resumes; with a chunk
+missing, no transcript is written.
+
+**Do not give the models a list of local names (2026-12-27).** Tried on the same
+session: the 21 councillors on that date, the political groups and the map's place names,
+with the instruction to write a name only if it is heard. The acta was left out because it
+is the check. Two controls ran beside it: the same request again with no list, and a list
+of 10 invented councillors and 11 invented places (group names kept).
+
+| run (list given to `gemini-3.8-flash` only) | lines | flagged     |
+| ------------------------------------------- | ----- | ----------- |
+| original, no list                           | 2,356 | 350 (14.9%) |
+| repeated, no list                           | 2,266 | 323 (14.3%) |
+| real list                                   | 2,262 | 305 (13.5%) |
+| invented list                               | 2,240 | 324 (14.5%) |
+
+All four rows use the same stored output of the timing model, which had no list. Asking
+again removed 27 flags and the list a further 18, so much of the gain may be chance. Flags
+on names did not fall: 86 original, 97 repeated, 95 with the list. The list turned «Riba»
+into «Reva» twice in one sentence (3:59:53) the repeat left alone; the timing model
+already had «Reva» there. «Torremocha Dárraga» became the councillor's real name,
+«Tortajada Raga», but in the repeat too.
+
+**Two invented names got into the text**, both where Flash had not settled on a name
+without a list:
+
+- For councillor Pedro Tortajada Raga it wrote «Pedro Tortosa Ragués», a name made up for
+  the test. The timing model, without the list, wrote «Torcal Garraga», so the name was
+  flagged. Given the invented list too (its `custom_vocabulary`, on three of the 27
+  chunks), it wrote «Tortosa Raguá» and the name was **no longer flagged**; the line kept
+  a flag only for an unrelated «PP».
+- When the chair gives the floor at 2:36:13, the original has «Partit Popular, Andrés.»,
+  the repeat «Partit Popular, [inaudible].» and the invented list «Partit Popular,
+  Vicent.», after an invented PP councillor. The real list gives «Alberto», and the roster
+  check then backs it. That check cannot tell a name that was heard from one copied off a
+  list made from the same roster.
+
+So a list can put a wrong name on a real person, the defect that rejected OpenAI's
+`keywords` (below). If one is ever used, the timing model must not see it, and a roster
+match no longer counts as support. The safer use is after transcription: propose a likely
+name beside a flagged one, for a person to check. One session, one repeat, and nobody
+listened to the audio.
+
+### BSC's Whisper models: not an engine (2026-12-25), nor a useful third vote (2026-12-27)
+
+Two models from the Barcelona Supercomputing Center, free (Apache-2.0) and local,
+on two six-minute clips of `1sk3q3c` (from 7200 s and 8640 s), against what
+`gemini-3.8-flash` and the published text have there. One configuration each, and
+nobody listened: read it as differences between machines.
+
+- **`BSC-LT/whisper-large-v3-LoS-punctuated`** (four languages): **no.** Told
+  «ca», it moves a Castilian speech into Valencian («estan preocupats…»,
+  «podrien ser fins a còmiques»), which is the defect that rules out `mlx`. Left
+  to detect the language it is no better, and it loses sentences.
+- **`BSC-LT/faster-whisper-3cat-cv21-valencian`** (trained on Corts Valencianes):
+  much better than its training suggests. Most Castilian stays Castilian. But it
+  drifts where the language changes («vamos a donar el recolzament» for «vamos a
+  dar el apoyo»), evens out colloquial speech («doncs» for «pues», «per
+  descomptat» for «per supost»), looped once («xiquets i xiquets…», fifteen times),
+  and drops the chair's turn grants, which are what attribution hangs on. No
+  punctuation, no speakers.
+
+So neither replaces an engine. The Valencian one took 252 s for 360 s of audio on
+two CPU threads, too slow for whole sessions on the curator's laptop. Never run it
+beside another model there.
+
+**As a third vote on flagged lines it settles too little (2026-12-27).** It is not
+Google's, so it was tried as a tie-breaker. The session's 350 flagged lines were cut into
+193 passages, joining lines that sit close together, and 81 were transcribed: the 44 with
+a dispute the acta or the roster could be asked about, 30 of the rest drawn at random, and
+7 from the start of the session.
+
+- It would have lifted the flag, by backing Flash's text on every dispute in the line, in
+  10 of the 157 flagged lines there, and in 1 of the 60 in the random passages. Nothing
+  lifts flags today.
+- Where the acta or the roster picks one side (24 disputes), it took that side in about
+  half, and in the rest it mostly backed neither. That was scored by rule, with some rows
+  corrected by hand, so do not read it more finely.
+- Scored against the wrong passage it almost never backed either version, so its support
+  means something. Its silence does not: on the 92 unflagged lines inside those passages,
+  most of them very short, it matched only 72% of the words.
+- Sometimes both Geminis are wrong and it is right: it heard «Pedro Tortajada Raga» where
+  they had «Torremocha Dárraga» and «Torcal Garraga».
+
+It is not wired in. One session, scored against the acta and the roster, not by ear.
+
+It also showed a limit of the official check. At 3:59:53 that check backs Flash's «Riba»
+over the timing model's «Reva», because the acta has «Riba» (in the town's own
+name) and not «Reva». This model heard «reba», and La Reva is a real place here. A name found in the acta may be
+there for another reason, and one missing from it may still have been said.
 
 ### OpenAI's models, re-checked against their own guide (2026-09-23)
 

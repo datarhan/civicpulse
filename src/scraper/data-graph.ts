@@ -227,6 +227,7 @@ export const DATA_GRAPH: readonly DataNode[] = [
     reads: [
       'officials.json',
       'pleno-claims-suggestions.json',
+      'pleno-disputas/',
       'pleno-findings.json',
       'pleno-speaker-map/',
       'pleno-transcripts/',
@@ -236,6 +237,9 @@ export const DATA_GRAPH: readonly DataNode[] = [
     writes: ['pleno-claims-suggestions.json'],
     command: 'bash scripts/hallazgos-pipeline.sh',
     script: 'scripts/extract-pleno-claims.ts',
+    // Vacío mientras el motor de dos modelos no publique: con la primera ficha
+    // versionada, la prueba de entradas comparables pide quitarlo de aquí.
+    noComparables: ['pleno-disputas/'],
     note: 'claim extraction · attribution joined from the speaker map',
   },
   {

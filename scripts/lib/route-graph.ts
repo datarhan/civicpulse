@@ -277,9 +277,9 @@ export function construirGrafoRutas(src: string): GrafoRutas {
     //
     // `prosa-describe:` sigue leyéndose del texto ÍNTEGRO, abajo: ésa es una
     // declaración deliberada y vive precisamente dentro de un comentario.
-    const encontrados = [...sinComentarios(t).matchAll(/['"`]\/data\/([\w-]+\.json)['"`]/g)].map(
-      (m) => m[1],
-    )
+    const encontrados = [
+      ...sinComentarios(t).matchAll(/['"`]\/data\/((?:ciudad\/)?[\w-]+\.json)['"`]/g),
+    ].map((m) => m[1])
     const declarados = [...t.matchAll(/prosa-describe:\s*([^*\n]+)/g)].flatMap((m) =>
       m[1]
         .split(',')

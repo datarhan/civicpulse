@@ -126,3 +126,12 @@ Reads `.llm-cache/*.json` telemetry. It used to count Max-plan usage as spend
 Extractor stays on Sonnet. Measured: Haiku hits 97% verbatim fidelity — and
 paraphrasing a councillor is disqualifying, not a rounding error — while being
 slower and using more tokens. Re-measure with `npm run eval:extractor`.
+
+## Outside `callLLM`: the twin city
+
+`npm run ciudad:pasadas` (`scripts/ciudad-gemela-pasadas.ts`) calls two models directly, in
+`scripts/lib/gobernantes.ts`: Claude through its CLI on the Max plan, and Gemma through Ollama
+on this machine. `callLLM` has a cache and falls back to other backends, and there an answer
+from another model would be false data: whatever the requested model does not answer is an
+interruption and the run resumes there. A person launches it; no scheduled job does, and a test
+checks that. The local model is never downloaded by the script.
