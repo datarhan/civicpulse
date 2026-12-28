@@ -16,6 +16,11 @@
  * (`.cache/pleno-actas/`, la deja `scrape:pleno-actas`) y con la lista de cargos;
  * el cotejo se apunta, no corrige nada: src/scraper/cotejo-oficial.ts.
  *
+ * `sugerencias.json`, aparte, propone el cargo o el lugar que quizá se dijo donde
+ * hay un nombre en disputa, para que lo escuche una persona. No va en
+ * `disputas.json`, que acompañaría a una transcripción publicada, porque es un
+ * nombre que ninguno de los dos modelos escribió: src/scraper/sugerencia-nombre.ts.
+ *
  * Cada respuesta se guarda, así que una pasada cortada por la cuota sigue donde
  * se quedó. Si falta un trozo no se escribe la transcripción: una a medias es el
  * defecto de `rx4hb4`. Con la cuota del día agotada se para y lo dice; no cambia
@@ -44,6 +49,7 @@ import {
 } from '../src/scraper/cotejo-oficial'
 import type { FichaDeDisputas } from '../src/scraper/citas-sin-disputa'
 import { redactSecrets } from '../src/scraper/redact-secrets'
+import { lugaresDelMapa, sugerirNombres } from '../src/scraper/sugerencia-nombre'
 import {
   TIPOS_DE_DISPUTA,
   unirTrozo,
@@ -362,6 +368,42 @@ writeFileSync(
   join(salida, 'disputas.json'),
   JSON.stringify(ficha satisfies FichaDeDisputas, null, 2),
 )
+
+// ── Propuestas para quien escuche ──
+const lugares = lugaresDelMapa(
+  (lee('geo.json').neighborhoods as { name: string }[]).map((n) => n.name),
+)
+const conNombre = items.filter((l) => l.disputas.some((d) => d.tipo === 'nombre'))
+const sugerencias = conNombre.flatMap((l) =>
+  sugerirNombres(l, { ...fuentes, lugares }).map((s) => ({
+    inicio: l.inicio,
+    fin: l.fin,
+    texto: l.texto,
+    ...s,
+    // Puede llevarle la contraria a la propuesta: quien escuche tiene que verlo.
+    cotejo: l.cotejo.filter((c) => c.tipo === 'nombre'),
+  })),
+)
+const sinCargos = fuentes.cargos.length === 0
+writeFileSync(
+  join(salida, 'sugerencias.json'),
+  JSON.stringify(
+    {
+      id,
+      requiresHumanApproval: true,
+      aviso:
+        'Escucha el audio antes de leer la propuesta. Sale de que lo oído se parece a un nombre de la lista de cargos o del mapa: no lo confirma nadie, y puede contradecirlo el cotejo que lleva al lado. Es a quién se nombra en la línea, no quién habla. Una línea sin propuesta no es una línea correcta.',
+      lineasConNombreEnDisputa: conNombre.length,
+      cargos: sinCargos
+        ? 'sin lista para la fecha de la sesión: no se ha buscado'
+        : fuentes.cargos.length,
+      lugares: lugares.sueltos.size,
+      items: sugerencias,
+    },
+    null,
+    2,
+  ),
+)
 console.log(
   `[doble] ${lineas.length} líneas · ${disputadas.length} con disputa · ${JSON.stringify(porTipo)}`,
 )
@@ -369,5 +411,8 @@ console.log(`[doble] ${estimadas.length} líneas con hora estimada`)
 console.log(
   `[doble] cotejo: acta ${cotejo.acta} · ${cotejo.cargos} cargos · ${JSON.stringify(cotejo.porDesenlace)} · ` +
     `${cotejo.sinComprobar} de ${cotejo.lineasConCifraONombre} líneas con cifra o nombre en disputa, sin comprobar`,
+)
+console.log(
+  `[doble] sugerencias: ${sugerencias.length} en ${conNombre.length} líneas con nombre en disputa · ${sinCargos ? 'SIN lista de cargos para esa fecha' : `${fuentes.cargos.length} cargos`} y ${lugares.sueltos.size} lugares`,
 )
 console.log(`[doble] ${relative(process.cwd(), salida)}/`)
