@@ -1922,8 +1922,9 @@ function ContratoEditorial() {
             alguna lo contradecía. En su lugar la tarjeta dice «Explicación retirada» y por qué. Las
             pocas que todavía guardan la frase estándar del comparador —«No se encontró registro…»—
             no son del modelo ni hablan de ninguna lista, y la tarjeta las trata como las del
-            comparador. El veredicto, «Fuentes comprobadas» y el rótulo del verificador no cambian,
-            y el texto del motor sigue en el overlay publicado.
+            comparador. El veredicto, «Fuentes comprobadas» y el rótulo del verificador no cambian.
+            El texto del motor sigue en el registro de decisiones del repositorio público (el
+            overlay), que este sitio no sirve desde el 28 de diciembre de 2026.
           </li>
           {/* La vía nació el 10-10-2026: cuatro retractaciones del motor publicaban
               «Explicación retirada», y la explicación que una lectura del 06-10

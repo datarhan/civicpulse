@@ -73,6 +73,22 @@ describe('lista de no publicación', () => {
       expect(rel, `«${rel}» debe vivir bajo public/`).toMatch(/^public\//)
     }
   })
+
+  /**
+   * El registro de decisiones se sirvió hasta el 28-12-2026. No lleva la marca de
+   * borrador, así que la guarda derivada no lo ve: sólo lo retira su renglón, y
+   * nada más se enteraría si alguien lo borrase. La otra mitad es que siga sin
+   * pedirlo ninguna página: retirar un fichero que sí se pide la rompería.
+   */
+  it('retira el registro de decisiones, que ninguna página pide', () => {
+    expect(PUBLICATION_DENYLIST).toContain('public/data/pleno-claims-overlay.json')
+    const textos = walk(join(REPO, 'src'))
+      .filter((p) => /\.(jsx?|tsx?)$/.test(p))
+      .map((p) => readFileSync(p, 'utf8'))
+    const pedidas = referenciasDelNavegador(textos)
+    expect(pedidas.size).toBeGreaterThan(50)
+    expect([...pedidas].filter((r) => r.includes('overlay'))).toEqual([])
+  })
 })
 
 // Un clon sin compilar no puede juzgar el artefacto. Se DECLARA saltada y
