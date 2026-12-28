@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-21T09:40:28.631Z",
+  "generatedAt": "2026-12-28T09:51:44.006Z",
   "source": {
     "description": "Daily press-article link-rot audit + Wayback Machine archival index. Used to surface dead source URLs on /laboratorio and let curators cite the snapshot instead."
   },
   "stats": {
-    "total": 210,
-    "alive": 205,
+    "total": 211,
+    "alive": 206,
     "dead": 5,
     "error": 0,
     "archived": 8,
-    "archivedCarried": 2,
-    "lookupNone": 204,
-    "lookupFailed": 0
+    "archivedCarried": 5,
+    "lookupNone": 157,
+    "lookupFailed": 51
   },
   "items": [
     {
@@ -22,7 +22,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:32:47.701Z",
+      "checkedAt": "2026-12-28T09:28:02.488Z",
       "error": null
     },
     {
@@ -33,7 +33,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:32:49.085Z",
+      "checkedAt": "2026-12-28T09:28:08.637Z",
       "error": null
     },
     {
@@ -44,7 +44,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:32:53.996Z",
+      "checkedAt": "2026-12-28T09:28:14.875Z",
       "error": null
     },
     {
@@ -55,7 +55,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:00.384Z",
+      "checkedAt": "2026-12-28T09:28:18.784Z",
       "error": null
     },
     {
@@ -66,7 +66,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:01.618Z",
+      "checkedAt": "2026-12-28T09:28:23.333Z",
       "error": null
     },
     {
@@ -77,7 +77,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:03.801Z",
+      "checkedAt": "2026-12-28T09:28:26.551Z",
       "error": null
     },
     {
@@ -88,7 +88,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:04.535Z",
+      "checkedAt": "2026-12-28T09:28:31.361Z",
       "error": null
     },
     {
@@ -99,7 +99,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:07.286Z",
+      "checkedAt": "2026-12-28T09:28:35.270Z",
       "error": null
     },
     {
@@ -110,7 +110,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:10.062Z",
+      "checkedAt": "2026-12-28T09:28:38.475Z",
       "error": null
     },
     {
@@ -121,7 +121,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:11.887Z",
+      "checkedAt": "2026-12-28T09:28:41.623Z",
       "error": null
     },
     {
@@ -132,7 +132,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:13.628Z",
+      "checkedAt": "2026-12-28T09:28:49.847Z",
       "error": null
     },
     {
@@ -143,7 +143,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:15.138Z",
+      "checkedAt": "2026-12-28T09:28:54.611Z",
       "error": null
     },
     {
@@ -154,7 +154,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:16.502Z",
+      "checkedAt": "2026-12-28T09:28:56.860Z",
       "error": null
     },
     {
@@ -165,7 +165,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:17.619Z",
+      "checkedAt": "2026-12-28T09:28:58.843Z",
       "error": null
     },
     {
@@ -176,7 +176,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:19.004Z",
+      "checkedAt": "2026-12-28T09:29:00.648Z",
       "error": null
     },
     {
@@ -187,7 +187,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:20.490Z",
+      "checkedAt": "2026-12-28T09:29:03.478Z",
       "error": null
     },
     {
@@ -198,7 +198,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:21.580Z",
+      "checkedAt": "2026-12-28T09:29:05.686Z",
       "error": null
     },
     {
@@ -209,7 +209,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:22.539Z",
+      "checkedAt": "2026-12-28T09:29:06.909Z",
       "error": null
     },
     {
@@ -220,7 +220,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:24.392Z",
+      "checkedAt": "2026-12-28T09:29:08.937Z",
       "error": null
     },
     {
@@ -231,7 +231,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:25.612Z",
+      "checkedAt": "2026-12-28T09:29:10.417Z",
       "error": null
     },
     {
@@ -242,7 +242,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:26.976Z",
+      "checkedAt": "2026-12-28T09:29:14.399Z",
       "error": null
     },
     {
@@ -253,7 +253,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:27.634Z",
+      "checkedAt": "2026-12-28T09:29:16.060Z",
       "error": null
     },
     {
@@ -264,7 +264,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:29.842Z",
+      "checkedAt": "2026-12-28T09:29:19.639Z",
       "error": null
     },
     {
@@ -275,7 +275,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:30.522Z",
+      "checkedAt": "2026-12-28T09:29:22.438Z",
       "error": null
     },
     {
@@ -286,7 +286,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:33.187Z",
+      "checkedAt": "2026-12-28T09:29:25.702Z",
       "error": null
     },
     {
@@ -297,7 +297,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:35.931Z",
+      "checkedAt": "2026-12-28T09:29:27.695Z",
       "error": null
     },
     {
@@ -308,7 +308,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:37.245Z",
+      "checkedAt": "2026-12-28T09:29:30.138Z",
       "error": null
     },
     {
@@ -319,7 +319,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:38.561Z",
+      "checkedAt": "2026-12-28T09:29:32.266Z",
       "error": null
     },
     {
@@ -330,7 +330,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:40.151Z",
+      "checkedAt": "2026-12-28T09:29:33.872Z",
       "error": null
     },
     {
@@ -342,7 +342,7 @@
       "archivedAt": "2026-11-23T09:29:07.273Z",
       "archiveLookup": "none",
       "archiveCarried": true,
-      "checkedAt": "2026-12-21T09:33:41.892Z",
+      "checkedAt": "2026-12-28T09:29:35.400Z",
       "error": null
     },
     {
@@ -353,7 +353,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:42.775Z",
+      "checkedAt": "2026-12-28T09:29:37.006Z",
       "error": null
     },
     {
@@ -364,7 +364,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:44.169Z",
+      "checkedAt": "2026-12-28T09:29:38.429Z",
       "error": null
     },
     {
@@ -375,7 +375,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:45.727Z",
+      "checkedAt": "2026-12-28T09:29:40.447Z",
       "error": null
     },
     {
@@ -386,7 +386,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:47.675Z",
+      "checkedAt": "2026-12-28T09:29:43.420Z",
       "error": null
     },
     {
@@ -397,7 +397,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:52.590Z",
+      "checkedAt": "2026-12-28T09:29:49.537Z",
       "error": null
     },
     {
@@ -408,7 +408,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:57.233Z",
+      "checkedAt": "2026-12-28T09:29:55.122Z",
       "error": null
     },
     {
@@ -419,19 +419,19 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:58.275Z",
+      "checkedAt": "2026-12-28T09:30:01.039Z",
       "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPcTJpRVA2aXA2X2trTU5KelB4TmhJa2h4ZThad0NsMHNuSDdseGozQTg5WTNYdTRKSWNHVzlfZGJzYV9meXhyejJZSXg2LXJkQW1CUzlTMXB4S1ROOXIzV0xPMG9vRmRmZG1GR2Q1MmRRay1QN0hfNXZySnBpTkFxdmtwekpWdGxZMU5hYTZxWXpRZlpXcXpKMUlZVUtKYk55TzJYZVRFSVVpWUc3cTZSMzZhckNKTXVZX1p6WUlwUm5adEVUVmI5TDZzdzcwMG5qaHRYVEFMUE5vNEcwN0tRemk1NC1fajBQY0wtSGdvN0xtbm8tRzBYYmNjV21yWXg2NjdoRQ?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
+      "status": "dead",
+      "httpStatus": 429,
       "articleSource": "Valencia Plaza",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:33:59.885Z",
-      "error": null
+      "checkedAt": "2026-12-28T09:30:09.126Z",
+      "error": "HTTP 429"
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOSjhGMGVtTFJkTk1KXzQyOEF6UU0tMG1YTXBXOXQzUmY5TVhteTRRa2MwVG5EaWk3RTM2U1JNLUExNzlxeW9qTkZIcjFZU1VIeFB1aFJnWkdFQkQzbXNhcXR2N1o5ck5PYWNZMHFDMVJSellBV0lSMlZKbjhBc2lza2l5Y1BVbk9QTE9uM0RGb3VLR3d0RWY1emNsUThYQWV3aEhGMnl4Y28xUnlmM1dIS2JRNjgzRTU2Q3lnNnpLUGhKYTdhNkszeFJ2dEdiajdKUzBSS2VSM0pTMUM5Q3Nr0gHkAUFVX3lxTE1vTU5zVVNWT0dIbUhmekU2Q2xPWnl5WXJ3T0tTOVJjeHpPcFhpY2FsQlVWUUM1RUlmdnV5X3lua05fa3JuNEtOcTJWMHYzREdyb293N0NKUmo4bG00eHd3bnNfNlVubGw3VlJOeE54SE91aFJrLVZNYmhlQUxsODBOQTcwbnRkSUY4LWdvRHZ6SUNlbkZkNzIxdUZDMlFfWVBpVzZabmRQVlRwbWl1TjBDR2VWUFhWenFuM0ZsZWdobXVRVldpZWpoMXJYXzlXOFU5bHpyRFdrSEtsaUpHWm9LSF9PTQ?oc=5",
@@ -440,8 +440,8 @@
       "articleSource": "Levante-EMV",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:02.078Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:30:15.787Z",
       "error": null
     },
     {
@@ -452,7 +452,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:03.302Z",
+      "checkedAt": "2026-12-28T09:30:24.111Z",
       "error": null
     },
     {
@@ -463,7 +463,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:06.864Z",
+      "checkedAt": "2026-12-28T09:30:30.764Z",
       "error": null
     },
     {
@@ -473,8 +473,9 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": "http://web.archive.org/web/20261130092346/https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-construir%C3%A1-un-m%C3%A1ximo-de-40-viviendas-de-protecci%C3%B3n-p%C3%BAblica-y-dar%C3%A1-prioridad-a-los-vecinos-y-las-vecinas-que-perdieron-sus-casas-por-la-dana-de-2024",
       "archivedAt": "2026-12-21T09:34:07.203Z",
-      "archiveLookup": "found",
-      "checkedAt": "2026-12-21T09:34:11.715Z",
+      "archiveLookup": "none",
+      "archiveCarried": true,
+      "checkedAt": "2026-12-28T09:30:37.013Z",
       "error": null
     },
     {
@@ -485,7 +486,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:12.572Z",
+      "checkedAt": "2026-12-28T09:30:45.122Z",
       "error": null
     },
     {
@@ -496,7 +497,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:13.703Z",
+      "checkedAt": "2026-12-28T09:30:53.796Z",
       "error": null
     },
     {
@@ -506,8 +507,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:14.781Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:30:59.499Z",
       "error": null
     },
     {
@@ -518,7 +519,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:15.441Z",
+      "checkedAt": "2026-12-28T09:31:06.056Z",
       "error": null
     },
     {
@@ -529,7 +530,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:16.162Z",
+      "checkedAt": "2026-12-28T09:31:13.745Z",
       "error": null
     },
     {
@@ -539,8 +540,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:17.556Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:31:19.677Z",
       "error": null
     },
     {
@@ -551,7 +552,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:18.938Z",
+      "checkedAt": "2026-12-28T09:31:27.016Z",
       "error": null
     },
     {
@@ -562,7 +563,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:21.105Z",
+      "checkedAt": "2026-12-28T09:31:37.049Z",
       "error": null
     },
     {
@@ -573,7 +574,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:22.186Z",
+      "checkedAt": "2026-12-28T09:31:44.448Z",
       "error": null
     },
     {
@@ -582,9 +583,9 @@
       "httpStatus": 200,
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": "http://web.archive.org/web/20261012172616/https://www.ribarroja.es/es/noticia/riba-roja-finaliza-las-%C3%BAltimas-actuaciones-de-su-plan-de-sostenibilidad-tur%C3%ADstica-para-reforzar-la-vertebraci%C3%B3n-tur%C3%ADstica-del-municipio",
-      "archivedAt": "2026-12-21T09:34:22.520Z",
+      "archivedAt": "2026-12-28T09:31:50.415Z",
       "archiveLookup": "found",
-      "checkedAt": "2026-12-21T09:34:22.862Z",
+      "checkedAt": "2026-12-28T09:31:56.504Z",
       "error": null
     },
     {
@@ -595,7 +596,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:25.226Z",
+      "checkedAt": "2026-12-28T09:32:02.139Z",
       "error": null
     },
     {
@@ -606,7 +607,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:26.853Z",
+      "checkedAt": "2026-12-28T09:32:10.116Z",
       "error": null
     },
     {
@@ -617,7 +618,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:28.016Z",
+      "checkedAt": "2026-12-28T09:32:15.341Z",
       "error": null
     },
     {
@@ -628,7 +629,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:29.724Z",
+      "checkedAt": "2026-12-28T09:32:21.239Z",
       "error": null
     },
     {
@@ -639,7 +640,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:32.554Z",
+      "checkedAt": "2026-12-28T09:32:27.559Z",
       "error": null
     },
     {
@@ -650,7 +651,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:34.732Z",
+      "checkedAt": "2026-12-28T09:32:38.759Z",
       "error": null
     },
     {
@@ -660,8 +661,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:35.534Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:32:45.588Z",
       "error": null
     },
     {
@@ -671,8 +672,8 @@
       "articleSource": "Periòdic del Camp de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:36.589Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:32:51.332Z",
       "error": null
     },
     {
@@ -683,7 +684,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:37.816Z",
+      "checkedAt": "2026-12-28T09:33:01.811Z",
       "error": null
     },
     {
@@ -693,8 +694,8 @@
       "articleSource": "Periòdic del Camp de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:39.133Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:33:07.620Z",
       "error": null
     },
     {
@@ -704,8 +705,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:39.910Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:33:13.816Z",
       "error": null
     },
     {
@@ -715,8 +716,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:40.713Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:33:19.330Z",
       "error": null
     },
     {
@@ -727,7 +728,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:41.693Z",
+      "checkedAt": "2026-12-28T09:33:26.539Z",
       "error": null
     },
     {
@@ -737,8 +738,8 @@
       "articleSource": "Periòdic del Camp de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:42.690Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:33:32.355Z",
       "error": null
     },
     {
@@ -748,8 +749,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:43.738Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:33:38.461Z",
       "error": null
     },
     {
@@ -760,7 +761,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:44.519Z",
+      "checkedAt": "2026-12-28T09:33:47.022Z",
       "error": null
     },
     {
@@ -771,7 +772,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:45.838Z",
+      "checkedAt": "2026-12-28T09:33:55.700Z",
       "error": null
     },
     {
@@ -782,7 +783,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:47.815Z",
+      "checkedAt": "2026-12-28T09:34:05.894Z",
       "error": null
     },
     {
@@ -793,7 +794,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:49.608Z",
+      "checkedAt": "2026-12-28T09:34:12.880Z",
       "error": null
     },
     {
@@ -804,19 +805,19 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:34:50.216Z",
+      "checkedAt": "2026-12-28T09:34:23.868Z",
       "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaHoxSUxFVWlFSEp3NVVZZV9kU2NGUHRoZVQyZVhxQTJ6VDFJdUtNRHdyY2RscEhTYmZYT1BIYmFYLVVXcXpnWDB3ZWk5dzkwb2YtcmNZVWFmd25tdnNSa0dUZnhUVFdOcDMzcVBzX2RQXzlueVlNQXVvWGNFQzdIcjNpcTh4MS1TUkFmeGp0ekplUmJTdnA3bW1UbjN2NGtKZTRORFF3?oc=5",
-      "status": "dead",
-      "httpStatus": 429,
+      "status": "alive",
+      "httpStatus": 200,
       "articleSource": "boletinbien.com",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:10.605Z",
-      "error": "HTTP 429"
+      "checkedAt": "2026-12-28T09:34:33.436Z",
+      "error": null
     },
     {
       "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-del-personal-docente-de-administraci%C3%B3n-del-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
@@ -826,7 +827,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:11.830Z",
+      "checkedAt": "2026-12-28T09:34:38.824Z",
       "error": null
     },
     {
@@ -837,7 +838,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:13.510Z",
+      "checkedAt": "2026-12-28T09:34:43.865Z",
       "error": null
     },
     {
@@ -848,7 +849,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:15.187Z",
+      "checkedAt": "2026-12-28T09:34:52.281Z",
       "error": null
     },
     {
@@ -859,7 +860,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:16.870Z",
+      "checkedAt": "2026-12-28T09:34:59.113Z",
       "error": null
     },
     {
@@ -869,8 +870,8 @@
       "articleSource": "València Extra",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:22.397Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:35:05.370Z",
       "error": null
     },
     {
@@ -881,7 +882,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:23.098Z",
+      "checkedAt": "2026-12-28T09:35:13.243Z",
       "error": null
     },
     {
@@ -892,7 +893,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:24.560Z",
+      "checkedAt": "2026-12-28T09:35:20.045Z",
       "error": null
     },
     {
@@ -903,7 +904,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:28.883Z",
+      "checkedAt": "2026-12-28T09:35:28.503Z",
       "error": null
     },
     {
@@ -914,7 +915,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:29.936Z",
+      "checkedAt": "2026-12-28T09:35:38.047Z",
       "error": null
     },
     {
@@ -924,8 +925,8 @@
       "articleSource": "Comunica GVA",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:33.136Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:35:44.372Z",
       "error": null
     },
     {
@@ -936,7 +937,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:37.207Z",
+      "checkedAt": "2026-12-28T09:35:53.218Z",
       "error": null
     },
     {
@@ -947,7 +948,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:38.731Z",
+      "checkedAt": "2026-12-28T09:35:58.986Z",
       "error": null
     },
     {
@@ -958,7 +959,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:39.488Z",
+      "checkedAt": "2026-12-28T09:36:05.120Z",
       "error": null
     },
     {
@@ -968,8 +969,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:43.199Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:36:11.181Z",
       "error": null
     },
     {
@@ -980,7 +981,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:46.771Z",
+      "checkedAt": "2026-12-28T09:36:18.742Z",
       "error": null
     },
     {
@@ -990,8 +991,8 @@
       "articleSource": "Confidencial Digital",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:50.121Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:36:25.103Z",
       "error": null
     },
     {
@@ -1001,8 +1002,8 @@
       "articleSource": "Las Provincias",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:53.286Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:36:31.365Z",
       "error": null
     },
     {
@@ -1013,7 +1014,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:56.362Z",
+      "checkedAt": "2026-12-28T09:36:42.187Z",
       "error": null
     },
     {
@@ -1023,548 +1024,107 @@
       "articleSource": "Periòdic del Camp de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:35:58.191Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:36:48.341Z",
       "error": null
     },
     {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-destina-17.200-euros-para-las-asociaciones-de-vecinos-y-las-comisiones-de-fiestas-de-las-urbanizaciones-para-promocionar-las-actividades-y-los-actos-festivos-de-este-a%C3%B1o",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:00.715Z",
+      "checkedAt": "2026-12-28T09:36:57.245Z",
       "error": null
     },
     {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-reclama-a-la-generalitat-la-reactivaci%C3%B3n-del-proyecto-para-prolongar-la-llegada-del-metro-hasta-el-centro-del-casco-urbano-y-una-pasarela-en-val%C3%A8ncia-la-vella",
+      "articleUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXFzM3BIekJyYnFkQkNYeWQ3UHdMeE5ra0JOMzB3SEJXellZQktxYUFFSWpuUFpTTGkzT1N1NTI1UmxBOWpRLTRsVmJkQm9IVFdPVzdPY19lYzd2dGpKTkZvc05IazgwcG5zUHE3OTNrRVMwTFN6RnppQWdDSjRKaE1ISWNyR2xFR2ZPSE0tZDB1a2dfTEhsQWFXZVNvTklUWlJzNA?oc=5",
       "status": "alive",
       "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": "http://web.archive.org/web/20261130092716/https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-reclama-a-la-generalitat-la-reactivaci%C3%B3n-del-proyecto-para-prolongar-la-llegada-del-metro-hasta-el-centro-del-casco-urbano-y-una-pasarela-en-val%C3%A8ncia-la-vella",
-      "archivedAt": "2026-12-21T09:36:01.055Z",
-      "archiveLookup": "found",
-      "checkedAt": "2026-12-21T09:36:01.758Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUW9pVEFMc1NpRjhydG5DUjBSLVJOc05TLU4tM1ZYYmRNOGNIMXpKek50R09oNE8tYlNkVC1zLWV0czAtc3FLTXg0bk5lbW1qLXlCNFlOMjNpdUh5Zm5wQ2tQVm1CbmFFdGVDVGcwWmwzRnRkQS15ejlRRFZrZWhldXR6Q1FSVTZadDFOdW96YW02bTdtNkQ0WlZHSVpwQ3p3bDlQeGxYUHU5bTNTM3VvRmJKMnQ3aVBrd2fSAb8BQVVfeXFMTzNWR0RVSWhhUGgxUUVwSm03NnI0cUNjT0VHSHJpeV9GTXZNWmEyR3V1REV4UXBjcmxnaC12emtfX2NJV0w2OUt0ODZGWVZlVHFZSDZoX1hHTG5hQ2NZSjl3MTR5MnAxQm9Jd2lSaXhkZk5QVVJuT2x2eUZ5NE5USjNUYmp3elZ5SUdBZTM5TFI5a0dSc0RSMlFkajdMdjcxUGFEYmg0NlNvVTJWMDY1TEFsN3VUUHVnUGd4dzU4alk?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Las Provincias",
+      "articleSource": "Noticias de la Comunidad Valenciana",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:03.308Z",
+      "checkedAt": "2026-12-28T09:37:06.375Z",
       "error": null
     },
     {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-repartir%C3%A1-de-forma-gratuita-m%C3%A1s-de-2.000-helados-a-las-personas-asistentes-al-cinema-d%27estiu",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": "http://web.archive.org/web/20261130092839/https://www.ribarroja.es/es/noticia/riba-roja-repartir%C3%A1-de-forma-gratuita-m%C3%A1s-de-2.000-helados-a-las-personas-asistentes-al-cinema-d%27estiu",
-      "archivedAt": "2026-12-21T09:36:04.281Z",
-      "archiveLookup": "found",
-      "checkedAt": "2026-12-21T09:36:04.746Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOT3hWdHJ6S1V5cld5eU96cHBKOWF3bHd3MmhSYkRJSV94YTRMRkVKSUM4S0hKc004amFuTFFKbG5fU3hVM2w0NFB6SHp2VnowcUh0bjhVTW1Pejg0bHVNSFZIWE5NbVFUcWxMNndHa0kxNnluSS1WUXRNTHdxNXZ2N2pwbnRuWlk1WG9LaU5YYWZITkxDUkd6TnhYU2RZdXdobHFoZlhidXhvNk9JRzFQV3JabS1ESTIzWmh4U0NyVmtGYVBKQnR3NTE4TEJjQXcyUDJxczRIRQ?oc=5",
-      "status": "dead",
-      "httpStatus": 429,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:36.872Z",
-      "error": "HTTP 429"
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaUVYTmFvWmpPUXJTUEIyMWp4ZGZ3M3BqaHlhNnAxbWhwZmY3a3VBN0hLOG85N05BbTVBZGxCYU50c2R5SDFMNDI4YVc4cm5fR1B0Tk1feXNLYUJtalQxa09hZmJVVGVQSG9nbTU1RUdzUG9QSnNEUWttUWVZMTNIUUd4bWxRcE4yX2hSUGNIYUs0c3d2MG1Uc0I0Nk9RWllhZ29aV0lTSFkzVEtRNjVxZ0F6SGc2LV95WjNXRTh30gHDAUFVX3lxTE1XLV95djhoZU5WUzFpbmZhWDR3bUU3dmM3ODlIZFpMbHJhVE9LMDAwUXphVi1XSWNoZTRNS2pwN2l1MVNweklNbkdTN2ZtSlRab25sdTdzYjJ5SGM4WllfdjVxeGlYS19hcW5mZGhtSC1jMFFEX29HckhYZ3NqU3hieDlCdlZaX2ZpeGkyVll2eDZFaTRLc2dkd19MX3Itc0pCZURIUzNlMUtMdkxmaEUxVDJlLS1Ga1ptRDAyTGkwUkRMTQ?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:40.177Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/el-ayuntamiento-de-riba-roja-de-t%C3%BAria-destina-una-partida-de-140.000-euros-para-la-rehabilitaci%C3%B3n-de-las-fachadas%2C-la-evaluaci%C3%B3n-de-los-edificios-y-la-accesibilidad-en-el-interior-de-las-viviendas-del-periodo-2026-2027",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:41.872Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Fyy%2BTlMZfRsadbH3CysQuQ%3D%3D",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento Riba-roja de Túria",
-      "archivedUrl": "https://web.archive.org/web/20261012083227/https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Fyy%2BTlMZfRsadbH3CysQuQ%3D%3D",
-      "archivedAt": "2026-10-12T08:32:20.516Z",
-      "archiveLookup": "none",
-      "archiveCarried": true,
-      "checkedAt": "2026-12-21T09:36:45.768Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-conecta-el-talento-joven-con-su-motor-empresarial-a-trav%C3%A9s-del-nuevo-programa-%22encuentra-talento%22",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:47.661Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-proyecta-un-modelo-de-v%C3%ADas-ciclo-peatonales-de-30-kil%C3%B3metros-para-conectar-el-municipio-con-las-poblaciones-lim%C3%ADtrofes-y-recuperar-la-senda-del-parque-fluvial-del-t%C3%BAria",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:51.187Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNE9UTHIyNXVJTm5NUlJhSkU0YWJ0ZllvTElxWHd4Sm5JTXpLZi1qVUpobFF2V0lNVTVqRUhQZWQ3T2VOeEpJR1JYNzgxYjdsOE1KVnBoVTJhZDhmTDdJdVJ2UVo2M3NiVG9fNE5RMmY5WkR4UGt3Y1EtV1cwak1RczlZOE84ZDY0S3pfV3JNdXhoWXE0UGd0ams4bnlyZw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Fotocasa",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:52.531Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/adjudicaci%C3%B3n-definitiva-subvenciones-a-deportistas-locales-a%C3%B1o-2026",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:53.343Z",
+      "checkedAt": "2026-12-28T09:37:13.558Z",
       "error": null
     },
     {
-      "articleUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbDBKVnlTbmIzckRTZGhPN01Fa1ZjVERpRHdvd0tfQk1mQVRXVGM1SXZBeTlsY2NKSHJTNThmOWREYUtpMGNucU9yQ05wdWwtZkdxYUsyS2pLUWNsZE5xWkxSMm1CbHY5dmxHYVlZUXEyclZpQUZpWUZsYkdycW1aV0lXV3pCcXFVcFkwTnU0MHR6TkVUR2hXWlVDOVg?oc=5",
+      "articleUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMy1nZWlHcE9iNlU0a2FQSmppVnVQSlE1LTYzQUdYbnRMMzRuOW91dmpyRlZ3ckhfcEtVS2tjNk9SV3dCVnU5blh2Ny1taE5QWkU3X0x6ZHZ4RU4taGJKUnMzdXMyZTZia1ZxYmc0MGtTbklaNjFXWFkwa2w0VFQ5V0pBa04wSFVxYXc?oc=5",
       "status": "alive",
       "httpStatus": 200,
-      "articleSource": "Diario de Sevilla",
+      "articleSource": "Actualidad Valencia",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:36:55.097Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:37:20.276Z",
       "error": null
     },
     {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQY1ItNjVDcTFudmNpbk4wWjE5ZmJlSzAzZjJtNGtNT2Y2d1A5YWdnLXNhakQzSTlFRmtMMVdVa1h0RzJhYnlDT2VmZjNfRWRtaF9RMkZVWDN2bkt1aTRpVU9TSzhVT2R0RUZwaFdjNUYwTUppdzVPcDBsenkyLUVoYkRfTi1XaUFxUkNKNmtmdFNyOTdzNS1wSEh6dHZVMVFsNFgyekxtOWNnZ0xfZHNrRTN6dw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Leonoticias",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:01.219Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOUkdiRlBiSlZxQ1hUTFhaVk51WEZGeEwxaDB4ZmJwb0ZBOFRaWUJfRG5WWkh6NjBORXdvRFlJTVlfNnR0MkF1TnpUaDJrN0toQzhxNlJpRFJUQ3UxZkcyV0Y2dmVhaGNKUkhKVG8xQVJvQlZ5aVpmcS1fZVNRY1hjTW9TNE4wQ3JkbDRQQW9IaHRGNDZXZWN0bC1KVE5rMWo1VUI4RjNycU41VXZfSWppZW1ycUpFNmZ3REluQ3pPUTVHdW44MEhNSURGZnRobTN3T1VjaERmNFBKQWl1T3pOcm84NWZXa3M?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Valencia Plaza",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:03.260Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88041-leca-de-riba-roja-reuneix-els-treballs-de-marti-moreno-vicente-gomez-i-david-sanchez.html",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88184-el-consell-aprova-75-milions-per-a-les-obres-del-collegi-cervantes-de-riba-roja.html",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Periòdic del Camp de Túria",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:04.494Z",
+      "checkedAt": "2026-12-28T09:37:30.412Z",
       "error": null
     },
     {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-personal-docente-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "articleUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOY0VzZUZweElHcmFnczlZY250RkpUT3QxaS1IT1lrSGxoTUV0QUdiaUFuekdQVFNXRGMyVDJnLUctVEtMNFFYUnNTYUcxbThPSlUzdlI4LUNwWFF3X3FlcXdNdmNxYmZfOFhEZHJRbGpUQ2x5VEE1R1NyZVlFVFdYQ1pQekpRZTk1VEVXbXZIRFRfcEZMUnVsTy15dEQ4MzVZZFBCcHZfRVBaY2xWcnoxOU5rNDVDaUNZNFhCZ01lVnRFTUVSOHh5aUN2ak4xdTh1aG5aWkRIeHh5dG95RjZfM0pHWnRNTkwtUDUwaUgwdWFUenhpWWpxdzU4dk9JeEI4UlhNUQ?oc=5",
       "status": "alive",
       "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "articleSource": "València Extra",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:06.162Z",
+      "checkedAt": "2026-12-28T09:37:38.297Z",
       "error": null
     },
     {
-      "articleUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMjE4VjlFRjlhWktFSXNSeW1zeE1fYmJaQ3NFM0dLb2Q5bTBtMVJHZmNmZzJvLVhKZGczUjhhSkI0QWFWT3VrSWl2SHplZ2l0ZGdHZTV2cTlETFFINXpQRmNNM0xBamZoWm9fLUtwRm9NSHVMdlBzRkRVNGhOZ3VJcA?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "boletinbien.com",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:08.028Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/el-espai-d%27art-contemporani%2C-e-ca-de-riba-roja-de-t%C3%BAria-se-adentra-en-%E2%80%9Carqueolog%C3%ADas-del-presente.-materia%2C-vac%C3%ADo-y-ceniza%E2%80%9D-en-su-nueva-muestra",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:12.941Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPR3Y0bjV0bTRoTkNxZUY4RXE2ZFpXXzZnQmVBWkdTbWFZc0tpcGxJMGRULUpzd0NENkxCRFZkbDliVmNZUWpjNWF4S2ZVblJ0Q0kwS1BfSjAyTkRVcXV3Z0xHSXdHZUJoalpQZGZ0QldDNlNNWXFvTW82Mmc0TS1OcjlkSmtsSVYyaDc2dHVnZ0swRVBxVjRpbWlXZWVLRjdGSVRkUldQY1VfZGRqWGcyN3dlbTRQZXpJV0dlbTFGVlYwMDFHSzhjdUk3cXYyR19SLTRfZTJMY1poWDJOSUJsd290a2FUMGZiQmE0ZTA5Z1VnZw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Valencia Plaza",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:17.697Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPcGF5dzBYSkJvYzFmS21NUlhzbWpBQ1UyMnZWc3ZmS1FzcF9HTUFfcmZaMVBaY1FwVkpxdE5wM09GRktlNEVLQTY1QXdfdTNWSzFZOXBmU1JsdHpwZUFLRGpDeEc2Z19IVW40bFo2ZG5JTVpIX05pMENYbXRfUEJwNkFkelNVYkVlb0tSRVRSNlh5T0NCU1pPWW9CaHJsbnZoY2pxbWRKY2ViMURCSFVIdnNGQWhSN1otb1Yw0gHAAUFVX3lxTE5mbndKdTZpVGRDTUhZUHBrc08yRjdMRWI5UlEzNHQ1N1FhSUhjN1Y4cC02aWFaVUhyVVQ1bjFjR3lGTkFPOWxqeVBaNi1iaTlZbXZXVHF5VGpmX3NDMVBFbFFYUFpETHAzbGxGbWVFamV4TTEwMFpxdFcxb3BaSjBnaklGeU9YNmk3M1l0a29PTWYtYXdIS0FKMm9qUmNINlMyNnNPNDk5Vnp6cjdCT1NNeEtNWkY0bVd5bVc4eVlFYg?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Las Provincias",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:21.358Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYjRmRVBxaEZtTVBESU0wcmpfZW9Sb3M4djhPbXVfZG1GYzlZNzg5cFlYWTJMU0JnVWtFNDJObnRBeTZnbURBQnhKS1RHckpESWQwVXJwaGpmSF9ONGJJOXM2VTV1N3d3OGdwZWNwc1ZsbTNkYXg2UEozTFE0Rmlya0tYWVllQm0wM25OclBBOGkyNktNMEJjaWJqTzJoMHZjbkJR?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "boletinbien.com",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:23.173Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOT1k5R0hpT2cyMlRvMUJjLW8zWkdJd2RQZ1kxalBZa1c2NUIyT253cTViTTdhaDM5ODlLbVRKb1pieTlIOGJJbl9pcnV4RDZUTHdOalVLMUhpamRsYTVUNEo1NS1qYTNKSjRhZEotbVdNdk0wOEc5R2Y5TWJIclhpb1BsaWxhR3dBTV9waEtYOVk2M0E?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "https://boletinbien.com/",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:25.633Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-se-sube-al-tren-de-la-navidad-para-dinamizar-las-compras-en-el-comercio-local",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:26.932Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87912-riba-roja-es-puja-al-tren-de-nadal-per-a-dinamitzar-les-compres-en-el-comerc-local.html",
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Periòdic del Camp de Túria",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:28.412Z",
+      "checkedAt": "2026-12-28T09:37:44.891Z",
       "error": null
     },
     {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPQnB4MkNER0hZQ1pIMHRCRmVObkVUUDk3U3VOcExnS3BBSTFINjJIeFZDeVNBRXZaRllsWFUzT3o2NEpPY3oyeERPdE9WcXdmNUlhNFJ2QjRaSDRwVzhUaWR2UjQ4Q09fQ2J1dHQ4N3AwV3hjcHBCem05T3RHdG1MYzlRNm5DTXN3NjdOWjNnbDhFM2w2ekRfQy1BRDF3VmtmdzNlUEdxWUhzSlR5b0hiWXZfOXZlZnBrWFZoOVZ2aXVlMC1Uby01MGp3VmV0Rk1yZ1k4aEh6cmRMdGdYSnVPV2lyMTlxMFVHMU04blhFZ9IB9AFBVV95cUxOcjhMOUJNQTZieVdham9rQmtxTkY2dU9FQ0lIY2Y4Ti1NRUZvaklsWHNoZXo1bkh5NnZzTUZMNGZuVlhScnN5LXA4eEFESG1mams2bV83akNpTUtkZHhwRThBWm94R0U1U1l2YnZsbG44N1FvUkJldUpRb1BwWWZoVHg3bmdiNzBPYmRTZnVUakwwVTI5WFZEeGxDRG03UDZ5WUljdlVHTGIyNzZFVXVJOXM5QXJHWWlzZDdRcVlkMGg3dVhOUFBBTDBSRTJGUnJoUVhKOERTX3F4S3M5VXU2RXQ5Um4zc3lCTHVaLVo3aE1Id1VV?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:30.336Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87880-un-projecte-pilot-provat-a-riba-roja-guanya-el-premi-universitari-de-la-sedic-sobre-ia.html",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Periòdic del Camp de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:31.831Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMVc2Y21fTmxqbURDaXR2TE1Qbm13THRlc1BHaVJ5SGNUQl8tb2Z6OE5CWU5NbFUxak1UTlRRWHlhMzVwenBSOGhHeW5vTk1zVGg1SUp4MnNHOGZzckg1MjlybTRLWHJ5Rkp4el90T1lEN2pucWgyM2xqLUN0TDJHWk5BckVyZjdMWXNlam5zVTc0SjVEUXgyOHhxRExJZ2x0dnp5OWJ2QWRwM0xVenpwcTZBUlhRNTJhZlM0MDFB0gHDAUFVX3lxTFBVQnN2VExENE1LN2pSUHU1QWp2QkNQc0ZaaTVMZFpkeVpzYmk2WnZER3ozYzJsZFgzOG5qQnhpcGNxX0RQSFV4NkFOVVNNdEZuMnZuVmcweVYyaFFkUjdYYjRaWFN3Z0x5NDJvVlZIdlFwWUMwT0FsejRibHoxMlExR2N1UnpDOG81N2tuNUc4aG5uMlZZZzlwNFRURnVXdWpVVFFiYUxDMkp1NjBoZG5zRmw0Z2J4Q2E3bkpiYXZRQzhZYw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:34.742Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/un-proyecto-piloto-probado-en-riba-roja-de-t%C3%BAria-gana-el-premio-universitario-de-la-sedic-sobre-inteligencia-artificial",
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:38.017Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:37:50.531Z",
       "error": null
     },
     {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPc21heVZ4TVZkWjFLSGc4RGJjVjQxWkFhX0lHQmtnUzZCT3QzenZqZGc1UFU3dWhKUWhQMHhZNkhYU3Yyek9sbExEcnRIaFBuWnFidEtjM3RDMWZhMFRmQmw3NVBXTHZNeGNTNmpHZGU3VmdEUmtpaDhJN28xSmNqNFZwcVJfdEdGeEI0WDJfLXVmb2RwU1FwMnhNeXNpUnFwR01pcWJrbnI1Y2gtT0pVRVNJRTZlaURISkdLbmxrRmx2cnJoSEZUQm53N1hxZERpdm1tSHZIVFJoZGtaS1pz?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "El Periódico de Aquí",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:39.224Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87851-rescaten-als-ocupants-duna-furgoneta-en-un-accident-en-riba-roja.html",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Periòdic del Camp de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:40.339Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/cartelera-de-cultura-de-enero-a-marzo-2027",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:41.145Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR2t0ek1CU0Z5Tnpzc2xsZ1Zyd1hHVUVnR1JYZ3I3T3YyTXlSR1QwaXdzZnVKZkJUbC1jd3hvRnFrMGJNekpLcW5UWEhnMFZtd1lzS182SDZzYm5QWDJiem9ORHJTMnF3Y3J6TEFLSkJXbjQ2ek5ES2J5WV8xQm5kRXZaXy1hMndKVEY3Tk1td2Rha01KSGVCTlFOMWt0TVlSdXVrN3pNRkZNT3hVZ3dwaHhPRQ?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "elperiodic.com",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:42.420Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdVdBUTFoWXZBN04zTzEtdFZnaUF2TkhIanl5b3E3VkJMbzMyU09Ia0E4V1dselhfZGt5d2NHam1SR1RTVlhfSHNIYllZOHVpMzV6VGotaVZ6R0ZaWFVzRnJYdUhrVmxVOG1EOXM2a202bEJNNDRpVGxkUFpKWDZnSXRfc1ZtRTlrdExmYVlubUdUVFFDaEpfemgwVWViTkhaTFM0TE5veHJOYUd5a3fSAbMBQVVfeXFMT1RqMEd1VlVIVzBRVVJzOGNkakZtbkFQeFhWUGczZW9wR2FwUlp5dmJVT2hvaEdkd0pLMkxnbE5WeWdtWENtZGMzRnRNYnk1WWFPWXhUWmloTDdhbWR4VkxUY0gtMlJVbTVTTGZqMlFLSmE2QW5icE5VeEhPRTNQb3l2X2NQV2NSNWQ2bFRidzNBSU1sM2FZb1g0MFpmTmVnWFY4MTBnSmVRSjRaclczNTAxUDQ?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "7TeleValencia",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:45.586Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTnlxYlBjdDdybTdlelNJLXRubzNWWktRUFhfd0NEQXJmcGVaNVhSTDVRcHhPdG5taURGcm9odks0YWltWm91aWVVNDY2MXl2Sm92dG9Iek9Yd1NpXzlIYW1SdHdETnhSS3pUX0p4RlNYZXNHQklOWGxSZ3NJSkI4VlduTEVBc1ZlcXhudjR0VGhYNnFNZF9uRWlJTElOT281?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Cuestiones Laborales",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:47.232Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQYnVUX0Q1eWM5RUpzVHhjOFN1bXQtM2JFcWRBRFlaam5oWl9qOW5OUWItZnFYZmFxZkhDWndVQjduRjNmMkI3R3V3MEpXRHFhU2Z1dDFocXQxN19iQnkyVW8wZ1BfcHE5Ml9HSndidm12Q0I1cWd1N1ZQWkt4dElJODRpRENuNmRvTURKNlFUM21JaDNsMXhRb05nOW9ScE16ZFdrZ2JDOVJmTmNFdWwwU1VXeUJzUV9aY3hTZ3I0WXlxSGVtdnhCY0RDX0xmbkxRT1pxVGoxSjlHaUhuVzdJMldmNm8?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Valencia Plaza",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:50.521Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/llega-el-patinaje-sobre-hielo-a-riba-roja-para-dinamizar-el-comercio-y-el-ocio-esta-navidad",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:51.853Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQXM4My1lc0hGYThSZk5sazNSN2lUWkp3SGJEVFdvTnNXeG5PRjZ1a0RDNzlkMzBfTGNBRzhKTTZjN0F3bWVUQjhiVGV4QWdwQmJDd3l4Y1lTYmxuTnhZczhHQVFUNUZ0dXk2a1VES0x1WkFheFh0VnhId3VqNUtNdm53eEtVb21RNWdVNDc4MG5jTXp6T29iOGhqa1doUnpiZHRlZ0xrNjJ4dTdwSDlvU1hQUDBBUHlOU0xybVZ5ZFotaE41cE9GelhET1lqRXh3Qkd1UHkxblhLR0xiV0ZrVjdqY3VfZ9IB6wFBVV95cUxPMTFHLWZrWko4Zld3UDRCUjFTLTBqajhwdTkyc015YkhsWURZcVBRSmc3b1lZWk05b3JXLU5TUWdtNXR3bUlocFQ4TThLYy1oVjZqY1J2WVpNUjF6LVVSVXhQUGR1eDd1N1dtN0VIb1VvNFB5QTBTZTFleHdlVjY2V1ZSWkhyRDJDZFh0NlNHVG5jZ3lHZzZ3VVUwMTFtLVRXWk5nZTdvRzBmQjkyR3pUNTBMb2pIVy1OOEZxZ3FjenhTcWRjbVVkMndERVgzMmx5RXhheHg0MjRpc3hQWlZlZm90RVFjbTEwb1p3?oc=5",
+      "articleUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Levante-EMV",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:53.259Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOTFNTU0I1SEdfZ0QxWWpQdERVYmt5X2t0N3Y1OHpYTTc3T19UMUtweUVLd2d1WXd2LV9taEdGb1dMLUExWEx3QURYLTAwVkkwR3AtRGpQWHA0bXhvYmxkdlRyZjhHeVhwd25XWEJqajloRHdMUWJLZ3FqTmhmTnM2UlJWb2hxTWx2Q1hYRVRYdVIzY21Yb1piU0E4WFZVODRUWXBTb0R3aGNUejVHTTFMZ1Q3aUNOOWZ1eXNxbFlmZndkOVFjNzlKZU9VNnBjdHUxRkF4bDQ2eU0yblJydXhzRm1sNlBxazU5N2ZOaXZpT0dTQlljaWVDaUxNMXY3dTZCbUxfSzV1akkxUTRtR0dJT0haVFJtQkFWSWd1NNIBogJBVV95cUxNWnh0V1V0dnFSaFJMWV9tcDZEUXZTRElpOG5OekItdVRqS2xzU0p1M3ZlZm5kay1zc3Q2ZGIyalBFZXB5Q2hMWGxSLUNjSTd3d2dFUzZTRkt4QVhzZmtVUEtGdVNWMl90OG41TThkWVlVQmJGN2drT3NNaW0zY2JMbzRBZVVHaHJoaDlfdVNESWJfRkNCQkstejk3TXNkbXBaS0NIQ01ITzQ0ZEJ6dGdwM3VaMTZlV2hxb1dzQnJwc1p1M0JkMV91VnJKcFppbjB5TWNuNUtvS0owOFN0M0dMbXNmQUNWX0VwcmNfYXFBc0pYbWFxaEdCbjVkajlOMUNXXzFnXzdfZ1NyNUlQSnhBOVk4M1oza1N5U2tkbHN5a3BCQQ?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "El Español",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:54.679Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObkpJZVFvNTRiT1VIWTlIVEJ6eUF4X1BDUi1fM2o2U2FFd29XNWxuSTdzRXlMYXpGanRxOEVST21ySkJPN3FZRUdJRWZseENLc1JRZkdTY2V6RDEyY3NZMGNUMVpqNERIeTIwU0tncWVGLVhYcm9zTEJlYXJ6VWlzLVRjVVZzRkpYaUhKNVI4ZmdkdHNaQVUtOENBUHh3UUczb1dXRjMzaTZWbXNJTXFQR2dHU2RodjBfcUc3RkRkZUhaUG5uek5EMQ?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Radiobanda",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:56.214Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQnh3cE56LW5UN3pnX2RNTG1sdzBkS05NOWVqVVprVjJPVDdSUzN1ZGFSWlRXcjQyYkh3aEZKWUppaUthZ2x1MEFLVVVXdXBOVl8yaktleTZWN1pVbktNbjNPSGRKVEJIbVI0dXVWdDM2OVNudGtmaGJheWlmVXdSLWxVUUJsWWRHQ3MydUVHcXJsaGUyMkc4Uzd0c29TZw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Fotocasa",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:57.905Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcFl0U2dFYTF5Y0JrODRyU09ud2ZBZHRlSmdCRGpoYTVsbmhId3VpVE5oQS10UWU1VkpUU3Zsa2M5UzY1cE9KR2tMenZNYU9qMmptV0NsNmNob3ZJZzMyajRhanJtTktlc1FrLUJ6MXBwVWdqMEJpNmNqNWt3T1VSVEFCS3ZpekZZUUMtdm9vNXlPWk50UnhzVDNlbmZyMU5EQXdiQ29ZVEFQekJkN0RaUmdB0gG3AUFVX3lxTE1JTkxTLUhfSWM5TW1FOHozeEo3UG9pS1NuTmNjdUYwR20zcEkwbUxwQnhzUHZwN3R5elpOLWQtSkNiRFNEVWI3YXRTQTFObUd0d3JzT1RtaGpUOHNxTVF2Mmxad3gyNWlPSzhXcHQxRFR6OUNDRVJZODcyNHdvM2RwOUZSTFo0SFh1QlNBbzdMdHpDVEtlaEN0T2d3aEJFZnlWdU5YMmJ6VVpPdHUtNGV2LXQzRFBycw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "ABC",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:37:59.388Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQjZZOE1zbDhUQ19qcThIZVJxNkwwTDNWRUI3UFlsLW1PZ0l1SHF1UW8xcG1XVVVuZkMtdDJTY29NdHBwQUlDWFFlbGJHWXo4OC1ETk9OZmZMWWRFWE41VDZIalVFZUJ2Qk9tMEl5cGdKb2IzTFFfUmE5eGRzYXVMUTUtX2dERUJHWUFJSHV30gGOAUFVX3lxTFBTWWtuZWlfWGYtWXEtOVZVUUNKVy1qWTVoMkpZTWNheEZlX0dqWXZuM1FidkNLa1hrY3VhMEd2eGVtWmxnUGp3STlqcThsd0VrNWRGcTUtZzdxMFFBcFZFaWl0bUxvQ09ZZEpCdUtpVlRDUVl1RnJ2MnIxaEdfLTE2cmFHcENCU3cwa01UZWc?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "LaSexta",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:01.068Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQlBWNEdXX2pvRFF1NmE1UlBZOTFaSVBZaXQxTGRrRUZHZTJSZjN1YjZkOGpsbEp5S2wwR1NlUG91T3g3ZzFPSU1BN2JYQmVSemxkeE9tX09uX2tqaWFIaERpY01oNDFvOE1rdDFCc3ZzZ3dzUGFCaThoR0RQNHgzM2FMdG9uX0ZJQmRFYVZqckFPWjFGUHBPbHBYUTVuMzh3OFVPMlJ2VDZKV0lPZUZSMHBCem5CZ1I1bEFoWkFZMkRJc1E?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "El Periódico de Aquí",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:02.705Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb0Z4U2k4YkpURjJzLVZEX01CVFdlSE9DSVFZQW4zOE9IRE9mMFpVcXdfYzB1Z0R5YVUwSXlweER4bExKeGMtbUJkVnp0RUFLWmhDQUhjeDZaZVZJcWtSQmN4aE85TW80bnMzX1JBUW1zYkw1S0JmZjNJSi1sdE8tMU5WRVlwZ0tSMDBxWFdaV01fSlVLVFJqQWpNUTJiOHNnTHhKdS1wQ2ZVT1MwUGNPX3Znd3NMdw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Mundo Deportivo",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:06.873Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87629-quatre-ferits-en-un-accident-en-la-3-en-riba-roja.html",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Periòdic del Camp de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:08.806Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQNTlCa0pGSTJkVDI2ckpiSUl4Q2piY1RiOWliOG9QSGtLS2tqMXBpUnVMNVRsdHFXNkU2d1N0QTlCVG9qR3VKS0dMbEpfTDRfQld3QVpGTlZhWDZJTll1cFE0SENoanNhMzdnbWtSS3FmY1hiNjZWb3MwTjF2LXpXSmFGVmJuQVRRYnl0UWRoUVdQODk3N0p6aXJfZTVyUkFJWDFMd205NE83QVc1UnE4TURwY0hqRHJCUzZSSzlsdi1HdFB4cHJmaTBqUmQzLXJxcTFBeVlDNG53cnJLb2RWYktUVHozb0950gHuAUFVX3lxTFBOWGJKWFFfN3pzVjZTcVczblRfZ0hRNUlyQ3d0Z0R5cVV4cGQxN2tkQS1QVm0zMVJmZ2dQVURpTm1Xa2tMV2VVV0JMSnN0VFkzbVlNUURTdFprVkZmZndjX0xQdlVhY2ZmS25EdXp3ZFh6MkNTNmRVcnctUk9wMVhNZjBSUFgyYlAyV3VONUZFWUhOQm03d0h1T09ULWJqOXNZdUdpNUNlWUUwVWZhMk1QNDFubU9USVg0TkNreTM4aGgwTlpZWTU1MFBMYzdCZlJqeHhoT3E4eEJoMGVOY1FCWVRHczdrYVA0UWl6Qmc?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:10.395Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWHhfR1pqNnkxV0wwSF93XzZlN2IzTXJjSlZMNkw0VFZ3T0hkQVEzV3RKRTI1RHdabEtBNzVwaXBCbUdBZjlaZlFsZ2NCal9VY1NuVGx0ZnpzSXlkcG4wck5QVjl5bjY0RFpMMHUtTnMyR0ljX1hyYVVIdW5USFlCcWNBQXU3aDFHZlNrRDdmZnpoQWhmWEE?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Turisme Comunitat Valenciana",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:12.225Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/listado-de-alumnado-trabajador-preseleccionado-para-participar-en-el-proceso-de-selecci%C3%B3n-del-programa-talent-jove-ribactiva%2C-correspondiente-al-expediente-fotav/2026/17/46",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:14.358Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:37:56.823Z",
       "error": null
     },
     {
@@ -1574,8 +1134,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:16.364Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:38:02.805Z",
       "error": null
     },
     {
@@ -1585,8 +1145,8 @@
       "articleSource": "Levante-EMV",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:20.974Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:38:08.901Z",
       "error": null
     },
     {
@@ -1597,7 +1157,570 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:22.586Z",
+      "checkedAt": "2026-12-28T09:38:16.130Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-destina-17.200-euros-para-las-asociaciones-de-vecinos-y-las-comisiones-de-fiestas-de-las-urbanizaciones-para-promocionar-las-actividades-y-los-actos-festivos-de-este-a%C3%B1o",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:38:23.322Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-reclama-a-la-generalitat-la-reactivaci%C3%B3n-del-proyecto-para-prolongar-la-llegada-del-metro-hasta-el-centro-del-casco-urbano-y-una-pasarela-en-val%C3%A8ncia-la-vella",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": "http://web.archive.org/web/20261130092716/https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-reclama-a-la-generalitat-la-reactivaci%C3%B3n-del-proyecto-para-prolongar-la-llegada-del-metro-hasta-el-centro-del-casco-urbano-y-una-pasarela-en-val%C3%A8ncia-la-vella",
+      "archivedAt": "2026-12-28T09:38:23.799Z",
+      "archiveLookup": "found",
+      "checkedAt": "2026-12-28T09:38:29.800Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUW9pVEFMc1NpRjhydG5DUjBSLVJOc05TLU4tM1ZYYmRNOGNIMXpKek50R09oNE8tYlNkVC1zLWV0czAtc3FLTXg0bk5lbW1qLXlCNFlOMjNpdUh5Zm5wQ2tQVm1CbmFFdGVDVGcwWmwzRnRkQS15ejlRRFZrZWhldXR6Q1FSVTZadDFOdW96YW02bTdtNkQ0WlZHSVpwQ3p3bDlQeGxYUHU5bTNTM3VvRmJKMnQ3aVBrd2fSAb8BQVVfeXFMTzNWR0RVSWhhUGgxUUVwSm03NnI0cUNjT0VHSHJpeV9GTXZNWmEyR3V1REV4UXBjcmxnaC12emtfX2NJV0w2OUt0ODZGWVZlVHFZSDZoX1hHTG5hQ2NZSjl3MTR5MnAxQm9Jd2lSaXhkZk5QVVJuT2x2eUZ5NE5USjNUYmp3elZ5SUdBZTM5TFI5a0dSc0RSMlFkajdMdjcxUGFEYmg0NlNvVTJWMDY1TEFsN3VUUHVnUGd4dzU4alk?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Las Provincias",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:38:36.137Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-repartir%C3%A1-de-forma-gratuita-m%C3%A1s-de-2.000-helados-a-las-personas-asistentes-al-cinema-d%27estiu",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": "http://web.archive.org/web/20261130092839/https://www.ribarroja.es/es/noticia/riba-roja-repartir%C3%A1-de-forma-gratuita-m%C3%A1s-de-2.000-helados-a-las-personas-asistentes-al-cinema-d%27estiu",
+      "archivedAt": "2026-12-21T09:36:04.281Z",
+      "archiveLookup": "failed",
+      "archiveCarried": true,
+      "checkedAt": "2026-12-28T09:38:42.410Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOT3hWdHJ6S1V5cld5eU96cHBKOWF3bHd3MmhSYkRJSV94YTRMRkVKSUM4S0hKc004amFuTFFKbG5fU3hVM2w0NFB6SHp2VnowcUh0bjhVTW1Pejg0bHVNSFZIWE5NbVFUcWxMNndHa0kxNnluSS1WUXRNTHdxNXZ2N2pwbnRuWlk1WG9LaU5YYWZITkxDUkd6TnhYU2RZdXdobHFoZlhidXhvNk9JRzFQV3JabS1ESTIzWmh4U0NyVmtGYVBKQnR3NTE4TEJjQXcyUDJxczRIRQ?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:38:50.521Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPaUVYTmFvWmpPUXJTUEIyMWp4ZGZ3M3BqaHlhNnAxbWhwZmY3a3VBN0hLOG85N05BbTVBZGxCYU50c2R5SDFMNDI4YVc4cm5fR1B0Tk1feXNLYUJtalQxa09hZmJVVGVQSG9nbTU1RUdzUG9QSnNEUWttUWVZMTNIUUd4bWxRcE4yX2hSUGNIYUs0c3d2MG1Uc0I0Nk9RWllhZ29aV0lTSFkzVEtRNjVxZ0F6SGc2LV95WjNXRTh30gHDAUFVX3lxTE1XLV95djhoZU5WUzFpbmZhWDR3bUU3dmM3ODlIZFpMbHJhVE9LMDAwUXphVi1XSWNoZTRNS2pwN2l1MVNweklNbkdTN2ZtSlRab25sdTdzYjJ5SGM4WllfdjVxeGlYS19hcW5mZGhtSC1jMFFEX29HckhYZ3NqU3hieDlCdlZaX2ZpeGkyVll2eDZFaTRLc2dkd19MX3Itc0pCZURIUzNlMUtMdkxmaEUxVDJlLS1Ga1ptRDAyTGkwUkRMTQ?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:38:57.576Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-ayuntamiento-de-riba-roja-de-t%C3%BAria-destina-una-partida-de-140.000-euros-para-la-rehabilitaci%C3%B3n-de-las-fachadas%2C-la-evaluaci%C3%B3n-de-los-edificios-y-la-accesibilidad-en-el-interior-de-las-viviendas-del-periodo-2026-2027",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:39:07.153Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Fyy%2BTlMZfRsadbH3CysQuQ%3D%3D",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento Riba-roja de Túria",
+      "archivedUrl": "https://web.archive.org/web/20261012083227/https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=Fyy%2BTlMZfRsadbH3CysQuQ%3D%3D",
+      "archivedAt": "2026-10-12T08:32:20.516Z",
+      "archiveLookup": "failed",
+      "archiveCarried": true,
+      "checkedAt": "2026-12-28T09:39:13.369Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-conecta-el-talento-joven-con-su-motor-empresarial-a-trav%C3%A9s-del-nuevo-programa-%22encuentra-talento%22",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:39:21.661Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-proyecta-un-modelo-de-v%C3%ADas-ciclo-peatonales-de-30-kil%C3%B3metros-para-conectar-el-municipio-con-las-poblaciones-lim%C3%ADtrofes-y-recuperar-la-senda-del-parque-fluvial-del-t%C3%BAria",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:39:31.647Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNmNGQ0ZYZ19FZXhHeVNvWF95a0NYY2M5b0NKT2VvRXlOMV9EbjlObTVBb3R1R1YtWVVldEtBUy1DN3ZSdG1mVjkwUVVhaDdBWjJGWkFmUWg1aU94aU9iRk1YVHJDQUFXZXJJdDRMUVR1LVBjVDJtbEdYbm9LNkJGcF96VlZIYzNEVjZWaFA0R2NmZTFzYXlNYlZPQVAyQ1HSAaQBQVVfeXFMUGV4Y25wWjRCZjBzZkJpWFVPd1hyMGRMM0MybzNwWHhlLTB4Ymp3eTEwb1RrY0kxc1NqMUdta0ZDM0N0aHZkRVN1dlB1Y3pINGhsZmM2Z0F0YmIzcHM5SFJxeXMtenAyZlVfMDlmRF9XOTdlZWlDRDFxRHFLM3pKU0szdDd5V1hNbFpfX2Vza3RQZEJsMTZTQmJLTWJKTVNfRTdpTkE?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:39:40.872Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPNUMwSDItMkJCbV9qOW1Yd0w3cFlUVnhFTkRwVTRyMmhVZXlmNXlLSm1JangwekllRk5RbzFKVHVmaklIQ2Q2Q3lZcVY5NlhDS1JYR2xnWFZPbUs1VHc0VmlkNURoWFk4TTl4MjdCSG9ISnYycUpockpaR01uTExhNEZPSEpfeUFCMktmZHBNbVRjVno5ZG9ULU9Udk5WcGV0aGZNMVhFN2RFZVM5N0VIZWNXbUl4aGxSV1RhakdJYTdpQkdJSUR6a0pSZ2w4WTNDR0Z5T3FzOEFXWEM1RnJpYXpIbWRIWmc?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Valencia Plaza",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:39:52.095Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88231-redit-i-lajuntament-de-riba-roja-impulsen-la-innovacio-industrial-i-la-compra-publica-dinnovacio.html",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Periòdic del Camp de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:39:59.232Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPRndhWFF6cXg0QTg5amtZaW9SQ2FnUDJ1YmppejdtdElEcmxCa2lTY0RsXy11NE1ndWpEaWhtU2dTZDBOcnpDNEI3WkZOQ05yNDFHV3NsRGV0UWhmaDF2VUJLbUl6NUxwWFZsaUdDSWpGTDFCcktNSW9RTzJQYW1ZZ3I2RHZKOEZRX3E5a1RzdzlYTHZBc0RoMUdWT1hJNlkta2U0Umx4WHUtRDl1eVVOdk5MQ3Y1YjdmaXlCckpBY2U3emdlOERHdkFDdE52RlZ3bng1N3dNT0sybTJIamxoaWMxUjk?oc=5",
+      "status": "dead",
+      "httpStatus": 429,
+      "articleSource": "El Periódico de Aquí",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:40:05.680Z",
+      "error": "HTTP 429"
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/bon-nadal-i-feli%C3%A7-any-nou-2027",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:40:12.273Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGNCQ1htMncyamNoTG1zOWJGQVJ2ZjVlSF85TlpkWDlwZVVuUXNCMVZzaWRDc2JXWEtfM01KRWE2SExaZkxjbG1qcGcxUGhqMjZUTUgzdHRFSEFGbXpYZEczSnVQenVMQWxOQnFlQWZ6RmtYTXpKSnJ6em1UQ2pwOXhaWnhqTDRIaVF0dDhWX0FpcXkyajRxSWlrLTRRQzdaMHQ3cnBpdVk3QXExc1Uw?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Diario Sur",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:40:21.614Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQXRzZDRDS21OYTdiREp6Skk1UGppQ3BmX2h1d0RQWVQxWUotcjd4Y05vWlJnd3AyX0NXX2h1V1VUS0JRcDJCUk5ZX0Vuei1ZZVJWd1k2b05MajRFdDlpNzJvU21mX24taXVmTDg1VkQxdVB4OV80ZjRQN1N3ZjY2TVQ5ODk?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "boletinbien.com",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:40:33.046Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQYk5BaFZTVVJpbUxtOFJILWo2UVpSUjg1Z1Q3VENBcGVoVVBhSDcxS05nZlEzQ25IOU9sdi1iQ0M2enZteTJQNmlpT3ZRbERrd2poVFJ6YnB3ZUNFZzlDN3FPWTJUdWpJbkZPSktCSWZVT3ROQWl2T2ZERXhQU25zM3BSNnpNRFVxZUlCMjJ0SlU0b3hZZ0l3?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Fotocasa",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:40:39.256Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxNNE9UTHIyNXVJTm5NUlJhSkU0YWJ0ZllvTElxWHd4Sm5JTXpLZi1qVUpobFF2V0lNVTVqRUhQZWQ3T2VOeEpJR1JYNzgxYjdsOE1KVnBoVTJhZDhmTDdJdVJ2UVo2M3NiVG9fNE5RMmY5WkR4UGt3Y1EtV1cwak1RczlZOE84ZDY0S3pfV3JNdXhoWXE0UGd0ams4bnlyZw?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Fotocasa",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:40:46.726Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/adjudicaci%C3%B3n-definitiva-subvenciones-a-deportistas-locales-a%C3%B1o-2026",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:40:53.730Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbDBKVnlTbmIzckRTZGhPN01Fa1ZjVERpRHdvd0tfQk1mQVRXVGM1SXZBeTlsY2NKSHJTNThmOWREYUtpMGNucU9yQ05wdWwtZkdxYUsyS2pLUWNsZE5xWkxSMm1CbHY5dmxHYVlZUXEyclZpQUZpWUZsYkdycW1aV0lXV3pCcXFVcFkwTnU0MHR6TkVUR2hXWlVDOVg?oc=5",
+      "status": "dead",
+      "httpStatus": 429,
+      "articleSource": "Diario de Sevilla",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:41:00.044Z",
+      "error": "HTTP 429"
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOUkdiRlBiSlZxQ1hUTFhaVk51WEZGeEwxaDB4ZmJwb0ZBOFRaWUJfRG5WWkh6NjBORXdvRFlJTVlfNnR0MkF1TnpUaDJrN0toQzhxNlJpRFJUQ3UxZkcyV0Y2dmVhaGNKUkhKVG8xQVJvQlZ5aVpmcS1fZVNRY1hjTW9TNE4wQ3JkbDRQQW9IaHRGNDZXZWN0bC1KVE5rMWo1VUI4RjNycU41VXZfSWppZW1ycUpFNmZ3REluQ3pPUTVHdW44MEhNSURGZnRobTN3T1VjaERmNFBKQWl1T3pOcm84NWZXa3M?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Valencia Plaza",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:41:06.294Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88041-leca-de-riba-roja-reuneix-els-treballs-de-marti-moreno-vicente-gomez-i-david-sanchez.html",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Periòdic del Camp de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:41:12.272Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/acta-de-resoluci%C3%B3n-de-alegaciones-y-definitiva-personal-docente-programa-talent-jove-ribactiva-%28fotav/2026/17/46%29",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:41:18.637Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/el-espai-d%27art-contemporani%2C-e-ca-de-riba-roja-de-t%C3%BAria-se-adentra-en-%E2%80%9Carqueolog%C3%ADas-del-presente.-materia%2C-vac%C3%ADo-y-ceniza%E2%80%9D-en-su-nueva-muestra",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:41:27.328Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYjRmRVBxaEZtTVBESU0wcmpfZW9Sb3M4djhPbXVfZG1GYzlZNzg5cFlYWTJMU0JnVWtFNDJObnRBeTZnbURBQnhKS1RHckpESWQwVXJwaGpmSF9ONGJJOXM2VTV1N3d3OGdwZWNwc1ZsbTNkYXg2UEozTFE0Rmlya0tYWVllQm0wM25OclBBOGkyNktNMEJjaWJqTzJoMHZjbkJR?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "boletinbien.com",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:41:33.488Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOT1k5R0hpT2cyMlRvMUJjLW8zWkdJd2RQZ1kxalBZa1c2NUIyT253cTViTTdhaDM5ODlLbVRKb1pieTlIOGJJbl9pcnV4RDZUTHdOalVLMUhpamRsYTVUNEo1NS1qYTNKSjRhZEotbVdNdk0wOEc5R2Y5TWJIclhpb1BsaWxhR3dBTV9waEtYOVk2M0E?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "https://boletinbien.com/",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:41:40.557Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-se-sube-al-tren-de-la-navidad-para-dinamizar-las-compras-en-el-comercio-local",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:41:47.528Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87912-riba-roja-es-puja-al-tren-de-nadal-per-a-dinamitzar-les-compres-en-el-comerc-local.html",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Periòdic del Camp de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:41:54.267Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPQnB4MkNER0hZQ1pIMHRCRmVObkVUUDk3U3VOcExnS3BBSTFINjJIeFZDeVNBRXZaRllsWFUzT3o2NEpPY3oyeERPdE9WcXdmNUlhNFJ2QjRaSDRwVzhUaWR2UjQ4Q09fQ2J1dHQ4N3AwV3hjcHBCem05T3RHdG1MYzlRNm5DTXN3NjdOWjNnbDhFM2w2ekRfQy1BRDF3VmtmdzNlUEdxWUhzSlR5b0hiWXZfOXZlZnBrWFZoOVZ2aXVlMC1Uby01MGp3VmV0Rk1yZ1k4aEh6cmRMdGdYSnVPV2lyMTlxMFVHMU04blhFZ9IB9AFBVV95cUxOcjhMOUJNQTZieVdham9rQmtxTkY2dU9FQ0lIY2Y4Ti1NRUZvaklsWHNoZXo1bkh5NnZzTUZMNGZuVlhScnN5LXA4eEFESG1mams2bV83akNpTUtkZHhwRThBWm94R0U1U1l2YnZsbG44N1FvUkJldUpRb1BwWWZoVHg3bmdiNzBPYmRTZnVUakwwVTI5WFZEeGxDRG03UDZ5WUljdlVHTGIyNzZFVXVJOXM5QXJHWWlzZDdRcVlkMGg3dVhOUFBBTDBSRTJGUnJoUVhKOERTX3F4S3M5VXU2RXQ5Um4zc3lCTHVaLVo3aE1Id1VV?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:42:03.006Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87880-un-projecte-pilot-provat-a-riba-roja-guanya-el-premi-universitari-de-la-sedic-sobre-ia.html",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Periòdic del Camp de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:42:12.550Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMVc2Y21fTmxqbURDaXR2TE1Qbm13THRlc1BHaVJ5SGNUQl8tb2Z6OE5CWU5NbFUxak1UTlRRWHlhMzVwenBSOGhHeW5vTk1zVGg1SUp4MnNHOGZzckg1MjlybTRLWHJ5Rkp4el90T1lEN2pucWgyM2xqLUN0TDJHWk5BckVyZjdMWXNlam5zVTc0SjVEUXgyOHhxRExJZ2x0dnp5OWJ2QWRwM0xVenpwcTZBUlhRNTJhZlM0MDFB0gHDAUFVX3lxTFBVQnN2VExENE1LN2pSUHU1QWp2QkNQc0ZaaTVMZFpkeVpzYmk2WnZER3ozYzJsZFgzOG5qQnhpcGNxX0RQSFV4NkFOVVNNdEZuMnZuVmcweVYyaFFkUjdYYjRaWFN3Z0x5NDJvVlZIdlFwWUMwT0FsejRibHoxMlExR2N1UnpDOG81N2tuNUc4aG5uMlZZZzlwNFRURnVXdWpVVFFiYUxDMkp1NjBoZG5zRmw0Z2J4Q2E3bkpiYXZRQzhZYw?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:42:19.163Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/un-proyecto-piloto-probado-en-riba-roja-de-t%C3%BAria-gana-el-premio-universitario-de-la-sedic-sobre-inteligencia-artificial",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:42:28.677Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/87851-rescaten-als-ocupants-duna-furgoneta-en-un-accident-en-riba-roja.html",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Periòdic del Camp de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:42:38.788Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/cartelera-de-cultura-de-enero-a-marzo-2027",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:42:44.379Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTVFEWkxlX3lsSnhXZnFzb282WjE3WWc2MXJmczFYUm9ZNWU5aWxYUm9qUC1XZFVRVmRza190c2FHYlFWSVBWcnhnLUVhaW1jNG5UV0hSQXV4NjVXcGFyeHBtS0xmR0VUdlZkTGY4VS1xR1E1TTdxUWFwNXJDZEEtT1c3SzBkV0xrekFZMXdPRHJFM0Z5VlYtRkhsZXNGVVdz?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Fotocasa",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:42:51.246Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR2t0ek1CU0Z5Tnpzc2xsZ1Zyd1hHVUVnR1JYZ3I3T3YyTXlSR1QwaXdzZnVKZkJUbC1jd3hvRnFrMGJNekpLcW5UWEhnMFZtd1lzS182SDZzYm5QWDJiem9ORHJTMnF3Y3J6TEFLSkJXbjQ2ek5ES2J5WV8xQm5kRXZaXy1hMndKVEY3Tk1td2Rha01KSGVCTlFOMWt0TVlSdXVrN3pNRkZNT3hVZ3dwaHhPRQ?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "elperiodic.com",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:43:00.745Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQdVdBUTFoWXZBN04zTzEtdFZnaUF2TkhIanl5b3E3VkJMbzMyU09Ia0E4V1dselhfZGt5d2NHam1SR1RTVlhfSHNIYllZOHVpMzV6VGotaVZ6R0ZaWFVzRnJYdUhrVmxVOG1EOXM2a202bEJNNDRpVGxkUFpKWDZnSXRfc1ZtRTlrdExmYVlubUdUVFFDaEpfemgwVWViTkhaTFM0TE5veHJOYUd5a3fSAbMBQVVfeXFMT1RqMEd1VlVIVzBRVVJzOGNkakZtbkFQeFhWUGczZW9wR2FwUlp5dmJVT2hvaEdkd0pLMkxnbE5WeWdtWENtZGMzRnRNYnk1WWFPWXhUWmloTDdhbWR4VkxUY0gtMlJVbTVTTGZqMlFLSmE2QW5icE5VeEhPRTNQb3l2X2NQV2NSNWQ2bFRidzNBSU1sM2FZb1g0MFpmTmVnWFY4MTBnSmVRSjRaclczNTAxUDQ?oc=5",
+      "status": "dead",
+      "httpStatus": 429,
+      "articleSource": "7TeleValencia",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:43:26.315Z",
+      "error": "HTTP 429"
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTnlxYlBjdDdybTdlelNJLXRubzNWWktRUFhfd0NEQXJmcGVaNVhSTDVRcHhPdG5taURGcm9odks0YWltWm91aWVVNDY2MXl2Sm92dG9Iek9Yd1NpXzlIYW1SdHdETnhSS3pUX0p4RlNYZXNHQklOWGxSZ3NJSkI4VlduTEVBc1ZlcXhudjR0VGhYNnFNZF9uRWlJTElOT281?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Cuestiones Laborales",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:43:33.058Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNbFVhWGs3cnhvSWtlTDRhd2l3eE1lakdJMktZUG91aDhfS2ZDa1UzTmM3QXVyeklSTkpOVy1hRnhCdktLRUQxN1JhUU5YYWIzOXdHbDlGODNESmUxNm9MNGRUZTBhMUFKazB2eGw4OGc1c3NpeHYtbmQ4RGhIR255VUdiTVV2Y1FPd1FYYVNzVTRMVEVGLU1PTDhsRUlza2dUTkFzblc5c25JaWdSbXZyZW03NlVVNXN5S3RzRmpVeVo?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Equipamiento y Servicios Municipales",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:43:39.258Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/llega-el-patinaje-sobre-hielo-a-riba-roja-para-dinamizar-el-comercio-y-el-ocio-esta-navidad",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:43:46.695Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNQXM4My1lc0hGYThSZk5sazNSN2lUWkp3SGJEVFdvTnNXeG5PRjZ1a0RDNzlkMzBfTGNBRzhKTTZjN0F3bWVUQjhiVGV4QWdwQmJDd3l4Y1lTYmxuTnhZczhHQVFUNUZ0dXk2a1VES0x1WkFheFh0VnhId3VqNUtNdm53eEtVb21RNWdVNDc4MG5jTXp6T29iOGhqa1doUnpiZHRlZ0xrNjJ4dTdwSDlvU1hQUDBBUHlOU0xybVZ5ZFotaE41cE9GelhET1lqRXh3Qkd1UHkxblhLR0xiV0ZrVjdqY3VfZ9IB6wFBVV95cUxPMTFHLWZrWko4Zld3UDRCUjFTLTBqajhwdTkyc015YkhsWURZcVBRSmc3b1lZWk05b3JXLU5TUWdtNXR3bUlocFQ4TThLYy1oVjZqY1J2WVpNUjF6LVVSVXhQUGR1eDd1N1dtN0VIb1VvNFB5QTBTZTFleHdlVjY2V1ZSWkhyRDJDZFh0NlNHVG5jZ3lHZzZ3VVUwMTFtLVRXWk5nZTdvRzBmQjkyR3pUNTBMb2pIVy1OOEZxZ3FjenhTcWRjbVVkMndERVgzMmx5RXhheHg0MjRpc3hQWlZlZm90RVFjbTEwb1p3?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:43:57.043Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMinAJBVV95cUxOTFNTU0I1SEdfZ0QxWWpQdERVYmt5X2t0N3Y1OHpYTTc3T19UMUtweUVLd2d1WXd2LV9taEdGb1dMLUExWEx3QURYLTAwVkkwR3AtRGpQWHA0bXhvYmxkdlRyZjhHeVhwd25XWEJqajloRHdMUWJLZ3FqTmhmTnM2UlJWb2hxTWx2Q1hYRVRYdVIzY21Yb1piU0E4WFZVODRUWXBTb0R3aGNUejVHTTFMZ1Q3aUNOOWZ1eXNxbFlmZndkOVFjNzlKZU9VNnBjdHUxRkF4bDQ2eU0yblJydXhzRm1sNlBxazU5N2ZOaXZpT0dTQlljaWVDaUxNMXY3dTZCbUxfSzV1akkxUTRtR0dJT0haVFJtQkFWSWd1NNIBogJBVV95cUxNWnh0V1V0dnFSaFJMWV9tcDZEUXZTRElpOG5OekItdVRqS2xzU0p1M3ZlZm5kay1zc3Q2ZGIyalBFZXB5Q2hMWGxSLUNjSTd3d2dFUzZTRkt4QVhzZmtVUEtGdVNWMl90OG41TThkWVlVQmJGN2drT3NNaW0zY2JMbzRBZVVHaHJoaDlfdVNESWJfRkNCQkstejk3TXNkbXBaS0NIQ01ITzQ0ZEJ6dGdwM3VaMTZlV2hxb1dzQnJwc1p1M0JkMV91VnJKcFppbjB5TWNuNUtvS0owOFN0M0dMbXNmQUNWX0VwcmNfYXFBc0pYbWFxaEdCbjVkajlOMUNXXzFnXzdfZ1NyNUlQSnhBOVk4M1oza1N5U2tkbHN5a3BCQQ?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "El Español",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:44:03.434Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQnh3cE56LW5UN3pnX2RNTG1sdzBkS05NOWVqVVprVjJPVDdSUzN1ZGFSWlRXcjQyYkh3aEZKWUppaUthZ2x1MEFLVVVXdXBOVl8yaktleTZWN1pVbktNbjNPSGRKVEJIbVI0dXVWdDM2OVNudGtmaGJheWlmVXdSLWxVUUJsWWRHQ3MydUVHcXJsaGUyMkc4Uzd0c29TZw?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Fotocasa",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:44:10.995Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOcFl0U2dFYTF5Y0JrODRyU09ud2ZBZHRlSmdCRGpoYTVsbmhId3VpVE5oQS10UWU1VkpUU3Zsa2M5UzY1cE9KR2tMenZNYU9qMmptV0NsNmNob3ZJZzMyajRhanJtTktlc1FrLUJ6MXBwVWdqMEJpNmNqNWt3T1VSVEFCS3ZpekZZUUMtdm9vNXlPWk50UnhzVDNlbmZyMU5EQXdiQ29ZVEFQekJkN0RaUmdB0gG3AUFVX3lxTE1JTkxTLUhfSWM5TW1FOHozeEo3UG9pS1NuTmNjdUYwR20zcEkwbUxwQnhzUHZwN3R5elpOLWQtSkNiRFNEVWI3YXRTQTFObUd0d3JzT1RtaGpUOHNxTVF2Mmxad3gyNWlPSzhXcHQxRFR6OUNDRVJZODcyNHdvM2RwOUZSTFo0SFh1QlNBbzdMdHpDVEtlaEN0T2d3aEJFZnlWdU5YMmJ6VVpPdHUtNGV2LXQzRFBycw?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "ABC",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:44:17.289Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPQjZZOE1zbDhUQ19qcThIZVJxNkwwTDNWRUI3UFlsLW1PZ0l1SHF1UW8xcG1XVVVuZkMtdDJTY29NdHBwQUlDWFFlbGJHWXo4OC1ETk9OZmZMWWRFWE41VDZIalVFZUJ2Qk9tMEl5cGdKb2IzTFFfUmE5eGRzYXVMUTUtX2dERUJHWUFJSHV30gGOAUFVX3lxTFBTWWtuZWlfWGYtWXEtOVZVUUNKVy1qWTVoMkpZTWNheEZlX0dqWXZuM1FidkNLa1hrY3VhMEd2eGVtWmxnUGp3STlqcThsd0VrNWRGcTUtZzdxMFFBcFZFaWl0bUxvQ09ZZEpCdUtpVlRDUVl1RnJ2MnIxaEdfLTE2cmFHcENCU3cwa01UZWc?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "LaSexta",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:44:25.577Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQlBWNEdXX2pvRFF1NmE1UlBZOTFaSVBZaXQxTGRrRUZHZTJSZjN1YjZkOGpsbEp5S2wwR1NlUG91T3g3ZzFPSU1BN2JYQmVSemxkeE9tX09uX2tqaWFIaERpY01oNDFvOE1rdDFCc3ZzZ3dzUGFCaThoR0RQNHgzM2FMdG9uX0ZJQmRFYVZqckFPWjFGUHBPbHBYUTVuMzh3OFVPMlJ2VDZKV0lPZUZSMHBCem5CZ1I1bEFoWkFZMkRJc1E?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "El Periódico de Aquí",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:44:31.583Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQb0Z4U2k4YkpURjJzLVZEX01CVFdlSE9DSVFZQW4zOE9IRE9mMFpVcXdfYzB1Z0R5YVUwSXlweER4bExKeGMtbUJkVnp0RUFLWmhDQUhjeDZaZVZJcWtSQmN4aE85TW80bnMzX1JBUW1zYkw1S0JmZjNJSi1sdE8tMU5WRVlwZ0tSMDBxWFdaV01fSlVLVFJqQWpNUTJiOHNnTHhKdS1wQ2ZVT1MwUGNPX3Znd3NMdw?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Mundo Deportivo",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:44:40.897Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQNTlCa0pGSTJkVDI2ckpiSUl4Q2piY1RiOWliOG9QSGtLS2tqMXBpUnVMNVRsdHFXNkU2d1N0QTlCVG9qR3VKS0dMbEpfTDRfQld3QVpGTlZhWDZJTll1cFE0SENoanNhMzdnbWtSS3FmY1hiNjZWb3MwTjF2LXpXSmFGVmJuQVRRYnl0UWRoUVdQODk3N0p6aXJfZTVyUkFJWDFMd205NE83QVc1UnE4TURwY0hqRHJCUzZSSzlsdi1HdFB4cHJmaTBqUmQzLXJxcTFBeVlDNG53cnJLb2RWYktUVHozb0950gHuAUFVX3lxTFBOWGJKWFFfN3pzVjZTcVczblRfZ0hRNUlyQ3d0Z0R5cVV4cGQxN2tkQS1QVm0zMVJmZ2dQVURpTm1Xa2tMV2VVV0JMSnN0VFkzbVlNUURTdFprVkZmZndjX0xQdlVhY2ZmS25EdXp3ZFh6MkNTNmRVcnctUk9wMVhNZjBSUFgyYlAyV3VONUZFWUhOQm03d0h1T09ULWJqOXNZdUdpNUNlWUUwVWZhMk1QNDFubU9USVg0TkNreTM4aGgwTlpZWTU1MFBMYzdCZlJqeHhoT3E4eEJoMGVOY1FCWVRHczdrYVA0UWl6Qmc?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:44:48.516Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPWHhfR1pqNnkxV0wwSF93XzZlN2IzTXJjSlZMNkw0VFZ3T0hkQVEzV3RKRTI1RHdabEtBNzVwaXBCbUdBZjlaZlFsZ2NCal9VY1NuVGx0ZnpzSXlkcG4wck5QVjl5bjY0RFpMMHUtTnMyR0ljX1hyYVVIdW5USFlCcWNBQXU3aDFHZlNrRDdmZnpoQWhmWEE?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Turisme Comunitat Valenciana",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:44:56.347Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://www.ribarroja.es/es/noticia/listado-de-alumnado-trabajador-preseleccionado-para-participar-en-el-proceso-de-selecci%C3%B3n-del-programa-talent-jove-ribactiva%2C-correspondiente-al-expediente-fotav/2026/17/46",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Ayuntamiento de Riba-roja de Túria",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:45:02.361Z",
       "error": null
     },
     {
@@ -1607,8 +1730,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:25.656Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:45:08.669Z",
       "error": null
     },
     {
@@ -1618,8 +1741,9 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": "http://web.archive.org/web/20261130093248/https://www.ribarroja.es/es/noticia/nueva-urbanizaci%C3%B3n-en-calle-joan-martorell-y-colindantes",
       "archivedAt": "2026-12-21T09:38:26.006Z",
-      "archiveLookup": "found",
-      "checkedAt": "2026-12-21T09:38:26.599Z",
+      "archiveLookup": "failed",
+      "archiveCarried": true,
+      "checkedAt": "2026-12-28T09:45:14.390Z",
       "error": null
     },
     {
@@ -1630,7 +1754,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:27.384Z",
+      "checkedAt": "2026-12-28T09:45:23.444Z",
       "error": null
     },
     {
@@ -1641,7 +1765,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:28.408Z",
+      "checkedAt": "2026-12-28T09:45:30.058Z",
       "error": null
     },
     {
@@ -1651,8 +1775,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:30.269Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:45:36.271Z",
       "error": null
     },
     {
@@ -1662,8 +1786,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:31.012Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:45:42.140Z",
       "error": null
     },
     {
@@ -1673,8 +1797,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:32.504Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:45:47.666Z",
       "error": null
     },
     {
@@ -1684,19 +1808,8 @@
       "articleSource": "Mundo Deportivo",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:33.984Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQQWJSZDRrWHZ0MGlHUGxabTBsQ3dybmxmTU84bnlJTVZNZDhBQnNyYUFKQURleC10TzJmSC1IZktjeGFuamxNMmRTNnA1MnIxcDFnV0JWdXotNWlWXzlLNTl1TUVENDlETDdJbGIxMkZNUVY0T21iTTFYdG93V08zcDVSNWpWMFU5ZjNxb0tLR1hRQnpTLWRJd0R0R2ZXTGtfVmRCWlZTdkU1S05GQXIwVFlzUTXSAboBQVVfeXFMT01mZzhoWkxKMExrQzRURllYa2RRaWF2WHRxU1BBU3dxY1pjZUlYYW1TSndkUWZJTWxuY2ljbWZZNHBjTUg2LUZnbUU0SEVFYlNRSUpPVi1pWmZiS0pPTHFscXhUVkhYekdIbTR2SENGM0czdm96T1dmX1hYRi1xSF9nOHFVTTBTRVFHRml2VzNiTndjOThXQjF2ZmVQWGpaQjZtUkt3QThRRF9nRlRzTUs3QjlMSDRpSDJ3?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Las Provincias",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:35.634Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:45:53.694Z",
       "error": null
     },
     {
@@ -1707,7 +1820,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:36.459Z",
+      "checkedAt": "2026-12-28T09:46:01.679Z",
       "error": null
     },
     {
@@ -1717,19 +1830,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:37.840Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNVW1BLW94Q2tOUWpDQTlJa21YMlFERXhvX0lTYTRHREgySzlLUllZTVlzUXZoS1J2MGtBaE1jeHZBRzFYOERuSmo0SGUxMzZ6SXVIbVF6bGZ3TlpBdlBWUnBvakU1X2xhYkxFSDluMUxybTFabU53dzZtZnl4RXd6UnUxY3ZwQUJQRXR2R3Bab0dremF3VmNvOE91bUpfbGQ2Y05DeGJVNWZ6LTd2THZ0VEx0YnFfeWFFWkZ6c2hxZ0d0b19ZRHlFTFE1Rm5tcEk1SXRiQ19qWnVyemNWUDdkTGtaTTIyN1ZZbjZEaHNLVWlFVWfSAfgBQVVfeXFMTTRqRVZRNUVwc1dmR0E5VW9qaTRjR2Z2Sm1SQ2FYRUpFMWd6OTRGNFRxdVphcGwwcGRDUHRKcHJUM1ZybzNPTGNSdDM1QkhKVmlKWXVtYWZuU2pJejRtZllDbURldnBubDdWbjNiX1l0NEVfY2J1VHYzb1JIek55SVRWS01tbXFOckZHczJkQVZiSm1WM2ZTRGxQcElWWkhBaXpoMzVGT09mUHRYeFBHTEhkVE1yVVNIdUR4ckxLRzJySXlpVENWRHpndnUyek93Nnl5LVRlSDdnUkRnXzU1bENDX0NuX1p1LVBIaEVVa1R3R3hPVmVfbUc?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:39.407Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:46:07.445Z",
       "error": null
     },
     {
@@ -1740,7 +1842,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:40.319Z",
+      "checkedAt": "2026-12-28T09:46:15.035Z",
       "error": null
     },
     {
@@ -1750,8 +1852,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:41.133Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:46:20.895Z",
       "error": null
     },
     {
@@ -1762,7 +1864,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:43.463Z",
+      "checkedAt": "2026-12-28T09:46:31.685Z",
       "error": null
     },
     {
@@ -1772,8 +1874,8 @@
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:44.569Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:46:37.432Z",
       "error": null
     },
     {
@@ -1784,19 +1886,19 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:45.821Z",
+      "checkedAt": "2026-12-28T09:46:44.578Z",
       "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQYlZzS3N0MUV1OUI5UE9JamxQdGNDWFFFWkh0UW84UkNfVmpMQWl4LVRqSUprclYzZ21YclJKSEsxZWtkY0lLOU53X3hXYlRZa1NMODEyQXdLTC13OEZUdUdQYWl2MFBlQlNEY200VUgyREpnaU1ZcDdoZGl0M3ZoVnotcmdudGRDOHBkTi12ZlV2SWEzWWpSOVNKSzdCM1NPZFZtZGRTU0psRWdUbXIzYl9PU2RVMWVpU3hUczJtbEplX2w5NU0tWWZEX1BTSlNfUWJpV0diVmtTTXJVM2dWRTNkV2x0SkpGTzkzbzdaUDExRHo2?oc=5",
-      "status": "dead",
-      "httpStatus": 429,
+      "status": "alive",
+      "httpStatus": 200,
       "articleSource": "Valencia Plaza",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:47.943Z",
-      "error": "HTTP 429"
+      "checkedAt": "2026-12-28T09:46:53.048Z",
+      "error": null
     },
     {
       "articleUrl": "https://www.ribarroja.es/es/noticia/galeria-imatges-vii-ofrena-riu-t%C3%BAria",
@@ -1806,7 +1908,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:48.600Z",
+      "checkedAt": "2026-12-28T09:46:59.879Z",
       "error": null
     },
     {
@@ -1817,7 +1919,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:50.632Z",
+      "checkedAt": "2026-12-28T09:47:06.915Z",
       "error": null
     },
     {
@@ -1827,8 +1929,8 @@
       "articleSource": "Cadena SER",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:52.395Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:47:13.199Z",
       "error": null
     },
     {
@@ -1839,29 +1941,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:53.417Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQVE9LdEZmQnpERHdfeEt6aV8wVmJQYVJ6ZDRxemY3akZ1bzY5YTBlX09jTkRwVkxHN09wVnNaR2lBX0JWWTVsUmZkcXpiaG8tQloxTmxEc1RXdDRTOWNaWFMzU242dXkxYnMxTk5sTWhMS1Y0RnRMOTBSSmROSk1jMERSTUJBVjFRWG45Q2RSX25QMTFYblR1U2kxV1ZtSVdnWmtmVVU2aWdTQWZndFZXVlc5RmUxM0sxTWFNWHVwZHJKS2k5RnRBUERCYkRLdnR3V05rNE9GUmY1dXpCNW5HVEV5Z1E0ZUhGYnhoQWM3QdIB9AFBVV95cUxQWktDTWx5ai1BbzFpTFU2NnVfOFJ2SlpqenRicGFDcmo4UDc3TE5oNEQxdmhJX2tRZ2VTaGlXaUlYdTVXcElGZGlKbl8zWU1YNnk1SW1BTndOamRzZzRHRkNQNUs0ZHlTYXdLcUtHT29CLTZDRFkybnpmbXQ5eWlCNjItNzBKLU54amYzY3NEbUVjUEMxb1RFYXVRbjFOaWlLVUlZdmdxYzRPbGUtMVphbnVtdHlMTEZnRXlYTjc5YTBqMUtDa0JHX3B4c0huSlJNOGw4ZEYyOWRhQUhQVjhEVldMMEpTTWV0SnR5RzZPaXp2UHVr?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "elDiario.es",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:54.996Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPUXNXSHg4emd0VS1GVW5DVFlpc1l0Mml2Q1pvUE5EaFhfekQyTzFTMUtZVFZwalEySnNIcWZCQ3lZbmx3VGJpVGxHVzNRNG41VExzVVZleHR5UUNIVWNGTnpJaXVwd3UtWlp6bVFfQ3hfVHZnblhEVlROeFZNcllvSVVWOXV4SHZlRGNsSVVRMXlkMTdVeGd3aXk2NExDY2pfVE9XMzhqeUhvMG4zYVFoRjRsR0hCSC1KdU5EaENYOVBXNnBXR1FnZWNhYmRmdUdSVHZtQWFqTWFDajhGeUVj0gHkAUFVX3lxTE9YMU93QnVaSG5Yc0NpSXVmclhBNzAydk1YOGZpUTRqWGE1eFJDMlptZVVTV2IzUmdwdnVaeWZYc1U2MDFVbk9sSlptdHBEdkVEU2xuY0NKSzZ0ZWszbkROYWhQRDBXVE1DdzFmY3RqM1NUUE9iUHJaRWxNcVA1Qlk1bFRjTGpMZ1hLYlBGTG1LZVk1XzFEUG1DX1R2UHduMlJkM1VueVFWcko3UHRyMTktWU5pYTlzRml4WU1DbmZmcEVxUHlhcFpzOUhfVnFieVNhQmZuakFpalR4ZzRjWl84N3NsWA?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:56.475Z",
+      "checkedAt": "2026-12-28T09:47:20.755Z",
       "error": null
     },
     {
@@ -1870,42 +1950,9 @@
       "httpStatus": 200,
       "articleSource": "Ayuntamiento de Riba-roja de Túria",
       "archivedUrl": "http://web.archive.org/web/20261130094001/https://www.ribarroja.es/es/noticia/riba-roja-acoge-una-jornada-organizada-por-la-chj-para-explicar-el-proceso-de-participaci%C3%B3n-p%C3%BAblica-de-los-proyectos-que-permitir%C3%A1n-reducir-el-riesgo-de-inundaci%C3%B3n-ante-una-dana",
-      "archivedAt": "2026-12-21T09:38:56.809Z",
+      "archivedAt": "2026-12-28T09:47:21.502Z",
       "archiveLookup": "found",
-      "checkedAt": "2026-12-21T09:38:57.863Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/galer%C3%ADa-riba-roja-pedaleja-2026",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:58.543Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-acoge-la-jornada-de-presentaci%C3%B3n-del-programa-de-innovaci%C3%B3n-para-la-resiliencia-clim%C3%A1tica-impulsado-por-la-red-innpulso-0",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:38:59.632Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-acoge-el-vi-encuentro-anual-de-secretar%C3%ADas-e-intervenciones-de-la-red-innpulso",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Ayuntamiento de Riba-roja de Túria",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:01.987Z",
+      "checkedAt": "2026-12-28T09:47:27.128Z",
       "error": null
     },
     {
@@ -1916,19 +1963,19 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:04.018Z",
+      "checkedAt": "2026-12-28T09:47:36.561Z",
       "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMi6AJBVV95cUxPUEJPWTBUUWs3X0N6c09xZ19uemJ5ajk4SHJSTk5kUlZxQjFSYm1tLWVkREJHU1VsNmtJRWV0b25RN3FtOXluRmFvZmQzbi1BV3lrSGZtUFNzNllVQk83c1ZrQVVpNTNFTWNZazVCUklNUmJNOUtXaXoyYVdfNlZuVnZKUVRfZGVPMnN2RzhEa2RURUJnbGh0WU9lcDlYVmhKaVZ0ZEJ6LTJjNUItYW01UXg5eTR2S1dRWEdjUktRWFgzRkVSOHctX2swUk5JOElyeEFBcUUtSmxoNFExa1B5U2U0WndfTzViNWtGeEFOc19Qc2dfTWJaMXlEelRuVTVCTEhSdUhGcGVNRUhYeGZjeXFoNFBFN20xYjhZcE5kNlBjSmRtZkRFdTI3ZnJKSzVrYm1hb2c1RzRhdV9OaGZUdmdMMlZjbml3bUQ0c0RuNUczUFJvaXB4NU9SMEhjYi1nS2Fuc25Dbl8?oc=5",
-      "status": "dead",
-      "httpStatus": 429,
+      "status": "alive",
+      "httpStatus": 200,
       "articleSource": "Universitat de València",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:06.857Z",
-      "error": "HTTP 429"
+      "checkedAt": "2026-12-28T09:47:47.906Z",
+      "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPYlZsTFU4b2czaHg5c1JxN19hNTNqQXVJQ3lxNFY5NzhLS1ZydWdwTDRxSEYtc2Y0X09rOUZwSG9kM3BXR3hzdnYtVmJhZ2U5Y3lSS3g2M21Nakt3bFpPS1VHZjRUZk5pOFVzSnVTb2NRWGFWVjN5S00zSExUa3JScmFjS3Zkd1lUVS14T0xCdEh4ZU0zQ0plVWY2NW9ER2ktSU9QSUFicDE0Ym42NUs4eGdCYkZNTjFUUTVyVkxtRlE2MDc0SHFaZnBaRkFoRi1OOFHSAdcBQVVfeXFMUGE0aERudm83OXFkZ0JtRGNVWmdVbkM1VXB3Qi1nSmxoR2JURU9md1pscUZmVzlaaUF0VnkxTUVpakUzSGRyYlNzdHljb3JRMnpzdV9tLUk0YlZCb3NqZ0Ezb3dkZXhaa3hJOWNwNnpJZ2JuS2FnbnRVczFucUsyc3FLNW5LeXNHUG1sQkVJZ24wWG5KTGNLbkdHYkFEZFc5dVd3TGpwbWdLWE9EaFg5dFM0NzNZaDZaMDBudXlUemR1ZTJvbnd4UER2VG4xalJUT2M5OUY3cjg?oc=5",
@@ -1938,19 +1985,19 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:09.257Z",
+      "checkedAt": "2026-12-28T09:47:56.421Z",
       "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNNEpyVFJmU19KaUl3Q0JjT040ZHlIVzJpcTdoaTdOai1manJEdlpmczBZbjJhc1RaVlQzeVRaUlNJZGtMWnJHSUEwQk1OdEwwS2RUaE1wTjNNdnJLTGdyVElFZDRrODBCdUZVV0hEdGZaSUYxWVdSbXhtMUZWS2pNNlFCQnJfQkVPbFFZMGtVRllEVjJBbkVfaEpwUWczd0NQbzQ2MGRqbjlhVmNfbzVxelFscU9zMzhibkVaeXhOeDg1Sk5QUjk1SEsyWWFDSGdnai1ETThXNVZXbGk0bThxX1JMTTVWUkxfa2NUZ0RaWDR4aDFTLUpqMFpuaVpyWWZEMDRFMV81dFk1Zl8xUjhn?oc=5",
-      "status": "dead",
-      "httpStatus": 429,
+      "status": "alive",
+      "httpStatus": 200,
       "articleSource": "Valencia Plaza",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:11.427Z",
-      "error": "HTTP 429"
+      "checkedAt": "2026-12-28T09:48:05.619Z",
+      "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5VSDd5VHN1N2NseDJmOWJjbzVPbUFGNnFLM1VHemFCYk4zS3FNc2RkMXBoZnR6NXUtM01tekYyVGJCaEMtY2d0WlIzMDZtYVM2M0tRd2lVa2taZi1GNWVzb3dzWFI4R1A5dnk1NQ?oc=5",
@@ -1959,19 +2006,8 @@
       "articleSource": "Valenciabonita",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:12.868Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTHVMd2pLc01aaHQ3eDFtbGxPb2tQcWx4Ynk5SldBaGtMbERuNjIxNUc3Wnk0eXJ2MWVIYVBKZWxJTkxTOEJfUU1NcWFhVmZwajUtbmxEcTJwMzJSVW1SYlhsNVdyM2VXM1RPUFhmU3V5b1B6VXY5UUZ1b1M3NTJ1S29RU0tvd2VtSkY4SE5R?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Fotocasa",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:14.240Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:48:11.601Z",
       "error": null
     },
     {
@@ -1981,41 +2017,30 @@
       "articleSource": "Ayuntamiento de Cheste",
       "archivedUrl": null,
       "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:17.567Z",
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:48:17.658Z",
       "error": null
     },
     {
-      "articleUrl": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNOVZqbWFHdktqbXV1VVR0V2JWeEVBMHJGOUVKV3pEWndpZm5oTnQ3YmZMMk1hN0RuSVhiZTNMRmVFalFrZjgweDBfcVhwM0wzallvTlJuc0JHaDJtVlloNEJiYWlReU50SGZGNVNhWklpY3ZQTUh4YVBGYUUxYlE1am0yaWNiV1ptc1FicDJvcFF4NU1qRnVUSA?oc=5",
+      "articleUrl": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbUxhSldzNUs5MHR1bFVtS3ozb0JCVE90SU85Y29fdm1rY3FRRUNFZEFJUkN5d0d0N3F2MUYtV3VBVVphamJtQ25WMTRmZE83eE9LRWdrMmVUMUg1dTItbmZQZVIwV2VTUVdHMk1nZmprMEpBeUZkMGg5TUJMZkpRaU45NGwyd0VqV1RnZG14UlRhQnNaR1VhSnRQTUR6d0JPUFZndlVsTTdtSjhiRjlrTU5zajRzTEnSAbwBQVVfeXFMT0tzdUt2YjV2bXdmYm8ydnA0aC16Wk5zTnU3dEcyMlBmdkJOazJIM2diUDhXWXZBWEktY2RqNjBCQXk0QUJPWXhzbjVWV1M4a2h0RExycW9Bb3hQWVhucERYbzJIY1dGYU80UWgzT2hpc1JJNjBITWdZRnBlSXUyLThYNWhpQThheWplSDZUQ3N6SS1SdHNLU2tNVDZ6c1pXSHlLRjJRUFNoS3NxemphbG5xZVJSWmN6V2Q1dnE?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "elDiario.es",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:48:24.638Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONDlCVnI1OHc4a3JsaVg0R25ocHNVcmVuOWJ0eHRXZlcwSjNyUS1yN3psblRNRTIwdHptOFVKM1duZ2JTVXNGRHpxdE15YXY0Q2o4UW1tYUY3NG45RWowazVwZ08zN04xbzR0b2paTEFiZHk1WnZNYm1oellaV1I3Qk8zY21FTktVM2MyWlB0MlZVcmN6VDZ5SlVMaWtHNUotWWdyVk9n?oc=5",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Fotocasa",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:19.611Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWmF6QjZoaW1vYkcwSlN5LUhsZV9UZ3RHTXVZejBDOWppZXYyeWpQc3MwTDQ2MmNwcTJrbnhZeFp0WHlYUWp4SGtCeWI5Znh0NEVQUVJKOFlLS2xidU1uZ1RwakZaM3g2NHJjV0s2cFR2RVYzUG9FMU0tZW1ocEptLXhyRC1SUjZVMXk3Q0tR?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Fotocasa",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:21.553Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPX3ZGbXlsRHdoSlVVWGR5SXI5SUg1cFBKQUVRSlI1ekxsTDQ5Wmo5RWJES1EwYW13aEJCR1pvbUVHNjd0eEdyUU5KZlhyQ3VCdy1KaUlPWGJadm8tTjhxUGx4ejNxYVVtWkZ0RjNKSVJSYTV0eW02cTd5UmpIVGltQWRhQVoyTXVsTDd4NTBqMlU1YWRFUHI3U3MtcFM2SG8?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Fotocasa",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:23.704Z",
+      "checkedAt": "2026-12-28T09:48:31.010Z",
       "error": null
     },
     {
@@ -2026,7 +2051,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:25.344Z",
+      "checkedAt": "2026-12-28T09:48:38.333Z",
       "error": null
     },
     {
@@ -2037,7 +2062,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:26.829Z",
+      "checkedAt": "2026-12-28T09:48:45.290Z",
       "error": null
     },
     {
@@ -2048,7 +2073,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:28.350Z",
+      "checkedAt": "2026-12-28T09:48:55.664Z",
       "error": null
     },
     {
@@ -2059,7 +2084,18 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:30.772Z",
+      "checkedAt": "2026-12-28T09:49:01.640Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYzd1WElSbC0xOTk0V1d3YmI1RlhzTU5UZ1lDYVBHa05kd3k1T0dWcXFsdTZ3bV90VkZhRDFKcl9zQUdsU29fVEZlNkNnT3BWUkJVZDFpcVJzajJLWWt2VExvcVIwbk1sQlA5M2NGN0o0dG0yT3VVSUtZTTdoYnI0Nnk0TDhmc3FfOXJyU19R?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Fotocasa",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:49:06.490Z",
       "error": null
     },
     {
@@ -2070,40 +2106,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:32.490Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcnJNWjcwTm1UQWw1aGVHZkpWR0plXzBfYTNjOVhMaXRuSzB4aEZyWnZmQnBfcXFSeWxnd0ZlQThtVDBncjFqcEdjTHF5RWhFSFBqeU03aTgzRUQ1aUNid0hvT3dCUHE2TVoyQTN4U29FZXFxaE9maHJyZFFJUXU4SV94c3BySGZkeTZZRFJPT19reGtZbndJT2dUdmlCSmM2ZE9QMkdmQ0hkcG96Vkh4Ti1mUDBQRWVhcWVQV0VqcFMwcTNPNHAzcjM2Vi13MWQ2aXA3VzI2MnpXcjdQX2pvOUw1cU9GUnJlTkHSAe8BQVVfeXFMUGZwRGt4X3hWd1NqVlp1T0JZb3RvUlZ0d0d6YTNpdC1KUnRFNnRoQ3JoV2ZNQ1ZjWG1FTXc5Z0xvR1YtTWpXY2lXNmJkN1NEblN5cmt2alQxYjB3MkZsQVpIcmlCWnloOXFSWXAxbmZxUkd1dk9wMzFtREpEb0pjNlFRZ2FCNGlRUnVMYXp6Tl9ra1Fqc01mRkxCM3JKQkFuZzMwWGs1dVdVTXZuNUk1STVNQ3E3aFFUTTRjRnduaVFXa3RVSUlRSF9wcmtocVZLMFVPU1ZIZTBvdksyRE1VRTZaSzNnOHlLMmxoclhvYUE?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:38.659Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOVXdDaUJrdnNuUUpiNVF1NGJfeGx2bFVfVmU4WjVJX05BRVczbndtTGp4UnlNeTl6VUtwQnQ2d1JuVkpnaVpZTDlkcXZ2M0xzN3pmNEVoR2szT3JrblYyTmRLQldWbHI1c1FqVkJpWGZRMkE5MzVWZWRDQmN5QkZMdjRWczEycDRvelJ5WGVaSUFzalE1TS05X0NmaXVIQ3NzNGZCTExvRnJ4bHZ2Zzc5R3RpT3lkMUlHLVZDU2FYZlItdEU4STR0M1ZVZlhnRG5uaV9fWmRxa1BDMWRVYmxQTA?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Valencia Plaza",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:40.499Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYWV1M3FmdUZiYWpKNk1tR3Rva3pNcEZVdkZvRlRBa3h6OHVyLW9QM2VsdjM2c28yZTM2bkJQYXRjRGRZWVpjcTJaaC0wNDY4U0JYUWZPcDBCYW1wYm1halVYNHNEUHhVX1NoWlZ0dnVEamlGREZLU3hOVmFCU0YyNlJoWmVLY2lmVWJ1MFc1X1RFZkkwaXdNS21wOVNIcFlBci0wTTd1YnJKbkpubDhTNDRKblVtaGNYeTVBcnNROWpiMTVTQmVBQ2tjVEhWN290X0HSAdcBQVVfeXFMUE5vQjdSdXhta285NUVvUWswZWM2akM0MGJnWElzVUxGUnpSd1hrTlZhMFpoQnVpM2lCS09jNG9xQzFWRThGQkNnaHdmV2dVSDNmcHV1bWJrNXR3dnZkZ092ZmdPNlhYa0l4OE9Nb0hpX2xaVk1NY25rU05sYW9qVDVyOFpOZnJpWlZ1SGREOWpIbVRjX1hMelpGYmdiYzNsWkpNRDlrYjZpcDYtdUpVTjVYc09TN0JiTkhJOTZuQ251T3FWU2NsVEE4djJBVy1yS0RhV2hyNjg?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:42.160Z",
+      "checkedAt": "2026-12-28T09:49:11.196Z",
       "error": null
     },
     {
@@ -2114,7 +2117,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:43.749Z",
+      "checkedAt": "2026-12-28T09:49:15.325Z",
       "error": null
     },
     {
@@ -2125,7 +2128,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:45.199Z",
+      "checkedAt": "2026-12-28T09:49:19.076Z",
       "error": null
     },
     {
@@ -2136,7 +2139,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:46.674Z",
+      "checkedAt": "2026-12-28T09:49:24.715Z",
       "error": null
     },
     {
@@ -2147,7 +2150,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:52.993Z",
+      "checkedAt": "2026-12-28T09:49:34.589Z",
       "error": null
     },
     {
@@ -2158,7 +2161,18 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:54.631Z",
+      "checkedAt": "2026-12-28T09:49:42.239Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNWpWeDdjLW1XeThCd2Q3LVlsQUg1VnZyNTA1Z0RCb3FSUk1JanFvZ1U2eGs4M3NWQkdZM045UC1ETGNwNlQ0VlhVSlJKZG9lUTZYZ3pTdUZuNkV3TmNFLWEzQmdyV2dmSUljT09QQlQxakZ6V3c2WjViVVJFRWJwbGFlUUEwdW9ueXdIRlNDOUk5TUFBeWg0Z0VSdFd4M1FIVm43eU05TUE3Qkx6UVVKbXRaXzVrOW4wSVZaY3gzYlJSdThsTjExeGRqVWhWcjkwTE000gHYAUFVX3lxTFB1U3JHcGR6dEZWSmc2WlkzSXVqOE5mVjVBck9JS2tsczFJbkRaT3BPdEFwbWdJYXE1UkV2cXVxc21qN19DaGZOc2hia2Y5MHc4T1gxdTFBX1dZanFDR2lXZ21hUzNJa3o2ZEF6cHhxYURoVmhEMC1GMUJqbDFZTWk4UDVWc0lxbjRsQWlfTTgwdUxRUUIwcGc5c05sTXFReUU3c3BBdmdFcTV1ZjdaVHVBeEhCT2lNMGp1VndaMFZSNmxlR3hadk9NT3NJZVpMbnR2Y0tLejZtag?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:49:49.439Z",
       "error": null
     },
     {
@@ -2169,40 +2183,29 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:56.166Z",
+      "checkedAt": "2026-12-28T09:49:59.869Z",
       "error": null
     },
     {
       "articleUrl": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxPTTRDT1I4MXBzbE9PcC13Zkw2R2pUTjF6elRWOUJ6Y0NuaTk4bVkzN2czWVNQZkJDejd3S1dPQUZnT3RIYTEwZ2FjRnVhUEwtRldWSmxfeWdXQlZfMkJWMmh5YThoLVA3N0czSTBSaVJ3TF9lN2ZGZGxad3NwaWRxNFdUZ0oxWlJwdlZVMXBLR2dZV1BYeWcyZUdScnZuRFZHZmliYlVQYXI4bmtBT3JCMV9FSVBUYTlTSXpsa25EZEtNVzktcXBSbXdydlIyaEZSTUhBdkNVUGJ2UmpLa0JobjVVbXpQZXFFWnE0a1BNenk?oc=5",
+      "status": "dead",
+      "httpStatus": 429,
+      "articleSource": "Valencia Plaza",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:50:06.285Z",
+      "error": "HTTP 429"
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNeHI4OWthbHJIQUxCRWFiZ2N1S0xZRHdFTHQ1LXhXaXRYamwwQ1JTWmd0dEtiZ29rZnhFd3JKU1lVMWVtam5XcVV5QUdpMHVyWUpBdHF1RFBPcGVDZ2plS3laR3dkOXlwRHA5a2lHVVgwWDItZWZ1NjRKekx1WWV6c3dXUktnWF9rYnk2anVELXpGTGtZZVk4RVJNd0Jkcll3b09vaS1kMWtyZXlGdHVDdng2U0g5Z203YkdYeTlCSTJOTXByUjBWaVFqeXhKSzhnMm9LaTg2YkV6NEJjejFHeXRnajFLRnVoRnFXUk50VTB5UGM?oc=5",
       "status": "alive",
       "httpStatus": 200,
       "articleSource": "Valencia Plaza",
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:57.498Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOeDhkMlBHa2ZFNFJKRWZQNXdKb0VhdTRnaEJEcEthOEw1dGdxTUtnbDdWLUtQa2g1UGRxaGpKWm5vekRxQVE3a292NlZqdzBWVmNpTi1HU3NYVnZmZXBBX2ZfR05abURPRERCN01MMDFOM1dwSjhiZ004Y2c3THdJb3ZuVVJhYzZIVVNHNDV3S29NZEVBX1Y1czZUZTR2Zk5uY01IcFB5QlpmVHBUX2VXWlNRVGNhZThMSS1kZzVIVk9tRGJmVW95dThyM205LTBMU0E5cGxISWNIT1NFN0liOU42QmFIYjQ?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Valencia Plaza",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:39:59.060Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNV09VM0VsOFQ2NndmVlNDVFdOMXdJQ3JtZm5KRWdMbWtEdXBpUzlhUml0VGhHbFFuVjNKWFJ2ZmVYeTlpMm5fR2Q2YkREb1RPam9HRHdtYW1hMTYyVGJSZmd5ZUhzNm00UXl3MDlTcEFrSFVnWjU0TDZkbGp6TXpVcnFRR2d6UGZyUXZsTkRCRFdic20tQ1lvVDZFVHJwazBLUUdYNmNoWmFvTUtDVFNQWlVlRW5ZWkxXUFR5cnRsR0lQT0VmQ3dVVlFrdVc1cW9fYk95ak5keFcwNmhDVURGNzdTT29UcWN5dlItd0t3Rl9xVmhyNXA1bVJkUkNJUDlv0gGGAkFVX3lxTE9iVTNob2J1TGoxT2tfc2FHSGhxeWtPWGJrYThNQ1RRczkzdGU3U2dhSk0ycjVYSjFjbl9NU1BQTW5ZR1JVS09zUy00WWFzVWNXLUNUNVJyOGxhU25mMkxrV2lNVkVJeFhZSU10UXlJSnRibnVkU0pqMVFpTE4yRXM0Z2ZoU3dmbnhqMWRHVVFZQmVSMThiSUZIRjN6Mmo2SzFCclZsVnpWa0FfVTRrNmpVRnVaUXBTOFVLZHhhMlR6NU14Vi1yTmp1Q2phN0xfWjVxalNCRTJ6OWlTcTBHT05QTm5RTUNoWVZRQl9ab0JabnY4ckxYS3lGQlhvUXFqNmNHRVMzQnc?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:00.715Z",
+      "checkedAt": "2026-12-28T09:50:15.446Z",
       "error": null
     },
     {
@@ -2212,8 +2215,30 @@
       "articleSource": "Las Provincias",
       "archivedUrl": null,
       "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:50:21.753Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNV09VM0VsOFQ2NndmVlNDVFdOMXdJQ3JtZm5KRWdMbWtEdXBpUzlhUml0VGhHbFFuVjNKWFJ2ZmVYeTlpMm5fR2Q2YkREb1RPam9HRHdtYW1hMTYyVGJSZmd5ZUhzNm00UXl3MDlTcEFrSFVnWjU0TDZkbGp6TXpVcnFRR2d6UGZyUXZsTkRCRFdic20tQ1lvVDZFVHJwazBLUUdYNmNoWmFvTUtDVFNQWlVlRW5ZWkxXUFR5cnRsR0lQT0VmQ3dVVlFrdVc1cW9fYk95ak5keFcwNmhDVURGNzdTT29UcWN5dlItd0t3Rl9xVmhyNXA1bVJkUkNJUDlv0gGGAkFVX3lxTE9iVTNob2J1TGoxT2tfc2FHSGhxeWtPWGJrYThNQ1RRczkzdGU3U2dhSk0ycjVYSjFjbl9NU1BQTW5ZR1JVS09zUy00WWFzVWNXLUNUNVJyOGxhU25mMkxrV2lNVkVJeFhZSU10UXlJSnRibnVkU0pqMVFpTE4yRXM0Z2ZoU3dmbnhqMWRHVVFZQmVSMThiSUZIRjN6Mmo2SzFCclZsVnpWa0FfVTRrNmpVRnVaUXBTOFVLZHhhMlR6NU14Vi1yTmp1Q2phN0xfWjVxalNCRTJ6OWlTcTBHT05QTm5RTUNoWVZRQl9ab0JabnY4ckxYS3lGQlhvUXFqNmNHRVMzQnc?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "failed",
+      "checkedAt": "2026-12-28T09:50:28.110Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNbm1KUXdxSDI4bzFUTEg0Q1hCMzJTOXp0Y3pMRWVtYzNDU2RVcllNLWp1MGs3U2RxN2lZUm0zRnM2REt0TXZhc0RNa1BqdEt4ejFUYW9IcTdtWWtGeWV1TlIyeVRsQ1Q2REVxbUVWMWsxdFhmOFpuZVAyNUt4bHhDXy1nNW5uTHVXa1phdUZwREFDWkxDWGF6cmwwajJTWm5EWS13QVowVnlQTkI2M2ozWTh0bGpuMDhqeldDUkduaGFQUHY0UV9SUlNOT2hDVkhRaFl4TEp0a2Noam96MFdERGRQRVJ4dTU4STZMLQ?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Valencia Plaza",
+      "archivedUrl": null,
+      "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:02.053Z",
+      "checkedAt": "2026-12-28T09:50:39.231Z",
       "error": null
     },
     {
@@ -2224,7 +2249,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:08.675Z",
+      "checkedAt": "2026-12-28T09:50:48.436Z",
       "error": null
     },
     {
@@ -2235,7 +2260,18 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:10.674Z",
+      "checkedAt": "2026-12-28T09:50:55.788Z",
+      "error": null
+    },
+    {
+      "articleUrl": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWHpZeVlYY1lDc2tDSHA0WUw1emFLRHFGUmJ3T2VaNGlRNG5NU3pCcFp6MGxFVkpOUEFqUmZ1SXJlTGJ2d2hvWThKWlpfQUk0d3QtdXgwV3NRY3FCMlVhTXlUeGlVQ2locVZCSHFJMGRRWDdNUlZibFphSXlQYTY1SzRkcFRLMmVJNDNITXJfQW1fZ2huQjl1QVQ0YVJuaDdmZ0pTRU9hWU9jS0h2YVdyeHNOMFo3RTBPMjcyWtIBwgFBVV95cUxQQnpIYTZqdUlWV1lrdTFGeTVwVzlHTnhKN25zZ09ZZEk4ZGdVZlJTQUZsRGI4N1EzYjdzRkV1RjRSVXBlUlMyVEdKSW5UaExuVXNBNzVWVjlJQVFnWmdoUHpGQU9ReFFmQmlNNlhrNnVBZmN1VnFRb2w1ZVEybUxVd3lHNnVhWU4wOHlRWng1Z3U0eVBNRl9iU0xJaUdySDhrVEdpNTRoNTVtSzJORF96VnlEdVVFcEZqX3U4T08tb3I3dw?oc=5",
+      "status": "alive",
+      "httpStatus": 200,
+      "articleSource": "Levante-EMV",
+      "archivedUrl": null,
+      "archivedAt": null,
+      "archiveLookup": "none",
+      "checkedAt": "2026-12-28T09:51:04.968Z",
       "error": null
     },
     {
@@ -2246,18 +2282,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:14.292Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVFRnWlRKekJVM3pyQUZLN1hOYkpJTEd3NU1VdVYxNF9OQkpmNWVSc2VvcWhEQnlVa0hHUjZXSG1LcV9lTFJGSDQ2Y1lKMVZyUVRweWhLNms0V21KbkFQUXFGVDh0SWtBWkVFY2NhY1FqMHg4MWZKb1pjdXFnTGhFejlTNzhrS1pkRkZwYjl3cTRrSnd0UHdsYTRQM3pZaThYUUV0cG5NQWpKOXRTNGxLdUN4RGZqdC1nYVptNHVn?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "RETEMA",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:15.913Z",
+      "checkedAt": "2026-12-28T09:51:12.441Z",
       "error": null
     },
     {
@@ -2268,18 +2293,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:17.774Z",
-      "error": null
-    },
-    {
-      "articleUrl": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPeFJXS0ZtV0M0cTlOX2tlNDhOckdnMXFQUVQwTENuWGh3OEd5SkxqU2ZVOU9tMkVnTDRzalVvZkZTem1OTVZtdl9Dc0J1SXhQZkNhX29wWF8zcFpyQ2ZCMVNLMFZwVXhRTHNCUkpVWFRtNkJxaFp6NmhVcVJmdlNkYXlnNWtrdm55OEo2M3pBWllKRnBpdVl3VFZYNmZqT2M4MjVQV0JjM2VkOUxybjYyY1g1M0cySEQzbXZpb2ppb19QbXBrM0gtNtIBzgFBVV95cUxOdGNDQTE3ZndlaEN6ZmhwS1BDWklZNzhSTnNhQlk0QjZqS05XaDUxMHgzOWRMN2R5eTE3YWNhMDdnbzlQeEhEWTN0VnhiMGZZN0JNMDRNRE5PSk1rbklvMlk3ajNEUmw3OFVqaWJXeUVZdUZOU1RpZExfTmJKQ3JHa1k2R2pxTUc2ZkRkN3F3c0toNm9nRGNta1BwZFFsRUFrX01iYU9qZ2ZrWVM4RnpPU1l2WVhPeG41YmItV3ZyRVdsQnBpQW1LTnhOb1pyZw?oc=5",
-      "status": "alive",
-      "httpStatus": 200,
-      "articleSource": "Levante-EMV",
-      "archivedUrl": null,
-      "archivedAt": null,
-      "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:19.105Z",
+      "checkedAt": "2026-12-28T09:51:18.285Z",
       "error": null
     },
     {
@@ -2290,7 +2304,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:22.436Z",
+      "checkedAt": "2026-12-28T09:51:23.632Z",
       "error": null
     },
     {
@@ -2301,7 +2315,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:23.669Z",
+      "checkedAt": "2026-12-28T09:51:29.673Z",
       "error": null
     },
     {
@@ -2312,7 +2326,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:26.674Z",
+      "checkedAt": "2026-12-28T09:51:35.790Z",
       "error": null
     },
     {
@@ -2323,7 +2337,7 @@
       "archivedUrl": null,
       "archivedAt": null,
       "archiveLookup": "none",
-      "checkedAt": "2026-12-21T09:40:28.428Z",
+      "checkedAt": "2026-12-28T09:51:43.804Z",
       "error": null
     }
   ]

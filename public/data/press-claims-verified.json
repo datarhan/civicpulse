@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-21T09:32:40.216Z",
+  "generatedAt": "2026-12-28T09:27:51.482Z",
   "source": {
     "description": "Press claims verified against municipal data",
     "contract": "src/scraper/press-verifier.ts"
   },
   "stats": {
-    "total": 316,
+    "total": 342,
     "byVerdict": {
       "verificado": 0,
-      "parcial": 5,
+      "parcial": 7,
       "contradicho": 0,
-      "sin-datos": 310,
+      "sin-datos": 334,
       "promesa-repetida": 1
     }
   },
@@ -11795,9 +11795,1039 @@
         "articleSourceHost": "infoturia.com",
         "articleFingerprint": "1qtmo7o"
       }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-0-con",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "body",
+        "type": "cita_convenio",
+        "attributedSource": "municipal",
+        "verbatim": "han firmado un convenio de colaboración para impulsar la innovación industrial y avanzar en el desarrollo de iniciativas de Compra Pública de Innovación (CPI) en el municipio",
+        "context": "La Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT) y el Ayuntamiento de Riba-roja de Túria han firmado un convenio de colaboración (...) en el marco del proyecto RIBASANDBOX CHALLENGE.",
+        "topic": "empleo",
+        "entities": {
+          "date": "2026-12-23",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.8,
+        "reasoning": "Afirma la firma de un convenio concreto entre dos instituciones, verificable mediante el documento del convenio.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-0-con",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-1-dat",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 1,
+        "segmentKind": "body",
+        "type": "dato_municipal",
+        "attributedSource": "municipal",
+        "verbatim": "El acuerdo establece una hoja de ruta de trabajo para el periodo 2026-2028",
+        "context": "El acuerdo establece una hoja de ruta de trabajo para el periodo 2026-2028, en la que REDIT aportará su conocimiento del ecosistema de innovación valenciano y las capacidades tecnológicas de los institutos tecnológicos.",
+        "topic": "other",
+        "entities": {
+          "date": "2026-2028",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.85,
+        "reasoning": "Especifica un periodo temporal concreto de ejecución del convenio, contrastable con el texto del acuerdo.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-1-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-2-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 2,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "la dinamización del tejido empresarial de Riba-roja de Túria, que cuenta con más de 2.060 empresas",
+        "context": "Entre las primeras actuaciones previstas se encuentra la dinamización del tejido empresarial de Riba-roja de Túria, que cuenta con más de 2.060 empresas.",
+        "topic": "empleo",
+        "entities": {
+          "count": 2060,
+          "countUnit": "empresas",
+          "referencedEntity": "Riba-roja de Túria"
+        },
+        "confidence": 0.9,
+        "reasoning": "Cifra concreta del número de empresas del municipio, contrastable con registros mercantiles o censos municipales.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-2-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-3-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 3,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "las nueve áreas industriales del municipio",
+        "context": "se trabajará en la identificación y segmentación del tejido productivo, el contacto con empresas tractoras, asociaciones y otros agentes de las nueve áreas industriales del municipio.",
+        "topic": "urbanismo",
+        "entities": {
+          "count": 9,
+          "countUnit": "áreas industriales",
+          "referencedEntity": "Riba-roja de Túria"
+        },
+        "confidence": 0.85,
+        "reasoning": "Cifra concreta sobre el número de polígonos/áreas industriales existentes, contrastable con el planeamiento urbanístico municipal.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-3-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-4-pro",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 4,
+        "segmentKind": "body",
+        "type": "promesa",
+        "attributedSource": "municipal",
+        "verbatim": "la identificación y diseño de al menos dos proyectos piloto vinculados a RibaSandbox",
+        "context": "Este trabajo dará lugar a una cartera estructurada de retos municipales y, posteriormente, a la identificación y diseño de al menos dos proyectos piloto vinculados a RibaSandbox.",
+        "topic": "other",
+        "entities": {
+          "count": 2,
+          "countUnit": "proyectos piloto",
+          "referencedEntity": "RibaSandbox"
+        },
+        "confidence": 0.75,
+        "reasoning": "Compromiso cuantificado de futuro (mínimo dos proyectos piloto) verificable en próximas fases del convenio.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-4-pro",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-5-pro",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 5,
+        "segmentKind": "body",
+        "type": "promesa",
+        "attributedSource": "municipal",
+        "verbatim": "En 2027, los trabajos avanzarán hacia la priorización de los retos identificados y la aportación de contenidos técnicos para el desarrollo del Mapa de Demanda Temprana",
+        "context": "En 2027, los trabajos avanzarán hacia la priorización de los retos identificados y la aportación de contenidos técnicos para el desarrollo del Mapa de Demanda Temprana, una herramienta que permitirá concretar necesidades y oportunidades de innovación.",
+        "topic": "other",
+        "entities": {
+          "date": "2027",
+          "referencedEntity": "Mapa de Demanda Temprana"
+        },
+        "confidence": 0.75,
+        "reasoning": "Compromiso con hito temporal específico (2027) cuyo cumplimiento podrá verificarse en el futuro.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-5-pro",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-6-pro",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 6,
+        "segmentKind": "body",
+        "type": "promesa",
+        "attributedSource": "municipal",
+        "verbatim": "La colaboración continuará en 2028 con el apoyo técnico a la Consulta Preliminar de Mercado",
+        "context": "La colaboración continuará en 2028 con el apoyo técnico a la Consulta Preliminar de Mercado, un instrumento de la Compra Pública de Innovación que permite conocer las soluciones que puede ofrecer el mercado.",
+        "topic": "other",
+        "entities": {
+          "date": "2028",
+          "referencedEntity": "Consulta Preliminar de Mercado"
+        },
+        "confidence": 0.75,
+        "reasoning": "Compromiso con hito temporal específico (2028) sobre una fase concreta de la Compra Pública de Innovación.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-6-pro",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-7-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 7,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "unspecified",
+        "verbatim": "En 2025, los institutos tecnológicos de REDIT trabajaron con 14.871 empresas",
+        "context": "En 2025, los institutos tecnológicos de REDIT trabajaron con 14.871 empresas, desarrollaron más de 1.600 proyectos de I+D+i y contaron con 2.225 profesionales.",
+        "topic": "empleo",
+        "entities": {
+          "count": 14871,
+          "countUnit": "empresas",
+          "date": "2025",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.9,
+        "reasoning": "Dato estadístico cuantificado de REDIT para 2025, contrastable con sus memorias anuales.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-7-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-8-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 8,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "unspecified",
+        "verbatim": "desarrollaron más de 1.600 proyectos de I+D+i",
+        "context": "En 2025, los institutos tecnológicos de REDIT trabajaron con 14.871 empresas, desarrollaron más de 1.600 proyectos de I+D+i y contaron con 2.225 profesionales.",
+        "topic": "empleo",
+        "entities": {
+          "count": 1600,
+          "countUnit": "proyectos de I+D+i",
+          "date": "2025",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.85,
+        "reasoning": "Cifra aproximada de proyectos de I+D+i de REDIT en 2025, contrastable con su memoria de actividad.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-8-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-9-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 9,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "unspecified",
+        "verbatim": "contaron con 2.225 profesionales",
+        "context": "En 2025, los institutos tecnológicos de REDIT trabajaron con 14.871 empresas, desarrollaron más de 1.600 proyectos de I+D+i y contaron con 2.225 profesionales.",
+        "topic": "empleo",
+        "entities": {
+          "count": 2225,
+          "countUnit": "profesionales",
+          "date": "2025",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.9,
+        "reasoning": "Cifra concreta de plantilla de REDIT en 2025, contrastable con sus registros laborales o memoria anual.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-9-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-10-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 10,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "unspecified",
+        "verbatim": "Su actividad generó unos ingresos superiores a 193,5 millones de euros",
+        "context": "Su actividad generó unos ingresos superiores a 193,5 millones de euros, captó 167 millones de euros para la Comunitat Valenciana y movilizó más de 227 millones de euros de inversión inducida.",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 193500000,
+          "date": "2025",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.85,
+        "reasoning": "Cifra económica concreta de ingresos de REDIT, contrastable con sus cuentas anuales.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-10-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-11-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 11,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "unspecified",
+        "verbatim": "captó 167 millones de euros para la Comunitat Valenciana",
+        "context": "Su actividad generó unos ingresos superiores a 193,5 millones de euros, captó 167 millones de euros para la Comunitat Valenciana y movilizó más de 227 millones de euros de inversión inducida.",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 167000000,
+          "date": "2025",
+          "referencedEntity": "Comunitat Valenciana"
+        },
+        "confidence": 0.85,
+        "reasoning": "Cifra concreta de financiación captada para la Comunitat Valenciana, contrastable con fuentes de financiación de REDIT.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-11-num",
+        "verdict": "parcial",
+        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
+        "evidence": [
+          {
+            "kind": "bdns",
+            "ref": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/656000",
+            "snippet": "CONVENIO ENTRE LA GENERALITAT, A TRAVÉS DE LA PRESIDENCIA, Y EL AYTO. DE RIBA-ROJA DE TÚRIA, POR EL CUAL SE REGULA E INSTRUMENTA LA SUBV. NOMINAT. PREVISTA EN L · importe no publicado",
+            "similarity": 1,
+            "stance": "checked"
+          }
+        ],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-12-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 12,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "unspecified",
+        "verbatim": "movilizó más de 227 millones de euros de inversión inducida",
+        "context": "Su actividad generó unos ingresos superiores a 193,5 millones de euros, captó 167 millones de euros para la Comunitat Valenciana y movilizó más de 227 millones de euros de inversión inducida.",
+        "topic": "fiscal",
+        "entities": {
+          "amountEuros": 227000000,
+          "date": "2025",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.8,
+        "reasoning": "Cifra aproximada de inversión inducida atribuida a la actividad de REDIT, contrastable con estudios de impacto económico.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-12-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1gfvb06-13-num",
+        "articleId": "1gfvb06",
+        "articleFingerprint": "1jst8w0",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleDate": "2026-12-23T11:47:27.000Z",
+        "segmentIndex": 13,
+        "segmentKind": "body",
+        "type": "afirmacion_numerica",
+        "attributedSource": "unspecified",
+        "verbatim": "una asociación privada sin ánimo de lucro que integra y representa a once institutos tecnológicos",
+        "context": "REDIT es la Red de Institutos Tecnológicos de la Comunitat Valenciana, una asociación privada sin ánimo de lucro que integra y representa a once institutos tecnológicos.",
+        "topic": "other",
+        "entities": {
+          "count": 11,
+          "countUnit": "institutos tecnológicos",
+          "referencedEntity": "REDIT"
+        },
+        "confidence": 0.85,
+        "reasoning": "Afirma un número concreto de institutos integrados en REDIT, contrastable con el listado oficial de miembros de la red.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1gfvb06-13-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/redit-y-el-ayuntamiento-de-riba-roja-de-t%C3%BAria-impulsan-la-innovaci%C3%B3n-industrial-y-la-compra-p%C3%BAblica-de-innovaci%C3%B3n",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "1jst8w0"
+      }
+    },
+    {
+      "claim": {
+        "id": "1sq05g7-0-dat",
+        "articleId": "1sq05g7",
+        "articleFingerprint": "xa4ib0",
+        "articleSource": "Noticias de la Comunidad Valenciana",
+        "articleSourceHost": "noticiascv.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXFzM3BIekJyYnFkQkNYeWQ3UHdMeE5ra0JOMzB3SEJXellZQktxYUFFSWpuUFpTTGkzT1N1NTI1UmxBOWpRLTRsVmJkQm9IVFdPVzdPY19lYzd2dGpKTkZvc05IazgwcG5zUHE3OTNrRVMwTFN6RnppQWdDSjRKaE1ISWNyR2xFR2ZPSE0tZDB1a2dfTEhsQWFXZVNvTklUWlJzNA?oc=5",
+        "articleDate": "2026-12-23T06:42:37.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "dato_municipal",
+        "attributedSource": "outlet",
+        "verbatim": "El Plan Edificant financiará un nuevo colegio en Torrevieja y reformas en Riba-roja, el Pinós y San Fulgencio",
+        "context": "Titular del artículo (Noticias de la Comunidad Valenciana, 23/12/2026): \"El Plan Edificant financiará un nuevo colegio en Torrevieja y reformas en Riba-roja, el Pinós y San Fulgencio\". No se dispone del cuerpo del artículo, solo del titular.",
+        "topic": "educacion",
+        "entities": {
+          "referencedEntity": "Plan Edificant"
+        },
+        "confidence": 0.5,
+        "reasoning": "El titular afirma una inversión educativa concreta del Plan Edificant en Riba-roja de Túria, dato verificable contra las resoluciones o presupuestos de la Generalitat Valenciana, aunque solo se dispone del titular y no del cuerpo del artículo.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1sq05g7-0-dat",
+        "verdict": "sin-datos",
+        "summary": "No se ha encontrado el dato municipal en las series locales.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXFzM3BIekJyYnFkQkNYeWQ3UHdMeE5ra0JOMzB3SEJXellZQktxYUFFSWpuUFpTTGkzT1N1NTI1UmxBOWpRLTRsVmJkQm9IVFdPVzdPY19lYzd2dGpKTkZvc05IazgwcG5zUHE3OTNrRVMwTFN6RnppQWdDSjRKaE1ISWNyR2xFR2ZPSE0tZDB1a2dfTEhsQWFXZVNvTklUWlJzNA?oc=5",
+        "articleSource": "Noticias de la Comunidad Valenciana",
+        "articleSourceHost": "noticiascv.com",
+        "articleFingerprint": "xa4ib0"
+      }
+    },
+    {
+      "claim": {
+        "id": "9bwle8-0-num",
+        "articleId": "9bwle8",
+        "articleFingerprint": "13vlk1c",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+        "articleDate": "2026-12-22T12:57:31.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+        "context": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
+        "topic": "other",
+        "entities": {
+          "amountEuros": 6400,
+          "count": 12,
+          "countUnit": "deportistas",
+          "date": "2025",
+          "referencedEntity": "Ayuntamiento de Riba-roja de Túria"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cifra concreta de gasto público (6.400€) y número de beneficiarios (12 deportistas) verificable contra el presupuesto municipal, aunque solo se dispone del titular sin el cuerpo del artículo.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "9bwle8-0-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "13vlk1c"
+      }
+    },
+    {
+      "claim": {
+        "id": "iva5gc-0-num",
+        "articleId": "iva5gc",
+        "articleFingerprint": "1szlpb4",
+        "articleSource": "Actualidad Valencia",
+        "articleSourceHost": "actualidadvalencia.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMy1nZWlHcE9iNlU0a2FQSmppVnVQSlE1LTYzQUdYbnRMMzRuOW91dmpyRlZ3ckhfcEtVS2tjNk9SV3dCVnU5blh2Ny1taE5QWkU3X0x6ZHZ4RU4taGJKUnMzdXMyZTZia1ZxYmc0MGtTbklaNjFXWFkwa2w0VFQ5V0pBa04wSFVxYXc?oc=5",
+        "articleDate": "2026-12-22T12:23:49.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "El colegio Cervantes de Riba-roja se renovará por 7,5 millones",
+        "context": "TITULAR: El colegio Cervantes de Riba-roja se renovará por 7,5 millones (Actualidad Valencia, 22/12/2026). No se ha proporcionado el cuerpo del artículo, sólo el titular.",
+        "topic": "educacion",
+        "entities": {
+          "amountEuros": 7500000,
+          "referencedEntity": "Colegio Cervantes"
+        },
+        "confidence": 0.5,
+        "reasoning": "El titular afirma una cifra concreta de inversión para la renovación de un centro educativo, dato verificable contra fuentes municipales, aunque no se dispone del cuerpo del artículo para contextualizar ni confirmar más detalles.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "iva5gc-0-num",
+        "verdict": "sin-datos",
+        "summary": "El título de un expediente municipal coincide en parte con el objeto citado, pero no publica importe con el que cotejar la cifra citada. Se enseña porque se miró, no porque la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [
+          {
+            "kind": "tender",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pHSbxsDZTWGKeVWTb9Scog%3D%3D",
+            "snippet": "Limpieza Colegio Cervantes · Ayuntamiento de Riba-roja de Túria · environment · importe no publicado",
+            "similarity": 1,
+            "stance": "checked"
+          }
+        ],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMy1nZWlHcE9iNlU0a2FQSmppVnVQSlE1LTYzQUdYbnRMMzRuOW91dmpyRlZ3ckhfcEtVS2tjNk9SV3dCVnU5blh2Ny1taE5QWkU3X0x6ZHZ4RU4taGJKUnMzdXMyZTZia1ZxYmc0MGtTbklaNjFXWFkwa2w0VFQ5V0pBa04wSFVxYXc?oc=5",
+        "articleSource": "Actualidad Valencia",
+        "articleSourceHost": "actualidadvalencia.com",
+        "articleFingerprint": "1szlpb4"
+      }
+    },
+    {
+      "claim": {
+        "id": "cam8nk-0-num",
+        "articleId": "cam8nk",
+        "articleFingerprint": "fml190",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88184-el-consell-aprova-75-milions-per-a-les-obres-del-collegi-cervantes-de-riba-roja.html",
+        "articleDate": "2026-12-22T10:39:19.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "El Consell aprova 7,5 milions per a les obres del col·legi Cervantes de Riba-roja",
+        "context": "Titular del artículo publicado por Periòdic del Camp de Túria el 22/12/2026, sin cuerpo de texto adicional disponible para contexto.",
+        "topic": "educacion",
+        "entities": {
+          "amountEuros": 7500000,
+          "referencedEntity": "Col·legi Cervantes de Riba-roja de Túria"
+        },
+        "confidence": 0.55,
+        "reasoning": "Es una cifra concreta (7,5 millones) atribuida a una aprobación institucional del Consell, verificable contra el DOGV o el presupuesto autonómico, aunque solo se dispone del titular sin cuerpo del artículo.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "cam8nk-0-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88184-el-consell-aprova-75-milions-per-a-les-obres-del-collegi-cervantes-de-riba-roja.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "fml190"
+      }
+    },
+    {
+      "claim": {
+        "id": "1h50qxk-0-num",
+        "articleId": "1h50qxk",
+        "articleFingerprint": "3vujl0",
+        "articleSource": "València Extra",
+        "articleSourceHost": "valenciaextra.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOY0VzZUZweElHcmFnczlZY250RkpUT3QxaS1IT1lrSGxoTUV0QUdiaUFuekdQVFNXRGMyVDJnLUctVEtMNFFYUnNTYUcxbThPSlUzdlI4LUNwWFF3X3FlcXdNdmNxYmZfOFhEZHJRbGpUQ2x5VEE1R1NyZVlFVFdYQ1pQekpRZTk1VEVXbXZIRFRfcEZMUnVsTy15dEQ4MzVZZFBCcHZfRVBaY2xWcnoxOU5rNDVDaUNZNFhCZ01lVnRFTUVSOHh5aUN2ak4xdTh1aG5aWkRIeHh5dG95RjZfM0pHWnRNTkwtUDUwaUgwdWFUenhpWWpxdzU4dk9JeEI4UlhNUQ?oc=5",
+        "articleDate": "2026-12-22T09:46:45.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "destina más de 27 millones a renovar cuatro colegios en Torrevieja, Riba-roja, El Pinós y San Fulgencio",
+        "context": "La Generalitat destina más de 27 millones a renovar cuatro colegios en Torrevieja, Riba-roja, El Pinós y San Fulgencio",
+        "topic": "educacion",
+        "entities": {
+          "amountEuros": 27000000,
+          "count": 4,
+          "countUnit": "colegios",
+          "referencedEntity": "Generalitat"
+        },
+        "confidence": 0.55,
+        "reasoning": "Cifra de inversión y número de colegios son datos verificables contra fuentes oficiales de la Generalitat, pero solo se dispone del titular, sin cuerpo del artículo que lo confirme.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1h50qxk-0-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOY0VzZUZweElHcmFnczlZY250RkpUT3QxaS1IT1lrSGxoTUV0QUdiaUFuekdQVFNXRGMyVDJnLUctVEtMNFFYUnNTYUcxbThPSlUzdlI4LUNwWFF3X3FlcXdNdmNxYmZfOFhEZHJRbGpUQ2x5VEE1R1NyZVlFVFdYQ1pQekpRZTk1VEVXbXZIRFRfcEZMUnVsTy15dEQ4MzVZZFBCcHZfRVBaY2xWcnoxOU5rNDVDaUNZNFhCZ01lVnRFTUVSOHh5aUN2ak4xdTh1aG5aWkRIeHh5dG95RjZfM0pHWnRNTkwtUDUwaUgwdWFUenhpWWpxdzU4dk9JeEI4UlhNUQ?oc=5",
+        "articleSource": "València Extra",
+        "articleSourceHost": "valenciaextra.com",
+        "articleFingerprint": "3vujl0"
+      }
+    },
+    {
+      "claim": {
+        "id": "f9wzxg-0-num",
+        "articleId": "f9wzxg",
+        "articleFingerprint": "1422daw",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
+        "articleDate": "2026-12-21T17:54:30.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
+        "context": "Titular: \"Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives\" (Periòdic del Camp de Túria, 21/12/2026).",
+        "topic": "social",
+        "entities": {
+          "amountEuros": 140000,
+          "count": 21,
+          "countUnit": "entitats esportives"
+        },
+        "confidence": 0.65,
+        "reasoning": "El titular contiene una cifra total de subvención y un número de entidades beneficiarias que son datos verificables en el acuerdo o decreto municipal de adjudicación, aunque no se dispone del cuerpo del artículo para contrastar el desglose.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "f9wzxg-0-num",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en tenders, tenders-ted y bdns que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
+        "articleSource": "Periòdic del Camp de Túria",
+        "articleSourceHost": "infoturia.com",
+        "articleFingerprint": "1422daw"
+      }
+    },
+    {
+      "claim": {
+        "id": "1z0oasg-0-num",
+        "articleId": "1z0oasg",
+        "articleFingerprint": "10phhww",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
+        "articleDate": "2026-12-21T12:26:53.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "municipal",
+        "verbatim": "adjudica los 140.000 euros previstos en subvenciones y ayudas económicas destinados a los clubes y entidades deportivas por su labor en la temporada 2025-2026",
+        "context": "Riba-roja de Túria adjudica los 140.000 euros previstos en subvenciones y ayudas económicas destinados a los clubes y entidades deportivas por su labor en la temporada 2025-2026",
+        "topic": "other",
+        "entities": {
+          "amountEuros": 140000,
+          "date": "2025-2026",
+          "referencedEntity": "clubes y entidades deportivas de Riba-roja de Túria"
+        },
+        "confidence": 0.75,
+        "reasoning": "Es una cifra concreta de subvención municipal (140.000 euros) verificable en actas de pleno, BDNS o portal de transparencia del ayuntamiento.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1z0oasg-0-num",
+        "verdict": "parcial",
+        "summary": "Coincidencia parcial: hay datos relacionados pero no idénticos al claim.",
+        "evidence": [
+          {
+            "kind": "bdns",
+            "ref": "https://www.pap.hacienda.gob.es/bdnstrans/GE/es/convocatoria/931666",
+            "snippet": "Resolución de alcaldía/ Acuerdo Nº 3045/2026 de 24 de septiembre de 2026 del Ayuntamiento de Riba-roja de Turia por la que se convocan subvenciones destinadas a · importe no publicado",
+            "similarity": 1,
+            "stance": "checked"
+          }
+        ],
+        "checkedAgainst": [
+          "tenders",
+          "tenders-ted",
+          "bdns"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "10phhww"
+      }
+    },
+    {
+      "claim": {
+        "id": "1i2brt2-0-num",
+        "articleId": "1i2brt2",
+        "articleFingerprint": "1ht0a1g",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
+        "articleDate": "2026-12-09T08:00:00.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "la nueva promoción de 40 viviendas",
+        "context": "TITULAR (Levante-EMV, 2026-12-09): \"Alquileres de 300 a 500 euros en Riba-roja: así será la nueva promoción de 40 viviendas\". No se dispone de cuerpo de artículo adicional, solo el titular.",
+        "topic": "vivienda",
+        "entities": {
+          "count": 40,
+          "countUnit": "viviendas",
+          "referencedEntity": "Riba-roja de Túria"
+        },
+        "confidence": 0.45,
+        "reasoning": "El número de viviendas de la promoción es un dato verificable contra el proyecto real, aunque solo disponemos del titular sin cuerpo de texto que lo respalde.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1i2brt2-0-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleFingerprint": "1ht0a1g"
+      }
+    },
+    {
+      "claim": {
+        "id": "1i2brt2-1-num",
+        "articleId": "1i2brt2",
+        "articleFingerprint": "1ht0a1g",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
+        "articleDate": "2026-12-09T08:00:00.000Z",
+        "segmentIndex": 1,
+        "segmentKind": "title",
+        "type": "afirmacion_numerica",
+        "attributedSource": "outlet",
+        "verbatim": "Alquileres de 300 a 500 euros en Riba-roja",
+        "context": "TITULAR (Levante-EMV, 2026-12-09): \"Alquileres de 300 a 500 euros en Riba-roja: así será la nueva promoción de 40 viviendas\". No se dispone de cuerpo de artículo adicional, solo el titular.",
+        "topic": "vivienda",
+        "entities": {
+          "referencedEntity": "Riba-roja de Túria"
+        },
+        "confidence": 0.4,
+        "reasoning": "El rango de precios de alquiler anunciado (300-500 euros) es una cifra contrastable frente a los contratos o convenios reales de la promoción, aunque es un rango y no un valor único, y solo tenemos el titular.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "1i2brt2-1-num",
+        "verdict": "sin-datos",
+        "summary": "Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [],
+        "articleUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleFingerprint": "1ht0a1g"
+      }
+    },
+    {
+      "claim": {
+        "id": "es76b4-0-pro",
+        "articleId": "es76b4",
+        "articleFingerprint": "9gagp4",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleUrl": "https://www.ribarroja.es/es/noticia/la-brigada-%27turiavivo%27%2C-impulsada-por-afempes-reforestar%C3%A1-con-3.000-plantones-el-parque-natural-del-t%C3%BAria-en-el-t%C3%A9rmino-de-riba-roja",
+        "articleDate": "2026-11-27T10:21:14.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "promesa",
+        "attributedSource": "municipal",
+        "verbatim": "reforestará con 3.000 plantones el Parque Natural del Túria en el término de Riba-roja",
+        "context": "La Brigada 'TuriaVivo', impulsada por Afempes reforestará con 3.000 plantones el Parque Natural del Túria en el término de Riba-roja",
+        "topic": "medio-ambiente",
+        "entities": {
+          "count": 3000,
+          "countUnit": "plantones",
+          "referencedEntity": "Parque Natural del Túria"
+        },
+        "confidence": 0.55,
+        "reasoning": "El titular anuncia una acción futura con una cifra concreta (3.000 plantones) que puede verificarse posteriormente si se ejecuta.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "es76b4-0-pro",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ],
+        "articleUrl": "https://www.ribarroja.es/es/noticia/la-brigada-%27turiavivo%27%2C-impulsada-por-afempes-reforestar%C3%A1-con-3.000-plantones-el-parque-natural-del-t%C3%BAria-en-el-t%C3%A9rmino-de-riba-roja",
+        "articleSource": "Ayuntamiento de Riba-roja de Túria",
+        "articleSourceHost": "ribarroja.es",
+        "articleFingerprint": "9gagp4"
+      }
+    },
+    {
+      "claim": {
+        "id": "byu0fc-0-pro",
+        "articleId": "byu0fc",
+        "articleFingerprint": "jlbf9k",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcEl0ai1qTjVIRFE3N2dBQ2ZpYjgzRFlhSzJseXVraU5EMkZSSWdQTTM1T1RXT3JWYXppOU9YWE9xU2EyTHctWXdwaVd6YzVydnQ0c2lxT2xQVGt5OE5ISjU3OHZoQnhZd0c1WGNKMlk5bEdqazhIZnFaYXIwYWFHMEpHVk5oNDAwalE4MllkSnB4Q19OU0d5MzFVYzBXVkg1dHpEd2s5UmRoMmtZamJUUUx5b0didU56dXFBeG9QVGMtSy11STNsX0dRMEJuZGZYNjVlUDVZbWJBOTTSAeABQVVfeXFMUG9LakJZS2tOYV9QZ3dKeElSQnZicXZIVlkzaEt6Rm40b0NXcFJSRkpRVDZjVGZOVUVBVFpRRWYzSHN5WHN0cHdmRkp1eXNpNGlqWnJlbGlkRDh5NThsYU11Y2d5QWNuTzdlM2VxX3JNWE9xUGVhSmNIVHZBdlc1aHlIZjRPY1pac3pKeVBwblo1MWJwSjNna3FXSURSMWp5WFhxbmx2Z1JXNUg4cXVWLXBodkNrRTUwTGhSa0VPaUQwUGVSa2tTaC1ybmoyLU5BZ1l5UzN0c1hpbzVHUjgyNkg?oc=5",
+        "articleDate": "2026-11-27T08:00:00.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "promesa",
+        "attributedSource": "outlet",
+        "verbatim": "reforestará el Parque Natural del Túria con 3.000 plantas tras los daños de la dana",
+        "context": "Riba-roja reforestará el Parque Natural del Túria con 3.000 plantas tras los daños de la dana",
+        "topic": "medio-ambiente",
+        "entities": {
+          "count": 3000,
+          "countUnit": "plantas",
+          "referencedEntity": "Parque Natural del Túria"
+        },
+        "confidence": 0.5,
+        "reasoning": "Compromiso de reforestación con cifra concreta (3.000 plantas) y ubicación verificable, contrastable con actuaciones municipales futuras.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "byu0fc-0-pro",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ],
+        "articleUrl": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNcEl0ai1qTjVIRFE3N2dBQ2ZpYjgzRFlhSzJseXVraU5EMkZSSWdQTTM1T1RXT3JWYXppOU9YWE9xU2EyTHctWXdwaVd6YzVydnQ0c2lxT2xQVGt5OE5ISjU3OHZoQnhZd0c1WGNKMlk5bEdqazhIZnFaYXIwYWFHMEpHVk5oNDAwalE4MllkSnB4Q19OU0d5MzFVYzBXVkg1dHpEd2s5UmRoMmtZamJUUUx5b0didU56dXFBeG9QVGMtSy11STNsX0dRMEJuZGZYNjVlUDVZbWJBOTTSAeABQVVfeXFMUG9LakJZS2tOYV9QZ3dKeElSQnZicXZIVlkzaEt6Rm40b0NXcFJSRkpRVDZjVGZOVUVBVFpRRWYzSHN5WHN0cHdmRkp1eXNpNGlqWnJlbGlkRDh5NThsYU11Y2d5QWNuTzdlM2VxX3JNWE9xUGVhSmNIVHZBdlc1aHlIZjRPY1pac3pKeVBwblo1MWJwSjNna3FXSURSMWp5WFhxbmx2Z1JXNUg4cXVWLXBodkNrRTUwTGhSa0VPaUQwUGVSa2tTaC1ybmoyLU5BZ1l5UzN0c1hpbzVHUjgyNkg?oc=5",
+        "articleSource": "Levante-EMV",
+        "articleSourceHost": "levante-emv.com",
+        "articleFingerprint": "jlbf9k"
+      }
+    },
+    {
+      "claim": {
+        "id": "139t7yw-0-pro",
+        "articleId": "139t7yw",
+        "articleFingerprint": "6z1o74",
+        "articleSource": "Valencia Plaza",
+        "articleSourceHost": "valenciaplaza.com",
+        "articleUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRTFiZXRxQmpxVnlaTWFfOXI0Zmt4eW01UEtVZGxzc2x2VThndVJDMTQ5TVh1Wk84MERGdU1GUzhJUHZNTEZTX3N3aThGRElkdHNLUDZCWkd1WVNmUW44Z2M1VGdEa0gzTEpaemdpemhvWUJyNTQwdmotV0hibFM3TVktRmgybm1jTzRBNG1JOVZ6dEJINUEycmphcnViT2dHamlBRzRQWmh0emxiWmM3REZoMW1DOFZRQTZfRzRYdjRuWllORzgzNjJQNjFBWHhrTllKZV9MMUc5NktsNU1JaG5RTFg?oc=5",
+        "articleDate": "2026-11-27T08:00:00.000Z",
+        "segmentIndex": 0,
+        "segmentKind": "title",
+        "type": "promesa",
+        "attributedSource": "unspecified",
+        "verbatim": "La Brigada 'TuriaVivo' reforestará con 3.000 plantones el Parque Natural del Túria en Riba-roja",
+        "context": "Titular: La Brigada 'TuriaVivo' reforestará con 3.000 plantones el Parque Natural del Túria en Riba-roja",
+        "topic": "medio-ambiente",
+        "entities": {
+          "count": 3000,
+          "countUnit": "plantones",
+          "referencedEntity": "Parque Natural del Túria"
+        },
+        "confidence": 0.5,
+        "reasoning": "Anuncia una acción futura concreta (reforestación con una cifra específica de plantones) cuyo cumplimiento puede verificarse posteriormente, aunque solo se dispone del titular sin cuerpo de artículo.",
+        "requiresHumanApproval": true
+      },
+      "verification": {
+        "claimId": "139t7yw-0-pro",
+        "verdict": "sin-datos",
+        "summary": "No se encontró registro en promises que la sostenga. Un «sin datos» no es un desmentido: la afirmación puede ser cierta.",
+        "evidence": [],
+        "checkedAgainst": [
+          "promises"
+        ],
+        "articleUrl": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNRTFiZXRxQmpxVnlaTWFfOXI0Zmt4eW01UEtVZGxzc2x2VThndVJDMTQ5TVh1Wk84MERGdU1GUzhJUHZNTEZTX3N3aThGRElkdHNLUDZCWkd1WVNmUW44Z2M1VGdEa0gzTEpaemdpemhvWUJyNTQwdmotV0hibFM3TVktRmgybm1jTzRBNG1JOVZ6dEJINUEycmphcnViT2dHamlBRzRQWmh0emxiWmM3REZoMW1DOFZRQTZfRzRYdjRuWllORzgzNjJQNjFBWHhrTllKZV9MMUc5NktsNU1JaG5RTFg?oc=5",
+        "articleSource": "Valencia Plaza",
+        "articleSourceHost": "valenciaplaza.com",
+        "articleFingerprint": "6z1o74"
+      }
     }
   ],
-  "sourceGeneratedAt": "2026-12-21T09:32:37.914Z",
+  "sourceGeneratedAt": "2026-12-28T09:27:49.139Z",
   "extraccion": {
     "articulos": [
       {
@@ -11851,8 +12881,8 @@
       {
         "articleId": "139t7yw",
         "fingerprint": "6z1o74",
-        "desenlace": "llm-no-disponible",
-        "procesadoEl": "2026-11-30T09:15:38.274Z"
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "13sy0tc",
@@ -12113,6 +13143,12 @@
         "procesadoEl": "2026-11-09T09:31:44.266Z"
       },
       {
+        "articleId": "1d22wfs",
+        "fingerprint": "10ayiz0",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "1davc74",
         "fingerprint": "1y6z8gc",
         "desenlace": "extraido",
@@ -12173,6 +13209,12 @@
         "procesadoEl": "2026-12-07T09:27:28.352Z"
       },
       {
+        "articleId": "1gfvb06",
+        "fingerprint": "1jst8w0",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "1gng1qi",
         "fingerprint": "bxtbwo",
         "desenlace": "descartado-en-triaje",
@@ -12195,6 +13237,12 @@
         "fingerprint": "j5j8nk",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-10-19T08:28:17.385Z"
+      },
+      {
+        "articleId": "1h50qxk",
+        "fingerprint": "3vujl0",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "1h5jap4",
@@ -12225,6 +13273,12 @@
         "fingerprint": "n35rog",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-11-02T09:21:51.958Z"
+      },
+      {
+        "articleId": "1i2brt2",
+        "fingerprint": "1ht0a1g",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "1i5ln84",
@@ -12269,10 +13323,22 @@
         "procesadoEl": "2026-10-19T08:28:17.385Z"
       },
       {
+        "articleId": "1jyax7s",
+        "fingerprint": "1hbe2sw",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "1jyhxbu",
         "fingerprint": "kfgsto",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-12-07T09:27:28.352Z"
+      },
+      {
+        "articleId": "1k0xf7c",
+        "fingerprint": "16yzqzo",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "1kpsc1b",
@@ -12443,6 +13509,12 @@
         "procesadoEl": "2026-10-26T09:27:06.953Z"
       },
       {
+        "articleId": "1sq05g7",
+        "fingerprint": "xa4ib0",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "1t1ctq4",
         "fingerprint": "1js11tg",
         "desenlace": "extraido",
@@ -12509,6 +13581,12 @@
         "procesadoEl": "2026-11-30T09:15:38.274Z"
       },
       {
+        "articleId": "1xf61bk",
+        "fingerprint": "1f8ygbw",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "1xihayc",
         "fingerprint": "1skwbcf",
         "desenlace": "llm-no-disponible",
@@ -12543,6 +13621,12 @@
         "fingerprint": "9bm4gp",
         "desenlace": "extraido",
         "procesadoEl": "2026-10-19T08:28:17.385Z"
+      },
+      {
+        "articleId": "1z0oasg",
+        "fingerprint": "10phhww",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "2gr6xp",
@@ -12599,6 +13683,12 @@
         "procesadoEl": "2026-10-26T09:27:06.953Z"
       },
       {
+        "articleId": "44du5s",
+        "fingerprint": "1ms3h88",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "4g1djg",
         "fingerprint": "dv57is",
         "desenlace": "extraido",
@@ -12613,8 +13703,8 @@
       {
         "articleId": "4ta6o2",
         "fingerprint": "11tus0w",
-        "desenlace": "llm-no-disponible",
-        "procesadoEl": "2026-11-30T09:15:38.274Z"
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "57kz20",
@@ -12715,8 +13805,8 @@
       {
         "articleId": "8jv1ic",
         "fingerprint": "1dm74no",
-        "desenlace": "llm-no-disponible",
-        "procesadoEl": "2026-11-30T09:15:38.274Z"
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "8m0mzw",
@@ -12729,6 +13819,12 @@
         "fingerprint": "v0n624",
         "desenlace": "llm-no-disponible",
         "procesadoEl": "2026-11-30T09:15:38.274Z"
+      },
+      {
+        "articleId": "9bwle8",
+        "fingerprint": "13vlk1c",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "9gy4nc",
@@ -12767,6 +13863,12 @@
         "procesadoEl": "2026-11-09T09:31:44.266Z"
       },
       {
+        "articleId": "aw53vg",
+        "fingerprint": "1dgne6l",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "axbui0",
         "fingerprint": "amgngk",
         "desenlace": "extraido",
@@ -12799,14 +13901,20 @@
       {
         "articleId": "byu0fc",
         "fingerprint": "jlbf9k",
-        "desenlace": "llm-no-disponible",
-        "procesadoEl": "2026-11-30T09:15:38.274Z"
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "c0ikaw",
         "fingerprint": "mw9fxu",
         "desenlace": "extraido",
         "procesadoEl": "2026-12-07T09:27:28.352Z"
+      },
+      {
+        "articleId": "cam8nk",
+        "fingerprint": "fml190",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "ccsnc0",
@@ -12865,8 +13973,8 @@
       {
         "articleId": "es76b4",
         "fingerprint": "9gagp4",
-        "desenlace": "llm-no-disponible",
-        "procesadoEl": "2026-11-30T09:15:38.274Z"
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "f75wfc",
@@ -12879,6 +13987,12 @@
         "fingerprint": "xrrow0",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-10-26T09:27:06.953Z"
+      },
+      {
+        "articleId": "f9wzxg",
+        "fingerprint": "1422daw",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "fo1upo",
@@ -12945,6 +14059,12 @@
         "fingerprint": "1ay8nz0",
         "desenlace": "extraido",
         "procesadoEl": "2026-10-19T08:28:17.385Z"
+      },
+      {
+        "articleId": "iva5gc",
+        "fingerprint": "1szlpb4",
+        "desenlace": "extraido",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "jjky0",
@@ -13085,6 +14205,12 @@
         "procesadoEl": "2026-11-02T09:21:51.958Z"
       },
       {
+        "articleId": "pb4fem",
+        "fingerprint": "wh84ho",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "pbm4v6",
         "fingerprint": "1mshzqi",
         "desenlace": "descartado-en-triaje",
@@ -13169,6 +14295,12 @@
         "procesadoEl": "2026-12-21T09:32:37.914Z"
       },
       {
+        "articleId": "sw7lzz",
+        "fingerprint": "yrm130",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "t0s9yz",
         "fingerprint": "14wor20",
         "desenlace": "descartado-en-triaje",
@@ -13241,6 +14373,12 @@
         "procesadoEl": "2026-11-09T09:31:44.266Z"
       },
       {
+        "articleId": "v8yf5q",
+        "fingerprint": "3w1jyk",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
+      },
+      {
         "articleId": "veiqox",
         "fingerprint": "1k6kd4e",
         "desenlace": "descartado-en-triaje",
@@ -13269,6 +14407,12 @@
         "fingerprint": "da7jwk",
         "desenlace": "descartado-en-triaje",
         "procesadoEl": "2026-11-09T09:31:44.266Z"
+      },
+      {
+        "articleId": "x2nf7g",
+        "fingerprint": "8h90x4",
+        "desenlace": "descartado-en-triaje",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       },
       {
         "articleId": "xb6blc",
@@ -13335,6 +14479,12 @@
         "fingerprint": "fdqd3o",
         "desenlace": "sin-afirmaciones",
         "procesadoEl": "2026-12-21T09:32:37.914Z"
+      },
+      {
+        "articleId": "zwzonw",
+        "fingerprint": "1mewew6",
+        "desenlace": "sin-afirmaciones",
+        "procesadoEl": "2026-12-28T09:27:49.139Z"
       }
     ]
   }
