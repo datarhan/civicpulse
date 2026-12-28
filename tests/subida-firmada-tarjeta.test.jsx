@@ -6,7 +6,11 @@ import { MemoryRouter } from 'react-router-dom'
 import { installFetchMock } from './setup/mockFetch'
 import { ClaimLedger } from '../src/components/ClaimLedger'
 import Declaraciones from '../src/pages/Declaraciones'
-import { etiquetaVerificador, fuentesComprobadas } from '../src/lib/claim-provenance.js'
+import {
+  etiquetaVerificador,
+  fuentesComprobadas,
+  motivoDeRegistroPosterior,
+} from '../src/lib/claim-provenance.js'
 import { evidenciaDelRegistro, subirVeredicto } from '../src/scraper/subida-firmada'
 import { mergeVerified } from '../src/scraper/verified-merge'
 import { gateItemsForPublic } from '../src/scraper/claim-public-gate'
@@ -58,7 +62,7 @@ const BASE = {
 }
 
 /** La fila servida tras subirla por la vía firmada. */
-function servida() {
+function servida(registroPosterior) {
   const evidencia = evidenciaDelRegistro(
     { enlace: JUEGOS, lote: null },
     { tenders: REGISTROS.tenders, bdns: REGISTROS.bdns },
@@ -71,6 +75,7 @@ function servida() {
       evidencia: [evidencia],
       resumen: RESUMEN,
       editor: PERSONA,
+      registroPosterior,
     },
     { tipo: CLAIM.type, publicado: 'sin-datos', resumenesDeMaquina: [BASE.summary] },
     STAMP,
@@ -89,6 +94,28 @@ function linea(rotulo) {
     selector: 'div, span, p',
   })
   return el.textContent.slice(rotulo.length).trim()
+}
+
+const MOTIVO = 'El contrato es posterior y corrobora qué obra era, no que estuviera hecha.'
+const ROTULO_DEL_MOTIVO = 'Por qué se cita un registro posterior a la frase:'
+
+/** Sirve una sola fila a /declaraciones y pinta la página. */
+function pintaDeclaraciones(it0) {
+  installFetchMock({
+    '/data/pleno-claims/index.json': {
+      plenos: [
+        { plenoId: CLAIM.plenoId, plenoDate: CLAIM.plenoDate, chunkPath: 'pleno-claims/p1.json' },
+      ],
+      totals: { items: 1, byVerdict: { parcial: 1 } },
+    },
+    '/data/pleno-claims/p1.json': { items: [it0] },
+    '/data/plenos.json': { items: [] },
+  })
+  return render(
+    <MemoryRouter>
+      <Declaraciones />
+    </MemoryRouter>,
+  )
 }
 
 describe('la tarjeta de una subida firmada', () => {
@@ -111,27 +138,54 @@ describe('la tarjeta de una subida firmada', () => {
 
   it('en /declaraciones, la línea de evidencia dice lo mismo', async () => {
     const it0 = servida()
-    installFetchMock({
-      '/data/pleno-claims/index.json': {
-        plenos: [
-          { plenoId: CLAIM.plenoId, plenoDate: CLAIM.plenoDate, chunkPath: 'pleno-claims/p1.json' },
-        ],
-        totals: { items: 1, byVerdict: { parcial: 1 } },
-      },
-      '/data/pleno-claims/p1.json': { items: [it0] },
-      '/data/plenos.json': { items: [] },
-    })
-    render(
-      <MemoryRouter>
-        <Declaraciones />
-      </MemoryRouter>,
-    )
+    pintaDeclaraciones(it0)
     const cabecera = await screen.findByText(
       (_, e) => /^1 evidencia · /.test(e?.textContent ?? '') && e?.children.length === 0,
     )
     expect(cabecera.textContent).toBe(
       `1 evidencia · subido por una persona · firmado por ${PERSONA}`,
     )
+  })
+})
+
+/**
+ * /metodologia promete que el motivo de citar un registro posterior a lo dicho
+ * «se publica con la subida». Hasta el 27-12-2026 sólo estaba en el JSON del
+ * overlay: la composición lo dejaba atrás y ninguna página lo pintaba.
+ */
+describe('el motivo de un registro posterior', () => {
+  it('sale en la tarjeta del registro, tal como se firmó', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ClaimLedger items={[servida(MOTIVO)]} />
+      </MemoryRouter>,
+    )
+    expect(container.textContent).toContain(`${ROTULO_DEL_MOTIVO} ${MOTIVO}`)
+  })
+
+  it('sale en /declaraciones', async () => {
+    const { container } = pintaDeclaraciones(servida(MOTIVO))
+    await screen.findByText(MOTIVO)
+    expect(container.textContent).toContain(`${ROTULO_DEL_MOTIVO} ${MOTIVO}`)
+  })
+
+  it('sin motivo no hay rótulo', () => {
+    const { container } = render(
+      <MemoryRouter>
+        <ClaimLedger items={[servida()]} />
+      </MemoryRouter>,
+    )
+    expect(container.textContent).toContain(RESUMEN)
+    expect(container.textContent).not.toContain(ROTULO_DEL_MOTIVO)
+  })
+
+  it('sólo se lee en una subida que firma una persona', () => {
+    const v = { source: 'curator-upgrade', raisedBy: PERSONA, registroPosterior: MOTIVO }
+    expect(motivoDeRegistroPosterior(v)).toBe(MOTIVO)
+    expect(motivoDeRegistroPosterior({ ...v, source: 'curator-downgrade' })).toBeNull()
+    expect(motivoDeRegistroPosterior({ ...v, raisedBy: 'civicpulse-curator' })).toBeNull()
+    expect(motivoDeRegistroPosterior({ ...v, registroPosterior: '  ' })).toBeNull()
+    expect(motivoDeRegistroPosterior(undefined)).toBeNull()
   })
 })
 

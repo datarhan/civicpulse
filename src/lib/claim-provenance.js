@@ -127,10 +127,25 @@ function rotuloDeBajada(v, t) {
  * quién la subió, y no se imprime un nombre.
  */
 function rotuloDeSubida(v, t) {
-  const firma = v?.source === 'curator-upgrade' ? v?.raisedBy : undefined
-  return typeof firma === 'string' && nombraAUnaPersona(firma)
+  const firma = firmaDeLaSubida(v)
+  return firma
     ? rellena(t('verificador.subida.firmada'), { firma })
     : t('verificador.subida.sinFirma')
+}
+
+/** Quién firmó una subida, o `null` si no consta una persona. */
+function firmaDeLaSubida(v) {
+  const firma = v?.source === 'curator-upgrade' ? v?.raisedBy : undefined
+  return typeof firma === 'string' && nombraAUnaPersona(firma) ? firma : null
+}
+
+/**
+ * Por qué una subida cita un registro posterior a lo dicho, o `null` si no lo
+ * dice. Es un motivo firmado: sin la firma de una persona no se imprime.
+ */
+export function motivoDeRegistroPosterior(v) {
+  const motivo = firmaDeLaSubida(v) ? v.registroPosterior : undefined
+  return typeof motivo === 'string' && motivo.trim() ? motivo : null
 }
 
 /**

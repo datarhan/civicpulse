@@ -4,6 +4,7 @@ import { Card, Pill, SectionHead, PartyTag } from '../components/Primitives'
 import DataAsOf from '../components/DataAsOf'
 import { MarcaDeFirma } from '../components/MarcaDeFirma'
 import { MarcaDeProcedencia } from '../components/MarcaDeProcedencia'
+import { MotivoDeRegistroPosterior } from '../components/MotivoDeRegistroPosterior'
 import { usePlenoClaims, VERDICT_TONE } from '../hooks/usePlenoClaims'
 import { rotuloDeTipo } from '../lib/claim-type-label.js'
 import { usePlenos } from '../hooks/usePlenos'
@@ -229,6 +230,7 @@ function ClaimRow({ item, plenoTitle }) {
               <PuenteDeImporte cifra={cifra} evidencia={e} />
             </div>
           ))}
+          <MotivoDeRegistroPosterior verification={v} style={{ marginTop: 4 }} />
         </div>
       )}
     </Card>

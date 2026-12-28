@@ -1,7 +1,7 @@
 {
   "generatedAt": "2026-12-17T10:28:26.399Z",
   "baseHuella": "35ae30e29c9e",
-  "composedAt": "2026-12-27T09:20:10.916Z",
+  "composedAt": "2026-12-27T10:46:01.631Z",
   "source": {
     "description": "Fact-check verdicts for every pleno-claims-suggestions.json entry. Cross-references against tenders / BDNS / budget / promises. Pure deterministic — no LLM judgement.",
     "contract": "Machine-written verdicts; a curator reviews before surfacing contradicho or promesa-repetida editorially."
@@ -102452,7 +102452,8 @@
           "curator-upgrade"
         ],
         "source": "curator-upgrade",
-        "raisedBy": "Sergei Lutchenko"
+        "raisedBy": "Sergei Lutchenko",
+        "registroPosterior": "La frase enumera obras que se preveía contratar. El contrato es posterior y corrobora qué obra era, no que estuviera hecha cuando se dijo."
       }
     },
     {

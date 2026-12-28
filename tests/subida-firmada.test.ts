@@ -528,6 +528,25 @@ describe('la composición y lo que se sirve', () => {
     expect(it0.verification).not.toHaveProperty('raisedBy')
   })
 
+  it('un `registroPosterior` colado en la verificación no se publica: sale de la entrada', () => {
+    const conColado = (e: Overlay['entries'][string]) => ({
+      ...e,
+      verification: { ...e.verification, registroPosterior: 'texto que nadie ha firmado' } as never,
+    })
+    const o = subir()
+    const [enSubida] = mergeVerified(base(), {
+      ...o,
+      entries: { ...o.entries, [ID]: conColado(o.entries[ID]) },
+    })
+    expect(enSubida.verification).toHaveProperty('raisedBy', PERSONA)
+    expect(enSubida.verification).not.toHaveProperty('registroPosterior')
+    const [enOtra] = mergeVerified(base(), {
+      ...overlayConRetractacion(),
+      entries: { [ID]: conColado(retractacion) },
+    })
+    expect(enOtra.verification).not.toHaveProperty('registroPosterior')
+  })
+
   it('la puerta pública la enseña: nombra corpus y trae evidencia', () => {
     const [servida] = gateItemsForPublic(mergeVerified(base(), subir()) as never)
     expect(servida.claim.id).toBe(ID)

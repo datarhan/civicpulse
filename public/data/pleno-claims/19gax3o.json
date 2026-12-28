@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T09:20:17.064Z",
+  "generatedAt": "2026-12-27T10:46:08.460Z",
   "version": "1",
   "plenoId": "19gax3o",
   "plenoDate": "2026-01-19",
@@ -1519,7 +1519,8 @@
           "curator-upgrade"
         ],
         "source": "curator-upgrade",
-        "raisedBy": "Sergei Lutchenko"
+        "raisedBy": "Sergei Lutchenko",
+        "registroPosterior": "La frase enumera obras que se preveía contratar. El contrato es posterior y corrobora qué obra era, no que estuviera hecha cuando se dijo."
       },
       "visibility": "shown",
       "procedencia": "en-vigente"

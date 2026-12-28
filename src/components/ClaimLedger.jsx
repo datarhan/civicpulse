@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Card, Pill, ExtLink } from './Primitives'
 import { MarcaDeFirma } from './MarcaDeFirma'
 import { MarcaDeProcedencia } from './MarcaDeProcedencia'
+import { MotivoDeRegistroPosterior } from './MotivoDeRegistroPosterior'
 import { tramoDeFirma } from '../lib/atribucion-firmada'
 import { rotuloDe, useT } from '../i18n'
 import { conHuecos } from '../lib/huecos'
@@ -237,6 +238,7 @@ function ClaimCard({ item }) {
           {evidencia.map((e, i) => (
             <EvidenceRow key={i} e={e} cifra={cifra} />
           ))}
+          <MotivoDeRegistroPosterior verification={verification} style={{ marginTop: 6 }} />
         </div>
       )}
       {/* Dos preguntas, dos rótulos: contra qué se cotejó y quién dio el
