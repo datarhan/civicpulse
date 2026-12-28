@@ -9,6 +9,7 @@ import { useBdns } from '../../../hooks/useBdns'
 import { isCommittedContract, comprometidosSinImporte } from '../../../lib/contract-status'
 import { yearSpan } from '../../../lib/year-span'
 import { canonicalizeDepartment, DEPARTMENT_LABEL } from '../../../scraper/departments'
+import { puntosDeCargo } from '../../../lib/puntos-de-cargo'
 import { euros, eurosBreves, rellena } from '../../../lib/formatters'
 import { PALETTE, MONO } from '../tokens'
 import { useLocale } from '../../../i18n'
@@ -76,18 +77,10 @@ export function AlcaldeBox() {
 
   const partyPromises = (promisesData?.items ?? []).filter((p) => p.party === mayor.party).length
 
-  // Count agenda items that fall inside the mayor's portfolio slugs — these
-  // are the pleno points his concejalías proposed. Doesn't attribute votes
-  // to him personally (that's a libel line), just "items from his areas".
-  let agendaHits = 0
-  if (agendasData?.plenos && seenSlugs.size > 0) {
-    for (const p of agendasData.plenos) {
-      for (const it of p.agenda || []) {
-        const s = it.departmentSlug || canonicalizeDepartment(it.department)
-        if (s && seenSlugs.has(s)) agendaHits += 1
-      }
-    }
-  }
+  // Los puntos del pleno relacionados con sus áreas, con la regla de su ficha:
+  // las dos cifras tienen que ser la misma. No dice que los propusiera él ni sus
+  // concejalías, que el orden del día no siempre lo dice.
+  const agendaHits = puntosDeCargo(agendasData, mayor.portfolios).length
 
   return (
     <div
