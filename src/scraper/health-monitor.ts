@@ -24,6 +24,8 @@
  * for a real stall.
  */
 
+import { YTDLP_STALE_DAYS, ytDlpAgeDays } from './ytdlp-age'
+
 export type Severity = 'critical' | 'warning'
 
 export interface Alert {
@@ -57,6 +59,11 @@ export interface Observations {
   sources: { name: string; newestItemAt: Date | null; expectDays: number }[]
   /** Consecutive failed nightly runs. */
   nightlyFailStreak: number
+  /**
+   * Lo que contesta `yt-dlp --version`; null si no contesta. Opcional porque
+   * ops-alarm corre en un runner que no baja audio y no lo mira.
+   */
+  ytdlp?: { version: string | null }
   /** Integrity check failures, already run by the caller. */
   integrity: { check: string; message: string }[]
   /**
@@ -195,6 +202,36 @@ export function evaluateHealth(o: Observations): Alert[] {
         'así que la web se queda con lo último que subió una persona.',
       remedy: 'gh run list --workflow=nightly-scrape.yml',
     })
+  }
+
+  // 4 · El binario que baja el audio de los plenos. Caduca en el calendario de
+  // YouTube, y el aviso sólo salía en el log de la tubería: en diciembre de 2026
+  // llegó a 127 días con las descargas rechazadas sin que el parte lo dijera.
+  if (o.ytdlp) {
+    const { version } = o.ytdlp
+    const dias = version === null ? null : ytDlpAgeDays(version, o.now)
+    if (dias === null) {
+      alerts.push({
+        code: 'ytdlp-sin-medir',
+        severity: 'warning',
+        title: 'yt-dlp sin comprobar',
+        detail:
+          version === null
+            ? 'No contesta a `yt-dlp --version`: sin él no se baja el audio de ningún pleno.'
+            : 'Su versión no se lee como una fecha, así que no se sabe si es viejo.',
+        remedy: 'yt-dlp --version; si falta, brew install yt-dlp',
+      })
+    } else if (dias > YTDLP_STALE_DAYS) {
+      alerts.push({
+        code: 'ytdlp-viejo',
+        severity: 'warning',
+        title: 'yt-dlp desactualizado',
+        detail:
+          `Su versión tiene ${dias} días. YouTube deja de atender a las viejas, y entonces ` +
+          'no se baja el audio de los plenos.',
+        remedy: 'brew upgrade yt-dlp',
+      })
+    }
   }
 
   for (const i of o.integrity) {

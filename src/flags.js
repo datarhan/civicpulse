@@ -16,3 +16,10 @@ export const PERIODISTAS_ENABLED = isDev || import.meta.env.VITE_ENABLE_PERIODIS
 // but the reading is new and worth checking against real data before it is
 // public: on in dev, needs VITE_ENABLE_EFICIENCIA=true in production.
 export const EFICIENCIA_ENABLED = isDev || import.meta.env.VITE_ENABLE_EFICIENCIA === 'true'
+
+// The AI city inside /laboratorio/ciudad: what a language model did with the
+// council's purchases and grants, beside what the council did. Off in both
+// workflows until the maintainer picks a launch date. The build also drops its
+// data files when this is off, and during the electoral freeze whatever this says
+// (`retirarCiudadIaEnDist`, publication-denylist.js).
+export const CIUDAD_IA_ENABLED = isDev || import.meta.env.VITE_ENABLE_CIUDAD_IA === 'true'

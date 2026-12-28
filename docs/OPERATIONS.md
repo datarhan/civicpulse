@@ -155,7 +155,7 @@ rewrites the same files, every agent's opening pull conflicts, and only
 
 | Workflow                          | Trigger                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `e2e.yml`                         | push / PR — three parallel jobs: `estatico` (lint, format, the four publication scans, typecheck), `unidad` (`npm test`, after installing the Chromium binary without system packages: its one browser test renders no text and the runner already has Chromium's libraries) and `playwright` (build, then Playwright). apt runs only in `playwright`, for the fonts the e2e renders: its .deb files come from the Actions cache (`scripts/ci-apt-debs.sh`) rather than the Ubuntu mirror, and the install runs under a 5-minute cap (`scripts/ci-apt-con-tope.sh`), so a slow mirror fails that job with a named annotation instead of eating the budget. Sets `VITE_ENABLE_PERIODISTAS=true` (absent locally, so `/cargos`'s Biografía spec always reds on a local run)                                                                                                                                                     |
+| `e2e.yml`                         | push / PR — three parallel jobs: `estatico` (lint, format, the four publication scans, typecheck), `unidad` (`npm test`, split into two halves on separate runners, after installing the Chromium binary without system packages: its one browser test renders no text and the runner already has Chromium's libraries) and `playwright` (build, then Playwright). apt runs only in `playwright`, for the fonts the e2e renders: its .deb files come from the Actions cache (`scripts/ci-apt-debs.sh`) rather than the Ubuntu mirror, and the install runs under a 5-minute cap (`scripts/ci-apt-con-tope.sh`), so a slow mirror fails that job with a named annotation instead of eating the budget. Sets `VITE_ENABLE_PERIODISTAS=true` (absent locally, so `/cargos`'s Biografía spec always reds on a local run)                                                                                                          |
 | `deploy-vercel.yml`               | push, plus `workflow_run` after **every** workflow that pushes to `main` (see below)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `batch-reminder.yml`              | Mondays 08:00 UTC — nudges the queja batch registrar                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `pull-quejas.yml`                 | daily 04:00 UTC (before the scrape), and dispatched by the bot on every confirmed `/olvidar` when `GITHUB_DISPATCH_TOKEN` is set on Fly; two runs never overlap (`concurrency`) — pulls the bot's `/export/quejas.json` from Fly.io into `public/data/`, then `scripts/fotos-quejas.mjs` prunes the photos of quejas no longer in it and fetches the anonymized photos it links from `/export/quejas-photos/`. Live since 2026-08-02. Needs `vars.BOT_EXPORT_URL`: without it the run fails (`exit 1`) and its step summary says how to set it. The bot anonymizes the photos hourly on its volume (`QUEJAS_PHOTOS_DIR`); without `GEMINI_API_KEY` on Fly it holds every one                                                                                                                                                                                                                                                  |
@@ -282,6 +282,48 @@ Two properties worth keeping:
 
 Year-round cover comes from the same check running in `scrape:all`, which
 notices an off-season publication but does not fetch it.
+
+### By hand each November — `scrape:ejecucion-programas`
+
+The Ministry publishes the settled accounts of the closed year as a provisional
+release (_avance_) at the end of November. Nothing runs this automatically: the
+databases are too heavy for the nightly. `check:cadence` reminds at 400 days.
+
+1. Add the year to `EJERCICIOS` (`src/scraper/ejecucion-programas.ts`).
+2. `npm run scrape:ejecucion-programas`. Read the list of published figures that
+   change: a closed year should not move. It reads the cache; to look for a revised
+   release of a year already downloaded, add `-- --refetch` (every year again).
+3. If a programme group is new, the run stops: place it in
+   `src/scraper/servicios-municipales.ts`, or in `FUERA` with its reason.
+
+### By hand once a year — `build:ciudad`
+
+Rebuilds the files of the city model. `check:cadence` reminds at 400 days. It needs
+GDAL (`brew install gdal`).
+
+1. `npm run build:ciudad -- --refetch` downloads the four sources again, about
+   100 MB in all. Without the flag it uses `.cache/ciudad/crudo/`.
+2. Read what it prints: how much was dropped, and the total weight. If a check
+   fails it writes nothing and says which.
+3. A place that no longer matches a building stops it: look for it in OSM and
+   correct `scripts/lib/ciudad/lugares.ts`, with its source.
+
+### By hand — `build:ciudad-ia`
+
+1. `npm run ciudad:pasadas -- --modelo claude --tanda principal`, then `con-nombre`,
+   `medio-paso` and `doble-paso`. It resumes where it stopped. `npm run check:ciudad-gemela`
+   replays them.
+2. `npm run build:ciudad-ia` writes both public files and the sheet
+   `editorial/ciudad-gemela/hoja-frases.md`. A person reads every sentence there and signs with
+   `npm run ciudad:firma -- --firma "…" --fuera … --comprobadas …`; then build again. A
+   signature dies when the sheet changes.
+3. `npm run check:ciudad-ia`.
+
+To launch, add `VITE_ENABLE_CIUDAD_IA: 'true'` to `deploy-vercel.yml` and `e2e.yml` together.
+In an electoral freeze the build drops both files whatever the flag says, so the change of
+`frozenUntil` has to be deployed: never with `[no-deploy]`. `check:ciudad-ia-servida` asks the
+live site after each deploy and in the daily `monitor:health`. It covers the site, not the
+repository, which is public.
 
 ### Every pusher must appear in `deploy-vercel.yml`
 
@@ -920,6 +962,9 @@ injection of `check:veredictos` needs the gitignored base on disk; without it, i
 reports «not exercised» rather than a silence it did not measure.
 
 ### The health digest: red, clean, or «sin comprobar»
+
+Besides the guards, the digest warns when `yt-dlp` is over 28 days old or does
+not answer. It does not know whether a newer release exists.
 
 `monitor:health` runs every guard in its list and reads each one four ways
 (`clasificarGuarda` in `src/scraper/health-monitor.ts`): **red**, exit ≠ 0 — a 🔴

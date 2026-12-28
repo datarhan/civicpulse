@@ -609,7 +609,8 @@ function VoiceIDAssignmentsSection() {
         <div style={{ fontSize: 'var(--fs-meta)', color: 'var(--ink50)', marginTop: 8 }}>
           No <code>pleno-speakers/&lt;id&gt;.json</code> files yet. Run{' '}
           <code>
-            WHISPER_DIARIZE=1 WHISPER_IDENTIFY=1 bash scripts/transcribe-pleno.sh &lt;id&gt;
+            WHISPER_ENGINE=openai WHISPER_DIARIZE=1 WHISPER_IDENTIFY=1 bash
+            scripts/transcribe-pleno.sh &lt;id&gt;
           </code>
           , or <code>npm run identify-pleno-speakers -- &lt;id&gt;</code> against an
           already-diarized transcript (<code>--apply</code> also writes a named copy to{' '}

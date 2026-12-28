@@ -38,8 +38,9 @@
  *   `>>`, `>|`, `<`, `<<<`, `&>`, `&>>`, `>&`. La palabra siguiente es su
  *   destino. Si duplican un descriptor (`2>&1`, `>&-`) no tienen destino y
  *   llevan `fd: true`.
- * - Heredocs: `{ texto: '<<', heredoc: true, cuerpo }`, donde está el marcador.
- *   El cuerpo son DATOS y no produce tokens.
+ * - Heredocs: `{ texto: '<<', heredoc: true, cuerpo, expande }`, donde está el
+ *   marcador. El cuerpo son DATOS y no produce tokens. `expande` dice si el shell
+ *   sustituye dentro: sí, salvo que el marcador lleve comillas o una barra.
  */
 export function tokeniza(orden) {
   return trocea(String(orden ?? ''), 0, null).tokens
@@ -188,14 +189,22 @@ function trocea(orden, desde, terminador) {
       const tabs = orden[j] === '-'
       if (tabs) j++
       while (j < orden.length && (orden[j] === ' ' || orden[j] === '\t')) j++
-      if (orden[j] === '\\') j++
+      const barra = orden[j] === '\\'
+      if (barra) j++
       let delim = ''
       const q = orden[j] === "'" || orden[j] === '"' ? orden[j++] : null
       while (j < orden.length && (q ? orden[j] !== q : /[A-Za-z0-9_.-]/.test(orden[j]))) {
         delim += orden[j++]
       }
       if (q) j++
-      const token = { texto: '<<', opaco: false, sust: false, heredoc: true, cuerpo: '' }
+      const token = {
+        texto: '<<',
+        opaco: false,
+        sust: false,
+        heredoc: true,
+        cuerpo: '',
+        expande: !q && !barra,
+      }
       tokens.push(token)
       pendientes.push({ delim, tabs, token })
       i = j - 1
@@ -268,25 +277,26 @@ function trocea(orden, desde, terminador) {
 
 /**
  * Las órdenes simples de una línea: sus palabras, sus redirecciones con su
- * destino y los cuerpos de sus heredocs. Una tubería `a | b` son dos órdenes, y
+ * destino y los cuerpos de sus heredocs (`expanden[n]`: si el shell sustituye
+ * dentro del `n`-ésimo). Una tubería `a | b` son dos órdenes, y
  * lo que va dentro de una sustitución (`X=$(curl …)`) es otra, que se lista
  * detrás de la orden que la contiene.
  *
- * @returns {{palabras: object[], redirecciones: {op: string, destino: object|null}[], heredocs: string[]}[]}
+ * @returns {{palabras: object[], redirecciones: {op: string, destino: object|null}[], heredocs: string[], expanden: boolean[]}[]}
  */
 export function ordenes(orden) {
   return ordenesDe(tokeniza(orden), [])
 }
 
 function ordenesDe(tokens, lista) {
-  let actual = { palabras: [], redirecciones: [], heredocs: [] }
+  let actual = { palabras: [], redirecciones: [], heredocs: [], expanden: [] }
   let pendiente = null
   let diferidas = []
   const cierra = () => {
     if (actual.palabras.length || actual.redirecciones.length || actual.heredocs.length) {
       lista.push(actual)
     }
-    actual = { palabras: [], redirecciones: [], heredocs: [] }
+    actual = { palabras: [], redirecciones: [], heredocs: [], expanden: [] }
     const dentro = diferidas
     diferidas = []
     for (const internas of dentro) ordenesDe(internas, lista)
@@ -295,6 +305,7 @@ function ordenesDe(tokens, lista) {
     if (t.internas) diferidas.push(...t.internas)
     if (t.heredoc) {
       actual.heredocs.push(t.cuerpo)
+      actual.expanden.push(t.expande)
       continue
     }
     if (t.redir) {

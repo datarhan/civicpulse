@@ -12,6 +12,7 @@ export default [
   {
     ignores: [
       'dist/',
+      'dist-medidor/',
       'node_modules/',
       'playwright-report/',
       'test-results/',

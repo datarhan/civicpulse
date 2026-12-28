@@ -4,6 +4,7 @@ import { oneSeatBlocsOf } from './src/scraper/corporation-seats'
 import { citaRetenida } from './src/lib/cita-retenida.js'
 import { aCsv, filasDe } from './src/lib/csv-datos.js'
 import { FICHAS } from './src/lib/catalogo-datos.js'
+import { ciudadIaVisible, FICHEROS_IA } from './src/lib/ciudad-ia-visible.js'
 
 /**
  * Ficheros que viven bajo `public/` y NO deben desplegarse.
@@ -88,9 +89,10 @@ export function esBorrador(texto) {
 }
 
 /** Los binarios que se sirven a propósito. Otro formato tumba la compilación: se añade aquí. */
-const FIRMAS_DE_IMAGEN = [
+const FIRMAS_DE_BINARIO = [
   [0xff, 0xd8, 0xff], // JPEG
   [0x89, 0x50, 0x4e, 0x47], // PNG
+  [0x43, 0x50, 0x43, 0x47], // la ciudad gemela: src/ciudad/formato.ts
 ]
 
 /**
@@ -99,13 +101,13 @@ const FIRMAS_DE_IMAGEN = [
  *
  * En latin1 porque la marca es ASCII y latin1 ni falla ni sustituye nada: una
  * codificación rara se juzga igual. Un byte nulo delata lo que no es texto. Si es
- * una imagen, se busca la marca en sus bytes y ya está; si no —un comprimido, un
+ * uno de los binarios de arriba, se busca la marca en sus bytes y ya está; si no —un comprimido, un
  * UTF-16—, no encontrarla no diría nada, y darlo por limpio sería publicarlo sin
  * mirar.
  */
 export function textoDeHoja(bytes) {
-  const esImagen = FIRMAS_DE_IMAGEN.some((firma) => firma.every((b, i) => bytes[i] === b))
-  return bytes.includes(0) && !esImagen ? null : bytes.toString('latin1')
+  const esConocido = FIRMAS_DE_BINARIO.some((firma) => firma.every((b, i) => bytes[i] === b))
+  return bytes.includes(0) && !esConocido ? null : bytes.toString('latin1')
 }
 
 /**
@@ -217,6 +219,35 @@ export function copiaServidaDeHallazgos(fuente, procedencia, officials) {
     stats: { literales: literales.stats, grupos: grupos.stats },
     unEscano,
   }
+}
+
+/**
+ * Quita de la salida la ciudad con IA, salvo que el interruptor esté puesto y conste que no
+ * hay veda electoral. Mira el `promises.json` de la propia salida, el que leerá la página.
+ */
+export async function retirarCiudadIaEnDist(dirDatos, interruptor, ahora = new Date()) {
+  const { readFile, rm } = await import('node:fs/promises')
+  const { join } = await import('node:path')
+  let promesas
+  try {
+    promesas = JSON.parse(await readFile(join(dirDatos, 'promises.json'), 'utf8'))
+  } catch {
+    // Sin poder leerlo no se sabe si hay veda, y se retira.
+  }
+  const visible = interruptor === 'true' && ciudadIaVisible(promesas, ahora)
+  console.log(
+    `[publication-guard] ciudad con IA: interruptor ${interruptor === 'true' ? 'puesto' : 'quitado'}, ` +
+      `${visible ? 'se sirve' : 'no se sirve'}`,
+  )
+  if (visible) return []
+  for (const f of FICHEROS_IA) {
+    try {
+      await rm(join(dirDatos, f), { force: true })
+    } catch (err) {
+      throw new Error(`[publication-guard] no se pudo retirar ${f}: ${err.message}`, { cause: err })
+    }
+  }
+  return [...FICHEROS_IA]
 }
 
 /**
@@ -383,13 +414,17 @@ export async function escribirCsvEnDist(dirDatos, fichas = FICHAS) {
 }
 
 export function vitePublicationGuard() {
-  /** @type {{ root: string, outDir: string } | null} */
+  /** @type {{ root: string, outDir: string, ciudadIa?: string } | null} */
   let deVite = null
   return {
     name: 'civicpulse:publication-guard',
     apply: 'build',
     configResolved(config) {
-      deVite = { root: config.root, outDir: config.build.outDir }
+      deVite = {
+        root: config.root,
+        outDir: config.build.outDir,
+        ciudadIa: config.env?.VITE_ENABLE_CIUDAD_IA,
+      }
     },
     closeBundle: {
       // `sequential` + `order: post`: cualquier otro complemento que escriba
@@ -509,6 +544,8 @@ export function vitePublicationGuard() {
             `[publication-guard] no se pudo retirar de ${salida}: ${fallidos.join(', ')}`,
           )
         }
+
+        await retirarCiudadIaEnDist(resolve(salida, 'data'), deVite.ciudadIa)
 
         // Un fichero que sí se sirve, sin los campos que no deben servirse.
         await servirHallazgosEnDist(resolve(salida, 'data'))

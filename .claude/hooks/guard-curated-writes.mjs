@@ -14,6 +14,7 @@ import { decideIrreplaceableBash } from './irreplaceable-paths.mjs'
 import { arbolesReales, decideLiveTreeBash } from './live-tree-paths.mjs'
 import { decideMeasureMedia } from './measure-media.mjs'
 import { decideCurlBash } from './curl-hosts.mjs'
+import { decideFirmaBash } from './firma-humana.mjs'
 
 let payload = {}
 try {
@@ -31,7 +32,7 @@ const input = payload.tool_input || {}
 
 // Curated-write first: it names the CLI that owns the file, which is the more
 // actionable answer when both could fire.
-const verdict =
+const primero =
   tool === 'Bash'
     ? (decideBash(input.command) ??
       decideIrreplaceableBash(input.command) ??
@@ -45,6 +46,18 @@ const verdict =
     : ['Write', 'Edit', 'NotebookEdit', 'MultiEdit'].includes(tool)
       ? decide(input.file_path ?? input.notebook_path)
       : null
+
+// La firma se mira aparte y se SUMA: en la cadena, otra pregunta la taparía y
+// quien aprueba no sabría que también está firmando. Un deny manda siempre.
+const firma = tool === 'Bash' ? decideFirmaBash(input.command) : null
+const verdict =
+  primero && firma && primero.decision === 'ask'
+    ? {
+        decision: 'ask',
+        reason: `${firma.reason}\n\n${primero.reason}`,
+        context: [firma.context, primero.context].filter(Boolean).join('\n'),
+      }
+    : (primero ?? firma)
 
 if (!verdict) process.exit(0)
 

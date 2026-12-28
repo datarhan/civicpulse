@@ -154,7 +154,7 @@ function loadDiarizedTranscript(plenoId: string): { text: string; path: string }
   if (!existsSync(path)) {
     process.stderr.write(`[identify] transcript missing: ${path}\n`)
     process.stderr.write(
-      `[identify]   run transcribe-pleno first: bash scripts/transcribe-pleno.sh ${plenoId}\n`,
+      `[identify]   run transcribe-pleno first: WHISPER_ENGINE=openai bash scripts/transcribe-pleno.sh ${plenoId}\n`,
     )
     process.exit(1)
   }

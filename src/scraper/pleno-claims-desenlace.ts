@@ -17,6 +17,8 @@
 import { SKIP_ORPHAN_GUARD, type RunRecorder } from './run-manifest'
 
 export type Desenlace =
+  /** La ficha de disputas falta o no es de ese texto: ni se preguntó al modelo. */
+  | { tipo: 'negada-disputas' }
   /** Veda electoral y la sesión ya lleva grupos: ni se extrajo. */
   | { tipo: 'conservada-veda' }
   /** Se extrajo, salió vacía y ya había declaraciones: se conservan las viejas. */
@@ -29,6 +31,7 @@ export type Desenlace =
   | { tipo: 'empty' }
 
 export const SKIP_LOREG_FREEZE = 'loreg-freeze — atribución conservada'
+export const SKIP_DISPUTAS = 'sin ficha de disputas válida — no se extrae'
 export const SKIP_EXTRACTION_EMPTY = 'extraction empty — previous claims preserved'
 
 /**
@@ -42,7 +45,7 @@ export function decidirDesenlace(input: {
   previous: ReadonlyArray<unknown>
   cited: ReadonlySet<string> | undefined
   forceOrphanFindings: boolean
-}): Exclude<Desenlace, { tipo: 'conservada-veda' }> {
+}): Exclude<Desenlace, { tipo: 'conservada-veda' | 'negada-disputas' }> {
   const { fresh, previous, cited, forceOrphanFindings } = input
   if (fresh.length === 0 && previous.length > 0) return { tipo: 'preserved-empty' }
   let orphans: string[] = []
@@ -61,6 +64,9 @@ export function anotarDesenlace(run: RunRecorder, d: Desenlace): void {
       // Saltada, NO intentada: «no la toqué por la veda» no es «la intenté y no
       // salió nada».
       run.skip(SKIP_LOREG_FREEZE)
+      return
+    case 'negada-disputas':
+      run.skip(SKIP_DISPUTAS)
       return
     case 'preserved-empty':
       run.attempt()

@@ -1,0 +1,8979 @@
+{
+ "2014": {
+  "inventario": [
+   {
+    "id": "20874",
+    "codbdgel": "46214AA000",
+    "codente": "46214AA000",
+    "nombreente": "Riba-roja de Túria",
+    "poblacion": "21499",
+    "estado": "C"
+   }
+  ],
+  "funcional": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "32",
+    "importe": "844837.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "91",
+    "importe": "324209.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "155",
+    "importe": "74180.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "34",
+    "importe": "589134.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "9",
+    "importe": "2277763.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "414",
+    "importe": "1191.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "342",
+    "importe": "286563.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "431",
+    "importe": "44124.68"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "164",
+    "importe": "526.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "41",
+    "importe": "1191.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "459",
+    "importe": "7260.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "0",
+    "importe": "201083.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "15",
+    "importe": "692914.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "01",
+    "importe": "843631.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "492",
+    "importe": "108987.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "21",
+    "importe": "90000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "92",
+    "importe": "3898727.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "13",
+    "importe": "1479845.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "43",
+    "importe": "17132.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "1",
+    "importe": "2523382.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "330",
+    "importe": "1949953.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "33",
+    "importe": "1992607.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "170",
+    "importe": "237034.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "134",
+    "importe": "5335.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "334",
+    "importe": "207875.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "232",
+    "importe": "7604.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "31",
+    "importe": "38463.66"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "49",
+    "importe": "83528.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "43",
+    "importe": "2400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "94",
+    "importe": "217923.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "233",
+    "importe": "77414.82"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "24",
+    "importe": "22500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "3",
+    "importe": "574826.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "23",
+    "importe": "54396.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "011",
+    "importe": "843631.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "337",
+    "importe": "42654.24"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "230",
+    "importe": "158516.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "49",
+    "importe": "185538.07"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "313",
+    "importe": "28479.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "161",
+    "importe": "40738.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "920",
+    "importe": "3898727.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "931",
+    "importe": "521262.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "2",
+    "importe": "503185.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "931",
+    "importe": "320581.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "338",
+    "importe": "90847.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "172",
+    "importe": "8669.70"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "23",
+    "importe": "464798.10"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "491",
+    "importe": "3518.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "341",
+    "importe": "34975.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "23",
+    "importe": "525862.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "32",
+    "importe": "285317.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4",
+    "importe": "2400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "335",
+    "importe": "8650.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "912",
+    "importe": "28400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "231",
+    "importe": "10961.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "2",
+    "importe": "530085.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "241",
+    "importe": "176525.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "22",
+    "importe": "82806.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "16",
+    "importe": "61901.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "211",
+    "importe": "90000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "241",
+    "importe": "38387.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4",
+    "importe": "261639.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "231",
+    "importe": "457193.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "2",
+    "importe": "548362.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "232",
+    "importe": "4200.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "943",
+    "importe": "217923.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "3",
+    "importe": "451078.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "171",
+    "importe": "4817.07"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "334",
+    "importe": "52679.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "34",
+    "importe": "106030.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1",
+    "importe": "777417.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "9",
+    "importe": "4744199.82"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "34",
+    "importe": "410974.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "432",
+    "importe": "73623.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "151",
+    "importe": "21512.23"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "321",
+    "importe": "361433.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "9",
+    "importe": "35069.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "431",
+    "importe": "2400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "4",
+    "importe": "98381.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "13",
+    "importe": "13832.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "231",
+    "importe": "54396.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "31",
+    "importe": "28479.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "13",
+    "importe": "75228.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "313",
+    "importe": "38463.66"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "3",
+    "importe": "1424367.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "16",
+    "importe": "1305350.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "01",
+    "importe": "201083.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "9",
+    "importe": "246323.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "341",
+    "importe": "93073.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "34",
+    "importe": "93073.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "338",
+    "importe": "21850.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "155",
+    "importe": "494853.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "452",
+    "importe": "46720.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "32",
+    "importe": "44319.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "2",
+    "importe": "54396.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "491",
+    "importe": "76550.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "150",
+    "importe": "744601.10"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "15",
+    "importe": "744601.10"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "33",
+    "importe": "435335.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "336",
+    "importe": "27089.66"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "15",
+    "importe": "95692.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "929",
+    "importe": "34524.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "92",
+    "importe": "35069.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "011",
+    "importe": "201083.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "91",
+    "importe": "28400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "332",
+    "importe": "3782.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "337",
+    "importe": "1626.24"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "492",
+    "importe": "50825.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "912",
+    "importe": "324209.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "430",
+    "importe": "17132.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "17",
+    "importe": "237034.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "3",
+    "importe": "3276898.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "45",
+    "importe": "59171.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "912",
+    "importe": "137286.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "32",
+    "importe": "361433.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "171",
+    "importe": "21807.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "330",
+    "importe": "52308.27"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "241",
+    "importe": "22500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "33",
+    "importe": "72686.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "334",
+    "importe": "42186.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "16",
+    "importe": "65853.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "321",
+    "importe": "44319.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "23",
+    "importe": "10961.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "336",
+    "importe": "366388.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "342",
+    "importe": "25372.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "151",
+    "importe": "4582.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "233",
+    "importe": "22236.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "320",
+    "importe": "844837.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "162",
+    "importe": "1268526.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "340",
+    "importe": "267595.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "132",
+    "importe": "69893.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "24",
+    "importe": "38387.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "165",
+    "importe": "65853.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "341",
+    "importe": "80657.66"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "33",
+    "importe": "424476.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "2",
+    "importe": "10961.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "49",
+    "importe": "51660.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "0",
+    "importe": "843631.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "24",
+    "importe": "176525.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "93",
+    "importe": "521262.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "340",
+    "importe": "410974.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "91",
+    "importe": "137286.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "92",
+    "importe": "1819895.37"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "337",
+    "importe": "57214.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "165",
+    "importe": "36297.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "492",
+    "importe": "80010.39"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "151",
+    "importe": "198061.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "45",
+    "importe": "46720.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "17",
+    "importe": "4817.07"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "491",
+    "importe": "834.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "1",
+    "importe": "4582.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "130",
+    "importe": "1479845.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "164",
+    "importe": "21163.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4",
+    "importe": "202670.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "221",
+    "importe": "82806.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "23",
+    "importe": "180752.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "93",
+    "importe": "320581.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "43",
+    "importe": "117747.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "17",
+    "importe": "30477.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "452",
+    "importe": "51911.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1",
+    "importe": "1506749.65"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "920",
+    "importe": "1772406.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "925",
+    "importe": "12964.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "920",
+    "importe": "35069.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "231",
+    "importe": "444247.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "324",
+    "importe": "285317.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "132",
+    "importe": "13832.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "15",
+    "importe": "4582.42"
+   }
+  ],
+  "economica": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "16",
+    "importer": "2803323.23"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "3",
+    "importer": "236153.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "6",
+    "importer": "1461586.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "60",
+    "importer": "460643.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "45",
+    "importer": "1410483.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "7",
+    "importer": "1421881.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "76",
+    "importer": "634593.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "13",
+    "importer": "4730624.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "23",
+    "importer": "125673.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "63",
+    "importer": "140546.55"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "91",
+    "importer": "843631.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "13",
+    "importer": "2533077.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "34",
+    "importer": "1340.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "27",
+    "importer": "34524.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "2",
+    "importer": "98898.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "33",
+    "importer": "787569.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "42",
+    "importer": "4189615.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "78",
+    "importer": "8342.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "1",
+    "importer": "11277235.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "61",
+    "importer": "513801.23"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "7",
+    "importer": "4582.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "32",
+    "importer": "352253.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "38",
+    "importer": "10861.23"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "39",
+    "importer": "1809536.63"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "14",
+    "importer": "227619.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "83",
+    "importer": "54396.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "29",
+    "importer": "98898.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "83",
+    "importer": "54396.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "47",
+    "importer": "22500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "48",
+    "importer": "1007740.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "46",
+    "importer": "71250.23"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "47",
+    "importer": "72740.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "48",
+    "importer": "1300.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "5",
+    "importer": "563532.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "75",
+    "importer": "778944.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "21",
+    "importer": "503074.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "31",
+    "importer": "201083.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "1",
+    "importer": "11821797.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "31",
+    "importer": "1730571.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "54",
+    "importer": "49044.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "35",
+    "importer": "35069.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "78",
+    "importer": "486.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "8",
+    "importer": "54396.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "10",
+    "importer": "193138.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "4",
+    "importer": "1248163.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "46",
+    "importer": "217923.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "3",
+    "importer": "4704388.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "30",
+    "importer": "12255.93"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "4",
+    "importer": "5745389.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "6",
+    "importer": "79452.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "11",
+    "importer": "131071.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "20",
+    "importer": "108381.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "22",
+    "importer": "5202052.39"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "62",
+    "importer": "346595.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "60",
+    "importer": "79452.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "87",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "12",
+    "importer": "3163166.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "15",
+    "importer": "28291.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "2",
+    "importer": "5973706.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "76",
+    "importer": "4096.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "8",
+    "importer": "54396.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "9",
+    "importer": "843631.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "11",
+    "importer": "9288719.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "52",
+    "importer": "79986.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "55",
+    "importer": "434501.86"
+   }
+  ],
+  "remanente": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.01",
+    "importe": "914418.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.04",
+    "importe": "2925024.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.03",
+    "importe": "637346.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "0",
+    "importe": "6086953.39"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.02",
+    "importe": "10019766.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "04",
+    "importe": "281907.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.01",
+    "importe": "4064191.63"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.04",
+    "importe": "2102492.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012",
+    "importe": "12618812.69"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013",
+    "importe": "1234974.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "02",
+    "importe": "6934870.51"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.02",
+    "importe": "606426.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "03",
+    "importe": "4853181.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.03",
+    "importe": "2639153.69"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "01",
+    "importe": "17875005.37"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "011",
+    "importe": "6491167.04"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "05",
+    "importe": "85049.45"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "1",
+    "importe": "5719996.36"
+   }
+  ],
+  "nombresPrograma": {
+   "0": "DEUDA PÚBLICA",
+   "01": "Deuda Pública",
+   "011": "Deuda Pública",
+   "1": "SERVICIOS PÚBLICOS BÁSICOS",
+   "13": "Seguridad y movilidad ciudadana",
+   "130": "Administración General de la Seguridad y Protección Civil",
+   "132": "Seguridad y Orden Público",
+   "134": "Protección civil",
+   "15": "Vivienda y urbanismo",
+   "150": "Administración General de Vivienda y urbanismo",
+   "151": "Urbanismo",
+   "155": "Vías públicas",
+   "16": "Bienestar comunitario",
+   "161": "Saneamiento, abastecimiento y distribución de aguas.",
+   "162": "Recogida, eliminación y tratamiento de residuos.",
+   "164": "Cementerios y servicios funerarios",
+   "165": "Alumbrado público",
+   "17": "Medio ambiente",
+   "170": "Administración general del medio ambiente",
+   "171": "Parques y jardines",
+   "172": "Protección y mejora del medio ambiente",
+   "2": "ACTUACIONES DE PROTECCIÓN Y PROMOCIÓN SOCIAL",
+   "21": "Pensiones",
+   "211": "Pensiones",
+   "22": "Otras prestaciones económicas a favor de empleados",
+   "221": "Otras prestaciones económicas a favor de empleados",
+   "23": "Servicios Sociales y promoción social",
+   "230": "Administración General de servicios sociales.",
+   "231": "Acción social",
+   "232": "Promoción social",
+   "233": "Asistencia a personas dependientes",
+   "24": "Fomento del Empleo",
+   "241": "Fomento del Empleo",
+   "3": "PRODUCCIÓN DE BIENES PÚBLICOS DE CARÁCTER PREFERENTE",
+   "31": "Sanidad",
+   "313": "Acciones públicas relativas a la salud.",
+   "32": "Educación",
+   "320": "Administración general de educación",
+   "321": "Enseñanza preescolar y primaria",
+   "324": "Servicios complementarios de educación",
+   "33": "Cultura",
+   "330": "Administración General de Cultura",
+   "332": "Bibliotecas y Archivos",
+   "334": "Promoción cultural",
+   "335": "Artes escénicas",
+   "336": "Arqueología y protección del Patrimonio Histórico-Artístico",
+   "337": "Ocio y tiempo libre",
+   "338": "Fiestas populares y festejos",
+   "34": "Deporte",
+   "340": "Administración General de Deportes.",
+   "341": "Promoción y fomento del deporte.",
+   "342": "Instalaciones deportivas.",
+   "4": "ACTUACIONES DE CARÁCTER ECONÓMICO",
+   "41": "Agricultura, Ganadería y Pesca",
+   "414": "Desarrollo rural",
+   "43": "Comercio, turismo y pequeñas y medianas empresas",
+   "430": "Administración General de Comercio, turismo y pequeñas y medianas empresas",
+   "431": "Comercio",
+   "432": "Ordenación y promoción turística",
+   "45": "Infraestructuras",
+   "452": "Recursos Hidráulicos",
+   "459": "Otras infraestructuras",
+   "49": "Otras actuaciones de carácter económico",
+   "491": "Sociedad de la información",
+   "492": "Gestión del conocimiento",
+   "9": "ACTUACIONES DE CARÁCTER GENERAL",
+   "91": "rganos de gobierno",
+   "912": "Órganos de gobierno",
+   "92": "Servicios de carácter general",
+   "920": "Administración General",
+   "925": "Atención a los ciudadanos.",
+   "929": "Imprevistos y funciones no clasificadas..",
+   "93": "Administración financiera y tributaria",
+   "931": "Política económica y fiscal",
+   "94": "Transferencias a otras Administraciones Públicas",
+   "943": "Transferencias a otras Entidades Locales"
+  },
+  "nombresEconomica": {
+   "G1": "CAP. I GASTOS DE PERSONAL",
+   "G10": "Órganos de gobierno y personal directivo",
+   "G11": "Personal eventual",
+   "G12": "Personal Funcionario",
+   "G13": "Personal Laboral",
+   "G14": "Otro personal",
+   "G15": "Incentivos al rendimiento",
+   "G16": "Cuotas, prestaciones y gastos sociales a cargo del empleador",
+   "G2": "CAP. II  GASTOS EN BIENES CORRIENTES Y SERVICIOS",
+   "G20": "Arrendamientos y cánones",
+   "G21": "Reparaciones, mantenimiento y conservación",
+   "G22": "Material, suministros y otros",
+   "G23": "Indemnizaciones por razón del servicio",
+   "G27": "Gastos imprevistos y funciones no clasificadas",
+   "G3": "CAP. III  GASTOS FINANCIEROS",
+   "G31": "De préstamos y otras operaciones financieras en euros",
+   "G35": "Intereses de demora y otros gastos financieros",
+   "G4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "G46": "A Entidades Locales",
+   "G47": "A Empresas privadas",
+   "G48": "A Familias e Instituciones sin fines de lucro",
+   "G6": "CAP. VI  INVERSIONES REALES",
+   "G60": "Inversión nueva en infraestructura y bienes destinados al uso general",
+   "G61": "Inversiones de reposición en infraestructura y bienes destinados al uso general",
+   "G62": "Inversión nueva asociada al funcionamiento operativo de los servicios",
+   "G63": "Inversión de reposición asociada al funcionamiento operativo de los servicios",
+   "G7": "CAP. VII  TRANSFERENCIAS DE CAPITAL",
+   "G76": "A Entidades Locales",
+   "G78": "A Familias e Instituciones  sin fines de lucro",
+   "G8": "CAP. VIII  ACTIVOS FINANCIEROS",
+   "G83": "Concesión de préstamos fuera del sector público",
+   "G9": "CAP. IX  PASIVOS FINANCIEROS",
+   "G91": "Amortización de préstamos y de operaciones en euros",
+   "I1": "CAP. I IMPUESTOS DIRECTOS",
+   "I11": "Impuestos sobre el capital",
+   "I13": "Impuesto sobre las Actividades Económicas",
+   "I2": "CAP. II IMPUESTOS INDIRECTOS",
+   "I29": "Otros impuestos indirectos",
+   "I3": "CAP. III TASAS Y OTROS INGRESOS",
+   "I30": "Tasas por la prestación de servicios públicos básicos",
+   "I31": "Tasas por la prestación de servicios públicos de carácter social y preferente",
+   "I32": "Tasas por la realización de actividades de competencia local",
+   "I33": "Tasas por la utilización privativa o el aprovechamiento especial del dominio público local",
+   "I34": "Precios públicos",
+   "I38": "Reintegros de operaciones corrientes",
+   "I39": "Otros ingresos",
+   "I4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "I42": "De la Administración del Estado",
+   "I45": "De Comunidades Autónomas",
+   "I46": "De Entidades Locales",
+   "I47": "De Empresas Privadas",
+   "I48": "De Familias e Instituciones sin fines de lucro",
+   "I5": "CAP. V INGRESOS PATRIMONIALES",
+   "I52": "Intereses de depósitos",
+   "I54": "Rentas de bienes inmuebles",
+   "I55": "Productos de concesiones y aprovechamientos especiales",
+   "I6": "CAP. VI ENAJENACIÓN DE INVERSIONES REALES",
+   "I60": "De Terrenos",
+   "I7": "CAP. VII TRANSFERENCIAS DE CAPITAL",
+   "I75": "De Comunidades Autónomas",
+   "I76": "De Entidades Locales",
+   "I78": "De Familias e Instituciones sin fines de lucro",
+   "I8": "CAP. VIII ACTIVOS FINANCIEROS",
+   "I83": "Reintegros de préstamos de fuera del sector público",
+   "I87": "Remanente de Tesorería"
+  }
+ },
+ "2017": {
+  "inventario": [
+   {
+    "id": "20874",
+    "codbdgel": "46214AA000",
+    "codente": "46214AA000",
+    "nombreente": "Riba-roja de Túria",
+    "poblacion": "21626",
+    "estado": "C"
+   }
+  ],
+  "funcional": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "431",
+    "importe": "750.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "323",
+    "importe": "16671.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "13",
+    "importe": "4866.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "4",
+    "importe": "957242.51"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "231",
+    "importe": "3000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "34",
+    "importe": "433810.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "332",
+    "importe": "89933.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "44",
+    "importe": "86261.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "153",
+    "importe": "290948.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "432",
+    "importe": "153959.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1623",
+    "importe": "14763.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "151",
+    "importe": "27866.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1721",
+    "importe": "70666.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "9",
+    "importe": "19060.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "338",
+    "importe": "27204.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "9",
+    "importe": "126359.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "341",
+    "importe": "45150.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "34",
+    "importe": "45150.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "32",
+    "importe": "140554.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "452",
+    "importe": "550430.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "432",
+    "importe": "98902.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "323",
+    "importe": "140554.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "9",
+    "importe": "522967.70"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "221",
+    "importe": "44250.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "2",
+    "importe": "47250.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "132",
+    "importe": "1416986.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "311",
+    "importe": "5650.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4312",
+    "importe": "15934.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "491",
+    "importe": "54228.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "151",
+    "importe": "480672.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "31",
+    "importe": "33641.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "334",
+    "importe": "80009.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "16",
+    "importe": "1474313.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1532",
+    "importe": "286234.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "13",
+    "importe": "209213.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "3",
+    "importe": "1919984.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "433",
+    "importe": "6000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "3321",
+    "importe": "6416.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "492",
+    "importe": "94471.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "332",
+    "importe": "6416.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1532",
+    "importe": "379047.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "925",
+    "importe": "16160.69"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "171",
+    "importe": "206727.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "912",
+    "importe": "331083.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "15",
+    "importe": "791542.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "231",
+    "importe": "302023.27"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "33",
+    "importe": "774243.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "44",
+    "importe": "172530.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "15",
+    "importe": "318814.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "323",
+    "importe": "459812.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "332",
+    "importe": "19036.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "336",
+    "importe": "131778.75"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "92",
+    "importe": "19060.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "91",
+    "importe": "26298.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "334",
+    "importe": "58830.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "336",
+    "importe": "110392.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "16",
+    "importe": "92227.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "333",
+    "importe": "286830.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "342",
+    "importe": "551684.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "23",
+    "importe": "65901.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "433",
+    "importe": "211366.12"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "1532",
+    "importe": "310869.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "3",
+    "importe": "3245980.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "17",
+    "importe": "206727.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4411",
+    "importe": "86261.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "32",
+    "importe": "493726.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "912",
+    "importe": "109551.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "221",
+    "importe": "20814.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "171",
+    "importe": "146421.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "241",
+    "importe": "550.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "33",
+    "importe": "86034.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "2",
+    "importe": "65901.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "165",
+    "importe": "72051.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "49",
+    "importe": "96543.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "920",
+    "importe": "53027.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "33",
+    "importe": "403639.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "333",
+    "importe": "133639.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "932",
+    "importe": "119064.37"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "3321",
+    "importe": "89933.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "132",
+    "importe": "205091.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "934",
+    "importe": "263408.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "24",
+    "importe": "148164.10"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4411",
+    "importe": "172530.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "162",
+    "importe": "731607.82"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "22",
+    "importe": "20814.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "135",
+    "importe": "4122.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "153",
+    "importe": "379047.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "17",
+    "importe": "640447.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "45",
+    "importe": "550430.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "491",
+    "importe": "2072.23"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "151",
+    "importe": "2171554.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "431",
+    "importe": "15934.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "164",
+    "importe": "20660.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "934",
+    "importe": "212153.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "93",
+    "importe": "577105.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "24",
+    "importe": "489051.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "91",
+    "importe": "109551.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "492",
+    "importe": "103132.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "92",
+    "importe": "927698.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "337",
+    "importe": "81095.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "165",
+    "importe": "38904.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "433",
+    "importe": "116387.70"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "31",
+    "importe": "1065.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "136",
+    "importe": "152848.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "1",
+    "importe": "152848.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "231",
+    "importe": "1059239.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "132",
+    "importe": "4866.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "342",
+    "importe": "182902.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4",
+    "importe": "308408.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "221",
+    "importe": "109445.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "23",
+    "importe": "302023.27"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "161",
+    "importe": "117528.45"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "920",
+    "importe": "871892.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "93",
+    "importe": "1091340.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1",
+    "importe": "2219429.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "925",
+    "importe": "19312.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "17",
+    "importe": "217087.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "43",
+    "importe": "335214.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "920",
+    "importe": "19060.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "324",
+    "importe": "5400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "941",
+    "importe": "13876.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "164",
+    "importe": "20175.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "93",
+    "importe": "453779.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "15",
+    "importe": "2550601.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "172",
+    "importe": "625715.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "21",
+    "importe": "159527.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "323",
+    "importe": "787499.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "326",
+    "importe": "1620767.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "91",
+    "importe": "331083.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "32",
+    "importe": "2408267.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "492",
+    "importe": "107533.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "153",
+    "importe": "310869.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "34",
+    "importe": "609898.18"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "431",
+    "importe": "64866.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "9",
+    "importe": "2128590.44"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "311",
+    "importe": "42116.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "342",
+    "importe": "339752.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "41",
+    "importe": "5501.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4312",
+    "importe": "4956.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "163",
+    "importe": "585194.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "441",
+    "importe": "172530.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "414",
+    "importe": "5501.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "164",
+    "importe": "1078.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "326",
+    "importe": "33913.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4312",
+    "importe": "750.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "326",
+    "importe": "234552.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "24",
+    "importe": "550.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "43",
+    "importe": "6750.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "94",
+    "importe": "100061.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "3",
+    "importe": "1095877.95"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "92",
+    "importe": "69188.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1721",
+    "importe": "625715.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "933",
+    "importe": "453779.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "23",
+    "importe": "3000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "33",
+    "importe": "370260.51"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "1",
+    "importe": "2435915.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "441",
+    "importe": "86261.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "13",
+    "importe": "1416986.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "92",
+    "importe": "4334423.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "43",
+    "importe": "60385.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "49",
+    "importe": "129513.44"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "31",
+    "importe": "42116.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "334",
+    "importe": "282580.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1621",
+    "importe": "716843.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "13",
+    "importe": "152848.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "32",
+    "importe": "256624.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "43",
+    "importe": "310268.12"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "231",
+    "importe": "65901.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "22",
+    "importe": "44250.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "312",
+    "importe": "27990.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "432",
+    "importe": "44450.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "920",
+    "importe": "4334423.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "49",
+    "importe": "161761.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "341",
+    "importe": "250908.04"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "337",
+    "importe": "66677.51"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "931",
+    "importe": "245887.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "491",
+    "importe": "26380.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "172",
+    "importe": "70666.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "2",
+    "importe": "656959.24"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "23",
+    "importe": "487980.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1531",
+    "importe": "4714.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "3321",
+    "importe": "19036.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "341",
+    "importe": "270146.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "933",
+    "importe": "827931.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "338",
+    "importe": "223636.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "23",
+    "importe": "1059239.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4",
+    "importe": "6750.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "912",
+    "importe": "26298.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "2",
+    "importe": "1059789.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "3",
+    "importe": "388875.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "311",
+    "importe": "1065.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1",
+    "importe": "3288142.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "171",
+    "importe": "14731.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "34",
+    "importe": "551684.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "241",
+    "importe": "489051.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "211",
+    "importe": "159527.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "2",
+    "importe": "1060046.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "16",
+    "importe": "20660.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "9",
+    "importe": "5242611.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "22",
+    "importe": "109445.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "241",
+    "importe": "148164.10"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "333",
+    "importe": "36115.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "231",
+    "importe": "487980.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "924",
+    "importe": "36493.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4",
+    "importe": "642759.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4311",
+    "importe": "59910.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "943",
+    "importe": "86185.79"
+   }
+  ],
+  "economica": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "13",
+    "importer": "4519925.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "23",
+    "importer": "110265.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "63",
+    "importer": "340033.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "68",
+    "importer": "4204.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "13",
+    "importer": "2564208.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "34",
+    "importer": "774.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "2",
+    "importer": "784172.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "33",
+    "importer": "869204.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "42",
+    "importer": "4355882.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "1",
+    "importer": "12292962.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "45",
+    "importer": "13876.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "61",
+    "importer": "888266.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "32",
+    "importer": "762608.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "38",
+    "importer": "51806.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "39",
+    "importer": "750513.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "7",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "14",
+    "importer": "1064442.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "64",
+    "importer": "82027.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "83",
+    "importer": "47250.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "29",
+    "importer": "784172.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "83",
+    "importer": "47250.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "47",
+    "importer": "550.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "48",
+    "importer": "1475162.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "46",
+    "importer": "449502.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "47",
+    "importer": "1850.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "5",
+    "importer": "962126.57"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "75",
+    "importer": "43672.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "21",
+    "importer": "587810.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "1",
+    "importer": "12207597.88"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "31",
+    "importer": "1679929.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "54",
+    "importer": "56410.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "35",
+    "importer": "19060.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "8",
+    "importer": "47250.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "78",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "10",
+    "importer": "279933.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "4",
+    "importer": "1734623.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "46",
+    "importer": "245034.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "3",
+    "importer": "4124741.88"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "30",
+    "importer": "9905.39"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "4",
+    "importer": "7384084.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "6",
+    "importer": "3345509.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "11",
+    "importer": "51149.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "20",
+    "importer": "210740.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "22",
+    "importer": "6658906.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "62",
+    "importer": "490098.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "60",
+    "importer": "3345509.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "87",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "12",
+    "importer": "3078506.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "15",
+    "importer": "248408.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "2",
+    "importer": "7567723.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "8",
+    "importer": "47250.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "11",
+    "importer": "9643389.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "52",
+    "importer": "13050.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "55",
+    "importer": "892665.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "16",
+    "importer": "3050596.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "3",
+    "importer": "19060.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "6",
+    "importer": "5930131.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "60",
+    "importer": "4125501.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "45",
+    "importer": "2576848.68"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "7",
+    "importer": "425707.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "76",
+    "importer": "382035.59"
+   }
+  ],
+  "remanente": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "0",
+    "importe": "7690674.63"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.02",
+    "importe": "12231785.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "04",
+    "importe": "794119.04"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.01",
+    "importe": "3500567.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.04",
+    "importe": "2236184.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012",
+    "importe": "16386452.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013",
+    "importe": "4841136.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "02",
+    "importe": "9530897.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "2",
+    "importe": "405028.95"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.02",
+    "importe": "606545.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "03",
+    "importe": "5900803.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.03",
+    "importe": "2711480.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "01",
+    "importe": "23122375.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "011",
+    "importe": "11172030.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "05",
+    "importe": "114649.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "1",
+    "importe": "6781906.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.01",
+    "importe": "1523110.32"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.04",
+    "importe": "2641213.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.03",
+    "importe": "654099.26"
+   }
+  ],
+  "nombresPrograma": {
+   "1": "SERVICIOS PÚBLICOS BÁSICOS",
+   "13": "Seguridad y movilidad ciudadana",
+   "132": "Seguridad y Orden Público",
+   "135": "Protección civil",
+   "136": "Servicio de prevención y extinción de incendios",
+   "15": "Vivienda y urbanismo",
+   "151": "Urbanismo:planeamiento,gestión,ejecución y disciplina urbanística",
+   "153": "Vías públicas",
+   "1531": "Acceso a los núcleos de población",
+   "1532": "Pavimentación de vías públicas",
+   "16": "Bienestar comunitario",
+   "161": "Abastecimiento domiciliario de agua potable",
+   "162": "Recogida, gestión y tratamiento de residuos",
+   "1621": "Recogida de residuos",
+   "1623": "Tratamiento de residuos",
+   "163": "Limpieza viaria.",
+   "164": "Cementerios y servicios funerarios",
+   "165": "Alumbrado público",
+   "17": "Medio ambiente",
+   "171": "Parques y jardines",
+   "172": "Protección y mejora del medio ambiente",
+   "1721": "Protección contra la contaminación acústica, lumínica y atmosférica en las zonas urbanas",
+   "2": "ACTUACIONES DE PROTECCIÓN Y PROMOCIÓN SOCIAL",
+   "21": "Pensiones",
+   "211": "Pensiones",
+   "22": "Otras prestaciones económicas a favor de empleados",
+   "221": "Otras prestaciones económicas a favor de empleados",
+   "23": "Servicios Sociales y promoción social",
+   "231": "Asistencia social primaria",
+   "24": "Fomento del Empleo",
+   "241": "Fomento del Empleo",
+   "3": "PRODUCCIÓN DE BIENES PÚBLICOS DE CARÁCTER PREFERENTE",
+   "31": "Sanidad",
+   "311": "Protección de la salubridad pública",
+   "312": "Hospitales, servicios asistenciales y centros de salud.",
+   "32": "Educación",
+   "323": "Funcionamiento de Centros docentes de enseñanza preescolar y primaria y educación especial",
+   "324": "Funcionamiento de Centros docentes de enseñanza secundaria",
+   "326": "Servicios complementarios de educación",
+   "33": "Cultura",
+   "332": "Bibliotecas y Archivos",
+   "3321": "Bibliotecas Públicas",
+   "333": "Equipamientos culturales y museos",
+   "334": "Promoción cultural",
+   "336": "Protección y gestión del Patrimonio Histórico-Artístico",
+   "337": "Instalaciones de ocupación del tiempo libre",
+   "338": "Fiestas populares y festejos",
+   "34": "Deporte",
+   "341": "Promoción y fomento del deporte.",
+   "342": "Instalaciones deportivas.",
+   "4": "ACTUACIONES DE CARÁCTER ECONÓMICO",
+   "41": "Agricultura, Ganadería y Pesca",
+   "414": "Desarrollo rural",
+   "43": "Comercio, turismo y pequeñas y medianas empresas",
+   "431": "Comercio",
+   "4311": "Ferias",
+   "4312": "Mercados, Abastos y Lonjas",
+   "432": "Información y promoción turística",
+   "433": "Desarrollo empresarial",
+   "44": "Transporte público",
+   "441": "Transporte de viajeros",
+   "4411": "Transporte colectivo urbano de viajeros",
+   "45": "Infraestructuras",
+   "452": "Recursos Hidráulicos",
+   "49": "Otras actuaciones de carácter económico",
+   "491": "Sociedad de la información",
+   "492": "Gestión del conocimiento",
+   "9": "ACTUACIONES DE CARÁCTER GENERAL",
+   "91": "Órganos de gobierno",
+   "912": "Órganos de gobierno",
+   "92": "Servicios de carácter general",
+   "920": "Administración General",
+   "924": "Participación ciudadana",
+   "925": "Atención a los ciudadanos.",
+   "93": "Administración financiera y tributaria",
+   "931": "Política económica y fiscal",
+   "932": "Gestión del sistema tributario",
+   "933": "Gestión del patrimonio",
+   "934": "Gestión de la deuda y de la tesorería",
+   "94": "Transferencias a otras Administraciones Públicas",
+   "941": "Transferencias a Comunidades Autónomas",
+   "943": "Transferencias a otras Entidades Locales"
+  },
+  "nombresEconomica": {
+   "G1": "CAP. I GASTOS DE PERSONAL",
+   "G10": "Órganos de gobierno y personal directivo",
+   "G11": "Personal eventual",
+   "G12": "Personal Funcionario",
+   "G13": "Personal Laboral",
+   "G14": "Otro personal",
+   "G15": "Incentivos al rendimiento",
+   "G16": "Cuotas, prestaciones y gastos sociales a cargo del empleador",
+   "G2": "CAP. II  GASTOS EN BIENES CORRIENTES Y SERVICIOS",
+   "G20": "Arrendamientos y cánones",
+   "G21": "Reparaciones, mantenimiento y conservación",
+   "G22": "Material, suministros y otros",
+   "G23": "Indemnizaciones por razón del servicio",
+   "G3": "CAP. III  GASTOS FINANCIEROS",
+   "G35": "Intereses de demora y otros gastos financieros",
+   "G4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "G45": "A Comunidades Autónomas",
+   "G46": "A Entidades Locales",
+   "G47": "A Empresas privadas",
+   "G48": "A Familias e Instituciones sin fines de lucro",
+   "G6": "CAP. VI  INVERSIONES REALES",
+   "G60": "Inversión nueva en infraestructura y bienes destinados al uso general",
+   "G61": "Inversiones de reposición en infraestructura y bienes destinados al uso general",
+   "G62": "Inversión nueva asociada al funcionamiento operativo de los servicios",
+   "G63": "Inversión de reposición asociada al funcionamiento operativo de los servicios",
+   "G64": "Gastos en inversiones de carácter inmaterial",
+   "G68": "Gastos en inversiones de bienes patrimoniales",
+   "G7": "CAP. VII  TRANSFERENCIAS DE CAPITAL",
+   "G78": "A Familias e Instituciones  sin fines de lucro",
+   "G8": "CAP. VIII  ACTIVOS FINANCIEROS",
+   "G83": "Concesión de préstamos fuera del sector público",
+   "I1": "CAP. I IMPUESTOS DIRECTOS",
+   "I11": "Impuestos sobre el capital",
+   "I13": "Impuesto sobre las Actividades Económicas",
+   "I2": "CAP. II IMPUESTOS INDIRECTOS",
+   "I29": "Otros impuestos indirectos",
+   "I3": "CAP. III TASAS Y OTROS INGRESOS",
+   "I30": "Tasas por la prestación de servicios públicos básicos",
+   "I31": "Tasas por la prestación de servicios públicos de carácter social y preferente",
+   "I32": "Tasas por la realización de actividades de competencia local",
+   "I33": "Tasas por la utilización privativa o el aprovechamiento especial del dominio público local",
+   "I34": "Precios públicos",
+   "I38": "Reintegros de operaciones corrientes",
+   "I39": "Otros ingresos",
+   "I4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "I42": "De la Administración del Estado",
+   "I45": "De Comunidades Autónomas",
+   "I46": "De Entidades Locales",
+   "I47": "De Empresas Privadas",
+   "I5": "CAP. V INGRESOS PATRIMONIALES",
+   "I52": "Intereses de depósitos",
+   "I54": "Rentas de bienes inmuebles",
+   "I55": "Productos de concesiones y aprovechamientos especiales",
+   "I6": "CAP. VI ENAJENACIÓN DE INVERSIONES REALES",
+   "I60": "De Terrenos",
+   "I7": "CAP. VII TRANSFERENCIAS DE CAPITAL",
+   "I75": "De Comunidades Autónomas",
+   "I76": "De Entidades Locales",
+   "I8": "CAP. VIII ACTIVOS FINANCIEROS",
+   "I83": "Reintegros de préstamos de fuera del sector público",
+   "I87": "Remanente de Tesorería"
+  }
+ },
+ "2024": {
+  "inventario": [
+   {
+    "id": "20874",
+    "codbdgel": "46214AA000",
+    "codente": "46214AA000",
+    "nombreente": "Riba-roja de Túria",
+    "poblacion": "24230",
+    "estado": "C"
+   }
+  ],
+  "funcional": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "432",
+    "importe": "152209.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "920",
+    "importe": "1896981.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "49",
+    "importe": "418181.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "341",
+    "importe": "502777.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "337",
+    "importe": "148211.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "931",
+    "importe": "469943.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "491",
+    "importe": "157918.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "931",
+    "importe": "2268.75"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "172",
+    "importe": "425617.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "2",
+    "importe": "1923985.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "23",
+    "importe": "1560236.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "3321",
+    "importe": "36050.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "341",
+    "importe": "262441.75"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "933",
+    "importe": "855499.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "338",
+    "importe": "602085.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "23",
+    "importe": "477740.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4",
+    "importe": "168080.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "912",
+    "importe": "28800.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "32",
+    "importe": "206920.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "16",
+    "importe": "18923.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "41",
+    "importe": "33991.55"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "43",
+    "importe": "518143.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "231",
+    "importe": "7912.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "241",
+    "importe": "1034.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "161",
+    "importe": "230375.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "22",
+    "importe": "25000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "241",
+    "importe": "1380323.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "172",
+    "importe": "32979.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "211",
+    "importe": "140636.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "2",
+    "importe": "2677212.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "493",
+    "importe": "43817.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "16",
+    "importe": "33130.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "9",
+    "importe": "3666124.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "924",
+    "importe": "136644.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "22",
+    "importe": "206603.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "241",
+    "importe": "334054.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "333",
+    "importe": "6555.57"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "231",
+    "importe": "1560236.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "924",
+    "importe": "69467.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4",
+    "importe": "1727501.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4311",
+    "importe": "144722.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "932",
+    "importe": "892.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "934",
+    "importe": "4796.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "943",
+    "importe": "15012.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "2",
+    "importe": "504027.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "3",
+    "importe": "595019.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "161",
+    "importe": "18923.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "311",
+    "importe": "9999.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1",
+    "importe": "2416521.69"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "171",
+    "importe": "59325.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "334",
+    "importe": "1635.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "34",
+    "importe": "53949.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "172",
+    "importe": "44400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "34",
+    "importe": "829344.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "332",
+    "importe": "183019.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "44",
+    "importe": "235231.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "153",
+    "importe": "166393.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "432",
+    "importe": "87672.37"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1623",
+    "importe": "62886.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "136",
+    "importe": "931.70"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "151",
+    "importe": "42084.29"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1721",
+    "importe": "425617.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "462",
+    "importe": "20747.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "9",
+    "importe": "15480.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "431",
+    "importe": "168080.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "323",
+    "importe": "37000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "13",
+    "importe": "81255.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "414",
+    "importe": "33991.55"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1531",
+    "importe": "206091.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "4",
+    "importe": "724008.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "31",
+    "importe": "3078.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "17",
+    "importe": "44400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "2",
+    "importe": "12000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "132",
+    "importe": "3538444.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4312",
+    "importe": "31691.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "491",
+    "importe": "223755.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "151",
+    "importe": "888374.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "334",
+    "importe": "95002.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "16",
+    "importe": "2458829.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "46",
+    "importe": "20747.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1532",
+    "importe": "166393.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "13",
+    "importe": "304191.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "3",
+    "importe": "3092079.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "01",
+    "importe": "136604.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "93",
+    "importe": "5689.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "338",
+    "importe": "69500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "9",
+    "importe": "71422.88"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "341",
+    "importe": "186500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "337",
+    "importe": "2000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "34",
+    "importe": "186500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "32",
+    "importe": "2556.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "432",
+    "importe": "48273.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "931",
+    "importe": "35412.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "323",
+    "importe": "2556.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "9",
+    "importe": "174447.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "1721",
+    "importe": "44400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "23",
+    "importe": "12000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "221",
+    "importe": "25000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "2",
+    "importe": "25000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "171",
+    "importe": "354154.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "912",
+    "importe": "631421.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "15",
+    "importe": "1369356.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "150",
+    "importe": "480981.70"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "231",
+    "importe": "949649.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "33",
+    "importe": "1131608.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "44",
+    "importe": "460854.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "15",
+    "importe": "208478.07"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "323",
+    "importe": "792187.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "332",
+    "importe": "36050.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "336",
+    "importe": "121577.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "92",
+    "importe": "9791.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "011",
+    "importe": "136604.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "91",
+    "importe": "28800.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "492",
+    "importe": "170743.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1532",
+    "importe": "767262.68"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "311",
+    "importe": "3078.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "337",
+    "importe": "5478.88"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "3",
+    "importe": "6159796.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "17",
+    "importe": "387133.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4411",
+    "importe": "235231.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "32",
+    "importe": "904603.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "912",
+    "importe": "184565.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "221",
+    "importe": "29694.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "133",
+    "importe": "1971.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "171",
+    "importe": "986828.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "241",
+    "importe": "26286.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "33",
+    "importe": "191600.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "334",
+    "importe": "118600.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "336",
+    "importe": "91098.44"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "16",
+    "importe": "246586.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "333",
+    "importe": "1095.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "342",
+    "importe": "53949.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "23",
+    "importe": "7912.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "433",
+    "importe": "454352.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "231",
+    "importe": "12000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "333",
+    "importe": "167538.24"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "932",
+    "importe": "163770.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "3321",
+    "importe": "183019.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "132",
+    "importe": "291945.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "934",
+    "importe": "291785.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "24",
+    "importe": "334054.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4411",
+    "importe": "460854.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "162",
+    "importe": "838395.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "22",
+    "importe": "29694.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "135",
+    "importe": "2238.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "2",
+    "importe": "8947.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "49",
+    "importe": "171873.45"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "920",
+    "importe": "18959.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "33",
+    "importe": "99307.37"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "0",
+    "importe": "669445.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "431",
+    "importe": "31691.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "164",
+    "importe": "33130.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "934",
+    "importe": "367362.39"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "93",
+    "importe": "1001076.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "24",
+    "importe": "1380323.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "91",
+    "importe": "184565.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "492",
+    "importe": "293354.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "92",
+    "importe": "717648.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "337",
+    "importe": "103658.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "165",
+    "importe": "626618.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "433",
+    "importe": "536454.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "31",
+    "importe": "9999.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "134",
+    "importe": "750.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "336",
+    "importe": "1500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "17",
+    "importe": "12000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "153",
+    "importe": "973354.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "17",
+    "importe": "68418.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "24",
+    "importe": "1034.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "431",
+    "importe": "15517.29"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "491",
+    "importe": "1130.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "151",
+    "importe": "499524.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "1",
+    "importe": "44400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "342",
+    "importe": "326567.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4",
+    "importe": "837314.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "221",
+    "importe": "206603.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "23",
+    "importe": "949649.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "161",
+    "importe": "71099.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "920",
+    "importe": "625718.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "93",
+    "importe": "1149553.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1",
+    "importe": "4383945.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "925",
+    "importe": "22462.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "17",
+    "importe": "1412445.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "43",
+    "importe": "791225.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "920",
+    "importe": "9791.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "172",
+    "importe": "12000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "324",
+    "importe": "3200.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "136",
+    "importe": "134928.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "1",
+    "importe": "166601.16"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "231",
+    "importe": "477740.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "924",
+    "importe": "14269.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "4312",
+    "importe": "7780.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "150",
+    "importe": "547382.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "132",
+    "importe": "81255.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "21",
+    "importe": "140636.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "323",
+    "importe": "1939857.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "326",
+    "importe": "2796821.69"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "91",
+    "importe": "631421.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "32",
+    "importe": "4736679.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "1721",
+    "importe": "32979.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "492",
+    "importe": "150608.70"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "34",
+    "importe": "965816.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "431",
+    "importe": "167097.93"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "9",
+    "importe": "2051767.62"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "311",
+    "importe": "90050.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "342",
+    "importe": "703374.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "41",
+    "importe": "3400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4312",
+    "importe": "22375.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "163",
+    "importe": "903805.68"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "441",
+    "importe": "460854.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "414",
+    "importe": "3400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "164",
+    "importe": "18912.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "326",
+    "importe": "112416.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "0",
+    "importe": "136604.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4311",
+    "importe": "180.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4312",
+    "importe": "167900.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "327",
+    "importe": "1120.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "326",
+    "importe": "165600.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "941",
+    "importe": "13340.95"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "164",
+    "importe": "16211.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "93",
+    "importe": "155488.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "15",
+    "importe": "2020261.51"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "172",
+    "importe": "9092.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "4311",
+    "importe": "7736.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "01",
+    "importe": "669445.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "33",
+    "importe": "593771.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "1",
+    "importe": "5328065.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "441",
+    "importe": "235231.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "13",
+    "importe": "3538444.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "92",
+    "importe": "2033626.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "43",
+    "importe": "183901.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "134",
+    "importe": "7104.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "49",
+    "importe": "451273.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "31",
+    "importe": "90050.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "334",
+    "importe": "261680.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1621",
+    "importe": "775508.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "1721",
+    "importe": "12000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "13",
+    "importe": "135678.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "24",
+    "importe": "26286.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "92",
+    "importe": "14269.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "43",
+    "importe": "168080.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "94",
+    "importe": "28353.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "3",
+    "importe": "158891.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "92",
+    "importe": "18959.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1721",
+    "importe": "9092.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "933",
+    "importe": "120075.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "011",
+    "importe": "669445.67"
+   }
+  ],
+  "economica": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "1",
+    "importer": "18668512.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "45",
+    "importer": "13340.95"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "61",
+    "importer": "706627.30"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "7",
+    "importer": "56400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "32",
+    "importer": "524605.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "38",
+    "importer": "16273.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "39",
+    "importer": "1067598.82"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "14",
+    "importer": "770698.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "64",
+    "importer": "59998.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "83",
+    "importer": "25000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "29",
+    "importer": "599115.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "83",
+    "importer": "25000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "48",
+    "importer": "1322946.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "46",
+    "importer": "1004873.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "48",
+    "importer": "49576.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "5",
+    "importer": "1543717.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "75",
+    "importer": "290093.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "47",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "47",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "21",
+    "importer": "877302.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "31",
+    "importer": "136604.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "1",
+    "importer": "16023358.95"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "31",
+    "importer": "1294477.39"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "54",
+    "importer": "102501.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "35",
+    "importer": "15480.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "78",
+    "importer": "56400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "72",
+    "importer": "357384.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "8",
+    "importer": "25000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "10",
+    "importer": "297767.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "4",
+    "importer": "1505151.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "46",
+    "importer": "168863.88"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "3",
+    "importer": "3876802.18"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "30",
+    "importer": "14111.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "4",
+    "importer": "13944356.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "11",
+    "importer": "175530.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "20",
+    "importer": "704951.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "22",
+    "importer": "11428609.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "62",
+    "importer": "419397.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "87",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "12",
+    "importer": "8197108.95"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "15",
+    "importer": "413351.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "2",
+    "importer": "13179279.04"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "8",
+    "importer": "25000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "9",
+    "importer": "669445.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "11",
+    "importer": "12173832.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "52",
+    "importer": "19265.45"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "55",
+    "importer": "1421950.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "77",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "35",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "16",
+    "importer": "4749681.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "3",
+    "importer": "152085.23"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "6",
+    "importer": "3482816.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "60",
+    "importer": "1683229.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "45",
+    "importer": "4486381.10"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "7",
+    "importer": "833109.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "76",
+    "importer": "185631.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "13",
+    "importer": "4064375.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "23",
+    "importer": "168416.27"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "63",
+    "importer": "448562.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "68",
+    "importer": "165000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "91",
+    "importer": "669445.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "13",
+    "importer": "3849526.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "34",
+    "importer": "16440.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "49",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "2",
+    "importer": "599115.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "33",
+    "importer": "943295.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "42",
+    "importer": "8403525.74"
+   }
+  ],
+  "remanente": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.03",
+    "importe": "3490900.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "01",
+    "importe": "12573946.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "011",
+    "importe": "4327536.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "05",
+    "importe": "171467.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "1",
+    "importe": "-3959424.27"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.01",
+    "importe": "3062689.32"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.04",
+    "importe": "2189034.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.03",
+    "importe": "504513.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "0",
+    "importe": "-1783564.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.02",
+    "importe": "8164465.93"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "04",
+    "importe": "2004391.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.01",
+    "importe": "5077908.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.04",
+    "importe": "1006717.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012",
+    "importe": "13746887.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013",
+    "importe": "6682794.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "02",
+    "importe": "7501519.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "2",
+    "importe": "1182316.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.02",
+    "importe": "129204.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "03",
+    "importe": "6855991.25"
+   }
+  ],
+  "nombresPrograma": {
+   "0": "DEUDA PÚBLICA",
+   "01": "Deuda Pública",
+   "011": "Deuda Pública",
+   "1": "SERVICIOS PÚBLICOS BÁSICOS",
+   "13": "Seguridad y movilidad ciudadana",
+   "132": "Seguridad y Orden Público",
+   "133": "Ordenación del tráfico y del estacionamiento",
+   "134": "Movilidad urbana",
+   "135": "Protección civil",
+   "136": "Servicio de prevención y extinción de incendios",
+   "15": "Vivienda y urbanismo",
+   "150": "Administración General de Vivienda y urbanismo",
+   "151": "Urbanismo:planeamiento,gestión,ejecución y disciplina urbanística",
+   "153": "Vías públicas",
+   "1531": "Acceso a los núcleos de población",
+   "1532": "Pavimentación de vías públicas",
+   "16": "Bienestar comunitario",
+   "161": "Abastecimiento domiciliario de agua potable",
+   "162": "Recogida, gestión y tratamiento de residuos",
+   "1621": "Recogida de residuos",
+   "1623": "Tratamiento de residuos",
+   "163": "Limpieza viaria.",
+   "164": "Cementerios y servicios funerarios",
+   "165": "Alumbrado público",
+   "17": "Medio ambiente",
+   "171": "Parques y jardines",
+   "172": "Protección y mejora del medio ambiente",
+   "1721": "Protección contra la contaminación acústica, lumínica y atmosférica en las zonas urbanas",
+   "2": "ACTUACIONES DE PROTECCIÓN Y PROMOCIÓN SOCIAL",
+   "21": "Pensiones",
+   "211": "Pensiones",
+   "22": "Otras prestaciones económicas a favor de empleados",
+   "221": "Otras prestaciones económicas a favor de empleados",
+   "23": "Servicios Sociales y promoción social",
+   "231": "Asistencia social primaria",
+   "24": "Fomento del Empleo",
+   "241": "Fomento del Empleo",
+   "3": "PRODUCCIÓN DE BIENES PÚBLICOS DE CARÁCTER PREFERENTE",
+   "31": "Sanidad",
+   "311": "Protección de la salubridad pública",
+   "32": "Educación",
+   "323": "Funcionamiento de Centros docentes de enseñanza preescolar y primaria y educación especial",
+   "324": "Funcionamiento de Centros docentes de enseñanza secundaria",
+   "326": "Servicios complementarios de educación",
+   "327": "Fomento de la convivencia ciudadana",
+   "33": "Cultura",
+   "332": "Bibliotecas y Archivos",
+   "3321": "Bibliotecas Públicas",
+   "333": "Equipamientos culturales y museos",
+   "334": "Promoción cultural",
+   "336": "Protección y gestión del Patrimonio Histórico-Artístico",
+   "337": "Instalaciones de ocupación del tiempo libre",
+   "338": "Fiestas populares y festejos",
+   "34": "Deporte",
+   "341": "Promoción y fomento del deporte.",
+   "342": "Instalaciones deportivas.",
+   "4": "ACTUACIONES DE CARÁCTER ECONÓMICO",
+   "41": "Agricultura, Ganadería y Pesca",
+   "414": "Desarrollo rural",
+   "43": "Comercio, turismo y pequeñas y medianas empresas",
+   "431": "Comercio",
+   "4311": "Ferias",
+   "4312": "Mercados, Abastos y Lonjas",
+   "432": "Información y promoción turística",
+   "433": "Desarrollo empresarial",
+   "44": "Transporte público",
+   "441": "Transporte de viajeros",
+   "4411": "Transporte colectivo urbano de viajeros",
+   "46": "Investigación, desarrollo e innovación",
+   "462": "Investigación y estudios relacionados con los servicios públicos",
+   "49": "Otras actuaciones de carácter económico",
+   "491": "Sociedad de la información",
+   "492": "Gestión del conocimiento",
+   "493": "Protección de consumidores y usuarios",
+   "9": "ACTUACIONES DE CARÁCTER GENERAL",
+   "91": "Órganos de gobierno",
+   "912": "Órganos de gobierno",
+   "92": "Servicios de carácter general",
+   "920": "Administración General",
+   "924": "Participación ciudadana",
+   "925": "Atención a los ciudadanos.",
+   "93": "Administración financiera y tributaria",
+   "931": "Política económica y fiscal",
+   "932": "Gestión del sistema tributario",
+   "933": "Gestión del patrimonio",
+   "934": "Gestión de la deuda y de la tesorería",
+   "94": "Transferencias a otras Administraciones Públicas",
+   "941": "Transferencias a Comunidades Autónomas",
+   "943": "Transferencias a otras Entidades Locales"
+  },
+  "nombresEconomica": {
+   "G1": "CAP. I GASTOS DE PERSONAL",
+   "G10": "Órganos de gobierno y personal directivo",
+   "G11": "Personal eventual",
+   "G12": "Personal Funcionario",
+   "G13": "Personal Laboral",
+   "G14": "Otro personal",
+   "G15": "Incentivos al rendimiento",
+   "G16": "Cuotas, prestaciones y gastos sociales a cargo del empleador",
+   "G2": "CAP. II  GASTOS EN BIENES CORRIENTES Y SERVICIOS",
+   "G20": "Arrendamientos y cánones",
+   "G21": "Reparaciones, mantenimiento y conservación",
+   "G22": "Material, suministros y otros",
+   "G23": "Indemnizaciones por razón del servicio",
+   "G3": "CAP. III  GASTOS FINANCIEROS",
+   "G31": "De préstamos y otras operaciones financieras en euros",
+   "G35": "Intereses de demora y otros gastos financieros",
+   "G4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "G45": "A Comunidades Autónomas",
+   "G46": "A Entidades Locales",
+   "G47": "A Empresas privadas",
+   "G48": "A Familias e Instituciones sin fines de lucro",
+   "G49": "Al Exterior",
+   "G6": "CAP. VI  INVERSIONES REALES",
+   "G60": "Inversión nueva en infraestructura y bienes destinados al uso general",
+   "G61": "Inversiones de reposición en infraestructura y bienes destinados al uso general",
+   "G62": "Inversión nueva asociada al funcionamiento operativo de los servicios",
+   "G63": "Inversión de reposición asociada al funcionamiento operativo de los servicios",
+   "G64": "Gastos en inversiones de carácter inmaterial",
+   "G68": "Gastos en inversiones de bienes patrimoniales",
+   "G7": "CAP. VII  TRANSFERENCIAS DE CAPITAL",
+   "G77": "A Empresas privadas",
+   "G78": "A Familias e Instituciones  sin fines de lucro",
+   "G8": "CAP. VIII  ACTIVOS FINANCIEROS",
+   "G83": "Concesión de préstamos fuera del sector público",
+   "G9": "CAP. IX  PASIVOS FINANCIEROS",
+   "G91": "Amortización de préstamos y de operaciones en euros",
+   "I1": "CAP. I IMPUESTOS DIRECTOS",
+   "I11": "Impuestos sobre el capital",
+   "I13": "Impuesto sobre las Actividades Económicas",
+   "I2": "CAP. II IMPUESTOS INDIRECTOS",
+   "I29": "Otros impuestos indirectos",
+   "I3": "CAP. III TASAS Y OTROS INGRESOS",
+   "I30": "Tasas por la prestación de servicios públicos básicos",
+   "I31": "Tasas por la prestación de servicios públicos de carácter social y preferente",
+   "I32": "Tasas por la realización de actividades de competencia local",
+   "I33": "Tasas por la utilización privativa o el aprovechamiento especial del dominio público local",
+   "I34": "Precios públicos",
+   "I35": "Contribuciones especiales",
+   "I38": "Reintegros de operaciones corrientes",
+   "I39": "Otros ingresos",
+   "I4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "I42": "De la Administración del Estado",
+   "I45": "De Comunidades Autónomas",
+   "I46": "De Entidades Locales",
+   "I47": "De Empresas Privadas",
+   "I48": "De Familias e Instituciones sin fines de lucro",
+   "I5": "CAP. V INGRESOS PATRIMONIALES",
+   "I52": "Intereses de depósitos",
+   "I54": "Rentas de bienes inmuebles",
+   "I55": "Productos de concesiones y aprovechamientos especiales",
+   "I7": "CAP. VII TRANSFERENCIAS DE CAPITAL",
+   "I72": "De la Administración del Estado",
+   "I75": "De Comunidades Autónomas",
+   "I76": "De Entidades Locales",
+   "I8": "CAP. VIII ACTIVOS FINANCIEROS",
+   "I83": "Reintegros de préstamos de fuera del sector público",
+   "I87": "Remanente de Tesorería"
+  }
+ },
+ "2025": {
+  "inventario": [
+   {
+    "id": "20874",
+    "codbdgel": "46214AA000",
+    "codente": "46214AA000",
+    "nombreente": "Riba-roja de Túria",
+    "poblacion": "24616",
+    "estado": "C"
+   }
+  ],
+  "funcional": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "132",
+    "importe": "3441271.65"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4312",
+    "importe": "5351.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "491",
+    "importe": "224171.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "151",
+    "importe": "899337.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "334",
+    "importe": "13979.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "16",
+    "importe": "3419385.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "46",
+    "importe": "39031.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1532",
+    "importe": "132409.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "13",
+    "importe": "327644.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "3",
+    "importe": "4166867.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "01",
+    "importe": "110027.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "93",
+    "importe": "27760.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "338",
+    "importe": "43200.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "9",
+    "importe": "556567.93"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "341",
+    "importe": "130587.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "337",
+    "importe": "1600.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "34",
+    "importe": "130587.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "32",
+    "importe": "88763.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "432",
+    "importe": "168915.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "323",
+    "importe": "37026.44"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "9",
+    "importe": "177033.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "23",
+    "importe": "18000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "221",
+    "importe": "20450.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "2",
+    "importe": "20450.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "171",
+    "importe": "424571.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "912",
+    "importe": "672034.29"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "15",
+    "importe": "1414423.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "150",
+    "importe": "515086.10"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "231",
+    "importe": "937075.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "33",
+    "importe": "1226294.96"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "44",
+    "importe": "691463.75"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "929",
+    "importe": "112445.75"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "15",
+    "importe": "214652.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "323",
+    "importe": "1110059.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "332",
+    "importe": "18431.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "336",
+    "importe": "61657.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "92",
+    "importe": "29492.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "011",
+    "importe": "110027.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "492",
+    "importe": "36020.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1532",
+    "importe": "274186.11"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "454",
+    "importe": "170759.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "925",
+    "importe": "5554.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "311",
+    "importe": "6478.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "3",
+    "importe": "6258080.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "17",
+    "importe": "465501.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4411",
+    "importe": "217128.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "32",
+    "importe": "1353964.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "912",
+    "importe": "185235.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "221",
+    "importe": "21466.51"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "133",
+    "importe": "1553.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "171",
+    "importe": "963323.18"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "33",
+    "importe": "154760.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "492",
+    "importe": "1500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "334",
+    "importe": "87760.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "336",
+    "importe": "406982.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "16",
+    "importe": "188068.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "326",
+    "importe": "51737.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "333",
+    "importe": "71281.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "342",
+    "importe": "192775.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "23",
+    "importe": "200443.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "433",
+    "importe": "204386.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "152",
+    "importe": "198752.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "231",
+    "importe": "18000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "333",
+    "importe": "154304.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "932",
+    "importe": "176865.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "3321",
+    "importe": "177418.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "132",
+    "importe": "318302.69"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "934",
+    "importe": "315456.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "24",
+    "importe": "272992.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4411",
+    "importe": "691463.75"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "162",
+    "importe": "1275305.22"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "22",
+    "importe": "21466.51"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "135",
+    "importe": "2398.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "2",
+    "importe": "200443.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "49",
+    "importe": "46862.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "920",
+    "importe": "36288.32"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "33",
+    "importe": "515956.48"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "0",
+    "importe": "895849.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "431",
+    "importe": "5351.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "164",
+    "importe": "33343.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "934",
+    "importe": "387787.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "93",
+    "importe": "1075038.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "24",
+    "importe": "1756859.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "91",
+    "importe": "185235.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "492",
+    "importe": "272355.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "92",
+    "importe": "731260.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "337",
+    "importe": "106190.50"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "165",
+    "importe": "441352.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "433",
+    "importe": "482176.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "31",
+    "importe": "10000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "134",
+    "importe": "1350.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "336",
+    "importe": "22200.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "49",
+    "importe": "1500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "17",
+    "importe": "7900.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "153",
+    "importe": "279128.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "17",
+    "importe": "101185.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "45",
+    "importe": "170759.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "431",
+    "importe": "265.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "491",
+    "importe": "10841.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "1",
+    "importe": "198752.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "342",
+    "importe": "423643.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "4",
+    "importe": "800007.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "221",
+    "importe": "77365.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "23",
+    "importe": "937075.19"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "161",
+    "importe": "230594.64"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "920",
+    "importe": "586430.08"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "93",
+    "importe": "969934.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1",
+    "importe": "5332038.29"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "925",
+    "importe": "12866.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "17",
+    "importe": "1370355.65"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "43",
+    "importe": "660431.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "920",
+    "importe": "29492.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "172",
+    "importe": "7900.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "324",
+    "importe": "3400.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "136",
+    "importe": "407478.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "1",
+    "importe": "445881.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "231",
+    "importe": "326918.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "924",
+    "importe": "12800.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "150",
+    "importe": "51153.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "132",
+    "importe": "59409.32"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "15",
+    "importe": "198752.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "323",
+    "importe": "2091746.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "326",
+    "importe": "2796366.68"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "91",
+    "importe": "672034.29"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "32",
+    "importe": "4888113.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "1721",
+    "importe": "40929.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "492",
+    "importe": "167578.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "34",
+    "importe": "1492407.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "431",
+    "importe": "49238.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "9",
+    "importe": "1886429.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "311",
+    "importe": "94161.62"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "342",
+    "importe": "998893.88"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4312",
+    "importe": "12973.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "163",
+    "importe": "1461697.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "312",
+    "importe": "38.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "441",
+    "importe": "691463.75"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "164",
+    "importe": "10435.63"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "326",
+    "importe": "243905.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "0",
+    "importe": "110027.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4311",
+    "importe": "240.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4312",
+    "importe": "134765.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "327",
+    "importe": "95074.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "326",
+    "importe": "156600.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "164",
+    "importe": "44359.27"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "93",
+    "importe": "135191.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "15",
+    "importe": "330281.85"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "172",
+    "importe": "85291.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "4311",
+    "importe": "265.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "01",
+    "importe": "895849.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "33",
+    "importe": "506482.83"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "1",
+    "importe": "5354539.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "441",
+    "importe": "217128.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "13",
+    "importe": "3441271.65"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "92",
+    "importe": "2346378.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "43",
+    "importe": "173775.92"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "134",
+    "importe": "5389.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "49",
+    "importe": "471003.74"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "31",
+    "importe": "94200.45"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "334",
+    "importe": "519923.63"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1621",
+    "importe": "1275139.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "1721",
+    "importe": "7900.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "13",
+    "importe": "408828.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "92",
+    "importe": "12800.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "43",
+    "importe": "135005.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "94",
+    "importe": "543767.93"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "3",
+    "importe": "803973.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "92",
+    "importe": "41842.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1721",
+    "importe": "85291.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "933",
+    "importe": "135191.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "9",
+    "cdfgr": "011",
+    "importe": "895849.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "432",
+    "importe": "168424.72"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "920",
+    "importe": "2183446.78"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "49",
+    "importe": "409103.54"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "341",
+    "importe": "439840.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "337",
+    "importe": "160780.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "931",
+    "importe": "510385.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "491",
+    "importe": "198648.55"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "931",
+    "importe": "15654.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "172",
+    "importe": "407032.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "2",
+    "importe": "1996242.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "23",
+    "importe": "1701783.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "3321",
+    "importe": "18431.99"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "341",
+    "importe": "493513.12"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "933",
+    "importe": "638823.15"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "338",
+    "importe": "488771.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "23",
+    "importe": "326918.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "4",
+    "importe": "136505.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "32",
+    "importe": "300574.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "16",
+    "importe": "29153.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "41",
+    "importe": "9786.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "43",
+    "importe": "373568.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "231",
+    "importe": "200443.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "161",
+    "importe": "143709.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "8",
+    "cdfgr": "22",
+    "importe": "20450.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "241",
+    "importe": "1756859.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "172",
+    "importe": "40929.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "2",
+    "importe": "2771300.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "493",
+    "importe": "17353.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "16",
+    "importe": "33343.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "9",
+    "importe": "4093452.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "924",
+    "importe": "162932.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "22",
+    "importe": "77365.76"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "241",
+    "importe": "272992.91"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "333",
+    "importe": "31319.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "231",
+    "importe": "1701783.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "924",
+    "importe": "19517.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4",
+    "importe": "1861930.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "4311",
+    "importe": "36265.38"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "932",
+    "importe": "23101.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "934",
+    "importe": "4658.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "943",
+    "importe": "543767.93"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "2",
+    "importe": "326918.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "3",
+    "importe": "595921.60"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "161",
+    "importe": "29153.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "311",
+    "importe": "10000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1",
+    "importe": "678945.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "171",
+    "importe": "15894.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "334",
+    "importe": "35381.80"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "34",
+    "importe": "192775.40"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "1522",
+    "importe": "198752.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "34",
+    "importe": "863483.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "332",
+    "importe": "177418.42"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "1",
+    "cdfgr": "44",
+    "importe": "217128.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "153",
+    "importe": "132409.61"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "432",
+    "importe": "129017.07"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1623",
+    "importe": "165.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "151",
+    "importe": "82243.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "1721",
+    "importe": "407032.47"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "2",
+    "cdfgr": "462",
+    "importe": "39031.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "3",
+    "cdfgr": "9",
+    "importe": "57253.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "431",
+    "importe": "135005.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "4",
+    "cdfgr": "323",
+    "importe": "45500.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "13",
+    "importe": "59409.32"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "414",
+    "importe": "9786.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "1531",
+    "importe": "4942.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "4",
+    "importe": "600976.05"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "338",
+    "importe": "2310.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "6",
+    "cdfgr": "31",
+    "importe": "6478.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdcta": "7",
+    "cdfgr": "2",
+    "importe": "18000.00"
+   }
+  ],
+  "economica": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "35",
+    "importer": "57253.06"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "78",
+    "importer": "216752.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "72",
+    "importer": "13837388.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "8",
+    "importer": "20450.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "9",
+    "importer": "1783564.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "10",
+    "importer": "307717.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "4",
+    "importer": "2061794.82"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "46",
+    "importer": "980999.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "3",
+    "importer": "5514208.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "30",
+    "importer": "1701262.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "4",
+    "importer": "16275606.46"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "11",
+    "importer": "197792.95"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "20",
+    "importer": "999683.01"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "22",
+    "importer": "13144915.21"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "62",
+    "importer": "610340.53"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "91",
+    "importer": "1783564.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "87",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "12",
+    "importer": "8786515.89"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "15",
+    "importer": "432292.36"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "2",
+    "importer": "15243508.58"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "8",
+    "importer": "20450.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "9",
+    "importer": "895849.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "11",
+    "importer": "13032992.45"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "52",
+    "importer": "304799.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "55",
+    "importer": "733228.79"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "77",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "35",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "16",
+    "importer": "4750341.81"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "3",
+    "importer": "167280.65"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "6",
+    "importer": "2461372.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "60",
+    "importer": "316527.77"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "45",
+    "importer": "4098728.93"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "7",
+    "importer": "14926368.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "76",
+    "importer": "328254.31"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "13",
+    "importer": "3747774.14"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "23",
+    "importer": "170815.73"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "63",
+    "importer": "924147.43"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "68",
+    "importer": "84000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "91",
+    "importer": "895849.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "13",
+    "importer": "4172529.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "34",
+    "importer": "18964.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "2",
+    "importer": "1408049.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "33",
+    "importer": "851006.84"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "42",
+    "importer": "11019466.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "78",
+    "importer": "10542.28"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "1",
+    "importer": "19277380.26"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "45",
+    "importer": "21000.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "61",
+    "importer": "384378.90"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "7",
+    "importer": "216752.02"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "32",
+    "importer": "842652.24"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "38",
+    "importer": "67658.07"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "39",
+    "importer": "631896.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "14",
+    "importer": "1054945.13"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "64",
+    "importer": "141978.35"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "83",
+    "importer": "20450.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "29",
+    "importer": "1408049.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "83",
+    "importer": "20450.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "48",
+    "importer": "1059795.49"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "46",
+    "importer": "1157410.56"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "5",
+    "importer": "1032928.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "75",
+    "importer": "750183.97"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "47",
+    "importer": "0.00"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "21",
+    "importer": "928094.63"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "G",
+    "cdcta": "31",
+    "importer": "110027.59"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "1",
+    "importer": "17205522.39"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "31",
+    "importer": "1400767.98"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "tipreig": "I",
+    "cdcta": "54",
+    "importer": "-5099.88"
+   }
+  ],
+  "remanente": [
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.01",
+    "importe": "4084125.25"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.04",
+    "importe": "2623313.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.03",
+    "importe": "362839.17"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "0",
+    "importe": "3338606.87"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.02",
+    "importe": "8001897.09"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "04",
+    "importe": "607769.41"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.01",
+    "importe": "7516241.03"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012.04",
+    "importe": "3209219.67"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "012",
+    "importe": "15880977.29"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013",
+    "importe": "7843859.82"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "02",
+    "importe": "6547224.94"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "2",
+    "importe": "-585906.34"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.02",
+    "importe": "139149.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "03",
+    "importe": "19629301.52"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "013.03",
+    "importe": "3620584.71"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "01",
+    "importe": "29515133.33"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "011",
+    "importe": "22063922.20"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "05",
+    "importe": "197578.86"
+   },
+   {
+    "id": "20874",
+    "idente": "20874",
+    "cdrmte": "1",
+    "importe": "2533258.60"
+   }
+  ],
+  "nombresPrograma": {
+   "0": "DEUDA PÚBLICA",
+   "01": "Deuda Pública",
+   "011": "Deuda Pública",
+   "1": "SERVICIOS PÚBLICOS BÁSICOS",
+   "13": "Seguridad y movilidad ciudadana",
+   "132": "Seguridad y Orden Público",
+   "133": "Ordenación del tráfico y del estacionamiento",
+   "134": "Movilidad urbana",
+   "135": "Protección civil",
+   "136": "Servicio de prevención y extinción de incendios",
+   "15": "Vivienda y urbanismo",
+   "150": "Administración General de Vivienda y urbanismo",
+   "151": "Urbanismo:planeamiento,gestión,ejecución y disciplina urbanística",
+   "152": "Vivienda.",
+   "1522": "Conservación y rehabilitación de la edificación",
+   "153": "Vías públicas",
+   "1531": "Acceso a los núcleos de población",
+   "1532": "Pavimentación de vías públicas",
+   "16": "Bienestar comunitario",
+   "161": "Abastecimiento domiciliario de agua potable",
+   "162": "Recogida, gestión y tratamiento de residuos",
+   "1621": "Recogida de residuos",
+   "1623": "Tratamiento de residuos",
+   "163": "Limpieza viaria.",
+   "164": "Cementerios y servicios funerarios",
+   "165": "Alumbrado público",
+   "17": "Medio ambiente",
+   "171": "Parques y jardines",
+   "172": "Protección y mejora del medio ambiente",
+   "1721": "Protección contra la contaminación acústica, lumínica y atmosférica en las zonas urbanas",
+   "2": "ACTUACIONES DE PROTECCIÓN Y PROMOCIÓN SOCIAL",
+   "22": "Otras prestaciones económicas a favor de empleados",
+   "221": "Otras prestaciones económicas a favor de empleados",
+   "23": "Servicios Sociales y promoción social",
+   "231": "Asistencia social primaria",
+   "24": "Fomento del Empleo",
+   "241": "Fomento del Empleo",
+   "3": "PRODUCCIÓN DE BIENES PÚBLICOS DE CARÁCTER PREFERENTE",
+   "31": "Sanidad",
+   "311": "Protección de la salubridad pública",
+   "312": "Hospitales, servicios asistenciales y centros de salud.",
+   "32": "Educación",
+   "323": "Funcionamiento de Centros docentes de enseñanza preescolar y primaria y educación especial",
+   "324": "Funcionamiento de Centros docentes de enseñanza secundaria",
+   "326": "Servicios complementarios de educación",
+   "327": "Fomento de la convivencia ciudadana",
+   "33": "Cultura",
+   "332": "Bibliotecas y Archivos",
+   "3321": "Bibliotecas Públicas",
+   "333": "Equipamientos culturales y museos",
+   "334": "Promoción cultural",
+   "336": "Protección y gestión del Patrimonio Histórico-Artístico",
+   "337": "Instalaciones de ocupación del tiempo libre",
+   "338": "Fiestas populares y festejos",
+   "34": "Deporte",
+   "341": "Promoción y fomento del deporte.",
+   "342": "Instalaciones deportivas.",
+   "4": "ACTUACIONES DE CARÁCTER ECONÓMICO",
+   "41": "Agricultura, Ganadería y Pesca",
+   "414": "Desarrollo rural",
+   "43": "Comercio, turismo y pequeñas y medianas empresas",
+   "431": "Comercio",
+   "4311": "Ferias",
+   "4312": "Mercados, Abastos y Lonjas",
+   "432": "Información y promoción turística",
+   "433": "Desarrollo empresarial",
+   "44": "Transporte público",
+   "441": "Transporte de viajeros",
+   "4411": "Transporte colectivo urbano de viajeros",
+   "45": "Infraestructuras",
+   "454": "Caminos vecinales.",
+   "46": "Investigación, desarrollo e innovación",
+   "462": "Investigación y estudios relacionados con los servicios públicos",
+   "49": "Otras actuaciones de carácter económico",
+   "491": "Sociedad de la información",
+   "492": "Gestión del conocimiento",
+   "493": "Protección de consumidores y usuarios",
+   "9": "ACTUACIONES DE CARÁCTER GENERAL",
+   "91": "Órganos de gobierno",
+   "912": "Órganos de gobierno",
+   "92": "Servicios de carácter general",
+   "920": "Administración General",
+   "924": "Participación ciudadana",
+   "925": "Atención a los ciudadanos.",
+   "929": "Imprevistos, situaciones transitorias y contingencias de ejecución",
+   "93": "Administración financiera y tributaria",
+   "931": "Política económica y fiscal",
+   "932": "Gestión del sistema tributario",
+   "933": "Gestión del patrimonio",
+   "934": "Gestión de la deuda y de la tesorería",
+   "94": "Transferencias a otras Administraciones Públicas",
+   "943": "Transferencias a otras Entidades Locales"
+  },
+  "nombresEconomica": {
+   "G1": "CAP. I GASTOS DE PERSONAL",
+   "G10": "Órganos de gobierno y personal directivo",
+   "G11": "Personal eventual",
+   "G12": "Personal Funcionario",
+   "G13": "Personal Laboral",
+   "G14": "Otro personal",
+   "G15": "Incentivos al rendimiento",
+   "G16": "Cuotas, prestaciones y gastos sociales a cargo del empleador",
+   "G2": "CAP. II  GASTOS EN BIENES CORRIENTES Y SERVICIOS",
+   "G20": "Arrendamientos y cánones",
+   "G21": "Reparaciones, mantenimiento y conservación",
+   "G22": "Material, suministros y otros",
+   "G23": "Indemnizaciones por razón del servicio",
+   "G3": "CAP. III  GASTOS FINANCIEROS",
+   "G31": "De préstamos y otras operaciones financieras en euros",
+   "G35": "Intereses de demora y otros gastos financieros",
+   "G4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "G45": "A Comunidades Autónomas",
+   "G46": "A Entidades Locales",
+   "G48": "A Familias e Instituciones sin fines de lucro",
+   "G6": "CAP. VI  INVERSIONES REALES",
+   "G60": "Inversión nueva en infraestructura y bienes destinados al uso general",
+   "G61": "Inversiones de reposición en infraestructura y bienes destinados al uso general",
+   "G62": "Inversión nueva asociada al funcionamiento operativo de los servicios",
+   "G63": "Inversión de reposición asociada al funcionamiento operativo de los servicios",
+   "G64": "Gastos en inversiones de carácter inmaterial",
+   "G68": "Gastos en inversiones de bienes patrimoniales",
+   "G7": "CAP. VII  TRANSFERENCIAS DE CAPITAL",
+   "G77": "A Empresas privadas",
+   "G78": "A Familias e Instituciones  sin fines de lucro",
+   "G8": "CAP. VIII  ACTIVOS FINANCIEROS",
+   "G83": "Concesión de préstamos fuera del sector público",
+   "G9": "CAP. IX  PASIVOS FINANCIEROS",
+   "G91": "Amortización de préstamos y de operaciones en euros",
+   "I1": "CAP. I IMPUESTOS DIRECTOS",
+   "I11": "Impuestos sobre el capital",
+   "I13": "Impuesto sobre las Actividades Económicas",
+   "I2": "CAP. II IMPUESTOS INDIRECTOS",
+   "I29": "Otros impuestos indirectos",
+   "I3": "CAP. III TASAS Y OTROS INGRESOS",
+   "I30": "Tasas por la prestación de servicios públicos básicos",
+   "I31": "Tasas por la prestación de servicios públicos de carácter social y preferente",
+   "I32": "Tasas por la realización de actividades de competencia local",
+   "I33": "Tasas por la utilización privativa o el aprovechamiento especial del dominio público local",
+   "I34": "Precios públicos",
+   "I35": "Contribuciones especiales",
+   "I38": "Reintegros de operaciones corrientes",
+   "I39": "Otros ingresos",
+   "I4": "CAP. IV  TRANSFERENCIAS CORRIENTES",
+   "I42": "De la Administración del Estado",
+   "I45": "De Comunidades Autónomas",
+   "I46": "De Entidades Locales",
+   "I47": "De Empresas Privadas",
+   "I5": "CAP. V INGRESOS PATRIMONIALES",
+   "I52": "Intereses de depósitos",
+   "I54": "Rentas de bienes inmuebles",
+   "I55": "Productos de concesiones y aprovechamientos especiales",
+   "I7": "CAP. VII TRANSFERENCIAS DE CAPITAL",
+   "I72": "De la Administración del Estado",
+   "I75": "De Comunidades Autónomas",
+   "I76": "De Entidades Locales",
+   "I78": "De Familias e Instituciones sin fines de lucro",
+   "I8": "CAP. VIII ACTIVOS FINANCIEROS",
+   "I83": "Reintegros de préstamos de fuera del sector público",
+   "I87": "Remanente de Tesorería",
+   "I9": "CAP. IX PASIVOS FINANCIEROS",
+   "I91": "Préstamos recibidos en euros"
+  }
+ }
+}
