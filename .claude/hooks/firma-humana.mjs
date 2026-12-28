@@ -183,7 +183,7 @@ const apruebaEnJson = ({ v, opaco }) => opaco || /"publicar"|"\/publicar\b/i.tes
  */
 const deHeredoc = (cuerpo, expande) => {
   if (!expande) return { v: cuerpo, opaco: false }
-  const v = cuerpo.replace(/\\\n/g, '').replace(/\\([$`\\])/g, (_, c) => (c === '\\' ? c : '·'))
+  const v = cuerpo.replace(/\\([$`\\\n])/g, (_, c) => (c === '\n' ? '' : c === '\\' ? c : '·'))
   return { v, opaco: EXPANSION.test(v) }
 }
 const heredocsDe = (o) => o.heredocs.map((c, n) => deHeredoc(c, o.expanden[n]))
@@ -275,8 +275,12 @@ function apruebaReplica(palabras, propios, textos, leer) {
   if (grupo === 'issue' && sub === 'create') return valores('--label', '-l').some(esEtiqueta)
   if (sub === 'comment')
     return valores('--body', '-b').some(confirma) || alguno(valores('--body-file', '-F'), confirma)
-  if (grupo === 'api' && resto.some((a) => /actions\/workflows\/.*dispatches/.test(a)))
-    return lanzaConfirmando(valores('--input'))
+  if (
+    grupo === 'api' &&
+    resto.some((a) => /actions\/workflows\/.*dispatches/.test(a)) &&
+    lanzaConfirmando(valores('--input'))
+  )
+    return true
   if (
     grupo === 'api' &&
     resto.some((a) => /issues\/.*(?:labels|comments)|issues\/[^/]+$/.test(a))

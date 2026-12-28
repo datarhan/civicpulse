@@ -172,6 +172,8 @@ describe('firma humana: la aprobación a medio escribir', () => {
     'gh api repos/a/b/issues/1/comments --input - <<EOF\n{"body":"$B"}\nEOF',
     `gh api repos/a/b/issues/1/labels --input - <<EOF\n{"labels":["publi${E}car"]}\nEOF`,
     'gh api repos/a/b/issues/1/labels --input - <<EOF\n{"labels":$L}\nEOF',
+    'gh issue comment 1 -F - <<EOF\nHola \\\\\n/publicar 12\nEOF',
+    'gh api repos/a/b/issues/1/comments -f x=actions/workflows/e2e.yml/dispatches -f body="/publicar 12"',
     // la palabra partida
     `gh issue comment 1 --body "/publi${E}car 12"`,
     `gh issue comment 1 --body "Hola\n/${E}publicar 12"`,
