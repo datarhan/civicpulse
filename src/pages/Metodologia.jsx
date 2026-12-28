@@ -1238,8 +1238,11 @@ function ContratoEditorial() {
             En la ficha de cada concejal con delegación aparece, área por área, si lo que declara en
             su CV publicado guarda relación con la materia de esa área. Es un cruce entre dos cosas
             que ya publicábamos por separado: las <strong>concejalías delegadas</strong> por decreto
-            de alcaldía y la <strong>formación y trayectoria</strong> que consta en su biografía,
-            con su cita.
+            de alcaldía y la <strong>formación y carrera profesional</strong> que consta en su
+            biografía, con su cita. <strong>La carrera política no entra</strong>: que alguien
+            llevara esa misma área en un mandato anterior no cuenta como experiencia laboral, y la
+            ficha lo advierte donde dice «sin relación declarada». Hasta el 28 de diciembre de 2026
+            esta línea se llamaba «Experiencia» a secas y no lo decía.
           </p>
           <p>
             <strong>No es una calificación, y conviene decir por qué.</strong> La primera versión de
@@ -1257,9 +1260,9 @@ function ContratoEditorial() {
             <li>
               <strong>No puntúa, no suma y no ordena.</strong> No hay porcentaje, ni ranking, ni
               agregado por persona. En la ficha, cada eje nombra <strong>lo declarado</strong>: el
-              título en «Formación», el puesto en «Experiencia» —sin el centro ni la empresa, que
-              van en la vista por áreas junto a su cita—. Los nombres de las áreas se añaden detrás,
-              precedidos de «solo en»,{' '}
+              título en «Formación», el puesto en «Experiencia laboral» —sin el centro ni la
+              empresa, que van en la vista por áreas junto a su cita—. Los nombres de las áreas se
+              añaden detrás, precedidos de «solo en»,{' '}
               <strong>únicamente cuando la relación no alcanza a todas</strong> las que dirige:
               donde las alcanza todas no hay nada que acotar. Ni las áreas ni los títulos se cuentan
               nunca. «3 de 4» sería una nota con pasos intermedios.
@@ -4656,8 +4659,17 @@ function ContratoEditorial() {
             la corrección <strong>añade la fuente que la sostiene</strong> —con su extracto, la
             fecha en que se consultó y el enlace al documento— a la sección corregida, y esa
             incorporación deja su propia fila en la bitácora. El extracto de una fuente externa es
-            el del documento y no se reescribe; sólo se puede corregir el de una medición propia
-            sobre los datos publicados del sitio.
+            el del documento y no se reescribe; se puede corregir el de una medición propia sobre
+            los datos publicados del sitio, y de uno externo sólo se puede quitar un dato personal,
+            con «[…]» donde falta texto.
+          </li>
+          <li>
+            Si una biografía reproducía un{' '}
+            <strong>dato personal que no debe seguir publicado</strong>, se retira con{' '}
+            <code>correct-journalist-report --redact</code>: la fila guarda la huella del texto
+            anterior (<code>texto · sha256:…</code>) y no el texto, las filas previas de ese campo
+            pasan también a huella y la firma una persona con su nombre. La bitácora dice que no se
+            reproduce y por qué.
           </li>
           <li id="bitacora-escano-unico" style={{ scrollMarginTop: 24 }}>
             En los hallazgos de pleno, la versión de un titular, de un sumario o del grupo de una

@@ -210,3 +210,26 @@ describe('CorrectionLog: motivo enmendado y fuente añadida', () => {
     expect(container.querySelector('ol').style.overflowWrap).toBe('anywhere')
   })
 })
+
+describe('CorrectionLog: una redacción', () => {
+  const fila = {
+    field: 'narrative.Menciones.bodyMarkdown',
+    original: 'texto · sha256:0123456789ab',
+    corrected: 'Las menciones halladas son de otras personas.',
+    reason: 'El texto reproducía datos de personas ajenas al informe.',
+    editor: 'Aurora Quintana Vidal',
+    correctedAt: '2026-12-28',
+  }
+  it('dice que no se reproduce y enseña la huella, sin tacharla como si fuera el texto', () => {
+    const { container } = render(<CorrectionLog corrections={[fila]} />)
+    expect(container.querySelector('del')).toBeNull()
+    expect(container.textContent).toContain('no se reproduce, porque contenía datos personales')
+    expect(container.textContent).toContain('sha256:0123456789ab')
+    expect(container.textContent).toContain(fila.corrected)
+  })
+  it('una fila anterior barrida tampoco enseña una huella como texto puesto', () => {
+    const barrida = { ...fila, corrected: 'texto · sha256:ba9876543210' }
+    const { container } = render(<CorrectionLog corrections={[barrida, fila]} />)
+    expect(container.textContent.match(/no se reproduce/g)).toHaveLength(3)
+  })
+})

@@ -18,6 +18,7 @@
  * su texto no está en el informe, sólo su huella.
  */
 
+import { esHuellaDeTexto } from '../lib/huella-de-texto.js'
 import type {
   JournalistReport,
   JournalistReportCorrection,
@@ -50,6 +51,10 @@ const RELATIONSHIP_NODE_LABEL: Record<string, string> = {
   party: 'partido',
   entity: 'entidad',
 }
+
+/** Un lado de una fila: el texto, o que no se reproduce si es una huella (`--redact`). */
+const ladoDeFila = (texto: string): string =>
+  esHuellaDeTexto(texto) ? `no se reproduce (${texto})` : `«${truncate(texto, 240)}»`
 
 export function exportSoulMarkdown(report: JournalistReport, opts: SoulExportOptions): string {
   // ─── Footnote engine ────────────────────────────────────────────────────
@@ -121,8 +126,8 @@ export function exportSoulMarkdown(report: JournalistReport, opts: SoulExportOpt
     out.push('## Bitácora de correcciones')
     for (const c of report.corrections) {
       out.push(`- **${c.correctedAt}** · ${c.editor} · \`${c.field}\``)
-      out.push(`  - antes: «${truncate(c.original, 240)}»`)
-      out.push(`  - después: «${truncate(c.corrected, 240)}»`)
+      out.push(`  - antes: ${ladoDeFila(c.original)}`)
+      out.push(`  - después: ${ladoDeFila(c.corrected)}`)
       out.push(...lineasDelMotivo(c))
     }
     out.push('')

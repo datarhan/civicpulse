@@ -163,7 +163,7 @@ describe('la ficha de /cargos — dos ejes, dos frases distintas', () => {
     // four of her áreas, so both printed the same four área names.
     mount(POZUELO)
     const formacion = await axisLine('Formación')
-    const experiencia = await axisLine('Experiencia')
+    const experiencia = await axisLine('Experiencia laboral')
     expect(formacion.length).toBeGreaterThan(0)
     expect(experiencia.length).toBeGreaterThan(0)
     expect(formacion).not.toBe(experiencia)
@@ -172,6 +172,22 @@ describe('la ficha de /cargos — dos ejes, dos frases distintas', () => {
     const rows = rowsFor(POZUELO)
     expect(formacion).toContain(relatedCredentials(rows, 'formacion')[0])
     expect(experiencia).toContain(relatedCredentials(rows, 'experiencia')[0])
+  })
+
+  it('donde dice «sin relación», dice también que no cuenta la carrera política (Ramos)', async () => {
+    // El 28-12-2026 la ficha decía «Experiencia: sin relación declarada» de quien
+    // había llevado esas áreas el mandato anterior: sólo se compara la carrera
+    // profesional de la biografía, y ninguna página lo decía.
+    expect(rowsFor(RAMOS).some((r) => r.experiencia.value === 'sin-relacion-declarada')).toBe(true)
+    mount(RAMOS)
+    await axisLine('Experiencia laboral')
+    expect(screen.getByText(/no cuenta.*mandatos anteriores/i)).toBeInTheDocument()
+  })
+
+  it('donde la experiencia relaciona en todas sus áreas no hay nada que aclarar (Pozuelo)', async () => {
+    mount(POZUELO)
+    await axisLine('Experiencia laboral')
+    expect(screen.queryByText(/mandatos anteriores/i)).toBeNull()
   })
 
   it('sin acotación cuando la relación alcanza todas sus áreas (Pozuelo)', async () => {

@@ -4091,7 +4091,12 @@ export const CATALOGUE = {
 
     'encaje.eyebrow': 'Encaje declarado',
     'encaje.field.formacion': 'Formación',
-    'encaje.field.experiencia': 'Experiencia',
+    // «Laboral», y el alcance dicho debajo: sólo se compara la «Carrera
+    // profesional» de la biografía. «Experiencia» a secas, junto a «sin relación
+    // declarada», negaba áreas que la persona llevó en el mandato anterior.
+    'encaje.field.experiencia': 'Experiencia laboral',
+    'encaje.experiencia.alcance':
+      'La experiencia laboral no cuenta lo que su biografía recoge como carrera política, como las áreas que llevó en mandatos anteriores.',
     'encaje.value.relacionada': 'relacionada',
     'encaje.value.sin-relacion-declarada': 'sin relación declarada',
     'encaje.value.no-consta': 'no consta',
@@ -4170,7 +4175,7 @@ export const CATALOGUE = {
       'Dirige un área y aún no hemos revisado qué formación y experiencia declara. El hueco es nuestro, no suyo: no dice nada de esta persona, sólo que todavía no hemos hecho el trabajo.',
     'encaje.matrix.title': 'Qué declara para cada área que dirige',
     'encaje.matrix.intro':
-      'Área por área, si lo que declara en su CV publicado guarda relación con la materia. No es una calificación: no hay nota, ni suma, ni orden. «No consta» significa que la fuente publicada no lo recoge.',
+      'Área por área, si la formación y los empleos que declara en su CV publicado guardan relación con la materia. No es una calificación: no hay nota, ni suma, ni orden. «No consta» significa que la fuente publicada no lo recoge.',
     'encaje.matrix.dept': 'Ver departamento',
     'encaje.matrix.signed': 'Revisado y firmado por',
     'encaje.ley.eyebrow': 'Requisitos legales',
@@ -8100,7 +8105,9 @@ export const CATALOGUE = {
 
     'encaje.eyebrow': 'Encaix declarat',
     'encaje.field.formacion': 'Formació',
-    'encaje.field.experiencia': 'Experiència',
+    'encaje.field.experiencia': 'Experiència laboral',
+    'encaje.experiencia.alcance':
+      'L’experiència laboral no compta el que la seua biografia recull com a carrera política, com les àrees que va portar en mandats anteriors.',
     'encaje.value.relacionada': 'relacionada',
     'encaje.value.sin-relacion-declarada': 'sense relació declarada',
     'encaje.value.no-consta': 'no consta',
@@ -8139,7 +8146,7 @@ export const CATALOGUE = {
       'Dirigeix una àrea i encara no hem revisat quina formació i experiència declara. El buit és nostre, no seu: no diu res d’aquesta persona, només que encara no hem fet la feina.',
     'encaje.matrix.title': 'Què declara per a cada àrea que dirigeix',
     'encaje.matrix.intro':
-      'Àrea per àrea, si el que declara al seu CV publicat guarda relació amb la matèria. No és una qualificació: no hi ha nota, ni suma, ni ordre. «No consta» vol dir que la font publicada no ho recull.',
+      'Àrea per àrea, si la formació i les ocupacions que declara al seu CV publicat guarden relació amb la matèria. No és una qualificació: no hi ha nota, ni suma, ni ordre. «No consta» vol dir que la font publicada no ho recull.',
     'encaje.matrix.dept': 'Veure departament',
     'encaje.matrix.signed': 'Revisat i signat per',
     'encaje.ley.eyebrow': 'Requisits legals',

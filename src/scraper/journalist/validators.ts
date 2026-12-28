@@ -5,6 +5,7 @@
  * Verbatim from the monolith except the defect #2 (single isHighSensitivity
  * predicate) and #3 (fail-closed on an unparseable financial URL) fixes.
  */
+import { esHuellaDeTexto } from '../../lib/huella-de-texto.js'
 import { isFrozen } from '../promises'
 import {
   ALLOWED_ASSIGNMENT_KINDS,
@@ -446,6 +447,12 @@ function validateCorrection(c: unknown, idx: number, ci: number): JournalistRepo
     typeof o.correctedAt === 'string' && ISO_DATE.test(o.correctedAt),
     `items[${idx}].corrections[${ci}].correctedAt must be ISO date`,
   )
+  // Una huella a medias se imprimiría como si fuese el texto retirado.
+  for (const lado of ['original', 'corrected'] as const)
+    must(
+      !(o[lado] as string).startsWith('texto · sha256:') || esHuellaDeTexto(o[lado]),
+      `items[${idx}].corrections[${ci}].${lado}: huella mal formada (texto · sha256:<12 hex>)`,
+    )
   // Se conservan al reconstruir la fila: cada CLI reescribe el fichero con lo que
   // devuelve este validador, y perderlas aquí las borraría en la siguiente
   // corrección de cualquier campo (bloque ENMIENDA DEL MOTIVO, pleno-finding.ts).
