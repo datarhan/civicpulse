@@ -217,7 +217,8 @@ and «Compromís, Rafa» were settled for Flash, and 46.702 against its «46.712
 `ninguno` means neither version is in the source, not that nobody said it. What
 cannot be judged is counted apart as `sinComprobar`: small numbers, ordinary words
 with a capital («Podem» is also «we can»), a first name two councillors share.
-That was 72 of 117 lines. A session's acta can take a year to appear; without it
+That was 72 of 117 lines. It can also back the wrong name («Riba» for «Reva», in the BSC
+trial below). A session's acta can take a year to appear; without it
 only the roster is checked.
 
 **Lines with an estimated time.** `gemini-transcribe-1` leaves no gap where it skips
@@ -250,7 +251,47 @@ would put the chair's «Vox.» in the mouth of whoever had just spoken. Response
 cached per chunk, so a run cut short by the daily quota resumes; with a chunk
 missing, no transcript is written.
 
-### BSC's Whisper models: a possible third witness, not an engine (2026-12-25)
+**Do not give the models a list of local names (2026-12-27).** Tried on the same
+session: the 21 councillors on that date, the political groups and the map's place names,
+with the instruction to write a name only if it is heard. The acta was left out because it
+is the check. Two controls ran beside it: the same request again with no list, and a list
+of 10 invented councillors and 11 invented places (group names kept).
+
+| run (list given to `gemini-3.8-flash` only) | lines | flagged     |
+| ------------------------------------------- | ----- | ----------- |
+| original, no list                           | 2,356 | 350 (14.9%) |
+| repeated, no list                           | 2,266 | 323 (14.3%) |
+| real list                                   | 2,262 | 305 (13.5%) |
+| invented list                               | 2,240 | 324 (14.5%) |
+
+All four rows use the same stored output of the timing model, which had no list. Asking
+again removed 27 flags and the list a further 18, so much of the gain may be chance. Flags
+on names did not fall: 86 original, 97 repeated, 95 with the list. The list turned «Riba»
+into «Reva» twice in one sentence (3:59:53) the repeat left alone; the timing model
+already had «Reva» there. «Torremocha Dárraga» became the councillor's real name,
+«Tortajada Raga», but in the repeat too.
+
+**Two invented names got into the text**, both where Flash had not settled on a name
+without a list:
+
+- For councillor Pedro Tortajada Raga it wrote «Pedro Tortosa Ragués», a name made up for
+  the test. The timing model, without the list, wrote «Torcal Garraga», so the name was
+  flagged. Given the invented list too (its `custom_vocabulary`, on three of the 27
+  chunks), it wrote «Tortosa Raguá» and the name was **no longer flagged**; the line kept
+  a flag only for an unrelated «PP».
+- When the chair gives the floor at 2:36:13, the original has «Partit Popular, Andrés.»,
+  the repeat «Partit Popular, [inaudible].» and the invented list «Partit Popular,
+  Vicent.», after an invented PP councillor. The real list gives «Alberto», and the roster
+  check then backs it. That check cannot tell a name that was heard from one copied off a
+  list made from the same roster.
+
+So a list can put a wrong name on a real person, the defect that rejected OpenAI's
+`keywords` (below). If one is ever used, the timing model must not see it, and a roster
+match no longer counts as support. The safer use is after transcription: propose a likely
+name beside a flagged one, for a person to check. One session, one repeat, and nobody
+listened to the audio.
+
+### BSC's Whisper models: not an engine (2026-12-25), nor a useful third vote (2026-12-27)
 
 Two models from the Barcelona Supercomputing Center, free (Apache-2.0) and local,
 on two six-minute clips of `1sk3q3c` (from 7200 s and 8640 s), against what
@@ -269,10 +310,34 @@ nobody listened: read it as differences between machines.
   and drops the chair's turn grants, which are what attribution hangs on. No
   punctuation, no speakers.
 
-So neither replaces an engine. The Valencian one is worth a trial on **flagged
-lines only**: it is not Google's, so its vote is worth more than a second Gemini.
-It took 252 s for 360 s of audio on two CPU threads, too slow for whole sessions on
-the curator's laptop. Never run it beside another model there.
+So neither replaces an engine. The Valencian one took 252 s for 360 s of audio on
+two CPU threads, too slow for whole sessions on the curator's laptop. Never run it
+beside another model there.
+
+**As a third vote on flagged lines it settles too little (2026-12-27).** It is not
+Google's, so it was tried as a tie-breaker. The session's 350 flagged lines were cut into
+193 passages, joining lines that sit close together, and 81 were transcribed: the 44 with
+a dispute the acta or the roster could be asked about, 30 of the rest drawn at random, and
+7 from the start of the session.
+
+- It would have lifted the flag, by backing Flash's text on every dispute in the line, in
+  10 of the 157 flagged lines there, and in 1 of the 60 in the random passages. Nothing
+  lifts flags today.
+- Where the acta or the roster picks one side (24 disputes), it took that side in about
+  half, and in the rest it mostly backed neither. That was scored by rule, with some rows
+  corrected by hand, so do not read it more finely.
+- Scored against the wrong passage it almost never backed either version, so its support
+  means something. Its silence does not: on the 92 unflagged lines inside those passages,
+  most of them very short, it matched only 72% of the words.
+- Sometimes both Geminis are wrong and it is right: it heard «Pedro Tortajada Raga» where
+  they had «Torremocha Dárraga» and «Torcal Garraga».
+
+It is not wired in. One session, scored against the acta and the roster, not by ear.
+
+It also showed a limit of the official check. At 3:59:53 that check backs Flash's «Riba»
+over the timing model's «Reva», because the acta has «Riba» (in the town's own
+name) and not «Reva». This model heard «reba», and La Reva is a real place here. A name found in the acta may be
+there for another reason, and one missing from it may still have been said.
 
 ### OpenAI's models, re-checked against their own guide (2026-09-23)
 
