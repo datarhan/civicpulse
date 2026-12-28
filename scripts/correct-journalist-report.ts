@@ -104,12 +104,14 @@
  *
  *   Takes PERSONAL DATA off the page. `--field` publishes the previous text in
  *   the ledger, so correcting a paragraph that names a private person would
- *   print the name again; here the row keeps a digest and earlier rows on that
- *   field are swept to digests too. It also reaches the excerpt of an EXTERNAL
+ *   print the name again; here the row keeps a fixed mark and earlier rows on that
+ *   field are swept to it too, also when the field itself already reads clean. It also reaches the excerpt of an EXTERNAL
  *   source, only to cut: what is left is verbatim, with «[…]» at each cut.
  *   Signed by a person. It prints the address of any other field of the report
  *   where the data is still found (`src/scraper/journalist/redaccion.ts`), and
- *   it does not reach the git history, which is public.
+ *   it does not reach the git history, which is public. The warning finds emails,
+ *   numbers and two words of a name together; a surname alone it cannot tell from
+ *   the subject's, so read the report as well. It rewrites the soul.md.
  *
  * Re-validates the whole reports snapshot before writing — which, for a
  * warning, includes the judicial-token gate: a corrected caveat that names a
@@ -145,12 +147,15 @@ import { existsSync, readFileSync } from 'node:fs'
 import { rewriteJsonIfPresent, writeSnapshot } from './lib/snapshot-io'
 import { resolve } from 'node:path'
 import { rechazoDeFirma, rechazoDeMarcador } from '../src/scraper/firma-de-persona'
+import { TEXTO_RETIRADO, esTextoRetirado } from '../src/lib/texto-retirado.js'
+import { escribirSoul } from './journalist-export-soul'
 import { enmendarMotivoDeFila } from '../src/scraper/pleno-finding'
 import {
   dondeSigue,
   esRedactable,
-  huellaDeTexto,
+  type Retirado,
   loRetirado,
+  reproduce,
   motivoReproduce,
   rechazoDeRecorte,
 } from '../src/scraper/journalist/redaccion'
@@ -585,8 +590,8 @@ export function applyCorrection(
 }
 
 /**
- * Aplica una redacción (`--redact`): el texto nuevo, una fila con la huella del
- * anterior y las filas previas de ese campo barridas a huella. Devuelve también
+ * Aplica una redacción (`--redact`): el texto nuevo, una fila con la marca del
+ * anterior y las filas previas de ese campo barridas también. Devuelve también
  * en qué otros campos del informe sigue lo que se quita.
  */
 export function aplicarRedaccion(
@@ -605,7 +610,7 @@ export function aplicarRedaccion(
   if (externa) {
     const original = externa.excerpt ?? ''
     const nuevo = textoNuevo(fieldPath, original, newValue)
-    const malo = rechazoDeRecorte(original, nuevo)
+    const malo = original.trim() === nuevo.trim() ? null : rechazoDeRecorte(original, nuevo)
     if (malo) throw new Error(`${fieldPath}: ${malo}`)
     cambio = {
       sections: JSON.parse(JSON.stringify(report.sections)) as ReportSection[],
@@ -614,22 +619,47 @@ export function aplicarRedaccion(
     }
   } else cambio = applyCorrection(report, fieldPath, newValue.trim())
   const { original, ...campos } = cambio
-  if (original.trim() === newValue.trim())
+  // Una fila puede guardar el dato bajo el encabezado que la sección tuvo antes.
+  const suyos = new Set([fieldPath])
+  const seccion = /^narrative\.(.+)\.bodyMarkdown$/.exec(fieldPath)
+  if (seccion) {
+    const nombres = new Set([seccion[1]])
+    for (const c of [...report.corrections].reverse())
+      if (/^narrative\..+\.heading$/.test(c.field) && nombres.has(c.corrected))
+        nombres.add(c.original)
+    for (const n of nombres) suyos.add(`narrative.${n}.bodyMarkdown`)
+  }
+  const versiones = report.corrections
+    .filter((c) => suyos.has(c.field))
+    .flatMap((c) => [c.original, c.corrected])
+    .filter((v) => v && !esTextoRetirado(v) && v.trim() !== newValue.trim())
+  // El campo puede estar ya limpio, por un --field anterior, y la bitácora no.
+  if (original.trim() === newValue.trim() && versiones.length === 0)
     throw new Error(`${fieldPath} already reads that — nothing would be redacted`)
 
   const retrato = report.sections.find((s) => s.kind === 'portrait')
   const propio = retrato ? retrato.payload.officialSlug.split('-') : []
-  const quitado = loRetirado(original, newValue, propio)
+  const partes = [original, ...versiones].map((v) => loRetirado(v, newValue, propio))
+  const junta = (k: keyof Retirado) => new Set(partes.flatMap((p) => [...p[k]]))
+  const quitado: Retirado = {
+    correos: junta('correos'),
+    numeros: junta('numeros'),
+    nombres: junta('nombres'),
+    parejas: junta('parejas'),
+  }
+  // La fila nueva imprime la dirección del campo, que lleva el encabezado.
+  if (reproduce(fieldPath, quitado))
+    throw new Error('the address of this field carries the data: rename the heading first')
   if (motivoReproduce(firma.reason, quitado))
     throw new Error('--reason repeats part of what this redaction takes off: describe it instead')
 
   let barridas = 0
   const previas = report.corrections.map((c) => {
-    if (c.field !== fieldPath) return c
+    if (!suyos.has(c.field)) return c
     const barrida = {
       ...c,
-      original: c.original && huellaDeTexto(c.original),
-      corrected: huellaDeTexto(c.corrected),
+      original: c.original && TEXTO_RETIRADO,
+      corrected: TEXTO_RETIRADO,
     }
     if (barrida.original !== c.original || barrida.corrected !== c.corrected) barridas += 1
     return barrida
@@ -644,7 +674,7 @@ export function aplicarRedaccion(
       ...previas,
       {
         field: fieldPath,
-        original: huellaDeTexto(original),
+        original: TEXTO_RETIRADO,
         corrected: newValue.trim(),
         reason: firma.reason.trim(),
         editor: firma.editor,
@@ -828,6 +858,12 @@ function main(): void {
   writeSnapshot(REPORTS, out, validateReportsSnapshot)
   // Refresh per-id chunk if present.
   rewriteJsonIfPresent(resolve(CHUNK_DIR, `${next.assignmentId}.json`), next)
+  // El soul.md se sirve aparte: sin esto seguiría publicando lo retirado.
+  if (opts.redact) escribirSoul(next)
+  if (opts.redact.startsWith('warnings['))
+    process.stderr.write(
+      '[correct-journalist-report] ⚠ area-fit.json copies the warnings word for word: npm run check:relations\n',
+    )
   process.stdout.write(
     `[correct-journalist-report] applied correction to ${report.id} · field=${campo} · editor=${opts.editor}\n`,
   )

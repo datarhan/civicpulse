@@ -1240,8 +1240,8 @@ function ContratoEditorial() {
             que ya publicábamos por separado: las <strong>concejalías delegadas</strong> por decreto
             de alcaldía y la <strong>formación y carrera profesional</strong> que consta en su
             biografía, con su cita. <strong>La carrera política no entra</strong>: que alguien
-            llevara esa misma área en un mandato anterior no cuenta como experiencia laboral, y la
-            ficha lo advierte donde dice «sin relación declarada». Hasta el 28 de diciembre de 2026
+            llevara esa misma área en un mandato anterior no cuenta como empleo, y la ficha lo
+            advierte donde «Empleos» dice «sin relación declarada». Hasta el 28 de diciembre de 2026
             esta línea se llamaba «Experiencia» a secas y no lo decía.
           </p>
           <p>
@@ -1260,9 +1260,9 @@ function ContratoEditorial() {
             <li>
               <strong>No puntúa, no suma y no ordena.</strong> No hay porcentaje, ni ranking, ni
               agregado por persona. En la ficha, cada eje nombra <strong>lo declarado</strong>: el
-              título en «Formación», el puesto en «Experiencia laboral» —sin el centro ni la
-              empresa, que van en la vista por áreas junto a su cita—. Los nombres de las áreas se
-              añaden detrás, precedidos de «solo en»,{' '}
+              título en «Formación», el puesto en «Empleos» —sin el centro ni la empresa, que van en
+              la vista por áreas junto a su cita—. Los nombres de las áreas se añaden detrás,
+              precedidos de «solo en»,{' '}
               <strong>únicamente cuando la relación no alcanza a todas</strong> las que dirige:
               donde las alcanza todas no hay nada que acotar. Ni las áreas ni los títulos se cuentan
               nunca. «3 de 4» sería una nota con pasos intermedios.
@@ -4666,10 +4666,10 @@ function ContratoEditorial() {
           <li>
             Si una biografía reproducía un{' '}
             <strong>dato personal que no debe seguir publicado</strong>, se retira con{' '}
-            <code>correct-journalist-report --redact</code>: la fila guarda la huella del texto
-            anterior (<code>texto · sha256:…</code>) y no el texto, las filas previas de ese campo
-            pasan también a huella y la firma una persona con su nombre. La bitácora dice que no se
-            reproduce y por qué.
+            <code>correct-journalist-report --redact</code>: en lugar del texto anterior, la fila
+            dice que no se reproduce, las filas previas de ese campo dejan de reproducirlo también y
+            la firma una persona con su nombre y su motivo. El historial público del repositorio lo
+            conserva.
           </li>
           <li id="bitacora-escano-unico" style={{ scrollMarginTop: 24 }}>
             En los hallazgos de pleno, la versión de un titular, de un sumario o del grupo de una

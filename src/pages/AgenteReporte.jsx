@@ -23,7 +23,7 @@ import {
   rotuloTextoPuesto,
   sustitutas,
 } from '../components/BitacoraCorrecciones'
-import { esHuellaDeTexto } from '../lib/huella-de-texto'
+import { esTextoRetirado } from '../lib/texto-retirado'
 import { rellena } from '../lib/formatters'
 import { trozos } from '../lib/texto-negrita.js'
 import { heroCvUrl } from '../lib/journalist-facts.js'
@@ -162,16 +162,13 @@ function Recorte({ texto, desde = 0 }) {
   )
 }
 
-/** Un texto con un dato personal (`--redact`): su huella, dicha como tal y sin tachar. */
-const NoSeReproduce = ({ rotulo, huella }) => (
+/** Un texto que `--redact` quitó: se dice, sin tacharlo como si fuera el texto. */
+const NoSeReproduce = ({ rotulo }) => (
   <>
     <span className="mono" style={{ fontSize: 'var(--fs-micro)' }}>
       {rotulo}:{' '}
     </span>
-    <span>
-      no se reproduce, porque contenía datos personales. Huella:{' '}
-      <span className="mono">{huellaSinEtiqueta(huella)}</span>
-    </span>{' '}
+    <span>no se reproduce, por protección de datos personales.</span>{' '}
   </>
 )
 
@@ -196,7 +193,7 @@ export function CorrectionLog({ corrections }) {
         }}
       >
         {corrections.map((c, i) => {
-          const desde = esHuellaDeTexto(c.original) ? 0 : inicioVentana(c.original, c.corrected)
+          const desde = esTextoRetirado(c.original) ? 0 : inicioVentana(c.original, c.corrected)
           return (
             <li
               key={`${c.field}-${i}`}
@@ -213,8 +210,8 @@ export function CorrectionLog({ corrections }) {
                   y esta ficha nombra a personas. Ver BitacoraCorrecciones.jsx.
                   Una fuente añadida no retiró nada: sin texto que tachar, no hay
                   rótulo de texto retirado. */}
-                {esHuellaDeTexto(c.original) ? (
-                  <NoSeReproduce rotulo={ROTULO_TEXTO_RETIRADO} huella={c.original} />
+                {esTextoRetirado(c.original) ? (
+                  <NoSeReproduce rotulo={ROTULO_TEXTO_RETIRADO} />
                 ) : c.original ? (
                   <>
                     <span className="mono" style={{ fontSize: 'var(--fs-micro)' }}>
@@ -225,8 +222,8 @@ export function CorrectionLog({ corrections }) {
                     </del>{' '}
                   </>
                 ) : null}
-                {esHuellaDeTexto(c.corrected) ? (
-                  <NoSeReproduce rotulo={rotuloTextoPuesto(despues[i])} huella={c.corrected} />
+                {esTextoRetirado(c.corrected) ? (
+                  <NoSeReproduce rotulo={rotuloTextoPuesto(despues[i])} />
                 ) : (
                   <>
                     <span className="mono" style={{ fontSize: 'var(--fs-micro)' }}>

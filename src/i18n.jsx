@@ -4091,12 +4091,12 @@ export const CATALOGUE = {
 
     'encaje.eyebrow': 'Encaje declarado',
     'encaje.field.formacion': 'Formación',
-    // «Laboral», y el alcance dicho debajo: sólo se compara la «Carrera
+    // «Empleos», y el alcance dicho debajo: sólo se compara la «Carrera
     // profesional» de la biografía. «Experiencia» a secas, junto a «sin relación
     // declarada», negaba áreas que la persona llevó en el mandato anterior.
-    'encaje.field.experiencia': 'Experiencia laboral',
+    'encaje.field.experiencia': 'Empleos',
     'encaje.experiencia.alcance':
-      'La experiencia laboral no cuenta lo que su biografía recoge como carrera política, como las áreas que llevó en mandatos anteriores.',
+      '«Empleos» no cuenta lo que la biografía recoge como carrera política; tampoco, si las hubo, las áreas de mandatos anteriores.',
     'encaje.value.relacionada': 'relacionada',
     'encaje.value.sin-relacion-declarada': 'sin relación declarada',
     'encaje.value.no-consta': 'no consta',
@@ -8105,9 +8105,9 @@ export const CATALOGUE = {
 
     'encaje.eyebrow': 'Encaix declarat',
     'encaje.field.formacion': 'Formació',
-    'encaje.field.experiencia': 'Experiència laboral',
+    'encaje.field.experiencia': 'Ocupacions',
     'encaje.experiencia.alcance':
-      'L’experiència laboral no compta el que la seua biografia recull com a carrera política, com les àrees que va portar en mandats anteriors.',
+      '«Ocupacions» no compta el que la biografia recull com a carrera política; tampoc, si n’hi va haver, les àrees de mandats anteriors.',
     'encaje.value.relacionada': 'relacionada',
     'encaje.value.sin-relacion-declarada': 'sense relació declarada',
     'encaje.value.no-consta': 'no consta',

@@ -18,7 +18,7 @@
  * su texto no está en el informe, sólo su huella.
  */
 
-import { esHuellaDeTexto } from '../lib/huella-de-texto.js'
+import { esTextoRetirado } from '../lib/texto-retirado.js'
 import type {
   JournalistReport,
   JournalistReportCorrection,
@@ -52,9 +52,9 @@ const RELATIONSHIP_NODE_LABEL: Record<string, string> = {
   entity: 'entidad',
 }
 
-/** Un lado de una fila: el texto, o que no se reproduce si es una huella (`--redact`). */
+/** Un lado de una fila: el texto, o que no se reproduce (`--redact`). */
 const ladoDeFila = (texto: string): string =>
-  esHuellaDeTexto(texto) ? `no se reproduce (${texto})` : `«${truncate(texto, 240)}»`
+  esTextoRetirado(texto) ? 'no se reproduce' : `«${truncate(texto, 240)}»`
 
 export function exportSoulMarkdown(report: JournalistReport, opts: SoulExportOptions): string {
   // ─── Footnote engine ────────────────────────────────────────────────────

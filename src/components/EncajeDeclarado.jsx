@@ -198,7 +198,7 @@ function ComparadoLine({ style = {} }) {
 }
 
 /**
- * What «Experiencia laboral» leaves out, wherever it says «sin relación».
+ * What «Empleos» leaves out, wherever it says «sin relación».
  *
  * The comparison reads the biography's `career-professional` items only; earlier
  * terms sit in `career-political`. Unsaid, the chip read as «his CV declares
@@ -400,7 +400,7 @@ export function EncajeCard({
                 lineHeight: 1.5,
               }}
             >
-              <span style={{ color: 'var(--ink50)', flexShrink: 0, minWidth: 124 }}>
+              <span style={{ color: 'var(--ink50)', flexShrink: 0, minWidth: 104 }}>
                 {t(`encaje.field.${field}`)}
               </span>
               {/* The Pill remains the whole answer for `sin-relacion-declarada`
@@ -661,7 +661,7 @@ export function EncajeMatrix({ official, bioRoute }) {
                           letterSpacing: '.06em',
                           textTransform: 'uppercase',
                           color: 'var(--ink50)',
-                          minWidth: 148,
+                          minWidth: 112,
                         }}
                       >
                         {t(`encaje.field.${field}`)}
@@ -676,7 +676,7 @@ export function EncajeMatrix({ official, bioRoute }) {
                     {a.evidence?.length > 0 && (
                       <ul
                         style={{
-                          margin: '5px 0 0 156px',
+                          margin: '5px 0 0 120px',
                           padding: 0,
                           listStyle: 'none',
                           fontSize: 'var(--fs-aux)',
@@ -698,7 +698,7 @@ export function EncajeMatrix({ official, bioRoute }) {
                       </ul>
                     )}
                     {a.value === 'no-consta' && bioRoute && (
-                      <div style={{ margin: '4px 0 0 156px', fontSize: 'var(--fs-micro)' }}>
+                      <div style={{ margin: '4px 0 0 120px', fontSize: 'var(--fs-micro)' }}>
                         <Link
                           to={bioRoute}
                           style={{ color: 'var(--civic)', textDecoration: 'underline' }}

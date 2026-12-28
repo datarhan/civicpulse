@@ -326,9 +326,10 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
   and `curatorNotes`. The words only; amounts, years and who is joined to whom
   are other claims.
 - **`--redact` takes personal data off a page without printing it in the
-  ledger**: the row and any earlier row on that field keep a digest
-  (`texto · sha256:…`), a person signs it, and the command prints which other
-  fields of the report still carry the data. It also cuts the excerpt of an
+  ledger**: the row and any earlier row on that field keep a fixed mark
+  (`texto · no se reproduce`), a person signs it, the soul.md is rewritten, and
+  the command prints which other fields of the report still carry the data (it
+  cannot tell a lone surname from the subject's). It also cuts the excerpt of an
   external source, marking each cut «[…]». The git history is public and keeps
   the text.
 - **…and a seventh, `timeline[<index>].label`** (2026-10-18), to reword one
@@ -357,7 +358,7 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
     index. Six bios corrected to «804 expedientes, adjudicados o no» still said
     «Las comprobaciones nominales (804 contratos, …)» in their gaps. The reason
     only; one gaps-detected section, one row with that name, no blank, no no-op.
-  - The correction CLI does not re-export `public/data/souls/<slug>.md`: after
+  - Except on `--redact`, the correction CLI does not re-export `public/data/souls/<slug>.md`: after
     a correction run `npm run journalist:export-soul -- <assignmentId>`, or
     `journalist-souls.test.ts` goes red.
 

@@ -18,6 +18,7 @@ import {
   validateAssignmentsSnapshot,
   validateReportsSnapshot,
   type JournalistAssignment,
+  type JournalistReport,
 } from '../src/scraper/journalist'
 import { exportSoulMarkdown } from '../src/scraper/journalist-soul-export'
 
@@ -61,6 +62,26 @@ function loadAssignment(id: string): JournalistAssignment | null {
   return snap.items.find((a) => a.id === id) ?? null
 }
 
+/** Escribe el soul.md de un informe. También lo llama `correct-journalist-report --redact`. */
+export function escribirSoul(report: JournalistReport, out?: string): void {
+  const assignment = loadAssignment(report.assignmentId)
+  const subjectName = assignment?.subject.name ?? report.assignmentId
+  const subjectSlug = assignment?.subject.slug
+  const md = exportSoulMarkdown(report, {
+    subjectName,
+    ...(subjectSlug ? { subjectSlug } : {}),
+  })
+  const fallbackName = subjectSlug ?? report.assignmentId.replace(/^a-/, '')
+  const outPath = out ? resolve(out) : resolve(DEFAULT_OUT_DIR, `${fallbackName}.md`)
+  mkdirSync(dirname(outPath), { recursive: true })
+  writeFileSync(outPath, md, 'utf8')
+  const bytes = Buffer.byteLength(md, 'utf8')
+  const sourceCount = (md.match(/^\[\^/gm) ?? []).length
+  process.stdout.write(
+    `[journalist:export-soul] wrote ${bytes} bytes (${sourceCount} cited source${sourceCount === 1 ? '' : 's'}) to ${outPath}\n`,
+  )
+}
+
 function main(): void {
   const opts = parseArgs(process.argv.slice(2))
   if (!existsSync(REPORTS)) {
@@ -77,22 +98,7 @@ function main(): void {
     )
     process.exit(1)
   }
-  const assignment = loadAssignment(report.assignmentId)
-  const subjectName = assignment?.subject.name ?? report.assignmentId
-  const subjectSlug = assignment?.subject.slug
-  const md = exportSoulMarkdown(report, {
-    subjectName,
-    ...(subjectSlug ? { subjectSlug } : {}),
-  })
-  const fallbackName = subjectSlug ?? report.assignmentId.replace(/^a-/, '')
-  const outPath = opts.out ? resolve(opts.out) : resolve(DEFAULT_OUT_DIR, `${fallbackName}.md`)
-  mkdirSync(dirname(outPath), { recursive: true })
-  writeFileSync(outPath, md, 'utf8')
-  const bytes = Buffer.byteLength(md, 'utf8')
-  const sourceCount = (md.match(/^\[\^/gm) ?? []).length
-  process.stdout.write(
-    `[journalist:export-soul] wrote ${bytes} bytes (${sourceCount} cited source${sourceCount === 1 ? '' : 's'}) to ${outPath}\n`,
-  )
+  escribirSoul(report, opts.out)
 }
 
-main()
+if (import.meta.url === `file://${process.argv[1]}`) main()

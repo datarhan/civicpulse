@@ -10,7 +10,8 @@
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import { sha256Short } from '../src/scraper/hash'
+import { TEXTO_RETIRADO } from '../src/lib/texto-retirado.js'
+import { loRetirado, rechazoDeRecorte, reproduce } from '../src/scraper/journalist/redaccion'
 import {
   validateReportsSnapshot,
   type JournalistReport,
@@ -54,13 +55,13 @@ const revalida = (next: JournalistReport) => {
 }
 
 describe('--redact', () => {
-  it('cambia el texto y deja en la bitácora su huella, no sus palabras', () => {
+  it('cambia el texto y deja en la bitácora una marca, no sus palabras', () => {
     const { r, campo } = conDato()
     const { report } = aplicarRedaccion(r, campo, LIMPIO, firma)
     const fila = report.corrections.at(-1)!
     expect(fila).toEqual({
       field: campo,
-      original: `texto · sha256:${sha256Short(JSON.stringify(CUERPO))}`,
+      original: TEXTO_RETIRADO,
       corrected: LIMPIO,
       ...firma,
     })
@@ -74,17 +75,20 @@ describe('--redact', () => {
     r.corrections = [{ ...firma, field: campo, original: 'antes de todo', corrected: CUERPO }, otra]
     const { report, barridas } = aplicarRedaccion(r, campo, LIMPIO, firma)
     expect(barridas).toBe(1)
-    expect(report.corrections[0].original).toMatch(/^texto · sha256:[0-9a-f]{12}$/)
-    expect(report.corrections[0].corrected).toMatch(/^texto · sha256:[0-9a-f]{12}$/)
+    expect(report.corrections[0].original).toBe(TEXTO_RETIRADO)
+    expect(report.corrections[0].corrected).toBe(TEXTO_RETIRADO)
     expect(report.corrections[0].reason).toBe(firma.reason)
     expect(report.corrections[1]).toEqual(otra)
   })
 
-  it('una segunda redacción no hace la huella de una huella', () => {
+  it('una segunda redacción también barre la primera', () => {
     const { r, campo } = conDato()
     const uno = aplicarRedaccion(r, campo, LIMPIO, firma).report
     const dos = aplicarRedaccion(uno, campo, 'No consta ninguna mención.', firma).report
-    expect(dos.corrections.at(-2)!.original).toBe(uno.corrections.at(-1)!.original)
+    expect(dos.corrections.at(-2)).toMatchObject({
+      original: TEXTO_RETIRADO,
+      corrected: TEXTO_RETIRADO,
+    })
   })
 
   it('de un extracto externo sólo quita: lo que queda sigue siendo literal', () => {
@@ -138,6 +142,66 @@ describe('--redact', () => {
     ).toEqual(['curatorNotes'])
   })
 
+  it('reconoce el dato escrito de otra manera', () => {
+    const quita = (antes: string, propio: string[] = []) => loRetirado(antes, 'Nada.', propio)
+    for (const [antes, otro] of [
+      ['Aurelia Ficticia Inventada', 'FICTICIA, Aurelia'],
+      ['FICTICIA INVENTADA, Aurelia', 'aurelia ficticia'],
+      ['Aurelia Ficticia-Inventada', 'Ficticia Inventada'],
+      ['Aurelia M. Ficticia', 'Aurelia Ficticia'],
+      ['Aurelia Ficticia', 'la señora Aurelia Ficti-\ncia'],
+      ['Tel. 612 345 678', 'llame al 612345678'],
+      ['DNI 12.345.678-Z', '12345678Z'],
+      ['***1234**', 'acabado en ***1234**'],
+      ['nació el 29-08-1950', '29/08/1950'],
+      ['Escriba a a.f@ejemplo.test.', 'a.f@ejemplo.test'],
+    ])
+      expect(reproduce(otro, quita(antes)), otro).toBe(true)
+    // Un familiar con los apellidos de la persona del informe.
+    const hermana = quita('Aurelia Pozuelo Martín', ['teresa', 'pozuelo', 'martin'])
+    expect(reproduce('POZUELO MARTÍN, Aurelia', hermana)).toBe(true)
+    expect(reproduce('Teresa Pozuelo Martín, en 2013', hermana)).toBe(false)
+    // Quitar una de dos menciones deja la otra a la vista.
+    expect(
+      reproduce(
+        'Aurelia Ficticia',
+        loRetirado('Aurelia Ficticia y Aurelia Ficticia', 'Aurelia Ficticia'),
+      ),
+    ).toBe(true)
+  })
+
+  it('un corte no parte palabras ni números, y admite el final corto', () => {
+    expect(rechazoDeRecorte('inadmitido: Aurelia', '[…]admitido: […]')).not.toBeNull()
+    expect(rechazoDeRecorte('Son 11.250 € para Aurelia', 'Son 11[…]250 € […]')).not.toBeNull()
+    expect(rechazoDeRecorte('Admitida: Aurelia F. Inventada.', 'Admitida: […].')).toBeNull()
+  })
+
+  it('barre la bitácora aunque el campo ya esté limpio, y bajo su encabezado anterior', () => {
+    const { r, campo } = conDato()
+    const nar = r.sections.find((s) => s.kind === 'narrative')!
+    if (nar.kind !== 'narrative') throw new Error('sin narrativa')
+    nar.payload.bodyMarkdown = LIMPIO
+    const h = nar.payload.heading
+    r.corrections = [
+      { ...firma, field: 'narrative.Antiguo.bodyMarkdown', original: CUERPO, corrected: LIMPIO },
+      { ...firma, field: 'narrative.Antiguo.heading', original: 'Antiguo', corrected: h },
+    ]
+    const { report, barridas } = aplicarRedaccion(r, campo, LIMPIO, firma)
+    expect(barridas).toBe(1)
+    expect(JSON.stringify(report.corrections)).not.toMatch(/Aurelia/)
+    expect(() => aplicarRedaccion(report, campo, LIMPIO, firma)).toThrow(/already/)
+  })
+
+  it('no imprime el dato en la dirección del campo', () => {
+    const { r } = conDato()
+    const nar = r.sections.find((s) => s.kind === 'narrative')!
+    if (nar.kind !== 'narrative') throw new Error('sin narrativa')
+    nar.payload.heading = 'Aurelia Ficticia'
+    expect(() =>
+      aplicarRedaccion(r, 'narrative.Aurelia Ficticia.bodyMarkdown', LIMPIO, firma),
+    ).toThrow(/address/)
+  })
+
   it('la firma una persona, y sólo sobre texto', () => {
     const { r, campo } = conDato()
     expect(() =>
@@ -155,19 +219,22 @@ describe('--redact', () => {
     expect(JSON.stringify(r)).toBe(antes)
   })
 
-  it('una huella mal escrita no valida', () => {
+  it('una marca mal escrita, o firmada por la cuenta de rol, no valida', () => {
     const { r, campo } = conDato()
     const { report } = aplicarRedaccion(r, campo, LIMPIO, firma)
-    report.corrections.at(-1)!.original = 'texto · sha256:corta'
-    expect(() => revalida(report)).toThrow(/huella/)
+    report.corrections.at(-1)!.original = 'texto · otra cosa'
+    expect(() => revalida(report)).toThrow(/marca/)
+    report.corrections.at(-1)!.original = TEXTO_RETIRADO
+    report.corrections.at(-1)!.editor = 'civicpulse-curator'
+    expect(() => revalida(report)).toThrow(/persona/)
   })
 
-  it('el soul.md dice que no lo reproduce, en vez de citar la huella como texto', () => {
+  it('el soul.md dice que no lo reproduce, en vez de citar la marca como texto', () => {
     const { r, campo } = conDato()
     const { report } = aplicarRedaccion(r, campo, LIMPIO, firma)
     const md = exportSoulMarkdown(report, { subjectName: 'Prueba' } as never)
-    expect(md).toContain('antes: no se reproduce (texto · sha256:')
-    expect(md).not.toMatch(/«texto · sha256/)
+    expect(md).toContain('antes: no se reproduce')
+    expect(md).not.toMatch(/«texto · /)
   })
 
   it('una corrección ordinaria de un extracto externo sigue rechazada', () => {
