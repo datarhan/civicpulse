@@ -492,7 +492,14 @@ const expectWithdrawn = (id: string): void => {
  * en duda perdió su marca». Las dos pasan a `RESUELTAS_DESPUES`. Van detrás de las filas que ya tenían sus
  * fichas, así que ningún lote cambia de ventana.
  */
-const TOTAL_CORRECTIONS = 323
+/*
+ * 323 → 327 (diciembre de 2026). Cuatro filas de `correct-pleno-finding` (editor
+ * `civicpulse-curator`) en `f-2026-07-03-cit-df8455`: sus tres expedientes cotejados y la última
+ * frase del sumario, que nombraba uno. Dos eran de otra materia; el tercero trata del mismo
+ * servicio, pero no es el contrato que se debatía ni lo menciona la transcripción. Van detrás de las filas
+ * que ya tenía la ficha, así que ningún lote cambia, y `TOTAL_REMOVALS` pasa de 37 a 40.
+ */
+const TOTAL_CORRECTIONS = 327
 
 /** El motivo de las cincuenta filas del 21-11-2026 (bloque «las conjeturas del extractor, retiradas»). */
 const MOTIVO_CONJETURAS =
@@ -505,7 +512,7 @@ const MOTIVO_SUMARIO_CONJETURAS =
 /** El registro de una ficha sin las filas de ese lote: lo que los bloques anteriores fijaron. */
 const sinConjeturas = (cs: readonly Correction[] | undefined): Correction[] =>
   (cs ?? []).filter((c) => c.reason !== MOTIVO_CONJETURAS && c.reason !== MOTIVO_SUMARIO_CONJETURAS)
-const TOTAL_REMOVALS = 37
+const TOTAL_REMOVALS = 40
 
 /** One row of a review batch's fixture: enough to locate its own entries. */
 interface BatchCase {
@@ -742,8 +749,9 @@ describe('published pleno findings — a removal does not republish what it remo
     // Y la [2] de `5b06c8` (bloque «salvedad C+D, +8»).
     // Y tres menos, que se fueron con su ficha (bloque «250 → 231»): la cita [2] y el cotejo [0]
     // de `3fd230`, y el cotejo [1] de `543cc1`.
+    // Y tres cotejos más, los tres expedientes de `df8455` (bloque «323 → 327»).
     expect(removals.filter((c) => c.field.startsWith('quote.'))).toHaveLength(11)
-    expect(removals.filter((c) => c.field.startsWith('crossChecked.'))).toHaveLength(26)
+    expect(removals.filter((c) => c.field.startsWith('crossChecked.'))).toHaveLength(29)
   })
 
   it('records a digest and a marker, never the removed row', () => {
@@ -4427,14 +4435,12 @@ describe('published pleno findings — el reanclaje del 2026-08-10', () => {
     // Los cuatro que ya lo estaban antes de esta tanda, nominalmente, para que
     // uno nuevo no pueda esconderse dentro de un recuento.
     // `bba0e9` salió de la lista al retirarse el hallazgo entero el
-    // 2026-08-11; los otros tres siguen publicados y siguen colgando.
+    // 2026-08-11; `df8455`, al suprimirse la frase que entrecomillaba un expediente
+    // (bloque «323 → 327»). Los demás publicados siguen colgando.
     expect([...orphaned].sort()).toEqual(
-      [
-        'f-2025-10-06-acu-b00839',
-        'f-2025-10-06-acu-bba0e9',
-        'f-2026-01-19-acu-b1a13f',
-        'f-2026-07-03-cit-df8455',
-      ].filter((id) => !retractedIds.has(id)),
+      ['f-2025-10-06-acu-b00839', 'f-2025-10-06-acu-bba0e9', 'f-2026-01-19-acu-b1a13f'].filter(
+        (id) => !retractedIds.has(id),
+      ),
     )
   })
 

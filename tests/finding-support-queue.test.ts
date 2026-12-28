@@ -84,7 +84,8 @@ describe('buildSupportQueue · los extractos viajan byte a byte', () => {
       })
     }
     // La suite no puede declararse verde sin haber comparado extractos reales.
-    expect(compared).toBeGreaterThan(120)
+    // El suelo baja con las retiradas: `df8455` perdió sus tres expedientes en diciembre de 2026.
+    expect(compared).toBeGreaterThan(115)
     expect(compared).toBe(SNAPSHOT.items.reduce((n, f) => n + f.crossChecked.length, 0))
   })
 
