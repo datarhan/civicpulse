@@ -8,13 +8,14 @@ import { resolve } from 'node:path'
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 
-import { deCada100, puntos, titular } from '../../src/ciudad/ia'
+import { deCada100, puntoDePartida, puntos, titular } from '../../src/ciudad/ia'
 import Ciudad from '../../src/pages/Ciudad'
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { euros } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 import { MOTIVOS, reparosDeFrase } from '../../src/scraper/reparto-consigna'
 import { resume } from '../../src/scraper/reparto-publica'
+import { ejerciciosDe, trayectoria } from '../../src/scraper/reparto'
 import { SERVICIOS } from '../../src/scraper/servicios-municipales'
 import { extra, publicas } from '../fixtures/ciudad-ia-falsa'
 
@@ -192,6 +193,41 @@ describe('lo que se lee', () => {
       expect(fila('pruebas', id), id).not.toBeNull()
     }
     expect(document.querySelectorAll('[data-tabla="anio"] tbody tr')).toHaveLength(15)
+  })
+  it('el punto de partida es el que vio el modelo, en todos los años', () => {
+    // Lo que se ve en la página se calcula desde el fichero; el motor lo da año a año.
+    const m = c.modelos[0]
+    const vistos = {}
+    trayectoria(ejerciciosDe(JSON.parse(CUENTAS)), (t) => {
+      vistos[t.anio] = t.base
+      const { servicios } = m.ejercicios.find((e) => e.anio === t.anio)
+      return Object.fromEntries(Object.keys(t.base).map((id) => [id, servicios[id].central]))
+    })
+    expect(Object.keys(vistos)).toHaveLength(11)
+    for (const [anio, base] of Object.entries(vistos))
+      expect(puntoDePartida(c, m, Number(anio)), anio).toEqual(base)
+    expect(puntoDePartida(c, m, 2014)).toEqual({})
+    expect(puntoDePartida(c, m, 2016).transporte).toBeUndefined()
+  })
+  it.each([
+    [2015, /reparto del Ayuntamiento en 2014 al dinero de 2015/],
+    [2019, /su propio reparto de 2018 al dinero de 2019/],
+  ])('en %i el detalle enseña el punto de partida y dice qué es', async (anio, que) => {
+    pinta({ anio })
+    await seccion()
+    fireEvent.click(document.querySelector('[data-servicio="cultura"]'))
+    const d = document.querySelector('[data-detalle="cultura"]').textContent
+    expect(d).toContain(euros(puntoDePartida(c, c.modelos[0], anio).cultura / 100))
+    expect(d).toMatch(que)
+    expect(d).toMatch(/no frente al Ayuntamiento/)
+  })
+  it('quien entra ese año no tiene punto de partida', async () => {
+    pinta({ anio: 2016 })
+    await seccion()
+    fireEvent.click(document.querySelector('[data-servicio="transporte"]'))
+    expect(document.querySelector('[data-detalle="transporte"]').textContent).not.toMatch(
+      /[Pp]unto de partida/,
+    )
   })
   it('transporte no existe en 2015 y en 2016 empieza con lo del Ayuntamiento', async () => {
     pinta({ anio: 2015 })

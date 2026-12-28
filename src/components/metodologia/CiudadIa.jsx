@@ -108,9 +108,11 @@ export default function CiudadIa() {
       </p>
       <p style={P}>
         <strong>Las frases.</strong> El modelo escribe una por servicio y año. Un programa aparta
-        las que llevan cifras, años, nombres, partidos o juicios, y una persona lee las demás. Sólo
-        se publican con su firma. Son lo que escribió el modelo, no una explicación de por qué lo
-        hizo.
+        las que llevan cifras, años, nombres, partidos o palabras que juzgan, y marca las que hablan
+        de la ley o de un hecho. Una persona las lee todas y deja fuera las que no ve bien. Las
+        marcadas sólo salen si declara que las ha comprobado, y ninguna sale sin su firma. Si hablan
+        de subir, bajar o mantener, es frente al punto de partida del modelo, no frente al
+        Ayuntamiento. Son lo que escribió el modelo, no una explicación de por qué lo hizo.
       </p>
       <p style={P}>
         <strong>El periodo coincide con una misma alcaldía</strong>, que empezó el 13 de junio de

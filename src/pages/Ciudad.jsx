@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import '../ciudad/ciudad.css'
 import { tramos as tramosDe, vistaDelAnio } from '../ciudad/cuentas'
 import { DONDE } from '../ciudad/donde'
-import { decidiblesDe } from '../ciudad/ia'
+import { decidiblesDe, puntoDePartida } from '../ciudad/ia'
 import { TRAZO } from '../ciudad/iconos'
 import Escena from '../components/ciudad/Escena'
 import { Creditos, Fuentes } from '../components/ciudad/Fuentes'
@@ -240,6 +240,7 @@ function Cuentas({ cuentas, ciudad }) {
               servicios={vista.servicios}
               ejercicio={m.ejercicios.find((e) => e.anio === anio)}
               partida={anio === 2014 ? ia.partida : null}
+              partidas={puntoDePartida(ia, m, anio)}
               servicio={servicio}
               alElegir={(s) => {
                 setServicio(s)

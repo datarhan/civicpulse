@@ -33,6 +33,7 @@ export default function PanelIa({
   servicios,
   ejercicio,
   partida,
+  partidas,
   servicio,
   alElegir,
   alCerrar,
@@ -92,7 +93,7 @@ export default function PanelIa({
               </button>
               {abierto && (
                 <div id={idDetalle} data-detalle={id} className="cp-ciudad__detalle">
-                  {c && <Detalle celda={c} />}
+                  {c && <Detalle celda={c} anio={anio} partida={partidas?.[id]} />}
                   {nota}
                 </div>
               )}
@@ -104,11 +105,12 @@ export default function PanelIa({
   )
 }
 
-function Detalle({ celda: c }) {
+function Detalle({ celda: c, anio, partida }) {
   const t = useT()
   const filas = [
     ['ayuntamiento', c.real],
     ['modelo', c.central],
+    ...(partida === undefined ? [] : [['partida', partida]]),
     ['bajo', c.bajo],
     ['alto', c.alto],
     ['inercia', c.inercia],
@@ -123,6 +125,14 @@ function Detalle({ celda: c }) {
           </div>
         ))}
       </dl>
+      {partida !== undefined && (
+        <p>
+          {rellena(t(anio === 2015 ? 'ciudad.ia.partida2015' : 'ciudad.ia.partida'), {
+            anio,
+            antes: anio - 1,
+          })}
+        </p>
+      )}
       {c.motivo && (
         <p>{rellena(t('ciudad.ia.motivo'), { motivo: t(`ciudad.ia.motivo.${c.motivo}`) })}</p>
       )}
