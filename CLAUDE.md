@@ -374,6 +374,10 @@ relations predate it and do not call it to publish yet (`docs/REVIEW_2026-09.md`
 finding curator do ask `cargos-nombrados.ts`, row by row, whether a draft names
 a cargo; it knows cargos, not people, so public copy must say «cargo».
 
+**Never run a signing command or approve a reply without the user's yes for that
+item.** The list is `FIRMAN` in `.claude/hooks/firma-humana.mjs`: the CLIs check
+that a name was given, not that its owner saw the text.
+
 **A suggestion never substitutes for a published status.** Machine rows awaiting
 a human carry `requiresHumanApproval: true`, and the curated schemas reject that
 field or drop it on re-validation. It is not a publication marker by itself: the
@@ -530,8 +534,9 @@ CLI that owns it; asks before a draft-shaped file appears under `public/`),
 `irreplaceable-paths.mjs` (asks before deleting gitignored state that has no
 other copy — voiceprints, run manifests, `editorial/`, the LLM and embedding
 caches, the BORME sweep), `live-tree-paths.mjs` (below), `measure-media.mjs`
-(asks before a voice enrollment, showing the audio's measured duration) and
-`curl-hosts.mjs` (never asks; **denies** a `curl` that could exfiltrate or hide
+(asks before a voice enrollment, showing the audio's measured duration),
+`firma-humana.mjs` (asks before a command that signs for a person or approves a
+reply; its header lists what it cannot see) and `curl-hosts.mjs` (never asks; **denies** a `curl` that could exfiltrate or hide
 its destination, and logs reads from unknown hosts). Do not work around a deny.
 They share one shell tokenizer, `shell-tokens.mjs`, so they judge what a command
 runs and writes — not text it merely contains, like a heredoc or a commit
