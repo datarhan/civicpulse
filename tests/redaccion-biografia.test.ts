@@ -154,9 +154,17 @@ describe('--redact', () => {
       ['DNI 12.345.678-Z', '12345678Z'],
       ['***1234**', 'acabado en ***1234**'],
       ['nació el 29-08-1950', '29/08/1950'],
-      ['Escriba a a.f@ejemplo.test.', 'a.f@ejemplo.test'],
+      ['Escriba a a.f@ejemplo.test.', 'su correo («a.f@ejemplo.test»)'],
+      ['+34 612 345 678', '612 345 678'],
+      ['612 345 678', '612\u00a0345\u00a0678'],
+      ['961234567', '(96) 123 45 67'],
+      ['Aurelia Ficticia', 'FICTICIA INVENTADA, Aurelia'],
+      ['nació el 29/8/1950', '29/08/1950'],
     ])
       expect(reproduce(otro, quita(antes)), otro).toBe(true)
+    // Lo que no es de nadie no se señala.
+    for (const x of ['2013-2017', '**2013**', '15-09-2023', '11.250 €', 'Partido Popular'])
+      expect(reproduce(x, quita(`${x}, según consta`)), x).toBe(false)
     // Un familiar con los apellidos de la persona del informe.
     const hermana = quita('Aurelia Pozuelo Martín', ['teresa', 'pozuelo', 'martin'])
     expect(reproduce('POZUELO MARTÍN, Aurelia', hermana)).toBe(true)
@@ -190,6 +198,53 @@ describe('--redact', () => {
     expect(barridas).toBe(1)
     expect(JSON.stringify(report.corrections)).not.toMatch(/Aurelia/)
     expect(() => aplicarRedaccion(report, campo, LIMPIO, firma)).toThrow(/already/)
+  })
+
+  it('barre también donde una corrección que no cambia nada se rechaza', () => {
+    const { r, fuente } = conDato()
+    r.curatorNotes = LIMPIO
+    r.sources = r.sources.map((s) =>
+      fuente.includes(`.${s.id}.`) ? { ...s, excerpt: RECORTADO } : s,
+    )
+    const role = r.sections.find((s) => s.kind === 'career-political')!
+    if (role.kind !== 'career-political') throw new Error('sin carrera')
+    const campos: [string, string][] = [
+      ['curatorNotes', LIMPIO],
+      [fuente, RECORTADO],
+      ['career-political[0].role', role.payload.items[0].role],
+    ]
+    for (const [field, limpio] of campos) {
+      r.corrections = [{ ...firma, field, original: CUERPO, corrected: limpio }]
+      const { report, barridas } = aplicarRedaccion(r, field, limpio, firma)
+      expect(barridas, field).toBe(1)
+      expect(JSON.stringify(report.corrections), field).not.toMatch(/Aurelia/)
+    }
+  })
+
+  it('un encabezado que llevaba el nombre también sale de la bitácora', () => {
+    const { r, campo } = conDato()
+    const h = campo.slice('narrative.'.length, -'.bodyMarkdown'.length)
+    r.corrections = [
+      { ...firma, field: 'narrative.Aurelia Ficticia.bodyMarkdown', original: 'a', corrected: 'b' },
+      {
+        ...firma,
+        field: 'narrative.Aurelia Ficticia.heading',
+        original: 'Aurelia Ficticia',
+        corrected: h,
+      },
+    ]
+    const { report } = aplicarRedaccion(r, campo, LIMPIO, firma)
+    expect(JSON.stringify(report.corrections)).not.toMatch(/Aurelia/)
+    expect(report.corrections.map((c) => c.field)).toEqual([campo, `narrative.${h}.heading`, campo])
+  })
+
+  it('un motivo corriente no se rechaza por sus palabras comunes', () => {
+    const { r, campo } = conDato()
+    const nar = r.sections.find((s) => s.kind === 'narrative')!
+    if (nar.kind !== 'narrative') throw new Error('sin narrativa')
+    nar.payload.bodyMarkdown = 'Para ello, Aurelia Ficticia firmó. Según consta, una vez.'
+    const reason = 'Según el criterio de la casa, se quita para proteger a una persona ajena.'
+    expect(() => aplicarRedaccion(r, campo, LIMPIO, { ...firma, reason })).not.toThrow()
   })
 
   it('no imprime el dato en la dirección del campo', () => {

@@ -606,11 +606,22 @@ export function aplicarRedaccion(
   const externa = report.sources.find(
     (s) => s.kind !== 'local-snapshot' && fieldPath === `sources.${s.id}.excerpt`,
   )
+  // El campo puede estar ya limpio, por un --field anterior, y la bitácora no. Las
+  // correcciones rechazan un cambio que no cambia nada, así que se lee aparte.
+  const actual = externa
+    ? (externa.excerpt ?? '')
+    : applyCorrection(report, fieldPath, `${newValue.trim()} ·`).original
+  const igual = actual.trim() === newValue.trim()
   let cambio: ReturnType<typeof applyCorrection>
-  if (externa) {
-    const original = externa.excerpt ?? ''
+  if (igual)
+    cambio = {
+      sections: JSON.parse(JSON.stringify(report.sections)) as ReportSection[],
+      original: actual,
+    }
+  else if (externa) {
+    const original = actual
     const nuevo = textoNuevo(fieldPath, original, newValue)
-    const malo = original.trim() === nuevo.trim() ? null : rechazoDeRecorte(original, nuevo)
+    const malo = rechazoDeRecorte(original, nuevo)
     if (malo) throw new Error(`${fieldPath}: ${malo}`)
     cambio = {
       sections: JSON.parse(JSON.stringify(report.sections)) as ReportSection[],
@@ -633,8 +644,7 @@ export function aplicarRedaccion(
     .filter((c) => suyos.has(c.field))
     .flatMap((c) => [c.original, c.corrected])
     .filter((v) => v && !esTextoRetirado(v) && v.trim() !== newValue.trim())
-  // El campo puede estar ya limpio, por un --field anterior, y la bitácora no.
-  if (original.trim() === newValue.trim() && versiones.length === 0)
+  if (igual && versiones.length === 0)
     throw new Error(`${fieldPath} already reads that — nothing would be redacted`)
 
   const retrato = report.sections.find((s) => s.kind === 'portrait')
@@ -655,9 +665,16 @@ export function aplicarRedaccion(
 
   let barridas = 0
   const previas = report.corrections.map((c) => {
-    if (!suyos.has(c.field)) return c
+    // Un encabezado que llevaba el dato sigue en su propia fila y en la dirección
+    // de las que se escribieron con él.
+    const rotulo = !!seccion && /^narrative\..+\.heading$/.test(c.field)
+    const lleva = [c.field, c.original, c.corrected].some((x) => reproduce(x, quitado))
+    if (!suyos.has(c.field) && !(rotulo && lleva)) return c
     const barrida = {
       ...c,
+      ...(seccion && reproduce(c.field, quitado)
+        ? { field: `narrative.${seccion[1]}.${rotulo ? 'heading' : 'bodyMarkdown'}` }
+        : {}),
       original: c.original && TEXTO_RETIRADO,
       corrected: TEXTO_RETIRADO,
     }

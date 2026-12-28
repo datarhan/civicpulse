@@ -82,22 +82,55 @@ const parejasDe = (w: string[], alcance: number): string[][] =>
   w.flatMap((p, i) => w.slice(i + 1, i + 1 + alcance).map((q) => [p, q]))
 
 const correos = (s: string): string[] =>
-  (s.match(/[^\s<>()«»,;:]+@[^\s<>()«»,;:]+/gu) ?? []).map((c) => plegar(c.replace(/\.+$/, '')))
-/** Los números sin sus separadores: «612 345 678», «12.345.678-Z» y «***1234**» → sus cifras. */
-const numeros = (s: string): string[] =>
-  (s.match(/[\d*]+(?:[ .\-/][\d*]+)*/g) ?? [])
-    .flatMap((n) => {
-      const partes = n.split(/[ .\-/]/).filter((p) => !(/^(?:19|20)\d\d$/.test(p) && n === p))
-      return partes.length > 1 ? [n, ...partes.filter((p) => !/^(?:19|20)\d\d$/.test(p))] : partes
-    })
-    .map((n) => n.replace(/\D/g, ''))
-    .filter((n) => n.length >= 4)
-const soloCifras = (s: string): string => s.replace(/(\d)[ .\-/](?=\d)/g, '$1')
+  (s.match(/[\p{L}\p{N}._%+-]+@[\p{L}\p{N}-]+(?:\.[\p{L}\p{N}-]+)+/gu) ?? []).map(plegar)
+
+const SEP = '[ \\u00a0\\u202f.\\-/]'
+const ANYO = /^(?:19|20)\d\d$/
+/** Un año, un periodo, un importe o la fecha de un acto: no son de nadie. */
+const esDeNadie = (n: string, detras: string): boolean => {
+  const limpio = n.replace(/\*\*/g, '')
+  if (/^(?:19|20)\d\d(?:[-/](?:19|20)?\d\d)?$/.test(limpio)) return true
+  const fecha = /^\d{1,2}[-/.]\d{1,2}[-/.](\d{4})$/.exec(limpio)
+  return (fecha !== null && Number(fecha[1]) >= 2010) || /^(?:,\d+)?\s*(?:€|euros)/i.test(detras)
+}
+/** Los números sin sus separadores: «(96) 123 45 67», «12.345.678-Z» y «***1234**» → sus cifras. */
+function numeros(texto: string): string[] {
+  const s = texto.replace(/[()]/g, '')
+  const out: string[] = []
+  for (const m of s.matchAll(new RegExp(`[\\d*]+(?:${SEP}[\\d*]+)*`, 'g'))) {
+    if (esDeNadie(m[0], s.slice(m.index + m[0].length))) continue
+    const partes = m[0].split(new RegExp(SEP))
+    // «29/8/1950» y «29/08/1950» son la misma fecha.
+    const junto = (partes.length === 3 ? partes.map((p) => p.padStart(2, '0')) : partes)
+      .join('')
+      .replace(/\D/g, '')
+    out.push(junto)
+    if (partes.length > 1)
+      out.push(...partes.filter((p) => !ANYO.test(p)).map((p) => p.replace(/\D/g, '')))
+    // Un teléfono, con el prefijo de España o sin él.
+    if (/^34\d{9}$/.test(junto)) out.push(junto.slice(2))
+  }
+  return out.filter((n) => n.length >= 4)
+}
+const soloCifras = (s: string): string =>
+  s.replace(/[()]/g, '').replace(new RegExp(`(\\d)${SEP}(?=\\d)`, 'g'), '$1')
+
+/** Palabras que llevan mayúscula sin ser el nombre de nadie. */
+const COMUNES = new Set(
+  (
+    'para por con sin sobre segun tras desde hasta entre una uno unos unas este esta estos estas esa ese ' +
+    'como cuando donde aunque pero tambien aparece figura consta partido grupo popular socialista ' +
+    'ministerio universidad ayuntamiento diputacion boletin oficial comision pleno junta gobierno ' +
+    'concejal concejala alcalde alcaldesa concejalia resolucion convocatoria lista generalitat'
+  ).split(' '),
+)
+const esNombre = (p: string): boolean =>
+  /^\p{Lu}/u.test(p) && p.length >= 3 && !COMUNES.has(plegar(p))
 
 export interface Retirado {
   /** Correos enteros. */
   correos: Set<string>
-  /** Números de cuatro cifras o más, sin separadores; un año suelto no cuenta. */
+  /** Números de cuatro cifras o más, sin separadores, que podrían ser de alguien. */
   numeros: Set<string>
   /** Palabras con mayúscula inicial, de tres letras o más. */
   nombres: Set<string>
@@ -125,12 +158,12 @@ export function loRetirado(antes: string, despues: string, propio: string[] = []
   const suyo = new Set(propio.map(plegar))
   const nombresDe = (s: string) =>
     palabras(s)
-      .filter((p) => /^\p{Lu}/u.test(p) && p.length >= 3)
+      .filter(esNombre)
       .map(plegar)
       .filter((p) => !suyo.has(p))
   const parejas = (s: string) =>
     parejasDe(palabras(s), 2)
-      .filter((ab) => ab.every((p) => /^\p{Lu}/u.test(p)) && !ab.every((p) => suyo.has(plegar(p))))
+      .filter((ab) => ab.every(esNombre) && !ab.every((p) => suyo.has(plegar(p))))
       .map(([a, b]) => clave(a, b))
   return {
     correos: menos(correos(antes), correos(despues)),
@@ -147,13 +180,13 @@ export function reproduce(texto: string, r: Retirado): boolean {
   return (
     correos(texto).some((c) => r.correos.has(c)) ||
     [...r.numeros].some((n) => suyos.has(n) || (n.length >= 7 && cifras.includes(n))) ||
-    parejasDe(palabras(texto), 1).some(([a, b]) => r.parejas.has(clave(a, b)))
+    parejasDe(palabras(texto), 2).some(([a, b]) => r.parejas.has(clave(a, b)))
   )
 }
 
 /** En el motivo basta una palabra: lo escribe quien redacta, y se imprime al lado. */
 export const motivoReproduce = (motivo: string, r: Retirado): boolean =>
-  reproduce(motivo, r) || palabras(motivo).some((p) => r.nombres.has(plegar(p)))
+  reproduce(motivo, r) || palabras(motivo).some((p) => esNombre(p) && r.nombres.has(plegar(p)))
 
 /** Los campos del informe donde sigue lo retirado, por su dirección; nunca el texto. */
 export function dondeSigue(report: JournalistReport, r: Retirado): string[] {
