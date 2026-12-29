@@ -343,8 +343,9 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
   saying so — «(Valencia, 11 de julio de 1951)», or a bare day in a CV excerpt:
   any day from 1930 to 2009 when the card has no date, only that year's when it
   has one. A person looks at the fields it names: if it is the birth, put it in
-  `identity.dateOfBirth`; if none is, `--ack-not-birth-date`. A spelling the rule does not know stops it: it never says
-  it removed what is still there. No age is shown: a year does not give one.
+  `identity.dateOfBirth`; if none is, `--ack-not-birth-date`. The rule checks its own result and stops if it still
+  recognises the date in another spelling; one it cannot recognise at all gets
+  past it, so read the excerpts. No age is shown: a year does not give one.
 - **…and a seventh, `timeline[<index>].label`** (2026-10-18), to reword one
   dated event — a 2023 row still said a councillor «percibe» a salary the
   pleno had since raised. The wording only: the date and the sources are what

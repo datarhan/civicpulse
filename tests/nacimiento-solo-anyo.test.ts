@@ -176,13 +176,13 @@ describe('sólo el año de nacimiento', () => {
     expect(posiblesNacimientos(r)).toEqual(['sources.0.excerpt'])
   })
 
-  it('con el año en la tarjeta, sólo duda de las fechas de ese año y del paréntesis de lugar', () => {
+  it('con el año en la tarjeta, sólo duda de las fechas de ese año', () => {
     const acto = 'Gerente desde el 1 de marzo de 1986; BOP de 01-05-2007.'
     expect(posiblesNacimientos(conTarjeta('1951', acto))).toEqual([])
     expect(posiblesNacimientos(conTarjeta(null, acto))).toEqual(['sources.0.excerpt'])
     expect(posiblesNacimientos(conTarjeta('1951', `${acto} 15 ENERO 1951`))).toHaveLength(1)
-    const otro = 'Alguien (Valencia, 11 de julio de 1985) es concejal.'
-    expect(posiblesNacimientos(conTarjeta('1951', otro))).toHaveLength(1)
+    const prensa = 'Lo contó un diario (Las Provincias, 3 de mayo de 2007).'
+    expect(posiblesNacimientos(conTarjeta('1951', prensa))).toEqual([])
   })
 
   it('no duda de una fecha de este mandato, de un año suelto ni de las fechas de las fuentes', () => {
@@ -192,16 +192,83 @@ describe('sólo el año de nacimiento', () => {
     expect(posiblesNacimientos(r)).toEqual([])
   })
 
-  it.each(['Nacida en Madrid', 'Nace', 'Nacimiento', 'Naix a València', 'Nació en Madrid'])(
-    'en la cronología, «%s» con día es un nacimiento entero',
-    (label) => {
-      const r = conTarjeta(null, 'x')
-      const cron = r.sections.find((s) => s.kind === 'timeline')!
-      if (cron.kind === 'timeline')
-        cron.payload.events[0] = { ...cron.payload.events[0], date: '1951-07-11', label }
-      expect(nacimientosEnteros(r)).toHaveLength(1)
+  const ESCRITA = [
+    ...['/', '-', '.', ' de '].flatMap((a) =>
+      ['/', '-', '.', ' de ', ' del ', ', '].map((b) => `11${a}07${b}1951`),
+    ),
+    '11 de juliol de l’any 1951',
+    'onze de juliol de 1951',
+    '11–07–1951',
+    '1951/7/11',
+    '11-VII-1951',
+    '11 July 1951',
+    '11 de julio (1951)',
+    '11 de julio de 1.951',
+    '11 dejulio de1951',
+    'veintidos de julio de 1951',
+    'uno de març de 1951'.normalize('NFD'),
+  ]
+
+  it.each(ESCRITA)('tras «nació» o suelta, ve «%s»', (d) => {
+    expect(nacimientosEnteros(conTarjeta(null, `Nació en Valencia el ${d}, y es taller.`))).toEqual(
+      ['sources.0.excerpt'],
+    )
+    expect(posiblesNacimientos(conTarjeta(null, `València ${d} taller`))).toHaveLength(1)
+    expect(posiblesNacimientos(conTarjeta('1951', `València ${d} taller`))).toHaveLength(1)
+  })
+
+  it.each(['11/07/51', '11-jul-51', '11 de julio del 51', '19510711'])(
+    'tras «nacida», ve «%s»; suelta no es una fecha segura',
+    (d) => {
+      expect(nacimientosEnteros(conTarjeta(null, `Nacida ${d}, taller.`))).toHaveLength(1)
+      expect(posiblesNacimientos(conTarjeta(null, `Expediente ${d}, taller.`))).toEqual([])
     },
   )
+
+  it('ve el día aparte del año, y no lo confunde con la toma de posesión', () => {
+    const con = (t: string) => nacimientosEnteros(conTarjeta(null, t))
+    expect(con('Nació en 1951, el 11 de julio.')).toHaveLength(1)
+    expect(con('Nació en 1951, el 17 de junio de 2023 tomó posesión.')).toEqual([])
+    expect(con('Nació en 1951 y es concejal desde el 17/06/23.')).toEqual([])
+  })
+
+  it('lo que nace es una plataforma: duda, y no se niega sin salida', () => {
+    const r = conTarjeta(null, 'Nace la plataforma vecinal el 3 de mayo de 2007.')
+    expect(nacimientosEnteros(r)).toEqual([])
+    expect(posiblesNacimientos(r)).toHaveLength(1)
+  })
+
+  it.each(['11–07–1951', '11-VII-1951', 'onze de juliol de 1951', '11 July 1951', '1951/7/11'])(
+    'con la fecha en la tarjeta, «%s» se quita o para, nunca se queda',
+    (d) => {
+      const r = conTarjeta('1951-07-11', `València ${d} taller`)
+      let queda = ''
+      try {
+        queda = dejarSoloAnyo(r)!.report.sources[0].excerpt!
+      } catch (e) {
+        expect(String(e)).toMatch(/still in: sources\.0\.excerpt/)
+      }
+      expect(queda).not.toContain(d)
+    },
+  )
+
+  it.each([
+    'Nacida en Madrid',
+    'Nace',
+    'Nacimiento',
+    'Naix a València',
+    'Nació en Madrid',
+    'Fecha de nacimiento',
+    'Neix a València',
+    'Va néixer a València',
+    'Viene al mundo en Madrid',
+  ])('en la cronología, «%s» con día es un nacimiento entero', (label) => {
+    const r = conTarjeta(null, 'x')
+    const cron = r.sections.find((s) => s.kind === 'timeline')!
+    if (cron.kind === 'timeline')
+      cron.payload.events[0] = { ...cron.payload.events[0], date: '1951-07-11', label }
+    expect(nacimientosEnteros(r)).toHaveLength(1)
+  })
 
   it('ningún informe publicado da un nacimiento con día y mes', () => {
     const items = JSON.parse(SNAP).items as JournalistReport[]

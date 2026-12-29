@@ -13,29 +13,62 @@
  */
 import type { JournalistReport } from './types'
 
-/** Nombre entero o abreviado, en castellano y en valenciano. */
+/** Nombre entero o abreviado, en castellano, en valenciano y en inglés. */
 const MESES = [
-  'ene(?:ro)?|gen(?:er)?',
-  'feb(?:rero|rer)?',
-  'mar(?:zo|ç)?',
-  'abr(?:il)?',
+  'ene(?:ro)?|gen(?:er)?|jan(?:uary)?',
+  'feb(?:rero|rer|ruary)?',
+  'mar(?:zo|ç|ch)?',
+  'abr(?:il)?|apr(?:il)?',
   'mayo?|maig',
-  'juni?o?|juny',
-  'juli?o?l?',
-  'ago(?:sto|st)?|ag',
-  'sept?(?:iembre)?|setiembre|set(?:embre)?',
-  'oct(?:ubre)?',
-  'nov(?:iembre|embre)?',
-  'dic(?:iembre)?|des(?:embre)?',
+  'juni?o?|juny|june',
+  'juli?o?l?|july',
+  'ago(?:sto|st)?|ag|aug(?:ust)?',
+  'sept?(?:iembre|ember)?|setiembre|set(?:embre)?',
+  'oct(?:ubre|ober)?',
+  'nov(?:iembre|embre|ember)?',
+  'dic(?:iembre)?|des(?:embre)?|dec(?:ember)?',
 ]
-const DIAS = (
-  'primero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|' +
-  'dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintidós|veintitrés|veinticuatro|' +
-  'veinticinco|veintiséis|veintisiete|veintiocho|veintinueve|treinta|treinta y uno'
-).split('|')
+const ROMANOS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII']
+/** El día en letra, en castellano y en valenciano. */
+const DIAS = [
+  'primero|primer|uno|un|u',
+  'dos',
+  'tres',
+  'cuatro|quatre',
+  'cinco|cinc',
+  'seis|sis',
+  'siete|set',
+  'ocho|huit|vuit',
+  'nueve|nou',
+  'diez|deu',
+  'once|onze',
+  'doce|dotze',
+  'trece|tretze',
+  'catorce|catorze',
+  'quince|quinze',
+  'diecis[eé]is|setze',
+  'diecisiete|d[ei]sset|dèsset',
+  'dieciocho|d[ií]huit|divuit',
+  'diecinueve|d[eèi]nou',
+  'veinte|vint',
+  'veintiuno?|vint-i-une?',
+  'veintid[oó]s|vint-i-dos',
+  'veintitr[eé]s|vint-i-tres',
+  'veinticuatro|vint-i-quatre',
+  'veinticinco|vint-i-cinc',
+  'veintis[eé]is|vint-i-sis',
+  'veintisiete|vint-i-set',
+  'veintiocho|vint-i-(?:h|v)uit',
+  'veintinueve|vint-i-nou',
+  'treinta|trenta',
+  'treinta y uno?|trenta-un?',
+]
+
+/** Un PDF trae tildes sueltas y guiones largos: se comparan como los demás. */
+const llana = (t: string) => t.normalize('NFC').replace(/[\u2010-\u2015\u2212]/g, '-')
 
 const COMPLETA = /^(\d{4})-(\d{2})-(\d{2})/
-const S = '\\s*[-/.\\s]\\s*'
+const S = '\\s*[-\u2010-\u2015\u2212/.\\s]\\s*'
 
 interface Formas {
   anyo: string
@@ -49,14 +82,14 @@ function formasDe(iso: string): Formas | null {
   if (!m) return null
   const [, a, mes, dia] = m
   const d = `0?${Number(dia)}`
-  const n = `0?${Number(mes)}`
+  const n = `(?:0?${Number(mes)}|${ROMANOS[Number(mes) - 1]})`
   const nombre = `(?:${MESES[Number(mes) - 1]})(?!\\p{L})\\.?`
-  const diaEnPalabras = `(?:${d}(?:\\.?[ºª]|er)?|(?<!\\p{L})${DIAS[Number(dia) - 1]})`
-  const conNombre = `${diaEnPalabras}[-/.\\s]*(?:de\\s+|d[’']\\s*)?${nombre}`
+  const diaEnPalabras = `(?:${d}(?:\\.?[ºª]|er)?|(?<!\\p{L})(?:${DIAS[Number(dia) - 1]}))`
+  const conNombre = `${diaEnPalabras}[-/.\\s]*(?:de\\s*|d[’']\\s*)?${nombre}`
   return {
     anyo: a,
     fecha:
-      `(?<!\\d)(?:${a}${S}${mes}${S}${dia}(?:T[\\d:.]+Z?)?|${a}${mes}${dia}|` +
+      `(?<!\\d)(?:${a}${S}${n}${S}${d}(?:T[\\d:.]+Z?)?|${a}${mes}${dia}|` +
       `${d}${S}${n}${S}(?:${a}|${a.slice(2)})|` +
       `${conNombre}(?:[-/.,\\s]*(?:del?\\s+)?(?:año\\s+|any\\s+)?)${a})(?!\\d)`,
     resto: new RegExp(
@@ -154,7 +187,10 @@ export function dejarSoloAnyo(report: JournalistReport): SoloAnyo | null {
   }
   // Lo que quede —una grafía que `fecha` no conoce, una dirección, la réplica, que
   // son palabras de otra persona— para esto en vez de decir que se quitó.
-  const quedan = camposCon(next, (t) => new RegExp(fecha, 'iu').test(t) || resto.test(t))
+  const quedan = camposCon(
+    next,
+    (t) => new RegExp(fecha, 'iu').test(llana(t)) || resto.test(llana(t)),
+  )
   if (quedan.length)
     throw new Error(`the day and month of birth are still in: ${quedan.join(' · ')}`)
   return { report: next, anyo, campos }
@@ -172,36 +208,45 @@ function camposCon(report: JournalistReport, tiene: (t: string) => boolean): str
   return en
 }
 
-const ANYO_VIEJO = '(?:19[3-9]\\d|200\\d)'
+const ANYO_VIEJO = '(?:1\\.?9[3-9]\\d|2\\.?00\\d)'
 const UN_MES = `(?:${MESES.join('|')})(?!\\p{L})\\.?`
 const UN_DIA = `(?:\\d{1,2}(?:\\.?[ºª]|er)?|(?<!\\p{L})(?:${DIAS.join('|')})(?!\\p{L}))`
-const DEL_ANYO = '[-/.,\\s]*(?:del?\\s+)?(?:año\\s+|any\\s+)?'
+const DIA_Y_MES = `${UN_DIA}[-/.\\s]*(?:de\\s*|d[’']\\s*)?${UN_MES}`
+const DEL_ANYO = "[-/.,\\s(]*(?:de\\s*(?:l\\s*|l[’']\\s*)?)?(?:año\\s*|any\\s*)?"
+const EN_CIFRA =
+  `\\d{1,2}(?:\\s*[-/.]\\s*|\\s*(?:de\\s+|d[’']\\s*)|\\s+)` +
+  `(?:\\d{1,2}(?=[-/.,\\s(]|${ANYO_VIEJO})|(?:${ROMANOS.join('|')})(?!\\p{L}))${DEL_ANYO}`
 /** Un día entero de un año en que pudo nacer un cargo: 1930–2009. */
 const ALGUN_DIA =
-  `(?:${UN_DIA}[-/.\\s]*(?:de\\s+|d[’']\\s*)?${UN_MES}${DEL_ANYO}${ANYO_VIEJO}|` +
-  `${UN_MES}\\s*\\d{1,2}(?:\\s*,\\s*|\\s+)(?:de\\s+)?${ANYO_VIEJO}|` +
-  `\\d{1,2}(?:\\s*[-/.]\\s*|\\s+)\\d{1,2}(?:\\s*[-/.]\\s*|\\s+)${ANYO_VIEJO}|` +
-  `${ANYO_VIEJO}\\s*[-/.]\\s*\\d{2}\\s*[-/.]\\s*\\d{2})(?!\\d)`
-const NACER = '(?:nacid[oa]|nació|nace|nacimiento|naixement|naix|nascut|nascuda|va nàixer)'
+  `(?:(?:${DIA_Y_MES}${DEL_ANYO}|${EN_CIFRA}|${UN_MES}\\s*\\d{1,2}(?:\\s*,\\s*|\\s+)(?:de\\s+)?)${ANYO_VIEJO}|` +
+  `${ANYO_VIEJO}\\s*[-/.]\\s*\\d{1,2}\\s*[-/.]\\s*\\d{1,2})(?!\\d)`
+/** Lo que sólo es un nacimiento si el texto lo dice: año en dos cifras, todo junto o aparte. */
+const TRAS_NACER =
+  `(?:(?:${DIA_Y_MES}${DEL_ANYO}|${EN_CIFRA})[’']?(?:[3-9]\\d|0\\d)|` +
+  `(?:19[3-9]\\d|200\\d)(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01]))(?!\\d)`
+const APARTE = `${ANYO_VIEJO}\\s*,?\\s*\\(?(?:el\\s+|un\\s+)(?:día\\s+)?${DIA_Y_MES}(?!${DEL_ANYO}(?:19|20)\\d\\d)`
+/** «Nace la plataforma…» no es una persona: esa fecha pasa por la duda, no por aquí. */
+const NACER =
+  '(?:nacid[oa]|naci[oó]|nace|nacimiento|naixement|naix|neix|nascut|nascuda|nasqué|n[aà]ixer|n[eé]ixer|(?:viene|vino) al mundo)' +
+  '(?!\\p{L})(?!\\s+(?:la|las|los|una|unos|unas)\\s+\\p{L})'
 const SIN_FICHA = new RegExp(
-  `(?<!\\p{L})${NACER}(?!\\p{L})[^.;\\d]{0,60}(?<!\\d)${ALGUN_DIA}|PRESENTACIÓN\\s+${ALGUN_DIA}`,
+  `(?<!\\p{L})${NACER}[^.;\\d]{0,60}(?<!\\d)(?:${ALGUN_DIA}|${TRAS_NACER}|${APARTE})|PRESENTACIÓN\\s+${ALGUN_DIA}`,
   'iu',
 )
-
-const NACE_AL_EMPEZAR = new RegExp(`^${NACER}(?!\\p{L})`, 'iu')
+const DICE_NACER = new RegExp(`(?<!\\p{L})${NACER}`, 'iu')
 
 /**
  * Campos que dan un nacimiento con día y mes, esté o no en la tarjeta de identidad:
  * `dejarSoloAnyo` busca UNA fecha, la de la tarjeta, y sin ella no tiene qué buscar.
  */
 export function nacimientosEnteros(report: JournalistReport): string[] {
-  const en = camposCon(report, (t) => SIN_FICHA.test(t))
+  const en = camposCon(report, (t) => SIN_FICHA.test(llana(t)))
   report.sections.forEach((s, i) => {
     if (s.kind === 'identity' && COMPLETA.test(s.payload.dateOfBirth ?? ''))
       en.push(`sections.${i}.payload.dateOfBirth`)
     if (s.kind === 'timeline')
       s.payload.events.forEach((e, k) => {
-        if (NACE_AL_EMPEZAR.test(e.label) && COMPLETA.test(e.date))
+        if (DICE_NACER.test(llana(e.label)) && COMPLETA.test(e.date))
           en.push(`sections.${i}.payload.events.${k}.date`)
       })
   })
@@ -209,8 +254,6 @@ export function nacimientosEnteros(report: JournalistReport): string[] {
 }
 
 const CUALQUIERA = new RegExp(`(?<!\\d)${ALGUN_DIA}`, 'giu')
-/** «(Valencia, 11 de julio de 1985)»: lugar y día entre paréntesis, tras un nombre. */
-const TRAS_LUGAR = new RegExp(`\\(\\p{Lu}[^()\\d]{1,60},\\s*(?:el\\s+)?${ALGUN_DIA}`, 'iu')
 /** Direcciones y campos de fecha: lo que dicen es cuándo se publicó o se leyó algo. */
 const SIN_PROSA = new Set([
   ...INTOCABLES,
@@ -235,8 +278,9 @@ export function posiblesNacimientos(report: JournalistReport): string[] {
   const suyo = (identidad?.kind === 'identity' && identidad.payload.dateOfBirth) || null
   const anyo = suyo?.slice(0, 4)
   const seguros = new Set(nacimientosEnteros(report))
-  return camposCon(report, (t) => {
-    if (TRAS_LUGAR.test(t)) return true
-    return [...t.matchAll(CUALQUIERA)].some(([d]) => !anyo || d.includes(anyo))
-  }).filter((c) => !seguros.has(c) && !SIN_PROSA.has(c.split('.').at(-1)!))
+  return camposCon(report, (t) =>
+    [...llana(t).matchAll(CUALQUIERA)].some(
+      ([d]) => !anyo || d.replace(/(?<=^|\D)([12])\.(?=\d{3}$)/, '$1').includes(anyo),
+    ),
+  ).filter((c) => !seguros.has(c) && !SIN_PROSA.has(c.split('.').at(-1)!))
 }
