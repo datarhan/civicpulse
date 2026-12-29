@@ -250,6 +250,7 @@ describe('la ficha', () => {
     expect(ficha().dataset.detalle).toBe('gobierno')
     expect(ficha().querySelector('h2').textContent).toMatch(/2019/)
     expect(ficha().textContent).toContain(ES['ciudad.ia.dif.porque'])
+    expect(document.activeElement).toBe(ficha().querySelector('h2'))
   })
 })
 

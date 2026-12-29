@@ -29,6 +29,12 @@ export default function FichaPar({
   const t = useT()
   const titulo = useRef(null)
   useEffect(() => titulo.current?.focus({ preventScroll: true }), [p.id])
+  // El botón de un año desaparece al pulsarlo: el foco pasa al título, y sólo entonces.
+  const alTitulo = useRef(false)
+  useEffect(() => {
+    if (alTitulo.current) titulo.current?.focus({ preventScroll: true })
+    alTitulo.current = false
+  }, [todos])
   const c = todos ? null : m.ejercicios.find((e) => e.anio === anio).servicios[p.id]
   // El año en que un servicio entra, el modelo no decide: copia el importe del Ayuntamiento.
   const decide = todos || p.partida !== null
@@ -81,9 +87,16 @@ export default function FichaPar({
             <p>{t('ciudad.ia.dif.motivos')}</p>
             <div className="cp-ciudad__periodo" role="group" aria-label={t('ciudad.anio')}>
               {m.ejercicios
-                .filter((e) => e.servicios[p.id])
+                .filter((e) => e.servicios[p.id] && !e.servicios[p.id].entra)
                 .map((e) => (
-                  <button key={e.anio} type="button" onClick={() => alElegirAnio(e.anio)}>
+                  <button
+                    key={e.anio}
+                    type="button"
+                    onClick={() => {
+                      alTitulo.current = true
+                      alElegirAnio(e.anio)
+                    }}
+                  >
                     {e.anio}
                   </button>
                 ))}

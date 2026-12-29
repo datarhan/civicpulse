@@ -494,19 +494,28 @@ test.describe('la ciudad con IA', () => {
         await relieve()
         const mia = await vista()
         await page.getByRole('button', { name: 'Ciudad con IA' }).click()
-        await expect(e).toHaveAttribute('data-torres')
+        await expect(e).toHaveAttribute('data-torres', /./, lento)
         await expect.poll(() => aparta(mia), lento).toBeGreaterThan(500)
-        const lejos = await vista()
+        let lejos = await vista()
         // …ni pasar por 2014, que no tiene torres…
         for (const anio of ['2014', '2015']) {
           await page.getByRole('slider').fill(anio)
-          if (anio === '2014') await expect(e).not.toHaveAttribute('data-torres')
-          else await expect(e).toHaveAttribute('data-torres')
+          if (anio === '2014') await expect(e).not.toHaveAttribute('data-torres', /./, lento)
+          else await expect(e).toHaveAttribute('data-torres', /./, lento)
           expect(await aparta(lejos), anio).toBeLessThan(5)
         }
+        // …ni siquiera con una torre elegida, que en 2014 se suelta.
+        await page.locator('#ciudad-panel [data-lista] button').first().click()
+        await expect.poll(() => aparta(lejos), lento).toBeGreaterThan(500)
+        await page.getByRole('slider').fill('2014')
+        await expect(e).not.toHaveAttribute('data-torres', /./, lento)
+        await page.getByRole('slider').fill('2015')
+        // Se vuelve a encuadrar, con la página ya asentada: unos metros, no la torre de antes.
+        await expect.poll(() => aparta(lejos), lento).toBeLessThan(100)
+        lejos = await vista()
         // …y volver a montarla dentro no hace olvidar de dónde se venía.
         await relieve()
-        await expect(e).toHaveAttribute('data-torres')
+        await expect(e).toHaveAttribute('data-torres', /./, lento)
         expect(await aparta(lejos)).toBeLessThan(5)
         await page.getByRole('button', { name: 'Ciudad real' }).click()
         await expect.poll(() => aparta(mia), lento).toBeLessThan(5)

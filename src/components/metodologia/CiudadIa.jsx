@@ -98,14 +98,14 @@ export default function CiudadIa() {
       <p style={P}>
         <strong>Qué ciudad se enseña.</strong> Una pasada entera, no una media: la que queda más
         cerca del medio de las 24, entre las que no tuvieron ningún fallo si las hay. La ficha de
-        cada servicio y la tabla dan también la que menos y la que más, y se dice si en otras
-        pasadas la diferencia con el Ayuntamiento sale al revés. La diferencia con el Ayuntamiento
-        se da en euros y nunca como una dirección, porque muchos importes reales responden a cosas
-        que las cuentas no explican. Además, la forma de anotar el gasto cambió en 2015 y en 2019 y
-        el modelo parte de cómo se anotaba en 2014: parte de una diferencia puede venir de ahí.
-        Fuera del periodo electoral sus cifras se pueden descargar, con todas las pasadas, y una
-        comprobación nuestra las vuelve a calcular todas desde ese fichero cada vez que cambia el
-        código.
+        cada servicio y la tabla dan también la que menos y la que más, y se dice si en alguna de
+        las otras pasadas la diferencia con el Ayuntamiento sale al revés. La diferencia con el
+        Ayuntamiento se da en euros y nunca como una dirección, porque muchos importes reales
+        responden a cosas que las cuentas no explican. Además, la forma de anotar el gasto cambió en
+        2015 y en 2019 y el modelo parte de cómo se anotaba en 2014: parte de una diferencia puede
+        venir de ahí. Fuera del periodo electoral sus cifras se pueden descargar, con todas las
+        pasadas, y una comprobación nuestra las vuelve a calcular todas desde ese fichero cada vez
+        que cambia el código.
       </p>
       <p style={P}>
         <strong>Las torres.</strong> En la ciudad con IA se levantan dos por servicio. La naranja es

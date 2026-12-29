@@ -671,7 +671,7 @@ export const CATALOGUE = {
       'De {n} años, por encima de su punto de partida en {sube} y por debajo en {baja}',
     'ciudad.ia.dif.partida.todos':
       'El punto de partida de cada año es el reparto del modelo el año anterior, aplicado al dinero de ese año; el primero sale del reparto de 2014. Si el total crece, un servicio puede quedar por debajo y tener más euros que antes.',
-    'ciudad.ia.dif.depende': 'En otras pasadas sale al revés',
+    'ciudad.ia.dif.depende': 'En alguna de las otras pasadas sale al revés',
     'ciudad.ia.dif.falta': 'Sin importe en {anio}: {lista}.',
     'ciudad.ia.dif.resta':
       'Cada lista suma menos que la cifra de arriba: dentro de un servicio, los años de más y los de menos se restan.',
@@ -5057,7 +5057,7 @@ export const CATALOGUE = {
       'De {n} anys, per damunt del seu punt de partida en {sube} i per davall en {baja}',
     'ciudad.ia.dif.partida.todos':
       'El punt de partida de cada any és el repartiment del model l’any anterior, aplicat als diners d’eixe any; el primer ix del repartiment de 2014. Si el total creix, un servei pot quedar per davall i tindre més euros que abans.',
-    'ciudad.ia.dif.depende': 'En altres passades ix al revés',
+    'ciudad.ia.dif.depende': 'En alguna de les altres passades ix al revés',
     'ciudad.ia.dif.falta': 'Sense import en {anio}: {lista}.',
     'ciudad.ia.dif.resta':
       'Cada llista suma menys que la xifra de dalt: dins d’un servei, els anys de més i els de menys es resten.',

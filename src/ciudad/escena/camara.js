@@ -77,8 +77,7 @@ export function creaCamara(m) {
     const a0 = Math.atan2(v.x, v.z)
     const p0 = Math.acos(v.y / d0)
     if (quieto) return vista(t, d, a ?? a0, p ?? p0)
-    // Por el lado corto.
-    const giro = Math.atan2(Math.sin((a ?? a0) - a0), Math.cos((a ?? a0) - a0))
+    const giro = (a ?? a0) - a0
     vuelo = {
       t0: performance.now(),
       ms,
@@ -264,9 +263,17 @@ export function creaCamara(m) {
     vuela: (x, z, d, a, p) => vuela(punto(x, z), d, a, p, 1500),
     /** Vuela hasta una posición, mirando con ese acimut y esa inclinación. */
     vuelaDesde([x, y, z], a, p) {
-      const d = (y - 100) / Math.cos(p)
       const [i, k] = [Math.sin(p) * Math.sin(a), Math.sin(p) * Math.cos(a)]
-      vuela(new THREE.Vector3(x - d * i, 100, z - d * k), d, a, p, 1800)
+      // Se mira a un punto del suelo: si no, al llegar la cámara baja o sube hasta él.
+      const mira = new THREE.Vector3(x, 100, z)
+      let d = 0
+      for (let n = 0; n < 12; n++) {
+        d = (y - mira.y) / Math.cos(p)
+        mira.set(x - d * i, mira.y, z - d * k)
+        mira.y += (alt(mira.x, mira.z) - mira.y) / 2
+      }
+      d = (y - mira.y) / Math.cos(p)
+      vuela(mira.set(x - d * i, mira.y, z - d * k), d, a, p, 1800)
     },
     /** Un vuelo largo, no un paso de acercar o alejar. */
     viajando: () => vuelo?.ms > 1000,

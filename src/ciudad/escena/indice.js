@@ -153,6 +153,7 @@ export async function montaCiudad(caja, ficheros, o) {
      * guarda con la vista: al volver a montar la ciudad, la cámara se queda donde estaba.
      */
     let venia = o.vista?.venia ?? null
+    let pendiente = false
     let conPares = false
 
     // ── tamaño y encuadre ──
@@ -255,7 +256,9 @@ export async function montaCiudad(caja, ficheros, o) {
     /** Las torres, o una, enteras y en lo que la página deja libre, con sitio para el letrero. */
     function encuadraTorres(id) {
       const puntos = columnas.esquinas(id)
-      if (!puntos.length) return
+      // En un año sin torres se deja para cuando las haya.
+      pendiente = !puntos.length
+      if (pendiente) return
       const [w, h] = [caja.clientWidth, caja.clientHeight]
       const o = caja.getBoundingClientRect()
       const marco = caja.closest('.cp-ciudad__marco')
@@ -272,6 +275,8 @@ export async function montaCiudad(caja, ficheros, o) {
         borde('.cp-ciudad__arriba', 'bottom', 0) + (ancha ? 40 : 44),
         Math.min(borde('.cp-ciudad__linea', 'top', h), ancha ? h : borde(panel, 'top', h)) - 12,
       ]
+      // En el móvil la lista tapa casi todo: se encuadra para cuando se cierre.
+      if (hueco[3] - hueco[2] < 120) hueco[3] = borde('.cp-ciudad__linea', 'top', h) - 135
       hueco[3] = Math.max(hueco[3], hueco[2] + 60)
       // El encuadre ya corre la imagen hacia lo que el panel deja libre.
       const corrido = [hueco[0] - margen, hueco[1] - margen, hueco[2], hueco[3]]
@@ -320,7 +325,10 @@ export async function montaCiudad(caja, ficheros, o) {
         if (conPares && !venia) {
           venia = camara.volando() ? 'casco' : camara.guarda()
           api.vuelaAPares()
+        } else if (conPares && pendiente) {
+          api.vuelaAPares()
         } else if (!filas && venia) {
+          pendiente = false
           if (venia === 'casco') camara.enfoca('casco')
           else camara.vuelve(venia)
           venia = null
