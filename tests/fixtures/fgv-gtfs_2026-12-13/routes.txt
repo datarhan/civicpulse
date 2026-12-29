@@ -1,0 +1,14 @@
+route_id,agency_id,route_short_name,route_long_name,route_type,route_color,route_text_color
+V2-107-54,1,2,2 - Torrent Avinguda - Llíria,1,CE142B,FFFFFF
+V2-17-54,1,2,2 - Torrent - Llíria,1,CE142B,FFFFFF
+V2-20-54,1,2,2 - València Sud - Llíria,1,CE142B,FFFFFF
+V2-54-107,1,2,2 - Llíria - Torrent Avinguda,1,CE142B,FFFFFF
+V2-54-17,1,2,2 - Llíria - Torrent,1,CE142B,FFFFFF
+V2-54-20,1,2,2 - Llíria - València Sud,1,CE142B,FFFFFF
+V2-78-54,1,2,2 - Sant Isidre - Llíria,1,E60096,FFFFFF
+V9-185-56,1,9,9 - Masia de Traver - Alboraia Peris Aragó,1,B7DD79,FFFFFF
+V9-185-66,1,9,9 - Masia de Traver - Machado,1,B8804F,FFFFFF
+V9-186-56,1,9,9 - Riba-roja de Túria - Alboraia Peris Aragó,1,B7DD79,FFFFFF
+V9-186-66,1,9,9 - Riba-roja de Túria - Machado,1,B7DD79,FFFFFF
+V9-56-186,1,9,9 - Alboraia Peris Aragó - Riba-roja de Túria,1,B7DD79,FFFFFF
+V9-66-186,1,9,9 - Machado - Riba-roja de Túria,1,B7DD79,FFFFFF
