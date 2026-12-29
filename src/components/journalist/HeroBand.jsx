@@ -1,6 +1,6 @@
 // Journalist UI — full-width hero band (portrait, party, quick facts, actions).
 import { ExtLink, Pill } from '../Primitives'
-import { ageFromDate, formatEventDate } from './Sections'
+import { anyoDeNacimiento } from './Sections'
 import { latestOffice, officeBefore, officeSince } from '../../lib/journalist-facts.js'
 import { euros } from '../../lib/formatters'
 
@@ -34,13 +34,10 @@ export function hechosClave(report) {
   // el año más bajo de la trayectoria, que incluía candidaturas sin escaño.
   const since = officeSince(career)
   const antes = officeBefore(career)
-  const identity = report.sections.find((s) => s.kind === 'identity')?.payload
-  const age = identity?.dateOfBirth ? ageFromDate(identity.dateOfBirth) : null
 
   const conAnio = (rotulo, item) => (item.year ? `${rotulo} ${item.year}` : rotulo)
 
   const facts = []
-  if (age != null) facts.push({ k: 'Edad', v: `${age} años`, href: '#sec-identity' })
   if (since)
     facts.push({
       k: 'En la corporación',
@@ -212,9 +209,7 @@ export function HeroBand({ subjectName, portraitPayload, report, party, soulDown
             >
               {identity.dateOfBirth && (
                 <span>
-                  <span aria-hidden="true">🎂</span> {formatEventDate(identity.dateOfBirth)}
-                  {ageFromDate(identity.dateOfBirth) != null &&
-                    ` (${ageFromDate(identity.dateOfBirth)} años)`}
+                  <span aria-hidden="true">🎂</span> {anyoDeNacimiento(identity.dateOfBirth)}
                 </span>
               )}
               {identity.birthplace && (

@@ -546,7 +546,7 @@ describe('Phase B: identity section', () => {
     const draft = dossierDraft({
       kind: 'identity',
       payload: {
-        dateOfBirth: '1966-04-09',
+        dateOfBirth: '1950-08-29',
         birthplace: 'Riba-roja de Túria',
         sourceIds: ['src-001'],
       },

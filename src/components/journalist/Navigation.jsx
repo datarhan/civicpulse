@@ -1,7 +1,7 @@
 // Journalist UI — page framing: sticky scroll-spy TOC, facts sidebar, legal badge.
 import { useEffect, useState } from 'react'
 import { Card, Pill } from '../Primitives'
-import { ageFromDate, formatEventDate } from './Sections'
+import { anyoDeNacimiento } from './Sections'
 import { LEGAL_SENSITIVITY_LABEL, LEGAL_SENSITIVITY_TONE } from '../../hooks/useJournalistReports'
 import { currentOffice } from '../../lib/journalist-facts.js'
 
@@ -94,16 +94,7 @@ export function FactsSidebar({ report, subjectName, assignment }) {
     })
   }
   if (identity?.dateOfBirth) {
-    const age = ageFromDate(identity.dateOfBirth)
-    rows.push({
-      label: 'Nacimiento',
-      value: (
-        <>
-          {formatEventDate(identity.dateOfBirth)}
-          {age != null && <span style={{ color: 'var(--ink50)' }}> · {age} años</span>}
-        </>
-      ),
-    })
+    rows.push({ label: 'Nacimiento', value: anyoDeNacimiento(identity.dateOfBirth) })
   }
   if (identity?.birthplace) {
     rows.push({ label: 'Lugar', value: identity.birthplace })

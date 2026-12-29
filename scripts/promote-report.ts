@@ -40,6 +40,7 @@ import {
   type JournalistReportDraft,
   type JournalistReportsSnapshot,
 } from '../src/scraper/journalist'
+import { dejarSoloAnyo, nacimientosEnteros } from '../src/scraper/journalist/nacimiento'
 import { pruneUncitedSources } from '../src/scraper/journalist-agent/builders'
 import { blocks, checkCitations, type ReportLike } from '../src/scraper/citation-check'
 import { classifyUrl, type UrlVerdict } from './lib/doc-fetch'
@@ -276,7 +277,7 @@ async function main(): Promise<void> {
     }
   }
 
-  const report: JournalistReport = {
+  const completo: JournalistReport = {
     ...(base as Omit<JournalistReportDraft, 'requiresHumanApproval'>),
     sources: citedSources,
     warnings: publishableWarnings(triaged),
@@ -285,6 +286,24 @@ async function main(): Promise<void> {
     ...(opts.curatorNotes ? { curatorNotes: opts.curatorNotes } : {}),
     corrections: [],
     response: null,
+  }
+
+  // Se publica el año de nacimiento, no el día ni el mes; el borrador los conserva.
+  const soloAnyo = dejarSoloAnyo(completo)
+  const report = soloAnyo?.report ?? completo
+  if (soloAnyo)
+    process.stdout.write(
+      `[promote-report] fecha de nacimiento → sólo el año, en: ${soloAnyo.campos.join(' · ')}\n`,
+    )
+
+  const enteros = nacimientosEnteros(report)
+  if (enteros.length) {
+    process.stderr.write(
+      `[promote-report] REFUSE: el borrador da un nacimiento con día y mes que su tarjeta de ` +
+        `identidad no lleva, en: ${enteros.join(' · ')}\n` +
+        `  · pon esa fecha en identity.dateOfBirth y se publicará sólo el año, o quítala.\n`,
+    )
+    process.exit(1)
   }
 
   // Run BEFORE --edit returns: the point of --edit is to see what would be

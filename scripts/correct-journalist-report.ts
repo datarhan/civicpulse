@@ -69,7 +69,7 @@
  *     table) while the card beside it went on saying it. Index in range, no
  *     blank, no no-op.
  *
- * Three more ways in, each its own mode (mutually exclusive with `--field`):
+ * Four more ways in, each its own mode (mutually exclusive with `--field`):
  *
  *   npm run correct-journalist-report -- <reportId> \
  *       --add-source <fuente.json> --section "<narrative heading>" \
@@ -113,6 +113,15 @@
  *   numbers and two words of a name together; a surname alone it cannot tell from
  *   the subject's, so read the report as well. It rewrites the soul.md.
  *
+ *   npm run correct-journalist-report -- <reportId> --birth-year-only \
+ *       --reason "<≥20>" --editor "<Nombre Apellido>"
+ *
+ *   Leaves only the YEAR of birth, everywhere in the report at once: the date is
+ *   copied into the identity card, the timeline, the prose, the CV excerpt, the
+ *   notes and the earlier ledger rows, and field by field one is always missed.
+ *   One ledger row, signed by a person. The rules are in
+ *   `src/scraper/journalist/nacimiento.ts`; `promote-report` applies them too.
+ *
  * Re-validates the whole reports snapshot before writing — which, for a
  * warning, includes the judicial-token gate: a corrected caveat that names a
  * court would demand `legalSensitivity: 'high'` and the write would refuse.
@@ -150,6 +159,7 @@ import { rechazoDeFirma, rechazoDeMarcador } from '../src/scraper/firma-de-perso
 import { TEXTO_RETIRADO, esTextoRetirado } from '../src/lib/texto-retirado.js'
 import { escribirSoul } from './journalist-export-soul'
 import { enmendarMotivoDeFila } from '../src/scraper/pleno-finding'
+import { dejarSoloAnyo } from '../src/scraper/journalist/nacimiento'
 import {
   dondeSigue,
   esRedactable,
@@ -199,7 +209,9 @@ function usage(): never {
       '  npm run correct-journalist-report -- <reportId> --amend-reason <i> \\\n' +
       '      --new "<motivo nuevo>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"\n' +
       '  npm run correct-journalist-report -- <reportId> --redact <fieldPath> \\\n' +
-      '      --new "<text>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"\n',
+      '      --new "<text>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"\n' +
+      '  npm run correct-journalist-report -- <reportId> --birth-year-only \\\n' +
+      '      --reason "<≥20 chars>" --editor "<Nombre Apellido>"\n',
   )
   process.exit(2)
 }
@@ -218,6 +230,8 @@ interface Opts {
   amendReason: string
   /** `--redact`: the field whose previous text must not reach the ledger. */
   redact: string
+  /** `--birth-year-only`: day and month of birth go, everywhere in the report. */
+  soloAnyo: boolean
 }
 
 function parseArgs(argv: string[]): Opts {
@@ -231,6 +245,7 @@ function parseArgs(argv: string[]): Opts {
     section: '',
     amendReason: '',
     redact: '',
+    soloAnyo: false,
   }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
@@ -242,16 +257,17 @@ function parseArgs(argv: string[]): Opts {
     else if (a === '--section') o.section = argv[++i]
     else if (a === '--amend-reason') o.amendReason = argv[++i]
     else if (a === '--redact') o.redact = argv[++i]
+    else if (a === '--birth-year-only') o.soloAnyo = true
     else if (a === '-h' || a === '--help') usage()
     else if (a.startsWith('--')) {
       process.stderr.write(`[correct-journalist-report] unknown flag ${a}\n`)
       process.exit(2)
     } else if (!o.reportId) o.reportId = a
   }
-  const modos = [o.field, o.addSource, o.amendReason, o.redact].filter(Boolean)
+  const modos = [o.field, o.addSource, o.amendReason, o.redact, o.soloAnyo].filter(Boolean)
   if (modos.length > 1) {
     process.stderr.write(
-      '[correct-journalist-report] --field, --add-source, --amend-reason and --redact are mutually exclusive\n',
+      '[correct-journalist-report] --field, --add-source, --amend-reason, --redact and --birth-year-only are mutually exclusive\n',
     )
     process.exit(2)
   }
@@ -280,11 +296,11 @@ function parseArgs(argv: string[]): Opts {
   }
   // Una enmienda de motivo y una redacción las firma una persona, con su nombre:
   // la cuenta de rol por defecto no basta.
-  if (o.amendReason || o.redact) {
+  if (o.amendReason || o.redact || o.soloAnyo) {
     const rechazo = rechazoDeFirma(o.editor)
     if (rechazo) {
       process.stderr.write(
-        `[correct-journalist-report] ${o.redact ? '--redact' : '--amend-reason'} --editor: ${rechazo}\n`,
+        `[correct-journalist-report] ${o.redact ? '--redact' : o.soloAnyo ? '--birth-year-only' : '--amend-reason'} --editor: ${rechazo}\n`,
       )
       process.exit(2)
     }
@@ -702,6 +718,34 @@ export function aplicarRedaccion(
   return { report: next, barridas, quedan: dondeSigue(next, quitado) }
 }
 
+/** Aplica `--birth-year-only`: el informe sin día ni mes, y una fila que lo dice. */
+export function aplicarSoloAnyo(
+  report: JournalistReport,
+  firma: { reason: string; editor: string; correctedAt: string },
+): { report: JournalistReport; campos: string[] } {
+  const rechazo = rechazoDeFirma(firma.editor)
+  if (rechazo) throw new Error(`editor: ${rechazo}`)
+  const reason = firma.reason.trim()
+  const r = dejarSoloAnyo(report)
+  if (!r) throw new Error('this report has no full birth date: nothing would change')
+  const fila: JournalistReportCorrection = {
+    field: 'identity.dateOfBirth',
+    original: TEXTO_RETIRADO,
+    corrected: r.anyo,
+    reason,
+    editor: firma.editor,
+    correctedAt: firma.correctedAt,
+  }
+  // El motivo se imprime al lado: si repite la fecha, la misma regla lo cambiaría.
+  const conFila = { ...report, corrections: [...report.corrections, fila] }
+  if (JSON.stringify(dejarSoloAnyo(conFila)?.report.corrections.at(-1)) !== JSON.stringify(fila))
+    throw new Error('--reason repeats the date this takes off: describe it instead')
+  return {
+    report: { ...r.report, corrections: [...r.report.corrections, fila] },
+    campos: r.campos,
+  }
+}
+
 /**
  * Añade una cita al informe y la enlaza a UNA sección narrativa. Las vallas, antes
  * de tocar nada: la forma de la cita (las del validador, más un extracto
@@ -824,6 +868,14 @@ function main(): void {
         process.stderr.write(
           `[correct-journalist-report] ⚠ lo retirado sigue en: ${r.quedan.join(' · ')}\n`,
         )
+    } else if (opts.soloAnyo) {
+      const r = aplicarSoloAnyo(report, {
+        reason: opts.reason,
+        editor: opts.editor,
+        correctedAt: hoy,
+      })
+      campo = `identity.dateOfBirth (sólo el año, en ${r.campos.length} campos: ${r.campos.join(' · ')})`
+      next = r.report
     } else if (opts.addSource) {
       const raw = JSON.parse(readFileSync(resolve(opts.addSource), 'utf8')) as unknown
       const added = applyAddSource(report, raw, opts.section, new Date().toISOString())
@@ -876,7 +928,7 @@ function main(): void {
   // Refresh per-id chunk if present.
   rewriteJsonIfPresent(resolve(CHUNK_DIR, `${next.assignmentId}.json`), next)
   // El soul.md se sirve aparte: sin esto seguiría publicando lo retirado.
-  if (opts.redact) escribirSoul(next)
+  if (opts.redact || opts.soloAnyo) escribirSoul(next)
   if (opts.redact.startsWith('warnings['))
     process.stderr.write(
       '[correct-journalist-report] ⚠ area-fit.json copies the warnings word for word: npm run check:relations\n',
