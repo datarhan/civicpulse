@@ -372,6 +372,26 @@ test.describe('la ciudad con IA', () => {
       await expect(frase).toContainText(eurosBreves(difieren / 100))
     })
 
+    for (const ancho of [320, 375])
+      test(`a ${ancho} px nada tapa el botón de dibujarla`, async ({ page }) => {
+        await pon(page, {})
+        await page.setViewportSize({ width: ancho, height: 700 })
+        await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('[data-ciudad-ia="lista"]')).toBeVisible()
+        const boton = page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' })
+        await expect(boton).toBeVisible()
+        // La letra de cada sistema ocupa lo suyo: se mira el botón entero, no sólo su centro.
+        const tapado = await boton.evaluate((b) => {
+          b.scrollIntoView({ block: 'center' })
+          const { left, top, width, height } = b.getBoundingClientRect()
+          return [0.05, 0.5, 0.95]
+            .map((k) => document.elementFromPoint(left + width / 2, top + height * k))
+            .filter((x) => !b.contains(x))
+            .map((x) => x?.className)
+        })
+        expect(tapado).toEqual([])
+      })
+
     test('a 375 px no se sale nada, y con el teclado se cambia de ciudad', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 })
       await pon(page, {})
