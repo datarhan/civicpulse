@@ -113,6 +113,8 @@ const STEP_OUTPUTS: Record<string, string> = {
   'scrape:agua': 'public/data/agua.json',
   'scrape:agua-pares': 'public/data/agua-pares.json',
   'scrape:pleno-videos-regmeet': 'public/data/pleno-videos-regmeet.json',
+  // Escribe también metro-dia.json; al arenero le basta con uno.
+  'scrape:fgv-gtfs': 'public/data/metro-schedule.json',
   'scrape:pleno-videos': 'public/data/pleno-videos.json',
   // hallazgos-pipeline.sh ya no lo llama (22-11-2026); sigue aquí para que, si
   // alguien lo vuelve a enchufar, el stub lo imprima y la prueba que lo prohíbe
