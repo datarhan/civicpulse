@@ -260,6 +260,13 @@ export function creaCamara(m) {
     empieza,
     vuelaA,
     vista: (x, z, d, a, p) => vista(punto(x, z), d, a, p),
+    vuela: (x, z, d, a, p) => vuela(punto(x, z), d, a, p, 1500),
+    /** Vuelve a una vista guardada, volando. */
+    vuelve({ mira, desde }) {
+      const t = new THREE.Vector3(...mira)
+      const v = new THREE.Vector3(...desde).sub(t)
+      vuela(t, v.length(), Math.atan2(v.x, v.z), Math.acos(v.y / v.length()), 1500)
+    },
     enfoca: (sitio) => SITIOS[sitio]?.(),
     volando: () => !!vuelo,
     guarda: () => ({ mira: ctl.target.toArray(), desde: cam.position.toArray() }),
