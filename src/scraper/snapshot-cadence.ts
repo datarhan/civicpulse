@@ -31,6 +31,11 @@ export interface DatasetExpectation {
   cls: FreshnessClass
   /** Days after which this is worth a human's attention. */
   maxAgeDays: number
+  /**
+   * Para un fichero que dice hasta cuándo vale (un horario): con estos días o menos por delante
+   * ya se avisa. La edad no lo ve: un horario caducado se puede reescribir cada noche.
+   */
+  minValidityDays?: number
   /** Qué correr cuando caduque — para las clases donde no basta con «espera». */
   hint?: string
 }
@@ -39,6 +44,8 @@ export interface SnapshotFacts {
   file: string
   /** null when the file has no generatedAt (or is unreadable). */
   ageDays: number | null
+  /** Días que le quedan a su validez declarada; negativo si ya pasó, null si no la dice. */
+  validityDays?: number | null
   /** `upstream.status` when the scraper recorded one. */
   upstreamStatus?: string | null
 }
@@ -82,6 +89,16 @@ export const DEFAULT_EXPECTATIONS: DatasetExpectation[] = [
     'ctbg.json',
     'transparency-docs.json',
   ].map((file) => ({ file, cls: 'nightly' as const, maxAgeDays: 3 })),
+  // El horario del metro. Su adaptador no escribe cuando no puede leer ningún feed, así que dos
+  // semanas de edad quieren decir que ni la nocturna ni `scrape-ci-blocked.sh` llegan a FGV. Y
+  // la validez se mira aparte: un horario caducado también puede ser de esta mañana.
+  ...['metro-schedule.json', 'metro-dia.json'].map((file) => ({
+    file,
+    cls: 'nightly' as const,
+    maxAgeDays: 14,
+    minValidityDays: 14,
+    hint: 'npm run scrape:fgv-gtfs',
+  })),
   // `quejas.json` NO sale de la nocturna: lo trae `pull-quejas.yml` cada día
   // desde el bot en Fly.io. Estaba fuera del registro, así que si ese workflow
   // se rompiera nadie lo diría — la misma forma exacta que los seis
@@ -341,6 +358,22 @@ export function classifyFreshness(
       })
       continue
     }
+    if (exp.minValidityDays != null && !((f.validityDays ?? -Infinity) > exp.minValidityDays)) {
+      out.push({
+        file: f.file,
+        cls: exp.cls,
+        ageDays: f.ageDays,
+        status: 'stale',
+        note:
+          (f.validityDays == null
+            ? 'does not say until when it is valid'
+            : f.validityDays < 0
+              ? `expired ${-f.validityDays}d ago`
+              : `valid for ${f.validityDays}d more, warns at ${exp.minValidityDays}d`) +
+          (exp.hint ? ` — run ${exp.hint}` : ''),
+      })
+      continue
+    }
     if (f.ageDays > exp.maxAgeDays) {
       out.push({
         file: f.file,
@@ -348,7 +381,7 @@ export function classifyFreshness(
         ageDays: f.ageDays,
         status: 'stale',
         note: exp.hint
-          ? `>${exp.maxAgeDays}d — refresh path is manual; run ${exp.hint}`
+          ? `>${exp.maxAgeDays}d — ${exp.cls === 'manual' ? 'refresh path is manual; ' : ''}run ${exp.hint}`
           : exp.cls === 'ci-blocked'
             ? `>${exp.maxAgeDays}d — CI cannot reach this source; run scripts/scrape-ci-blocked.sh`
             : exp.cls === 'local-llm'

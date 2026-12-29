@@ -102,6 +102,12 @@ export const OTHER_METRO_STATIONS = [
   },
 ]
 
+/** Hasta cuándo vale la tabla transcrita de una estación, o null si no tiene. */
+export function validezTranscrita(match) {
+  if (match?.kind === 'l9') return SCHEDULE.validUntil
+  return match?.station?.schedule?.validUntil ?? null
+}
+
 export function findMetroStation(osmName) {
   const l9 = L9_STATIONS.find((m) => m.osmName === osmName)
   if (l9) return { kind: 'l9', station: l9 }

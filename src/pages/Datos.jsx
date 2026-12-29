@@ -1263,6 +1263,8 @@ const EXTRA_DATASETS = [
   ['Incendios forestales · geometría', '/data/incendios-perimetros.json', 'ICV/GVA · CC BY 4.0'],
   ['Servicios civiles (POI)', '/data/civic-poi.json', 'OpenStreetMap'],
   ['Callejero', '/data/streets.json', 'OpenStreetMap'],
+  ['Metro · salidas por estación', '/data/metro-schedule.json', 'FGV · GTFS'],
+  ['Metro · viajes de una semana normal', '/data/metro-dia.json', 'FGV · GTFS'],
 ]
 
 /** Dónde se lee mejor una cifra suelta: las páginas que la explican. */

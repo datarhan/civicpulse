@@ -1,30 +1,24 @@
 // @ts-check
 import { useMemo } from 'react'
+import { proximas } from '../lib/horario-metro'
 import { useJsonFetch } from './useJsonFetch'
 
 /**
- * Load the GTFS-derived metro schedule written by
- * `scripts/scrape-fgv-gtfs.ts` into `public/data/metro-schedule.json`.
+ * El horario del metro que `scripts/scrape-fgv-gtfs.ts` saca del GTFS de FGV y deja en
+ * `public/data/metro-schedule.json`: las salidas de cada estación por cuadro horario, y qué
+ * cuadro rige cada fecha (el de su día de la semana, salvo las que lista `fechas`).
  *
- * Per stop slug (riba-roja-de-turia, masia-de-traver, valencia-la-vella,
- * el-clot), the shape is:
+ * `findNext(slug, now)` da las próximas salidas de una estación, una por línea y destino:
  *
- *   { id, label, line, lines: { L9: { directions: [{heading, departures:
- *       {weekday: ['HH:MM', ...], saturday: [...], sunday: [...] }}] } } }
+ *   [{ line: 'L9', heading: 'València', label: '06:06', afterMidnight, minutesAway }]
  *
- * Times with a trailing '+' are after-midnight departures (GTFS allows
- * values like 25:30 for 01:30 next day). The hook returns a thin
- * `findNext(slug, now)` helper that hands the UI a compact object:
+ * `afterMidnight` dice que la salida es ya de mañana en el calendario. La cuenta es de
+ * `src/lib/horario-metro.js`.
  *
- *   [{ line: 'L9', heading: 'València', label: '06:06', afterMidnight,
- *      minutesAway, sourceHhmm }]
- *
- * Quién manda entre este feed y la tabla transcrita de `useNextMetro.js` ya no es
- * «el que responda»: lo decide `src/lib/metro-portada.js`, y lo decide por
- * VIGENCIA. Importa, porque este GTFS declara `validThrough: 2025-12-31` desde
- * que FGV dejó de republicarlo, así que responder no lo hace válido. Si no hay
- * datos —error de red, parada no cubierta— `findNext` devuelve null y el selector
- * se queda con la otra fuente.
+ * Quién manda entre este horario y la tabla transcrita de `useNextMetro.js` lo decide
+ * `src/lib/metro-portada.js`, y lo decide por VIGENCIA: responder no hace válido a nadie. Si no
+ * hay datos —error de red, estación no cubierta— `findNext` devuelve null y el selector se
+ * queda con la otra fuente.
  */
 export function useMetroSchedule() {
   const state = useJsonFetch('/data/metro-schedule.json')
@@ -32,84 +26,22 @@ export function useMetroSchedule() {
   const findNext = useMemo(() => {
     const data = state.data
     return (slug, now) => {
-      if (!data?.stops?.[slug]) return null
-      const stop = data.stops[slug]
-      const dayType = dayTypeFor(now)
-      const out = []
-      for (const [line, info] of Object.entries(stop.lines || {})) {
-        for (const dir of info.directions || []) {
-          const list = dir.departures?.[dayType] || []
-          const next = findNextDeparture(list, now)
-          if (next) {
-            out.push({
-              line,
-              heading: dir.heading,
-              label: next.label,
-              afterMidnight: next.afterMidnight,
-              minutesAway: next.minutesAway,
-            })
-          }
-        }
-      }
+      const stop = data?.stops?.[slug]
+      if (!stop) return null
       return {
         stop,
         validThrough: data.validThrough,
         source: data.source,
-        departures: out,
+        departures: proximas(data, slug, now).map((s) => ({
+          line: s.linea,
+          heading: s.heading,
+          label: s.label,
+          afterMidnight: s.manana,
+          minutesAway: s.minutos,
+        })),
       }
     }
   }, [state.data])
 
   return { ...state, findNext }
-}
-
-function dayTypeFor(d) {
-  const dow = d.getDay()
-  if (dow === 0) return 'sunday'
-  if (dow === 6) return 'saturday'
-  return 'weekday'
-}
-
-function findNextDeparture(list, now) {
-  if (!Array.isArray(list) || list.length === 0) return null
-  const nowMin = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60
-  // Tonight's same-day entries first.
-  for (const raw of list) {
-    const parsed = parseGtfsTime(raw)
-    if (!parsed) continue
-    if (parsed.afterMidnight) continue // handled in pass 2
-    if (parsed.minutes < nowMin) continue
-    return {
-      label: parsed.label,
-      afterMidnight: false,
-      minutesAway: Math.max(0, Math.round(parsed.minutes - nowMin)),
-    }
-  }
-  // After-midnight entries (GTFS 24:00+). These represent the tail of
-  // tonight's service — compare against "time since today's midnight".
-  for (const raw of list) {
-    const parsed = parseGtfsTime(raw)
-    if (!parsed || !parsed.afterMidnight) continue
-    const minsSinceTodayMidnight = parsed.minutes + 24 * 60
-    if (minsSinceTodayMidnight < nowMin) continue
-    return {
-      label: parsed.label,
-      afterMidnight: true,
-      minutesAway: Math.max(0, Math.round(minsSinceTodayMidnight - nowMin)),
-    }
-  }
-  return null
-}
-
-function parseGtfsTime(raw) {
-  const m = String(raw).match(/^(\d{1,2}):(\d{2})(\+?)$/)
-  if (!m) return null
-  const h = Number(m[1])
-  const mi = Number(m[2])
-  if (!Number.isFinite(h) || !Number.isFinite(mi)) return null
-  return {
-    label: `${String(h).padStart(2, '0')}:${String(mi).padStart(2, '0')}`,
-    minutes: h * 60 + mi,
-    afterMidnight: m[3] === '+',
-  }
 }

@@ -472,6 +472,18 @@ export const FICHAS = {
     esquema: 'src/scraper/civic-poi.ts',
     tabla: 'pois',
   },
+  '/data/metro-schedule.json': {
+    fila: 'datos.fila.metro-schedule',
+    licencia: 'ley-37-2007',
+    codigo: 'scripts/scrape-fgv-gtfs.ts',
+    esquema: 'src/scraper/fgv-gtfs.ts',
+  },
+  '/data/metro-dia.json': {
+    fila: 'datos.fila.metro-dia',
+    licencia: 'ley-37-2007',
+    codigo: 'scripts/scrape-fgv-gtfs.ts',
+    esquema: 'src/scraper/fgv-gtfs.ts',
+  },
   '/data/streets.json': {
     fila: 'datos.fila.streets',
     licencia: 'odbl',

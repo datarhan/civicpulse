@@ -33,6 +33,8 @@ function sirveGtfs(validThrough) {
           generatedAt: '2026-09-14T00:00:00.000Z',
           source: { feed: 'Metrovalencia (FGV) GTFS static' },
           validThrough,
+          semana: { 1: 'a', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 's', 7: 'd' },
+          fechas: {},
           stops: {
             'riba-roja-de-turia': {
               id: 'riba-roja-de-turia',
@@ -42,11 +44,12 @@ function sirveGtfs(validThrough) {
                 L9: {
                   directions: [
                     {
+                      sentido: 'ida',
                       heading: 'València',
                       departures: {
-                        weekday: ['06:06', '13:02', '23:36'],
-                        saturday: ['07:06'],
-                        sunday: ['07:36'],
+                        a: [366, 782, 1416], // 6:06, 13:02 y 23:36
+                        s: [426],
+                        d: [456],
                       },
                     },
                   ],
@@ -139,6 +142,26 @@ describe('el globo dice lo que dice la portada, y en valencià', () => {
     const pie = await screen.findByText(FIRMA_GTFS)
     expect(pie.textContent).toContain('válido hasta 2026-09-14')
     expect(pie.textContent).not.toMatch(/referencia/i)
+  })
+
+  it('si el GTFS en vigor no trae trenes, lo dice y no pinta los de la tabla', async () => {
+    alas('2026-09-14T12:00:00+02:00')
+    const servido = await (await sirveGtfs('2027-06-30')()).json()
+    servido.fechas = { '2026-09-13': 'x', '2026-09-14': 'x', '2026-09-15': 'x' }
+    globalThis.fetch = vi.fn(async () => new Response(JSON.stringify(servido), { status: 200 }))
+    const { container } = pinta()
+    expect(await screen.findByText(FIRMA_GTFS)).toBeInTheDocument()
+    expect(container.textContent).toContain('no trae trenes')
+    expect(container.textContent).not.toMatch(/\d{2}:\d{2}/)
+  })
+
+  it('con los dos caducados manda el menos viejo, como en la portada', async () => {
+    alas('2027-07-05T12:00:00+02:00')
+    globalThis.fetch = sirveGtfs('2027-06-30')
+    pinta()
+    const pie = await screen.findByText(FIRMA_GTFS)
+    expect(pie.textContent).toContain('FGV GTFS (2027)')
+    expect(pie.textContent).toContain('REFERENCIA')
   })
 
   it('la tabla transcrita caducada es REFERENCIA, no «válido hasta»', async () => {

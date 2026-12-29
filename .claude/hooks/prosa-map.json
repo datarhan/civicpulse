@@ -205,12 +205,17 @@
       "/laboratorio/agentes",
       "/laboratorio/agentes/:assignmentId"
     ],
+    "metro-dia.json": [
+      "/datos",
+      "/lab-health"
+    ],
     "metro-network.json": [
       "/",
       "/lab-health"
     ],
     "metro-schedule.json": [
       "/",
+      "/datos",
       "/lab-health"
     ],
     "obras.json": [
