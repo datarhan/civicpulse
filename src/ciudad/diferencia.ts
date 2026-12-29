@@ -1,0 +1,85 @@
+/**
+ * Qué hizo distinto el modelo, servicio a servicio: lo que enseñan las torres y el panel de la
+ * ciudad con IA. En céntimos.
+ *
+ * Aquí hay dos comparaciones y no se pueden mezclar. Una es con el Ayuntamiento (`real` y
+ * `central`). La otra es con el punto de partida del modelo (`partida`, `sube`, `baja`), que
+ * sale del reparto de 2014. Un servicio puede tener más que con el Ayuntamiento aunque el modelo
+ * lo haya bajado todos los años.
+ */
+import type { CiudadIA, ModeloIA } from '../scraper/reparto-publica'
+import { SERVICIOS, type ServicioId } from '../scraper/servicios-municipales'
+import { puntoDePartida } from './ia'
+
+export type Alcance = { anio: number } | 'todos'
+export interface Par {
+  id: ServicioId
+  real: number
+  central: number
+  /** La pasada que menos le da y la que más. */
+  bajo: number
+  alto: number
+  /** Desde dónde decidió el modelo ese año. `null` sumando años, y en un servicio que entra. */
+  partida: number | null
+  /** En cuántos años lo subió y en cuántos lo bajó. Menos de un euro es redondeo. */
+  sube: number
+  baja: number
+}
+
+/** Lo que vale un bloque de una torre, en euros. No cambia de un año a otro. */
+export const BLOQUE = { anio: 100_000, todos: 1_000_000 }
+const EURO = 100
+
+const ejercicios = (m: ModeloIA, a: Alcance) =>
+  a === 'todos' ? m.ejercicios : m.ejercicios.filter((e) => e.anio === a.anio)
+
+export function pares(ia: CiudadIA, m: ModeloIA, alcance: Alcance): Par[] {
+  const E = ejercicios(m, alcance)
+  const partidas = E.map((e) => puntoDePartida(ia, m, e.anio))
+  return SERVICIOS.flatMap(({ id }): Par[] => {
+    const celdas = E.flatMap((e) => e.servicios[id] ?? [])
+    if (!celdas.length) return []
+    const suma = (k: 'real' | 'central') => celdas.reduce((n, c) => n + c[k], 0)
+    const pasos = E.flatMap((e, i) => {
+      const [c, p] = [e.servicios[id], partidas[i][id]]
+      return c && p !== undefined ? [c.central - p] : []
+    })
+    const { bajo, alto } = alcance === 'todos' ? m.totales[id] : celdas[0]
+    return [
+      {
+        id,
+        real: suma('real'),
+        central: suma('central'),
+        bajo,
+        alto,
+        partida: alcance === 'todos' ? null : (partidas[0][id] ?? null),
+        sube: pasos.filter((d) => d >= EURO).length,
+        baja: pasos.filter((d) => d <= -EURO).length,
+      },
+    ]
+  })
+}
+
+/** Cuánto dinero está en otro servicio. Año a año: restar los totales taparía unos con otros. */
+export const movido = (m: ModeloIA, alcance: Alcance): number =>
+  ejercicios(m, alcance)
+    .flatMap((e) => Object.values(e.servicios))
+    .reduce((n, c) => n + Math.max(0, c.central - c.real), 0)
+
+export const repartido = (m: ModeloIA, alcance: Alcance): number =>
+  ejercicios(m, alcance)
+    .flatMap((e) => Object.values(e.servicios))
+    .reduce((n, c) => n + c.central, 0)
+
+/** Frente al Ayuntamiento. */
+export const sentido = (p: Par): 'mas' | 'menos' | 'igual' =>
+  Math.abs(p.central - p.real) < EURO / 2 ? 'igual' : p.central > p.real ? 'mas' : 'menos'
+
+/** El caso más claro de que las dos comparaciones no dicen lo mismo, o `null` si no lo hay. */
+export const contraste = (v: Par[]): Par | null =>
+  v
+    .filter(
+      (p) =>
+        (sentido(p) === 'mas' && p.baja > p.sube) || (sentido(p) === 'menos' && p.sube > p.baja),
+    )
+    .sort((a, b) => Math.abs(b.central - b.real) - Math.abs(a.central - a.real))[0] ?? null
