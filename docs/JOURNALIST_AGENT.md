@@ -121,12 +121,16 @@ npm run promote-report -- a-robert-raga-bio \
 npm run correct-journalist-report -- <reportId> \
     --field <narrative.<heading>.bodyMarkdown | narrative.<heading>.heading | quote.<index>.attributedTo \
             | portrait.portfolios[<index>] | warnings[<index>] | career-political[<index>].endYear \
-            | timeline[<index>].label | sources.<id>.excerpt | gaps.<field>.reason> \
+            | timeline[<index>].label | sources.<id>.excerpt | gaps.<field>.reason \
+            | financial[<index>].description | career-political[<index>].role | curatorNotes \
+            | relationships.nodes[<index>].label | relationships.edges[<index>].relation> \
     --new "<text>" --reason "<≥20 chars>" --editor "<name>"
 npm run correct-journalist-report -- <reportId> \
     --add-source <fuente.json> --section "<narrative heading>" --reason "<≥20 chars>"
 npm run correct-journalist-report -- <reportId> \
     --amend-reason <i> --new "<motivo nuevo>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"
+npm run correct-journalist-report -- <reportId> \
+    --redact <campo> --new "<texto>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"
 
 npm run journalist:archive -- <assignmentId> --superseded-by <newAssignmentId> \
     --reason "<≥20 chars>" [--curator "<name>"] [--dry-run]
@@ -316,6 +320,18 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
   `career-political[<index>].endYear`, to close a mandate (a councillor who
   leaves mid-term stayed «desde 2023» on her page); never `null`, never below
   `startYear`, never a no-op.
+- **The cards, the header and the notes** (2026-12-28):
+  `financial[<index>].description`, `career-political[<index>].role`,
+  `relationships.nodes[<index>].label`, `relationships.edges[<index>].relation`
+  and `curatorNotes`. The words only; amounts, years and who is joined to whom
+  are other claims.
+- **`--redact` takes personal data off a page without printing it in the
+  ledger**: the row and any earlier row on that field keep a fixed mark
+  (`texto · no se reproduce`), a person signs it, the soul.md is rewritten, and
+  the command prints which other fields of the report still carry the data (it
+  cannot tell a lone surname from the subject's). It also cuts the excerpt of an
+  external source, marking each cut «[…]». The git history is public and keeps
+  the text.
 - **…and a seventh, `timeline[<index>].label`** (2026-10-18), to reword one
   dated event — a 2023 row still said a councillor «percibe» a salary the
   pleno had since raised. The wording only: the date and the sources are what
@@ -342,7 +358,7 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
     index. Six bios corrected to «804 expedientes, adjudicados o no» still said
     «Las comprobaciones nominales (804 contratos, …)» in their gaps. The reason
     only; one gaps-detected section, one row with that name, no blank, no no-op.
-  - The correction CLI does not re-export `public/data/souls/<slug>.md`: after
+  - Except on `--redact`, the correction CLI does not re-export `public/data/souls/<slug>.md`: after
     a correction run `npm run journalist:export-soul -- <assignmentId>`, or
     `journalist-souls.test.ts` goes red.
 

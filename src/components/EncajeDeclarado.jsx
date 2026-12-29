@@ -198,6 +198,25 @@ function ComparadoLine({ style = {} }) {
 }
 
 /**
+ * What «Empleos» leaves out, wherever it says «sin relación».
+ *
+ * The comparison reads the biography's `career-professional` items only; earlier
+ * terms sit in `career-political`. Unsaid, the chip read as «his CV declares
+ * nothing related» about people who had already run those áreas for four years.
+ */
+const experienciaSinRelacion = (rows) =>
+  rows.some((r) => r.experiencia?.value === 'sin-relacion-declarada')
+
+function AlcanceExperiencia({ style = {} }) {
+  const t = useT()
+  return (
+    <div style={{ fontSize: 'var(--fs-aux)', color: 'var(--ink50)', lineHeight: 1.45, ...style }}>
+      {t('encaje.experiencia.alcance')}
+    </div>
+  )
+}
+
+/**
  * The backing sentence, said once for a whole section of cards.
  *
  * Renders only for a value in `RESPALDO_DE_SECCION`, so it and `MarcaDeSeccion`
@@ -434,6 +453,7 @@ export function EncajeCard({
       ) : (
         citesNothing(rows) && <ComparadoLine style={{ marginTop: 7 }} />
       )}
+      {experienciaSinRelacion(rows) && <AlcanceExperiencia style={{ marginTop: 7 }} />}
 
       <div
         style={{
@@ -581,6 +601,7 @@ export function EncajeMatrix({ official, bioRoute }) {
       >
         {t('encaje.matrix.intro')}
       </p>
+      {experienciaSinRelacion(rows) && <AlcanceExperiencia style={{ margin: '0 0 14px' }} />}
 
       {avisos.length > 0 && (
         <div style={{ marginBottom: 14 }}>

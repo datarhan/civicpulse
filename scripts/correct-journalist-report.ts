@@ -56,8 +56,20 @@
  *     o no (28-10-2026). The reason only — adding or dropping a gap is a
  *     re-run. Exactly one gaps-detected section, exactly one row with that
  *     field, no blank, no no-op.
+ *   · financial[<index>].description     — reword one wealth, business or pay
+ *     card. The words only: year, metric and amount are another claim.
+ *   · career-political[<index>].role     — reword one row of the political
+ *     career, which for the current one is also the line under the name.
+ *   · relationships.nodes[<index>].label
+ *   · relationships.edges[<index>].relation — reword a node or a link of the
+ *     graph; who is joined to whom does not move.
+ *   · curatorNotes                       — the curator's notes, whole.
+ *     These five exist because on 28-12-2026 four biographies had their prose
+ *     corrected («el mayor patrimonio de la corporación», false by the BOP
+ *     table) while the card beside it went on saying it. Index in range, no
+ *     blank, no no-op.
  *
- * Two more ways in, each its own mode (mutually exclusive with `--field`):
+ * Three more ways in, each its own mode (mutually exclusive with `--field`):
  *
  *   npm run correct-journalist-report -- <reportId> \
  *       --add-source <fuente.json> --section "<narrative heading>" \
@@ -85,6 +97,21 @@
  *   biographies published «se publicó en el BOP once días después del decreto
  *   original» as the reason of a correction, and the BOP published it on the
  *   23rd day; the eleven days are between the two decrees.
+ *
+ *   npm run correct-journalist-report -- <reportId> \
+ *       --redact <fieldPath> --new "<texto>" \
+ *       --reason "<≥20, sin repetir lo que se quita>" --editor "<Nombre Apellido>"
+ *
+ *   Takes PERSONAL DATA off the page. `--field` publishes the previous text in
+ *   the ledger, so correcting a paragraph that names a private person would
+ *   print the name again; here the row keeps a fixed mark and earlier rows on that
+ *   field are swept to it too, also when the field itself already reads clean. It also reaches the excerpt of an EXTERNAL
+ *   source, only to cut: what is left is verbatim, with «[…]» at each cut.
+ *   Signed by a person. It prints the address of any other field of the report
+ *   where the data is still found (`src/scraper/journalist/redaccion.ts`), and
+ *   it does not reach the git history, which is public. The warning finds emails,
+ *   numbers and two words of a name together; a surname alone it cannot tell from
+ *   the subject's, so read the report as well. It rewrites the soul.md.
  *
  * Re-validates the whole reports snapshot before writing — which, for a
  * warning, includes the judicial-token gate: a corrected caveat that names a
@@ -120,7 +147,18 @@ import { existsSync, readFileSync } from 'node:fs'
 import { rewriteJsonIfPresent, writeSnapshot } from './lib/snapshot-io'
 import { resolve } from 'node:path'
 import { rechazoDeFirma, rechazoDeMarcador } from '../src/scraper/firma-de-persona'
+import { TEXTO_RETIRADO, esTextoRetirado } from '../src/lib/texto-retirado.js'
+import { escribirSoul } from './journalist-export-soul'
 import { enmendarMotivoDeFila } from '../src/scraper/pleno-finding'
+import {
+  dondeSigue,
+  esRedactable,
+  type Retirado,
+  loRetirado,
+  reproduce,
+  motivoReproduce,
+  rechazoDeRecorte,
+} from '../src/scraper/journalist/redaccion'
 import {
   ALLOWED_CITATION_KINDS,
   ALLOWED_CITATION_TRUST,
@@ -151,11 +189,17 @@ function usage(): never {
       '  · timeline[<index>].label             (the wording only; never the date)\n' +
       '  · sources.<id>.excerpt                (local-snapshot sources only)\n' +
       '  · gaps.<field>.reason                 (one «Laguna detectada», by its name)\n' +
+      '  · financial[<index>].description      (the words, never the amount)\n' +
+      '  · career-political[<index>].role\n' +
+      '  · relationships.nodes[<index>].label · relationships.edges[<index>].relation\n' +
+      '  · curatorNotes\n' +
       '\n' +
       '  npm run correct-journalist-report -- <reportId> --add-source <fuente.json> \\\n' +
       '      --section "<heading>" --reason "<≥20 chars>" [--editor "<name>"]\n' +
       '  npm run correct-journalist-report -- <reportId> --amend-reason <i> \\\n' +
-      '      --new "<motivo nuevo>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"\n',
+      '      --new "<motivo nuevo>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"\n' +
+      '  npm run correct-journalist-report -- <reportId> --redact <fieldPath> \\\n' +
+      '      --new "<text>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"\n',
   )
   process.exit(2)
 }
@@ -172,6 +216,8 @@ interface Opts {
   section: string
   /** `--amend-reason`: the index of the ledger row whose reason is replaced. */
   amendReason: string
+  /** `--redact`: the field whose previous text must not reach the ledger. */
+  redact: string
 }
 
 function parseArgs(argv: string[]): Opts {
@@ -184,6 +230,7 @@ function parseArgs(argv: string[]): Opts {
     addSource: '',
     section: '',
     amendReason: '',
+    redact: '',
   }
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
@@ -194,21 +241,22 @@ function parseArgs(argv: string[]): Opts {
     else if (a === '--add-source') o.addSource = argv[++i]
     else if (a === '--section') o.section = argv[++i]
     else if (a === '--amend-reason') o.amendReason = argv[++i]
+    else if (a === '--redact') o.redact = argv[++i]
     else if (a === '-h' || a === '--help') usage()
     else if (a.startsWith('--')) {
       process.stderr.write(`[correct-journalist-report] unknown flag ${a}\n`)
       process.exit(2)
     } else if (!o.reportId) o.reportId = a
   }
-  const modos = [o.field, o.addSource, o.amendReason].filter(Boolean)
+  const modos = [o.field, o.addSource, o.amendReason, o.redact].filter(Boolean)
   if (modos.length > 1) {
     process.stderr.write(
-      '[correct-journalist-report] --field, --add-source and --amend-reason are mutually exclusive\n',
+      '[correct-journalist-report] --field, --add-source, --amend-reason and --redact are mutually exclusive\n',
     )
     process.exit(2)
   }
   if (!o.reportId || modos.length === 0 || !o.reason) usage()
-  if ((o.field || o.amendReason) && !o.newValue) usage()
+  if ((o.field || o.amendReason || o.redact) && !o.newValue) usage()
   if (o.addSource && !o.section) {
     process.stderr.write('[correct-journalist-report] --add-source needs --section "<heading>"\n')
     process.exit(2)
@@ -230,12 +278,14 @@ function parseArgs(argv: string[]): Opts {
     process.stderr.write(`[correct-journalist-report] --editor: ${hueco}\n`)
     process.exit(2)
   }
-  // Una enmienda de motivo la firma una persona, con su nombre: la cuenta de rol
-  // por defecto no basta (lo exige también el validador).
-  if (o.amendReason) {
+  // Una enmienda de motivo y una redacción las firma una persona, con su nombre:
+  // la cuenta de rol por defecto no basta.
+  if (o.amendReason || o.redact) {
     const rechazo = rechazoDeFirma(o.editor)
     if (rechazo) {
-      process.stderr.write(`[correct-journalist-report] --amend-reason --editor: ${rechazo}\n`)
+      process.stderr.write(
+        `[correct-journalist-report] ${o.redact ? '--redact' : '--amend-reason'} --editor: ${rechazo}\n`,
+      )
       process.exit(2)
     }
   }
@@ -246,9 +296,38 @@ const PORTFOLIO_PATH = /^portrait\.portfolios\[(\d+)\]$/
 const WARNING_PATH = /^warnings\[(\d+)\]$/
 const CAREER_END_PATH = /^career-political\[(\d+)\]\.endYear$/
 const TIMELINE_LABEL_PATH = /^timeline\[(\d+)\]\.label$/
+const FINANCIAL_PATH = /^financial\[(\d+)\]\.description$/
+const ROLE_PATH = /^career-political\[(\d+)\]\.role$/
+const RELATION_PATH = /^relationships\.(?:nodes\[(\d+)\]\.label|edges\[(\d+)\]\.relation)$/
 const SOURCE_EXCERPT_PATH = /^sources\.([A-Za-z0-9_-]+)\.excerpt$/
 const EXCERPT_MAX = 500
 const YEAR = /^\d{4}$/
+
+/** Exactly one section of that kind: none corrects nothing, several is a guess. */
+function unica<K extends ReportSection['kind']>(
+  sections: ReportSection[],
+  kind: K,
+): Extract<ReportSection, { kind: K }>['payload'] {
+  const de = sections.filter((s) => s.kind === kind)
+  if (de.length !== 1) throw new Error(`expected exactly 1 ${kind} section, found ${de.length}`)
+  return de[0].payload as never
+}
+
+/** Trimmed, not blank, and not what the field already says. */
+function textoNuevo(fieldPath: string, original: string, newValue: string): string {
+  const trimmed = newValue.trim()
+  if (!trimmed) throw new Error(`${fieldPath} cannot be blank — dropping it is a re-run`)
+  if (trimmed === original.trim())
+    throw new Error(
+      `${fieldPath} already reads that — a no-op correction is a mistake, not a record`,
+    )
+  return trimmed
+}
+
+function enRango<T>(lista: T[], i: number, que: string): T {
+  if (i >= lista.length) throw new Error(`${que} index ${i} out of range (${lista.length})`)
+  return lista[i]
+}
 
 export function applyCorrection(
   report: JournalistReport,
@@ -258,9 +337,47 @@ export function applyCorrection(
   sections: ReportSection[]
   warnings?: string[]
   sources?: SourceCitation[]
+  curatorNotes?: string
   original: string
 } {
   const sections = JSON.parse(JSON.stringify(report.sections)) as ReportSection[]
+  if (fieldPath === 'curatorNotes') {
+    const original = report.curatorNotes ?? ''
+    if (!original) throw new Error('this report has no curatorNotes to correct')
+    return { sections, curatorNotes: textoNuevo(fieldPath, original, newValue), original }
+  }
+  const ficha = FINANCIAL_PATH.exec(fieldPath)
+  if (ficha) {
+    const item = enRango(unica(sections, 'financial').items, Number(ficha[1]), 'financial')
+    const original = item.description
+    item.description = textoNuevo(fieldPath, original, newValue)
+    return { sections, original }
+  }
+  const cargo = ROLE_PATH.exec(fieldPath)
+  if (cargo) {
+    const item = enRango(
+      unica(sections, 'career-political').items,
+      Number(cargo[1]),
+      'career-political',
+    )
+    const original = item.role
+    item.role = textoNuevo(fieldPath, original, newValue)
+    return { sections, original }
+  }
+  const relacion = RELATION_PATH.exec(fieldPath)
+  if (relacion) {
+    const grafo = unica(sections, 'relationships')
+    if (relacion[1] !== undefined) {
+      const nodo = enRango(grafo.nodes, Number(relacion[1]), 'relationships.nodes')
+      const original = nodo.label
+      nodo.label = textoNuevo(fieldPath, original, newValue)
+      return { sections, original }
+    }
+    const arista = enRango(grafo.edges, Number(relacion[2]), 'relationships.edges')
+    const original = arista.relation
+    arista.relation = textoNuevo(fieldPath, original, newValue)
+    return { sections, original }
+  }
   if (fieldPath.startsWith('sources')) {
     const m = SOURCE_EXCERPT_PATH.exec(fieldPath)
     if (!m) throw new Error(`sources must be addressed as sources.<id>.excerpt, got ${fieldPath}`)
@@ -290,7 +407,7 @@ export function applyCorrection(
     const m = CAREER_END_PATH.exec(fieldPath)
     if (!m)
       throw new Error(
-        `career-political must be addressed as career-political[<index>].endYear, got ${fieldPath}`,
+        `career-political must be addressed as career-political[<index>].endYear or .role, got ${fieldPath}`,
       )
     const targetIndex = Number(m[1])
     const careers = sections.filter((s) => s.kind === 'career-political') as Array<
@@ -473,6 +590,119 @@ export function applyCorrection(
 }
 
 /**
+ * Aplica una redacción (`--redact`): el texto nuevo, una fila con la marca del
+ * anterior y las filas previas de ese campo barridas también. Devuelve también
+ * en qué otros campos del informe sigue lo que se quita.
+ */
+export function aplicarRedaccion(
+  report: JournalistReport,
+  fieldPath: string,
+  newValue: string,
+  firma: { reason: string; editor: string; correctedAt: string },
+): { report: JournalistReport; barridas: number; quedan: string[] } {
+  const rechazo = rechazoDeFirma(firma.editor)
+  if (rechazo) throw new Error(`editor: ${rechazo}`)
+  if (!esRedactable(fieldPath)) throw new Error(`--redact does not take ${fieldPath}`)
+  const externa = report.sources.find(
+    (s) => s.kind !== 'local-snapshot' && fieldPath === `sources.${s.id}.excerpt`,
+  )
+  // El campo puede estar ya limpio, por un --field anterior, y la bitácora no. Las
+  // correcciones rechazan un cambio que no cambia nada, así que se lee aparte.
+  const actual = externa
+    ? (externa.excerpt ?? '')
+    : applyCorrection(report, fieldPath, `${newValue.trim()} ·`).original
+  const igual = actual.trim() === newValue.trim()
+  let cambio: ReturnType<typeof applyCorrection>
+  if (igual)
+    cambio = {
+      sections: JSON.parse(JSON.stringify(report.sections)) as ReportSection[],
+      original: actual,
+    }
+  else if (externa) {
+    const original = actual
+    const nuevo = textoNuevo(fieldPath, original, newValue)
+    const malo = rechazoDeRecorte(original, nuevo)
+    if (malo) throw new Error(`${fieldPath}: ${malo}`)
+    cambio = {
+      sections: JSON.parse(JSON.stringify(report.sections)) as ReportSection[],
+      sources: report.sources.map((s) => (s === externa ? { ...s, excerpt: nuevo } : s)),
+      original,
+    }
+  } else cambio = applyCorrection(report, fieldPath, newValue.trim())
+  const { original, ...campos } = cambio
+  // Una fila puede guardar el dato bajo el encabezado que la sección tuvo antes.
+  const suyos = new Set([fieldPath])
+  const seccion = /^narrative\.(.+)\.bodyMarkdown$/.exec(fieldPath)
+  if (seccion) {
+    const nombres = new Set([seccion[1]])
+    for (const c of [...report.corrections].reverse())
+      if (/^narrative\..+\.heading$/.test(c.field) && nombres.has(c.corrected))
+        nombres.add(c.original)
+    for (const n of nombres) suyos.add(`narrative.${n}.bodyMarkdown`)
+  }
+  const versiones = report.corrections
+    .filter((c) => suyos.has(c.field))
+    .flatMap((c) => [c.original, c.corrected])
+    .filter((v) => v && !esTextoRetirado(v) && v.trim() !== newValue.trim())
+  if (igual && versiones.length === 0)
+    throw new Error(`${fieldPath} already reads that — nothing would be redacted`)
+
+  const retrato = report.sections.find((s) => s.kind === 'portrait')
+  const propio = retrato ? retrato.payload.officialSlug.split('-') : []
+  const partes = [original, ...versiones].map((v) => loRetirado(v, newValue, propio))
+  const junta = (k: keyof Retirado) => new Set(partes.flatMap((p) => [...p[k]]))
+  const quitado: Retirado = {
+    correos: junta('correos'),
+    numeros: junta('numeros'),
+    nombres: junta('nombres'),
+    parejas: junta('parejas'),
+  }
+  // La fila nueva imprime la dirección del campo, que lleva el encabezado.
+  if (reproduce(fieldPath, quitado))
+    throw new Error('the address of this field carries the data: rename the heading first')
+  if (motivoReproduce(firma.reason, quitado))
+    throw new Error('--reason repeats part of what this redaction takes off: describe it instead')
+
+  let barridas = 0
+  const previas = report.corrections.map((c) => {
+    // Un encabezado que llevaba el dato sigue en su propia fila y en la dirección
+    // de las que se escribieron con él.
+    const rotulo = !!seccion && /^narrative\..+\.heading$/.test(c.field)
+    const lleva = [c.field, c.original, c.corrected].some((x) => reproduce(x, quitado))
+    if (!suyos.has(c.field) && !(rotulo && lleva)) return c
+    const barrida = {
+      ...c,
+      ...(seccion && reproduce(c.field, quitado)
+        ? { field: `narrative.${seccion[1]}.${rotulo ? 'heading' : 'bodyMarkdown'}` }
+        : {}),
+      original: c.original && TEXTO_RETIRADO,
+      corrected: TEXTO_RETIRADO,
+    }
+    if (barrida.original !== c.original || barrida.corrected !== c.corrected) barridas += 1
+    return barrida
+  })
+  const next: JournalistReport = {
+    ...report,
+    sections: campos.sections,
+    warnings: campos.warnings ?? report.warnings,
+    sources: campos.sources ?? report.sources,
+    ...(campos.curatorNotes ? { curatorNotes: campos.curatorNotes } : {}),
+    corrections: [
+      ...previas,
+      {
+        field: fieldPath,
+        original: TEXTO_RETIRADO,
+        corrected: newValue.trim(),
+        reason: firma.reason.trim(),
+        editor: firma.editor,
+        correctedAt: firma.correctedAt,
+      },
+    ],
+  }
+  return { report: next, barridas, quedan: dondeSigue(next, quitado) }
+}
+
+/**
  * Añade una cita al informe y la enlaza a UNA sección narrativa. Las vallas, antes
  * de tocar nada: la forma de la cita (las del validador, más un extracto
  * obligatorio), una URL que el informe ya no cite y una sola sección con ese
@@ -582,6 +812,18 @@ function main(): void {
       })
       campo = `corrections[${i}].reason (sustituye ${previous})`
       next = { ...report, corrections }
+    } else if (opts.redact) {
+      const r = aplicarRedaccion(report, opts.redact, opts.newValue, {
+        reason: opts.reason,
+        editor: opts.editor,
+        correctedAt: hoy,
+      })
+      campo = `${opts.redact} (redactado; ${r.barridas} fila(s) anterior(es) barrida(s))`
+      next = r.report
+      if (r.quedan.length)
+        process.stderr.write(
+          `[correct-journalist-report] ⚠ lo retirado sigue en: ${r.quedan.join(' · ')}\n`,
+        )
     } else if (opts.addSource) {
       const raw = JSON.parse(readFileSync(resolve(opts.addSource), 'utf8')) as unknown
       const added = applyAddSource(report, raw, opts.section, new Date().toISOString())
@@ -609,6 +851,7 @@ function main(): void {
         sections: updated.sections,
         warnings: updated.warnings ?? report.warnings,
         sources: updated.sources ?? report.sources,
+        ...(updated.curatorNotes ? { curatorNotes: updated.curatorNotes } : {}),
         corrections: [
           ...report.corrections,
           {
@@ -632,6 +875,12 @@ function main(): void {
   writeSnapshot(REPORTS, out, validateReportsSnapshot)
   // Refresh per-id chunk if present.
   rewriteJsonIfPresent(resolve(CHUNK_DIR, `${next.assignmentId}.json`), next)
+  // El soul.md se sirve aparte: sin esto seguiría publicando lo retirado.
+  if (opts.redact) escribirSoul(next)
+  if (opts.redact.startsWith('warnings['))
+    process.stderr.write(
+      '[correct-journalist-report] ⚠ area-fit.json copies the warnings word for word: npm run check:relations\n',
+    )
   process.stdout.write(
     `[correct-journalist-report] applied correction to ${report.id} · field=${campo} · editor=${opts.editor}\n`,
   )

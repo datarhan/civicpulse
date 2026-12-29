@@ -5,6 +5,8 @@
  * Verbatim from the monolith except the defect #2 (single isHighSensitivity
  * predicate) and #3 (fail-closed on an unparseable financial URL) fixes.
  */
+import { esTextoRetirado } from '../../lib/texto-retirado.js'
+import { rechazoDeFirma } from '../firma-de-persona'
 import { isFrozen } from '../promises'
 import {
   ALLOWED_ASSIGNMENT_KINDS,
@@ -446,6 +448,18 @@ function validateCorrection(c: unknown, idx: number, ci: number): JournalistRepo
     typeof o.correctedAt === 'string' && ISO_DATE.test(o.correctedAt),
     `items[${idx}].corrections[${ci}].correctedAt must be ISO date`,
   )
+  // Una marca a medias se imprimiría como si fuese el texto retirado, y /metodologia
+  // dice que una redacción la firma una persona.
+  for (const lado of ['original', 'corrected'] as const)
+    must(
+      !(o[lado] as string).startsWith('texto · ') || esTextoRetirado(o[lado]),
+      `items[${idx}].corrections[${ci}].${lado}: marca de texto retirado mal formada`,
+    )
+  if (esTextoRetirado(o.original) && !esTextoRetirado(o.corrected))
+    must(
+      rechazoDeFirma(o.editor as string) === null,
+      `items[${idx}].corrections[${ci}].editor: una redacción la firma una persona`,
+    )
   // Se conservan al reconstruir la fila: cada CLI reescribe el fichero con lo que
   // devuelve este validador, y perderlas aquí las borraría en la siguiente
   // corrección de cualquier campo (bloque ENMIENDA DEL MOTIVO, pleno-finding.ts).

@@ -23,6 +23,7 @@ import {
   rotuloTextoPuesto,
   sustitutas,
 } from '../components/BitacoraCorrecciones'
+import { esTextoRetirado } from '../lib/texto-retirado'
 import { rellena } from '../lib/formatters'
 import { trozos } from '../lib/texto-negrita.js'
 import { heroCvUrl } from '../lib/journalist-facts.js'
@@ -161,6 +162,16 @@ function Recorte({ texto, desde = 0 }) {
   )
 }
 
+/** Un texto que `--redact` quitó: se dice, sin tacharlo como si fuera el texto. */
+const NoSeReproduce = ({ rotulo }) => (
+  <>
+    <span className="mono" style={{ fontSize: 'var(--fs-micro)' }}>
+      {rotulo}:{' '}
+    </span>
+    <span>no se reproduce, por protección de datos personales.</span>{' '}
+  </>
+)
+
 export function CorrectionLog({ corrections }) {
   if (!corrections || corrections.length === 0) return null
   // Un cuerpo que otra fila volvió a corregir ya no es el del informe: la regla
@@ -182,7 +193,7 @@ export function CorrectionLog({ corrections }) {
         }}
       >
         {corrections.map((c, i) => {
-          const desde = inicioVentana(c.original, c.corrected)
+          const desde = esTextoRetirado(c.original) ? 0 : inicioVentana(c.original, c.corrected)
           return (
             <li
               key={`${c.field}-${i}`}
@@ -199,7 +210,9 @@ export function CorrectionLog({ corrections }) {
                   y esta ficha nombra a personas. Ver BitacoraCorrecciones.jsx.
                   Una fuente añadida no retiró nada: sin texto que tachar, no hay
                   rótulo de texto retirado. */}
-                {c.original ? (
+                {esTextoRetirado(c.original) ? (
+                  <NoSeReproduce rotulo={ROTULO_TEXTO_RETIRADO} />
+                ) : c.original ? (
                   <>
                     <span className="mono" style={{ fontSize: 'var(--fs-micro)' }}>
                       {ROTULO_TEXTO_RETIRADO}:{' '}
@@ -209,12 +222,18 @@ export function CorrectionLog({ corrections }) {
                     </del>{' '}
                   </>
                 ) : null}
-                <span className="mono" style={{ fontSize: 'var(--fs-micro)' }}>
-                  {rotuloTextoPuesto(despues[i])}:{' '}
-                </span>
-                <span style={{ color: 'var(--ink70)' }}>
-                  <Recorte texto={c.corrected} desde={desde} />
-                </span>
+                {esTextoRetirado(c.corrected) ? (
+                  <NoSeReproduce rotulo={rotuloTextoPuesto(despues[i])} />
+                ) : (
+                  <>
+                    <span className="mono" style={{ fontSize: 'var(--fs-micro)' }}>
+                      {rotuloTextoPuesto(despues[i])}:{' '}
+                    </span>
+                    <span style={{ color: 'var(--ink70)' }}>
+                      <Recorte texto={c.corrected} desde={desde} />
+                    </span>
+                  </>
+                )}
               </div>
               {/* Un motivo enmendado lo dice delante, y cada enmienda lleva su
                   fecha, su firma, su porqué y la huella del motivo que sustituyó,
