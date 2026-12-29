@@ -19,6 +19,7 @@ import {
   type BacklogState,
 } from '../src/scraper/speaker-map'
 import { parseDiarizedTranscript } from '../src/scraper/voice-id'
+import { sesionesConDatosRetirados } from '../src/scraper/dato-retirado'
 
 const TRANSCRIPTS = 'public/data/pleno-transcripts'
 const MAPS = 'pleno-speaker-map'
@@ -49,10 +50,13 @@ export function speakerMapBacklog(): BacklogEntry[] {
     for (const p of items) dates.set(p.id, p.date ?? '')
   }
 
+  // El mapa guarda lo que oye en el audio, con el dato retirado dentro.
+  const retirados = sesionesConDatosRetirados()
   const out: BacklogEntry[] = []
   for (const f of readdirSync(resolve(TRANSCRIPTS))) {
     if (!f.endsWith('.txt')) continue
     const plenoId = f.replace(/\.txt$/, '')
+    if (retirados.has(plenoId)) continue
     const mapPath = resolve(MAPS, `${plenoId}.json`)
     let map: unknown = null
     if (existsSync(mapPath)) {

@@ -228,20 +228,20 @@
 [0.0 → 0.0] d'entrada núm. 2018014311 en el qual se sol·licita a l'Ajuntament que es manifeste sobre la manera en la
 [0.0 → 0.0] qual ha de transferir la quantitat de 3.779,74 € per a l'execució de la demolició de l'obra il·legal situada en
 [0.0 → 0.0] la parcel·la 103, polígon 28 de la partida "L'Àguila" en relació al Procediment Executòria Penal /
-[0.0 → 0.0] Expedient d'execució (EPE) – 000451/2012, dimanant del Procediment Abreujat (PAB) – 000337/2011, ,
-[0.0 → 0.0] contra Sr. JULIO CESAR PICON ACOSTA, amb NIE X-6.694.997-L pel delicte d'ordenació contra el
+[0.0 → 0.0] Expedient d'execució (EPE) – [dato personal retirado], dimanant del Procediment Abreujat (PAB) – [dato personal retirado], ,
+[0.0 → 0.0] contra [dato personal retirado] pel delicte d'ordenació contra el
 [0.0 → 0.0] territori.
 [0.0 → 0.0] SISÉ: En data 19/11/2021 es rep escrit per part del Jutjat penal núm. 17 de València i registre d'entrada
 [0.0 → 0.0] núm. 2021017511, en el qual sol·licita informe sobre l'estat de la demolició de l'edificació situada en
 [0.0 → 0.0] parcel·la 103, polígon 28 de la partida "L'Àguila", per a la qual van ser transferits els fons en data
 [0.0 → 0.0] 08/01/2019. S'ha remés contestació al Jutjat, en el qual es va informar:
-[0.0 → 0.0] "PRIMER. En virtut de la sentència executòria contra Sr. Juli Cèsar Picón Acosta, per delicte contra
+[0.0 → 0.0] "PRIMER. En virtut de la sentència executòria contra [dato personal retirado], per delicte contra
 [0.0 → 0.0] l'ordenació del territori, aquest havia de procedir a la demolició de les següents obres: Habitatge situat en
 [0.0 → 0.0] la parcel·la 103 del polígon 28 de la partida de l'Àguila. La restauració de la legalitat suposa la demolició
 [0.0 → 0.0] de l'habitatge i la fonamentació sobre la qual s'assentisca, quedant el terreny en el seu estat previ.
-[0.0 → 0.0] SEGON. Per part de la tècnic que subscriu, es va procedir a contactar primer telefònicament amb Sr. Juli
-[0.0 → 0.0] Cèsar Picón Acosta per a sol·licitar accés per a presa de dades per a la redacció del projecte de
-[0.0 → 0.0] demolició. El Sr. Picón comunica que ell no va procedir a l'enderrocament de l'edificació i a més
+[0.0 → 0.0] SEGON. Per part de la tècnic que subscriu, es va procedir a contactar primer telefònicament amb [dato personal retirado]
+[0.0 → 0.0] per a sol·licitar accés per a presa de dades per a la redacció del projecte de
+[0.0 → 0.0] demolició. El [dato personal retirado] comunica que ell no va procedir a l'enderrocament de l'edificació i a més
 [0.0 → 0.0] que la propietat li ha sigut embargada per un banc. Davant aquesta situació, es gira visita d'inspecció
 [0.0 → 0.0] 7
 [0.0 → 0.0] per a intentar realitzar la presa de dades des de l'exterior. En la inspecció, realitzada el 26 de
@@ -415,7 +415,7 @@
 [0.0 → 0.0] les resolucions que recaiguen sobre les obres que puguen emparara en aquests. Queden en suspens
 [0.0 → 0.0] així mateix els terminis de prescripció o caducitat de les accions o procediments en execució o
 [0.0 → 0.0] tramitació.
-[0.0 → 0.0] Consta en aquest Ajuntament expediente incoat a Dª Juli Cèsar Picón Acosta (expediente 20R/2008),
+[0.0 → 0.0] Consta en aquest Ajuntament expediente incoat a [dato personal retirado] (expediente 20R/2008),
 [0.0 → 0.0] amb part d'inspecció de data 19 de desembre de 2007, per la construcció d'habitatge unifamiliar d'uns 50
 [0.0 → 0.0] m². Com s'indica en els antecedents, mitjançant la resolució d'Alcaldia núm. 0179/2008 s'incoa el meritat
 [0.0 → 0.0] expedient. No consten més actuacions administratives en l'expedient en relació a la restauració de la
@@ -493,8 +493,8 @@
 [0.0 → 0.0] Ambiental de la Conselleria d'Agricultura, Desenvolupament Rural, Emergència Climàtica i Transició
 [0.0 → 0.0] Ecològica, respecte a l'afecció per trobar-se dins de la zona regulada pel P.O.R.N. del Parc Natural.
 [0.0 → 0.0] Quart.- Donar trasllat del present acord al Jutjat penal núm. 17 de València. Procediment Executòria
-[0.0 → 0.0] Penal / Expedient d'execució (EPE) – 000451/2012, dimanant del Procediment Abreujat (PAB) –
-[0.0 → 0.0] 000337/2011.
+[0.0 → 0.0] Penal / Expedient d'execució (EPE) – [dato personal retirado], dimanant del Procediment Abreujat (PAB) –
+[0.0 → 0.0] [dato personal retirado].
 [0.0 → 0.0] Cinqué.- Donar trasllat del present acord al Departament de Secretaria i Urbanisme, a l'efecte del que es
 [0.0 → 0.0] disposa en els acords anteriors.
 [0.0 → 0.0] Sisé.- Notificar el present acord a l'interessat.

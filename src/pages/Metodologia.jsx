@@ -1525,6 +1525,12 @@ function ContratoEditorial() {
               indica cuál de las dos está mostrando, y el clasificador nunca adivina — si un
               documento no lleva marcas de tiempo que avancen, no se da por transcripción de audio.
             </p>
+            <p style={{ margin: '8px 0 0' }}>
+              Un acta o una intervención puede llevar un dato personal de un particular. Cuando el
+              equipo retira uno, en su lugar se lee <strong>«[dato personal retirado]»</strong> y el
+              resto no cambia. Lo retirado sale de la web, pero sigue en el historial público del
+              repositorio y en el acta o el vídeo que publica el Ayuntamiento.
+            </p>
           </li>
           <li>
             {/* Decía «subvenciones (bdns.json), presupuesto (budget.json) y
@@ -2767,14 +2773,15 @@ function ContratoEditorial() {
             de 2026 creímos que no se publicaba: lo habíamos buscado sólo en ribarroja.es). Mientras
             no lo hemos leído del acta —porque aún no se ha aprobado o porque todavía no la hemos
             cotejado—, el desglose procede de la transcripción automática (Whisper) del audio de la
-            sesión, que publicamos íntegra en <code>/data/pleno-transcripts/</code>; cada voto dice
-            de cuál de las dos sale. La excepción es un voto que llegue por el formulario público de
-            GitHub: sus dos mitades salen de un solo documento, que tiene que ser el acta de esa
-            sesión que consta en nuestra lista o el vídeo que tenemos por el de esa sesión. Se
-            publica cuando quien mantiene el sitio confirma el texto exacto, que aparece antes en un
-            comentario del propio issue, y en el fichero de votos figura como «sin-verificar»,
-            también frente al portal, mientras nadie lo coteje. Antes ambas mitades colgaban de un
-            único enlace que sólo sostenía una de ellas, y en{' '}
+            sesión, que publicamos íntegra, salvo los datos personales retirados, en{' '}
+            <code>/data/pleno-transcripts/</code>; cada voto dice de cuál de las dos sale. La
+            excepción es un voto que llegue por el formulario público de GitHub: sus dos mitades
+            salen de un solo documento, que tiene que ser el acta de esa sesión que consta en
+            nuestra lista o el vídeo que tenemos por el de esa sesión. Se publica cuando quien
+            mantiene el sitio confirma el texto exacto, que aparece antes en un comentario del
+            propio issue, y en el fichero de votos figura como «sin-verificar», también frente al
+            portal, mientras nadie lo coteje. Antes ambas mitades colgaban de un único enlace que
+            sólo sostenía una de ellas, y en{' '}
             <a href="/departamentos" style={{ color: 'var(--civic)' }}>
               /departamentos
             </a>{' '}

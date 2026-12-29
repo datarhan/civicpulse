@@ -328,6 +328,8 @@ TARGETS=$(TRANSCRIBE_BLOCKLIST="$TRANSCRIBE_BLOCKLIST" node -e '
   const videos=(require("./public/data/pleno-videos.json").items)||[];
   const vdates=new Set(videos.map(v=>v.plenoDate));
   const have=new Set(fs.readdirSync("public/data/pleno-transcripts").filter(f=>f.endsWith(".txt")).map(f=>f.replace(/\.txt$/,"")));
+  // Con un dato personal retirado no se regenera: src/scraper/dato-retirado.ts.
+  for (const l of fs.readFileSync("scripts/lib/sesiones-con-datos-retirados.txt","utf8").split("\n")) if (l.trim()&&!l.startsWith("#")) block.add(l.trim().split(/\s+/)[0]);
   const t=plenos.filter(p=>!have.has(p.id)&&vdates.has(p.date)&&!block.has(p.id)).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   process.stdout.write(t.map(x=>x.id).join("\n"));
 ')
