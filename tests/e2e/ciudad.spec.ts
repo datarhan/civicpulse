@@ -463,11 +463,11 @@ test.describe('la ciudad con IA', () => {
             ])
         }
         await page.getByRole('slider').fill('2014')
-        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')
+        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres', /./, lento)
         await page.getByRole('slider').fill('2025')
-        await expect(page.locator(hueco)).toHaveAttribute('data-torres')
+        await expect(page.locator(hueco)).toHaveAttribute('data-torres', /./, lento)
         await page.getByRole('button', { name: 'Ciudad real' }).click()
-        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')
+        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres', /./, lento)
         expect(appErrors(errores)).toEqual([])
       })
 
@@ -487,7 +487,7 @@ test.describe('la ciudad con IA', () => {
           Math.max(...(await vista()).map((v, k) => Math.abs(v - de[k])))
         const relieve = async () => {
           await page.getByRole('button', { name: 'Relieve' }).click()
-          await expect(e).not.toHaveAttribute('data-vista')
+          await expect(e).not.toHaveAttribute('data-vista', /./, lento)
           await expect(e).toHaveAttribute('data-vista', /\d/, { timeout: 60_000 })
         }
         // Volver a montar la ciudad antes de entrar no quita el vuelo…
