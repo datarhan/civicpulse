@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react'
+import { depende } from '../../ciudad/diferencia'
 import { DONDE } from '../../ciudad/donde'
 import { TRAZO } from '../../ciudad/iconos'
 import { useT } from '../../i18n'
 import { euros, rellena } from '../../lib/formatters'
 import Icono from './Icono'
-import { Paso } from './PanelDiferencia'
-import { Diferencia } from './PiezasIa'
+import { Paso, Provisional } from './PanelDiferencia'
+import { Diferencia, Hecho } from './PiezasIa'
 
 /**
  * La ficha de un par de torres, en el sitio del panel. A la vista va lo que hace falta para no
@@ -20,6 +21,8 @@ export default function FichaPar({
   todos,
   enMapa,
   provisional,
+  avances,
+  alElegirAnio,
   alVolver,
   alCerrar,
 }) {
@@ -27,6 +30,8 @@ export default function FichaPar({
   const titulo = useRef(null)
   useEffect(() => titulo.current?.focus({ preventScroll: true }), [p.id])
   const c = todos ? null : m.ejercicios.find((e) => e.anio === anio).servicios[p.id]
+  // El año en que un servicio entra, el modelo no decide: copia el importe del Ayuntamiento.
+  const decide = todos || p.partida !== null
   const primero = m.ejercicios[0].anio
   const ultimo = m.ejercicios[m.ejercicios.length - 1].anio
   return (
@@ -69,25 +74,22 @@ export default function FichaPar({
             </dd>
           </div>
         </dl>
-        <p>
-          {rellena(t('ciudad.ia.dif.horquilla'), {
-            pasadas: m.pasadas,
-            bajo: euros(p.bajo / 100),
-            alto: euros(p.alto / 100),
-          })}
-        </p>
-        <p className="cp-ciudad__fija">
-          <Paso par={p} m={m} todos={todos} />.
-        </p>
-        {p.partida !== null && (
-          <p>
-            {rellena(t(anio === 2015 ? 'ciudad.ia.partida2015' : 'ciudad.ia.partida'), {
-              anio,
-              antes: anio - 1,
-            })}
-          </p>
+        <p>{t('ciudad.ia.dif.soloEsto')}</p>
+        {(todos || c.frase || c.motivo) && <h3>{t('ciudad.ia.dif.porque')}</h3>}
+        {todos && (
+          <>
+            <p>{t('ciudad.ia.dif.motivos')}</p>
+            <div className="cp-ciudad__periodo" role="group" aria-label={t('ciudad.anio')}>
+              {m.ejercicios
+                .filter((e) => e.servicios[p.id])
+                .map((e) => (
+                  <button key={e.anio} type="button" onClick={() => alElegirAnio(e.anio)}>
+                    {e.anio}
+                  </button>
+                ))}
+            </div>
+          </>
         )}
-        {todos && <p>{t('ciudad.ia.dif.motivos')}</p>}
         {c?.frase ? (
           <p>
             {t('ciudad.ia.frase')} «{c.frase}»
@@ -97,10 +99,33 @@ export default function FichaPar({
             <p>{rellena(t('ciudad.ia.motivo'), { motivo: t(`ciudad.ia.motivo.${c.motivo}`) })}</p>
           )
         )}
-        {provisional && !todos && <p data-provisional="">{t('ciudad.provisional')}</p>}
+        {c?.motivo === 'hecho-del-ejercicio' && <Hecho anio={anio} />}
+        <p className="cp-ciudad__fija">
+          <Paso par={p} todos={todos} />.
+        </p>
+        {p.partida !== null && (
+          <p>
+            {rellena(t(anio === 2015 ? 'ciudad.ia.partida2015' : 'ciudad.ia.partida'), {
+              anio,
+              antes: anio - 1,
+            })}
+          </p>
+        )}
+        {todos && <p>{t('ciudad.ia.dif.partida.todos')}</p>}
+        {decide && (
+          <p>
+            {rellena(t('ciudad.ia.dif.horquilla'), {
+              pasadas: m.pasadas,
+              bajo: euros(p.bajo / 100),
+              alto: euros(p.alto / 100),
+            })}{' '}
+            {depende(p) && `${t('ciudad.ia.dif.depende')}.`}
+          </p>
+        )}
+        <Provisional {...{ provisional, avances, todos }} />
         <p>{t('ciudad.ia.fija')}</p>
         {enMapa && !DONDE[p.id] && <p>{t('ciudad.ia.dif.suelta')}</p>}
-        {c && (
+        {c && decide && (
           <details>
             <summary>{t('ciudad.ia.dif.detalle')}</summary>
             <dl className="cp-ciudad__partidas">

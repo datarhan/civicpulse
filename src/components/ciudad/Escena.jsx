@@ -112,8 +112,13 @@ export default function Escena({
     setDibujados(ciudad.estado().edificiosDibujados)
   }, [ciudad, anio])
   useEffect(() => ciudad?.ponServicio(servicio), [ciudad, servicio])
+  // Antes que las torres: se encuadran en lo que queda libre.
+  useEffect(
+    () => ciudad?.ponMargen(tapada && hueco.current.clientWidth >= 820 ? MARGEN : 0),
+    [ciudad, tapada],
+  )
   useEffect(() => ciudad?.ponPares(pares, bloque), [ciudad, pares, bloque])
-  // Al soltar una torre se vuelve a ver el conjunto; al quitarlas todas, ya vuelve la escena.
+  // `pares` vacío es un año sin torres. Al soltar una torre se vuelve a ver el conjunto; al quitarlas todas, ya vuelve la escena.
   const antes = useRef(null)
   const conPares = !!pares
   useEffect(() => {
@@ -125,10 +130,6 @@ export default function Escena({
   }, [ciudad, par, conPares])
   useEffect(() => ciudad?.ponLuz(luz), [ciudad, luz])
   useEffect(() => ciudad?.ponCapas(capas), [ciudad, capas])
-  useEffect(
-    () => ciudad?.ponMargen(tapada && hueco.current.clientWidth >= 820 ? MARGEN : 0),
-    [ciudad, tapada],
-  )
 
   const otraVez = (forzado) => setIntento((i) => ({ n: i.n + 1, forzado }))
   return (

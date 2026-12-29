@@ -441,7 +441,6 @@
   display: inline-block;
   width: 11px;
   height: 11px;
-  border-radius: 3px;
 }
 .cp-ciudad [data-de='ayto'] {
   background: var(--ciudad-ayto);
@@ -454,6 +453,7 @@
 }
 .cp-ciudad__periodo {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   padding: 4px 6px 6px;
 }
@@ -501,7 +501,6 @@
 }
 .cp-ciudad__dos [data-de] {
   height: 5px;
-  border-radius: 2px;
 }
 .cp-ciudad__paso {
   font-size: var(--fs-micro);
@@ -584,7 +583,7 @@
   width: 17px;
   height: 17px;
   fill: none;
-  stroke: color-mix(in srgb, var(--tono) 70%, #fff);
+  stroke: color-mix(in srgb, var(--tono, #fff) 70%, #fff);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -728,7 +727,7 @@
 .cp-ciudad__marcas b {
   position: absolute;
   top: -22px;
-  height: 34px;
+  height: 20px;
   border-left: 2px dotted var(--ciudad-apagada);
 }
 
@@ -831,6 +830,7 @@
   }
   .cp-ciudad__panel {
     z-index: 3;
+    background: #161b24;
     inset: auto 0 0;
     width: auto;
     height: 72%;
@@ -865,7 +865,13 @@
     right: 8px;
     left: 8px;
     width: auto;
-    padding: 8px 12px;
+    padding: 6px 12px;
+    font-size: var(--fs-meta);
+    line-height: 1.35;
+  }
+  .cp-ciudad__resumen .cp-ciudad__clave {
+    margin-top: 3px;
+    font-size: var(--fs-micro);
   }
   .cp-ciudad__linea {
     left: 8px;

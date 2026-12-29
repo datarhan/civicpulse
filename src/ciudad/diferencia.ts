@@ -24,6 +24,8 @@ export interface Par {
   /** En cuántos años lo subió y en cuántos lo bajó. Menos de un euro es redondeo. */
   sube: number
   baja: number
+  /** En cuántos años decidió: el año en que un servicio entra no cuenta. */
+  anios: number
 }
 
 /** Lo que vale un bloque de una torre, en euros. No cambia de un año a otro. */
@@ -55,6 +57,7 @@ export function pares(ia: CiudadIA, m: ModeloIA, alcance: Alcance): Par[] {
         partida: alcance === 'todos' ? null : (partidas[0][id] ?? null),
         sube: pasos.filter((d) => d >= EURO).length,
         baja: pasos.filter((d) => d <= -EURO).length,
+        anios: pasos.length,
       },
     ]
   })
@@ -71,9 +74,30 @@ export const repartido = (m: ModeloIA, alcance: Alcance): number =>
     .flatMap((e) => Object.values(e.servicios))
     .reduce((n, c) => n + c.central, 0)
 
+/** Los bloques de la torre más alta de cada servicio, en cualquier año y sumándolos. */
+export function techos(m: ModeloIA): Record<string, number> {
+  const alto = (E: ModeloIA['ejercicios'], id: ServicioId, k: 'real' | 'central') =>
+    E.reduce((n, e) => n + (e.servicios[id]?.[k] ?? 0), 0) / EURO
+  return Object.fromEntries(
+    SERVICIOS.map(({ id }) => [
+      id,
+      Math.max(
+        ...(['real', 'central'] as const).flatMap((k) => [
+          alto(m.ejercicios, id, k) / BLOQUE.todos,
+          ...m.ejercicios.map((e) => alto([e], id, k) / BLOQUE.anio),
+        ]),
+      ),
+    ]),
+  )
+}
+
 /** Frente al Ayuntamiento. */
 export const sentido = (p: Par): 'mas' | 'menos' | 'igual' =>
   Math.abs(p.central - p.real) < EURO / 2 ? 'igual' : p.central > p.real ? 'mas' : 'menos'
+
+/** Si en alguna de las otras pasadas el Ayuntamiento queda al otro lado. */
+export const depende = (p: Par): boolean =>
+  (sentido(p) === 'mas' && p.bajo < p.real) || (sentido(p) === 'menos' && p.alto > p.real)
 
 /** El caso más claro de que las dos comparaciones no dicen lo mismo, o `null` si no lo hay. */
 export const contraste = (v: Par[]): Par | null =>

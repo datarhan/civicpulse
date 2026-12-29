@@ -198,14 +198,28 @@ export function creaColumnas(m) {
   const quieta = () => pares.every(llegada)
 
   return {
-    sitio: (id) => SITIOS[id],
+    /** Las esquinas de cada pareja, con lo más alta que llega a ser: para encuadrarlas. */
+    esquinas: (id) =>
+      pares
+        .filter((p) => !id || p.id === id)
+        .flatMap((p) =>
+          [-1, 1].flatMap((i) =>
+            [-1, 1].flatMap((j) =>
+              [0, Math.max(id ? 25 : 0, p.techo) * ALTO].map((y) => [
+                p.x + i * LADO * 1.3,
+                p.suelo + y,
+                p.z + j * LADO * 1.3,
+              ]),
+            ),
+          ),
+        ),
     elegido: () => elegido,
     piezas: () => lleva,
     /** Cuántas veces se han escrito: si no cambia, no hay nada nuevo que leer. */
     vez: () => veces,
     quieta,
     /**
-     * @param {{ id: string, real: number, central: number, partida: number | null }[] | null} filas
+     * @param {{ id: string, real: number, central: number, partida: number | null, techo?: number }[] | null} filas
      *   en céntimos; `null` las quita
      * @param {number} vale lo que vale un bloque, en euros
      */
@@ -215,7 +229,7 @@ export function creaColumnas(m) {
       if (filas && cuantas(filas) > CAPACIDAD)
         throw new Error(`[ciudad] las torres no caben: ${cuantas(filas)} piezas`)
       const antes = new Map(pares.map((p) => [p.id, p.v]))
-      pares = (filas ?? []).map(({ id, real, central, partida }) => {
+      pares = (filas ?? []).map(({ id, real, central, partida, techo = 0 }) => {
         const { x, z } = SITIOS[id]
         const va = { real, central }
         const de = antes.get(id)
@@ -229,6 +243,7 @@ export function creaColumnas(m) {
           z,
           suelo: alt(x, z) + 3.4,
           partida,
+          techo,
           v,
           va,
           ultimo: {},

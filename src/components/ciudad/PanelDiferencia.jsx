@@ -1,4 +1,4 @@
-import { BLOQUE, contraste, movido, repartido, sentido } from '../../ciudad/diferencia'
+import { BLOQUE, contraste, depende, movido, repartido, sentido } from '../../ciudad/diferencia'
 import { SERVICIO } from '../../ciudad/iconos'
 import { useLocale, useT } from '../../i18n'
 import { euros, eurosBreves, porcentajeLegible, rellena } from '../../lib/formatters'
@@ -20,7 +20,9 @@ export default function PanelDiferencia({
   alCambiarPeriodo,
   pares,
   servicios,
+  enMapa,
   provisional,
+  avances,
   alElegir,
   alCerrar,
 }) {
@@ -72,15 +74,15 @@ export default function PanelDiferencia({
           <p data-frase="" className="cp-ciudad__lema">
             {rellena(t(todos ? 'ciudad.ia.dif.frase.todos' : 'ciudad.ia.dif.frase'), cifras)}
           </p>
-          <Leyenda bloque={BLOQUE[todos ? 'todos' : 'anio']} marco={!todos} />
-          <p data-ojo="">
-            {t('ciudad.ia.dif.ojo')} <Caso par={contraste(pares)} {...{ m, nombre, todos }} />
-          </p>
+          <Leyenda bloque={BLOQUE[todos ? 'todos' : 'anio']} marco={!todos} torres={enMapa} />
           <p className="cp-ciudad__fija">{t('ciudad.ia.fija')}</p>
           {!todos && !ejercicio.valida && <p>{rellena(t('ciudad.ia.sinValida'), { anio })}</p>}
           {['mas', 'menos', 'igual'].map((k) => (
-            <Lista key={k} cual={k} filas={de(k)} {...{ m, nombre, tope, todos, alElegir }} />
+            <Lista key={k} cual={k} filas={de(k)} {...{ nombre, tope, todos, alElegir }} />
           ))}
+          <p data-ojo="">
+            {t('ciudad.ia.dif.ojo')} <Caso par={contraste(pares)} {...{ nombre, todos }} />
+          </p>
           {faltan.length > 0 && (
             <p>
               {rellena(t('ciudad.ia.dif.falta'), {
@@ -94,14 +96,16 @@ export default function PanelDiferencia({
           {todos && <p>{t('ciudad.ia.dif.resta')}</p>}
           <h3>{t('ciudad.ia.dif.leer')}</h3>
           {!todos && <Hecho anio={anio} />}
-          {provisional && !todos && <p data-provisional="">{t('ciudad.provisional')}</p>}
+          <Provisional {...{ provisional, avances, todos }} />
+          {todos && <p>{t('ciudad.ia.dif.partida.todos')}</p>}
           <p>
             {rellena(t(todos ? 'ciudad.ia.dif.que.todos' : 'ciudad.ia.dif.que'), {
-              ...cifras,
+              anio,
+              repartido: cifras.repartido,
               parte: porcentajeLegible(ia.parte[anio], 1),
             })}
           </p>
-          <p>{t('ciudad.ia.dif.dinero')}</p>
+          {enMapa && <p>{t('ciudad.ia.dif.dinero')}</p>}
           <p>{rellena(t('ciudad.ia.dif.una'), { pasadas: m.pasadas })}</p>
           <p>{rellena(t('ciudad.ia.dif.prueba'), { pasadas: m.pasadas })}</p>
           <Titular m={m} nombre={nombre} locale={locale} />
@@ -111,8 +115,21 @@ export default function PanelDiferencia({
   )
 }
 
-/** De quién es cada color, y cuánto vale un bloque. */
-export function Leyenda({ bloque, marco }) {
+/** De un año, su aviso. Sumando, qué años de la suma son un avance. */
+export function Provisional({ provisional, avances, todos }) {
+  const t = useT()
+  if (!(todos ? avances.length : provisional)) return null
+  return (
+    <p data-provisional="">
+      {todos
+        ? rellena(t('ciudad.ia.limites.avance'), { anios: avances.join(', ') })
+        : t('ciudad.provisional')}
+    </p>
+  )
+}
+
+/** De quién es cada color y, con la ciudad dibujada, cuánto vale un bloque. */
+export function Leyenda({ bloque, marco, torres }) {
   const t = useT()
   return (
     <p className="cp-ciudad__clave">
@@ -122,8 +139,8 @@ export function Leyenda({ bloque, marco }) {
       <span>
         <i data-de="modelo" /> {t('ciudad.ia.col.modelo')}
       </span>{' '}
-      <span>{rellena(t('ciudad.ia.dif.bloque'), { importe: euros(bloque) })}</span>{' '}
-      {marco && (
+      {torres && <span>{rellena(t('ciudad.ia.dif.bloque'), { importe: euros(bloque) })}</span>}{' '}
+      {torres && marco && (
         <span>
           <i data-de="partida" /> {t('ciudad.ia.dif.marco')}
         </span>
@@ -133,32 +150,39 @@ export function Leyenda({ bloque, marco }) {
 }
 
 /** El ejemplo más claro del periodo, si lo hay. Sale de los datos. */
-function Caso({ par: p, m, nombre, todos }) {
+function Caso({ par: p, nombre, todos }) {
   const t = useT()
   if (!p) return null
-  return rellena(t(`ciudad.ia.dif.ojo.${sentido(p)}${todos ? '.todos' : ''}`), {
-    servicio: nombre[p.id],
-    dif: eurosBreves(Math.abs(p.central - p.real) / 100),
+  const mas = sentido(p) === 'mas'
+  const servicio = nombre[p.id]
+  const dif = eurosBreves(Math.abs(p.central - p.real) / 100)
+  if (todos)
+    return rellena(t(mas ? 'ciudad.ia.dif.ojo.mas.todos' : 'ciudad.ia.dif.ojo.menos.todos'), {
+      servicio,
+      dif,
+      sube: p.sube,
+      baja: p.baja,
+      n: p.anios,
+    })
+  return rellena(t(mas ? 'ciudad.ia.dif.ojo.mas' : 'ciudad.ia.dif.ojo.menos'), {
+    servicio,
+    dif,
     partida: euros((p.partida ?? 0) / 100),
-    sube: p.sube,
-    baja: p.baja,
-    n: aniosDe(m, p.id),
   })
 }
 
-const aniosDe = (m, id) => m.ejercicios.filter((e) => e.servicios[id]).length
-
 /** Qué hizo el modelo con ese servicio, frente a su propio punto de partida. */
-export function Paso({ par: p, m, todos }) {
+export function Paso({ par: p, todos }) {
   const t = useT()
-  if (todos)
-    return rellena(t('ciudad.ia.dif.anios'), { sube: p.sube, baja: p.baja, n: aniosDe(m, p.id) })
+  if (todos) return rellena(t('ciudad.ia.dif.anios'), { sube: p.sube, baja: p.baja, n: p.anios })
   if (p.partida === null) return t('ciudad.ia.dif.entra')
-  const cual = p.sube ? 'subio' : p.baja ? 'bajo' : 'quedo'
-  return rellena(t(`ciudad.ia.dif.${cual}`), { partida: euros(p.partida / 100) })
+  const partida = euros(p.partida / 100)
+  if (p.sube) return rellena(t('ciudad.ia.dif.subio'), { partida })
+  if (p.baja) return rellena(t('ciudad.ia.dif.bajo'), { partida })
+  return rellena(t('ciudad.ia.dif.quedo'), { partida })
 }
 
-function Lista({ cual, filas, m, nombre, tope, todos, alElegir }) {
+function Lista({ cual, filas, nombre, tope, todos, alElegir }) {
   const t = useT()
   if (!filas.length) return null
   const ancho = (v) => ({ width: `${(v / tope) * 100}%` })
@@ -192,7 +216,8 @@ function Lista({ cual, filas, m, nombre, tope, todos, alElegir }) {
                 <i data-de="modelo" style={ancho(p.central)} />
               </span>
               <span className="cp-ciudad__paso">
-                <Paso par={p} m={m} todos={todos} />
+                <Paso par={p} todos={todos} />
+                {depende(p) && `. ${t('ciudad.ia.dif.depende')}`}
               </span>
             </button>
           </li>

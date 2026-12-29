@@ -387,6 +387,25 @@ test.describe('la ciudad con IA', () => {
       ).toBeInViewport()
     })
 
+    for (const [cual, url, primero] of [
+      ['real', RUTA, '2014'],
+      ['con IA', `${RUTA}?ciudad=ia`, '2015'],
+    ])
+      test(`ciudad ${cual}: dar a andar en el último año vuelve al ${primero} y sigue`, async ({
+        page,
+      }) => {
+        await pon(page, {})
+        await page.goto(url, { waitUntil: 'domcontentloaded' })
+        if (cual !== 'real')
+          await expect(page.locator('#ciudad-panel [data-lista]').first()).toBeVisible()
+        const anio = page.getByRole('slider')
+        const ultimo = await anio.inputValue()
+        await page.getByRole('button', { name: /Reproducir|Recorrer/ }).click()
+        await expect(anio).toHaveValue(primero)
+        await expect(anio).toHaveValue(String(Number(primero) + 1))
+        expect(Number(ultimo)).toBeGreaterThan(Number(primero) + 1)
+      })
+
     /**
      * Las torres, leídas de lo que se ha mandado dibujar y no de los importes. Dibujar por
      * software ocupa el procesador entero: en serie.
@@ -394,6 +413,7 @@ test.describe('la ciudad con IA', () => {
     test.describe('las torres', () => {
       test.describe.configure({ mode: 'serial' })
       test.use({ contextOptions: { reducedMotion: 'reduce' } })
+      const lento = { timeout: 15_000 } // cada imagen, por software, tarda casi un segundo
       const hueco = '[data-escena]'
       const [AYTO, MODELO] = ['#ff8f2b', '#12b4e6']
       type Torre = { id: string; real: Lado; central: Lado }
@@ -434,7 +454,7 @@ test.describe('la ciudad con IA', () => {
         await dibuja(page, 2015)
         for (const anio of [2015, 2019, 2025]) {
           await page.getByRole('slider').fill(String(anio))
-          await expect.poll(async () => mal(await torres(page), IA, anio)).toEqual([])
+          await expect.poll(async () => mal(await torres(page), IA, anio), lento).toEqual([])
           for (const x of await torres(page))
             // Un importe de cero no tiene bloques, y sin bloques no hay color.
             expect([x.real.color, x.central.color], x.id).toEqual([
@@ -451,6 +471,47 @@ test.describe('la ciudad con IA', () => {
         expect(appErrors(errores)).toEqual([])
       })
 
+      test('la cámara vuela a las torres una vez, no la mueve el año y al salir vuelve', async ({
+        page,
+      }) => {
+        test.slow()
+        await pon(page, {})
+        await page.goto(`${RUTA}?anio=2025`, { waitUntil: 'domcontentloaded' })
+        await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
+        const e = page.locator(hueco)
+        await expect(e).toHaveAttribute('data-vista', /\d/, { timeout: 60_000 })
+        const vista = async () =>
+          ((await e.getAttribute('data-vista')) ?? '').split(' ').map(Number)
+        /** A cuántos metros queda de otra, en el eje que más se aparta. */
+        const aparta = async (de: number[]) =>
+          Math.max(...(await vista()).map((v, k) => Math.abs(v - de[k])))
+        const relieve = async () => {
+          await page.getByRole('button', { name: 'Relieve' }).click()
+          await expect(e).not.toHaveAttribute('data-vista')
+          await expect(e).toHaveAttribute('data-vista', /\d/, { timeout: 60_000 })
+        }
+        // Volver a montar la ciudad antes de entrar no quita el vuelo…
+        await relieve()
+        const mia = await vista()
+        await page.getByRole('button', { name: 'Ciudad con IA' }).click()
+        await expect(e).toHaveAttribute('data-torres')
+        await expect.poll(() => aparta(mia), lento).toBeGreaterThan(500)
+        const lejos = await vista()
+        // …ni pasar por 2014, que no tiene torres…
+        for (const anio of ['2014', '2015']) {
+          await page.getByRole('slider').fill(anio)
+          if (anio === '2014') await expect(e).not.toHaveAttribute('data-torres')
+          else await expect(e).toHaveAttribute('data-torres')
+          expect(await aparta(lejos), anio).toBeLessThan(5)
+        }
+        // …y volver a montarla dentro no hace olvidar de dónde se venía.
+        await relieve()
+        await expect(e).toHaveAttribute('data-torres')
+        expect(await aparta(lejos)).toBeLessThan(5)
+        await page.getByRole('button', { name: 'Ciudad real' }).click()
+        await expect.poll(() => aparta(mia), lento).toBeLessThan(5)
+      })
+
       test('con otro fichero miden otra cosa', async ({ page }) => {
         test.slow()
         const otro = structuredClone(IA)
@@ -460,7 +521,7 @@ test.describe('la ciudad con IA', () => {
         ;[servicios.gobierno, servicios.salud] = [servicios.salud, servicios.gobierno]
         await pon(page, { cuerpo: JSON.stringify(otro) })
         await dibuja(page, 2019)
-        await expect.poll(async () => mal(await torres(page), otro, 2019)).toEqual([])
+        await expect.poll(async () => mal(await torres(page), otro, 2019), lento).toEqual([])
         expect(mal(await torres(page), IA, 2019).sort()).toEqual(['gobierno', 'salud'])
       })
 
@@ -482,16 +543,18 @@ test.describe('la ciudad con IA', () => {
             .sort(([, a], [, b]) => Math.abs(b.central - b.real) - Math.abs(a.central - a.real))
             .slice(0, n)
             .map(([id]) => id)
-          const dichos = async () => {
-            const e = page.locator(hueco)
-            const [a, b] = [
-              await e.getAttribute('data-rotulos'),
-              await e.getAttribute('data-fuera'),
-            ]
-            return `${a} ${b}`.trim().split(/ +/).sort()
-          }
-          await expect.poll(dichos).toEqual([...mayores].sort())
-          // Y los que dice que se ven, se ven.
+          // Los dos de una vez: leídos por separado, uno puede ser de antes de colocarlos.
+          const dichos = () =>
+            page
+              .locator(hueco)
+              .evaluate((e: HTMLElement) =>
+                `${e.dataset.rotulos ?? ''} ${e.dataset.fuera ?? ''}`.trim().split(/ +/).sort(),
+              )
+          await expect.poll(dichos, lento).toEqual([...mayores].sort())
+          // Alguno va sobre su torre; y lo que dice que se ve, se ve.
+          await expect(page.locator(hueco)).toHaveAttribute('data-rotulos', /\w/, lento)
+          for (const id of (await page.locator(hueco).getAttribute('data-fuera'))!.split(' '))
+            if (id) await expect(page.locator(`.cp-ciudad__fuera [data-par="${id}"]`)).toBeVisible()
           for (const id of (await page.locator(hueco).getAttribute('data-rotulos'))!.split(' '))
             if (id)
               await expect(page.locator(`.cp-ciudad__pares > [data-par="${id}"]`)).toBeVisible()

@@ -3,7 +3,7 @@ import { tapasDe } from './rotulos'
 
 const SUBE = [14, 32, 50, 68, 86, 104, 122]
 /** Cuántas combinaciones se miran en una imagen antes de quedarse con la mejor. */
-const PASOS = 2000
+const PASOS = 400
 
 /** Los servicios con letrero desde lejos: los que más se separan. Uno igual no se nombra. */
 export const losQueSeNombran = (filas, n) =>
@@ -21,7 +21,7 @@ export const losQueSeNombran = (filas, n) =>
  *
  * @param {object} o
  * @param {{ id: string, x: number | null, y: number, ancho: number, alto: number }[]} o.marcas por importancia
- * @param {{ id: string, i: number, d: number, s: number, f: number }[]} o.torres
+ * @param {{ id: string, i: number, d: number, s: number, f: number, nombrada?: boolean }[]} o.torres
  * @param {number[][]} o.tapas [izquierda, derecha, arriba, abajo]
  * @param {Map<string, { a: number, b: number, k: string }>} [o.antes] para que no salten
  */
@@ -37,16 +37,29 @@ export function coloca({ w, h, marcas, torres, tapas, antes }) {
     const media = ancho / 2
     // Hacia el lado contrario de la torre con nombre que tenga más cerca.
     const vecina = torres
-      .filter((q) => q.id !== id)
+      .filter((q) => q.nombrada !== false && q.id !== id)
       .map((q) => (q.i + q.d) / 2 - x)
       .sort((p, q) => Math.abs(p) - Math.abs(q))[0]
     const lejos = (vecina > 0 ? -1 : 1) * (media - 8)
-    const lados = Math.abs(vecina) < ancho ? [lejos, 0, -lejos] : [0, lejos, -lejos]
+    const orden = Math.abs(vecina) < ancho ? [3, 2, 1, 0, -1, -2, -3] : [0, 1, -1, 2, -2, 3, -3]
+    // Y pegado a lo que estorba, que a veces es el único sitio que queda.
+    const pegado = tapas.flatMap(([i, d]) => [d + 4 + media - x, i - 4 - media - x])
+    const lados = [
+      ...orden.map((n) => (lejos * n) / 3),
+      ...pegado.filter((p) => Math.abs(p) < media - 6),
+    ]
     const sitios = SUBE.flatMap((q) =>
       lados.map((p) => {
         // Junto al borde se corre lo justo para no salirse.
         const [a, b] = [Math.min(w - 5 - media, Math.max(5 + media, x + p)), y - q]
-        return { a, b, x, y, k: `${Math.sign(p)} ${q}`, caja: [a - media, a + media, b - alto, b] }
+        return {
+          a,
+          b,
+          x,
+          y,
+          k: `${Math.round((p / media) * 3)} ${q}`,
+          caja: [a - media, a + media, b - alto, b],
+        }
       }),
     ).filter(
       ({ caja: c }) =>
@@ -55,21 +68,29 @@ export function coloca({ w, h, marcas, torres, tapas, antes }) {
         c[2] > 4 &&
         c[3] < h - 4 &&
         !tapas.some((q) => pisa(c, q, 4)) &&
-        !torres.some((q) => q.id !== id && pisa(c, [q.i, q.d, q.s, q.f], 0)),
+        !torres.some(
+          (q) => q.nombrada !== false && q.id !== id && pisa(c, [q.i, q.d, q.s, q.f], 0),
+        ),
     )
+    // Primero los que no tapan ninguna torre, tampoco las que no llevan nombre.
+    const tapa = (q) => torres.some((x) => x.id !== id && pisa(q.caja, [x.i, x.d, x.s, x.f], 0))
+    sitios.sort((p, q) => tapa(p) - tapa(q))
     const mismo = sitios.findIndex((q) => q.k === antes?.get(id)?.k)
     return mismo > 0 ? [sitios[mismo], ...sitios.filter((_, i) => i !== mismo)] : sitios
   })
 
-  // Con todos a la vez: el sitio que más le gusta a uno puede dejar fuera a otro.
+  // Con todos a la vez: el sitio que más le gusta a uno puede dejar fuera a otro. Los que no
+  // tienen ninguno no entran: con ellos dentro no se acabaría nunca de buscar.
+  const caben = marcas.flatMap(({ id }, i) => (opciones[i].length ? [[id, opciones[i]]] : []))
   let pasos = 0
   let mejor = []
   const prueba = (n, hechos) => {
     if (hechos.length > mejor.length) mejor = hechos
-    if (n === marcas.length || pasos++ > PASOS) return hechos.length === marcas.length
-    for (const o of opciones[n])
-      if (!hechos.some(([, p]) => chocan(o, p)) && prueba(n + 1, [...hechos, [marcas[n].id, o]]))
-        return true
+    if (mejor.length === caben.length || pasos++ > PASOS) return true
+    if (n === caben.length || hechos.length + caben.length - n <= mejor.length) return false
+    const [id, suyas] = caben[n]
+    for (const o of suyas)
+      if (!hechos.some(([, p]) => chocan(o, p)) && prueba(n + 1, [...hechos, [id, o]])) return true
     return prueba(n + 1, hechos)
   }
   prueba(0, [])
@@ -81,15 +102,22 @@ export function coloca({ w, h, marcas, torres, tapas, antes }) {
  * Lo mismo, sin pisar tampoco la lista de los que se quedan fuera. Se empieza siempre sin ella:
  * si se contara la que hay puesta, echaría a los que ya caben y no se iría nunca.
  * @param {(ids: string[]) => number[]} lista lo que ocuparía con esos dentro
+ * @param {string[]} suyos los que irían a la lista si no caben
  */
-export function colocaConLista(pide, lista) {
+export function colocaConLista(pide, lista, suyos) {
   let sale = coloca(pide)
   let dentro = []
-  while (sale.fuera.some((id) => !dentro.includes(id))) {
-    dentro = [...new Set([...dentro, ...sale.fuera])]
-    sale = coloca({ ...pide, tapas: [...pide.tapas, lista(dentro)] })
+  for (;;) {
+    const nuevos = sale.fuera.filter((id) => suyos.includes(id) && !dentro.includes(id))
+    if (!nuevos.length) return { ...sale, fuera: [...dentro, ...sale.fuera] }
+    // El que entra en la lista se queda en ella: si no, crecería hasta echarlos a todos.
+    dentro = [...dentro, ...nuevos]
+    sale = coloca({
+      ...pide,
+      marcas: pide.marcas.filter((q) => !dentro.includes(q.id)),
+      tapas: [...pide.tapas, lista(dentro)],
+    })
   }
-  return sale
 }
 
 /** De cerca caben más letreros. */
@@ -171,10 +199,18 @@ export function creaRotulosPar(m, columnas, alElegir) {
     return de() !== antes
   }
 
+  let viaja = false
   function paso() {
     if (!marcas.length) return
+    // En un vuelo largo no se lee nada, y saltarían de sitio. Al llegar se colocan de cero.
+    const antesViajaba = viaja
+    viaja = m.camara.viajando()
+    capa.style.opacity = viaja ? 0 : 1
+    if (viaja) return
+    if (antesViajaba) puestos = new Map()
     const [w, h] = [caja.clientWidth, caja.clientHeight]
-    if (medidas < 0) mide()
+    // Con el tráfico en marcha se pinta siempre, y nadie pregunta a `haCambiado`.
+    if (performance.now() - medidas > 300) mide()
     const todas = columnas.enPantalla(w, h)
     const una = columnas.elegido()
     const cerca = m.camara.dist() < CERCA
@@ -186,18 +222,24 @@ export function creaRotulosPar(m, columnas, alElegir) {
         const { x, y } = todas.find((q) => q.id === id)
         return { id, x, y, ancho, alto }
       }),
-      torres: todas.filter((q) => q.x !== null && nombrados.includes(q.id)),
+      torres: todas
+        .filter((q) => q.x !== null)
+        .map((q) => ({ ...q, nombrada: !una && nombrados.includes(q.id) })),
       tapas,
       antes: puestos,
     }
-    const sale = colocaConLista(pide, (ids) => {
-      const suyas = marcas.filter((q) => ids.includes(q.id))
-      const ancha = Math.max(...suyas.map((q) => q.ancho))
-      const alta = suyas.reduce((n, q) => n + q.alto + 4, 0)
-      return w < 820
-        ? [8, 8 + ancha, 118, 118 + alta]
-        : [w - 164 - ancha, w - 164, h - 84 - alta, h - 84]
-    })
+    const sale = colocaConLista(
+      pide,
+      (ids) => {
+        const suyas = marcas.filter((q) => ids.includes(q.id))
+        const ancha = Math.max(...suyas.map((q) => q.ancho))
+        const alta = suyas.reduce((n, q) => n + q.alto + 4, 0)
+        return w < 820
+          ? [8, 8 + ancha, 118, 118 + alta]
+          : [w - 164 - ancha, w - 164, h - 84 - alta, h - 84]
+      },
+      una ? [] : nombrados,
+    )
     puestos = sale.puestos
     for (const { id, e } of marcas) {
       const p = puestos.get(id)

@@ -97,13 +97,15 @@ export default function CiudadIa() {
       </p>
       <p style={P}>
         <strong>Qué ciudad se enseña.</strong> Una pasada entera, no una media: la que queda más
-        cerca del medio de las 24, entre las que no tuvieron ningún fallo si las hay. Al lado van
-        siempre la que menos y la que más. La diferencia con el Ayuntamiento se da en euros y nunca
-        como una dirección, porque muchos importes reales responden a cosas que las cuentas no
-        explican. Además, la forma de anotar el gasto cambió en 2015 y en 2019 y el modelo parte de
-        cómo se anotaba en 2014: parte de una diferencia puede venir de ahí. Fuera del periodo
-        electoral sus cifras se pueden descargar, con todas las pasadas, y una comprobación nuestra
-        las vuelve a calcular todas desde ese fichero cada vez que cambia el código.
+        cerca del medio de las 24, entre las que no tuvieron ningún fallo si las hay. La ficha de
+        cada servicio y la tabla dan también la que menos y la que más, y se dice si en otras
+        pasadas la diferencia con el Ayuntamiento sale al revés. La diferencia con el Ayuntamiento
+        se da en euros y nunca como una dirección, porque muchos importes reales responden a cosas
+        que las cuentas no explican. Además, la forma de anotar el gasto cambió en 2015 y en 2019 y
+        el modelo parte de cómo se anotaba en 2014: parte de una diferencia puede venir de ahí.
+        Fuera del periodo electoral sus cifras se pueden descargar, con todas las pasadas, y una
+        comprobación nuestra las vuelve a calcular todas desde ese fichero cada vez que cambia el
+        código.
       </p>
       <p style={P}>
         <strong>Las torres.</strong> En la ciudad con IA se levantan dos por servicio. La naranja es
@@ -111,8 +113,9 @@ export default function CiudadIa() {
         en todas: 100.000 euros si se mira un año y 1.000.000 si se suman los once. Lo que a una le
         falta para llegar a la otra se ve hueco. El marco blanco dice de dónde partía el modelo ese
         año, así que se ve si lo subió o lo bajó: no es lo mismo que darle más o menos que el
-        Ayuntamiento. El sitio de cada torre dice de qué servicio es, no dónde se gasta, y seis
-        servicios sin un sitio en el mapa van en fila al borde del pueblo.
+        Ayuntamiento. Un cambio pequeño no se aprecia en la torre: la cifra está en la ficha. El
+        sitio de cada torre dice de qué servicio es, no dónde se gasta, y seis servicios sin un
+        sitio en el mapa van en fila al borde del pueblo.
       </p>
       <p style={P}>
         <strong>En cuánto difieren los dos repartos.</strong> Es el dinero que está en un servicio

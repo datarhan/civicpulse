@@ -189,12 +189,38 @@ describe('los letreros', () => {
         expect(cruza, `${q.id} sobre ${id}`).toBe(false)
       }
   })
+  it('en un móvil estrecho, la lista no crece hasta quedarse con todos', () => {
+    // Lo que había en pantalla a 375 px cuando pasó.
+    const pide = {
+      w: 351,
+      h: 500,
+      marcas: [
+        { id: 's', x: 182, y: 178, ancho: 123, alto: 19 },
+        { id: 'p', x: 217, y: 164, ancho: 123, alto: 19 },
+        { id: 'g', x: 176, y: 211, ancho: 149, alto: 19 },
+      ],
+      torres: [
+        { id: 's', i: 174, d: 191, s: 178, f: 250 },
+        { id: 'p', i: 211, d: 224, s: 164, f: 175 },
+        { id: 'g', i: 169, d: 184, s: 211, f: 227 },
+      ],
+      tapas: [
+        [8, 343, 8, 105],
+        [299, 343, 118, 162],
+        [8, 343, 294, 424],
+      ],
+    }
+    const lista = (ids) => [8, 157, 118, 118 + 23 * ids.length]
+    const sale = colocaConLista(pide, lista, ['s', 'p', 'g'])
+    expect(sale.puestos.size).toBeGreaterThan(0)
+    expect([...sale.puestos.keys(), ...sale.fuera].sort()).toEqual(['g', 'p', 's'])
+  })
   it('la lista de los que no caben no echa a los que sí caben', () => {
     const marcas = [marca('a', 400, 300), { ...marca('b', 0, 0), x: null }]
     // Con los dos dentro taparía el sitio de «a»; con uno, no.
     const lista = (ids) => [300, 500, 0, ids.length * 150]
     const pide = { w: 1000, h: 800, marcas, torres: [], tapas: [] }
-    expect(colocaConLista(pide, lista).fuera).toEqual(['b'])
+    expect(colocaConLista(pide, lista, ['a', 'b']).fuera).toEqual(['b'])
   })
   it('el que no cabe, está detrás o queda fuera de la imagen va a la lista, no se calla', () => {
     const marcas = [marca('a', 400, 300), marca('b', 5, 300), { ...marca('c', 0, 0), x: null }]
