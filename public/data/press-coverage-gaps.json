@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:49:09.485Z",
+  "generatedAt": "2026-12-29T08:16:30.695Z",
   "windowDays": 14,
   "items": [
     {
@@ -8,87 +8,18 @@
       "label": "Línea de subvenciones de 10.000 euros para asociaciones vecinales en actividades socioculturales y participación asociativa",
       "date": "2026-12-15",
       "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:2",
-      "label": "Contratación · CONTRATACIÓN, Aprobación del expediente administrativo de contratación para el suministro, retirada e instalación del nuevo pavimento de césped artificial del estadio de fútbol Roberto Gil de Riba-roja de Túria, en régimen de arrendamiento, con opción de compra, por procedimiento abierto mejor relación calidad-precio, varios criterios de adjudicación, con condiciones especiales de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 12 y ODS 13, contrato sujeto a regulación armonizada, siendo su tramitación anticipada",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:3",
-      "label": "Hacienda · TESORERÍA, Operación de Tesorería 2026-2027",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:5",
-      "label": "Urbanismo · URBANISMO, Propuesta al Pleno relativa a la solicitud de expropiación de la parcela R.C 9199608YJ0799N0001FA (Sin dictaminar)",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:6",
-      "label": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:7",
-      "label": "Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la revisión de la ubicación de los colegios electorales y la división de algunas mesas electorales",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:8",
-      "label": "Seguridad · Urgencia 8.1.RRHH, Aumento cantidades destinadas a operativos de la Policía Local",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:9",
-      "label": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la aprobación del Plan de Disposición de Fondos de la Tesorería del Ayuntamiento de Riba-roja de Túria ejercicio 2026 y siguientes",
-      "date": "2026-12-14",
-      "keyword": ""
-    },
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:10",
-      "label": "Hacienda · TESORERÍA, Dación cuenta al Pleno de la información trimestral correspondiente al Tercer Trimestre de 2026: Cálculo del Período Medio de Pago a proveedores e Informe trimestral de seguimiento de deuda comercial",
-      "date": "2026-12-14",
-      "keyword": ""
     }
   ],
-  "covered": [
-    {
-      "kind": "pleno-item",
-      "refId": "t60my8:4",
-      "label": "Innovación · INNOVACIÓN, Declaración de carácter excepcional y elevación de los porcentajes del artículo 174.3 del TRLRHL para el gasto plurianual derivado del Convenio de colaboración nº 10/2026 con la Red de Institutos Tecnológicos de la Comunitat Valenciana (REDIT), y autorización y disposición del gasto (fase AD).(Sin dictaminar)",
-      "date": "2026-12-14",
-      "articleId": "pb4fem",
-      "outlet": "El Periódico de Aquí",
-      "shared": [
-        "innovacion",
-        "redit"
-      ]
-    }
-  ],
+  "covered": [],
   "stats": {
-    "plenoItemsUncovered": 8,
+    "plenoItemsUncovered": 0,
     "promisesUncovered": 1,
-    "candidatesExamined": 10,
-    "tramitesExcluidos": 3,
-    "titularesConsiderados": 16
+    "candidatesExamined": 1,
+    "tramitesExcluidos": 0,
+    "titularesConsiderados": 15
   },
   "builtFrom": {
-    "plenos-agendas.json": "1c04b025d44d",
+    "plenos-agendas.json": "6d0d7a7f00b3",
     "press-claims-verified.json": "0627c8cfd716",
     "press.json": "5093554900cb",
     "promises.json": "fea8947324ef"

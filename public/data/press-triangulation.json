@@ -1,11 +1,10 @@
 {
-  "generatedAt": "2026-12-28T13:49:09.483Z",
+  "generatedAt": "2026-12-29T08:16:30.693Z",
   "clusters": [
     {
       "clusterId": "1fjk2rc",
       "articleIds": [
         "1jyax7s",
-        "44du5s",
         "6ag2pr",
         "7x2o0w",
         "rsptzo",
@@ -18,11 +17,10 @@
         "Diario de Sevilla",
         "El Periódico de Aquí",
         "LaSexta",
-        "Levante-EMV",
         "Mundo Deportivo"
       ],
       "fuentesOficiales": [],
-      "earliestDate": "2026-11-29T08:00:00.000Z",
+      "earliestDate": "2026-11-30T08:00:00.000Z",
       "latestDate": "2026-12-21T15:07:31.000Z",
       "verdictMix": {
         "verificado": 0,
@@ -85,7 +83,7 @@
     "triangulated3Plus": 2
   },
   "builtFrom": {
-    "plenos-agendas.json": "1c04b025d44d",
+    "plenos-agendas.json": "6d0d7a7f00b3",
     "press-claims-verified.json": "0627c8cfd716",
     "press.json": "5093554900cb",
     "promises.json": "fea8947324ef"
