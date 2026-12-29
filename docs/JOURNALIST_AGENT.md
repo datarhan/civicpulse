@@ -131,6 +131,8 @@ npm run correct-journalist-report -- <reportId> \
     --amend-reason <i> --new "<motivo nuevo>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"
 npm run correct-journalist-report -- <reportId> \
     --redact <campo> --new "<texto>" --reason "<≥20 chars>" --editor "<Nombre Apellido>"
+npm run correct-journalist-report -- <reportId> \
+    --birth-year-only --reason "<≥20 chars>" --editor "<Nombre Apellido>"
 
 npm run journalist:archive -- <assignmentId> --superseded-by <newAssignmentId> \
     --reason "<≥20 chars>" [--curator "<name>"] [--dry-run]
@@ -238,7 +240,7 @@ dialnet-search / hemeroteca-search`, AND those six are now present in the
   `looksLikePdf()` helper and routes them through `fetchPdfUrl`
   (pdf-parse) instead of `fetchUrl` (HTML). Validated against the PSOE
   flyer: same URL now returns 871 chars of clean text, which the regex
-  extractor parses into DOB `1966-04-09`, birthplace `RIBA-ROJA DE
+  extractor parses into a birth date, birthplace `RIBA-ROJA DE
 TÚRIA`, 4 degrees, 4 career spans. The bio-extract LLM stage receives
   the same body, so subsequent biography drafts populate
   identity/education/career-professional from PDFs the agent finds via
@@ -332,6 +334,12 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
   cannot tell a lone surname from the subject's). It also cuts the excerpt of an
   external source, marking each cut «[…]». The git history is public and keeps
   the text.
+- **`--birth-year-only` leaves only the year of birth** (2026-12-29), in every
+  field of the report at once and with one signed ledger row. In our prose the
+  sentence is rewritten («nació en 1966»); in an excerpt or an earlier ledger row
+  the cut is marked («[…] 1966»). `promote-report` applies the same rule to what
+  it publishes, the pages print the year whatever the data holds,
+  and drafts keep the full date. No age is shown: a year does not give one.
 - **…and a seventh, `timeline[<index>].label`** (2026-10-18), to reword one
   dated event — a 2023 row still said a councillor «percibe» a salary the
   pleno had since raised. The wording only: the date and the sources are what
@@ -358,7 +366,7 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
     index. Six bios corrected to «804 expedientes, adjudicados o no» still said
     «Las comprobaciones nominales (804 contratos, …)» in their gaps. The reason
     only; one gaps-detected section, one row with that name, no blank, no no-op.
-  - Except on `--redact`, the correction CLI does not re-export `public/data/souls/<slug>.md`: after
+  - Except on `--redact` and `--birth-year-only`, the correction CLI does not re-export `public/data/souls/<slug>.md`: after
     a correction run `npm run journalist:export-soul -- <assignmentId>`, or
     `journalist-souls.test.ts` goes red.
 

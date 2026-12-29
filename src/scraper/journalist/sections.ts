@@ -14,7 +14,14 @@ import {
   type SparklinePoint,
   type TimelineEvent,
 } from './types'
-import { ISO_DATE, JournalistValidationError, must, SLUG_RE, URL_RE } from './core'
+import {
+  ISO_DATE,
+  ISO_DATE_OR_YEAR,
+  JournalistValidationError,
+  must,
+  SLUG_RE,
+  URL_RE,
+} from './core'
 
 export function validateSection(
   s: unknown,
@@ -116,8 +123,8 @@ export function validateSection(
         must(typeof e === 'object' && e !== null, `${here}.payload.events[${ei}] must be object`)
         const ev = e as Record<string, unknown>
         must(
-          typeof ev.date === 'string' && ISO_DATE.test(ev.date),
-          `${here}.payload.events[${ei}].date must be ISO date`,
+          typeof ev.date === 'string' && ISO_DATE_OR_YEAR.test(ev.date),
+          `${here}.payload.events[${ei}].date must be ISO date or YYYY`,
         )
         must(
           typeof ev.label === 'string' && ev.label.length >= 3,
@@ -303,8 +310,8 @@ export function validateSection(
         )
       if (p.dateOfBirth !== undefined)
         must(
-          typeof p.dateOfBirth === 'string' && ISO_DATE.test(p.dateOfBirth),
-          `${here}.payload.dateOfBirth must be ISO date`,
+          typeof p.dateOfBirth === 'string' && ISO_DATE_OR_YEAR.test(p.dateOfBirth),
+          `${here}.payload.dateOfBirth must be ISO date or YYYY`,
         )
       if (p.birthplace !== undefined)
         must(typeof p.birthplace === 'string', `${here}.payload.birthplace must be string`)

@@ -97,13 +97,7 @@ export function IdentityCard({ payload, sourceMap }) {
           <>
             <dt style={labelStyle}>Nacimiento</dt>
             <dd style={cellStyle}>
-              {formatEventDate(payload.dateOfBirth)}
-              {ageFromDate(payload.dateOfBirth) != null && (
-                <span style={{ color: 'var(--ink50)' }}>
-                  {' '}
-                  · {ageFromDate(payload.dateOfBirth)} años
-                </span>
-              )}
+              {anyoDeNacimiento(payload.dateOfBirth)}
               <CitationPills ids={payload.sourceIds} sourceMap={sourceMap} />
             </dd>
           </>
@@ -947,16 +941,9 @@ export function formatEventDate(iso) {
   return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 
-// Current age from an ISO birth date (render-time, deterministic).
-export function ageFromDate(iso) {
-  const d = new Date(`${iso}T12:00:00`)
-  if (Number.isNaN(d.getTime())) return null
-  const now = new Date()
-  let age = now.getFullYear() - d.getFullYear()
-  const m = now.getMonth() - d.getMonth()
-  if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age -= 1
-  return age
-}
+// Sólo el año, traiga lo que traiga el dato: el día y el mes no se publican
+// (src/scraper/journalist/nacimiento.ts), y sin ellos la edad no se sabe.
+export const anyoDeNacimiento = (iso) => iso.slice(0, 4)
 
 function formatYearSpan(start, end, openLabel = '') {
   if (start === undefined && end === undefined) return ''

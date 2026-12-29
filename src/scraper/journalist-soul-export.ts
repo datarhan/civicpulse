@@ -201,7 +201,10 @@ function renderSection(section: ReportSection, cite: CiteFn, _sources: SourceCit
       const p = section.payload
       const lines = ['## Identidad']
       const cId = cite(p.sourceIds)
-      if (p.dateOfBirth) lines.push(`- **Fecha de nacimiento:** ${p.dateOfBirth}${cId}`)
+      if (p.dateOfBirth)
+        lines.push(
+          `- **${p.dateOfBirth.length === 4 ? 'Año' : 'Fecha'} de nacimiento:** ${p.dateOfBirth}${cId}`,
+        )
       if (p.birthplace) lines.push(`- **Lugar de nacimiento:** ${p.birthplace}${cId}`)
       if (p.residence) lines.push(`- **Residencia:** ${p.residence}${cId}`)
       if (p.nationality) lines.push(`- **Nacionalidad:** ${p.nationality}${cId}`)

@@ -40,6 +40,7 @@ import {
   type JournalistReportDraft,
   type JournalistReportsSnapshot,
 } from '../src/scraper/journalist'
+import { dejarSoloAnyo } from '../src/scraper/journalist/nacimiento'
 import { pruneUncitedSources } from '../src/scraper/journalist-agent/builders'
 import { blocks, checkCitations, type ReportLike } from '../src/scraper/citation-check'
 import { classifyUrl, type UrlVerdict } from './lib/doc-fetch'
@@ -276,7 +277,7 @@ async function main(): Promise<void> {
     }
   }
 
-  const report: JournalistReport = {
+  const completo: JournalistReport = {
     ...(base as Omit<JournalistReportDraft, 'requiresHumanApproval'>),
     sources: citedSources,
     warnings: publishableWarnings(triaged),
@@ -286,6 +287,14 @@ async function main(): Promise<void> {
     corrections: [],
     response: null,
   }
+
+  // Se publica el año de nacimiento, no el día ni el mes; el borrador los conserva.
+  const soloAnyo = dejarSoloAnyo(completo)
+  const report = soloAnyo?.report ?? completo
+  if (soloAnyo)
+    process.stdout.write(
+      `[promote-report] fecha de nacimiento → sólo el año, en: ${soloAnyo.campos.join(' · ')}\n`,
+    )
 
   // Run BEFORE --edit returns: the point of --edit is to see what would be
   // published, and "would this be refused?" is part of that.

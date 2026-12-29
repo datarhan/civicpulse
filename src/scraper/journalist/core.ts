@@ -12,6 +12,8 @@ export class JournalistValidationError extends Error {
 }
 
 export const ISO_DATE = /^\d{4}-\d{2}-\d{2}/
+/** Un nacimiento publicado lleva sólo el año (`nacimiento.ts`). */
+export const ISO_DATE_OR_YEAR = /^\d{4}(?:$|-\d{2}-\d{2})/
 export const ISO_FULL = /^\d{4}-\d{2}-\d{2}T/
 export const URL_RE = /^https?:\/\/\S+$/
 export const SLUG_RE = /^[a-z0-9][a-z0-9-]*$/
