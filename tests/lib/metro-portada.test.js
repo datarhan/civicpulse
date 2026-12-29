@@ -2,10 +2,10 @@
  * Qué horario del metro publica la portada, y por qué ese.
  *
  * Hay dos fuentes y la portada elegía mal. `useMetroSchedule` lee el GTFS de FGV
- * —`public/data/metro-schedule.json`—, que se regenera cada noche y sigue
- * declarando `validThrough: 2025-12-31`: caducó hace meses porque FGV no ha
- * republicado el feed. `useNextMetro` es la tabla transcrita a mano de fgv.es,
- * con `validUntil: 2026-12-31`, que es la que está EN VIGOR. La cabecera hacía
+ * —`public/data/metro-schedule.json`—, que durante 2026 se regeneraba cada noche
+ * de una copia que declaraba `validThrough: 2025-12-31`. `useNextMetro` es la
+ * tabla transcrita a mano de fgv.es, con `validUntil: 2026-12-31`, que era la que
+ * estaba EN VIGOR. La cabecera hacía
  * `gtfs ? gtfs : transcripcion`, o sea que prefería la caducada por el mero
  * hecho de que contestara, y encima imprimía debajo «FGV no ha republicado».
  *

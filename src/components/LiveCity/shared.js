@@ -3,8 +3,8 @@ import { useEffect } from 'react'
 import { useMap } from 'react-leaflet'
 
 /** Map each local station's OSM name to the GTFS slug in
- *  metro-schedule.json. Keep in sync with TARGET_STOPS in
- *  scripts/scrape-fgv-gtfs.ts. */
+ *  metro-schedule.json. Keep in sync with PARADAS in
+ *  src/scraper/fgv-gtfs.ts. */
 export const GTFS_SLUG_BY_NAME = {
   'Riba-roja de Túria': 'riba-roja-de-turia',
   'Masia de Traver': 'masia-de-traver',

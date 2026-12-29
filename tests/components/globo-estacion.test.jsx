@@ -33,6 +33,8 @@ function sirveGtfs(validThrough) {
           generatedAt: '2026-09-14T00:00:00.000Z',
           source: { feed: 'Metrovalencia (FGV) GTFS static' },
           validThrough,
+          semana: { 1: 'a', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 's', 7: 'd' },
+          fechas: {},
           stops: {
             'riba-roja-de-turia': {
               id: 'riba-roja-de-turia',
@@ -42,11 +44,12 @@ function sirveGtfs(validThrough) {
                 L9: {
                   directions: [
                     {
+                      sentido: 'ida',
                       heading: 'València',
                       departures: {
-                        weekday: ['06:06', '13:02', '23:36'],
-                        saturday: ['07:06'],
-                        sunday: ['07:36'],
+                        a: [366, 782, 1416], // 6:06, 13:02 y 23:36
+                        s: [426],
+                        d: [456],
                       },
                     },
                   ],

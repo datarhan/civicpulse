@@ -22,7 +22,7 @@ snapshots instead of fetching.
 
 **Exceptions** (parser is inline in the script, or the output name differs):
 `build-cpv-labels`, `compute-dept-stats` (writes into `plenos-agendas.json.stats`),
-`compute-press-analytics`, `scrape-fgv-gtfs` (→ `metro-schedule.json`),
+`compute-press-analytics`, `scrape-fgv-gtfs` (→ `metro-schedule.json` + `metro-dia.json`),
 `scrape-officials`, `scrape-pleno-agendas` (→ `plenos-agendas.json`),
 `scrape-promise-suggestions`, `scrape-transparency` (→ `transparency-docs.json`).
 
@@ -836,8 +836,8 @@ overwrites it. Change the bot's SQLite instead.
 
 ### Metrovalencia GTFS static schedule (L9 + L2 at 4 local stations)
 
-- **Pipeline** — `scrape-fgv-gtfs.ts` → `metro-schedule.json`
-- **Source** — **MobilityDatabase mdb-1054** mirror of FGV's Google-Transit feed (FGV's own URL is inside-CDN only). Parses `calendar_dates.txt` + `stop_times.txt` + `trips.txt`; services classified by dominant day-of-week
+- **Pipeline** — `scrape-fgv-gtfs.ts` → `src/scraper/fgv-gtfs.ts` (parser, fixture `tests/fixtures/fgv-gtfs_2026-12-13/`) + `src/scraper/fgv-gtfs-eleccion.ts` (which feed) → `metro-schedule.json` (departures per station and timetable, and which timetable rules each date) + `metro-dia.json` (the trips of a normal week through those stations)
+- **Source** — FGV's own feed, `metrovalencia.es/google_transit_feed/google_transit.zip`; the **MobilityDatabase mdb-1054** copy only if FGV's cannot be used (it sat on a feed that ended 2025-12-31 all through 2026). Read **date by date** from `calendar.txt` + `calendar_dates.txt`: sorting services into weekday/Saturday/Sunday dropped the Sunday one, which also runs on public holidays. A feed out of force is never written; with none usable the published file stays, and `check:cadence` warns 14 days before it expires
 - **Surfaces** — Direction D topbar L9 chip (real next departure) + StylizedMap `GtfsSchedulePopup` (both directions per line on click)
 
 ### Municipal facts (area 57.5 km², 125 m alt., coords, INE/OSM/GeoNames/Commons cross-refs + images)

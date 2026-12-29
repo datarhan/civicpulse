@@ -3,14 +3,14 @@
  * Qué horario del metro publica la portada: el que está EN VIGOR, no el que
  * conteste primero.
  *
- * Hay dos fuentes y no son intercambiables. El GTFS estático de FGV
+ * Hay dos fuentes y no son intercambiables: el GTFS estático de FGV
  * —`public/data/metro-schedule.json`, que `useMetroSchedule` sirve por
- * `findNext(slug, now)`— se regenera cada noche y sigue declarando
- * `validThrough: 2025-12-31`, porque FGV no ha republicado el feed. La tabla
- * transcrita a mano de fgv.es —`useNextMetro`— declara `validUntil: 2026-12-31`
- * y es la que rige hoy. La cabecera hacía `gtfs ? gtfs : transcripcion`, así que
- * publicaba la caducada por el mero hecho de responder, y debajo imprimía «FGV
- * no ha republicado»: las salidas de un horario y el descargo de otro.
+ * `findNext(slug, now)`— y la tabla transcrita a mano de fgv.es —`useNextMetro`—.
+ * Cada una dice hasta cuándo vale. Durante 2026 el GTFS que leíamos, una copia
+ * ajena que nadie renovaba, declaraba `validThrough: 2025-12-31`, y la cabecera
+ * hacía `gtfs ? gtfs : transcripcion`: publicaba el caducado por el mero hecho de
+ * responder, con el descargo del otro debajo. Desde el 29-12-2026 se lee el de la
+ * web de FGV; la regla se queda, porque el siguiente también caducará.
  *
  * De ahí las reglas, en este orden:
  *
@@ -32,9 +32,9 @@
  * saber cuál de las dos cosas es.)
  *
  * La aritmética de las salidas no vive aquí: la tabla transcrita la fija
- * `tests/parse-next-metro.test.ts` y el GTFS lo normaliza `findNext` —incluido el
- * `+` de las salidas de después de medianoche, como «00:17+»—. Esto sólo elige
- * entre dos respuestas ya hechas.
+ * `tests/parse-next-metro.test.ts` y la del GTFS es de `lib/horario-metro.js`, con
+ * las salidas de pasada la medianoche. Esto sólo elige entre dos respuestas ya
+ * hechas.
  *
  * El globo de estación del mapa pregunta lo mismo: `vigenciaDe` y `pieDelHorario`
  * viven aquí para que la portada y el mapa no puedan decir dos cosas distintas

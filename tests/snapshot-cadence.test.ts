@@ -91,3 +91,32 @@ describe('data-freshness', () => {
     }
   })
 })
+
+describe('un horario que caduca: la edad del fichero no lo dice', () => {
+  // La nocturna reescribía cada noche un horario caducado hacía un año, con el sello de hoy.
+  const METRO: DatasetExpectation[] = [
+    { file: 'metro-schedule.json', cls: 'nightly', maxAgeDays: 14, minValidityDays: 14 },
+  ]
+  const de = (validityDays: number | null, ageDays = 0) =>
+    classifyFreshness([{ file: 'metro-schedule.json', ageDays, validityDays }], METRO)[0]
+
+  it('avisa con catorce días o menos por delante, y no antes', () => {
+    expect(de(15).status).toBe('ok')
+    expect(de(14).status).toBe('stale')
+    expect(de(-363).status).toBe('stale')
+    expect(de(14).note).toMatch(/14d/)
+  })
+
+  it('una validez que no se puede leer no es validez', () => {
+    expect(de(null).status).toBe('stale')
+  })
+
+  it('y la edad se sigue mirando', () => {
+    expect(de(100, 15).status).toBe('stale')
+  })
+
+  it('los dos ficheros del metro están en el registro, con su margen', () => {
+    for (const f of ['metro-schedule.json', 'metro-dia.json'])
+      expect(DEFAULT_EXPECTATIONS.find((e) => e.file === f)?.minValidityDays, f).toBe(14)
+  })
+})
