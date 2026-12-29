@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { esTextoRetirado } from '../src/lib/texto-retirado.js'
 import { CorrectionLog } from '../src/pages/AgenteReporte'
 
 /**
@@ -144,6 +145,13 @@ describe('CorrectionLog: la ventana enseña lo que cambió', () => {
         if (c.original === c.corrected || !c.original) continue
         distintas += 1
         const { container } = render(<CorrectionLog corrections={[c]} />)
+        // Una redacción no enseña el texto anterior: dice que no se reproduce.
+        if (esTextoRetirado(c.original)) {
+          expect(container.querySelector('del'), `${r.id} · ${c.field}`).toBeNull()
+          expect(container.textContent).toContain('no se reproduce')
+          cleanup()
+          continue
+        }
         const v = versiones(container)
         expect(v.retirado, `${r.id} · ${c.field}`).not.toBe(v.vigente)
         cleanup()

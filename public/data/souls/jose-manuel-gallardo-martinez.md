@@ -24,26 +24,24 @@
 
 ## Declaraciones financieras
 - **2023** — Bienes declarados · 5505,72 € [^6][^7]
-  - Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Es, tras la declaración a cero de Paula Navarro, el patrimonio más modesto de la corporación — sin inmuebles y sin deudas. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.
+  - Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.
 - **2023** — Actividad empresarial [^5][^4]
   - Sin actividad empresarial: su actividad declarada es el empleo por cuenta ajena como trabajador social en dos entidades del tercer sector — Asociación APRODIS (desde 2019) y Fundación FESORD CV (desde 2022). Sin dedicación municipal, el empleo es compatible con el régimen de asistencias.
 - **2023** — Salario público [^8]
-  - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
+  - Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.
 
 ## Identidad y cargo público
-José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio municipio y **trabajador social de profesión**, es el concejal más joven de la oposición y el de perfil más especializado en servicios sociales: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector. [^1][^2][^9]
+José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector. [^1][^2][^9]
 
 ## Elección y nombramiento
 Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del concejal socialista Rafael Gómez Sánchez —, sin obtener entonces el acta. En 2023 encabezó la lista de Esquerra Unida-Podem y logró el escaño.
 
 La sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa. Como cabeza de lista, presentó **candidatura a la Alcaldía**: obtuvo **0 votos** en la votación de investidura (la coalición cuenta con un solo concejal), en la que fue proclamado alcalde Robert Raga con 11 votos.
 
-En el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Esquerra Unida-Podem**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión). [^10][^11][^12][^13][^9][^14][^8]
+En el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Esquerra Unida-Podem**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión, y el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €. [^10][^11][^12][^13][^9][^14][^8][^15]
 
 ## Un trabajador social en la oposición
-La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato Intermunicipal Francisco Esteve (2017-2018) y, en 2016, coordinó el **Plan de Ocio y Formación para personas con diversidad funcional de Riba-roja** a través de la Asociación Orilla-Actúa. Desde 2019 es **trabajador social en la Asociación APRODIS** (intervención familiar, dependencia y diversidad funcional) y desde 2022 en la **Fundación FESORD CV** (atención a personas sordas).
-
-Ese perfil —un profesional de los servicios sociales que se sienta en la oposición— es infrecuente en la corporación y hace de él un concejal especializado precisamente en las materias que su formación y su empleo cubren a diario. [^3][^4][^2]
+La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato Intermunicipal Francisco Esteve (2017-2018) y, en 2016, coordinó el **Plan de Ocio y Formación para personas con diversidad funcional de Riba-roja** a través de la Asociación Orilla-Actúa. Desde 2019 es **trabajador social en la Asociación APRODIS** (intervención familiar, dependencia y diversidad funcional) y desde 2022 en la **Fundación FESORD CV** (atención a personas sordas). [^3][^4][^2]
 
 ## Relaciones
 - concejal único y portavoz; cabeza de lista, candidato a la Alcaldía (0 votos); antes n.º 2 de EUPV en 2019 → **Grupo Municipal Esquerra Unida-Podem (unipersonal)** _(partido)_ [^9][^13][^10]
@@ -52,7 +50,7 @@ Ese perfil —un profesional de los servicios sociales que se sienta en la oposi
 ## Conexiones documentadas y comprobaciones de este medio
 Comprobaciones deterministas sobre los datos abiertos municipales: el barrido nominal de la totalidad de adjudicatarios registrados (contratos y licitaciones del mirror Gobierto/PLACSP) devuelve **0 coincidencias** para «Gallardo Martínez» y **0** para las entidades del tercer sector de su trayectoria (APRODIS, FESORD, Orilla-Actúa). Ninguna consta como adjudicataria del Ayuntamiento bajo esos nombres.
 
-Límites declarados: la homonimia es notable en su caso (el nombre «José» y el apellido «Gallardo Martínez» arrojan numerosos resultados de otras personas y municipios, descartados uno a uno) y el cabeza de su lista de 2019, Rafael Gómez Muñoz, no debe confundirse con el concejal socialista Rafael Gómez Sánchez; las relaciones personales no dejan rastro en fuentes públicas — este medio no publica asociaciones sin documento. [^15][^10]
+Límites declarados: la homonimia es notable en su caso (el nombre «José» y el apellido «Gallardo Martínez» arrojan numerosos resultados de otras personas y municipios, descartados uno a uno) y el cabeza de su lista de 2019, Rafael Gómez Muñoz, no debe confundirse con el concejal socialista Rafael Gómez Sánchez; las relaciones personales no dejan rastro en fuentes públicas — este medio no publica asociaciones sin documento. [^16][^10]
 
 ## Cronología
 - **2017-06-30** — Grado en Trabajo Social (Universitat de València, 2013-2017); ya con experiencia como integrador social y coordinador del plan municipal de diversidad funcional (2016) [^2][^3]
@@ -71,6 +69,32 @@ Límites declarados: la homonimia es notable en su caso (el nombre «José» y e
 - **Ingresos por asistencias:** Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.
 - **Resultado de EUPV en 2019:** Consta su candidatura n.º 2 en 2019, pero la asignación exacta de escaños de la coalición de izquierda aquel mandato no se detalla en las fuentes consultadas más allá de que él no obtuvo acta hasta 2023.
 - **Familia y relaciones personales:** Sin fuente pública lícita; este medio no las investiga ni publica.
+
+## Bitácora de correcciones
+- **2026-12-28** · Sergei Lutchenko · `narrative.Identidad y cargo público.bodyMarkdown`
+  - antes: «José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio mun…»
+  - después: «José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio muni…»
+  - motivo: No es el más joven de la oposición: en la Mesa de Edad de 17-06-2023 estuvo, como la de menor edad, una concejala de otro grupo de la oposición. Se quita también una comparación de perfiles sin fuente.
+- **2026-12-28** · Sergei Lutchenko · `narrative.Elección y nombramiento.bodyMarkdown`
+  - antes: «Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del con…»
+  - después: «Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del con…»
+  - motivo: Las asistencias se actualizaron el 16-03-2026.
+- **2026-12-28** · Sergei Lutchenko · `sources.src-075`
+  - antes: «»
+  - después: «Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf»
+  - motivo: Acta que actualiza el importe de las asistencias en marzo de 2026.
+- **2026-12-28** · Sergei Lutchenko · `financial[2].description`
+  - antes: «Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.»
+  - después: «Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percib…»
+  - motivo: La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.
+- **2026-12-28** · Sergei Lutchenko · `financial[0].description`
+  - antes: «Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Es, tras la declaración a cero de Paula Navarro, el patrimonio más modesto de la corp…»
+  - después: «Declaración de bienes al tomar posesión (2023): 0,00 € en bienes inmuebles + 5.505,72 € en otros bienes = 5.505,72 € de activo; pasivo declarado: 0,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP…»
+  - motivo: La comparación sólo valía para el activo: descontadas las deudas, la tabla del BOP n.º 180, de 15-09-2023, recoge patrimonios menores.
+- **2026-12-28** · Sergei Lutchenko · `narrative.Un trabajador social en la oposición.bodyMarkdown`
+  - antes: «La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato In…»
+  - después: «La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato In…»
+  - motivo: Se quita un párrafo que comparaba su perfil con el del resto de la corporación sin una fuente que lo sostenga.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que no construyó identidad/formación/carrera pese al CV disponible; reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 02-02-1993 — trabajador social de profesión (grado Trabajo Social UV + máster bienestar social + máster profesorado + técnico integración social), con trayectoria en el tercer sector local: coordinación del plan municipal de diversidad funcional vía Asociación Orilla-Actúa (2016), integrador social en el Patronato Fco Esteve (2017-2018), trabajador social en APRODIS (desde 2019) y FESORD CV (desde 2022). Actas: cabeza de Esquerra Unida-Podem, electo+juramento, candidato a alcalde con 0 votos, grupo unipersonal+portavoz, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 5.505,72 € (0 inmuebles + 5.505,72 otros — el segundo más modesto tras el 0 de Navarro), pasivo 0. HOMONIMIA gestionada: descartadas una a una las coincidencias web del nombre común; y el cabeza de su lista de EUPV 2019 (BOP n.º 82, puesto 2), Rafael Gómez MUÑOZ, se distingue explícitamente del concejal socialista Rafael Gómez Sánchez. Sus empleadores del tercer sector no constan como adjudicatarios municipales (nombres distintos de cualquier contratista; sin documento que los vincule). Barridos: 0 Gallardo/APRODIS/FESORD/Orilla. Eliminada la narrativa de «Menciones en boletines» (src-019 = boilerplate de navegación BOE). legalSensitivity medium (0 tokens judiciales). Nota pública genérica, sin citar contenido excluido.
@@ -109,8 +133,10 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que n
     «Votos a favor de D. Alberto Jose Gimeno Calvo Votos a favor de __7 Votos a favor de D. Jose Luis Fernández Santamaria. Votos a favor de __1 Votos a favor de D. Jose Manuel Gallardo Martínez Votos a favor de __0»
 [^14]: Acta organización 07-07-2023 — Comisión Informativa: EU-Podem, titular Gallardo (único miembro, en las cinco comisiones) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/2172018/filesGroup/20230707-10-P.pdf>
     «Grupo Municipal Esquerra Unida- Podem: Unides Titular: D. José Manuel Gallardo Martínez»
-[^15]: Barrido determinista de adjudicatarios en tenders.json (comprobación de este medio) · recuperado 2026-07-31 · <https://www.civicpulse.es/data/tenders.json> · local: `public/data/tenders.json`
+[^15]: Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · publicado 2026-03-16 · recuperado 2026-12-28 · <https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf>
+    «Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €»
+[^16]: Barrido determinista de adjudicatarios en tenders.json (comprobación de este medio) · recuperado 2026-07-31 · <https://www.civicpulse.es/data/tenders.json> · local: `public/data/tenders.json`
     «Barrido nominal sobre todos los adjudicatarios registrados (contratos + licitaciones Gobierto/PLACSP): 0 coincidencias para «Gallardo Martínez», y 0 para las entidades sociales de su trayectoria (APRODIS, FESORD, Orilla-Actúa). Ninguna consta como adjudicataria del Ayuntamiento…»
 
 ---
-> _Asignación: `a-jmgallardo-bio` · Informe: `r-jmgallardo-bio-2026-07-31` · 15 fuentes consultadas en total. Para correcciones o derecho de réplica, abrir una issue en github.com/datarhan/civicpulse._
+> _Asignación: `a-jmgallardo-bio` · Informe: `r-jmgallardo-bio-2026-07-31` · 16 fuentes consultadas en total. Para correcciones o derecho de réplica, abrir una issue en github.com/datarhan/civicpulse._

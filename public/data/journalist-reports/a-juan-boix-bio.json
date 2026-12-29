@@ -52,7 +52,7 @@
       "payload": {
         "items": [
           {
-            "role": "Concejal, n.º 5 del Grupo Municipal Popular («Independiente»); titular en tres comisiones informativas",
+            "role": "Concejal del Grupo Municipal Popular («Independiente»)",
             "org": "Ayuntamiento de Riba-roja de Túria",
             "startYear": 2023,
             "sourceIds": [
@@ -72,7 +72,7 @@
             "year": 2023,
             "metric": "declared-assets",
             "amountEuros": 329314.73,
-            "description": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Es el mayor activo total declarado de la corporación 2023, con un endeudamiento casi nulo. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+            "description": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
             "sourceIds": [
               "src-065",
               "src-067"
@@ -89,7 +89,7 @@
           {
             "year": 2023,
             "metric": "salary",
-            "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+            "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección, cargo y patrimonio». El total anual percibido no consta en los snapshots consultados.",
             "sourceIds": [
               "src-064"
             ]
@@ -120,13 +120,13 @@
           },
           {
             "id": "n2",
-            "label": "Grupo Municipal Popular (5/7 «Independiente»)",
+            "label": "Grupo Municipal Popular",
             "tone": "civic",
             "kind": "party"
           },
           {
             "id": "n3",
-            "label": "Comisiones informativas (Innovación · Educación · Inclusión)",
+            "label": "Comisiones informativas (2023: Innovación · Educación · Inclusión)",
             "tone": "neutral",
             "kind": "entity"
           }
@@ -143,7 +143,7 @@
           {
             "from": "n1",
             "to": "n3",
-            "relation": "titular por su grupo en tres comisiones informativas",
+            "relation": "titular por su grupo en tres comisiones informativas (acta 07-07-2023)",
             "sourceIds": [
               "src-063"
             ]
@@ -357,7 +357,7 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T18:35:11.894Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros) — el MAYOR patrimonio total de toda la corporación — con pasivo casi nulo (3.626 €); actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
+  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros), con pasivo de 3.626 €; actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
   "corrections": [
     {
       "field": "narrative.Identidad y cargo municipal.bodyMarkdown",
@@ -412,6 +412,62 @@
       "original": "Declaración de bienes: activo 329.314,73 € (el mayor de la corporación) · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
       "corrected": "Declaración de bienes: activo 329.314,73 € · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)",
       "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "financial[0].description",
+      "original": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Es el mayor activo total declarado de la corporación 2023, con un endeudamiento casi nulo. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+      "corrected": "Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "financial[2].description",
+      "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+      "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección, cargo y patrimonio». El total anual percibido no consta en los snapshots consultados.",
+      "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "career-political[0].role",
+      "original": "Concejal, n.º 5 del Grupo Municipal Popular («Independiente»); titular en tres comisiones informativas",
+      "corrected": "Concejal del Grupo Municipal Popular («Independiente»)",
+      "reason": "El orden en el grupo y las tres comisiones eran los de julio de 2023. El acta del Pleno de 07-07-2025 lo sitúa en otro orden y como titular en dos comisiones.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "relationships.nodes[1].label",
+      "original": "Grupo Municipal Popular (5/7 «Independiente»)",
+      "corrected": "Grupo Municipal Popular",
+      "reason": "La cuenta «5/7» era la del grupo en julio de 2023; el grupo cambió en 2025.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "relationships.edges[1].relation",
+      "original": "titular por su grupo en tres comisiones informativas",
+      "corrected": "titular por su grupo en tres comisiones informativas (acta 07-07-2023)",
+      "reason": "Las tres comisiones eran las de julio de 2023; el acta del Pleno de 07-07-2025 lo recoge como titular en dos.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "curatorNotes",
+      "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros) — el MAYOR patrimonio total de toda la corporación — con pasivo casi nulo (3.626 €); actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
+      "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros), con pasivo de 3.626 €; actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.",
+      "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "relationships.nodes[2].label",
+      "original": "Comisiones informativas (Innovación · Educación · Inclusión)",
+      "corrected": "Comisiones informativas (2023: Innovación · Educación · Inclusión)",
+      "reason": "Las tres comisiones eran las de julio de 2023; el acta del Pleno de 07-07-2025 lo recoge como titular en dos.",
       "editor": "Sergei Lutchenko",
       "correctedAt": "2026-12-28"
     }

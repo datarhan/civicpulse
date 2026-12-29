@@ -24,28 +24,28 @@
 
 ## Declaraciones financieras
 - **2023** — Bienes declarados · 42.078,85 € [^8][^9]
-  - Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo), compatible con un préstamo empresarial o hipotecario, aunque el documento no detalla su naturaleza. La casilla de total activo imprime «0,00» pese a los 42.078,85 € en inmuebles: errata evidente del formulario. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.
+  - Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo). El documento no detalla la naturaleza de la deuda. La casilla de total activo imprime «0,00» pese a los 42.078,85 € en inmuebles: errata evidente del formulario. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.
 - **2023** — Actividad empresarial [^7][^4]
   - Actividad declarada: autónomo al frente de Ciclos Folgado, el negocio familiar de reparación y venta de bicicletas, con fecha de inicio 01-01-2021 — coherente con su CV. Sin dedicación municipal, la actividad es compatible con el régimen de asistencias.
 - **2023** — Salario público [^10]
-  - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
+  - Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión o por Junta de Gobierno Local; la actualización de 2026 está en «Tres candidaturas y un paso por el gobierno». El total anual percibido no consta en los snapshots consultados.
 
 ## Identidad y cargo público
-Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, es también el opositor con más recorrido institucional: ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno. [^1][^3][^6][^4]
+Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno. [^1][^3][^6][^4]
 
 ## Tres candidaturas y un paso por el gobierno
 Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo registra como candidato a la Alcaldía— y, según su CV, durante aquel mandato asumió la **delegación de Fomento Económico, Empleo, Actividades y Agricultura**: es decir, formó parte del gobierno municipal, no de la oposición.
 
-En 2023 vuelve a la corporación: la sesión constitutiva de 17-06-2023 lo proclama concejal electo, presta juramento o promesa y, como cabeza de lista, presenta **candidatura a la Alcaldía**, obteniendo **1 voto** (el suyo) frente a los 11 de Robert Raga.
+En 2023 vuelve a la corporación: la sesión constitutiva de 17-06-2023 lo proclama concejal electo, presta juramento o promesa y, como cabeza de lista, presenta **candidatura a la Alcaldía**, obteniendo **1 voto** frente a los 11 de Robert Raga.
 
-En el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Compromís**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias** (221,82 € por Pleno; 162,31 € por comisión). [^11][^12][^3][^13][^5][^14][^15][^6][^16][^10][^4]
+En el pleno de organización de 07-07-2023 queda constituido como **grupo municipal unipersonal y portavoz de Compromís**, y —al ser el único miembro— es titular por su grupo en las **cinco comisiones informativas**. Sin dedicación exclusiva ni parcial, su retribución municipal es por **asistencias**: el acuerdo de 07-07-2023 las fijó en 221,82 € por Pleno y 162,31 € por comisión o por Junta de Gobierno Local, de la que la Alcaldía lo nombró miembro por la Resolución 2640/2023, de 28 de junio; el Pleno de 16-03-2026 las actualizó a 350,00 € y 200,00 €. [^11][^12][^3][^13][^5][^14][^15][^6][^16][^10][^4][^17]
 
 ## Conexiones documentadas y comprobaciones de este medio
 Comprobaciones deterministas sobre los datos abiertos municipales: el barrido nominal de los adjudicatarios registrados (contratos y licitaciones del mirror Gobierto/PLACSP) devuelve **0 coincidencias para «Ciclos Folgado»**, el negocio que declara. Ni el concejal ni su empresa constan como adjudicatarios del Ayuntamiento.
 
 **Cautela por apellido común**: «Folgado» es un apellido muy extendido en Riba-roja —el acta de 2015 recoge incluso a otro concejal, José Luis Folgado Correa—, y bajo él aparecen tres empresas adjudicatarias (Gil Folgado Catering, Folgado Materiales de Construcción e Industrial Gil Folgado) **sin relación documentada** con Rafael Folgado Navarro. La adyacencia de apellido no es un vínculo: este medio no las atribuye al concejal sin un documento que lo acredite.
 
-Límites declarados: la naturaleza del pasivo declarado (49.226,71 €, superior a su activo) no se detalla en el documento; y las relaciones personales no dejan rastro en fuentes públicas — este medio no publica asociaciones sin documento. [^17][^8]
+Límites declarados: la naturaleza del pasivo declarado (49.226,71 €, superior a su activo) no se detalla en el documento; y las relaciones personales no dejan rastro en fuentes públicas — este medio no publica asociaciones sin documento. [^18][^8]
 
 ## Relaciones
 - concejal único y portavoz; cabeza de lista en 2015, 2019 y 2023; concejal con delegación de gobierno 2015-2019 → **Grupo Municipal Compromís (unipersonal)** _(partido)_ [^6][^3][^12][^11]
@@ -69,6 +69,28 @@ Límites declarados: la naturaleza del pasivo declarado (49.226,71 €, superior
 - **Naturaleza del pasivo declarado (49.226,71 €):** Supera su activo declarado; la declaración consigna el importe pero no su naturaleza (préstamo empresarial, hipoteca…). Se publica sin interpretación, y se señala la errata de la casilla de total activo (imprime 0,00).
 - **Ingresos por asistencias:** Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.
 - **Familia y relaciones personales:** Sin fuente pública lícita; este medio no las investiga ni publica. El apellido «Folgado» es común en el municipio y no se infieren vínculos por coincidencia.
+
+## Bitácora de correcciones
+- **2026-12-28** · Sergei Lutchenko · `narrative.Tres candidaturas y un paso por el gobierno.bodyMarkdown`
+  - antes: «Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo regis…»
+  - después: «Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo regis…»
+  - motivo: Se quita de quién era el voto a la Alcaldía, porque se votó en urna. Las asistencias se actualizaron el 16-03-2026, y faltaba la Junta de Gobierno Local, de la que la Alcaldía lo nombró miembro en junio de 2023 (acta del Pleno de 07-07-2023).
+- **2026-12-28** · Sergei Lutchenko · `sources.src-077`
+  - antes: «»
+  - después: «Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf»
+  - motivo: Acta que actualiza el importe de las asistencias en marzo de 2026.
+- **2026-12-28** · Sergei Lutchenko · `financial[2].description`
+  - antes: «Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.»
+  - después: «Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión o por Junta de Gobierno Local; la actualización de 2026 está en «Tres candidaturas…»
+  - motivo: La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.
+- **2026-12-28** · Sergei Lutchenko · `financial[0].description`
+  - antes: «Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo), compatible con un préstamo empresarial o hipotecario…»
+  - después: «Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo). El documento no detalla la naturaleza de la deuda. L…»
+  - motivo: Se quita la conjetura sobre un préstamo, que el documento no menciona.
+- **2026-12-28** · Sergei Lutchenko · `narrative.Identidad y cargo público.bodyMarkdown`
+  - antes: «Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —…»
+  - después: «Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —…»
+  - motivo: Se quita una comparación con el resto de la oposición que no llevaba fuente.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no construyó identidad/formación/carrera pese al CV y sí una narrativa de intervenciones atribuida a un genérico «Rafael» no confirmado (podría ser Rafael Gómez) — retirada. Reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 13-02-1964; hombre de la bicicleta (gerente del negocio familiar Ciclos Folgado + profesor de FP del módulo de conducción en bicicleta, IFP Cheste 2000-2012). TRAYECTORIA INSTITUCIONAL AMPLIA: cabeza de Compromís en Riba-roja en 2015, 2019 Y 2023 (tres consecutivas, verificadas en BOP n.º 79/2015, n.º 82/2019 y actas 2023); en el mandato 2015-2019 fue concejal (electo corroborado por acta constitutiva 13-06-2015 + candidato a alcalde 2015) con la delegación de Fomento Económico según su CV — es decir, estuvo en el gobierno, no en la oposición. 2023: electo, candidato a alcalde con 1 voto, grupo unipersonal + portavoz de Compromís, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 42.078,85 € (inmuebles; la casilla de total imprime «0,00» — errata del formulario señalada [sic]), pasivo 49.226,71 € (SUPERIOR al activo, patrimonio neto negativo); autónomo de Ciclos Folgado desde 2021. GATE DE APELLIDO COMÚN aplicado y publicado en el cuerpo: «Ciclos Folgado» 0 adjudicaciones; empresas homónimas (apellido muy común en el municipio — el acta 2015 recoge a otro concejal, José Luis Folgado Correa) NO se atribuyen al concejal sin documento. legalSensitivity medium. Con este dossier se completan los 21 concejales de la corporación.
@@ -111,8 +133,10 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no constr
     «Votos a favor de D. Rafael Folgado Navarro Votos a favor de __1»
 [^16]: Acta organización 07-07-2023 — Comisión Informativa: Compromís, titular Folgado (único miembro, en las cinco comisiones) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/2172018/filesGroup/20230707-10-P.pdf>
     «Grupo Municipal Compromís per Riba-roja Titular: D. Rafael Folgado Navarro»
-[^17]: Barrido determinista de adjudicatarios en tenders.json (comprobación de este medio) · recuperado 2026-07-31 · <https://www.civicpulse.es/data/tenders.json> · local: `public/data/tenders.json`
+[^17]: Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · publicado 2026-03-16 · recuperado 2026-12-28 · <https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf>
+    «Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 € […] JUNTA GOVERN 162,31 € 200,00 €»
+[^18]: Barrido determinista de adjudicatarios en tenders.json (comprobación de este medio) · recuperado 2026-07-31 · <https://www.civicpulse.es/data/tenders.json> · local: `public/data/tenders.json`
     «Barrido nominal: 0 coincidencias para «Ciclos Folgado» (su negocio declarado). El apellido «Folgado» —muy común en Riba-roja (el acta de 2015 recoge a un concejal distinto, José Luis Folgado Correa)— sí aparece en tres empresas adjudicatarias sin relación documentada con el conc…»
 
 ---
-> _Asignación: `a-rfolgado-bio` · Informe: `r-rfolgado-bio-2026-07-31` · 17 fuentes consultadas en total. Para correcciones o derecho de réplica, abrir una issue en github.com/datarhan/civicpulse._
+> _Asignación: `a-rfolgado-bio` · Informe: `r-rfolgado-bio-2026-07-31` · 18 fuentes consultadas en total. Para correcciones o derecho de réplica, abrir una issue en github.com/datarhan/civicpulse._

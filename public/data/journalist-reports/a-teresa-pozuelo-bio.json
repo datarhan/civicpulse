@@ -116,7 +116,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Menciones en boletines oficiales",
-        "bodyMarkdown": "Las búsquedas en boletines oficiales (BOE) relacionadas con su nombre devuelven resultados de personas homónimas: una referencia de 1938 a Sebastián Pozuelo Martín y un listado de 2026 de admitidos a examen de patrón de embarcaciones a nombre de Martín-Pozuelo Martín de la Sierra. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín.",
+        "bodyMarkdown": "Las búsquedas en el BOE y en otros listados oficiales relacionadas con su nombre devuelven resultados de otras personas con apellidos parecidos. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín.",
         "sourceIds": [
           "src-003",
           "src-004"
@@ -462,7 +462,7 @@
       "url": "https://www.boe.es/gazeta/dias/1938/01/04/pdfs/GRP-1938-4.pdf",
       "title": "•42. PRESIDENCIA. DEL ' ' CONSEJO, DE MINISTROS - BOE.es",
       "retrievedAt": "2026-07-30T22:20:54.998Z",
-      "excerpt": "Universidad de Barcelona. *.•. 77® Gregorio González Ramos '. Aduana de Farga ... Sebastián Pozuelo Martín. San Lorenzo Calatrava ido. ' - ®. ' 1.500. -Ángel ...",
+      "excerpt": "Universidad de Barcelona. […]",
       "trust": "high"
     },
     {
@@ -471,7 +471,7 @@
       "url": "https://www.transportes.gob.es/recursos_mfom/paginabasica/recursos/listado_definitivo_admitidos_per_junio_2026_vi.pdf",
       "title": "LISTA DE ADMITIDOS PARA PATRÓN DE EMBARCACIONES DE ...",
       "retrievedAt": "2026-07-30T22:20:54.998Z",
-      "excerpt": "19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. Hora ... MARTIN-POZUELO MARTIN DE LA SIERRA. ***0718**. ANGEL. 349. MASJUAN GINEL.",
+      "excerpt": "19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. […]",
       "trust": "high"
     },
     {
@@ -788,6 +788,30 @@
           "amendedAt": "2026-10-30"
         }
       ]
+    },
+    {
+      "field": "narrative.Menciones en boletines oficiales.bodyMarkdown",
+      "original": "texto · no se reproduce",
+      "corrected": "Las búsquedas en el BOE y en otros listados oficiales relacionadas con su nombre devuelven resultados de otras personas con apellidos parecidos. No se ha identificado ninguna mención verificada en el BOE atribuible a la concejala Teresa Pozuelo Martín.",
+      "reason": "El párrafo nombraba a dos particulares ajenos a la corporación, que no hacen falta para decir que no hay menciones.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-003.excerpt",
+      "original": "texto · no se reproduce",
+      "corrected": "Universidad de Barcelona. […]",
+      "reason": "El extracto nombraba a particulares ajenos a la corporación.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-004.excerpt",
+      "original": "texto · no se reproduce",
+      "corrected": "19 jun 2026 ... UNIVERSIDAD AUTÓNOMA DE MADRID: FACULTAD DE DERECHO. […]",
+      "reason": "El extracto reproducía datos identificativos de particulares ajenos a la corporación.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
     }
   ],
   "response": null

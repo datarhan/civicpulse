@@ -17,15 +17,15 @@ En el pleno de organización de 07-07-2023 quedó adscrito al Grupo Municipal Po
 Su declaración estatutaria consigna una única condición — **prejubilado** — y un patrimonio de **329.314,73 € de activo** (149.606,82 € en inmuebles y 179.707,91 € en otros bienes) frente a 3.626,00 € de pasivo. [^4][^5][^1][^6][^7][^8][^9][^10][^11]
 
 ## Trayectoria política
-- **2023–presente** — Concejal, n.º 5 del Grupo Municipal Popular («Independiente»); titular en tres comisiones informativas en Ayuntamiento de Riba-roja de Túria [^4][^1][^6]
+- **2023–presente** — Concejal del Grupo Municipal Popular («Independiente») en Ayuntamiento de Riba-roja de Túria [^4][^1][^6]
 
 ## Declaraciones financieras
 - **2023** — Bienes declarados · 329.314,73 € [^8][^12]
-  - Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Es el mayor activo total declarado de la corporación 2023, con un endeudamiento casi nulo. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.
+  - Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n.º 180 de 15-09-2023.
 - **2023** — Actividad empresarial [^9]
   - Sin actividad empresarial ni laboral en activo: su declaración de actividades consigna únicamente la condición de «prejubilado», sin entidad ni fechas. No consta actividad privada que plantee incompatibilidad con el cargo.
 - **2023** — Salario público [^7]
-  - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
+  - Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección, cargo y patrimonio». El total anual percibido no consta en los snapshots consultados.
 
 ## Conexiones documentadas y comprobaciones de este medio
 Comprobaciones deterministas sobre los datos abiertos municipales: el barrido nominal de la totalidad de adjudicatarios registrados (contratos y licitaciones del mirror Gobierto/PLACSP) devuelve **0 coincidencias** para «Boix Martínez». No consta como adjudicatario del Ayuntamiento ni figura actividad privada en su declaración que pudiera relacionarlo con la contratación municipal.
@@ -33,8 +33,8 @@ Comprobaciones deterministas sobre los datos abiertos municipales: el barrido no
 Límites declarados: al no publicar el portal municipal CV suyo, no consta formación ni trayectoria profesional previa a la prejubilación; el origen de los «otros bienes» declarados (179.707,91 €) no se detalla en la declaración; y las relaciones personales no dejan rastro en fuentes públicas — este medio no publica asociaciones sin documento. [^13][^9]
 
 ## Relaciones
-- concejal n.º 5 del grupo, registrado «(Independiente)» (acta 07-07-2023) → **Grupo Municipal Popular (5/7 «Independiente»)** _(partido)_ [^1]
-- titular por su grupo en tres comisiones informativas → **Comisiones informativas (Innovación · Educación · Inclusión)** _(entidad)_ [^6]
+- concejal n.º 5 del grupo, registrado «(Independiente)» (acta 07-07-2023) → **Grupo Municipal Popular** _(partido)_ [^1]
+- titular por su grupo en tres comisiones informativas (acta 07-07-2023) → **Comisiones informativas (2023: Innovación · Educación · Inclusión)** _(entidad)_ [^6]
 
 ## Cronología
 - **2023-06-17** — Proclamado concejal electo y juramento en la sesión constitutiva (n.º 6 de la lista del PP, «Independiente»); primera candidatura documentada [^4][^5]
@@ -76,9 +76,37 @@ Límites declarados: al no publicar el portal municipal CV suyo, no consta forma
   - antes: «Declaración de bienes: activo 329.314,73 € (el mayor de la corporación) · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)»
   - después: «Declaración de bienes: activo 329.314,73 € · pasivo 3.626,00 € · condición de prejubilado (BOP n.º 180, 15-09-2023)»
   - motivo: La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.
+- **2026-12-28** · Sergei Lutchenko · `financial[0].description`
+  - antes: «Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Es el mayor activo total declarado de la corporación 2023, con un endeudamiento casi n…»
+  - después: «Activo declarado al tomar posesión (2023): 149.606,82 € en bienes inmuebles + 179.707,91 € en otros bienes = 329.314,73 €; pasivo declarado: 3.626,00 €. Declaración conforme al Decreto 191/2010 (expte. 3971/2023/GEN), publicada en el BOP n…»
+  - motivo: La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.
+- **2026-12-28** · Sergei Lutchenko · `financial[2].description`
+  - antes: «Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.»
+  - después: «Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección, cargo y patrimonio». El total anual p…»
+  - motivo: La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.
+- **2026-12-28** · Sergei Lutchenko · `career-political[0].role`
+  - antes: «Concejal, n.º 5 del Grupo Municipal Popular («Independiente»); titular en tres comisiones informativas»
+  - después: «Concejal del Grupo Municipal Popular («Independiente»)»
+  - motivo: El orden en el grupo y las tres comisiones eran los de julio de 2023. El acta del Pleno de 07-07-2025 lo sitúa en otro orden y como titular en dos comisiones.
+- **2026-12-28** · Sergei Lutchenko · `relationships.nodes[1].label`
+  - antes: «Grupo Municipal Popular (5/7 «Independiente»)»
+  - después: «Grupo Municipal Popular»
+  - motivo: La cuenta «5/7» era la del grupo en julio de 2023; el grupo cambió en 2025.
+- **2026-12-28** · Sergei Lutchenko · `relationships.edges[1].relation`
+  - antes: «titular por su grupo en tres comisiones informativas»
+  - después: «titular por su grupo en tres comisiones informativas (acta 07-07-2023)»
+  - motivo: Las tres comisiones eran las de julio de 2023; el acta del Pleno de 07-07-2025 lo recoge como titular en dos.
+- **2026-12-28** · Sergei Lutchenko · `curatorNotes`
+  - antes: «REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se…»
+  - después: «REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se…»
+  - motivo: La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un activo mayor.
+- **2026-12-28** · Sergei Lutchenko · `relationships.nodes[2].label`
+  - antes: «Comisiones informativas (Innovación · Educación · Inclusión)»
+  - después: «Comisiones informativas (2023: Innovación · Educación · Inclusión)»
+  - motivo: Las tres comisiones eran las de julio de 2023; el acta del Pleno de 07-07-2025 lo recoge como titular en dos.
 
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros) — el MAYOR patrimonio total de toda la corporación — con pasivo casi nulo (3.626 €); actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.
+REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (6 secciones), sin CV publicado (patrón Trejo/Guzmán). El agente auto-estampó legalSensitivity=high por tokens judiciales en fuentes de transcripción semántica (src-021/027) que se eliminan en la reconstrucción; recalculado a medium (0 tokens judiciales, cargo electo vivo). Perfil sobre primarios: actas (electo+juramento 17-06-2023; grupo PP n.º 5 «Independiente»; titular en TRES comisiones informativas —Innovación/Proyectos Europeos/Integridad, Educación, Inclusión Social—; asistencias), BOP (0 en candidaturas 2015 y 2019 → primera candidatura 2023) y declaración verificada contra PDF + render p2: activo 329.314,73 € (149.606,82 inmuebles + 179.707,91 otros), con pasivo de 3.626 €; actividad única: «prejubilado». Eliminada la sección promise-board (nivel de partido). Barrido de adjudicatarios: 0 «Boix Martínez». Lagunas honestas: sin CV (nacimiento/formación/profesión previa), y el origen de los «otros bienes» (179.707,91 €) no se detalla en la declaración.
 
 ## Advertencias del agente
 - El portal municipal no publica CV del concejal: los datos biográficos básicos (nacimiento, formación, profesión previa) no constan en ninguna fuente pública verificable y este perfil no los suple con fuentes no documentales.

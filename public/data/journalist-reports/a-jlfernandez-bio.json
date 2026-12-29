@@ -124,7 +124,7 @@
           {
             "year": 2023,
             "metric": "salary",
-            "description": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+            "description": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.",
             "sourceIds": [
               "src-069"
             ]
@@ -345,7 +345,7 @@
       "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/VOX-Jose-Luis-Fernandez-Santamaria.pdf",
       "title": "CV publicado en el portal municipal — presentación (nacimiento) (autodeclarado)",
       "retrievedAt": "2026-07-31T19:00:08.952Z",
-      "excerpt": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID jlsantamaria08@gmail.com",
+      "excerpt": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]",
       "trust": "medium",
       "selfDeclared": true
     },
@@ -503,14 +503,14 @@
       "trust": "high"
     },
     {
-      "kind": "official-doc",
-      "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
-      "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
-      "publishedAt": "2026-03-16",
-      "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
-      "trust": "high",
       "id": "src-075",
-      "retrievedAt": "2026-12-28T18:23:56.268Z"
+      "kind": "official-doc",
+      "url": "https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
+      "title": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias",
+      "publishedAt": "2026-03-16",
+      "retrievedAt": "2026-12-28T18:23:56.268Z",
+      "excerpt": "Segunda.- Fijar la siguiente actualización de cantidades para las indemnizaciones y dietas por asistencia a los órganos colegiados […] PLE 221,82 € 350,00 € COMISSIONS INFORMATIVES 162,31 € 200,00 €",
+      "trust": "high"
     }
   ],
   "warnings": [
@@ -544,6 +544,22 @@
       "original": "",
       "corrected": "Acta del Pleno extraordinario de 16-03-2026 — actualización de las asistencias · https://regmeet.com/files/uploads/aytoribarroja/16-03-2026.Pleno2026-03-18_13-36-39/documentos/2026-07-30_13-46-58_0.pdf",
       "reason": "Acta que actualiza el importe de las asistencias en marzo de 2026.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "financial[2].description",
+      "original": "Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.",
+      "corrected": "Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.",
+      "reason": "La tarjeta decía «percibe» de unos importes que el Pleno del 16-03-2026 actualizó. Queda fechada en 2023, que es el año de la tarjeta.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-28"
+    },
+    {
+      "field": "sources.src-060.excerpt",
+      "original": "texto · no se reproduce",
+      "corrected": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]",
+      "reason": "El extracto reproducía un dato de contacto personal que no hace falta para lo que la fuente sostiene.",
       "editor": "Sergei Lutchenko",
       "correctedAt": "2026-12-28"
     }
