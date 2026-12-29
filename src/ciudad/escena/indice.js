@@ -285,7 +285,9 @@ export async function montaCiudad(caja, ficheros, o) {
         else camara.enfoca('casco')
       },
       vuelaAPares: () =>
-        camara.vuela(...(movil ? [-960, -3380, 3700, -1.15, 0.98] : [-960, -3480, 3000, -1.15, 1])),
+        camara.vuela(
+          ...(movil ? [-900, -3520, 3650, -1.15, 0.98] : [-930, -3590, 2950, -1.15, 0.98]),
+        ),
       eligePar: columnas.elige,
       vuelaAPar(id) {
         const { x, z } = columnas.sitio(id)
@@ -467,6 +469,7 @@ export async function montaCiudad(caja, ficheros, o) {
       rotulosPar.paso()
       apuntaLoQueHay()
     }
+    let leidas = -1
     /** Lo que hay dibujado, en el propio hueco: es lo que se compara con el fichero. */
     function apuntaLoQueHay() {
       const pon = (k, v) => {
@@ -474,7 +477,10 @@ export async function montaCiudad(caja, ficheros, o) {
         else if (caja.dataset[k] !== v) caja.dataset[k] = v
       }
       if (conPares && !columnas.quieta()) return
-      pon('torres', conPares ? JSON.stringify(columnas.lee()) : null)
+      if (leidas !== columnas.vez()) {
+        leidas = columnas.vez()
+        pon('torres', conPares ? JSON.stringify(columnas.lee()) : null)
+      }
       pon('rotulos', conPares ? rotulosPar.aLaVista().join(' ') : null)
       pon('fuera', conPares ? rotulosPar.fuera().join(' ') : null)
     }
@@ -513,6 +519,9 @@ export async function montaCiudad(caja, ficheros, o) {
       if (sucio && seVe) {
         sucio = false
         dibuja()
+      } else if (seVe && rotulosPar.haCambiado()) {
+        rotulosPar.paso()
+        apuntaLoQueHay()
       }
     }
 

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { BLOQUE, pares } from '../src/ciudad/diferencia'
 import { DONDE } from '../src/ciudad/donde'
 import { ALTO, AYTO, CAPACIDAD, creaColumnas, IA, SITIOS } from '../src/ciudad/escena/columnas'
-import { coloca, losQueSeNombran } from '../src/ciudad/escena/rotulos-par'
+import { coloca, colocaConLista, losQueSeNombran } from '../src/ciudad/escena/rotulos-par'
 import { SERVICIOS } from '../src/scraper/servicios-municipales'
 
 const lee = (f) => JSON.parse(readFileSync(f, 'utf8'))
@@ -150,7 +150,7 @@ describe('los letreros', () => {
       }
     expect(losQueSeNombran([{ id: 'salud', real: 5, central: 5 }], 4)).toEqual([])
   })
-  const marca = (id, x, y) => ({ id, x, y, ancho: 100 })
+  const marca = (id, x, y) => ({ id, x, y, ancho: 100, alto: 30 })
   const torre = (id, x, s) => ({ id, i: x - 20, d: x + 20, s, f: s + 200 })
   it('ninguno pisa a otro, ni la torre de otro, y el tallo llega a la suya', () => {
     const marcas = [marca('a', 400, 300), marca('b', 430, 310), marca('c', 460, 305)]
@@ -173,6 +173,28 @@ describe('los letreros', () => {
       expect(c.d).toBeGreaterThan(suya.x)
       expect(c.f).toBeLessThan(suya.y)
     }
+  })
+  it('ningún tallo cruza el letrero de otro, y cada uno se aparta de su vecino', () => {
+    // Como en 2025: dos torres altas casi pegadas, y la de atrás más arriba.
+    const marcas = [marca('a', 400, 300), marca('b', 440, 325)]
+    const torres = [torre('a', 400, 300), torre('b', 440, 325)]
+    const { puestos } = coloca({ w: 1000, h: 800, marcas, torres, tapas: [] })
+    expect(puestos.size).toBe(2)
+    expect(puestos.get('a').a).toBeLessThan(400)
+    expect(puestos.get('b').a).toBeGreaterThan(440)
+    for (const [id, p] of puestos)
+      for (const q of marcas.filter((x) => x.id !== id)) {
+        const tallo = puestos.get(q.id).b
+        const cruza = q.x > p.caja[0] && q.x < p.caja[1] && tallo < p.caja[3] && q.y > p.caja[2]
+        expect(cruza, `${q.id} sobre ${id}`).toBe(false)
+      }
+  })
+  it('la lista de los que no caben no echa a los que sí caben', () => {
+    const marcas = [marca('a', 400, 300), { ...marca('b', 0, 0), x: null }]
+    // Con los dos dentro taparía el sitio de «a»; con uno, no.
+    const lista = (ids) => [300, 500, 0, ids.length * 150]
+    const pide = { w: 1000, h: 800, marcas, torres: [], tapas: [] }
+    expect(colocaConLista(pide, lista).fuera).toEqual(['b'])
   })
   it('el que no cabe, está detrás o queda fuera de la imagen va a la lista, no se calla', () => {
     const marcas = [marca('a', 400, 300), marca('b', 5, 300), { ...marca('c', 0, 0), x: null }]

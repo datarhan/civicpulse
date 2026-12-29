@@ -13,6 +13,8 @@ import { euros, eurosBreves } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 import Ciudad from '../../src/pages/Ciudad'
 
+// En pantalla ancha: en una estrecha el panel nace cerrado.
+window.happyDOM.setViewport({ width: 1280 })
 let escena
 vi.mock('../../src/components/ciudad/Escena', () => ({
   default: (p) => {

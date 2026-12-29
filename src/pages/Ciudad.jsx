@@ -43,7 +43,12 @@ const LUCES = ['dia', 'tarde', 'noche']
 /** La inundación del 29 de octubre: la capa sólo existe en ese año. */
 const RIADA = 2024
 /** El nombre que cabe en un letrero: hasta la primera coma o la primera «y». */
-const corto = (nombre) => nombre.split(/,| y /)[0]
+const corto = (nombre) =>
+  nombre
+    .split(/,| y /)[0]
+    .replace(/^Servicios (.)/, (_, c) => c.toUpperCase())
+    .replace(/^Sociedad de la /, '')
+    .replace(/^./, (c) => c.toUpperCase())
 const casa = (consulta) => typeof window !== 'undefined' && !!window.matchMedia?.(consulta).matches
 
 export default function Ciudad() {
@@ -143,7 +148,7 @@ function Cuentas({ cuentas, ciudad }) {
 
   const [anda, setAnda] = useState(false)
   const [servicio, setServicio] = useState(null)
-  const [abierto, setAbierto] = useState(() => !casa('(max-width: 900px)'))
+  const [abierto, setAbierto] = useState(() => !casa('(max-width: 1080px)'))
   const [fase, setFase] = useState('espera')
   // Quitar el relieve vuelve a montar la ciudad: los mandos siguen, y el foco con ellos.
   const [montadaYa, setMontadaYa] = useState(false)
@@ -309,7 +314,7 @@ function Cuentas({ cuentas, ciudad }) {
             />
           )}
           {torres && !abierto && !par && !inundada && !tocado && (
-            <div data-resumen="" className="cp-ciudad__leyenda cp-ciudad__cristal">
+            <div data-resumen="" className="cp-ciudad__resumen cp-ciudad__cristal">
               <p>
                 {rellena(t(todos ? 'ciudad.ia.dif.frase.todos' : 'ciudad.ia.dif.frase'), {
                   anio,

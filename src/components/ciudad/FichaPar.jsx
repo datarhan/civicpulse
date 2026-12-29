@@ -47,7 +47,7 @@ export default function FichaPar({
       </div>
       <div className="cp-ciudad__panel-cuerpo">
         <h2 id="ciudad-par-titulo" ref={titulo} tabIndex={-1}>
-          {nombre} · <span className="mono">{todos ? `${primero}–${ultimo}` : anio}</span>
+          {nombre}&nbsp;· <span className="mono">{todos ? `${primero}–${ultimo}` : anio}</span>
         </h2>
         <dl className="cp-ciudad__partidas">
           <div>

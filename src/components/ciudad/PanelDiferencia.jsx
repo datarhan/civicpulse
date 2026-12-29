@@ -77,8 +77,6 @@ export default function PanelDiferencia({
             {t('ciudad.ia.dif.ojo')} <Caso par={contraste(pares)} {...{ m, nombre, todos }} />
           </p>
           <p className="cp-ciudad__fija">{t('ciudad.ia.fija')}</p>
-          {!todos && <Hecho anio={anio} />}
-          {provisional && !todos && <p data-provisional="">{t('ciudad.provisional')}</p>}
           {!todos && !ejercicio.valida && <p>{rellena(t('ciudad.ia.sinValida'), { anio })}</p>}
           {['mas', 'menos', 'igual'].map((k) => (
             <Lista key={k} cual={k} filas={de(k)} {...{ m, nombre, tope, todos, alElegir }} />
@@ -95,6 +93,8 @@ export default function PanelDiferencia({
           )}
           {todos && <p>{t('ciudad.ia.dif.resta')}</p>}
           <h3>{t('ciudad.ia.dif.leer')}</h3>
+          {!todos && <Hecho anio={anio} />}
+          {provisional && !todos && <p data-provisional="">{t('ciudad.provisional')}</p>}
           <p>
             {rellena(t(todos ? 'ciudad.ia.dif.que.todos' : 'ciudad.ia.dif.que'), {
               ...cifras,

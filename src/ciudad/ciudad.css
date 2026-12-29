@@ -314,6 +314,7 @@
   padding: 0 14px;
   font-size: var(--fs-aux);
   font-weight: 500;
+  text-align: left;
   text-decoration: none;
 }
 .cp-ciudad__boton[aria-expanded='true'] {
@@ -515,8 +516,9 @@
   padding: 0 8px 0 4px;
   font-size: var(--fs-aux);
 }
-.cp-ciudad__panel--par h2 {
-  margin: 4px 6px 6px;
+.cp-ciudad__panel--par .cp-ciudad__panel-cuerpo h2 {
+  margin: 4px 6px 8px;
+  font-size: var(--fs-head);
   outline: none;
 }
 .cp-ciudad__panel--par {
@@ -529,10 +531,21 @@
   font-size: var(--fs-meta);
   cursor: pointer;
 }
-.cp-ciudad__leyenda p {
+/* Con el panel cerrado, lo esencial en su sitio. */
+.cp-ciudad__resumen {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 76px;
+  width: 300px;
+  padding: 10px 14px;
+  font-size: var(--fs-aux);
+  line-height: 1.45;
+}
+.cp-ciudad__resumen p {
   margin: 0;
 }
-.cp-ciudad__leyenda .cp-ciudad__clave {
+.cp-ciudad__resumen .cp-ciudad__clave {
   margin-top: 6px;
   font-size: var(--fs-meta);
   color: var(--ciudad-apagada);
@@ -579,8 +592,8 @@
 /* Los que no caben sobre su torre. */
 .cp-ciudad__fuera {
   position: absolute;
-  right: 12px;
-  bottom: 220px;
+  right: 164px;
+  bottom: 84px;
   display: grid;
   gap: 4px;
   justify-items: end;
@@ -833,6 +846,26 @@
     top: 118px;
     bottom: auto;
     justify-items: start;
+  }
+  .cp-ciudad__pares [data-par] {
+    gap: 4px;
+    padding: 2px 7px;
+    font-size: var(--fs-micro);
+  }
+  .cp-ciudad__pares svg {
+    width: 14px;
+    height: 14px;
+  }
+  .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__fuera {
+    visibility: hidden;
+  }
+  .cp-ciudad__resumen {
+    top: auto;
+    bottom: 76px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    padding: 8px 12px;
   }
   .cp-ciudad__linea {
     left: 8px;

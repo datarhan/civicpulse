@@ -6,7 +6,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { estadoDeVeda } from '../../src/lib/ciudad-ia-visible'
-import { euros } from '../../src/lib/formatters'
+import { euros, eurosBreves } from '../../src/lib/formatters'
 import { resume } from '../../src/scraper/reparto-publica'
 import { extra, publicas } from '../fixtures/ciudad-ia-falsa'
 import { appErrors, collectErrors } from './_console'
@@ -258,6 +258,7 @@ test.describe('la ciudad con IA', () => {
       )
   }
   const URL_IA = `${RUTA}?anio=2019&ciudad=ia`
+  type Celda = { real: number; central: number }
 
   test('sin el interruptor no hay botón ni rastro', async ({ page }) => {
     test.skip(ENCENDIDA, 'el interruptor está puesto')
@@ -329,13 +330,47 @@ test.describe('la ciudad con IA', () => {
           )
         await pon(page, {})
         await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
-        await page.locator('[data-servicio="cultura"]').click()
         await page.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
-        const r = await new AxeBuilder({ page }).include('.cp-ciudad-pagina').analyze()
-        expect(r.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
-        const contraste = r.passes.find((p) => p.id === 'color-contrast')
-        expect(contraste?.nodes.length ?? 0).toBeGreaterThan(200)
+        await expect(page.locator('#ciudad-panel [data-lista]').first()).toBeVisible()
+        // Primero la lista y luego la ficha, que ocupa su sitio.
+        for (const abre of [null, '[data-servicio="cultura"]']) {
+          if (abre) await page.locator(abre).click()
+          await expect(page.locator('[data-detalle]')).toHaveCount(abre ? 1 : 0)
+          const r = await new AxeBuilder({ page }).include('.cp-ciudad-pagina').analyze()
+          expect(r.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
+          const contraste = r.passes.find((p) => p.id === 'color-contrast')
+          expect(contraste?.nodes.length ?? 0).toBeGreaterThan(200)
+        }
       })
+
+    test('con el teclado: de la lista a la ficha y otra vez a la fila; y el periodo', async ({
+      page,
+    }) => {
+      await pon(page, {})
+      await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+      const fila = page.locator('[data-lista] [data-servicio="gobierno"]')
+      await fila.focus()
+      await page.keyboard.press('Enter')
+      const ficha = page.locator('[data-detalle="gobierno"]')
+      await expect(ficha.getByRole('heading')).toBeFocused()
+      const c = IA.modelos[0].ejercicios.find((e: { anio: number }) => e.anio === 2019).servicios
+        .gobierno
+      await expect(ficha).toContainText(euros(c.real / 100))
+      await expect(ficha).toContainText(euros(c.central / 100))
+      await page.getByRole('button', { name: 'Todos los servicios' }).focus()
+      await page.keyboard.press('Enter')
+      await expect(fila).toBeFocused()
+
+      const frase = page.locator('#ciudad-panel [data-frase]')
+      await expect(frase).toContainText('En 2019')
+      await page.getByRole('button', { name: '2015–2025' }).focus()
+      await page.keyboard.press('Enter')
+      const difieren = IA.modelos[0].ejercicios
+        .flatMap((e: { servicios: object }) => Object.values(e.servicios))
+        .reduce((n: number, x: Celda) => n + Math.max(0, x.central - x.real), 0)
+      await expect(frase).toContainText('de 2015 a 2025')
+      await expect(frase).toContainText(eurosBreves(difieren / 100))
+    })
 
     test('a 375 px no se sale nada, y con el teclado se cambia de ciudad', async ({ page }) => {
       await page.setViewportSize({ width: 375, height: 812 })
@@ -350,6 +385,127 @@ test.describe('la ciudad con IA', () => {
       await expect(
         page.getByRole('heading', { name: 'Qué hizo el modelo con el mismo dinero' }),
       ).toBeInViewport()
+    })
+
+    /**
+     * Las torres, leídas de lo que se ha mandado dibujar y no de los importes. Dibujar por
+     * software ocupa el procesador entero: en serie.
+     */
+    test.describe('las torres', () => {
+      test.describe.configure({ mode: 'serial' })
+      test.use({ contextOptions: { reducedMotion: 'reduce' } })
+      const hueco = '[data-escena]'
+      const [AYTO, MODELO] = ['#ff8f2b', '#12b4e6']
+      type Torre = { id: string; real: Lado; central: Lado }
+      type Lado = { alto: number; color: string }
+      const dibuja = async (page: Page, anio: number) => {
+        await page.goto(`${RUTA}?anio=${anio}&ciudad=ia`, { waitUntil: 'domcontentloaded' })
+        await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
+        await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+      }
+      const torres = async (page: Page): Promise<Torre[]> =>
+        JSON.parse((await page.locator(hueco).getAttribute('data-torres')) ?? '[]')
+      /** Un bloque son 100.000 € y mide seis metros. */
+      const metros = (centimos: number) => (centimos / 100 / 100_000) * 6
+      /** Los servicios cuya pareja no mide lo que dice el fichero, a un centímetro. */
+      const mal = (v: Torre[], ia: typeof IA, anio: number) => {
+        const { servicios } = ia.modelos[0].ejercicios.find(
+          (e: { anio: number }) => e.anio === anio,
+        ) as { servicios: Record<string, Celda> }
+        return Object.entries(servicios)
+          .filter(([id, c]) => {
+            const x = v.find((q) => q.id === id)
+            return !(
+              x &&
+              Math.abs(x.real.alto - metros(c.real)) < 0.01 &&
+              Math.abs(x.central.alto - metros(c.central)) < 0.01
+            )
+          })
+          .map(([id]) => id)
+          .concat(v.filter((x) => !servicios[x.id]).map((x) => x.id))
+      }
+
+      test('miden lo que dice el fichero, en cada año y con su color; en 2014 no hay', async ({
+        page,
+      }) => {
+        test.slow()
+        const errores = collectErrors(page)
+        await pon(page, {})
+        await dibuja(page, 2015)
+        for (const anio of [2015, 2019, 2025]) {
+          await page.getByRole('slider').fill(String(anio))
+          await expect.poll(async () => mal(await torres(page), IA, anio)).toEqual([])
+          for (const x of await torres(page))
+            expect([x.real.color, x.central.color], x.id).toEqual([AYTO, MODELO])
+        }
+        await page.getByRole('slider').fill('2014')
+        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')
+        await page.getByRole('slider').fill('2025')
+        await expect(page.locator(hueco)).toHaveAttribute('data-torres')
+        await page.getByRole('button', { name: 'Ciudad real' }).click()
+        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')
+        expect(appErrors(errores)).toEqual([])
+      })
+
+      test('con otro fichero miden otra cosa', async ({ page }) => {
+        test.slow()
+        const otro = structuredClone(IA)
+        const { servicios } = otro.modelos[0].ejercicios.find(
+          (e: { anio: number }) => e.anio === 2019,
+        )
+        ;[servicios.gobierno, servicios.salud] = [servicios.salud, servicios.gobierno]
+        await pon(page, { cuerpo: JSON.stringify(otro) })
+        await dibuja(page, 2019)
+        await expect.poll(async () => mal(await torres(page), otro, 2019)).toEqual([])
+        expect(mal(await torres(page), IA, 2019).sort()).toEqual(['gobierno', 'salud'])
+      })
+
+      for (const [width, height, n] of [
+        [1440, 900, 4],
+        [375, 812, 3],
+      ])
+        test(`a ${width} px se nombran las ${n} mayores, sobre su torre o en la lista`, async ({
+          page,
+        }) => {
+          test.slow()
+          await page.setViewportSize({ width, height })
+          await pon(page, {})
+          await dibuja(page, 2025)
+          const mayores = Object.entries(
+            IA.modelos[0].ejercicios.find((e: { anio: number }) => e.anio === 2025)
+              .servicios as Record<string, Celda>,
+          )
+            .sort(([, a], [, b]) => Math.abs(b.central - b.real) - Math.abs(a.central - a.real))
+            .slice(0, n)
+            .map(([id]) => id)
+          const dichos = async () => {
+            const e = page.locator(hueco)
+            const [a, b] = [
+              await e.getAttribute('data-rotulos'),
+              await e.getAttribute('data-fuera'),
+            ]
+            return `${a} ${b}`.trim().split(/ +/).sort()
+          }
+          await expect.poll(dichos).toEqual([...mayores].sort())
+          // Y los que dice que se ven, se ven.
+          for (const id of (await page.locator(hueco).getAttribute('data-rotulos'))!.split(' '))
+            if (id)
+              await expect(page.locator(`.cp-ciudad__pares > [data-par="${id}"]`)).toBeVisible()
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+        })
+
+      for (const [que, o] of [
+        ['en veda', { veda: '2999-01-01' }],
+        ['si el sitio contesta su HTML', { cuerpo: '<!doctype html>' }],
+      ] as const)
+        test(`${que} no se levanta ninguna`, async ({ page }) => {
+          test.slow()
+          await pon(page, o)
+          await dibuja(page, 2025)
+          await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')
+          await expect(page.locator('.cp-ciudad__pares > [data-par]')).toHaveCount(0)
+          await expect(page.locator('#ciudad-panel [data-lista]')).toHaveCount(0)
+        })
     })
   })
 })

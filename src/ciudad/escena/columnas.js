@@ -52,7 +52,18 @@ export function creaColumnas(m) {
     esc.add(x)
     return x
   }
-  const llenos = haz(CAPACIDAD, new THREE.MeshLambertMaterial({ fog: false }))
+  // De noche cada torre sigue siendo del color de la leyenda: se alumbra con el suyo.
+  const macizo = new THREE.MeshLambertMaterial({ fog: false })
+  macizo.onBeforeCompile = (s) => {
+    s.uniforms.noche = m.U.noche
+    s.fragmentShader = s.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform float noche;')
+      .replace(
+        '#include <emissivemap_fragment>',
+        '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vColor.rgb * (.04 + .62 * noche);',
+      )
+  }
+  const llenos = haz(CAPACIDAD, macizo)
   llenos.castShadow = true
   const huecos = haz(
     20,
@@ -83,6 +94,7 @@ export function creaColumnas(m) {
   let bloque = 1
   let giro = 0
   let lleva = 0
+  let veces = 0
 
   const haciaDondeMira = () =>
     Math.atan2(cam.position.x - m.camara.ctl.target.x, cam.position.z - m.camara.ctl.target.z)
@@ -91,6 +103,7 @@ export function creaColumnas(m) {
   const lado = (k) => (k === 'real' ? -1 : 1) * (LADO / 2 + 3)
 
   function escribe() {
+    veces++
     giro = haciaDondeMira()
     O.rotation.set(0, giro, 0)
     let n = 0
@@ -188,6 +201,8 @@ export function creaColumnas(m) {
     sitio: (id) => SITIOS[id],
     elegido: () => elegido,
     piezas: () => lleva,
+    /** Cuántas veces se han escrito: si no cambia, no hay nada nuevo que leer. */
+    vez: () => veces,
     quieta,
     /**
      * @param {{ id: string, real: number, central: number, partida: number | null }[] | null} filas

@@ -106,6 +106,25 @@ export default function CiudadIa() {
         las vuelve a calcular todas desde ese fichero cada vez que cambia el código.
       </p>
       <p style={P}>
+        <strong>Las torres.</strong> En la ciudad con IA se levantan dos por servicio. La naranja es
+        lo que gastó el Ayuntamiento y la azul, lo que reparte el modelo. Cada bloque vale lo mismo
+        en todas: 100.000 euros si se mira un año y 1.000.000 si se suman los once. Lo que a una le
+        falta para llegar a la otra se ve hueco. El marco blanco dice de dónde partía el modelo ese
+        año, así que se ve si lo subió o lo bajó: no es lo mismo que darle más o menos que el
+        Ayuntamiento. El sitio de cada torre dice de qué servicio es, no dónde se gasta, y seis
+        servicios sin un sitio en el mapa van en fila al borde del pueblo.
+      </p>
+      <p style={P}>
+        <strong>En cuánto difieren los dos repartos.</strong> Es el dinero que está en un servicio
+        en una ciudad y en otro en la otra: se suma lo que el modelo da de más en los servicios
+        donde da más. Lo que da de menos en los otros es la misma cantidad y no se cuenta otra vez.
+        Para todos los años se suma año a año. Por eso sale más que restando los totales de cada
+        servicio, donde un año de más tapa a uno de menos. Se compara con el total que reparte el
+        modelo, que es sólo compras, contratos y ayudas: la cifra «Salió» de la página es todo lo
+        que gastó el Ayuntamiento. La que menos y la que más de los once años salen de sumar cada
+        pasada entera.
+      </p>
+      <p style={P}>
         <strong>Los municipios de población parecida</strong> son los de 15.000 a 40.000 habitantes
         de las provincias de Alicante, Castellón y Valencia. No los nombramos, y su cifra es sólo
         una referencia: el modelo no la ve.
