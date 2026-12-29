@@ -184,6 +184,9 @@ npm run promote-report -- <assignmentId> --curator "Sergei Lutchenko" \
 
 - `legalSensitivity=high` requires `--ack-legal-review` — only after genuinely reviewing the
   judicial material against primary documents.
+- A refusal for «fechas con día que podrían ser el nacimiento»: open each field it names. If one is
+  the birth, put it in `identity.dateOfBirth` (only the year publishes). `--ack-not-birth-date` only
+  after checking that none is.
 - Promote auto-prunes uncited ledger rows (published contract = cited sources).
 - **`curatorNotes` RENDER PUBLICLY** in the `/laboratorio/agentes` CuratorNotesBlock expander
   (any note opening with `REVISIÓN DE CURADURÍA` / `CORRECCIÓN` / `AMPLIACIÓN` / `VIGILANCIA` …).
