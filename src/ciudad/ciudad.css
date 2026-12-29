@@ -1078,7 +1078,7 @@
 .cp-ciudad__rotulos [data-clase='abierto'] {
   background: #fff6dd;
   color: #2a2212;
-  border-bottom: 3px solid var(--tono);
+  border-bottom: 3px solid var(--tono, #8b95a5);
 }
 .cp-ciudad__rotulos [data-clase='entrada'] {
   background: var(--ciudad-oro);
@@ -1093,7 +1093,7 @@
   display: none;
 }
 .cp-ciudad__rotulos :is([data-clase='bus'], [data-clase='tren']) {
-  background: var(--tono);
+  background: var(--tono, #8b95a5);
   color: #1a1408;
   border: 2px solid #14181f;
 }

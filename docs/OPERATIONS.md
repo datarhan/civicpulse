@@ -308,6 +308,17 @@ GDAL (`brew install gdal`).
 3. A place that no longer matches a building stops it: look for it in OSM and
    correct `scripts/lib/ciudad/lugares.ts`, with its source.
 
+### By hand every term — `build:ciudad-horarios`
+
+The timetables of «Un día en Riba-roja». Review them in September, January and June, when
+schools and buses change, and whenever `check:ciudad-horarios` says `cambiado` or `caducado`.
+
+1. Open the source. Correct `scripts/lib/ciudad/horarios.ts`: the hours, `hasta`, the day it was
+   checked and its literal or hash. Never edit the JSON: a test rebuilds it and reds.
+2. `npm run build:ciudad-horarios`, then `npm run check:ciudad-horarios`.
+3. Have somebody else read every changed row against its source. No test catches a mistyped hour.
+4. Never copy a school bus stop or its time, a police shift, or an employee's name.
+
 ### By hand — `build:ciudad-ia`
 
 1. `npm run ciudad:pasadas -- --modelo claude --tanda principal`, then `con-nombre`,

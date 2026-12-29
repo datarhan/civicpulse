@@ -4247,6 +4247,19 @@ function ContratoEditorial() {
           /presupuesto: son cifras oficiales y la página no nombra a ningún cargo ni a ningún
           partido.
         </p>
+        <p id="ciudad-dia" style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Un día en Riba-roja</strong> enseña una semana normal, con curso y sin festivos.
+          Los trenes salen de los datos abiertos de Metrovalencia (FGV). Los autobuses, la limpieza
+          y los centros se copian a mano de carteles y webs oficiales, cada uno con su enlace y el
+          día en que se copió; una comprobación automática vuelve a abrir esas fuentes y avisa si
+          alguna ha cambiado, y un horario que ha pasado de su último día deja de enseñarse. Si dos
+          páginas oficiales dan horas distintas, se dicen las dos. En cada parada el vehículo está a
+          la hora publicada; entre dos paradas su sitio es una estimación. De la limpieza se publica
+          el día y la zona, no la hora: el camión, y la gente, los coches y los autobuses escolares
+          que se dibujan junto a los colegios, son ilustración. No publicamos turnos ni patrullas de
+          la policía, ni paradas de autobuses escolares, ni nombres de quien trabaja en un centro.
+          Cada pestaña acaba con lo que hemos buscado y no hemos encontrado.
+        </p>
         {CIUDAD_IA_ENABLED && <CiudadIa />}
       </Card>
 

@@ -419,6 +419,7 @@ export function creaDia(m, alReloj) {
       if (!datos) return
       if (a !== null) vehiculos.clear()
       repinta()
+      cuenta(true)
     },
     ponCapas(x) {
       ve = x
