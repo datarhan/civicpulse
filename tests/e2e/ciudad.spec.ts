@@ -397,7 +397,7 @@ test.describe('la ciudad con IA', () => {
       const hueco = '[data-escena]'
       const [AYTO, MODELO] = ['#ff8f2b', '#12b4e6']
       type Torre = { id: string; real: Lado; central: Lado }
-      type Lado = { alto: number; color: string }
+      type Lado = { alto: number; color: string | null }
       const dibuja = async (page: Page, anio: number) => {
         await page.goto(`${RUTA}?anio=${anio}&ciudad=ia`, { waitUntil: 'domcontentloaded' })
         await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
@@ -436,7 +436,11 @@ test.describe('la ciudad con IA', () => {
           await page.getByRole('slider').fill(String(anio))
           await expect.poll(async () => mal(await torres(page), IA, anio)).toEqual([])
           for (const x of await torres(page))
-            expect([x.real.color, x.central.color], x.id).toEqual([AYTO, MODELO])
+            // Un importe de cero no tiene bloques, y sin bloques no hay color.
+            expect([x.real.color, x.central.color], x.id).toEqual([
+              x.real.alto ? AYTO : null,
+              x.central.alto ? MODELO : null,
+            ])
         }
         await page.getByRole('slider').fill('2014')
         await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')
