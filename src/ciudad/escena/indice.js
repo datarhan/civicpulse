@@ -31,7 +31,7 @@ import { creaVida } from './vida'
  * @param {object} ficheros lo que sale de `descodifica`, más `lugares`
  * @param {object} o
  * @param {WebGL2RenderingContext} o.contexto el que ya consiguió la página
- * @param {boolean} o.movil @param {boolean} o.quieto @param {boolean} [o.plano] sin relieve
+ * @param {boolean} o.movil @param {boolean} [o.software] sin tarjeta gráfica @param {boolean} o.quieto @param {boolean} [o.plano] sin relieve
  * @param {object} [o.vista] lo que devolvió `guardaVista()`
  * @param {number} o.anio @param {string | null} o.servicio @param {string} o.luz
  * @param {{ inundacion: boolean, vida: boolean }} o.capas
@@ -39,7 +39,7 @@ import { creaVida } from './vida'
  * @param {(min: number, dia: number) => void} [o.alReloj] la hora, cuatro veces por segundo
  */
 export async function montaCiudad(caja, ficheros, o) {
-  const { movil, quieto, contexto } = o
+  const { movil, software, quieto, contexto } = o
   const lienzo = contexto.canvas
   const esc = new THREE.Scene()
   let renderer
@@ -94,6 +94,8 @@ export async function montaCiudad(caja, ficheros, o) {
       esc,
       caja,
       movil,
+      // Lo que se quita en un teléfono también se quita sin tarjeta gráfica, y más.
+      ligero: movil || software,
       quieto,
       est: {
         y: o.anio - ANIO_0,
@@ -112,7 +114,7 @@ export async function montaCiudad(caja, ficheros, o) {
     }
 
     renderer = m.renderer = new THREE.WebGLRenderer({ canvas: lienzo, context: contexto })
-    const tope = movil ? 1.5 : 2
+    const tope = software ? 0.75 : movil ? 1.5 : 2
     let nitidez = Math.min(devicePixelRatio, tope)
     renderer.setPixelRatio(nitidez)
     renderer.shadowMap.enabled = true

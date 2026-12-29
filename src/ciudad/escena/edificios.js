@@ -41,7 +41,7 @@ const SIN_ANIO = lin('#a99bc4')
  * ventanas y la azotea son ilustración. Van todos en una malla, por orden de año.
  */
 export function creaEdificios(m) {
-  const { edif, alt, CENTRO, movil, esc, U } = m
+  const { edif, alt, CENTRO, ligero, esc, U } = m
   const fin = new Array(21).fill(0)
   let cap = 2600000,
     P = new Float32Array(cap * 3),
@@ -150,7 +150,7 @@ export function creaEdificios(m) {
           return Math.hypot(q[0] - p[0], q[1] - p[1])
         }),
         cuad = c.length === 4,
-        cerca = Math.hypot(cx - CENTRO.x, cz - CENTRO.z) < (movil ? 700 : 1900)
+        cerca = Math.hypot(cx - CENTRO.x, cz - CENTRO.z) < (ligero ? 700 : 1900)
       const casa = e.u === 0 || e.u === 1 || e.u === 5 || (e.u === 2 && ar < 380),
         nave = e.u === 2 && !casa,
         bloque = casa && (e.f > 3 || ar > 380),
