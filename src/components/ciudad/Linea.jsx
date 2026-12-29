@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { TRAZO } from '../../ciudad/iconos'
 import { useT } from '../../i18n'
 import Icono from './Icono'
@@ -6,22 +6,36 @@ import Icono from './Icono'
 const PASO_MS = 1400
 
 /** Los años: el deslizador y el botón que los recorre. Nunca empieza solo. */
-export default function Linea({ anios, anio, provisional, tramos, anda, alAndar, alCambiar }) {
+export default function Linea({
+  anios,
+  anio,
+  provisional,
+  desde,
+  tramos,
+  anda,
+  alAndar,
+  alCambiar,
+}) {
   const t = useT()
   const ultimo = anios[anios.length - 1]
+
+  // Desde el último año se vuelve al primero, y ese cambio llega después que el de andar.
+  const volviendo = useRef(false)
 
   useEffect(() => {
     if (!anda) return
     if (anio >= ultimo) {
-      alAndar(false)
+      if (!volviendo.current) alAndar(false)
       return
     }
+    volviendo.current = false
     const id = setTimeout(() => alCambiar(anio + 1), PASO_MS)
     return () => clearTimeout(id)
   }, [anda, anio, ultimo, alAndar, alCambiar])
 
   const pulsa = () => {
-    if (!anda && anio >= ultimo) alCambiar(anios[0])
+    volviendo.current = !anda && anio >= ultimo
+    if (volviendo.current) alCambiar(desde)
     alAndar(!anda)
   }
   const sitio = (a) => `${((a - anios[0]) / (ultimo - anios[0])) * 100}%`

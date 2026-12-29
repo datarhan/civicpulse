@@ -6,7 +6,7 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { estadoDeVeda } from '../../src/lib/ciudad-ia-visible'
-import { euros } from '../../src/lib/formatters'
+import { euros, eurosBreves } from '../../src/lib/formatters'
 import { resume } from '../../src/scraper/reparto-publica'
 import { extra, publicas } from '../fixtures/ciudad-ia-falsa'
 import { appErrors, collectErrors } from './_console'
@@ -258,6 +258,7 @@ test.describe('la ciudad con IA', () => {
       )
   }
   const URL_IA = `${RUTA}?anio=2019&ciudad=ia`
+  type Celda = { real: number; central: number }
 
   test('sin el interruptor no hay botón ni rastro', async ({ page }) => {
     test.skip(ENCENDIDA, 'el interruptor está puesto')
@@ -329,12 +330,66 @@ test.describe('la ciudad con IA', () => {
           )
         await pon(page, {})
         await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
-        await page.locator('[data-servicio="cultura"]').click()
         await page.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
-        const r = await new AxeBuilder({ page }).include('.cp-ciudad-pagina').analyze()
-        expect(r.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
-        const contraste = r.passes.find((p) => p.id === 'color-contrast')
-        expect(contraste?.nodes.length ?? 0).toBeGreaterThan(200)
+        await expect(page.locator('#ciudad-panel [data-lista]').first()).toBeVisible()
+        // Primero la lista y luego la ficha, que ocupa su sitio.
+        for (const abre of [null, '[data-servicio="cultura"]']) {
+          if (abre) await page.locator(abre).click()
+          await expect(page.locator('[data-detalle]')).toHaveCount(abre ? 1 : 0)
+          const r = await new AxeBuilder({ page }).include('.cp-ciudad-pagina').analyze()
+          expect(r.violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
+          const contraste = r.passes.find((p) => p.id === 'color-contrast')
+          expect(contraste?.nodes.length ?? 0).toBeGreaterThan(200)
+        }
+      })
+
+    test('con el teclado: de la lista a la ficha y otra vez a la fila; y el periodo', async ({
+      page,
+    }) => {
+      await pon(page, {})
+      await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+      const fila = page.locator('[data-lista] [data-servicio="gobierno"]')
+      await fila.focus()
+      await page.keyboard.press('Enter')
+      const ficha = page.locator('[data-detalle="gobierno"]')
+      await expect(ficha.getByRole('heading')).toBeFocused()
+      const c = IA.modelos[0].ejercicios.find((e: { anio: number }) => e.anio === 2019).servicios
+        .gobierno
+      await expect(ficha).toContainText(euros(c.real / 100))
+      await expect(ficha).toContainText(euros(c.central / 100))
+      await page.getByRole('button', { name: 'Todos los servicios' }).focus()
+      await page.keyboard.press('Enter')
+      await expect(fila).toBeFocused()
+
+      const frase = page.locator('#ciudad-panel [data-frase]')
+      await expect(frase).toContainText('En 2019')
+      await page.getByRole('button', { name: '2015–2025' }).focus()
+      await page.keyboard.press('Enter')
+      const difieren = IA.modelos[0].ejercicios
+        .flatMap((e: { servicios: object }) => Object.values(e.servicios))
+        .reduce((n: number, x: Celda) => n + Math.max(0, x.central - x.real), 0)
+      await expect(frase).toContainText('de 2015 a 2025')
+      await expect(frase).toContainText(eurosBreves(difieren / 100))
+    })
+
+    for (const ancho of [320, 375])
+      test(`a ${ancho} px nada tapa el botón de dibujarla`, async ({ page }) => {
+        await pon(page, {})
+        await page.setViewportSize({ width: ancho, height: 700 })
+        await page.goto(URL_IA, { waitUntil: 'domcontentloaded' })
+        await expect(page.locator('[data-ciudad-ia="lista"]')).toBeVisible()
+        const boton = page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' })
+        await expect(boton).toBeVisible()
+        // La letra de cada sistema ocupa lo suyo: se mira el botón entero, no sólo su centro.
+        const tapado = await boton.evaluate((b) => {
+          b.scrollIntoView({ block: 'center' })
+          const { left, top, width, height } = b.getBoundingClientRect()
+          return [0.05, 0.5, 0.95]
+            .map((k) => document.elementFromPoint(left + width / 2, top + height * k))
+            .filter((x) => !b.contains(x))
+            .map((x) => x?.className)
+        })
+        expect(tapado).toEqual([])
       })
 
     test('a 375 px no se sale nada, y con el teclado se cambia de ciudad', async ({ page }) => {
@@ -350,6 +405,215 @@ test.describe('la ciudad con IA', () => {
       await expect(
         page.getByRole('heading', { name: 'Qué hizo el modelo con el mismo dinero' }),
       ).toBeInViewport()
+    })
+
+    for (const [cual, url, primero] of [
+      ['real', RUTA, '2014'],
+      ['con IA', `${RUTA}?ciudad=ia`, '2015'],
+    ])
+      test(`ciudad ${cual}: dar a andar en el último año vuelve al ${primero} y sigue`, async ({
+        page,
+      }) => {
+        await pon(page, {})
+        await page.goto(url, { waitUntil: 'domcontentloaded' })
+        if (cual !== 'real')
+          await expect(page.locator('#ciudad-panel [data-lista]').first()).toBeVisible()
+        const anio = page.getByRole('slider')
+        const ultimo = await anio.inputValue()
+        await page.getByRole('button', { name: /Reproducir|Recorrer/ }).click()
+        await expect(anio).toHaveValue(primero)
+        await expect(anio).toHaveValue(String(Number(primero) + 1))
+        expect(Number(ultimo)).toBeGreaterThan(Number(primero) + 1)
+      })
+
+    /**
+     * Las torres, leídas de lo que se ha mandado dibujar y no de los importes. Dibujar por
+     * software ocupa el procesador entero: en serie.
+     */
+    test.describe('las torres', () => {
+      test.describe.configure({ mode: 'serial' })
+      test.use({ contextOptions: { reducedMotion: 'reduce' } })
+      const lento = { timeout: 45_000 } // por software, en la CI, cada imagen puede tardar un segundo largo
+      const hueco = '[data-escena]'
+      const [AYTO, MODELO] = ['#ff8f2b', '#12b4e6']
+      type Torre = { id: string; real: Lado; central: Lado }
+      type Lado = { alto: number; color: string | null }
+      /**
+       * Pide la ciudad sin el tráfico, que aquí no se comprueba: con él se dibuja sin parar, y por
+       * software, en la CI un clic no llegaba en quince segundos. La página
+       * empieza sin tráfico para quien pide menos movimiento; se le devuelve antes de dibujar,
+       * para que la cámara vuele.
+       */
+      const pideDibujo = async (page: Page, url: string) => {
+        test.setTimeout(240_000) // sólo levantar la ciudad son veinte segundos, y hay quien lo hace tres veces
+        page.setDefaultTimeout(lento.timeout)
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await page.goto(url, { waitUntil: 'domcontentloaded' })
+        const boton = page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' })
+        await expect(boton).toBeVisible()
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        await boton.click()
+        await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+        await expect(
+          page.getByRole('button', { name: /^Tráfico y gente/, includeHidden: true }),
+        ).toHaveAttribute('aria-pressed', 'false')
+      }
+      const dibuja = async (page: Page, anio: number) => {
+        await pideDibujo(page, `${RUTA}?anio=${anio}&ciudad=ia`)
+      }
+      const torres = async (page: Page): Promise<Torre[]> =>
+        JSON.parse((await page.locator(hueco).getAttribute('data-torres')) ?? '[]')
+      /** Un bloque son 100.000 € y mide seis metros. */
+      const metros = (centimos: number) => (centimos / 100 / 100_000) * 6
+      /** Los servicios cuya pareja no mide lo que dice el fichero, a un centímetro. */
+      const mal = (v: Torre[], ia: typeof IA, anio: number) => {
+        const { servicios } = ia.modelos[0].ejercicios.find(
+          (e: { anio: number }) => e.anio === anio,
+        ) as { servicios: Record<string, Celda> }
+        return Object.entries(servicios)
+          .filter(([id, c]) => {
+            const x = v.find((q) => q.id === id)
+            return !(
+              x &&
+              Math.abs(x.real.alto - metros(c.real)) < 0.01 &&
+              Math.abs(x.central.alto - metros(c.central)) < 0.01
+            )
+          })
+          .map(([id]) => id)
+          .concat(v.filter((x) => !servicios[x.id]).map((x) => x.id))
+      }
+
+      test('miden lo que dice el fichero, en cada año y con su color; en 2014 no hay', async ({
+        page,
+      }) => {
+        const errores = collectErrors(page)
+        await pon(page, {})
+        await dibuja(page, 2015)
+        for (const anio of [2015, 2019, 2025]) {
+          await page.getByRole('slider').fill(String(anio))
+          await expect.poll(async () => mal(await torres(page), IA, anio), lento).toEqual([])
+          for (const x of await torres(page))
+            // Un importe de cero no tiene bloques, y sin bloques no hay color.
+            expect([x.real.color, x.central.color], x.id).toEqual([
+              x.real.alto ? AYTO : null,
+              x.central.alto ? MODELO : null,
+            ])
+        }
+        await page.getByRole('slider').fill('2014')
+        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres', /./, lento)
+        await page.getByRole('slider').fill('2025')
+        await expect(page.locator(hueco)).toHaveAttribute('data-torres', /./, lento)
+        await page.getByRole('button', { name: 'Ciudad real' }).click()
+        await expect(page.locator(hueco)).not.toHaveAttribute('data-torres', /./, lento)
+        expect(appErrors(errores)).toEqual([])
+      })
+
+      test('la cámara vuela a las torres una vez, no la mueve el año y al salir vuelve', async ({
+        page,
+      }) => {
+        await pon(page, {})
+        await pideDibujo(page, `${RUTA}?anio=2025`)
+        const e = page.locator(hueco)
+        await expect(e).toHaveAttribute('data-vista', /\d/, { timeout: 60_000 })
+        const vista = async () =>
+          ((await e.getAttribute('data-vista')) ?? '').split(' ').map(Number)
+        /** A cuántos metros queda de otra, en el eje que más se aparta. */
+        const aparta = async (de: number[]) =>
+          Math.max(...(await vista()).map((v, k) => Math.abs(v - de[k])))
+        const relieve = async () => {
+          await page.getByRole('button', { name: 'Relieve' }).click()
+          await expect(e).not.toHaveAttribute('data-vista', /./, lento)
+          await expect(e).toHaveAttribute('data-vista', /\d/, { timeout: 60_000 })
+        }
+        // Volver a montar la ciudad antes de entrar no quita el vuelo…
+        await relieve()
+        const mia = await vista()
+        await page.getByRole('button', { name: 'Ciudad con IA' }).click()
+        await expect(e).toHaveAttribute('data-torres', /./, lento)
+        await expect.poll(() => aparta(mia), lento).toBeGreaterThan(500)
+        let lejos = await vista()
+        // …ni pasar por 2014, que no tiene torres…
+        for (const anio of ['2014', '2015']) {
+          await page.getByRole('slider').fill(anio)
+          if (anio === '2014') await expect(e).not.toHaveAttribute('data-torres', /./, lento)
+          else await expect(e).toHaveAttribute('data-torres', /./, lento)
+          expect(await aparta(lejos), anio).toBeLessThan(5)
+        }
+        // …ni siquiera con una torre elegida, que en 2014 se suelta.
+        await page.locator('#ciudad-panel [data-lista] button').first().click()
+        await expect.poll(() => aparta(lejos), lento).toBeGreaterThan(500)
+        await page.getByRole('slider').fill('2014')
+        await expect(e).not.toHaveAttribute('data-torres', /./, lento)
+        await page.getByRole('slider').fill('2015')
+        // Se vuelve a encuadrar, con la página ya asentada: unos metros, no la torre de antes.
+        await expect.poll(() => aparta(lejos), lento).toBeLessThan(100)
+        lejos = await vista()
+        // …y volver a montarla dentro no hace olvidar de dónde se venía.
+        await relieve()
+        await expect(e).toHaveAttribute('data-torres', /./, lento)
+        expect(await aparta(lejos)).toBeLessThan(5)
+        await page.getByRole('button', { name: 'Ciudad real' }).click()
+        await expect.poll(() => aparta(mia), lento).toBeLessThan(5)
+      })
+
+      test('con otro fichero miden otra cosa', async ({ page }) => {
+        const otro = structuredClone(IA)
+        const { servicios } = otro.modelos[0].ejercicios.find(
+          (e: { anio: number }) => e.anio === 2019,
+        )
+        ;[servicios.gobierno, servicios.salud] = [servicios.salud, servicios.gobierno]
+        await pon(page, { cuerpo: JSON.stringify(otro) })
+        await dibuja(page, 2019)
+        await expect.poll(async () => mal(await torres(page), otro, 2019), lento).toEqual([])
+        expect(mal(await torres(page), IA, 2019).sort()).toEqual(['gobierno', 'salud'])
+      })
+
+      for (const [width, height, n] of [
+        [1440, 900, 4],
+        [375, 812, 3],
+      ])
+        test(`a ${width} px se nombran las ${n} mayores, sobre su torre o en la lista`, async ({
+          page,
+        }) => {
+          await page.setViewportSize({ width, height })
+          await pon(page, {})
+          await dibuja(page, 2025)
+          const mayores = Object.entries(
+            IA.modelos[0].ejercicios.find((e: { anio: number }) => e.anio === 2025)
+              .servicios as Record<string, Celda>,
+          )
+            .sort(([, a], [, b]) => Math.abs(b.central - b.real) - Math.abs(a.central - a.real))
+            .slice(0, n)
+            .map(([id]) => id)
+          // Los dos de una vez: leídos por separado, uno puede ser de antes de colocarlos.
+          const dichos = () =>
+            page
+              .locator(hueco)
+              .evaluate((e: HTMLElement) =>
+                `${e.dataset.rotulos ?? ''} ${e.dataset.fuera ?? ''}`.trim().split(/ +/).sort(),
+              )
+          await expect.poll(dichos, lento).toEqual([...mayores].sort())
+          // Alguno va sobre su torre; y lo que dice que se ve, se ve.
+          await expect(page.locator(hueco)).toHaveAttribute('data-rotulos', /\w/, lento)
+          for (const id of (await page.locator(hueco).getAttribute('data-fuera'))!.split(' '))
+            if (id) await expect(page.locator(`.cp-ciudad__fuera [data-par="${id}"]`)).toBeVisible()
+          for (const id of (await page.locator(hueco).getAttribute('data-rotulos'))!.split(' '))
+            if (id)
+              await expect(page.locator(`.cp-ciudad__pares > [data-par="${id}"]`)).toBeVisible()
+          expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
+        })
+
+      for (const [que, o] of [
+        ['en veda', { veda: '2999-01-01' }],
+        ['si el sitio contesta su HTML', { cuerpo: '<!doctype html>' }],
+      ] as const)
+        test(`${que} no se levanta ninguna`, async ({ page }) => {
+          await pon(page, o)
+          await dibuja(page, 2025)
+          await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')
+          await expect(page.locator('.cp-ciudad__pares > [data-par]')).toHaveCount(0)
+          await expect(page.locator('#ciudad-panel [data-lista]')).toHaveCount(0)
+        })
     })
   })
 })

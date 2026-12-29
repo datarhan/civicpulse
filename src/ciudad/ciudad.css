@@ -314,6 +314,7 @@
   padding: 0 14px;
   font-size: var(--fs-aux);
   font-weight: 500;
+  text-align: left;
   text-decoration: none;
 }
 .cp-ciudad__boton[aria-expanded='true'] {
@@ -435,18 +436,173 @@
   background: var(--tono, #8b95a5);
   transition: width 0.4s;
 }
-/* En la ciudad con IA, dónde quedó el Ayuntamiento. */
-.cp-ciudad__pista {
-  position: relative;
-}
-.cp-ciudad__pista > i {
-  position: absolute;
-  top: -3px;
-  width: 3px;
+/* En la ciudad con IA, los dos repartos. Los colores son los de las torres. */
+.cp-ciudad [data-de] {
+  display: inline-block;
+  width: 11px;
   height: 11px;
-  margin-left: -1.5px;
-  background: #fff;
-  outline: 1px solid #161b24;
+}
+.cp-ciudad [data-de='ayto'] {
+  background: var(--ciudad-ayto);
+}
+.cp-ciudad [data-de='modelo'] {
+  background: var(--ciudad-modelo);
+}
+.cp-ciudad [data-de='partida'] {
+  border: 2px solid #fff;
+}
+.cp-ciudad__periodo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 6px 6px;
+}
+.cp-ciudad__periodo button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-pill);
+  background: #ffffff10;
+  font-size: var(--fs-meta);
+}
+.cp-ciudad .cp-ciudad__periodo [aria-pressed='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__lema {
+  font-size: var(--fs-body);
+  color: var(--ciudad-tinta);
+}
+.cp-ciudad__clave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.cp-ciudad__fila > .cp-ciudad__cabeza,
+.cp-ciudad__fila > .cp-ciudad__dos,
+.cp-ciudad__fila > .cp-ciudad__paso {
+  grid-column: 2;
+}
+.cp-ciudad__cabeza {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-aux);
+  line-height: 1.25;
+}
+.cp-ciudad__cabeza b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cp-ciudad__dos {
+  display: grid;
+  gap: 2px;
+}
+.cp-ciudad__dos [data-de] {
+  height: 5px;
+}
+.cp-ciudad__paso {
+  font-size: var(--fs-micro);
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__panel-cabeza .cp-ciudad__volver {
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -10px;
+  padding: 0 8px 0 4px;
+  font-size: var(--fs-aux);
+}
+.cp-ciudad__panel--par .cp-ciudad__panel-cuerpo h2 {
+  margin: 4px 6px 8px;
+  font-size: var(--fs-head);
+  outline: none;
+}
+.cp-ciudad__panel--par {
+  bottom: auto;
+  max-height: calc(100% - 88px);
+}
+.cp-ciudad__panel--par summary {
+  min-height: 36px;
+  padding: 8px 6px;
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+/* Con el panel cerrado, lo esencial en su sitio. */
+.cp-ciudad__resumen {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 76px;
+  width: 300px;
+  padding: 10px 14px;
+  font-size: var(--fs-aux);
+  line-height: 1.45;
+}
+.cp-ciudad__resumen p {
+  margin: 0;
+}
+.cp-ciudad__resumen .cp-ciudad__clave {
+  margin-top: 6px;
+  font-size: var(--fs-meta);
+  color: var(--ciudad-apagada);
+}
+/* Los letreros de las torres: cada uno con su tallo hasta la suya. */
+.cp-ciudad__pares [data-par] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ciudad-tinta);
+  font-weight: 600;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cp-ciudad__pares [data-par]::after {
+  content: '';
+  position: absolute;
+  left: var(--pie, 50%);
+  top: 100%;
+  width: 2px;
+  height: var(--tallo, 0);
+  background: var(--ciudad-cristal);
+}
+.cp-ciudad__pares [data-par] > span {
+  position: static;
+  visibility: inherit;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.cp-ciudad__pares [data-par] b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.cp-ciudad__pares svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--tono, #fff) 70%, #fff);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Los que no caben sobre su torre. */
+.cp-ciudad__fuera {
+  position: absolute;
+  right: 164px;
+  bottom: 84px;
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+}
+.cp-ciudad__fuera [data-par] {
+  position: static;
+  visibility: visible;
+}
+.cp-ciudad__fuera [data-par]::after {
+  content: none;
 }
 .cp-ciudad__panel-cuerpo .cp-ciudad__fija {
   color: var(--ciudad-tinta);
@@ -571,7 +727,7 @@
 .cp-ciudad__marcas b {
   position: absolute;
   top: -22px;
-  height: 34px;
+  height: 20px;
   border-left: 2px dotted var(--ciudad-apagada);
 }
 
@@ -674,10 +830,52 @@
   }
   .cp-ciudad__panel {
     z-index: 3;
+    background: #161b24;
     inset: auto 0 0;
     width: auto;
     height: 72%;
     border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+  .cp-ciudad__panel--par {
+    height: auto;
+    max-height: 52%;
+  }
+  .cp-ciudad__fuera {
+    right: auto;
+    left: 8px;
+    top: 118px;
+    bottom: auto;
+    justify-items: start;
+  }
+  .cp-ciudad__pares [data-par] {
+    gap: 4px;
+    padding: 2px 7px;
+    font-size: var(--fs-micro);
+  }
+  .cp-ciudad__pares svg {
+    width: 14px;
+    height: 14px;
+  }
+  .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__fuera {
+    visibility: hidden;
+  }
+  .cp-ciudad__resumen {
+    top: auto;
+    bottom: 76px;
+    right: 8px;
+    left: 8px;
+    width: auto;
+    padding: 6px 12px;
+    font-size: var(--fs-meta);
+    line-height: 1.35;
+  }
+  /* Sin la ciudad no hay torres que explicar, y taparía el botón de dibujarla. */
+  .cp-ciudad__marco:has([data-aviso]:not([data-aviso='lista'])) .cp-ciudad__resumen {
+    display: none;
+  }
+  .cp-ciudad__resumen .cp-ciudad__clave {
+    margin-top: 3px;
+    font-size: var(--fs-micro);
   }
   .cp-ciudad__linea {
     left: 8px;
