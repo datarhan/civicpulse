@@ -77,9 +77,6 @@ afterAll(() => {
   cleanup()
 })
 
-/** Como /aviso-legal: se puede enviar igual, y se publica cuando termina. */
-const ESPERA = 'También se puede enviar en periodo electoral, pero no se publica hasta que termina.'
-
 /** Todo lo que habla de la encuesta como de algo publicado. */
 const DE_LA_ENCUESTA_EN_PROSA =
   /EIEL|encuesta de infraestructuras?|Encuesta de Infraestructura|El estado declarado|declarad[oa]s? en mal estado|Qué entra en cada porcentaje|Qué no se hace con esos grados/
@@ -121,14 +118,14 @@ describe('sin ninguna cifra de la encuesta publicada', () => {
     expect(t).toContain('sus réplicas son institucionales')
   })
 
-  it('ese párrafo, solo, dice por dónde se envía y que en periodo electoral espera', async () => {
+  it('ese párrafo, solo, dice por dónde se envía y no promete esperar por unas elecciones', async () => {
     const { pagina: p, pedidas } = await pinta(panel(OTROS))
     const parrafo = [...p.querySelectorAll('#eficiencia p')].find((n) =>
       texto(n).includes('publica su réplica íntegra'),
     )
     expect(parrafo.querySelectorAll('a[href="/aviso-legal#rectificacion"]')).toHaveLength(1)
     expect(texto(parrafo)).toContain('La réplica se envía por el cauce del aviso legal')
-    expect(texto(parrafo)).toContain(ESPERA)
+    expect(texto(parrafo)).not.toMatch(/electoral/)
     // Y sin cifras de la encuesta no se pide su fichero, que aún no existe.
     expect(pedidas).not.toContain(RUTA_EIEL)
   })
@@ -170,7 +167,7 @@ describe('/metodologia#estado-declarado', () => {
     const bloque = pagina.querySelector('#estado-declarado')
     expect(bloque.querySelectorAll('a[href="/aviso-legal#rectificacion"]')).toHaveLength(1)
     expect(t).toContain('La réplica se envía por ese mismo cauce.')
-    expect(t).toContain(ESPERA)
+    expect(t).not.toMatch(/electoral/)
   })
 
   it('promete la réplica a quien la orden admite, y a nadie más', () => {
@@ -282,15 +279,10 @@ describe('/metodologia#politica-automatizacion', () => {
     expect(t).not.toMatch(/\d/)
   })
 
-  it('en veda promete lo que el código cumple, ni más ni menos', () => {
-    // «No escribe nada» a secas es falso: confirmar sin cambios vuelve a fechar.
-    const t = texto(
-      pagina.querySelector('#politica-automatizacion a[href="#estado-declarado"]').closest('p'),
-    )
-    expect(t).toContain('En veda electoral, el programa no escribe nada que cambie esas cifras')
-    expect(t).toContain(
-      'ni las listas de sitios que las acompañan, tampoco una primera publicación',
-    )
-    expect(t).toContain('el recálculo nocturno deja esas cifras como estaban')
+  it('la página entera no promete ninguna suspensión por unas elecciones', () => {
+    // Decisión del 29-12-2026: el sitio no se congela, y /aviso-legal lo dice.
+    const t = texto(pagina)
+    expect(t.length).toBeGreaterThan(20000)
+    expect(t).not.toMatch(/periodo electoral|suspensión electoral|veda electoral|frozenUntil/i)
   })
 })

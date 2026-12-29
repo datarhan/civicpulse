@@ -446,7 +446,11 @@ Beyond those:
   transcrito" and is never counted overdue. Overdue flags never flip a status.
 - **Opinion is not verifiable.** The verifier's `opinativa` short-circuit to
   `sin-datos` is policy, not a heuristic. Do not loosen it.
-- **LOREG electoral freeze.** `frozenUntil` in `promises.json` is the one
+- **LOREG electoral freeze: built, not used.** On 2026-12-29 the operator
+  decided the site does not freeze for any election, and `/aviso-legal` says so.
+  Do not set the switch: it would make that page false. Using it again means
+  restoring the published promise first, in the same PR. What follows is what
+  the code does if it is set. `frozenUntil` in `promises.json` is the one
   switch: it puts `/promesas` into read-only mode and halts every automated path
   that could move a claim about a candidate — suggestion engines, auto-curators,
   promotions, the journalist agent, relation engines, overdue flags, the

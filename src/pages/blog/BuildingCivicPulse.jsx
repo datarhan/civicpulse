@@ -281,8 +281,7 @@ export default function BuildingCivicPulse() {
         </Point>
         <Point lead="Right of reply, everywhere.">
           Every finding, promise, and report carries a structured right-of-reply path &mdash; a
-          form, a validated CLI, a committed reply in the public record. During electoral-campaign
-          windows, the tracker enforces its own legally-mandated freeze and goes read-only.
+          form, a validated CLI, a committed reply in the public record.
         </Point>
         <p>
           None of this is AI safety in the abstract. It&rsquo;s the concrete answer to &ldquo;what

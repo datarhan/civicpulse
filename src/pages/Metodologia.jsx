@@ -222,8 +222,7 @@ function ReplicaAUnResultado({ cauceYaDicho = false }) {
           </a>
         </>
       )}
-      . También se puede enviar en periodo electoral, pero no se publica hasta que termina. Los
-      resultados no nombran a ninguna persona: sus réplicas son institucionales.
+      . Los resultados no nombran a ninguna persona: sus réplicas son institucionales.
     </>
   )
 }
@@ -630,8 +629,8 @@ function ContratoEditorial() {
             . Una réplica no se publica al enviarla: un mantenedor comprueba antes que viene de
             quien la firma. En los formularios de GitHub, salvo los de promesas y competencias,
             confirma además el texto exacto que se va a publicar, que aparece antes en un comentario
-            del propio issue. Plazo de revisión: 24 h hábiles (L-V). Plazo de resolución: 72 h; en
-            periodo electoral, las réplicas esperan a que termine. Son los mismos plazos que fija{' '}
+            del propio issue. Plazo de revisión: 24 h hábiles (L-V). Plazo de resolución: 72 h. Son
+            los mismos plazos que fija{' '}
             <a href="/aviso-legal" style={{ color: 'var(--civic)' }}>
               /aviso-legal
             </a>
@@ -784,8 +783,7 @@ function ContratoEditorial() {
             son otra cosa: datos de fuentes públicas y cálculos sobre ellos, con su regla en su
             apartado; esta política no los gobierna.
           </p>
-          {/* `decidirEscritura` y `eielParaIndicadores` (src/scraper/eiel-resultados.ts). No dice
-              «en veda no escribe nada»: confirmar un avance sin cambios vuelve a fechar el fichero. */}
+          {/* `decidirEscritura` y `eielParaIndicadores` (src/scraper/eiel-resultados.ts). */}
           {conEstadoDeclarado && (
             <p>
               <strong>
@@ -799,37 +797,22 @@ function ContratoEditorial() {
               de calles, zonas verdes, instalaciones deportivas y alumbrado lo actualiza una persona
               en dos pasos: el primero lee las respuestas de la fuente y enseña una vista previa de
               lo que cambiaría, sin publicar nada; el segundo sólo puede confirmar esa misma vista
-              previa. En veda electoral, el programa no escribe nada que cambie esas cifras ni las
-              listas de sitios que las acompañan, tampoco una primera publicación, y el recálculo
-              nocturno deja esas cifras como estaban.
+              previa.
             </p>
           )}
           <p style={{ marginBottom: 0 }}>
-            La suspensión electoral (LOREG art. 50) prevalece sobre todo lo anterior: con{' '}
-            <code>frozenUntil</code> activo no se publica ni se retracta nada de forma automática,
-            con {CIUDAD_IA_ENABLED ? 'dos excepciones. La primera es que ' : 'una excepción: '}la
-            puerta editorial no se apaga. Se aplica cada vez que se regeneran los ficheros servidos,
-            también en veda, y sólo puede retener: si una sesión se re-transcribe en campaña, sus
-            declaraciones pueden dejar de enseñarse sin firma. Apagarla volvería a enseñar lo que ya
-            retenía.{' '}
-            {CIUDAD_IA_ENABLED && (
-              <>
-                La segunda es la <a href="#ciudad-ia">ciudad con IA</a>, que se retira del sitio con
-                el despliegue que activa la suspensión.{' '}
-              </>
-            )}
-            Tampoco se atribuye a ningún grupo municipal una cita de un pleno: no se reconstruye el
-            mapa de voces, las declaraciones nuevas salen sin grupo y ninguna atribución ya
-            publicada cambia; retirarla exige una persona. Fuera de la veda, cada pasada de la tarea
-            de plenos (lunes y jueves) vuelve a atribuir como mucho dos sesiones ya publicadas; las
-            demás conservan su mapa de voces y esperan a una pasada siguiente, para que un mapa
-            defectuoso no cambie decenas de sesiones antes de que alguien lo vea. En una sesión ya
-            publicada, atribuir sólo da grupo a las declaraciones que no lo tenían: no las vuelve a
-            extraer, no cambia un grupo ya puesto ni uno firmado o corregido por una persona, y no
-            atribuye ninguna a un grupo de un solo concejal. Las mediciones vigentes son públicas en
-            el repositorio (<code>.automation-measurements.json</code>) y caducan a los 90 días,
-            porque una precisión medida contra un modelo que ya no se usa es un dato histórico, no
-            una garantía.
+            La puerta editorial se aplica cada vez que se regeneran los ficheros servidos y sólo
+            puede retener: si una sesión se re-transcribe, sus declaraciones pueden dejar de
+            enseñarse sin firma. Cada pasada de la tarea de plenos (lunes y jueves) vuelve a
+            atribuir como mucho dos sesiones ya publicadas; las demás conservan su mapa de voces y
+            esperan a una pasada siguiente, para que un mapa defectuoso no cambie decenas de
+            sesiones antes de que alguien lo vea. En una sesión ya publicada, atribuir sólo da grupo
+            a las declaraciones que no lo tenían: no las vuelve a extraer, no cambia un grupo ya
+            puesto ni uno firmado o corregido por una persona, y no atribuye ninguna a un grupo de
+            un solo concejal. Retirar una atribución ya publicada exige una persona. Las mediciones
+            vigentes son públicas en el repositorio (<code>.automation-measurements.json</code>) y
+            caducan a los 90 días, porque una precisión medida contra un modelo que ya no se usa es
+            un dato histórico, no una garantía.
           </p>
         </div>
       </Card>
@@ -1221,7 +1204,7 @@ function ContratoEditorial() {
           general; uno que no está en el vocabulario lo dice; y si el área de un asunto ya no figura
           en la lista de cargos —un cambio de reparto, un área con otro nombre—, la página dice que
           hoy no lo sabe en vez de decir que no la tiene nadie, y una comprobación se pone en rojo
-          hasta que se cure. En periodo electoral dice el área sin el nombre de quien la tiene.
+          hasta que se cure.
         </p>
       </Card>
 
@@ -1313,10 +1296,6 @@ function ContratoEditorial() {
               expresamente que no dirigen ninguna concejalía, porque un hueco sin explicar
               convertiría la página en «el partido de gobierno tiene credenciales y el resto no» —
               un reflejo de quién gobierna, no de quién está formado.
-            </li>
-            <li>
-              <strong>Se suspende en periodo electoral.</strong> Con <code>frozenUntil</code> activo
-              el bloque desaparece por completo. Los hechos no cambian; publicarlos en campaña, sí.
             </li>
           </ul>
           <p>
@@ -1492,7 +1471,7 @@ function ContratoEditorial() {
               declaraciones se publican sin nombre de persona. Un hallazgo de{' '}
               <code>/hallazgos</code> lleva el nombre de quien habla sólo si un curador lo pide
               expresamente y declara qué tramo de la grabación, en segundos, ha escuchado; ese tramo
-              se guarda con el hallazgo. En veda electoral no se pone ningún nombre.
+              se guarda con el hallazgo.
             </p>
             <p style={{ margin: '8px 0 0' }}>
               Hasta el 23 de noviembre de 2026 había tres caminos por los que un nombre podía llegar
@@ -1771,16 +1750,16 @@ function ContratoEditorial() {
             llano, o decirlo mejor— <strong>sin mover el veredicto</strong>: la enmienda la firma
             siempre una persona con su nombre, que la tarjeta da («motivo firmado por…»), y queda en
             la propia entrada, con la fecha, el porqué y una huella del motivo anterior que permite
-            cotejarlo con el historial público del repositorio. No se enmienda ninguno durante el
-            periodo electoral, ni cuando lo publicado no es la composición de lo que hay en disco.
-            Enmendar el motivo reescribe la explicación, no la decisión: una rebaja automática con
-            el motivo firmado por una persona sigue siendo una rebaja automática. Las decisiones de
-            segunda pasada y de curación viven en una capa («overlay») separada del veredicto
-            determinista base, de modo que recalcular la base nunca borra esas decisiones. Desde
-            agosto de 2026 el <em>tipo</em> de una declaración se corrige por la misma vía: cuando
-            el extractor archiva como <code>acusacion_publica</code> algo que no acusa a nadie —el
-            caso que estrenó la herramienta fue una defensa de la constitucionalidad de una ley
-            estatal—, un curador lo reclasifica con motivo verbatim en un registro propio (
+            cotejarlo con el historial público del repositorio. No se enmienda ninguno cuando lo
+            publicado no es la composición de lo que hay en disco. Enmendar el motivo reescribe la
+            explicación, no la decisión: una rebaja automática con el motivo firmado por una persona
+            sigue siendo una rebaja automática. Las decisiones de segunda pasada y de curación viven
+            en una capa («overlay») separada del veredicto determinista base, de modo que recalcular
+            la base nunca borra esas decisiones. Desde agosto de 2026 el <em>tipo</em> de una
+            declaración se corrige por la misma vía: cuando el extractor archiva como{' '}
+            <code>acusacion_publica</code> algo que no acusa a nadie —el caso que estrenó la
+            herramienta fue una defensa de la constitucionalidad de una ley estatal—, un curador lo
+            reclasifica con motivo verbatim en un registro propio (
             <code>pleno-claim-reclassifications.json</code>), y la herramienta sólo acepta
             movimientos que <strong>alejan</strong> de la acusación, nunca hacia ella: convertir una
             declaración en acusación agravaría lo que se afirma de quien habló, que es exactamente
@@ -1951,10 +1930,10 @@ function ContratoEditorial() {
             Es la misma enmienda que la del motivo de una rebaja: queda en la entrada del motor, con
             la fecha, el porqué y una huella de la explicación anterior, y lo que decidió el motor
             —su registro, su rótulo y su fecha— no se toca. La herramienta rechaza una explicación
-            que sea la de una máquina tal cual, no la acepta durante el periodo electoral ni sobre
-            una acusación pública, y ninguna pasada automática la reescribe después: el motor se
-            salta las que firmó una persona. «Fuentes comprobadas» sigue diciendo lo que apuntó el
-            motor; lo que la persona leyó lo dice su explicación.
+            que sea la de una máquina tal cual, no la acepta sobre una acusación pública, y ninguna
+            pasada automática la reescribe después: el motor se salta las que firmó una persona.
+            «Fuentes comprobadas» sigue diciendo lo que apuntó el motor; lo que la persona leyó lo
+            dice su explicación.
           </li>
           {/* La vía nació el 05-10-2026, de una lectura del día anterior: ocho
               declaraciones que el motor había retractado tenían un registro que
@@ -2087,10 +2066,9 @@ function ContratoEditorial() {
                 escribe un <em>contradicho</em>.
               </li>
               <li>
-                No sube nada durante el periodo electoral. Una subida se puede retirar —con firma y
-                motivo, también durante ese periodo—, y retirarla devuelve el veredicto que había
-                antes de subirla. Lo que firmó una persona no lo deshace después una pasada
-                automática.
+                Una subida se puede retirar, con firma y motivo, y retirarla devuelve el veredicto
+                que había antes de subirla. Lo que firmó una persona no lo deshace después una
+                pasada automática.
               </li>
             </ul>
             Lo que afirma un veredicto subido es que el registro citado sostiene lo que dice su
@@ -2881,7 +2859,7 @@ function ContratoEditorial() {
             promesa no se llama vencida mientras el mes que dijo sigue en curso. Una estación, un
             trimestre o «a principios de año» no tienen una fecha que se pueda firmar, y no se les
             pone ninguna. Quitar un plazo también se firma y se razona, y queda en la misma
-            bitácora. Durante la veda electoral no se fija ni se quita ninguno.
+            bitácora.
           </li>
           <li>
             <strong>Sin fecha no hay cero.</strong> El recuento de plazos vencidos sólo mira el
@@ -2905,11 +2883,6 @@ function ContratoEditorial() {
               /aviso-legal
             </a>
             ).
-          </li>
-          <li>
-            <strong>Suspensión durante el periodo electoral.</strong> Bajo la LOREG art. 50, el
-            aviso de plazo vencido se oculta en todo el dashboard mientras <code>frozenUntil</code>{' '}
-            esté activo, igual que los estados del tracker de promesas.
           </li>
           <li>
             <strong>Los puntos debatidos sin voto transcrito NO son compromisos.</strong> Un punto
@@ -3059,10 +3032,6 @@ function ContratoEditorial() {
             cumplían esta regla se recitaron o se retiraron.
           </li>
           <li>No puntúa ni rankea partidos por tasa de cumplimiento.</li>
-          <li>
-            Durante el periodo electoral oficial (LOREG art. 50) el proceso se detiene por completo:
-            no propone ni auto-publica nada.
-          </li>
         </ul>
       </Card>
 
@@ -3108,10 +3077,6 @@ function ContratoEditorial() {
             confirma una persona.
           </li>
           <li>El estado «inviable» es siempre exclusivamente humano.</li>
-          <li>
-            Durante el periodo electoral (LOREG art. 50) el proceso se detiene por completo: no
-            propone ni publica nada.
-          </li>
           <li>
             El anclaje demuestra que la <em>fuente</em> existe, no que una inferencia acusatoria sea
             correcta; por eso los veredictos de incumplimiento mantienen a una persona en el bucle.
@@ -3187,8 +3152,7 @@ function ContratoEditorial() {
               </li>
             </ul>
             El código la retiene también cuando quitarle lo que pide el modelo se llevaría más del
-            30 % del texto, cuando el servicio del modelo se negó a leerla por su contenido, y
-            cuando es periodo electoral (LOREG): ninguna queja se publica sin una persona. Una
+            30 % del texto y cuando el servicio del modelo se negó a leerla por su contenido. Una
             respuesta del modelo que no se sostiene —un fragmento que no está en el texto, un motivo
             que no existe, un campo que falta— no se arregla: la revisión se repite más tarde, y si
             sigue fallando se avisa a quien modera. Una queja que la revisión no retiene sólo se
@@ -3314,10 +3278,6 @@ function ContratoEditorial() {
             </a>
             .
           </li>
-          <li>
-            <strong>Suspensión electoral (LOREG).</strong> Bajo <code>frozenUntil</code> se detiene
-            el cálculo automático del silencio.
-          </li>
         </ul>
       </Card>
 
@@ -3393,10 +3353,6 @@ function ContratoEditorial() {
             su salida sigue siendo <code>requiresHumanApproval</code> y{' '}
             <strong>no se publica</strong> hasta que un curador la promueve — la IA nunca decide qué
             se muestra.
-          </li>
-          <li>
-            <strong>Suspensión electoral (LOREG).</strong> Bajo <code>frozenUntil</code> el motor no
-            emite ningún vínculo, igual que el resto de superficies legalmente sensibles.
           </li>
         </ul>
       </Card>
@@ -4074,15 +4030,6 @@ function ContratoEditorial() {
             <strong>Nada se reescribe en silencio:</strong> una corrección guarda el texto anterior
             y una retirada deja su motivo; si ese motivo se corrige, el anterior se queda debajo.
           </li>
-          <li>
-            <strong>En periodo electoral</strong> no se publica ninguna opinión que nombre a una
-            persona, y las publicadas que nombran a alguien dejan de mostrarse. Tampoco se muestran
-            los motivos de las retiradas, porque son texto libre y pueden nombrar a alguien (
-            <a href="/aviso-legal#opinion" style={{ color: 'var(--civic)' }}>
-              aviso legal
-            </a>
-            ).
-          </li>
         </ol>
       </Card>
 
@@ -4248,11 +4195,6 @@ function ContratoEditorial() {
           en las fuentes. Los colegios públicos son la excepción: el titular del centro es la
           Generalitat, pero la ley encarga al Ayuntamiento conservar, mantener y vigilar el
           edificio, y por eso se encienden. Fuera del término no se enciende nada.
-        </p>
-        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
-          <strong>En periodo electoral</strong> estas cuentas se siguen actualizando, como las de
-          /presupuesto: son cifras oficiales y la página no nombra a ningún cargo ni a ningún
-          partido.
         </p>
         {CIUDAD_IA_ENABLED && <CiudadIa />}
       </Card>
