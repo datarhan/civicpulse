@@ -847,7 +847,7 @@
 [6827.3 → 6832.8] (SPEAKER_107) ya que ha llegado un auto del juzgado de lo penal número 17 de Valencia.
 [6833.1 → 6836.4] (SPEAKER_107) Y paso a leer algunos aspectos del auto.
 [6837.6 → 6853.1] (SPEAKER_107) Eh la presente ejecutoria fue dictada con la conformidad del acusado en fecha diecisiete de mayo del dos mil doce y en ella se concedió se condenaba a ¿puedo decir el nombre Ilenia? ¿de la persona?
-[6854.2 → 6869.6] (SPEAKER_107) a Julio César Picón Acosta como autor de un delito contra la ordenación del territorio, entre otros pronunciamientos a la demolición de la obra consistente en vivienda aislada de 50 metros cuadrados en la parcela, los datos que se han dado.
+[6854.2 → 6869.6] (SPEAKER_107) a [dato personal retirado] como autor de un delito contra la ordenación del territorio, entre otros pronunciamientos a la demolición de la obra consistente en vivienda aislada de 50 metros cuadrados en la parcela, los datos que se han dado.
 [6869.9 → 6870.9] (SPEAKER_107) No obstante,
 [6871.4 → 6872.6] (SPEAKER_107) Esto el uno.
 [6872.8 → 6883.5] (SPEAKER_107) Esto como primer punto. O sea que el antiguo propietario había dado su acuerdo a la demolición de la casa de cincuenta metros cuadrados.

@@ -27,6 +27,7 @@
  * the same file that produced 57,731 characters over curl produced 0 over
  * fetch. Requests go through curl with `--no-buffer` on the SSE endpoint.
  */
+import { sesionesConDatosRetirados } from '../src/scraper/dato-retirado'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { redactSecrets } from '../src/scraper/redact-secrets'
 import {
@@ -528,6 +529,14 @@ async function main() {
   const args = parseArgs(process.argv.slice(2))
   if (!args.plenoId) {
     process.stderr.write('usage: extract-speaker-map.ts <plenoId> [--chunks N] [--audio FILE]\n')
+    process.exit(2)
+  }
+
+  // El mapa guarda el texto que oye, y se comitea: traería lo retirado.
+  if (sesionesConDatosRetirados().has(args.plenoId)) {
+    process.stderr.write(
+      `[speaker-map] ${args.plenoId} tiene un dato personal retirado: no se oye otra vez (src/scraper/dato-retirado.ts)\n`,
+    )
     process.exit(2)
   }
 

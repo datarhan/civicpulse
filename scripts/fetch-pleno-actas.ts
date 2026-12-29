@@ -29,6 +29,7 @@ import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from 
 import { resolve, basename } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
+import { sesionesConDatosRetirados } from '../src/scraper/dato-retirado'
 
 const PLENOS_PATH = resolve('public/data/plenos.json')
 const TRANSCRIPT_DIR = resolve('public/data/pleno-transcripts')
@@ -135,6 +136,12 @@ async function processPleno(
 ): Promise<'done' | 'skipped' | 'missing' | 'failed'> {
   const outPath = resolve(TRANSCRIPT_DIR, `${p.id}.txt`)
   if (existsSync(outPath) && !opts.force) return 'skipped'
+  if (sesionesConDatosRetirados().has(p.id)) {
+    process.stderr.write(
+      `[actas] ${p.id} tiene un dato personal retirado: no se regenera (src/scraper/dato-retirado.ts)\n`,
+    )
+    return 'skipped'
+  }
 
   process.stdout.write(`[actas] ${p.id} · ${p.date} · ${p.kind}\n`)
   let html: string
