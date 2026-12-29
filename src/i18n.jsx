@@ -1931,6 +1931,12 @@ export const CATALOGUE = {
     'datos.fila.streets': 'Una calle del callejero',
     'datos.fila.metro-schedule': 'Una estación de metro del municipio, con sus salidas',
     'datos.fila.metro-dia': 'Un viaje de metro, con su paso por las estaciones del municipio',
+    'datos.fila.ciudad-dia-horarios':
+      'Un cuadro de autobús, una zona de limpieza o recogida, o un sitio con su horario',
+    'datos.licencia.nota.ciudad-dia-horarios':
+      'Copiado de documentos oficiales, que siguen siendo de quien los publica. Cada fila dice de cuál.',
+    'datos.fila.ciudad-dia-recorridos':
+      'El recorrido de una línea de autobús, o el punto de una parada, una zona o un sitio',
     'presup.eyebrow': 'Hacienda pública',
     'presup.title': 'Presupuesto municipal',
     'quejas.eyebrow': 'Voz ciudadana',
@@ -6225,6 +6231,12 @@ export const CATALOGUE = {
     'datos.fila.streets': 'Un carrer del carrerer',
     'datos.fila.metro-schedule': 'Una estació de metro del municipi, amb les seues eixides',
     'datos.fila.metro-dia': 'Un viatge de metro, amb el seu pas per les estacions del municipi',
+    'datos.fila.ciudad-dia-horarios':
+      'Un quadre d’autobús, una zona de neteja o recollida, o un lloc amb el seu horari',
+    'datos.licencia.nota.ciudad-dia-horarios':
+      'Copiat de documents oficials, que continuen sent de qui els publica. Cada fila diu de quin.',
+    'datos.fila.ciudad-dia-recorridos':
+      'El recorregut d’una línia d’autobús, o el punt d’una parada, una zona o un lloc',
     'presup.eyebrow': 'Hisenda pública',
     'presup.title': 'Pressupost municipal',
     'quejas.eyebrow': 'Veu ciutadana',

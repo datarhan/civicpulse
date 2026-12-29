@@ -374,6 +374,8 @@ async function gather(rachasPrevias: Record<string, string>): Promise<Observatio
     'check:ciudad-ia-servida',
     // Que sus cifras se puedan volver a calcular desde la descarga.
     'check:ciudad-ia',
+    // Los horarios del día en Riba-roja se copian a mano: ¿siguen diciendo eso sus carteles?
+    'check:ciudad-horarios',
     // ¿Ha entrado algo NUESTRO y privado en un repositorio público?
     //
     // Aquí mira el árbol ENTERO, que es lo que el gancho de pre-commit no puede
