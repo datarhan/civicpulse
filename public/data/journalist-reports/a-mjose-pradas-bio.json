@@ -20,7 +20,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1973-11-10",
+        "dateOfBirth": "1973",
         "birthplace": "Valencia",
         "sourceIds": [
           "src-060"
@@ -31,7 +31,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Identidad, formación y trayectoria",
-        "bodyMarkdown": "María José Pradas Ramo (Valencia, 10 de noviembre de 1973) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrada como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciada en Psicología** por la Universidad de Valencia (1996) y **diplomada en Magisterio** con especialidad en Educación Especial (Centro Universitario Cardenal Cisneros, 2011), con más de mil horas de formación certificada y participación en una publicación sobre inteligencia emocional editada por la Conselleria (2013).\n\nSu trayectoria tiene dos etapas: una década en el sector privado (ONO, 1999-2009, supervisora de atención al cliente y técnico de procesos) y, desde 2009, la **Conselleria de Educación como orientadora educativa** — su declaración estatutaria data el ingreso el 22-10-2009 («Interina-funcionaria carrera»). Desde el curso 2021-22 ejerce en el **CEIP Cervantes del propio Riba-roja**: la orientadora de un colegio público del municipio se sienta hoy en la oposición del pleno, y es titular por su grupo precisamente de la comisión informativa que dictamina Educación.",
+        "bodyMarkdown": "María José Pradas Ramo (Valencia, 1973) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrada como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciada en Psicología** por la Universidad de Valencia (1996) y **diplomada en Magisterio** con especialidad en Educación Especial (Centro Universitario Cardenal Cisneros, 2011), con más de mil horas de formación certificada y participación en una publicación sobre inteligencia emocional editada por la Conselleria (2013).\n\nSu trayectoria tiene dos etapas: una década en el sector privado (ONO, 1999-2009, supervisora de atención al cliente y técnico de procesos) y, desde 2009, la **Conselleria de Educación como orientadora educativa** — su declaración estatutaria data el ingreso el 22-10-2009 («Interina-funcionaria carrera»). Desde el curso 2021-22 ejerce en el **CEIP Cervantes del propio Riba-roja**: la orientadora de un colegio público del municipio se sienta hoy en la oposición del pleno, y es titular por su grupo precisamente de la comisión informativa que dictamina Educación.",
         "sourceIds": [
           "src-060",
           "src-061",
@@ -186,7 +186,7 @@
       "payload": {
         "events": [
           {
-            "date": "1973-11-10",
+            "date": "1973",
             "label": "Nace en Valencia (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-060"
@@ -387,7 +387,7 @@
       "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-M-Jose-Pradas-Ramo.pdf",
       "title": "CV publicado en el portal municipal — presentación y experiencia (ONO · Conselleria · CEIP Cervantes) (autodeclarado)",
       "retrievedAt": "2026-07-31T17:45:15.620Z",
-      "excerpt": "PRESENTACIÓN \n \n10 NOVIEMBRE 1973 \nVALENCIA \nmjpradas@ppribarroja.com \n \nEXPERIENCIA PROFESIONAL \n \n \nONO- 1999-2009 \nSupervisor del servicio de atención al cliente y Técnico de \nProcesos.  \n \nCONSELLERIA DE EDUCACIÓN- 2009-actualidad. \nOrientadora educativa de diversos centros de Infantil-Primaria, \nEducación Secundaria y Educación Especial de la provincia de \nValencia y Castellón. \n \nDesde el curso 2021-22 en el CEIP Cervantes de Riba-roja de",
+      "excerpt": "PRESENTACIÓN \n \n[…] 1973 \nVALENCIA \nmjpradas@ppribarroja.com \n \nEXPERIENCIA PROFESIONAL \n \n \nONO- 1999-2009 \nSupervisor del servicio de atención al cliente y Técnico de \nProcesos.  \n \nCONSELLERIA DE EDUCACIÓN- 2009-actualidad. \nOrientadora educativa de diversos centros de Infantil-Primaria, \nEducación Secundaria y Educación Especial de la provincia de \nValencia y Castellón. \n \nDesde el curso 2021-22 en el CEIP Cervantes de Riba-roja de",
       "trust": "medium",
       "selfDeclared": true
     },
@@ -419,9 +419,9 @@
       "retrievedAt": "2026-07-31T17:45:15.620Z",
       "excerpt": "Eva Lara Catalá\nRafael Gomez Sanchez\nMaria Esther Gomez Laredo\nJose Manuel Vila Oltra\nRaquel Pamblanco Paredes\nAlfredo Pla Gimenez\nDavid Barbancho Martínez\nAlberto Jose Gimeno Calvo\nSoraya Trejo Delgado\nMaria Jose Pradas Ramo",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-064",
@@ -431,9 +431,9 @@
       "retrievedAt": "2026-07-31T17:45:15.620Z",
       "excerpt": "- Salvador Evaristo Ferrer Cortina\n- Maria Jose Pradas Ramo\n2\n- Soraya Trejo Delgado\n- Alberto Jose Gimeno Calvo\n- David Barbancho Martínez\n- Alfredo Pla Gimenez\n- Raquel Pamblanco Paredes\n- Jose Manuel Vila Oltra\n- Maria Esther Gomez Laredo",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-065",
@@ -443,9 +443,9 @@
       "retrievedAt": "2026-07-31T17:45:15.620Z",
       "excerpt": "Túria, son:\n1. Don Alberto José Gimeno Calvo (Independiente)\n2. Doña Soraya Trejo Delgado (Independiente)\n3. Doña Maria José Pradas Ramo (Independiente)\n4. Don Salvador Evaristo Ferrer Cortina (Independiente)\n5. Don Juan Boix Martínez (Independiente)\n6. Doña Laura Guzmán Bruno\n7. Paula Navarro Sanfeliu\nSiendo su Portavoz: Don Alberto José Gimeno Calvo\nPortavoz suplente: Doña Soraya Trejo Delgado\nPor el Grupo político municipal con la denominación de Grupo Municipal Vox Riba roja de Túria, es:",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-066",
@@ -455,9 +455,9 @@
       "retrievedAt": "2026-07-31T17:45:15.620Z",
       "excerpt": "Grupo Municipal Partido Popular Riba-roja de Túria\nTitular: D. Alberto José Gimeno Calvo\nTitular: Dª Mª José Pradas Ramo\nTitular: D. Juan Boix Martínez\nTitular: Dª Paula Navarro Sanfeliu",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-067",
@@ -467,9 +467,9 @@
       "retrievedAt": "2026-07-31T17:45:15.620Z",
       "excerpt": "TERCERO. Fijar el siguiente régimen de indemnizaciones y asistencias:\n- Por asistencia a sesiones del Pleno: 221,82 euros por sesión (solo podrán percibir este\nimporte los miembros de la Corporación que desempeñen sus cargos sin dedicación exclusiva ni\nparcial).\n- Por asistencia a sesiones de la Junta de Gobierno Local: 162,31 €/sesión (solo podrán\npercibir este importe los miembros de la Corporación que formen parte de la misma que\ndesempeñen sus cargos sin dedicación exclusiva ni parcial).",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-068",
@@ -532,7 +532,16 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T17:45:41.692Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (12 secciones, con publications) sometido al pase forense. CV primario parseado (nacida 10-11-1973 Valencia; Psicología UV 1996 + Magisterio Ed. Especial 2011; ONO 1999-2009; Conselleria de Educación desde 2009 — orientadora, en el CEIP Cervantes del propio municipio desde 2021-22; libro 2013). Declaración verificada contra PDF + render: activo 207.655,95 € (194.081,86 inmuebles + 13.574,09 otros), pasivo 25.970 €; actividad «Interina-funcionaria carrera Conselleria 22/10/2009» (condición exacta indeterminable — laguna transcrita tal cual). RIESGO DE HOMONIMIA RESUELTO: las 12 apariciones «PRADAS» en BOP 2015/2019 verificadas una a una como candidatos de OTRAS circunscripciones (ninguna en el bloque Riba-roja); Salomé Pradas (exconsellera, DANA) citada en un transcript recuperado semánticamente (src-019) — NO citada por ninguna sección, podada en el promote, y nota de desambiguación publicada. CLAIM DE VOTO RETIRADO: la afirmación «PP+Vox votaron contra la moción del docente de valenciano» (15-04-2024) se apoyaba solo en una claim machine-extracted de un bloque rival (src-030, capa requiresHumanApproval) sin registro en pleno-votes.json — eliminada del perfil; la vía correcta es la curación de votos (promote-vote), no la biografía. «Papel en la oposición» reconstruido con instrumentos documentados (comisiones + pleno extraordinario a petición del grupo) + límite explícito de no-atribución individual. Barrido adjudicatarios: 0 «PRADAS». Advertencia 18,79% (src-007 agregador, no citado) resuelta: la narrativa cita elections.json.",
-  "corrections": [],
+  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (12 secciones, con publications) sometido al pase forense. CV primario parseado (nacida en 1973 Valencia; Psicología UV 1996 + Magisterio Ed. Especial 2011; ONO 1999-2009; Conselleria de Educación desde 2009 — orientadora, en el CEIP Cervantes del propio municipio desde 2021-22; libro 2013). Declaración verificada contra PDF + render: activo 207.655,95 € (194.081,86 inmuebles + 13.574,09 otros), pasivo 25.970 €; actividad «Interina-funcionaria carrera Conselleria 22/10/2009» (condición exacta indeterminable — laguna transcrita tal cual). RIESGO DE HOMONIMIA RESUELTO: las 12 apariciones «PRADAS» en BOP 2015/2019 verificadas una a una como candidatos de OTRAS circunscripciones (ninguna en el bloque Riba-roja); Salomé Pradas (exconsellera, DANA) citada en un transcript recuperado semánticamente (src-019) — NO citada por ninguna sección, podada en el promote, y nota de desambiguación publicada. CLAIM DE VOTO RETIRADO: la afirmación «PP+Vox votaron contra la moción del docente de valenciano» (15-04-2024) se apoyaba solo en una claim machine-extracted de un bloque rival (src-030, capa requiresHumanApproval) sin registro en pleno-votes.json — eliminada del perfil; la vía correcta es la curación de votos (promote-vote), no la biografía. «Papel en la oposición» reconstruido con instrumentos documentados (comisiones + pleno extraordinario a petición del grupo) + límite explícito de no-atribución individual. Barrido adjudicatarios: 0 «PRADAS». Advertencia 18,79% (src-007 agregador, no citado) resuelta: la narrativa cita elections.json.",
+  "corrections": [
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1973",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
+    }
+  ],
   "response": null
 }

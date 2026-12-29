@@ -8,7 +8,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1965-03-24 [^1]
+- **Año de nacimiento:** 1965 [^1]
 - **Lugar de nacimiento:** València [^1]
 
 ## Formación
@@ -28,7 +28,7 @@
 María Esther Gómez Laredo ejerce como concejala del Ayuntamiento de Riba-roja de Túria por el PSOE (PSPV-PSOE). Tiene delegadas las áreas de Participación y transparencia, Atención a la ciudadanía, Turismo y patrimonio histórico, y Promoción de la Salud e Infraestructuras sanitarias. [^8]
 
 ## Formación y trayectoria previa
-Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, María Esther Gómez Laredo nació el 24 de marzo de 1965 en València y es licenciada en Informática de Gestión por la Universidad de Deusto (1988), con un máster European Investment Practitioner (VIU, 2018) y formación aseguradora (CECAS, 2017).
+Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, María Esther Gómez Laredo nació en 1965 en València y es licenciada en Informática de Gestión por la Universidad de Deusto (1988), con un máster European Investment Practitioner (VIU, 2018) y formación aseguradora (CECAS, 2017).
 
 El mismo currículum autodeclarado recoge tres décadas de trayectoria en tecnología y finanzas: consultoría en SENER, ERIA e IDOM (1988-1991), jefa de equipo en Indra SSI para aplicaciones bancarias (1998-2001) y en GFT Iberia para Deutsche Bank (2001), responsable de mantenimiento de aplicaciones de seguros en ASEVAL (2001-2006), gestora de proyectos en Aviva Servicios Compartidos (2006-2015) y, desde 2017, asesora financiera («family banker») de Banco Mediolanum. [^1][^2][^6][^5][^3][^4]
 
@@ -67,7 +67,7 @@ El registro municipal de asociaciones no publica directivos y la BDNS no publica
   - Actividad privada declarada: agente/asesora financiera de Banco Mediolanum, consignada en su declaración estatutaria de 2023 (inicio 22/09/2017) y como «2017 - ACTUAL» en su CV oficial. El acuerdo de 07-07-2023 le asigna dedicación exclusiva como concejala delegada; en los snapshots consultados no consta resolución sobre la compatibilidad ni una eventual fecha de cese de la actividad.
 
 ## Cronología
-- **1965-03-24** — Nace en València (dato de su CV autodeclarado) [^1]
+- **1965** — Nace en València (dato de su CV autodeclarado) [^1]
 - **2019-06-15** — Accede a la concejalía tras concurrir en el puesto 10 de la lista del PSOE (inicio consignado en su declaración estatutaria) [^13][^7]
 - **2023-05-28** — Elecciones municipales: el PSPV-PSOE gana con el 49,69% de los votos [^12]
 - **2023-06-17** — Proclamada concejala electa; toma posesión en la sesión constitutiva [^9][^11]
@@ -134,9 +134,13 @@ El registro municipal de asociaciones no publica directivos y la BDNS no publica
   - después: «804 expedientes de contratación examinados, adjudicados o no: ningún adjudicatario coincide con «Gómez Laredo», y ninguna de sus empleadoras declaradas (Banco Mediolanum, Aviva, ASEVAL, Indra SSI, GFT Iberia, SENER, IDOM, ERIA) consta como…»
   - motivo (enmendado el 2026-10-30): Los 804 eran todos los expedientes de contratación del corpus municipal en julio de 2026, adjudicados o no —711 de ellos adjudicados o formalizados según el estado que les daba la fuente el 28-10-2026—, y no 804 contratos. Las otras cuatro biografías del 804 corrigieron este mismo extracto el 28-10-2026.
   - motivo enmendado: 2026-10-30 · Sergei Lutchenko. El motivo daba los 711 como el estado que la fuente les da hoy, sin decir qué día se contó, y ese estado puede cambiar sin que nadie toque la página: la revisión lectora del 29-10-2026 lo leyó como el recuento vigente de todo el corpus. Se fecha la medición —el 28-10-2026, sobre los 804 expedientes de julio— y se dice que los 711 son parte de ellos. La cifra no cambia. El motivo anterior no se reproduce; queda su huella, que cualquiera con una copia anterior puede rehacer: sha256:48dcffc4bfce.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1965»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): CV descargado directamente (el floor volvió a fallar sobre el listado): nacida 24-03-1965 en València, licenciada en Informática de Gestión (Deusto 1988), tres décadas en tecnología y finanzas (SENER/ERIA/IDOM, Indra SSI, GFT, ASEVAL, Aviva) y asesora financiera de Banco Mediolanum «2017 - ACTUAL». PUNTO SENSIBLE tratado con disciplina de hechos fechados: su declaración estatutaria (2023) y su CV recogen la actividad financiera privada junto a la dedicación exclusiva del acuerdo de 07-07-2023; publicado sin conclusión alguna, con laguna y advertencia señalando la ausencia de resolución de compatibilidad en los snapshots. Cadena de nombramiento con ventanas literales: electa y posesión 17-06-2023, número siete del grupo, punto 7 del decreto de áreas; VARIACIÓN documentada (el registro vigente añade Promoción de la Salud e Infraestructuras sanitarias). Entrada en política: puesto 10 de la lista de 2019 (BOP n.º 82), ausente en 2015 (BOP n.º 79). Declaración: activo 164.461,65 € (aritmética verificada), pasivo 4.681,53 €; BOP n.º 180 citado. COMPROBACIÓN AMPLIADA: sus OCHO empleadoras declaradas (incluida Indra, gran contratista público nacional) no constan como adjudicatarias en los 804 contratos; 0 con sus apellidos; grafo con la relación Mediolanum como conexión documentada en sus propios documentos oficiales. La cita del resumen de dedicaciones sustituida por el decreto verbatim (advertencia del verificador CORRECTA); las advertencias de municipio-no-especificado eran exceso de cautela del verificador (el snapshot oficial ES de Riba-roja).
+REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): CV descargado directamente (el floor volvió a fallar sobre el listado): nacida en 1965 en València, licenciada en Informática de Gestión (Deusto 1988), tres décadas en tecnología y finanzas (SENER/ERIA/IDOM, Indra SSI, GFT, ASEVAL, Aviva) y asesora financiera de Banco Mediolanum «2017 - ACTUAL». PUNTO SENSIBLE tratado con disciplina de hechos fechados: su declaración estatutaria (2023) y su CV recogen la actividad financiera privada junto a la dedicación exclusiva del acuerdo de 07-07-2023; publicado sin conclusión alguna, con laguna y advertencia señalando la ausencia de resolución de compatibilidad en los snapshots. Cadena de nombramiento con ventanas literales: electa y posesión 17-06-2023, número siete del grupo, punto 7 del decreto de áreas; VARIACIÓN documentada (el registro vigente añade Promoción de la Salud e Infraestructuras sanitarias). Entrada en política: puesto 10 de la lista de 2019 (BOP n.º 82), ausente en 2015 (BOP n.º 79). Declaración: activo 164.461,65 € (aritmética verificada), pasivo 4.681,53 €; BOP n.º 180 citado. COMPROBACIÓN AMPLIADA: sus OCHO empleadoras declaradas (incluida Indra, gran contratista público nacional) no constan como adjudicatarias en los 804 contratos; 0 con sus apellidos; grafo con la relación Mediolanum como conexión documentada en sus propios documentos oficiales. La cita del resumen de dedicaciones sustituida por el decreto verbatim (advertencia del verificador CORRECTA); las advertencias de municipio-no-especificado eran exceso de cautela del verificador (el snapshot oficial ES de Riba-roja).
 
 ## Advertencias del agente
 - Los datos de identidad, formación y trayectoria previa proceden del CV autodeclarado de la propia concejala publicado por el Ayuntamiento — véase el bloque «Lagunas detectadas».
@@ -145,7 +149,7 @@ REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): CV descargado direc
 
 ## Fuentes consultadas
 [^1]: CV autodeclarado (ficha oficial de transparencia) — María Esther Gómez Laredo · identidad · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Esther-Gmez-Laredo.pdf>
-    «PRESENTACIÓN 24 MARZO 1965 VALÈNCIA egomez@ribarroja.es»
+    «PRESENTACIÓN […] 1965 VALÈNCIA egomez@ribarroja.es»
 [^2]: CV autodeclarado — formación (Deusto, VIU, CECAS) · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Esther-Gmez-Laredo.pdf>
     «FORMACIÓN MÁSTER • UNIVERSIDAD INTERNACIONAL DE VALÈNCIA• 2018 European Investment Practitioner (EIP) FORMACIÓN • CECAS • 2017 OBS, módulo general y específicos LICENCIATURA • UNIVESIDAD DE DEUSTO • 1983-1988 Licenciatura informática de gestión OTROS: Idiomas extranjeros: inglés…»
 [^3]: CV autodeclarado — otras compañías (ERIA, IDOM, SENER) · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Esther-Gmez-Laredo.pdf>

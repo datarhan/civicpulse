@@ -148,13 +148,13 @@ describe('sólo el año de nacimiento', () => {
     expect(nacimientosEnteros(n)).toEqual(['curatorNotes'])
   })
 
-  // Lo publicado: quien tiene la fecha completa espera su firma; nadie más la da.
-  it('ningún informe publicado sin fecha completa en su tarjeta la da en otro campo', () => {
-    const sin = (JSON.parse(SNAP).items as JournalistReport[]).filter((r) => {
-      const i = r.sections.find((s) => s.kind === 'identity')
-      return !(i?.kind === 'identity' && /^\d{4}-/.test(i.payload.dateOfBirth ?? ''))
-    })
-    expect(sin.length).toBeGreaterThanOrEqual(6)
-    expect(sin.flatMap((r) => nacimientosEnteros(r).map((c) => `${r.id} ${c}`))).toEqual([])
+  it('ningún informe publicado da un nacimiento con día y mes', () => {
+    const items = JSON.parse(SNAP).items as JournalistReport[]
+    const conAnyo = items.filter((r) =>
+      r.sections.some((s) => s.kind === 'identity' && s.payload.dateOfBirth),
+    )
+    // Que haya mirado algo: los quince que llevan su año.
+    expect(conAnyo.length).toBeGreaterThanOrEqual(15)
+    expect(items.flatMap((r) => nacimientosEnteros(r).map((c) => `${r.id} ${c}`))).toEqual([])
   })
 })

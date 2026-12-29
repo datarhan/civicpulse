@@ -24,7 +24,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1966-04-09",
+        "dateOfBirth": "1966",
         "birthplace": "Riba-roja de Túria",
         "sourceIds": [
           "src-002"
@@ -35,7 +35,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Trayectoria profesional y formación",
-        "bodyMarkdown": "Según la versión de su currículum que cita este informe —sigue accesible en la web municipal—, Robert (Roberto Pascual) Raga Gadea nació el 9 de abril de 1966 en Riba-roja de Túria; la versión que la ficha municipal enlaza en septiembre de 2026 ya no incluye la fecha ni el lugar de nacimiento. Según los datos biográficos que él mismo publica, cursó el acceso a la universidad para mayores de 25 años —con la anotación «Matriculación en magisterio»— y la EGB en el Colegio Público Miguel Cervantes, que el currículum describe como «Educación 2ª obligatoria». En ese mismo currículum autodeclarado consta que trabajó como autónomo en el sector de las energías renovables y la seguridad entre 2007 y 2011, y posteriormente como asesor en la Diputació de València entre 2011 y 2015.\n\nLa etapa en la Diputació consta además en el Boletín Oficial de la Provincia: el Decreto de la Presidencia n.º 5622, de 25 de julio de 2011, lo nombró personal eventual «adscrito al Grupo Político Socialista», en un puesto de asesor de grupo político de nivel 2 (BOP n.º 277, de 22-11-2011, anuncio 2011/34704; publicado antes en el n.º 219, de 15-09-2011). Es el rótulo oficial de lo que su currículum llama «Asesor institucional». El cese no aparece publicado; el currículum sitúa el final en 2015.\n\nEn una entrevista de julio de 2024, Valencia Plaza resumió así su trayectoria: «comenzó en 1987 como funcionario interino en el Ayuntamiento y en 2015 llegaba a la alcaldía, tras presentarse como candidato en la oposición desde 2007». Su currículum fecha en 1989 su condición de funcionario de la Administración local y en 2007 el inicio de la excedencia. Interpretación de este medio: 2007 es el año de las primeras elecciones en las que encabezó la lista del PSOE, y la ley electoral (artículo 178.2.b de la LOREG) declara incompatible la condición de concejal con la de personal en activo del propio ayuntamiento.",
+        "bodyMarkdown": "Según la versión de su currículum que cita este informe —sigue accesible en la web municipal—, Robert (Roberto Pascual) Raga Gadea nació en 1966 en Riba-roja de Túria; la versión que la ficha municipal enlaza en septiembre de 2026 ya no incluye la fecha ni el lugar de nacimiento. Según los datos biográficos que él mismo publica, cursó el acceso a la universidad para mayores de 25 años —con la anotación «Matriculación en magisterio»— y la EGB en el Colegio Público Miguel Cervantes, que el currículum describe como «Educación 2ª obligatoria». En ese mismo currículum autodeclarado consta que trabajó como autónomo en el sector de las energías renovables y la seguridad entre 2007 y 2011, y posteriormente como asesor en la Diputació de València entre 2011 y 2015.\n\nLa etapa en la Diputació consta además en el Boletín Oficial de la Provincia: el Decreto de la Presidencia n.º 5622, de 25 de julio de 2011, lo nombró personal eventual «adscrito al Grupo Político Socialista», en un puesto de asesor de grupo político de nivel 2 (BOP n.º 277, de 22-11-2011, anuncio 2011/34704; publicado antes en el n.º 219, de 15-09-2011). Es el rótulo oficial de lo que su currículum llama «Asesor institucional». El cese no aparece publicado; el currículum sitúa el final en 2015.\n\nEn una entrevista de julio de 2024, Valencia Plaza resumió así su trayectoria: «comenzó en 1987 como funcionario interino en el Ayuntamiento y en 2015 llegaba a la alcaldía, tras presentarse como candidato en la oposición desde 2007». Su currículum fecha en 1989 su condición de funcionario de la Administración local y en 2007 el inicio de la excedencia. Interpretación de este medio: 2007 es el año de las primeras elecciones en las que encabezó la lista del PSOE, y la ley electoral (artículo 178.2.b de la LOREG) declara incompatible la condición de concejal con la de personal en activo del propio ayuntamiento.",
         "sourceIds": [
           "src-002",
           "src-009",
@@ -398,7 +398,7 @@
       "payload": {
         "events": [
           {
-            "date": "1966-04-09",
+            "date": "1966",
             "label": "Nace en Riba-roja de Túria (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-002"
@@ -779,7 +779,7 @@
       "archiveUrl": "http://web.archive.org/web/20260920063604/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Robert-Raga-Gadea.pdf",
       "title": "CV autodeclarado (ficha oficial de transparencia) — Robert Raga Gadea",
       "retrievedAt": "2026-07-30T15:52:28.627Z",
-      "excerpt": "SN PRESENTACIÓN 9 ABRIL 1966 RIBA-ROJA DE TÚRIA rraga@ribarroja.es FORMACIÓN ACCESO A UNIVERSIDAD MAYORES DE 25 AÑOS• COLEGIO PÚBLICO MIGUEL CERVANTES• Matriculación en magisterio EGB• COLEGIO PÚBLICO MIGUEL CERVANTES• Educación 2ª obligatoria EXPERIENCIA PROFESIONAL ASESOR • 2011 - 2015• DIPUTACIÓ DE VALÈNCIA Asesor institucional AUTÓNOMO • 2007 - 2011• AUTÓNOMO Autónomo en el sector de las energías renovables y de la seguridad FUNCIONARIO DE LA ADMINISTRACIÓN LOCAL • 1989 -",
+      "excerpt": "SN PRESENTACIÓN […] 1966 RIBA-ROJA DE TÚRIA rraga@ribarroja.es FORMACIÓN ACCESO A UNIVERSIDAD MAYORES DE 25 AÑOS• COLEGIO PÚBLICO MIGUEL CERVANTES• Matriculación en magisterio EGB• COLEGIO PÚBLICO MIGUEL CERVANTES• Educación 2ª obligatoria EXPERIENCIA PROFESIONAL ASESOR • 2011 - 2015• DIPUTACIÓ DE VALÈNCIA Asesor institucional AUTÓNOMO • 2007 - 2011• AUTÓNOMO Autónomo en el sector de las energías renovables y de la seguridad FUNCIONARIO DE LA ADMINISTRACIÓN LOCAL • 1989 -",
       "trust": "high",
       "selfDeclared": true
     },
@@ -1626,6 +1626,14 @@
       "reason": "El Pleno del 16/03/2026 (exp. 1462/2026/GEN) actualizó para 2026 las retribuciones fijadas el 07/07/2023; la cifra de 2023 se presentaba como vigente.",
       "editor": "Sergei Lutchenko",
       "correctedAt": "2026-10-18"
+    },
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1966",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
     }
   ],
   "response": null

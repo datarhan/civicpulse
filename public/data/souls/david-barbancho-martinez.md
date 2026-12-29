@@ -8,7 +8,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1995-08-29 [^1]
+- **Año de nacimiento:** 1995 [^1]
 - **Lugar de nacimiento:** València [^1]
 
 ## Identidad y cargo público
@@ -24,7 +24,7 @@ En las municipales de 2023, con el PSPV-PSOE como fuerza más votada (49,69%), s
 
 Su cargo ejecutivo nace por **delegación del alcalde**: el punto 11 del decreto le atribuye las competencias «en materia de Acción social y políticas inclusivas, Mayores, Juventud y Servicios Jurídicos». El mismo pleno lo hace titular de la Comisión Informativa de Inclusión Social, Igualdad, Promoción de la Salud y Bienestar Animal — la que dictamina su área — y le reconoce **dedicación exclusiva con 38.891,66 € brutos anuales**.
 
-A sus 27 años en la toma de posesión (nacido en 1995), es el concejal más joven del equipo de gobierno, y su ascenso es interno: empresa vinculada al área social (2017-2019) → personal eventual del Ayuntamiento (2019-2023) → concejal delegado del área (2023). [^4][^5][^6][^7][^8][^9][^10][^11][^1][^12]
+Nacido en 1995, es el concejal más joven del equipo de gobierno, y su ascenso es interno: empresa vinculada al área social (2017-2019) → personal eventual del Ayuntamiento (2019-2023) → concejal delegado del área (2023). [^4][^5][^6][^7][^8][^9][^10][^11][^1][^12]
 
 ## Retribución
 Como concejal delegado de Acción social, Mayores y Juventud, ejerce el cargo con dedicación exclusiva. El acuerdo del Pleno de 7 de julio de 2023 que fija el régimen económico de los concejales (Expediente 4533/2023/GEN) estableció esa retribución en 38.891,66 euros anuales; el importe vigente consta en su ficha de la sección Cargos de este sitio. [^13]
@@ -58,7 +58,7 @@ Su nombramiento como concejal delegado y su régimen retributivo constan en el e
   - Concejal delegado de Acción Social, Mayores y Juventud — dedicación exclusiva, según Acuerdo del Pleno de 07/07/2023 (Expediente 4533/2023/GEN)
 
 ## Cronología
-- **1995-08-29** — Nace en València (dato de su CV autodeclarado) [^1]
+- **1995** — Nace en València (dato de su CV autodeclarado) [^1]
 - **2013-09-01** — Grado en ADE, Universidad de Valencia (2013-2017, CV) [^16]
 - **2017-09-01** — Máster en RRHH (UCJC, 2017-2018) y director de RRHH en Juntsumem, S.L. (2017-2019) [^16][^1][^12]
 - **2018-02-08** — El Ayuntamiento adjudica a Juntsumem, S.L. el plan de diversidad funcional (104.545,45 €, procedimiento abierto, 2 licitadores) [^19]
@@ -156,12 +156,20 @@ El registro municipa…»
   - después: «Activo declarado al tomar posesión (2023): 95.094,20 € en bienes inmuebles + 13.500,00 € en otros bienes = 108.594,20 €; pasivo declarado: 78.000,00 €. Declaración conforme al Decreto 191/2010 del Consell (expte. 3971/2023/GEN), publicada…»
   - motivo: La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor.
 - **2026-12-28** · Sergei Lutchenko · `curatorNotes`
-  - antes: «REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en Valènci…»
-  - después: «REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en Valènci…»
+  - antes: «REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido […] 1995 en València…»
+  - después: «REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido […] 1995 en València,…»
   - motivo: La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor. Tampoco es el más joven: en la Mesa de Edad de 17-06-2023 estuvo, como la de menor edad, una concejala de otro grupo.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1995»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
+- **2026-12-29** · Sergei Lutchenko · `narrative.Elección y nombramiento.bodyMarkdown`
+  - antes: no se reproduce
+  - después: «La primera candidatura documentada de David Barbancho es de 2019: ocupó el **puesto n.º 15** de la lista del PSPV-PSOE por Riba-roja de Túria (BOP de València n.º 82, 30-04-2019) y no obtuvo escaño. Durante aquel mandato trabajó para el pr…»
+  - motivo: Se quita la edad en la toma de posesión: junto al año de nacimiento, acotaba el día.
 
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».
+REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido en 1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».
 
 ## Advertencias del agente
 - Los datos biográficos (nacimiento, formación, etapas laborales) proceden del CV autodeclarado del portal municipal; la declaración estatutaria corrobora las etapas de Juntsumem y de personal eventual pero contiene una errata de año («2029») transcrita [sic].
@@ -170,7 +178,7 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más comp
 
 ## Fuentes consultadas
 [^1]: CV publicado en el portal municipal — presentación y experiencia (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/20241118-CV_DAVID_BARRANCHO_2.pdf>
-    «PRESENTACIÓN 29 AGOSTO 1995 VALÈNCIA dbarbancho@ribarroja.es REGIDOR • 2023 - ACTUAL• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Responsable del Área de Inclusión y Derechos Sociales PERSONAL DE CONFIANZA • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA DIRECTOR • 2017 - 2019• JUNTSUMEN S.L.…»
+    «PRESENTACIÓN […] 1995 VALÈNCIA dbarbancho@ribarroja.es REGIDOR • 2023 - ACTUAL• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Responsable del Área de Inclusión y Derechos Sociales PERSONAL DE CONFIANZA • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA DIRECTOR • 2017 - 2019• JUNTSUMEN S.L. Direc…»
 [^2]: Officials snapshot — David Barbancho Martínez · recuperado 2026-07-31 · local: `public/data/officials.json`
     «role: concejal · party: PSOE · portfolios: Acción social y políticas inclusivas, Mayores, Juventud y Servicios Jurídicos»
 [^3]: CV autodeclarado (ficha oficial de transparencia) — David Barbancho Martínez · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/20241118-CV_DAVID_BARRANCHO_2.pdf>

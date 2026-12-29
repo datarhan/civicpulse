@@ -7,7 +7,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1993-02-02 [^1]
+- **Año de nacimiento:** 1993 [^1]
 - **Lugar de nacimiento:** Riba-roja de Túria [^1]
 
 ## Formación
@@ -31,7 +31,7 @@
   - Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión; la actualización de 2026 está en «Elección y nombramiento». El total anual percibido no consta en los snapshots consultados.
 
 ## Identidad y cargo público
-José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector. [^1][^2][^9]
+José Manuel Gallardo Martínez (Riba-roja de Túria, 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector. [^1][^2][^9]
 
 ## Elección y nombramiento
 Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del concejal socialista Rafael Gómez Sánchez —, sin obtener entonces el acta. En 2023 encabezó la lista de Esquerra Unida-Podem y logró el escaño.
@@ -72,8 +72,8 @@ Límites declarados: la homonimia es notable en su caso (el nombre «José» y e
 
 ## Bitácora de correcciones
 - **2026-12-28** · Sergei Lutchenko · `narrative.Identidad y cargo público.bodyMarkdown`
-  - antes: «José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio mun…»
-  - después: «José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio muni…»
+  - antes: «José Manuel Gallardo Martínez (Riba-roja de Túria, […] 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio municipio y **t…»
+  - después: «José Manuel Gallardo Martínez (Riba-roja de Túria, […] 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es *…»
   - motivo: No es el más joven de la oposición: en la Mesa de Edad de 17-06-2023 estuvo, como la de menor edad, una concejala de otro grupo de la oposición. Se quita también una comparación de perfiles sin fuente.
 - **2026-12-28** · Sergei Lutchenko · `narrative.Elección y nombramiento.bodyMarkdown`
   - antes: «Gallardo tiene recorrido previo en la izquierda local: en 2019 concurrió en el **puesto n.º 2** de la candidatura de EUPV-ERPV por Riba-roja (BOP de València n.º 82, 30-04-2019), encabezada por Rafael Gómez Muñoz — persona distinta del con…»
@@ -95,9 +95,13 @@ Límites declarados: la homonimia es notable en su caso (el nombre «José» y e
   - antes: «La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato In…»
   - después: «La trayectoria profesional de Gallardo está enteramente en el ámbito social y, en buena parte, en su propio municipio. Antes de la política ejerció como **integrador social** en el programa de Apoyo a la Vida Independiente del Patronato In…»
   - motivo: Se quita un párrafo que comparaba su perfil con el del resto de la corporación sin una fuente que lo sostenga.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1993»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que no construyó identidad/formación/carrera pese al CV disponible; reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 02-02-1993 — trabajador social de profesión (grado Trabajo Social UV + máster bienestar social + máster profesorado + técnico integración social), con trayectoria en el tercer sector local: coordinación del plan municipal de diversidad funcional vía Asociación Orilla-Actúa (2016), integrador social en el Patronato Fco Esteve (2017-2018), trabajador social en APRODIS (desde 2019) y FESORD CV (desde 2022). Actas: cabeza de Esquerra Unida-Podem, electo+juramento, candidato a alcalde con 0 votos, grupo unipersonal+portavoz, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 5.505,72 € (0 inmuebles + 5.505,72 otros — el segundo más modesto tras el 0 de Navarro), pasivo 0. HOMONIMIA gestionada: descartadas una a una las coincidencias web del nombre común; y el cabeza de su lista de EUPV 2019 (BOP n.º 82, puesto 2), Rafael Gómez MUÑOZ, se distingue explícitamente del concejal socialista Rafael Gómez Sánchez. Sus empleadores del tercer sector no constan como adjudicatarios municipales (nombres distintos de cualquier contratista; sin documento que los vincule). Barridos: 0 Gallardo/APRODIS/FESORD/Orilla. Eliminada la narrativa de «Menciones en boletines» (src-019 = boilerplate de navegación BOE). legalSensitivity medium (0 tokens judiciales). Nota pública genérica, sin citar contenido excluido.
+REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que no construyó identidad/formación/carrera pese al CV disponible; reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja en 1993 — trabajador social de profesión (grado Trabajo Social UV + máster bienestar social + máster profesorado + técnico integración social), con trayectoria en el tercer sector local: coordinación del plan municipal de diversidad funcional vía Asociación Orilla-Actúa (2016), integrador social en el Patronato Fco Esteve (2017-2018), trabajador social en APRODIS (desde 2019) y FESORD CV (desde 2022). Actas: cabeza de Esquerra Unida-Podem, electo+juramento, candidato a alcalde con 0 votos, grupo unipersonal+portavoz, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 5.505,72 € (0 inmuebles + 5.505,72 otros — el segundo más modesto tras el 0 de Navarro), pasivo 0. HOMONIMIA gestionada: descartadas una a una las coincidencias web del nombre común; y el cabeza de su lista de EUPV 2019 (BOP n.º 82, puesto 2), Rafael Gómez MUÑOZ, se distingue explícitamente del concejal socialista Rafael Gómez Sánchez. Sus empleadores del tercer sector no constan como adjudicatarios municipales (nombres distintos de cualquier contratista; sin documento que los vincule). Barridos: 0 Gallardo/APRODIS/FESORD/Orilla. Eliminada la narrativa de «Menciones en boletines» (src-019 = boilerplate de navegación BOE). legalSensitivity medium (0 tokens judiciales). Nota pública genérica, sin citar contenido excluido.
 
 ## Advertencias del agente
 - Los datos biográficos y de trayectoria (nacimiento, formación, empleos en el tercer sector) proceden del CV autodeclarado del portal municipal; la declaración estatutaria corrobora los empleos en APRODIS (2019) y FESORD (2022).
@@ -106,7 +110,7 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que n
 
 ## Fuentes consultadas
 [^1]: CV publicado en el portal municipal — presentación (nacimiento en Riba-roja) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/EU_UP-Jose-Manuel-Gallardo.pdf>
-    «PRESENTACIÓN 2 FEBRERO 1993 RIBA-ROJA DE TÚRIA jmgallardo@ribarroja.es»
+    «PRESENTACIÓN […] 1993 RIBA-ROJA DE TÚRIA jmgallardo@ribarroja.es»
 [^2]: CV publicado en el portal municipal — formación (trabajo social) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/EU_UP-Jose-Manuel-Gallardo.pdf>
     «MÁSTER UNIVERSITARIO EN PROFESOR/A DE SECUNDARIA I FORMACIÓN PROFESIONAL • UNIVERSIDAD DE VALÈNCIA • 2020 – 2021 MÁSTER UNIVERSITARIO EN BIENESTAR SOCIAL: INTERVENCIÓN FAMILIAR • UNIVERSIDAD DE VALÈNCIA • 2018 – 2019 GRADO EN TRABAJO SOCIAL CON MENCIÓN EN SALUD • UNIVERSIDAD DE…»
 [^3]: CV publicado en el portal municipal — experiencia previa: integrador social (Patronato Fco Esteve) y coordinación del plan de ocio y diversidad funcional (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/EU_UP-Jose-Manuel-Gallardo.pdf>

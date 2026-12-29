@@ -8,7 +8,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1960-09-08 [^1]
+- **Año de nacimiento:** 1960 [^1]
 - **Lugar de nacimiento:** Riba-roja de Túria [^1]
 
 ## Formación
@@ -28,7 +28,7 @@
 José Manuel Vila Oltra ejerce como concejal del Ayuntamiento de Riba-roja de Túria, adscrito al PSOE (PSPV-PSOE), con la delegación de Arte y Cultura, según el registro público de cargos municipales. El PSPV-PSOE fue la fuerza más votada en Riba-roja de Túria en las elecciones municipales de 2023, con el 49,69% de los votos, y también en 2019, con el 45,92%, según los resultados electorales del Institut Cartogràfic Valencià / ARGOS. [^3][^8]
 
 ## Formación y trayectoria previa
-Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Manuel Vila Oltra nació el 8 de septiembre de 1960 en Riba-roja de Túria, cursó estudios de Ciencias Económicas y es graduado en Lengua y Literatura Españolas por la Facultad de Filología, con especialización en literatura española contemporánea a través de cursos en la UIMP y la UNED.
+Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Manuel Vila Oltra nació en 1960 en Riba-roja de Túria, cursó estudios de Ciencias Económicas y es graduado en Lengua y Literatura Españolas por la Facultad de Filología, con especialización en literatura española contemporánea a través de cursos en la UIMP y la UNED.
 
 El mismo currículum autodeclarado recoge una trayectoria de casi cuatro décadas en la banca y el sector inmobiliario: empleado y directivo de Caja Rural Valencia/Ruralcaja entre 1976 y 2012 —de botones a director de zona—, director territorial de inmuebles en Cimenta2 (Grupo Cajamar) en 2013-2014 y director del equipo minorista de la Comunidad Valenciana y Baleares en Haya Real Estate entre 2015 y 2020. [^1][^2][^7][^6]
 
@@ -63,7 +63,7 @@ La documentación de programas presupuestarios vinculada al acta de la sesión o
   - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por sesión de la Junta de Gobierno Local y de las comisiones informativas (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
 
 ## Cronología
-- **1960-09-08** — Nace en Riba-roja de Túria (dato de su CV autodeclarado) [^1]
+- **1960** — Nace en Riba-roja de Túria (dato de su CV autodeclarado) [^1]
 - **2023-05-28** — Elecciones municipales: el PSPV-PSOE gana con el 49,69% de los votos [^8]
 - **2023-06-17** — Preside la Mesa de Edad de la sesión constitutiva, declara constituido el Ayuntamiento y entrega la vara de mando al alcalde electo; toma posesión como concejal [^10][^13][^14][^12]
 - **2023-07-07** — El decreto de áreas le delega Arte y Cultura; consta entre los integrantes de la Junta de Gobierno Local [^5][^16]
@@ -125,9 +125,13 @@ La documentación de programas presupuestarios vinculada al acta de la sesión o
   - después: «804 expedientes de contratación examinados, adjudicados o no: ningún adjudicatario coincide con «Vila Oltra», ni con sus empleadoras declaradas (Cajamar/Ruralcaja, Cimenta2, Haya Real Estate). Contratos del ámbito cultural desde 07-2023: 1…»
   - motivo (enmendado el 2026-10-30): Los 804 eran todos los expedientes de contratación del corpus municipal en julio de 2026, adjudicados o no —711 de ellos adjudicados o formalizados según el estado que les daba la fuente el 28-10-2026—, y no 804 contratos. Las otras cuatro biografías del 804 corrigieron este mismo extracto el 28-10-2026.
   - motivo enmendado: 2026-10-30 · Sergei Lutchenko. El motivo daba los 711 como el estado que la fuente les da hoy, sin decir qué día se contó, y ese estado puede cambiar sin que nadie toque la página: la revisión lectora del 29-10-2026 lo leyó como el recuento vigente de todo el corpus. Se fecha la medición —el 28-10-2026, sobre los 804 expedientes de julio— y se dice que los 711 son parte de ellos. La cifra no cambia. El motivo anterior no se reproduce; queda su huella, que cualquiera con una copia anterior puede rehacer: sha256:48dcffc4bfce.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1960»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): borrador más delgado de la serie (6 secciones) completado con primarios pre-localizados. CV descargado directamente: nacido 08-09-1960 en Riba-roja (segundo sujeto nacido en el municipio), graduado en Lengua y Literatura Españolas tras estudios de Económicas — filólogo al frente de Arte y Cultura —, 36 años en Caja Rural Valencia/Ruralcaja (de botones a director de zona), Cimenta2 (Grupo Cajamar) 2013-14 y Haya Real Estate 2015-20. PAPEL CONSTITUCIONAL verificado literalmente: como electo de mayor edad PRESIDIÓ la Mesa de Edad de la sesión constitutiva («asumiendo la Presidencia el primero de ellos»), comprobó credenciales, declaró constituido el Ayuntamiento (cita nominal literal integrada) y entregó la vara al alcalde. Cadena: número ocho del grupo como INDEPENDIENTE, integrante de la JGL, punto 8 del decreto (Arte y Cultura); sin dedicación (asistencias). Primera lista 2023 verificada por ausencia en BOP n.º 79 y 82. Declaración: activo 151.130,75 € (aritmética verificada), pasivo 13.860,30 €; la tabla de actividades consigna «Cajamar» SIN cargo ni fechas — publicado verbatim con la cronología del CV al lado y laguna de ambigüedad, sin afirmar irregularidad. Comprobaciones: 0/804 con sus apellidos ni con Cajamar/Cimenta2/Haya; 12 contratos culturales (muestra pequeña). La narrativa de programas-líder VERIFICADA contra el acta del 15-04-2024 (1080zow): fecha y programas correctos — las advertencias del verificador sobre ella eran falsas.
+REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): borrador más delgado de la serie (6 secciones) completado con primarios pre-localizados. CV descargado directamente: nacido en 1960 en Riba-roja (segundo sujeto nacido en el municipio), graduado en Lengua y Literatura Españolas tras estudios de Económicas — filólogo al frente de Arte y Cultura —, 36 años en Caja Rural Valencia/Ruralcaja (de botones a director de zona), Cimenta2 (Grupo Cajamar) 2013-14 y Haya Real Estate 2015-20. PAPEL CONSTITUCIONAL verificado literalmente: como electo de mayor edad PRESIDIÓ la Mesa de Edad de la sesión constitutiva («asumiendo la Presidencia el primero de ellos»), comprobó credenciales, declaró constituido el Ayuntamiento (cita nominal literal integrada) y entregó la vara al alcalde. Cadena: número ocho del grupo como INDEPENDIENTE, integrante de la JGL, punto 8 del decreto (Arte y Cultura); sin dedicación (asistencias). Primera lista 2023 verificada por ausencia en BOP n.º 79 y 82. Declaración: activo 151.130,75 € (aritmética verificada), pasivo 13.860,30 €; la tabla de actividades consigna «Cajamar» SIN cargo ni fechas — publicado verbatim con la cronología del CV al lado y laguna de ambigüedad, sin afirmar irregularidad. Comprobaciones: 0/804 con sus apellidos ni con Cajamar/Cimenta2/Haya; 12 contratos culturales (muestra pequeña). La narrativa de programas-líder VERIFICADA contra el acta del 15-04-2024 (1080zow): fecha y programas correctos — las advertencias del verificador sobre ella eran falsas.
 
 ## Advertencias del agente
 - Los datos de identidad, formación y trayectoria previa proceden del CV autodeclarado del propio concejal publicado por el Ayuntamiento — véase el bloque «Lagunas detectadas».
@@ -135,7 +139,7 @@ REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): borrador más delga
 
 ## Fuentes consultadas
 [^1]: CV autodeclarado (ficha oficial de transparencia) — José Manuel Vila Oltra · identidad · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Jose-Manuel-Vila-Oltra.pdf>
-    «PRESENTACIÓN 8 SEPTIEMBRE 1960 RIBA-ROJA DE TÚRIA jmvila@ribarroja.es»
+    «PRESENTACIÓN […] 1960 RIBA-ROJA DE TÚRIA jmvila@ribarroja.es»
 [^2]: CV autodeclarado — formación (Filología, Económicas, UIMP/UNED) · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Jose-Manuel-Vila-Oltra.pdf>
     «FORMACIÓN Cursa estudios de Ciencias Económicas, posteriormente obtiene el Grado en Lengua y Literatura Españolas de la Facultad de Filología, especializándose en Literatura Española Contemporánea mediante diversos cursos en la UIMP y en la UNED.»
 [^3]: Officials snapshot — José Manuel Vila Oltra · recuperado 2026-07-31 · local: `public/data/officials.json`

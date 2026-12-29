@@ -25,7 +25,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1976-01-15",
+        "dateOfBirth": "1976",
         "birthplace": "València",
         "sourceIds": [
           "src-002",
@@ -287,7 +287,7 @@
       "payload": {
         "events": [
           {
-            "date": "1976-01-15",
+            "date": "1976",
             "label": "Nace en València (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-002"
@@ -569,7 +569,7 @@
       "archiveUrl": "http://web.archive.org/web/20260922164838/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Rafael-Gomez-Sanchez.pdf",
       "title": "CV autodeclarado (ficha oficial de transparencia) — Rafael Gómez Sánchez",
       "retrievedAt": "2026-07-30T17:34:24.741Z",
-      "excerpt": "SN PRESENTACIÓN FORMACIÓN MÓDULOS FORMATIVOS• INSTITUTO SAN VICENTE FERRER• 1995 Estudios en grado III en Industrias Alimentarias EXPERIENCIA PROFESIONAL REGIDOR • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Barrios y urbanizaciones, Parques y jardines, Servicios Públicos, Transporte y movilidad TRANSPORTISTA • 2001 - 2015• AUTÓNOMO Autónomo en el sector transporte 15 ENERO 1976 VALÈNCIA rgomez@ribarroja.es D. RAFAEL GÓMEZ SÁNCHEZ SERVICIOS PÚBLICOS MUNICIPALES, URBANIZACION",
+      "excerpt": "SN PRESENTACIÓN FORMACIÓN MÓDULOS FORMATIVOS• INSTITUTO SAN VICENTE FERRER• 1995 Estudios en grado III en Industrias Alimentarias EXPERIENCIA PROFESIONAL REGIDOR • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Barrios y urbanizaciones, Parques y jardines, Servicios Públicos, Transporte y movilidad TRANSPORTISTA • 2001 - 2015• AUTÓNOMO Autónomo en el sector transporte […] 1976 VALÈNCIA rgomez@ribarroja.es D. RAFAEL GÓMEZ SÁNCHEZ SERVICIOS PÚBLICOS MUNICIPALES, URBANIZACION",
       "trust": "high",
       "selfDeclared": true
     },
@@ -909,7 +909,7 @@
       "publisher": "Ayuntamiento de Riba-roja de Túria",
       "publishedAt": "2021-02-01",
       "retrievedAt": "2026-09-22T16:10:00.000Z",
-      "excerpt": "Apellidos y nombre: GOMEZ SANCHEZ RAFAEL · (10) Fecha de nacimiento: 15/01/1976 · (0003) Retribuciones dinerarias 35.941,21 · (0012) Total ingresos íntegros computables 35.941,21 · (0435) Base imponible general 31.588,93 · (0460) Base imponible del ahorro 0,00",
+      "excerpt": "Apellidos y nombre: GOMEZ SANCHEZ RAFAEL · (10) Fecha de nacimiento: […] 1976 · (0003) Retribuciones dinerarias 35.941,21 · (0012) Total ingresos íntegros computables 35.941,21 · (0435) Base imponible general 31.588,93 · (0460) Base imponible del ahorro 0,00",
       "trust": "high",
       "selfDeclared": true
     },
@@ -1109,6 +1109,14 @@
       "reason": "Con el criterio que declara la propia sección, los mayores contratos del ámbito eran la concesión del agua, la recogida de residuos, la limpieza viaria y los parques y jardines; el transporte urbano (295.500 € y 207.489,70 € sin IVA) no estaba entre ellos. Las cifras salen de PLACSP y de la medición sobre tenders.json, que se citan en la sección.",
       "editor": "Sergei Lutchenko",
       "correctedAt": "2026-10-28"
+    },
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1976",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
     }
   ],
   "response": null
