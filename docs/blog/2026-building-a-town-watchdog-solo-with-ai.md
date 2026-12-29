@@ -2,7 +2,7 @@
 
 _Draft — engineering blog post (EN), targeted at Hacker News / international civic-tech. First-person operator voice, edit freely before publishing. Live site: https://civicpulse.es · Source (AGPL-3.0): https://github.com/datarhan/civicpulse_
 
-_Published on the site on 9 July 2026 (`/blog/building-civicpulse-with-ai`) · **corrected 15 October 2026** — see [Corrections](#corrections) at the end._
+_Published on the site on 9 July 2026 (`/blog/building-civicpulse-with-ai`) · **corrected 15 October and 29 December 2026** — see [Corrections](#corrections) at the end._
 
 ---
 
@@ -71,7 +71,7 @@ This is the core of it. The site makes claims about named elected officials. Tho
 
 **The first verifier is deterministic; a model only gives a second opinion.** The first pass — the thing that checks whether "we spent X on Y" is supported — is a **pure, deterministic function.** No model, no network. It cross-references the declaration against the contract register, the subsidies database, the budget, and prior claims, and returns a verdict with citations. On the claims it leaves unmatched, a model scores the shortlisted records it is handed and can cite nothing else; what it finds supported waits in an unpublished queue until a person signs the upgrade. A later model pass re-reads published verdicts and may only retract them. Opinion statements ("the opposition is incompetent") are hard-skipped as un-verifiable regardless of what evidence sits nearby — that's policy, not a heuristic the model can talk itself out of.
 
-**Right of reply is built in, everywhere.** Every finding, promise, and report carries a structured right-of-reply path: a GitHub issue template → a validated CLI → a committed reply in the public record. During electoral-campaign windows, Spanish law (LOREG) imposes a kind of political silence; the tracker enforces its own freeze and goes read-only.
+**Right of reply is built in, everywhere.** Every finding, promise, and report carries a structured right-of-reply path: a GitHub issue template → a validated CLI → a committed reply in the public record.
 
 None of this is AI safety in the abstract. It's the concrete answer to "what happens the first time the model is confidently wrong about a named human being" — the answer is that it cannot say anything new about that person on its own: naming an individual, every strong verdict, and every critical finding take a human signature, and the little a model does publish alone is labelled as machine-made and can be retracted without one.
 
@@ -102,6 +102,8 @@ It's live at **[civicpulse.es](https://civicpulse.es)** and open source under AG
 If you work in civic tech, data journalism, or just care about the 6,304 towns nobody's watching, I'd genuinely like to hear where this breaks — technically or editorially. That's the whole point of doing it in the open.
 
 ## Corrections
+
+**29 December 2026.** The same section said that during electoral campaigns "the tracker enforces its own freeze and goes read-only". That freeze was never switched on, and we have decided not to use it: the site works the same way during elections.
 
 **15 October 2026.** The section on the libel firewall overstated what the AI does not do. When this post went up on 9 July 2026, it said "machine inference is never the last step before publication", "The inference engine can only ever write to the suggestions file", "The LLM extracts _candidate_ claims from messy transcripts, which it's good at; it never gets to decide whether one is _true_", and, of a model confidently wrong about a named person, "the answer is _nothing reaches the public_".
 

@@ -127,7 +127,10 @@ export default function BuildingCivicPulse() {
         }}
       >
         Published {PUBLICADO} ·{' '}
-        <strong style={{ color: 'var(--crit-ink)' }}>corrected 15 October 2026</strong> ·{' '}
+        <strong style={{ color: 'var(--crit-ink)' }}>
+          corrected 15 October and 29 December 2026
+        </strong>{' '}
+        ·{' '}
         <a
           href={`#${ANCLA_CORRECCIONES}`}
           style={{ color: 'var(--crit-ink)', whiteSpace: 'nowrap' }}
@@ -419,6 +422,12 @@ export default function BuildingCivicPulse() {
               lineHeight: 1.55,
             }}
           >
+            <p style={{ margin: '0 0 12px' }}>
+              <strong style={{ color: 'var(--crit-ink)' }}>29 December 2026.</strong> Section 04
+              said that during electoral campaigns &ldquo;the tracker enforces its own
+              legally-mandated freeze and goes read-only&rdquo;. That freeze was never switched on,
+              and we have decided not to use it: the site works the same way during elections.
+            </p>
             <p style={{ margin: '0 0 8px' }}>
               <strong style={{ color: 'var(--crit-ink)' }}>15 October 2026.</strong> Section 04
               overstated what the AI does not do. When this post went up on {PUBLICADO}, it said:
