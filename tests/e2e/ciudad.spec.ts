@@ -810,6 +810,22 @@ test.describe('un día en Riba-roja', () => {
     await expect(caja).toHaveAttribute('data-abiertos', abiertos(6, 735), lento)
     expect(abiertos(6, 735)).not.toBe(abiertos(5, 1439))
     expect(Number((await caja.getAttribute('data-enmarcha'))!.split(' ')[0])).toBeGreaterThan(0)
+    // A la hora de entrar, el botón lleva al colegio y su nombre queda a la vista, sin nada encima.
+    await page.getByRole('button', { name: 'miércoles' }).click()
+    await page.getByRole('slider', { name: 'Hora' }).fill('550')
+    await page.getByRole('button', { name: 'Ver CEIP Eres Altes' }).click()
+    const rotulo = page.locator('.cp-ciudad__rotulos [data-sitio="eres-altes"]')
+    const libre = () =>
+      rotulo.evaluate((e) => {
+        const r = e.getBoundingClientRect()
+        return [r.left + 2, (r.left + r.right) / 2, r.right - 2].every((x) =>
+          e.contains(document.elementFromPoint(x, (r.top + r.bottom) / 2)),
+        )
+      })
+    await expect(caja).toHaveAttribute('data-vista', / [23456]\d\d$/, { timeout: 30_000 })
+    await expect(rotulo).toBeVisible(lento)
+    await rotulo.scrollIntoViewIfNeeded()
+    await expect.poll(libre, lento).toBe(true)
     // De vuelta a la ciudad real no queda nada del día.
     await page.getByRole('button', { name: 'Ciudad real' }).click()
     await expect(caja).not.toHaveAttribute('data-reloj', /./, lento)

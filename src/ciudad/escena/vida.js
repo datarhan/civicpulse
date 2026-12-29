@@ -597,7 +597,8 @@ export function creaVida(m) {
     ].map((a) => rueda(...a)),
   ])
   const persona = mergeGeometries([
-    osc(0.9, 0.7),
+    // Pequeña: agrandada con la gente de los colegios, una mayor se funde con la del vecino.
+    osc(0.55, 0.45),
     cil(-0.12, 0, 0, 0.1, 0.8, 5, '#2c3440'),
     cil(0.12, 0, 0, 0.1, 0.8, 5, '#2c3440'),
     cil(0, 0.75, 0, 0.25, 0.75, 6, blanco, 0.2),
@@ -1061,15 +1062,16 @@ export function creaVida(m) {
     if (hierba.instanceColor) hierba.instanceColor.needsUpdate = true
   }
   /**
-   * La entrada de los colegios, con los coches y la gente que ya hay, llevados allí. Sin el
-   * tráfico puesto se dibujan sólo ellos: en un teléfono no se añade nada.
+   * La entrada de los colegios, con los coches, los autobuses y la gente que ya hay, llevados
+   * allí. Sin el tráfico puesto se dibujan sólo ellos: en un teléfono no se añade nada.
    */
-  const BLANCO = new THREE.Color('#f7f5ee')
+  const ESCOLAR = new THREE.Color('#ffc21a')
   function escuela(dt, talla) {
     const [coches, buses, gente] = flotas
     for (const [f, cual] of [
       [coches, 'coches'],
       [gente, 'gente'],
+      [buses, 'buses'],
     ]) {
       f.puesto.length = 0
       est.puertas.forEach((q, k) =>
@@ -1078,7 +1080,7 @@ export function creaVida(m) {
           if (!donde) return
           // Con el tráfico puesto cada figura guarda su sitio; sin él no puede quedar ningún
           // hueco, que se dibujaría como uno más en su calle.
-          if (est.vida) f.puesto[k * q[cual].length + i] = donde
+          if (est.vida || f === buses) f.puesto[k * q[cual].length + i] = donde
           else f.puesto.push(donde)
         }),
       )
@@ -1094,10 +1096,12 @@ export function creaVida(m) {
       if ((f.puesto.length || f.habia) && !(dt && est.vida)) f.paso(0, f.m.count)
       f.habia = f.puesto.length > 0
     }
+    // Los que aún no han llegado vienen por las calles.
     buses.m.count = Math.min(4, buses.n)
     buses.tam = Math.max(1, talla * 0.6)
+    buses.tamPuesto = Math.min(1.6, buses.tam)
     if (!est.escolar) return
-    for (let i = 0; i < buses.m.count; i++) buses.m.setColorAt(i, BLANCO)
+    for (let i = 0; i < buses.m.count; i++) buses.m.setColorAt(i, ESCOLAR)
     buses.m.instanceColor.needsUpdate = true
     buses.paso(dt, buses.m.count)
   }

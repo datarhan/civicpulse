@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { descodifica } from '../src/ciudad/formato'
-import { COCHES, GENTE, gentio, llegada, puerta } from '../src/ciudad/escena/entrada'
+import { BUSES, COCHES, GENTE, gentio, llegada, puerta } from '../src/ciudad/escena/entrada'
 import { ANCHO } from '../src/ciudad/escena/calles'
 import { caja, dentro, rejilla } from '../src/ciudad/escena/trazado'
 
@@ -55,11 +55,37 @@ describe('las figuras', () => {
     for (const p of puertas) {
       expect(p.gente).toHaveLength(GENTE)
       expect(p.coches).toHaveLength(COCHES)
+      expect(p.buses).toHaveLength(BUSES)
     }
   })
   it('nadie está dentro de una casa', () => {
     for (const { gente } of puertas)
       for (const [x, z] of gente) expect(casas.en(x, z).some((e) => dentro(x, z, e.p))).toBe(false)
+  })
+  it('los autobuses están junto al colegio, enteros en la calle y sin pisar a nadie', () => {
+    puertas.forEach(({ buses, coches }, i) => {
+      const [X, Y] = recorridos.centros[colegios[i].id]
+      buses.forEach(([x, z, giro], n) => {
+        expect(Math.hypot(x - X, z + Y)).toBeLessThan(130)
+        const [ux, uz] = [Math.cos(giro), -Math.sin(giro)]
+        // Con el camino por el que llega.
+        for (let s = -29; s <= 7; s += 1.5)
+          for (const o of [-1.6, 1.6]) {
+            const [a, b] = [x + ux * s - uz * o, z + uz * s + ux * o]
+            expect(casas.en(a, b).some((e) => dentro(a, b, e.p))).toBe(false)
+          }
+        for (const q of [...coches, ...buses.slice(n + 1)])
+          expect(Math.hypot(q[0] - x, q[1] - z)).toBeGreaterThan(11)
+      })
+    })
+  })
+  it('coches y autobuses llegan de frente, y a la hora en punto han llegado todos', () => {
+    for (const p of puertas)
+      for (const L of [p.coches, p.buses])
+        L.forEach((s, i) => {
+          expect(Math.cos(s[2]) * s[3] - Math.sin(s[2]) * s[4]).toBeGreaterThan(0.99)
+          expect(llegada(s, i, L.length, 1).slice(0, 2)).toEqual(s.slice(0, 2))
+        })
   })
   it('llegan andando y de uno en uno', () => {
     const s = puertas[0].gente[0]

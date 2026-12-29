@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { DIA, estado, hhmm, salidas, siguiente, vispera } from '../dia'
-import { TONO_LINEA, TONO_TAREA } from '../tonos-dia'
+import { apagado, TONO_LINEA, TONO_TAREA } from '../tonos-dia'
 import { ANCHO } from './calles'
 import { gentio, puerta } from './entrada'
 import { FLOTA } from './flota'
@@ -14,6 +14,9 @@ const TAREAS = Object.keys(FRANJA)
 const CAMIONES = 8
 /** Desde aquí las franjas se mezclan en un color que no está en la leyenda. */
 const LEJOS = 2000
+/** El asfalto, y cuánto de él lleva el color de una calle mirada de cerca. */
+const ASFALTO = new THREE.Color('#565960')
+const MEZCLA = 0.78
 /** La estación del casco. */
 const ESTACION = '186'
 
@@ -189,6 +192,7 @@ export function creaDia(m, alReloj) {
   let ve = { transporte: true, limpieza: true, centros: true }
   let camiones = []
   let deHoy = [] // las cintas del día, de cerca y de lejos
+  let suave = -1
   let dicho = 0
   let salto = 0
 
@@ -196,6 +200,7 @@ export function creaDia(m, alReloj) {
     for (const q of deEsteDia) q.visible = false
     camiones = []
     deHoy = []
+    suave = -1
     if (!datos) return
     for (const q of [...lineas, postes]) if (q) q.visible = ve.transporte
     if (!ve.limpieza || !datos.horarios) return
@@ -222,7 +227,7 @@ export function creaDia(m, alReloj) {
           : cinta(`lejos/${tarea}/${dia}`, solas, tarea, FRANJA.limpieza)
         : null
       ids.forEach((id) => dichas.add(id))
-      deHoy.push({ cerca, lejos })
+      deHoy.push({ cerca, lejos, tono: TONO_TAREA[tarea], n: TAREAS.indexOf(tarea) })
       // Sólo para la limpieza de calles: un camión dibujado invitaría a sacar un sofá.
       if (tarea === 'limpieza')
         camiones = ids.slice(0, CAMIONES).map((id) => {
@@ -239,6 +244,14 @@ export function creaDia(m, alReloj) {
     for (const q of deHoy) {
       if (q.lejos !== q.cerca) q.cerca.visible = !lejos
       if (q.lejos) q.lejos.visible = q.lejos === q.cerca || lejos
+    }
+    const k = apagado(m.camara.dist())
+    if (k === suave) return
+    suave = k
+    for (const { cerca, tono, n } of deHoy) {
+      cerca.material.color.set(tono).lerp(ASFALTO, MEZCLA * k)
+      // Y baja hasta el asfalto: más alta taparía las ruedas y los pies.
+      cerca.position.y = -k * (0.72 + n * 0.22)
     }
   }
 
@@ -453,7 +466,13 @@ export function creaDia(m, alReloj) {
     },
     /** Con el reloj parado, al acercarse o alejarse los vehículos siguen cambiando de tamaño. */
     reajusta() {
-      if (!datos || Math.abs(talla() / puesta - 1) < 0.03) return
+      if (!datos) return
+      const antes = suave
+      distancia()
+      if (Math.abs(talla() / puesta - 1) < 0.03) {
+        if (suave !== antes) m.pinta()
+        return
+      }
       coloca(0)
       m.pinta()
     },
@@ -510,7 +529,9 @@ export function creaDia(m, alReloj) {
       // Un colegio se mira desde el lado donde caen las figuras, que si no las tapa él mismo.
       const x = G.reduce((t, q) => t + q[0], 0) / G.length
       const z = G.reduce((t, q) => t + q[1], 0) / G.length
-      return { x, z, desde: Math.atan2(x - s.x, z - s.z) }
+      const puntos = [[s.x, s.y, s.z]]
+      for (const [a, b] of [...G, ...s.puerta.buses]) puntos.push([a, alt(a, b) + 2, b])
+      return { x, z, desde: Math.atan2(x - s.x, z - s.z), puntos }
     },
   }
 }
