@@ -13,42 +13,71 @@
  */
 import type { JournalistReport } from './types'
 
+/** Nombre entero o abreviado, en castellano y en valenciano. */
 const MESES = [
-  'enero|gener',
-  'febrero|febrer',
-  'marzo|març',
-  'abril',
-  'mayo|maig',
-  'junio|juny',
-  'julio|juliol',
-  'agosto|agost',
-  'septiembre|setiembre|setembre',
-  'octubre',
-  'noviembre|novembre',
-  'diciembre|desembre',
+  'ene(?:ro)?|gen(?:er)?',
+  'feb(?:rero|rer)?',
+  'mar(?:zo|ç)?',
+  'abr(?:il)?',
+  'mayo?|maig',
+  'juni?o?|juny',
+  'juli?o?l?',
+  'ago(?:sto|st)?|ag',
+  'sept?(?:iembre)?|setiembre|set(?:embre)?',
+  'oct(?:ubre)?',
+  'nov(?:iembre|embre)?',
+  'dic(?:iembre)?|des(?:embre)?',
 ]
+const DIAS = (
+  'primero|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|trece|catorce|quince|' +
+  'dieciséis|diecisiete|dieciocho|diecinueve|veinte|veintiuno|veintidós|veintitrés|veinticuatro|' +
+  'veinticinco|veintiséis|veintisiete|veintiocho|veintinueve|treinta|treinta y uno'
+).split('|')
 
 const COMPLETA = /^(\d{4})-(\d{2})-(\d{2})/
+const S = '\\s*[-/.\\s]\\s*'
 
-/** Las formas de escribir ESA fecha; ninguna otra. */
-function formasDe(iso: string): { anyo: string; fecha: string } | null {
+interface Formas {
+  anyo: string
+  /** Las formas de escribir ESA fecha, con su año; ninguna otra. */
+  fecha: string
+  /** El día y el mes juntos, sin año o con el suyo: la red de lo que `fecha` no conoce. */
+  resto: RegExp
+}
+function formasDe(iso: string): Formas | null {
   const m = COMPLETA.exec(iso)
   if (!m) return null
   const [, a, mes, dia] = m
   const d = `0?${Number(dia)}`
   const n = `0?${Number(mes)}`
-  const nombre = `(?:${MESES[Number(mes) - 1]})`
+  const nombre = `(?:${MESES[Number(mes) - 1]})(?!\\p{L})\\.?`
+  const diaEnPalabras = `(?:${d}(?:\\.?[ºª]|er)?|(?<!\\p{L})${DIAS[Number(dia) - 1]})`
+  const conNombre = `${diaEnPalabras}[-/.\\s]*(?:de\\s+|d[’']\\s*)?${nombre}`
   return {
     anyo: a,
     fecha:
-      `(?<!\\d)(?:${a}-${mes}-${dia}(?:T[\\d:.]+Z?)?|` +
-      `${d}\\s*[-/.]\\s*${n}\\s*[-/.]\\s*(?:${a}|${a.slice(2)})|` +
-      `${d}\\s+(?:de\\s+|d[’']\\s*)?${nombre}(?:\\s+del?)?,?\\s+${a})(?!\\d)`,
+      `(?<!\\d)(?:${a}${S}${mes}${S}${dia}(?:T[\\d:.]+Z?)?|${a}${mes}${dia}|` +
+      `${d}${S}${n}${S}(?:${a}|${a.slice(2)})|` +
+      `${conNombre}(?:[-/.,\\s]*(?:del?\\s+)?(?:año\\s+|any\\s+)?)${a})(?!\\d)`,
+    resto: new RegExp(
+      `(?<!\\d)(?:${conNombre}(?![-/.,\\s]*(?:del?\\s+)?(?:19|20)\\d\\d)|` +
+        `${conNombre}[^\\d]{0,12}${a}|${nombre}\\s*${d}(?!\\d)[^\\d]{0,4}${a}|` +
+        `${mes}\\D?${dia}\\D?${a}|${a}\\D?${mes}\\D?${dia})(?!\\d)`,
+      'iu',
+    ),
   }
 }
 
 /** Las direcciones del informe no son prosa: cambiarlas rompería el enlace. */
-const INTOCABLES = new Set(['url', 'localPath', 'cvUrl', 'photoUrl', 'id', 'sourceIds'])
+const INTOCABLES = new Set([
+  'url',
+  'archiveUrl',
+  'localPath',
+  'cvUrl',
+  'photoUrl',
+  'id',
+  'sourceIds',
+])
 
 export interface SoloAnyo {
   report: JournalistReport
@@ -64,18 +93,24 @@ export function dejarSoloAnyo(report: JournalistReport): SoloAnyo | null {
     identidad?.kind === 'identity' ? (identidad.payload.dateOfBirth ?? '') : '',
   )
   if (!formas) return null
-  const { anyo, fecha } = formas
-  const sola = new RegExp(`^${fecha}$`, 'i')
+  const { anyo, fecha, resto } = formas
+  const sola = new RegExp(`^${fecha}$`, 'iu')
   const campos: string[] = []
 
   /** En palabras ajenas o ya publicadas el corte se marca; en prosa nuestra se reescribe. */
-  const cortar = (t: string) => t.replace(new RegExp(fecha, 'gi'), `[…] ${anyo}`)
+  const cortar = (t: string) => t.replace(new RegExp(fecha, 'giu'), `[…] ${anyo}`)
+  const reescribir = (t: string) =>
+    t
+      .replace(new RegExp(`\\bdesde\\s+el\\s+${fecha}`, 'giu'), `desde ${anyo}`)
+      .replace(new RegExp(`\\bdel\\s+${fecha}`, 'giu'), `de ${anyo}`)
+      .replace(new RegExp(`\\b(?:el\\s+día|el|un)\\s+${fecha}`, 'giu'), `en ${anyo}`)
+      .replace(new RegExp(`\\b(nacid[oa])\\s+${fecha}`, 'giu'), `$1 en ${anyo}`)
+      .replace(new RegExp(fecha, 'giu'), anyo)
   const redactar = (t: string) =>
     t
-      .replace(new RegExp(`«${fecha}`, 'gi'), `«[…] ${anyo}`)
-      .replace(new RegExp(`\\bel\\s+${fecha}`, 'gi'), `en ${anyo}`)
-      .replace(new RegExp(`\\b(nacid[oa])\\s+${fecha}`, 'gi'), `$1 en ${anyo}`)
-      .replace(new RegExp(fecha, 'gi'), anyo)
+      .split(/(«[^«»]*»)/)
+      .map((x) => (x.startsWith('«') ? cortar(x) : reescribir(x)))
+      .join('')
 
   const recorrer = (v: unknown, en: string, cambia: (t: string) => string): unknown => {
     if (typeof v === 'string') {
@@ -101,7 +136,7 @@ export function dejarSoloAnyo(report: JournalistReport): SoloAnyo | null {
       payload: recorrer(
         s.payload,
         s.kind === 'narrative' ? `narrative.${s.payload.heading}` : `${s.kind}[${i}]`,
-        redactar,
+        s.kind === 'quote-card' ? cortar : redactar,
       ),
     })) as JournalistReport['sections'],
     sources: report.sources.map(
@@ -117,9 +152,49 @@ export function dejarSoloAnyo(report: JournalistReport): SoloAnyo | null {
       cortar,
     ) as JournalistReport['corrections'],
   }
-  // La réplica son palabras de otra persona, y una dirección no se reescribe:
-  // si la fecha queda en alguna, esto se para en vez de decir que la quitó.
-  if (new RegExp(fecha, 'i').test(JSON.stringify(next)))
-    throw new Error('the birth date is still in a URL, an id or the reply of this report')
+  // Lo que quede —una grafía que `fecha` no conoce, una dirección, la réplica, que
+  // son palabras de otra persona— para esto en vez de decir que se quitó.
+  const quedan = camposCon(next, (t) => new RegExp(fecha, 'iu').test(t) || resto.test(t))
+  if (quedan.length)
+    throw new Error(`the day and month of birth are still in: ${quedan.join(' · ')}`)
   return { report: next, anyo, campos }
+}
+
+function camposCon(report: JournalistReport, tiene: (t: string) => boolean): string[] {
+  const en: string[] = []
+  const ver = (v: unknown, donde: string): void => {
+    if (typeof v === 'string') {
+      if (tiene(v)) en.push(donde)
+    } else if (v && typeof v === 'object')
+      for (const [k, x] of Object.entries(v)) ver(x, donde ? `${donde}.${k}` : k)
+  }
+  ver(report, '')
+  return en
+}
+
+const ALGUN_DIA =
+  `(?:\\d{1,2}(?:\\s+(?:de\\s+|d[’']\\s*)?|[-/.]\\s*)(?:(?:${MESES.join('|')})(?!\\p{L})\\.?|\\d{1,2})` +
+  `(?:[-/.,\\s]*(?:del?\\s+)?)(?:19[3-9]\\d|200\\d)|(?:19[3-9]\\d|200\\d)-\\d{2}-\\d{2})(?!\\d)`
+const NACER = '(?:nacid[oa]|nació|nace|nacimiento|naixement|nascut|nascuda|va nàixer)'
+const SIN_FICHA = new RegExp(
+  `(?<!\\p{L})${NACER}(?!\\p{L})[^.;\\d]{0,60}(?<!\\d)${ALGUN_DIA}|PRESENTACIÓN\\s+${ALGUN_DIA}`,
+  'iu',
+)
+
+/**
+ * Campos que dan un nacimiento con día y mes, esté o no en la tarjeta de identidad:
+ * `dejarSoloAnyo` busca UNA fecha, la de la tarjeta, y sin ella no tiene qué buscar.
+ */
+export function nacimientosEnteros(report: JournalistReport): string[] {
+  const en = camposCon(report, (t) => SIN_FICHA.test(t))
+  report.sections.forEach((s, i) => {
+    if (s.kind === 'identity' && COMPLETA.test(s.payload.dateOfBirth ?? ''))
+      en.push(`sections.${i}.payload.dateOfBirth`)
+    if (s.kind === 'timeline')
+      s.payload.events.forEach((e, k) => {
+        if (/^(?:nace|nacimiento)(?!\p{L})/iu.test(e.label) && COMPLETA.test(e.date))
+          en.push(`sections.${i}.payload.events.${k}.date`)
+      })
+  })
+  return en
 }

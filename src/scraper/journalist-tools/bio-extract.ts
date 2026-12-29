@@ -53,7 +53,7 @@ export function extractBioEntities(bodyText: string, subjectName: string): BioEn
     const iso = parseSpanishDate(dobMatch[1])
     if (iso) out.dateOfBirth = iso
   }
-  // CV: "9 ABRIL 1966" or "9 abril 1966" (no "de") — accept a bare
+  // CV: "3 AGOSTO 1950" or "3 agosto 1950" (no "de") — accept a bare
   // day-month-year with optional "de".
   if (!out.dateOfBirth) {
     const bare = text.match(

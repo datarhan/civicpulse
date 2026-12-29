@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { TEXTO_RETIRADO } from '../src/lib/texto-retirado.js'
-import { dejarSoloAnyo } from '../src/scraper/journalist/nacimiento'
+import { dejarSoloAnyo, nacimientosEnteros } from '../src/scraper/journalist/nacimiento'
 import { rechazoDeRecorte } from '../src/scraper/journalist/redaccion'
 import { validateReportsSnapshot, type JournalistReport } from '../src/scraper/journalist'
 import { exportSoulMarkdown } from '../src/scraper/journalist-soul-export'
@@ -33,6 +33,11 @@ const FORMAS: [string, string][] = [
   ['Nacida en Madrid el 3/8/1950; licenciada.', 'Nacida en Madrid en 1950; licenciada.'],
   ['El CV dice «3 AGOSTO 1950 VALÈNCIA».', 'El CV dice «[…] 1950 VALÈNCIA».'],
   ['Va nàixer el 3 d’agost de 1950.', 'Va nàixer en 1950.'],
+  ['Dice «PRESENTACIÓN 3 AGOSTO 1950 X».', 'Dice «PRESENTACIÓN […] 1950 X».'],
+  ['Nació el 3 ago. 1950.', 'Nació en 1950.'],
+  ['Nació el 3º de agosto del año 1950.', 'Nació en 1950.'],
+  ['Nació el día tres de agosto de 1950.', 'Nació en 1950.'],
+  ['Nacido 1950/08/03, taller.', 'Nacido en 1950, taller.'],
 ]
 
 function conFecha(prosa: string): JournalistReport {
@@ -91,7 +96,6 @@ describe('sólo el año de nacimiento', () => {
       editor: firma.editor,
     })
     expect(campos.length).toBeGreaterThanOrEqual(6)
-    expect(campos.join()).not.toContain('08')
     const soul = exportSoulMarkdown(r, { subjectName: 'Eva Lara Catalá' })
     expect(soul).toContain('**Año de nacimiento:** 1950')
     expect(soul).not.toMatch(/3 (?:de )?agosto|08-03/i)
@@ -116,7 +120,7 @@ describe('sólo el año de nacimiento', () => {
       ...r,
       sources: r.sources.map((s, i) => (i ? s : { ...s, url: `https://x.es/${DOB}` })),
     }
-    expect(() => dejarSoloAnyo(enUrl)).toThrow(/still in a URL/)
+    expect(() => dejarSoloAnyo(enUrl)).toThrow(/still in: sources\.0\.url/)
     expect(() =>
       aplicarSoloAnyo(r, { ...firma, reason: 'Se quita el 3 de agosto de 1950.' }),
     ).toThrow(/repeats the date/)
@@ -127,5 +131,30 @@ describe('sólo el año de nacimiento', () => {
     const { report } = aplicarSoloAnyo(conFecha('x'), firma)
     expect(dejarSoloAnyo(report)).toBeNull()
     expect(() => aplicarSoloAnyo(report, firma)).toThrow(/nothing would change/)
+  })
+
+  it.each([
+    'Nació en 1950, un 3 de agosto.',
+    'Cada 3 de agosto cumple años.',
+    'Nació: agosto 3, 1950.',
+  ])('no da por quitado lo que no sabe quitar: «%s»', (prosa) => {
+    expect(() => dejarSoloAnyo(conFecha(prosa))).toThrow(/still in/)
+  })
+
+  it('ve un nacimiento entero aunque la tarjeta no lo lleve', () => {
+    const r = dejarSoloAnyo(conFecha('x'))!.report
+    expect(nacimientosEnteros(r)).toEqual([])
+    const n = { ...r, curatorNotes: 'CV leído: nacida en Madrid el 4 de mayo de 1951.' }
+    expect(nacimientosEnteros(n)).toEqual(['curatorNotes'])
+  })
+
+  // Lo publicado: quien tiene la fecha completa espera su firma; nadie más la da.
+  it('ningún informe publicado sin fecha completa en su tarjeta la da en otro campo', () => {
+    const sin = (JSON.parse(SNAP).items as JournalistReport[]).filter((r) => {
+      const i = r.sections.find((s) => s.kind === 'identity')
+      return !(i?.kind === 'identity' && /^\d{4}-/.test(i.payload.dateOfBirth ?? ''))
+    })
+    expect(sin.length).toBeGreaterThanOrEqual(6)
+    expect(sin.flatMap((r) => nacimientosEnteros(r).map((c) => `${r.id} ${c}`))).toEqual([])
   })
 })

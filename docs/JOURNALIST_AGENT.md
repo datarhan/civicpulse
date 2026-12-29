@@ -337,9 +337,10 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
 - **`--birth-year-only` leaves only the year of birth** (2026-12-29), in every
   field of the report at once and with one signed ledger row. In our prose the
   sentence is rewritten («nació en 1966»); in an excerpt or an earlier ledger row
-  the cut is marked («[…] 1966»). `promote-report` applies the same rule to what
-  it publishes, the pages print the year whatever the data holds,
-  and drafts keep the full date. No age is shown: a year does not give one.
+  the cut is marked («[…] 1966»). `promote-report` applies the same rule to what it publishes and
+  refuses a draft whose text gives a birth date its identity card lacks; drafts
+  keep the full date. A spelling the rule does not know stops it: it never says
+  it removed what is still there. No age is shown: a year does not give one.
 - **…and a seventh, `timeline[<index>].label`** (2026-10-18), to reword one
   dated event — a 2023 row still said a councillor «percibe» a salary the
   pleno had since raised. The wording only: the date and the sources are what

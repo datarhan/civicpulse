@@ -34,17 +34,10 @@ export function hechosClave(report) {
   // el año más bajo de la trayectoria, que incluía candidaturas sin escaño.
   const since = officeSince(career)
   const antes = officeBefore(career)
-  const identity = report.sections.find((s) => s.kind === 'identity')?.payload
 
   const conAnio = (rotulo, item) => (item.year ? `${rotulo} ${item.year}` : rotulo)
 
   const facts = []
-  if (identity?.dateOfBirth)
-    facts.push({
-      k: 'Nacimiento',
-      v: anyoDeNacimiento(identity.dateOfBirth),
-      href: '#sec-identity',
-    })
   if (since)
     facts.push({
       k: 'En la corporación',

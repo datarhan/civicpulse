@@ -936,6 +936,8 @@ export function QuoteCard({ payload, sourceMap, withHead = false }) {
 // ISO date → «9 abr 1966». Noon anchor avoids TZ day-shift; falls back to
 // the raw string on anything unparseable. Shared by hero/ficha too.
 export function formatEventDate(iso) {
+  // «1966» es un año, y `new Date` lo leería como el 1 de enero.
+  if (/^\d{4}$/.test(iso)) return iso
   const d = new Date(`${iso}T12:00:00`)
   if (Number.isNaN(d.getTime())) return iso
   return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
