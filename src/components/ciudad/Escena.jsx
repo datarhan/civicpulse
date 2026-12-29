@@ -74,6 +74,7 @@ export default function Escena({
           contexto,
           plano,
           movil: esMovil(contexto, caja),
+          software: intento.forzado,
           quieto: matchMedia('(prefers-reduced-motion: reduce)').matches,
           vista: vista.current,
           alTocar: (que) => pedido.current.alTocar(que),

@@ -25,12 +25,12 @@ const LU = [
  * donde el mapa dice que la hay, y fuera del término no se inventa nada.
  */
 export function creaTerreno(m) {
-  const { NX, NZ, X0, Z0, H, edif, suelo, agua, termino, movil, esc, U, conGris } = m
+  const { NX, NZ, X0, Z0, H, edif, suelo, agua, termino, ligero, esc, U, conGris } = m
   const rnd = dado(9)
-  const LOC = movil
+  const LOC = ligero
     ? { n: 3072, x: -1750, z: -4350, s: 2400 }
     : { n: 8192, x: -2100, z: -4500, s: 2900 }
-  const TW = movil ? 1600 : 3200,
+  const TW = ligero ? 1600 : 3200,
     GLO = { n: TW, x: -5000, z: -6300, s: 10000, h: 12600 }
 
   const lienzos = []
@@ -347,7 +347,7 @@ varying vec3 vR; uniform float gris; uniform sampler2D tn; float hr(vec2 p){retu
     ),
   )
   /* Lo inundado: una lámina pegada al suelo, por encima de las calles y por debajo de las casas. */
-  const zona = { n: movil ? 2048 : 4096, x: -5000, z: -6300, s: 10000, h: 12600 }
+  const zona = { n: ligero ? 2048 : 4096, x: -5000, z: -6300, s: 10000, h: 12600 }
   let lamina = null
   function inunda(si) {
     if (si && !lamina) {

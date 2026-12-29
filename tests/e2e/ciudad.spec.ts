@@ -413,14 +413,14 @@ test.describe('la ciudad con IA', () => {
     test.describe('las torres', () => {
       test.describe.configure({ mode: 'serial' })
       test.use({ contextOptions: { reducedMotion: 'reduce' } })
-      const lento = { timeout: 45_000 } // por software, en la CI, cada imagen tarda unos tres segundos
+      const lento = { timeout: 45_000 } // por software, en la CI, cada imagen puede tardar un segundo largo
       const hueco = '[data-escena]'
       const [AYTO, MODELO] = ['#ff8f2b', '#12b4e6']
       type Torre = { id: string; real: Lado; central: Lado }
       type Lado = { alto: number; color: string | null }
       /**
        * Pide la ciudad sin el tráfico, que aquí no se comprueba: con él se dibuja sin parar, y por
-       * software, a tres segundos por imagen en la CI, un clic no llegaba en quince. La página
+       * software, en la CI un clic no llegaba en quince segundos. La página
        * empieza sin tráfico para quien pide menos movimiento; se le devuelve antes de dibujar,
        * para que la cámara vuele.
        */
