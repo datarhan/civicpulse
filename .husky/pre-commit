@@ -19,7 +19,7 @@ npm run check:json --silent
 # se montó esta guarda encontró un segundo secreto que llevaba comiteado desde
 # el 20-abr-2026: el token real del bot de Telegram, a pelo en bot/DEPLOY.md.
 #
-# Se mira sólo lo ESTAMPADO, para que el gancho siga costando milisegundos.
+# Se mira sólo lo ESTAMPADO, para que el gancho cueste poco.
 # Rotar la credencial es lo primero; borrar la línea no la saca de git.
 npm run check:secrets --silent -- --staged
 
@@ -40,7 +40,7 @@ npm run check:secrets --silent -- --staged
 # nombre a un financiador. La primera versión sólo miraba la línea y sacó 66
 # avisos sobre el árbol, casi todos falsos; están pinchados como pruebas.
 #
-# Sólo lo ESTAMPADO, para que siga costando milisegundos. Auditoría completa:
+# Sólo lo ESTAMPADO, para que cueste poco. Auditoría completa:
 # npm run check:privado
 npm run check:privado --silent -- --staged
 
