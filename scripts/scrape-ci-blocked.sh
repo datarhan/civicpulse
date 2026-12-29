@@ -50,6 +50,8 @@ SNAPSHOTS=(
   public/data/agua.json
   public/data/agua-pares.json
   public/data/pleno-videos-regmeet.json
+  public/data/metro-schedule.json
+  public/data/metro-dia.json
 )
 CRON_GIT_RASPADOS_PROPIOS="$(printf '%s\n' "${SNAPSHOTS[@]}")"
 
@@ -94,6 +96,9 @@ ADAPTERS=(
   # ejercicio nuevo, que cambió de estado o leído hace más de 30 días, así que
   # una mañana normal son dos peticiones.
   scrape:rendicion-cuentas
+  # El horario del metro, de la web de FGV: sin medir desde un runner, como los
+  # dos de arriba. Una descarga de un megabyte y pico.
+  scrape:fgv-gtfs
   # ribarroja.es responde 502 a TODO desde los runners de GitHub — medido el
   # 6-09-2026 en la nocturna: 502 en las tres URL del portal, la del padrón de
   # cargos incluida. Desde el portátil la misma RPT responde 200. Es el caso

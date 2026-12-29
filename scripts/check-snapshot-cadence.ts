@@ -26,12 +26,16 @@ function facts(): SnapshotFacts[] {
     try {
       const d = JSON.parse(readFileSync(p, 'utf8')) as {
         generatedAt?: string
+        validThrough?: string
+        hasta?: string
         upstream?: { status?: string }
       }
       const g = d.generatedAt ? Date.parse(d.generatedAt) : NaN
+      const v = Date.parse(d.validThrough ?? d.hasta ?? '')
       return {
         file: e.file,
         ageDays: Number.isFinite(g) ? Math.floor((now - g) / 86_400_000) : null,
+        validityDays: Number.isFinite(v) ? Math.floor((v - now) / 86_400_000) + 1 : null,
         upstreamStatus: d.upstream?.status ?? null,
       }
     } catch {

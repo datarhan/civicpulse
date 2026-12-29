@@ -53,6 +53,8 @@ function sirveLoVivo({ validThrough = '2026-12-31' } = {}) {
     generatedAt: '2026-09-13T00:00:00.000Z',
     source: { feed: 'Metrovalencia (FGV) GTFS static' },
     validThrough,
+    semana: { 1: 'a', 2: 'a', 3: 'a', 4: 'a', 5: 'a', 6: 's', 7: 'd' },
+    fechas: {},
     stops: {
       'riba-roja-de-turia': {
         id: 'riba-roja-de-turia',
@@ -62,11 +64,12 @@ function sirveLoVivo({ validThrough = '2026-12-31' } = {}) {
           L9: {
             directions: [
               {
+                sentido: 'ida',
                 heading: 'València',
                 departures: {
-                  weekday: ['06:06', '06:36', '23:36'],
-                  saturday: ['07:06'],
-                  sunday: ['07:36'],
+                  a: [366, 396, 1416], // 6:06, 6:36 y 23:36
+                  s: [426],
+                  d: [456],
                 },
               },
             ],
@@ -335,7 +338,7 @@ describe('Vivo — el chip «Hoy» y su detalle', () => {
     // aquí tampoco aparecería. Y sin este control, preferir siempre la
     // transcripción pasaría por arreglo, y el día que FGV republique seguiríamos
     // leyendo una tabla escrita a mano.
-    vi.setSystemTime(new Date('2026-09-14T05:00:00'))
+    vi.setSystemTime(new Date('2026-09-14T05:00:00+02:00'))
     globalThis.fetch = sirveLoVivo({ validThrough: '2027-06-30' })
     render(<Vivo />)
     const b = await chipAsentado()
@@ -457,7 +460,7 @@ describe('Vivo — el panel entero en valencià, sin nada en castellano', () => 
   const { sinTraducir, castellanoEn } = detectorDeCastellano(NO_SE_TRADUCE)
 
   /**
-   * Cuatro horas, porque hay texto que sólo existe a según qué hora: la espera
+   * Unas cuantas horas, porque hay texto que sólo existe a según qué hora: la espera
    * «ahora», el tren «de mañana», el pie del GTFS y el de un horario que ya no
    * está en vigor. Cada escenario lleva la `marca` que demuestra que pintó su
    * rama: sin ella, uno que no la pintara pasaría sin haber comparado nada.
@@ -465,20 +468,27 @@ describe('Vivo — el panel entero en valencià, sin nada en castellano', () => 
   const ESCENARIOS = [
     {
       nombre: 'GTFS en vigor a mediodía',
-      hora: '2026-09-14T12:14:00',
+      hora: '2026-09-14T12:14:00+02:00',
       validThrough: '2026-12-31',
       marca: 'FGV GTFS',
     },
     {
       nombre: 'el tren sale ahora',
-      hora: '2026-09-14T06:06:00',
+      hora: '2026-09-14T06:06:00+02:00',
       validThrough: '2026-12-31',
       marca: `L9 ${CATALOGUE.es['vivo.hoy.ahora']}`,
     },
     {
+      nombre: 'el próximo es de mañana, con el GTFS',
+      hora: '2026-09-14T23:50:00+02:00',
+      validThrough: '2026-12-31',
+      marca: '06:06 (mañana)',
+    },
+    {
+      // Sin desfase a propósito: la tabla transcrita cuenta en el reloj del aparato.
       nombre: 'el próximo es de mañana, con la transcripción',
       hora: '2026-09-14T23:50:00',
-      validThrough: '2026-12-31',
+      validThrough: '2025-12-31',
       marca: '05:51',
     },
     {

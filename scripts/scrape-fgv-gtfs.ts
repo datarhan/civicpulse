@@ -1,313 +1,149 @@
 #!/usr/bin/env tsx
 /**
- * Pull the FGV / Metrovalencia GTFS static feed and extract the real
- * departure schedule at the four stations inside the municipality of
- * Riba-roja. No more hand-transcribed tables in useNextMetro.js: this
- * script replaces them with real data refreshed from the official feed.
+ * El horario del metro en las cuatro estaciones del término municipal, del GTFS de FGV.
  *
- * Feed source: MobilityDatabase `mdb-latest` public mirror of the FGV
- * GTFS (feed id 1054). MobilityDB re-hosts the feed daily from FGV's
- * own google-transit endpoint; we pull from the mirror because FGV's
- * own URL is reachable only inside their CDN.
+ *   npm run scrape:fgv-gtfs
  *
- * Usage: npm run scrape:fgv-gtfs
+ * Escribe dos ficheros:
+ *   · public/data/metro-schedule.json — las salidas de cada estación, por cuadro horario, y qué
+ *     cuadro rige cada fecha. Lo leen la portada y el globo de estación del mapa.
+ *   · public/data/metro-dia.json — los viajes de una semana normal por esas paradas.
+ *
+ * Fuente: el feed que FGV publica en su propia web y, si no responde, la copia de
+ * MobilityDatabase (mdb-1054). Esta cabecera decía que la dirección de FGV sólo se alcanzaba
+ * «desde dentro de su CDN»: responde a cualquiera, y la dirección de la copia que leíamos
+ * llevaba sin moverse desde noviembre de 2025.
+ *
+ * El análisis es de `src/scraper/fgv-gtfs.ts`; qué feed se usa lo decide
+ * `src/scraper/fgv-gtfs-eleccion.ts`. Cuando ninguno sirve no escribe, y si además no se pudo
+ * leer ninguno sale con error. El `generatedAt` se queda en la última lectura buena: su edad y
+ * la validez que le queda las vigila `check:cadence`.
  */
 import { execFileSync } from 'node:child_process'
-import { mkdir, writeFile } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import {
+  closeSync,
+  existsSync,
+  mkdtempSync,
+  openSync,
+  readFileSync,
+  readSync,
+  rmSync,
+} from 'node:fs'
+import { writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
+import { join, resolve } from 'node:path'
+import { enMadrid } from '../src/lib/horario-metro'
+import { buildUA } from './lib/doc-fetch'
+import { diaDeMetro, type Feed, horarioDeEstaciones, leeFeed } from '../src/scraper/fgv-gtfs'
+import { type Candidato, elige } from '../src/scraper/fgv-gtfs-eleccion'
 
-const __filename = fileURLToPath(import.meta.url)
-const __dirname = dirname(__filename)
-const PROJECT_ROOT = join(__dirname, '..')
-const OUT = join(PROJECT_ROOT, 'public/data/metro-schedule.json')
-const TMP_ZIP = join(tmpdir(), 'fgv-gtfs.zip')
+const HORARIO = resolve('public/data/metro-schedule.json')
+const SEMANA = resolve('public/data/metro-dia.json')
+/** El tope del fichero que se dibuja: lo baja un móvil. */
+const TOPE_SEMANA = 65_000
 
-const GTFS_URL =
-  'https://storage.googleapis.com/storage/v1/b/mdb-latest/o/es-valenciana-metrovalencia-gtfs-1054.zip?alt=media'
+const FUENTES: Pick<Candidato, 'origen' | 'url'>[] = [
+  {
+    origen: 'fgv',
+    url: 'https://www.metrovalencia.es/google_transit_feed/google_transit.zip',
+  },
+  {
+    origen: 'espejo',
+    url: 'https://files.mobilitydatabase.org/mdb-1054/latest.zip',
+  },
+]
 
-// Only these stops interest the civic map right now. Keys = our stable
-// slugs; values = GTFS stop_id strings. Expand when we grow coverage.
-const TARGET_STOPS: Record<string, { id: string; line: 'L9' | 'L2'; label: string }> = {
-  'riba-roja-de-turia': { id: '186', line: 'L9', label: 'Riba-roja de Túria' },
-  'masia-de-traver': { id: '185', line: 'L9', label: 'Masia de Traver' },
-  'valencia-la-vella': { id: '188', line: 'L9', label: 'València la Vella' },
-  'el-clot': { id: '48', line: 'L2', label: 'El Clot' },
-}
-
-// Active lines we care about (route.route_short_name).
-const TARGET_LINES = new Set(['2', '9'])
-
-// ─── CSV parsing ────────────────────────────────────────────────────────────
-
-function parseCsvLine(line: string): string[] {
-  // Very small CSV parser sufficient for GTFS (no embedded newlines, simple
-  // quoted fields if any). Avoids a dependency.
-  const out: string[] = []
-  let buf = ''
-  let quoted = false
-  for (let i = 0; i < line.length; i++) {
-    const c = line[i]
-    if (quoted) {
-      if (c === '"') {
-        if (line[i + 1] === '"') {
-          buf += '"'
-          i++
-        } else {
-          quoted = false
-        }
-      } else buf += c
-    } else {
-      if (c === ',') {
-        out.push(buf.trim())
-        buf = ''
-      } else if (c === '"' && buf === '') quoted = true
-      else buf += c
-    }
-  }
-  out.push(buf.trim())
-  return out
-}
-
-function parseCsv(text: string): { header: string[]; rows: string[][] } {
-  const lines = text.split(/\r?\n/).filter((l) => l.length > 0)
-  const header = parseCsvLine(lines[0])
-  const rows: string[][] = []
-  for (let i = 1; i < lines.length; i++) rows.push(parseCsvLine(lines[i]))
-  return { header, rows }
-}
-
-function indexCsv(text: string): { columns: Record<string, number>; rows: string[][] } {
-  const { header, rows } = parseCsv(text)
-  const columns: Record<string, number> = {}
-  header.forEach((h, i) => (columns[h] = i))
-  return { columns, rows }
-}
-
-// ─── GTFS helpers ───────────────────────────────────────────────────────────
-
-type DayType = 'weekday' | 'saturday' | 'sunday'
-
-/** FGV doesn't populate calendar.txt's weekly flags — every service is
- *  listed explicitly by date in calendar_dates.txt. Classify by walking
- *  each service's operating dates and picking the dominant day-of-week
- *  bucket (M–F / Sat / Sun). Requires ≥60% agreement to keep the signal
- *  honest; special/holiday services get skipped. */
-function classifyByDates(dates: string[]): DayType | null {
-  if (dates.length === 0) return null
-  let wd = 0
-  let sat = 0
-  let sun = 0
-  for (const d of dates) {
-    // d = 'YYYYMMDD'. Parse as local date and pull getDay().
-    const iso = `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`
-    const dow = new Date(iso + 'T12:00:00').getDay()
-    if (dow === 0) sun++
-    else if (dow === 6) sat++
-    else wd++
-  }
-  const total = dates.length
-  if (wd / total >= 0.6 && sat === 0 && sun === 0) return 'weekday'
-  if (sat / total >= 0.6 && wd === 0 && sun === 0) return 'saturday'
-  if (sun / total >= 0.6 && wd === 0 && sat === 0) return 'sunday'
-  return null
-}
-
-function normaliseHeadsign(s: string, line: 'L9' | 'L2'): string {
-  // FGV headsigns use the specific destination ("Alboraia Peris Aragó",
-  // "Machado", "Av. del Cid" for L9 outbound; "Empalme", "València Sud",
-  // etc. for L2). For the UI we collapse them to the conceptual direction.
-  if (line === 'L9') {
-    // L9 at Riba-roja has exactly one outbound direction (towards Valencia)
-    // and one inbound (returning to Riba-roja).
-    const isRibaRoja = /riba-roja/i.test(s)
-    return isRibaRoja ? 'Riba-roja' : 'València'
-  }
-  // L2 can head towards Llíria (NW) or Torrent Avinguda / València Sud (SE).
-  if (/llíria|lliria/i.test(s)) return 'Llíria'
-  return 'Torrent Avinguda'
-}
-
-function hhmmOnly(t: string): string {
-  // GTFS times may exceed 24:00:00 (e.g. 26:15 = 02:15 next day). Clamp
-  // into HH:MM; we record `afterMidnight` separately when hours≥24.
-  const m = t.match(/^(\d{1,2}):(\d{2})/)
-  if (!m) return t
-  let h = Number(m[1])
-  let afterMidnight = false
-  if (h >= 24) {
-    h -= 24
-    afterMidnight = true
-  }
-  const hh = String(h).padStart(2, '0')
-  return `${hh}:${m[2]}${afterMidnight ? '+' : ''}`
-}
-
-// ─── Main ───────────────────────────────────────────────────────────────────
-
-async function main() {
-  console.log('[fgv-gtfs] downloading feed…')
-  execFileSync('curl', ['-sSL', '--max-time', '60', '-o', TMP_ZIP, GTFS_URL])
-
-  function extract(file: string): string {
-    return execFileSync('unzip', ['-p', TMP_ZIP, file], {
-      encoding: 'utf8',
-      maxBuffer: 64 * 1024 * 1024,
-    })
-  }
-
-  console.log('[fgv-gtfs] parsing calendar_dates…')
-  const calendarDates = indexCsv(extract('calendar_dates.txt'))
-  const datesByService = new Map<string, string[]>()
-  for (const row of calendarDates.rows) {
-    const sid = row[calendarDates.columns.service_id]
-    const date = row[calendarDates.columns.date]
-    const type = row[calendarDates.columns.exception_type]
-    if (type !== '1') continue // ignore removals
-    const arr = datesByService.get(sid) || []
-    arr.push(date)
-    datesByService.set(sid, arr)
-  }
-  const serviceDayType = new Map<string, DayType>()
-  for (const [sid, dates] of datesByService) {
-    const dt = classifyByDates(dates)
-    if (dt) serviceDayType.set(sid, dt)
-  }
-  console.log(
-    `[fgv-gtfs] classified ${serviceDayType.size}/${datesByService.size} services by dominant day-of-week`,
+function descarga(url: string, carpeta: string): Feed {
+  const zip = join(carpeta, 'feed.zip')
+  execFileSync('curl', ['-fsSL', '--max-time', '60', '-A', buildUA('fgv-gtfs'), '-o', zip, url], {
+    stdio: ['ignore', 'ignore', 'pipe'],
+  })
+  // Una página de error con un 200 también se descarga entera.
+  const firma = Buffer.alloc(4)
+  const fd = openSync(zip, 'r')
+  readSync(fd, firma, 0, 4, 0)
+  closeSync(fd)
+  if (firma.toString('latin1') !== 'PK\x03\x04') throw new Error('lo que responde no es un zip')
+  return leeFeed((nombre) =>
+    execFileSync('unzip', ['-p', zip, nombre], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }),
   )
+}
 
-  // Also parse calendar.txt just for validThrough info.
-  const calendar = indexCsv(extract('calendar.txt'))
+function publicado(): { hasta: string } | null {
+  if (!existsSync(HORARIO)) return null
+  const d = JSON.parse(readFileSync(HORARIO, 'utf8')) as { validThrough?: string }
+  return d.validThrough ? { hasta: d.validThrough } : null
+}
 
-  console.log('[fgv-gtfs] parsing routes…')
-  const routes = indexCsv(extract('routes.txt'))
-  const routeLine = new Map<string, 'L9' | 'L2'>()
-  for (const row of routes.rows) {
-    const short = row[routes.columns.route_short_name]
-    if (!TARGET_LINES.has(short)) continue
-    routeLine.set(row[routes.columns.route_id], `L${short}` as 'L9' | 'L2')
-  }
+type Leido = Candidato & { contenido?: ReturnType<typeof prepara> }
 
-  console.log('[fgv-gtfs] parsing trips…')
-  const trips = indexCsv(extract('trips.txt'))
-  interface TripMeta {
-    line: 'L9' | 'L2'
-    dayType: DayType
-    headsign: string
-  }
-  const tripMeta = new Map<string, TripMeta>()
-  for (const row of trips.rows) {
-    const routeId = row[trips.columns.route_id]
-    const line = routeLine.get(routeId)
-    if (!line) continue
-    const dayType = serviceDayType.get(row[trips.columns.service_id])
-    if (!dayType) continue
-    tripMeta.set(row[trips.columns.trip_id], {
-      line,
-      dayType,
-      headsign: row[trips.columns.trip_headsign] || '',
-    })
-  }
-  console.log(`[fgv-gtfs] target trips: ${tripMeta.size.toLocaleString()}`)
-
-  console.log('[fgv-gtfs] scanning stop_times (11 MB)…')
-  const stopIds = new Set(Object.values(TARGET_STOPS).map((s) => s.id))
-  const stopTimesRaw = extract('stop_times.txt')
-  const stopTimes = indexCsv(stopTimesRaw)
-  const { trip_id, departure_time, stop_id } = stopTimes.columns
-
-  // accumulator[stopId][line][direction][dayType] = Set<HH:MM+?>
-  type Bucket = Map<string, Map<string, Map<string, Map<DayType, Set<string>>>>>
-  const acc: Bucket = new Map()
-
-  for (const row of stopTimes.rows) {
-    const sid = row[stop_id]
-    if (!stopIds.has(sid)) continue
-    const meta = tripMeta.get(row[trip_id])
-    if (!meta) continue
-    const direction = normaliseHeadsign(meta.headsign, meta.line)
-    const time = hhmmOnly(row[departure_time])
-
-    if (!acc.has(sid)) acc.set(sid, new Map())
-    const byLine = acc.get(sid)!
-    if (!byLine.has(meta.line)) byLine.set(meta.line, new Map())
-    const byDir = byLine.get(meta.line)!
-    if (!byDir.has(direction)) byDir.set(direction, new Map())
-    const byDayType = byDir.get(direction)!
-    if (!byDayType.has(meta.dayType)) byDayType.set(meta.dayType, new Set())
-    byDayType.get(meta.dayType)!.add(time)
-  }
-
-  // Max validThrough across all active services — honesty signal.
-  let validThrough = '1970-01-01'
-  for (const row of calendar.rows) {
-    const end = row[calendar.columns.end_date]
-    if (!end || end.length !== 8) continue
-    const iso = `${end.slice(0, 4)}-${end.slice(4, 6)}-${end.slice(6, 8)}`
-    if (iso > validThrough) validThrough = iso
-  }
-
-  // Emit.
-  const stops: Record<string, unknown> = {}
-  for (const [slug, stop] of Object.entries(TARGET_STOPS)) {
-    const byLine = acc.get(stop.id)
-    if (!byLine) continue
-    const lineOut: Record<string, unknown> = {}
-    for (const [line, byDir] of byLine) {
-      const directions: Array<{
-        heading: string
-        departures: Record<DayType, string[]>
-      }> = []
-      for (const [heading, byDayType] of byDir) {
-        const dep: Record<DayType, string[]> = { weekday: [], saturday: [], sunday: [] }
-        for (const dt of ['weekday', 'saturday', 'sunday'] as DayType[]) {
-          const set = byDayType.get(dt)
-          if (set) dep[dt] = [...set].sort()
-        }
-        directions.push({ heading, departures: dep })
-      }
-      directions.sort((a, b) => a.heading.localeCompare(b.heading))
-      lineOut[line] = { directions }
-    }
-    stops[slug] = { id: stop.id, label: stop.label, line: stop.line, lines: lineOut }
-  }
-
-  const payload = {
-    generatedAt: new Date().toISOString(),
-    source: {
-      feed: 'Metrovalencia (FGV) GTFS static',
-      mirror: 'MobilityDatabase mdb-1054',
-      url: GTFS_URL,
-    },
-    validThrough,
+/** Los dos ficheros de un feed. Va dentro de cada intento: si no salen, se prueba el siguiente. */
+function prepara(feed: Feed, url: string) {
+  const { semana, fechas, stops } = horarioDeEstaciones(feed)
+  const generatedAt = new Date().toISOString()
+  const source = { feed: 'Metrovalencia (FGV) GTFS static', url }
+  const horario = {
+    generatedAt,
+    source,
+    validFrom: feed.desde,
+    validThrough: feed.hasta,
+    semana,
+    fechas,
     stops,
   }
+  const dia = JSON.stringify({ generatedAt, source, ...diaDeMetro(feed) }) + '\n'
+  if (dia.length > TOPE_SEMANA)
+    throw new Error(`metro-dia.json ocuparía ${dia.length} bytes; el tope son ${TOPE_SEMANA}`)
+  return { horario, dia, cuadros: Object.keys(feed.cuadros).length }
+}
 
-  await mkdir(dirname(OUT), { recursive: true })
-  await writeFile(OUT, JSON.stringify(payload, null, 2) + '\n')
-
-  // Quick summary for the console.
-  for (const [slug, data] of Object.entries(stops)) {
-    const byLine = (
-      data as {
-        lines: Record<
-          string,
-          { directions: Array<{ heading: string; departures: Record<DayType, string[]> }> }
-        >
+async function main() {
+  const carpeta = mkdtempSync(join(tmpdir(), 'fgv-gtfs-'))
+  const hoy = enMadrid(Date.now()).fecha
+  const candidatos: Leido[] = []
+  let eleccion = elige([], publicado(), hoy)
+  try {
+    // De uno en uno: a la copia sólo se le pregunta si el de FGV no sirve.
+    for (const fuente of FUENTES) {
+      try {
+        const feed = descarga(fuente.url, carpeta)
+        candidatos.push({ ...fuente, feed, contenido: prepara(feed, fuente.url) })
+      } catch (err) {
+        const e = err as Error & { stderr?: Buffer }
+        const error = (e.stderr?.toString().trim() || e.message).split('\n')[0]
+        candidatos.push({ ...fuente, feed: null, error })
       }
-    ).lines
-    const parts: string[] = []
-    for (const [line, info] of Object.entries(byLine)) {
-      for (const d of info.directions) {
-        const wd = d.departures.weekday?.length ?? 0
-        parts.push(`${line}→${d.heading} ${wd}w`)
-      }
+      eleccion = elige(candidatos, publicado(), hoy)
+      if (eleccion.usa !== null) break
     }
-    console.log(`[fgv-gtfs]   ${slug}: ${parts.join(' · ')}`)
+  } finally {
+    rmSync(carpeta, { recursive: true, force: true })
   }
-  console.log(`[fgv-gtfs] wrote ${OUT} · valid through ${validThrough}`)
+
+  console.log(`[fgv-gtfs] ${eleccion.motivo}`)
+  if (eleccion.usa === null) {
+    console.log('[fgv-gtfs] no se escribe nada')
+    process.exitCode = eleccion.salida
+    return
+  }
+
+  const { horario, dia, cuadros } = candidatos[eleccion.usa].contenido!
+  await writeFile(HORARIO, JSON.stringify(horario) + '\n')
+  await writeFile(SEMANA, dia)
+
+  for (const [slug, e] of Object.entries(horario.stops)) {
+    const partes = Object.values(e.lines)
+      .flatMap((l) => l.directions)
+      .map((d) => {
+        const n = ([1, 5, 6, 7] as const).map((x) => d.departures[horario.semana[x]]?.length ?? 0)
+        return `→${d.heading} L${n[0]} V${n[1]} S${n[2]} D${n[3]}`
+      })
+    console.log(`[fgv-gtfs]   ${slug}: ${partes.join(' · ')}`)
+  }
+  console.log(
+    `[fgv-gtfs] ${cuadros} cuadros · ${Object.keys(horario.fechas).length} fechas con el suyo · ` +
+      `del ${horario.validFrom} al ${horario.validThrough}`,
+  )
 }
 
 main().catch((err) => {

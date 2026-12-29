@@ -61,7 +61,7 @@ export function Vivo() {
 
   // Horario del metro: el que está EN VIGOR, que lo decide `metroDeLaPortada` y
   // no esta cabecera. Antes aquí se prefería el GTFS por el mero hecho de que
-  // trajera salida, y el GTFS de FGV declara `validThrough: 2025-12-31`: se
+  // trajera salida, y el que leíamos en 2026 había caducado el 31-12-2025: se
   // publicaban las horas de un horario caducado con el descargo de otro debajo.
   const ahora = new Date(nowTick)
   const metro = metroDeLaPortada({

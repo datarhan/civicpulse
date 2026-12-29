@@ -1,12 +1,16 @@
 // @ts-check
 import { useEffect, useState } from 'react'
-import { computeOtherStationSchedule, computeStationSchedule } from '../../../hooks/useNextMetro'
+import {
+  computeOtherStationSchedule,
+  computeStationSchedule,
+  validezTranscrita,
+} from '../../../hooks/useNextMetro'
 import { useMetroSchedule } from '../../../hooks/useMetroSchedule'
 import { ExtLink } from '../../Primitives'
 import { GTFS_SLUG_BY_NAME, METRO_COLOR } from '../shared'
 import { readableInk } from '../../../lib/contrast'
 import { GtfsSchedulePopup } from './GtfsSchedulePopup'
-import { estaEnVigor, pieDelHorario, vigenciaDe } from '../../../lib/metro-portada'
+import { gtfsManda, pieDelHorario, vigenciaDe } from '../../../lib/metro-portada'
 import { useT } from '../../../i18n'
 import { rellena } from '../../../lib/formatters'
 
@@ -25,15 +29,15 @@ export function StationSchedulePopup({ name, match, rawStation }) {
   const gtfsSlug = GTFS_SLUG_BY_NAME[name]
   const gtfs = gtfsSlug ? findNext(gtfsSlug, new Date(tick)) : null
 
-  // Y EN VIGOR, no sólo presente. Este globo prefería el GTFS por el mero hecho
+  // El que manda, no el que está. Este globo prefería el GTFS por el mero hecho
   // de que contestara, que es lo que hacía la cabecera antes de
   // `metroDeLaPortada`. Desde que allí manda la vigencia, el mapa servía un
   // horario distinto del que publica la propia cabecera —a las 22:55 de un
   // laborable, 22:51 arriba y 23:02 aquí— y encima el panel de la cabecera manda
   // al lector a pulsar estaciones en el mapa. La regla vive en un sitio y este
   // globo la pregunta, en vez de tener su propia copia.
-  const gtfsVigente = gtfs && estaEnVigor(gtfs.validThrough, new Date(tick))
-  if (gtfsVigente && gtfs.departures.length > 0 && match) {
+  const manda = gtfs && gtfsManda(gtfs.validThrough, validezTranscrita(match), new Date(tick))
+  if (manda && match) {
     return <GtfsSchedulePopup gtfs={gtfs} match={match} name={name} ahora={new Date(tick)} />
   }
 
