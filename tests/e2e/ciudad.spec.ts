@@ -413,15 +413,33 @@ test.describe('la ciudad con IA', () => {
     test.describe('las torres', () => {
       test.describe.configure({ mode: 'serial' })
       test.use({ contextOptions: { reducedMotion: 'reduce' } })
-      const lento = { timeout: 15_000 } // cada imagen, por software, tarda casi un segundo
+      const lento = { timeout: 45_000 } // por software, en la CI, cada imagen tarda unos tres segundos
       const hueco = '[data-escena]'
       const [AYTO, MODELO] = ['#ff8f2b', '#12b4e6']
       type Torre = { id: string; real: Lado; central: Lado }
       type Lado = { alto: number; color: string | null }
-      const dibuja = async (page: Page, anio: number) => {
-        await page.goto(`${RUTA}?anio=${anio}&ciudad=ia`, { waitUntil: 'domcontentloaded' })
-        await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
+      /**
+       * Pide la ciudad sin el tráfico, que aquí no se comprueba: con él se dibuja sin parar, y por
+       * software, a tres segundos por imagen en la CI, un clic no llegaba en quince. La página
+       * empieza sin tráfico para quien pide menos movimiento; se le devuelve antes de dibujar,
+       * para que la cámara vuele.
+       */
+      const pideDibujo = async (page: Page, url: string) => {
+        test.setTimeout(240_000) // sólo levantar la ciudad son veinte segundos, y hay quien lo hace tres veces
+        page.setDefaultTimeout(lento.timeout)
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+        await page.goto(url, { waitUntil: 'domcontentloaded' })
+        const boton = page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' })
+        await expect(boton).toBeVisible()
+        await page.emulateMedia({ reducedMotion: 'no-preference' })
+        await boton.click()
         await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+        await expect(
+          page.getByRole('button', { name: /^Tráfico y gente/, includeHidden: true }),
+        ).toHaveAttribute('aria-pressed', 'false')
+      }
+      const dibuja = async (page: Page, anio: number) => {
+        await pideDibujo(page, `${RUTA}?anio=${anio}&ciudad=ia`)
       }
       const torres = async (page: Page): Promise<Torre[]> =>
         JSON.parse((await page.locator(hueco).getAttribute('data-torres')) ?? '[]')
@@ -448,7 +466,6 @@ test.describe('la ciudad con IA', () => {
       test('miden lo que dice el fichero, en cada año y con su color; en 2014 no hay', async ({
         page,
       }) => {
-        test.slow()
         const errores = collectErrors(page)
         await pon(page, {})
         await dibuja(page, 2015)
@@ -474,10 +491,8 @@ test.describe('la ciudad con IA', () => {
       test('la cámara vuela a las torres una vez, no la mueve el año y al salir vuelve', async ({
         page,
       }) => {
-        test.slow()
         await pon(page, {})
-        await page.goto(`${RUTA}?anio=2025`, { waitUntil: 'domcontentloaded' })
-        await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
+        await pideDibujo(page, `${RUTA}?anio=2025`)
         const e = page.locator(hueco)
         await expect(e).toHaveAttribute('data-vista', /\d/, { timeout: 60_000 })
         const vista = async () =>
@@ -522,7 +537,6 @@ test.describe('la ciudad con IA', () => {
       })
 
       test('con otro fichero miden otra cosa', async ({ page }) => {
-        test.slow()
         const otro = structuredClone(IA)
         const { servicios } = otro.modelos[0].ejercicios.find(
           (e: { anio: number }) => e.anio === 2019,
@@ -541,7 +555,6 @@ test.describe('la ciudad con IA', () => {
         test(`a ${width} px se nombran las ${n} mayores, sobre su torre o en la lista`, async ({
           page,
         }) => {
-          test.slow()
           await page.setViewportSize({ width, height })
           await pon(page, {})
           await dibuja(page, 2025)
@@ -575,7 +588,6 @@ test.describe('la ciudad con IA', () => {
         ['si el sitio contesta su HTML', { cuerpo: '<!doctype html>' }],
       ] as const)
         test(`${que} no se levanta ninguna`, async ({ page }) => {
-          test.slow()
           await pon(page, o)
           await dibuja(page, 2025)
           await expect(page.locator(hueco)).not.toHaveAttribute('data-torres')

@@ -555,7 +555,7 @@ export async function montaCiudad(caja, ficheros, o) {
         encuadra()
       }
       pasoCrece(performance.now())
-      columnas.paso(dt)
+      columnas.paso(ms)
       m.luz.paso(performance.now())
       if (anda) {
         vida.mueve(dt)
