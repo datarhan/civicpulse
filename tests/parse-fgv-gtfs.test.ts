@@ -8,6 +8,7 @@ import {
   leeFeed,
   minutos,
   PARADAS,
+  SIN_TRENES,
 } from '../src/scraper/fgv-gtfs'
 
 /**
@@ -23,7 +24,7 @@ describe('leeFeed: qué trenes circulan cada fecha', () => {
   it('cada día de la semana tiene los suyos, y el domingo también', () => {
     // El lector anterior repartía los servicios en laborable, sábado y domingo y descartaba
     // el que mezclara: el del domingo circula también en festivos, así que se quedaba fuera.
-    expect(DIAS.map((d) => feed.cuadros[feed.semana[d]].length)).toEqual([
+    expect(DIAS.map((d) => feed.cuadros[feed.semana[d]!].length)).toEqual([
       152, 152, 152, 152, 162, 118, 98,
     ])
   })
@@ -110,12 +111,34 @@ describe('lo que se publica', () => {
     ])
   })
 
-  it('una estación nueva en destino no se adivina: para', () => {
-    expect(() =>
-      horarioDeEstaciones(
-        leeFeed((n) => (n === 'trips.txt' ? fichero(n).replaceAll('Llíria', 'Utiel') : fichero(n))),
-      ),
-    ).toThrow(/Utiel/)
+  it('el destino es el que escribe FGV, y una parada siguiente desconocida para', () => {
+    const conObras = leeFeed((n) =>
+      n === 'trips.txt' ? fichero(n).replaceAll('Llíria', 'Paterna') : fichero(n),
+    )
+    const d = horarioDeEstaciones(conObras).stops['el-clot'].lines.L2.directions
+    expect(d.map((x) => [x.sentido, x.heading])).toContainEqual(['vuelta', 'Paterna'])
+    // Y con una estación nueva entre medias el sentido no se adivina.
+    const nueva = leeFeed((n) =>
+      n === 'stop_times.txt'
+        ? fichero(n).replaceAll(',49,', ',499,')
+        : n === 'stops.txt'
+          ? fichero(n).replace('\n49,', '\n499,')
+          : fichero(n),
+    )
+    expect(() => horarioDeEstaciones(nueva)).toThrow(/499/)
+  })
+
+  it('un día sin trenes dentro de la validez se dice, no se rellena con otro', () => {
+    const f = leeFeed((n) =>
+      n === 'calendar_dates.txt'
+        ? fichero(n)
+            .split('\n')
+            .filter((l) => !l.includes('20270113'))
+            .join('\n')
+        : fichero(n),
+    )
+    expect(f.cuadroDe('2027-01-13')).toBe(SIN_TRENES)
+    expect(f.cuadros[SIN_TRENES]).toEqual([])
   })
 
   it('la semana de la ciudad lleva los mismos viajes, y cabe', () => {
