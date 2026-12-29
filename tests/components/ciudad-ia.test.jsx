@@ -21,6 +21,8 @@ import { extra, publicas } from '../fixtures/ciudad-ia-falsa'
 
 vi.mock('../../src/components/ciudad/Escena', () => ({ default: () => <div data-escena="" /> }))
 
+// En pantalla ancha: en una estrecha el panel nace cerrado.
+window.happyDOM.setViewport({ width: 1280 })
 const CUENTAS = readFileSync('public/data/ejecucion-programas.json', 'utf8')
 const SITIO = '<!doctype html><title>CivicPulse</title>'
 const FIJA = CATALOGUE.es['ciudad.ia.fija']

@@ -22,7 +22,7 @@ export function creaVida(m) {
     enCruce,
     junto,
     CENTRO,
-    movil,
+    ligero,
     esc,
     U,
     conGris,
@@ -314,7 +314,7 @@ export function creaVida(m) {
       if (!a) T.set(c, (a = { k, L: [] }))
       a.L.push([x, z, s * (0.78 + rnd() * 0.5), rnd() * 6.28, rnd()])
     }
-    const alc = movil ? 0.35 : 1
+    const alc = ligero ? 0.35 : 1
     for (const s of suelo) {
       const paso = { 1: 6.5, 4: 10, 7: 10, 13: 10, 5: 17, 2: 0, 6: 26 }[s.c]
       if (!paso) continue
@@ -349,7 +349,7 @@ export function creaVida(m) {
         }
     }
     /* monte bajo suelto en el suelo sin clasificar, cerca del casco */
-    for (let i = 0; i < (movil ? 5000 : 46000); i++) {
+    for (let i = 0; i < (ligero ? 5000 : 46000); i++) {
       const a = rnd() * 6.283,
         r = 300 + rnd() ** 0.8 * 5600,
         x = CENTRO.x + Math.cos(a) * r,
@@ -376,7 +376,7 @@ export function creaVida(m) {
             dx = s.p[i] - a,
             dz = s.p[i + 1] - b,
             l = Math.hypot(dx, dz) || 1
-          for (let u = 0; u < l; u += movil ? 11 : 2.6) {
+          for (let u = 0; u < l; u += ligero ? 11 : 2.6) {
             const x = a + (dx * u) / l,
               z = b + (dz * u) / l
             if (dC(x, z) > 3400) break
@@ -430,7 +430,7 @@ export function creaVida(m) {
       const r = dC(x, z),
         q = rnd()
       if (k === 'farola') {
-        if (r < (movil ? 900 : 2600)) F.push([x, z])
+        if (r < (ligero ? 900 : 2600)) F.push([x, z])
         continue
       }
       if (k === 'arbol') {
@@ -474,7 +474,7 @@ export function creaVida(m) {
       teselas.push(m)
     }
     /* de lejos, el teléfono dibuja cada especie de una vez: siete órdenes en vez de setecientas */
-    if (movil)
+    if (ligero)
       for (let k = 0; k < ARB.length; k++) {
         const S = teselas.filter((t) => t.k === k),
           n = S.reduce((a, t) => a + t.count, 0)
@@ -747,13 +747,13 @@ export function creaVida(m) {
     '#2d7d5b',
   ]
   const flotas = [
-    flota(coche, movil ? 260 : 1700, [1, 2, 3], 3000, 7, 13, (c) => ANCHO[c] * 0.24, PINT, true),
-    flota(bus, movil ? 5 : 16, [1, 2], 2400, 6, 9, (c) => ANCHO[c] * 0.24, [
+    flota(coche, ligero ? 260 : 1700, [1, 2, 3], 3000, 7, 13, (c) => ANCHO[c] * 0.24, PINT, true),
+    flota(bus, ligero ? 5 : 16, [1, 2], 2400, 6, 9, (c) => ANCHO[c] * 0.24, [
       '#e23b2e',
       '#f2f2ee',
       '#1f8f6b',
     ]),
-    flota(persona, movil ? 420 : 6500, [3, 4], 1000, 0.8, 1.6, (c) => ANCHO[c] / 2 + 1.2, [
+    flota(persona, ligero ? 420 : 6500, [3, 4], 1000, 0.8, 1.6, (c) => ANCHO[c] / 2 + 1.2, [
       '#d64545',
       '#2f6f9f',
       '#f0b429',
@@ -787,7 +787,7 @@ export function creaVida(m) {
         }
       }
     }
-    L.length = Math.min(L.length, movil ? 500 : 3500)
+    L.length = Math.min(L.length, ligero ? 500 : 3500)
     const m = new THREE.InstancedMesh(
         coche,
         new THREE.MeshLambertMaterial({ vertexColors: true }),
@@ -843,7 +843,7 @@ export function creaVida(m) {
     tren.instanceMatrix.needsUpdate = true
   }
   /* pájaros y terrazas de bar: ilustración */
-  const nP = movil ? 12 : 33,
+  const nP = ligero ? 12 : 33,
     aves = new THREE.InstancedMesh(
       (() => {
         const g = new THREE.BufferGeometry()
@@ -935,8 +935,8 @@ export function creaVida(m) {
     flotas.push({ m, paso() {} })
   }
   /* hierba de cerca: matas que siguen a la cámara, siempre en los mismos sitios */
-  const nH = movil ? 700 : 5200,
-    PASO = movil ? 7 : 4.4,
+  const nH = ligero ? 700 : 5200,
+    PASO = ligero ? 7 : 4.4,
     hierba = new THREE.InstancedMesh(
       copa([[0, 0.32, 0, 0.5, 0.38]], 5, '#5d6b32', '#b3b064'),
       matHoja(),
@@ -950,9 +950,9 @@ export function creaVida(m) {
   const pH = new THREE.Vector3(1e9, 0, 0)
   function detalle(cam, mira) {
     const c = cam.position,
-      lim = movil ? 260 : 1250,
+      lim = ligero ? 260 : 1250,
       D0 = c.distanceTo(mira),
-      lejisimos = movil && D0 > 2600
+      lejisimos = ligero && D0 > 2600
     for (const m of lejos) m.visible = lejisimos && (D0 < 4500 || (m.k !== 5 && m.k !== 3))
     for (const m of teselas) {
       if (lejisimos) {
@@ -960,7 +960,7 @@ export function creaVida(m) {
         continue
       }
       const d = pA.copy(m.boundingSphere.center).distanceTo(c) - m.boundingSphere.radius
-      m.geometry = d < lim ? ARB[m.k].n : movil && d > 1300 ? ARB[m.k].m : ARB[m.k].l
+      m.geometry = d < lim ? ARB[m.k].n : ligero && d > 1300 ? ARB[m.k].m : ARB[m.k].l
       m.visible = d < 5200 || (m.k !== 5 && m.k !== 3)
       m.castShadow = d < 3000
     }
@@ -1052,7 +1052,7 @@ export function creaVida(m) {
           [-4.6, -1.1],
         ].map((a) => rueda(...a)),
       ]),
-      L = muelles.slice(0, movil ? 150 : 900),
+      L = muelles.slice(0, ligero ? 150 : 900),
       m = new THREE.InstancedMesh(
         g,
         conGris(new THREE.MeshLambertMaterial({ vertexColors: true })),
@@ -1153,7 +1153,7 @@ export function creaVida(m) {
         ['#e8e8e6', '#2f343a', '#9aa1a6', '#a8322d', '#35587d', '#d9d4c8'],
       ]
     Q.forEach((L, k) => {
-      if (movil) L = L.filter((_, i) => i % 3 === 0)
+      if (ligero) L = L.filter((_, i) => i % 3 === 0)
       const m = new THREE.InstancedMesh(
           G[k],
           conGris(new THREE.MeshLambertMaterial({ vertexColors: true })),

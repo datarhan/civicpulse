@@ -3,7 +3,7 @@ import { deCada100, movidas, puntos, titular } from '../../ciudad/ia'
 import { useLocale, useT } from '../../i18n'
 import { entero, euros, fmtDateLong, porcentajeLegible, rellena } from '../../lib/formatters'
 import { LICENCIAS } from '../../lib/licencias'
-import { Diferencia, Hecho } from './PanelIa'
+import { Diferencia, Hecho } from './PiezasIa'
 
 const LIMITES = [
   'tercio',
@@ -139,7 +139,8 @@ export default function RepartoIa({ ia, m, anio, servicios, hoy, avances }) {
   )
 }
 
-function Titular({ m, nombre, locale }) {
+/** Qué se puede decir de las direcciones, en una frase. También lo dice el panel. */
+export function Titular({ m, nombre, locale }) {
   const t = useT()
   const s = titular(m)
   if (s.iguales) return <p data-titular="">{t('ciudad.ia.titular.iguales')}</p>

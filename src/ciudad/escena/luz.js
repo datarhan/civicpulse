@@ -73,7 +73,7 @@ export function creaLuz(m) {
   relleno.position.set(-3, 2, 1)
   esc.add(amb, sol, sol.target, relleno)
   sol.castShadow = true
-  sol.shadow.mapSize.setScalar(m.movil ? 2048 : 4096)
+  sol.shadow.mapSize.setScalar(m.ligero ? 2048 : 4096)
   sol.shadow.bias = -0.0004
   sol.shadow.normalBias = 0.6
   /* El cielo con nubes sigue a la cámara. */

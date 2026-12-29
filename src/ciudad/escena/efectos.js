@@ -6,10 +6,10 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 
 /** Lo que se hace sobre la imagen: sombra de contacto, resplandor nocturno y foco. */
 export function creaEfectos(m) {
-  const { renderer, esc, cam, movil } = m
+  const { renderer, esc, cam, ligero } = m
   /* Muestras por píxel del desenfoque y de la sombra de contacto: menos en el teléfono. */
-  const MUE = movil ? 12 : 22,
-    RIN = movil ? 12 : 28
+  const MUE = ligero ? 12 : 22,
+    RIN = ligero ? 12 : 28
   const foco = new ShaderPass({
     uniforms: {
       tDiffuse: { value: null },
@@ -57,7 +57,7 @@ void main(){ vec4 c=texture2D(tDiffuse,vUv); float z=texture2D(tD,vUv).x; if(z>.
       renderer,
       new THREE.WebGLRenderTarget(4, 4, {
         type: THREE.HalfFloatType,
-        samples: movil ? 0 : 4,
+        samples: ligero ? 0 : 4,
         depthTexture: new THREE.DepthTexture(4, 4, THREE.FloatType),
       }),
     ),

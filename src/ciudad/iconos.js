@@ -44,6 +44,7 @@ export const TRAZO = {
   reproducir: 'M7 4l13 8-13 8z',
   pausa: 'M7 4v16M17 4v16',
   cerrar: 'M5 5l14 14M19 5L5 19',
+  volver: 'M15 5l-7 7 7 7',
   presupuesto: 'M4 20V10M10 20V4M16 20v-8M21 20H3',
   tabla: 'M4 5h16v14H4zM4 10h16M4 14.5h16M10 5v14',
   dia: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19',

@@ -260,6 +260,29 @@ export function creaCamara(m) {
     empieza,
     vuelaA,
     vista: (x, z, d, a, p) => vista(punto(x, z), d, a, p),
+    vuela: (x, z, d, a, p) => vuela(punto(x, z), d, a, p, 1500),
+    /** Vuela hasta una posición, mirando con ese acimut y esa inclinación. */
+    vuelaDesde([x, y, z], a, p) {
+      const [i, k] = [Math.sin(p) * Math.sin(a), Math.sin(p) * Math.cos(a)]
+      // Se mira a un punto del suelo: si no, al llegar la cámara baja o sube hasta él.
+      const mira = new THREE.Vector3(x, 100, z)
+      let d = 0
+      for (let n = 0; n < 12; n++) {
+        d = (y - mira.y) / Math.cos(p)
+        mira.set(x - d * i, mira.y, z - d * k)
+        mira.y += (alt(mira.x, mira.z) - mira.y) / 2
+      }
+      d = (y - mira.y) / Math.cos(p)
+      vuela(mira.set(x - d * i, mira.y, z - d * k), d, a, p, 1800)
+    },
+    /** Un vuelo largo, no un paso de acercar o alejar. */
+    viajando: () => vuelo?.ms > 1000,
+    /** Vuelve a una vista guardada, volando. */
+    vuelve({ mira, desde }) {
+      const t = new THREE.Vector3(...mira)
+      const v = new THREE.Vector3(...desde).sub(t)
+      vuela(t, v.length(), Math.atan2(v.x, v.z), Math.acos(v.y / v.length()), 1500)
+    },
     enfoca: (sitio) => SITIOS[sitio]?.(),
     volando: () => !!vuelo,
     guarda: () => ({ mira: ctl.target.toArray(), desde: cam.position.toArray() }),
