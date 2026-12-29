@@ -787,7 +787,7 @@ test.describe('un día en Riba-roja', () => {
   })
 
   test('dibujada, tiene encendido lo que está abierto a esa hora', async ({ page }) => {
-    test.slow()
+    test.setTimeout(180_000)
     const lento = { timeout: 15_000 }
     const errores = collectErrors(page)
     await page.setViewportSize({ width: 375, height: 812 })
@@ -813,6 +813,8 @@ test.describe('un día en Riba-roja', () => {
     // A la hora de entrar, el botón lleva al colegio y su nombre queda a la vista, sin nada encima.
     await page.getByRole('button', { name: 'miércoles' }).click()
     await page.getByRole('slider', { name: 'Hora' }).fill('550')
+    // Dos autobuses por colegio, y los dos entran a la vez.
+    await expect(caja).toHaveAttribute('data-escolares', '4', lento)
     await page.getByRole('button', { name: 'Ver CEIP Eres Altes' }).click()
     const rotulo = page.locator('.cp-ciudad__rotulos [data-sitio="eres-altes"]')
     const libre = () =>

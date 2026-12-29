@@ -1076,7 +1076,7 @@ export function creaVida(m) {
       f.puesto.length = 0
       est.puertas.forEach((q, k) =>
         q[cual].forEach((s, i) => {
-          const donde = llegada(s, i, q[cual].length, q.g)
+          const donde = llegada(s, i, q[cual].length, q.g, q.van)
           if (!donde) return
           // Con el tráfico puesto cada figura guarda su sitio; sin él no puede quedar ningún
           // hueco, que se dibujaría como uno más en su calle.
@@ -1296,6 +1296,8 @@ export function creaVida(m) {
     pasto,
     mueve,
     escuela,
+    /** Cuántos autobuses hay ahora junto a los colegios. */
+    escolares: () => flotas[1].puesto.filter(Boolean).length,
     sinEscuela,
     nuevos,
     rayos,

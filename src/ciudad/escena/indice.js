@@ -627,6 +627,7 @@ export async function montaCiudad(caja, ficheros, o) {
       }
       if (!camara.volando())
         pon('vista', [...camara.ctl.target.toArray(), camara.dist()].map(Math.round).join(' '))
+      pon('escolares', est.dia ? String(vida.escolares()) : null)
       if (conPares && !columnas.quieta()) return
       if (leidas !== columnas.vez()) {
         leidas = columnas.vez()

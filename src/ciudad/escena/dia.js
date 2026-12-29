@@ -3,7 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { DIA, estado, hhmm, salidas, siguiente, vispera } from '../dia'
 import { apagado, TONO_LINEA, TONO_TAREA } from '../tonos-dia'
 import { ANCHO } from './calles'
-import { gentio, puerta } from './entrada'
+import { gentio, puerta, seVan } from './entrada'
 import { FLOTA } from './flota'
 import { caj, cil } from './piezas'
 import { callesDeZona, creaCamino, creaViajes, enElMapa, hayCamiones, luzDe } from './viajes'
@@ -251,7 +251,7 @@ export function creaDia(m, alReloj) {
     for (const { cerca, tono, n } of deHoy) {
       cerca.material.color.set(tono).lerp(ASFALTO, MEZCLA * k)
       // Y baja hasta el asfalto: más alta taparía las ruedas y los pies.
-      cerca.position.y = -k * (0.72 + n * 0.22)
+      cerca.position.y = -k * (0.5 + n * 0.22)
     }
   }
 
@@ -328,7 +328,11 @@ export function creaDia(m, alReloj) {
     // ── colegios: la misma gente en todos, a la hora que publica cada uno ──
     est.puertas = (ve.centros ? centros : [])
       .filter((c) => c.puerta)
-      .map((c) => ({ ...c.puerta, g: gentio(c.entradas, dia, min) }))
+      .map((c) => ({
+        ...c.puerta,
+        g: gentio(c.entradas, dia, min),
+        van: seVan(c.entradas, dia, min),
+      }))
     est.escolar = est.puertas.some((p) => p.g > 0)
 
     abiertos = centros.map((c) => estado(c.tramos, !!c.siempre, dia, Math.floor(min)).abierto)

@@ -203,7 +203,7 @@ describe('de cerca', () => {
     expect(cerca.length).toBeGreaterThan(0)
     for (const { q, color } of cerca) {
       expect(viveza(q.material.color)).toBeLessThan(viveza(color) * 0.6)
-      expect(q.position.y).toBeLessThan(-0.6)
+      expect(q.position.y).toBeLessThan(-0.4)
     }
   })
   it('cambia al acercarse con el reloj parado', () => {

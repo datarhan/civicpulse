@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { descodifica } from '../src/ciudad/formato'
-import { BUSES, COCHES, GENTE, gentio, llegada, puerta } from '../src/ciudad/escena/entrada'
+import { BUSES, COCHES, GENTE, gentio, llegada, puerta, seVan } from '../src/ciudad/escena/entrada'
 import { ANCHO } from '../src/ciudad/escena/calles'
 import { caja, dentro, rejilla } from '../src/ciudad/escena/trazado'
 
@@ -68,8 +68,8 @@ describe('las figuras', () => {
       buses.forEach(([x, z, giro], n) => {
         expect(Math.hypot(x - X, z + Y)).toBeLessThan(130)
         const [ux, uz] = [Math.cos(giro), -Math.sin(giro)]
-        // Con el camino por el que llega.
-        for (let s = -29; s <= 7; s += 1.5)
+        // Con el camino por el que llega y por el que se va.
+        for (let s = -29; s <= 29; s += 1.5)
           for (const o of [-1.6, 1.6]) {
             const [a, b] = [x + ux * s - uz * o, z + uz * s + ux * o]
             expect(casas.en(a, b).some((e) => dentro(a, b, e.p))).toBe(false)
@@ -86,6 +86,15 @@ describe('las figuras', () => {
           expect(Math.cos(s[2]) * s[3] - Math.sin(s[2]) * s[4]).toBeGreaterThan(0.99)
           expect(llegada(s, i, L.length, 1).slice(0, 2)).toEqual(s.slice(0, 2))
         })
+  })
+  it('se van hacia delante, no marcha atrás', () => {
+    const E = colegios[0].entradas
+    expect(seVan(E, 1, h(9, 10))).toBe(false)
+    expect(seVan(E, 1, h(9, 25))).toBe(true)
+    expect(seVan(E, 1, h(16, 20))).toBe(false)
+    const s = puertas[0].buses[0]
+    const [x, z] = llegada(s, 0, BUSES, 0.5, true)
+    expect((x - s[0]) * s[3] + (z - s[1]) * s[4]).toBeGreaterThan(5)
   })
   it('llegan andando y de uno en uno', () => {
     const s = puertas[0].gente[0]

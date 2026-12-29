@@ -37,9 +37,9 @@ export function puerta([X, Z], vias, casasEn, ancho) {
   const coches = []
   const buses = []
   const libre = (x, z) => !casasEn(x, z).some((e) => dentro(x, z, e.p))
-  /** Si un autobús cabe ahí sin meterse en una casa, y también por donde llega. */
+  /** Si un autobús cabe ahí sin meterse en una casa, y también por donde llega y se va. */
   const pasa = (x, z, ux, uz) => {
-    for (let s = -30; s <= 8; s += 1.5)
+    for (let s = -30; s <= 30; s += 1.5)
       for (const o of [-1.8, 1.8])
         if (!libre(x + ux * s - uz * o, z + uz * s + ux * o)) return false
     return true
@@ -97,11 +97,24 @@ export function puerta([X, Z], vias, casasEn, ancho) {
   }
 }
 
-/** Dónde está la figura `i` de `n`: null si aún no ha llegado; al llegar, viene por su calle. */
-export function llegada(sitio, i, n, g) {
+/** Si a esa hora ya se van: ha pasado la hora más cercana. */
+export function seVan(entradas, d, min) {
+  let [cerca, van] = [Infinity, false]
+  for (const [dias, abre, cierra] of entradas ?? [])
+    if (dias.includes(d))
+      for (const h of [abre, cierra])
+        if (Math.abs(min - h) < cerca) [cerca, van] = [Math.abs(min - h), min > h]
+  return van
+}
+
+/**
+ * Dónde está la figura `i` de `n`: null si aún no ha llegado o ya se ha ido. Viene por su calle
+ * y, si `van`, sigue por ella hacia delante.
+ */
+export function llegada(sitio, i, n, g, van = false) {
   const k = Math.min(1, (g * n - i) / Math.min(6, n - i))
   if (!sitio || k <= 0) return null
   const [x, z, giro, ux, uz] = sitio
-  const falta = (1 - k) * 22
+  const falta = (1 - k) * (van ? -22 : 22)
   return [x - ux * falta, z - uz * falta, giro]
 }
