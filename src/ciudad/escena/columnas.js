@@ -95,6 +95,8 @@ export function creaColumnas(m) {
   let giro = 0
   let lleva = 0
   let veces = 0
+  /** Milisegundos desde que se pusieron. */
+  let desde = 0
 
   const haciaDondeMira = () =>
     Math.atan2(cam.position.x - m.camara.ctl.target.x, cam.position.z - m.camara.ctl.target.z)
@@ -125,6 +127,8 @@ export function creaColumnas(m) {
       pieza(llenos, n++, p, PEANA, { y: -2.4, ancho: LADO * 2.5, alto: 2.4, fondo: LADO * 1.35 })
       for (const k of ['real', 'central']) {
         const alto = metros(p.v[k])
+        // Al bajar hasta cero se queda sin bloques: el último de antes ya es de otra pieza.
+        delete p.ultimo[k]
         // La junta va debajo de cada bloque: el último acaba justo en su importe.
         for (let b = 0; b * ALTO < alto; b++) {
           const y = Math.min(b * ALTO + (b ? JUNTA : 0), alto - 0.05)
@@ -226,6 +230,7 @@ export function creaColumnas(m) {
     pon(filas, vale) {
       const cambia = vale / bloque
       bloque = vale
+      desde = 0
       if (filas && cuantas(filas) > CAPACIDAD)
         throw new Error(`[ciudad] las torres no caben: ${cuantas(filas)} piezas`)
       const antes = new Map(pares.map((p) => [p.id, p.v]))
@@ -263,8 +268,12 @@ export function creaColumnas(m) {
       if (pares.length) escribe()
       m.pinta()
     },
-    paso(dt) {
+    /** @param {number} ms desde la imagen anterior */
+    paso(ms) {
       if (!pares.length) return
+      // La subida dura segundo y medio aunque cada imagen tarde uno, como al dibujar por software.
+      desde += ms
+      const dt = desde > 1500 ? 1 : Math.min(0.05, ms / 1000)
       const mueve = !quieta()
       if (mueve)
         for (const p of pares)

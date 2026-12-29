@@ -66,6 +66,24 @@ describe('dónde se levanta cada par', () => {
 })
 
 describe('la altura de cada torre es su importe', () => {
+  // Por software, a segundos por imagen, subir a trozos dejaba las torres a medias 40 segundos.
+  it('suben en segundo y medio, vayan como vayan las imágenes', () => {
+    const { col } = monta(false)
+    // Las imágenes no llegan a ritmo fijo: tras una de segundos puede venir otra enseguida.
+    for (const ritmo of [[17], [200], [1300], [8, 1300], [8, 8, 8, 700]])
+      for (const anio of [2019, 2020, 2021]) {
+        col.pon(filas({ anio }), BLOQUE.anio)
+        let [t, n] = [0, 0]
+        for (; !col.quieta() && n < 400; n++) {
+          const ms = ritmo[n % ritmo.length]
+          col.paso(ms)
+          t += ms
+        }
+        expect(col.quieta(), `${ritmo}`).toBe(true)
+        expect(t, `${ritmo}`).toBeLessThan(1500 + Math.max(...ritmo) + 20)
+        if (ritmo[0] === 17) expect(n).toBeGreaterThan(30)
+      }
+  })
   it('los colores de la leyenda son los de las torres', () => {
     const css = readFileSync('src/index.css', 'utf8')
     expect(css).toContain(`--ciudad-ayto: ${AYTO};`)
@@ -101,11 +119,24 @@ describe('la altura de cada torre es su importe', () => {
     col.pon(v, BLOQUE.anio)
     expect(col.quieta()).toBe(false)
     expect(col.lee()[0].real.alto).toBeLessThan(1)
-    for (let i = 0; i < 400 && !col.quieta(); i++) col.paso(0.05)
+    for (let i = 0; i < 400 && !col.quieta(); i++) col.paso(50)
     expect(col.quieta()).toBe(true)
     const { col: otra } = monta()
     otra.pon(v, BLOQUE.anio)
     expect(col.lee()).toEqual(otra.lee())
+  })
+  it('una torre que baja hasta cero mide cero, y no lo que mida otra pieza', () => {
+    const { col } = monta(false)
+    const par = (central) => [
+      { id: 'salud', real: 1e8, central, partida: 5e7 },
+      { id: 'cultura', real: 9e8, central: 9e8, partida: 5e7 },
+    ]
+    for (const central of [3e7, 0]) {
+      col.pon(par(central), BLOQUE.anio)
+      for (let i = 0; i < 400 && !col.quieta(); i++) col.paso(17)
+    }
+    expect(col.quieta()).toBe(true)
+    expect(col.lee()[0].central).toEqual({ alto: 0, color: null })
   })
   it('sin filas no queda ninguna', () => {
     const { mundo, col } = monta()
