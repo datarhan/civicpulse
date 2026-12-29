@@ -153,11 +153,18 @@ export function FactsSidebar({ report, subjectName, assignment }) {
       value: `${press.headlines.length} menciones${span ? ` (${span})` : ''}`,
     })
   }
-  if (assignment?.lastRunAt) {
-    rows.push({
-      label: 'Actualizado',
-      value: <span className="mono">{assignment.lastRunAt.slice(0, 10)}</span>,
-    })
+  // Una corrección firmada también cambia el informe: sin ella, la ficha decía el
+  // día de la última pasada del agente junto a una bitácora meses posterior.
+  const actualizado = [
+    assignment?.lastRunAt,
+    ...(report.corrections ?? []).map((c) => c.correctedAt),
+  ]
+    .filter(Boolean)
+    .map((d) => d.slice(0, 10))
+    .sort()
+    .at(-1)
+  if (actualizado) {
+    rows.push({ label: 'Actualizado', value: <span className="mono">{actualizado}</span> })
   }
   rows.push({
     label: 'Fuentes',
