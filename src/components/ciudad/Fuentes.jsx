@@ -9,7 +9,7 @@ const Osm = () => (
 )
 
 /** El renglón que está siempre bajo la escena. */
-export function Creditos({ ciudad }) {
+export function Creditos({ ciudad, dia: deUnDia }) {
   const t = useT()
   const { locale } = useLocale()
   const dia = fmtDateLong(ciudad?.ficheros?.edificios?.consultado, locale)
@@ -24,6 +24,7 @@ export function Creditos({ ciudad }) {
       </span>
       <span>{t('ciudad.creditos.relieve')}</span>
       <span>{t('ciudad.creditos.inundacion')}</span>
+      {deUnDia && <span>{t('ciudad.dia.creditos')}</span>}
       <span>{t('ciudad.ilustracion.corta')}</span>
     </p>
   )

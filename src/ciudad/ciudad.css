@@ -787,6 +787,9 @@
 }
 
 @container ciudad (min-width: 820px) {
+  .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__entrada {
+    left: 376px;
+  }
   .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__aviso {
     padding-left: 376px;
   }
@@ -901,6 +904,349 @@
   .cp-ciudad__mandos:not([data-abiertos='true']) > div {
     display: none;
   }
+}
+
+/* ───────── un día, con sus horarios ───────── */
+.cp-ciudad__accesos:only-child {
+  margin-left: auto;
+}
+.cp-ciudad .cp-ciudad__periodo [role='tab'][aria-selected='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__capas {
+  display: flex;
+  gap: 6px;
+}
+.cp-ciudad :is(.cp-ciudad__capas, .cp-ciudad__dias) button,
+.cp-ciudad .cp-ciudad__ritmo {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: var(--fs-meta);
+}
+.cp-ciudad .cp-ciudad__capas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad .cp-ciudad__capas [aria-pressed='true'] {
+  background: #ffffff24;
+  border-color: #ffffff80;
+  color: var(--ciudad-tinta);
+}
+.cp-ciudad__capas i,
+.cp-ciudad__tarea i,
+.cp-ciudad__salida > i {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+.cp-ciudad__tarea i {
+  margin-right: 7px;
+}
+.cp-ciudad__capas [aria-pressed='false'] i {
+  opacity: 0.35;
+}
+.cp-ciudad__hora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+.cp-ciudad__hora [data-hora] {
+  min-width: 5ch;
+  font-size: var(--fs-page);
+  font-weight: 500;
+}
+.cp-ciudad__dias {
+  display: flex;
+  gap: 3px;
+}
+.cp-ciudad .cp-ciudad__dias button {
+  width: 34px;
+  padding: 0;
+}
+.cp-ciudad .cp-ciudad__dias [aria-pressed='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__pulsar {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.cp-ciudad .cp-ciudad__ritmo {
+  position: relative;
+  min-width: 68px;
+}
+.cp-ciudad__reloj .cp-ciudad__marcas i {
+  visibility: visible;
+}
+/* Cuándo entran y salen los colegios. */
+.cp-ciudad__marcas b {
+  position: absolute;
+  top: -7px;
+  width: 3px;
+  height: 6px;
+  background: var(--ciudad-oro);
+}
+.cp-ciudad__entrada {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 12px;
+  width: min(330px, calc(100% - 24px));
+  padding: 10px 14px;
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+}
+.cp-ciudad__entrada p {
+  margin: 0;
+}
+.cp-ciudad .cp-ciudad__entrada button {
+  min-height: 32px;
+  margin: 6px 6px 0 0;
+  padding: 0 11px;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-pill);
+  background: none;
+}
+.cp-ciudad__salida {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px;
+  font-size: var(--fs-aux);
+  line-height: 1.3;
+}
+.cp-ciudad__salida small {
+  display: block;
+  color: var(--ciudad-apagada);
+  font-size: var(--fs-micro);
+}
+.cp-ciudad__salida b {
+  white-space: nowrap;
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  text-align: right;
+}
+.cp-ciudad__salida b span:first-child {
+  font-size: var(--fs-aux);
+  font-weight: 500;
+}
+.cp-ciudad__tarea {
+  padding-bottom: 8px;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__tarea > p {
+  margin: 2px 6px;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__tarea > p:first-child {
+  color: var(--ciudad-tinta);
+  font-size: var(--fs-aux);
+  font-weight: 600;
+}
+.cp-ciudad__sitio[data-abierto='false'] .cp-ciudad__ficha {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.cp-ciudad__sitio[data-abierto='true'] .cp-ciudad__falta {
+  color: var(--ciudad-oro);
+}
+.cp-ciudad__sin {
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__panel .cp-ciudad__sin li {
+  padding: 3px 6px;
+}
+.cp-ciudad__horario {
+  margin: 0 6px 8px;
+  font-size: var(--fs-aux);
+}
+.cp-ciudad__horario dt {
+  color: var(--ciudad-apagada);
+  font-size: var(--fs-meta);
+}
+.cp-ciudad__horario dd {
+  margin: 0 0 4px;
+}
+.cp-ciudad__panel-cuerpo a {
+  color: var(--ciudad-tinta);
+  text-decoration: underline;
+}
+[data-modo='dia'] .cp-ciudad__tarjeta {
+  bottom: 164px;
+}
+/* Lo que circula, los sitios y las zonas. */
+.cp-ciudad__rotulos [data-clase] {
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+.cp-ciudad__rotulos [data-clase][style*='hidden'] {
+  opacity: 0;
+}
+.cp-ciudad__rotulos [data-clase] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.cp-ciudad__rotulos [data-clase] :is(b, i, svg) {
+  flex: none;
+  font-weight: 600;
+}
+.cp-ciudad__rotulos [data-clase] svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cp-ciudad__rotulos [data-sitio] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cp-ciudad__rotulos [data-clase='abierto'] {
+  background: #fff6dd;
+  color: #2a2212;
+}
+.cp-ciudad__rotulos [data-clase='entrada'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+}
+.cp-ciudad__rotulos [data-clase='cerrado'] {
+  padding: 5px;
+  border-radius: 50%;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__rotulos [data-clase='cerrado'] b {
+  display: none;
+}
+.cp-ciudad__rotulos :is([data-clase='bus'], [data-clase='tren'], [data-clase='estacion']) {
+  background: var(--tono, #8b95a5);
+  color: #1a1408;
+  border: 2px solid #14181f;
+}
+.cp-ciudad__rotulos [data-clase='zona'] {
+  border: 1px solid #ffffff55;
+}
+.cp-ciudad__rotulos [data-clase='zona'] i {
+  width: 10px;
+  height: 10px;
+}
+@container ciudad (max-width: 819px) {
+  .cp-ciudad__rotulos [data-clase] {
+    padding: 2px 7px;
+    font-size: var(--fs-micro);
+  }
+  .cp-ciudad__capas i {
+    width: 6px;
+    height: 6px;
+  }
+  .cp-ciudad .cp-ciudad__reloj {
+    gap: 8px;
+  }
+  .cp-ciudad__hora {
+    gap: 4px;
+  }
+  .cp-ciudad__hora [data-hora] {
+    font-size: var(--fs-head);
+  }
+  .cp-ciudad__dias {
+    gap: 1px;
+  }
+  .cp-ciudad .cp-ciudad__dias button {
+    flex: 1;
+    width: auto;
+    min-height: 36px;
+  }
+  .cp-ciudad .cp-ciudad__ritmo {
+    min-width: 54px;
+    padding: 0 4px;
+  }
+  .cp-ciudad__capas {
+    gap: 4px;
+  }
+  .cp-ciudad .cp-ciudad__capas button {
+    gap: 3px;
+    padding: 0 7px;
+    font-size: var(--fs-micro);
+  }
+  /* El reloj se ve siempre: el panel acaba encima de él. */
+  [data-modo='dia'] .cp-ciudad__panel {
+    inset: auto 8px 160px;
+    height: auto;
+    max-height: 45%;
+    border-radius: var(--r-card);
+  }
+  /* Con el panel abierto manda el panel: sin las capas el reloj deja sitio a la ciudad. */
+  [data-modo='dia']:has(.cp-ciudad__panel) .cp-ciudad__capas {
+    display: none;
+  }
+  [data-modo='dia']:has(.cp-ciudad__panel) .cp-ciudad__panel {
+    bottom: 138px;
+  }
+  .cp-ciudad__hora {
+    flex-wrap: wrap;
+  }
+  .cp-ciudad .cp-ciudad__dias {
+    flex: 1 1 100%;
+  }
+  .cp-ciudad__entrada {
+    top: 60px;
+    width: auto;
+    right: 60px;
+    left: 8px;
+    padding: 6px 10px 8px;
+    font-size: var(--fs-micro);
+    line-height: 1.35;
+  }
+  .cp-ciudad .cp-ciudad__entrada button {
+    margin: 5px 4px 0 0;
+    padding: 0 7px;
+    font-size: var(--fs-micro);
+  }
+  [data-modo='dia'] .cp-ciudad__mandos {
+    top: 60px;
+  }
+}
+
+.cp-ciudad-linea {
+  margin-top: 8px;
+  max-width: 76ch;
+  line-height: 1.6;
+}
+.cp-ciudad-linea summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.cp-ciudad-tabla [data-texto] {
+  white-space: normal;
+  text-align: left;
+  min-width: 22ch;
+}
+/* Las tablas del día son de texto: todo a la izquierda y arriba. */
+#horarios .cp-ciudad-tabla :is(td, th) {
+  vertical-align: top;
+}
+#horarios .cp-ciudad-tabla[data-tabla] :is(td, th) {
+  text-align: left;
+}
+#horarios .cp-ciudad-tabla + p {
+  margin-top: 12px;
 }
 
 /* ───────── la tabla ───────── */

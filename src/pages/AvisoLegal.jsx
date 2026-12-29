@@ -210,6 +210,13 @@ export default function AvisoLegal() {
           propios: su planta sale del Catastro y es obra derivada de PNOA 2024 CC-BY 4.0 scne.es, y
           sus alturas se estimaron mirando fotografías de Wikimedia Commons, que no se reproducen.
         </p>
+        <p>
+          Los horarios de su vista «Un día en Riba-roja» son datos copiados de las publicaciones del
+          Ayuntamiento, la Generalitat, la Autoridad de Transporte Metropolitano de Valencia y el
+          Consorcio Valencia Interior, enlazadas una a una; los de metro son de FGV y los
+          recorridos, de OpenStreetMap (ODbL). Son informativos: antes de salir, comprueba el
+          horario con quien presta el servicio.
+        </p>
         {CIUDAD_IA_ENABLED && (
           <p>
             Esa página enseña también cómo reparte un modelo de lenguaje una parte del dinero del

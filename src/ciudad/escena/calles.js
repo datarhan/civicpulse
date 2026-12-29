@@ -228,5 +228,5 @@ export function creaCalles(m) {
       v.material.emissive.set(q ? '#7a3a00' : '#000')
     }
   }
-  return { muelles, enciende }
+  return { muelles, enciende, cinta, partidas }
 }

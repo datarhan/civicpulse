@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { SERVICIO } from '../iconos'
 import { dentro } from './trazado'
 
 /** Lo que la página pone encima de la ciudad: [izquierda, derecha, arriba, abajo]. */
@@ -9,6 +10,12 @@ export function tapasDe(marco, caja) {
     return [r.left - o.left, r.right - o.left, r.top - o.top, r.bottom - o.top]
   })
 }
+
+/** Quién se queda el sitio si dos se pisan. Lo que no se mueve va antes que lo que pasa. */
+const ORDEN = ['entrada', 'estacion', 'tren', 'abierto', undefined, 'bus', 'zona', 'cerrado']
+/** De cerca, sólo los dos barrios más próximos: los demás se leen en el panel. */
+const ZONAS = 2
+const LEJOS = 4500
 
 /** Los nombres sobre la ciudad. Uno que caería detrás de un panel no se pinta. */
 export function creaRotulos(m) {
@@ -22,15 +29,61 @@ export function creaRotulos(m) {
   let tapas = []
   let medidas = -Infinity
 
+  /**
+   * @param {object} l nombre y, si lo tiene, `clase` (una de `ORDEN`), el
+   *   `tono` de su línea, el `icono` de su servicio, los `colores` de lo que hoy le toca y el
+   *   `id` que se dice al pulsarlo
+   */
+  function crea({ nombre, servicio, clase, tono, icono, colores, id }) {
+    const e = document.createElement('span')
+    const texto = document.createElement('b')
+    texto.textContent = nombre
+    if (servicio) e.dataset.encendido = ''
+    if (clase) e.dataset.clase = clase
+    if (tono) e.style.setProperty('--tono', tono)
+    if (icono) {
+      const { trazo, tono: suyo } = SERVICIO[icono]
+      e.style.setProperty('--tono', suyo)
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      svg.setAttribute('viewBox', '0 0 24 24')
+      const p = svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'))
+      p.setAttribute('d', trazo)
+      e.append(svg)
+    }
+    for (const c of colores ?? []) {
+      const i = e.appendChild(document.createElement('i'))
+      i.style.background = c
+    }
+    e.append(texto)
+    if (id) {
+      e.dataset.sitio = id
+      e.addEventListener('click', () => m.alRotulo(id))
+    }
+    return e
+  }
   function pon(lista) {
-    capa.replaceChildren()
-    marcas = lista.map(({ nombre, x, z, y, servicio }) => {
-      const e = document.createElement('span')
-      e.textContent = nombre
-      if (servicio) e.dataset.encendido = ''
-      capa.append(e)
-      return { e, x, z, y: y ?? alt(x, z) + 26, ancho: e.offsetWidth }
+    const habia = new Map(marcas.map((q) => [q.k, q]))
+    marcas = lista.map((l) => {
+      // El que ya estaba se queda: con el reloj en marcha, la lista cambia a cada rato.
+      const suyo = l.clave ?? [l.x, l.z]
+      const k = [l.clase, l.id, l.nombre, suyo, l.servicio, l.colores].join()
+      const antes = habia.get(k)
+      habia.delete(k)
+      const e = antes?.e ?? crea(l)
+      if (!antes) capa.append(e)
+      const y = l.y ?? alt(l.x, l.z) + 26
+      return {
+        k,
+        e,
+        donde: l.sigue ?? { x: l.x, z: l.z, y },
+        ancho: antes?.ancho ?? e.offsetWidth,
+        clase: l.clase,
+        rango: ORDEN.indexOf(l.clase),
+        visto: antes?.visto ?? false,
+        perdio: antes?.perdio ?? -Infinity,
+      }
     })
+    for (const { e } of habia.values()) e.remove()
     medidas = -Infinity
     m.pinta()
   }
@@ -55,17 +108,26 @@ export function creaRotulos(m) {
     if (!marcas.length) return
     const w = caja.clientWidth
     const h = caja.clientHeight
-    if (performance.now() - medidas > 300) {
-      medidas = performance.now()
+    const ahora = performance.now()
+    if (ahora - medidas > 300) {
+      medidas = ahora
       tapas = tapasDe(marco, caja)
     }
     const usados = []
-    for (const { e, x, y, z, ancho } of marcas) {
+    let zonas = m.camara.dist() > LEJOS ? Infinity : ZONAS
+    // Entre iguales sigue el que ya estaba: si no, se encienden y se apagan.
+    marcas.sort((a, b) => a.rango - b.rango || b.visto - a.visto)
+    for (const q of marcas) {
+      const { e, donde, ancho, visto } = q
+      const { x, y, z } = donde
+      const aire = visto ? 6 : 14
       v.set(x, y, z).project(cam)
       const a = ((v.x + 1) / 2) * w
       const b = ((1 - v.y) / 2) * h
       const media = ancho / 2
       const cabe =
+        (visto || ahora - q.perdio > 500) &&
+        (q.clase !== 'zona' || zonas > 0) &&
         v.z < 1 &&
         a > media + 4 &&
         a < w - 4 - media &&
@@ -75,14 +137,21 @@ export function creaRotulos(m) {
           ([i, d, s, f]) => a + media > i - 6 && a - media < d + 6 && b > s - 4 && b - 34 < f + 8,
         ) &&
         !usados.some(
-          ([p, q, r]) => Math.abs(p - a) < (r + ancho) / 2 + 6 && Math.abs(q - b) < 34,
+          ([p, q, r]) => Math.abs(p - a) < (r + ancho) / 2 + aire && Math.abs(q - b) < 34,
         ) &&
         !tapado(x, y, z)
       e.style.visibility = cabe ? 'visible' : 'hidden'
+      if (visto && !cabe) q.perdio = ahora
+      q.visto = cabe
       if (!cabe) continue
+      if (q.clase === 'zona') zonas--
       usados.push([a, b, ancho])
       e.style.transform = `translate(${a}px,${b}px) translate(-50%,-100%)`
     }
   }
-  return { pon, paso, destruye: () => capa.remove() }
+  /** Algo se ha puesto o quitado encima de la ciudad: hay que volver a mirar qué tapa. */
+  const mide = () => {
+    medidas = -Infinity
+  }
+  return { pon, paso, mide, destruye: () => capa.remove() }
 }

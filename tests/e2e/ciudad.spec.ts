@@ -5,6 +5,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test, type Page } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { estado, hhmm, type DiaSemana } from '../../src/ciudad/dia'
 import { estadoDeVeda } from '../../src/lib/ciudad-ia-visible'
 import { euros, eurosBreves } from '../../src/lib/formatters'
 import { resume } from '../../src/scraper/reparto-publica'
@@ -615,5 +616,204 @@ test.describe('la ciudad con IA', () => {
           await expect(page.locator('#ciudad-panel [data-lista]')).toHaveCount(0)
         })
     })
+  })
+})
+
+/**
+ * Un día en Riba-roja. La tabla es la versión para quien no ve el dibujo, así que se compara
+ * entera con los ficheros, los siete días.
+ */
+test.describe('un día en Riba-roja', () => {
+  const lee = (f: string) => JSON.parse(readFileSync(`public/data/${f}.json`, 'utf8'))
+  const H = lee('ciudad-dia/horarios')
+  const M = lee('metro-dia')
+  const DIAS = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+  const SUYOS = /metro-dia\.json|ciudad-dia\/(horarios|recorridos)\.json/
+  const abre = async (page: Page, mas = '') => {
+    await page.goto(`${RUTA}?ciudad=dia${mas}`, { waitUntil: 'domcontentloaded' })
+    await expect(page.locator('#horarios')).toBeAttached()
+  }
+  const horas = (s: string | null) => (s ?? '').match(/\b\d\d:\d\d\b/g) ?? []
+
+  test('la tabla dice lo que dicen los ficheros, los siete días', async ({ page }) => {
+    const errores = collectErrors(page)
+    await page.clock.setFixedTime(new Date('2026-12-29T10:00:00Z'))
+    await abre(page, '&dia=1&hora=10:00')
+    let comparadas = 0
+    for (const [i, nombre] of DIAS.entries()) {
+      const d = i + 1
+      await page.getByRole('button', { name: nombre, exact: true }).click()
+      await expect(page.locator('#ciudad-horarios')).toHaveText(`Los horarios de un ${nombre}`)
+      const filas: Record<string, string> = Object.fromEntries(
+        await page.locator('#horarios [data-fila]').evaluateAll((L) =>
+          L.map((x) => {
+            // De un centro, la columna del día; de una línea, el renglón de sus salidas.
+            const q = x.querySelector('summary') ?? x.querySelector('td[data-texto]')
+            return [(x as HTMLElement).dataset.fila, q?.textContent ?? '']
+          }),
+        ),
+      )
+      // Autobuses: cada salida de cabecera, en su línea y sentido.
+      const lineas = new Map<string, number[]>()
+      for (const b of H.autobuses) {
+        const k = `${b.linea}|${b.a}`
+        const suyas = b.dias.includes(d) ? b.viajes.map((v: number[][]) => v[0][2]) : []
+        lineas.set(k, [...(lineas.get(k) ?? []), ...suyas])
+      }
+      for (const [k, L] of lineas) {
+        expect(horas(filas[k]), `${k}, ${nombre}`).toEqual(L.sort((a, b) => a - b).map(hhmm))
+        comparadas += L.length
+      }
+      // Metro: cada tren en cada estación, menos en la última.
+      const trenes = new Map<string, number[]>()
+      for (const v of M.cuadros[M.semana[d]])
+        for (const [id, , sale] of v.paradas.slice(0, -1)) {
+          const k = `${v.linea}|${v.destino}|${id}`
+          trenes.set(k, [...(trenes.get(k) ?? []), sale])
+        }
+      for (const [k, L] of trenes) {
+        expect(horas(filas[k]), `${k}, ${nombre}`).toEqual(L.sort((a, b) => a - b).map(hhmm))
+        comparadas += L.length
+      }
+      for (const c of H.centros) {
+        const hoy = c.tramos.filter((x: [number[]]) => x[0].includes(d))
+        const suyas = hoy.flatMap(([, a, b]: [number[], number, number]) => [hhmm(a), hhmm(b)])
+        expect(horas(filas[c.id]), `${c.id}, ${nombre}`).toEqual(suyas)
+        comparadas++
+      }
+      for (const tarea of ['limpieza', 'poda', 'enseres']) {
+        const z = H.zonas.find((x: any) => x.tarea === tarea && x.dia === d)
+        for (const n of z?.sinPunto ?? []) expect(filas[tarea]).toContain(n)
+        expect(/no hay ninguna zona/.test(filas[tarea])).toBe(!z)
+        comparadas++
+      }
+    }
+    expect(comparadas).toBeGreaterThan(1500)
+    expect(appErrors(errores)).toEqual([])
+  })
+
+  test('sus ficheros sólo se piden aquí', async ({ page }) => {
+    const pedidos: string[] = []
+    page.on('request', (r) => SUYOS.test(r.url()) && pedidos.push(r.url()))
+    for (const q of ['', ...(ENCENDIDA ? ['?ciudad=ia'] : [])]) {
+      await page.goto(RUTA + q, { waitUntil: 'networkidle' })
+      await expect(page.locator('#cuentas')).toBeAttached()
+    }
+    expect(pedidos).toEqual([])
+    await page.getByRole('button', { name: 'Un día en Riba-roja' }).click()
+    await expect(page.locator('#horarios')).toBeAttached()
+    expect(new Set(pedidos).size).toBe(3)
+  })
+
+  test('en periodo electoral sigue', async ({ page }) => {
+    await page.route('**/data/promises.json*', (r) =>
+      r.fulfill({ json: { frozenUntil: '2999-01-01', promises: [] } }),
+    )
+    await abre(page, '&dia=1&hora=10:00')
+    await expect(page.locator('#horarios [data-fila="salud"]')).toBeAttached()
+    await expect(page.locator('[data-salida]').first()).toBeAttached()
+  })
+
+  for (const tema of ['claro', 'oscuro'])
+    test(`axe no encuentra nada en ninguna pestaña, en ${tema}`, async ({ page }) => {
+      if (tema === 'oscuro')
+        await page.addInitScript(() =>
+          localStorage.setItem('cp:tweaks', JSON.stringify({ dark: true })),
+        )
+      await page.setViewportSize({ width: 1280, height: 900 })
+      await abre(page, '&dia=1&hora=09:15')
+      await page.addStyleTag({ content: '*{animation:none!important;transition:none!important}' })
+      for (const p of ['Transporte', 'Limpieza', 'Centros', 'ficha']) {
+        if (p === 'ficha') await page.locator('#ciudad-centro-ecoparque').click()
+        else await page.getByRole('tab', { name: p }).click()
+        const r = await new AxeBuilder({ page }).include('.cp-ciudad-pagina').analyze()
+        expect(
+          r.violations.map((v) => `${p}: ${v.id}: ${v.nodes[0].html}`),
+          p,
+        ).toEqual([])
+        const contraste = r.passes.find((x) => x.id === 'color-contrast')
+        expect(contraste?.nodes.length ?? 0).toBeGreaterThan(80)
+      }
+    })
+
+  test('se maneja sólo con el teclado', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await abre(page, '&dia=5&hora=14:00')
+    const regla = page.getByRole('slider', { name: 'Hora' })
+    await regla.focus()
+    await page.keyboard.press('ArrowRight')
+    await expect(regla).toHaveAttribute('aria-valuetext', 'viernes, 14:01')
+    await expect(page).toHaveURL(/hora=14%3A01/)
+    await page.getByRole('button', { name: 'domingo' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/dia=7/)
+    await page.getByRole('tab', { name: 'Transporte' }).focus()
+    await page.keyboard.press('ArrowLeft')
+    await expect(page.getByRole('tab', { name: 'Centros' })).toBeFocused()
+    await page.locator('#ciudad-centro-museos').focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { name: 'Museos del castillo' })).toBeFocused()
+    await page.getByRole('button', { name: 'Volver a los centros' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('#ciudad-centro-museos')).toBeFocused()
+    // Sin escena, el reloj anda igual.
+    await page.getByRole('button', { name: 'Poner el reloj en marcha' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.locator('[data-hora]')).not.toHaveText('14:01')
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('button', { name: 'Poner el reloj en marcha' })).toBeVisible()
+  })
+
+  test('a 375 px el reloj cabe, y el panel acaba encima de él', async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    await abre(page, '&dia=3&hora=18:00')
+    await page.getByRole('button', { name: 'Qué pasa a esta hora' }).click()
+    const m = await page.evaluate(() => {
+      const caja = (q: string) => document.querySelector(q)!.getBoundingClientRect()
+      const reloj = caja('.cp-ciudad__reloj')
+      return {
+        hueco: reloj.top - caja('#ciudad-panel').bottom,
+        fuera: [...document.querySelectorAll('.cp-ciudad__reloj button')].filter(
+          (b) => b.getBoundingClientRect().right > reloj.right,
+        ).length,
+        botones: document.querySelectorAll('.cp-ciudad__reloj button').length,
+        ancho: document.documentElement.scrollWidth,
+      }
+    })
+    expect(m.botones).toBe(12)
+    expect(m.fuera).toBe(0)
+    expect(m.hueco).toBeGreaterThanOrEqual(0)
+    expect(m.ancho).toBeLessThanOrEqual(375)
+  })
+
+  test('dibujada, tiene encendido lo que está abierto a esa hora', async ({ page }) => {
+    test.slow()
+    const lento = { timeout: 15_000 }
+    const errores = collectErrors(page)
+    await page.setViewportSize({ width: 375, height: 812 })
+    await page.clock.setFixedTime(new Date('2026-12-29T10:00:00Z'))
+    await abre(page, '&dia=5&hora=23:59')
+    await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
+    const caja = page.locator('[data-escena]')
+    await expect(caja).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+    const abiertos = (d: DiaSemana, min: number) =>
+      H.centros
+        .filter((c: any) => c.enMapa && estado(c.tramos, !!c.siempre, d, min).abierto)
+        .map((c: any) => c.id)
+        .join(' ')
+    await expect(caja).toHaveAttribute('data-reloj', '5 1439', lento)
+    await expect(caja).toHaveAttribute('data-abiertos', abiertos(5, 1439), lento)
+    // El sábado a mediodía hay otros, y circula algún autobús.
+    await page.getByRole('button', { name: 'sábado' }).click()
+    await page.getByRole('slider', { name: 'Hora' }).fill('735')
+    await expect(caja).toHaveAttribute('data-reloj', '6 735', lento)
+    await expect(caja).toHaveAttribute('data-abiertos', abiertos(6, 735), lento)
+    expect(abiertos(6, 735)).not.toBe(abiertos(5, 1439))
+    expect(Number((await caja.getAttribute('data-enmarcha'))!.split(' ')[0])).toBeGreaterThan(0)
+    // De vuelta a la ciudad real no queda nada del día.
+    await page.getByRole('button', { name: 'Ciudad real' }).click()
+    await expect(caja).not.toHaveAttribute('data-reloj', /./, lento)
+    await expect(page.locator('#cuentas')).toBeAttached()
+    expect(appErrors(errores)).toEqual([])
   })
 })

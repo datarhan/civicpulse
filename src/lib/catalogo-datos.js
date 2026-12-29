@@ -277,6 +277,19 @@ export const FICHAS = {
     esquema: 'src/ciudad/hitos.ts',
     nota: 'datos.licencia.nota.ciudad-hitos',
   },
+  '/data/ciudad-dia/horarios.json': {
+    fila: 'datos.fila.ciudad-dia-horarios',
+    licencia: 'propia',
+    codigo: 'scripts/build-ciudad-horarios.ts',
+    esquema: 'src/ciudad/horarios.ts',
+    nota: 'datos.licencia.nota.ciudad-dia-horarios',
+  },
+  '/data/ciudad-dia/recorridos.json': {
+    fila: 'datos.fila.ciudad-dia-recorridos',
+    licencia: 'odbl',
+    codigo: 'scripts/build-ciudad-horarios.ts',
+    esquema: 'src/ciudad/horarios.ts',
+  },
   '/data/deuda-viva.json': {
     fila: 'datos.fila.deuda-viva',
     licencia: 'ley-37-2007',

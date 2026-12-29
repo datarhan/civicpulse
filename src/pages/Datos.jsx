@@ -1265,6 +1265,16 @@ const EXTRA_DATASETS = [
   ['Callejero', '/data/streets.json', 'OpenStreetMap'],
   ['Metro · salidas por estación', '/data/metro-schedule.json', 'FGV · GTFS'],
   ['Metro · viajes de una semana normal', '/data/metro-dia.json', 'FGV · GTFS'],
+  [
+    'Un día en Riba-roja · horarios',
+    '/data/ciudad-dia/horarios.json',
+    'Carteles y webs oficiales · curación a mano',
+  ],
+  [
+    'Un día en Riba-roja · recorridos',
+    '/data/ciudad-dia/recorridos.json',
+    'OpenStreetMap · refresco manual',
+  ],
 ]
 
 /** Dónde se lee mejor una cifra suelta: las páginas que la explican. */

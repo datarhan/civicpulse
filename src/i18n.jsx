@@ -628,6 +628,165 @@ export const CATALOGUE = {
     'ciudad.fuentes.hitos': 'Monumentos y edificios singulares.',
     'ciudad.fuentes.hitos.fotos': 'Fotografías que se miraron, sin reproducir ninguna',
     'ciudad.fuentes.consultado': 'Consultado el {dia}.',
+    'ciudad.ia.modo.dia': 'Un día en Riba-roja',
+    'ciudad.vista.urbanizaciones': 'Urbanizaciones',
+    'ciudad.escena.fallo.dia':
+      'No se pudo dibujar la ciudad. Los horarios están completos aquí abajo.',
+    'ciudad.escena.sinTarjeta.dia':
+      'Este navegador no puede usar una tarjeta gráfica, así que no hemos dibujado la ciudad. Si la dibujas de todos modos, la página puede quedarse parada unos segundos. Los horarios están completos aquí abajo.',
+    'ciudad.dia.intro':
+      'Una semana normal, hora a hora, con los horarios que publican el Ayuntamiento, FGV, la autoridad del transporte y cada centro. Es un horario, no un seguimiento en directo: no sabe de retrasos, festivos ni obras.',
+    'ciudad.dia.escena': 'La ciudad a una hora de un día normal',
+    'ciudad.dia.creditos':
+      'Horarios: Ayuntamiento, FGV, ATMV, Generalitat y Consorcio Valencia Interior',
+    'ciudad.dia.reloj': 'Día y hora',
+    'ciudad.dia.andar': 'Poner el reloj en marcha',
+    'ciudad.dia.parar': 'Parar el reloj',
+    'ciudad.dia.hora': 'Hora',
+    'ciudad.dia.semana': 'Día de la semana',
+    'ciudad.dia.iniciales': 'L M X J V S D',
+    'ciudad.dia.ritmo': 'Ritmo',
+    'ciudad.dia.ritmo.1': 'Lento',
+    'ciudad.dia.ritmo.4': 'Normal',
+    'ciudad.dia.ritmo.15': 'Rápido',
+    'ciudad.dia.capas': 'Qué se ve en el mapa',
+    'ciudad.dia.capa.transporte': 'Transporte',
+    'ciudad.dia.capa.limpieza': 'Limpieza',
+    'ciudad.dia.capa.centros': 'Centros',
+    'ciudad.dia.panel': 'Qué pasa a esta hora',
+    'ciudad.dia.verTabla': 'Ver los horarios en tabla',
+    'ciudad.dia.volver': 'Volver a los centros',
+    'ciudad.dia.normal': 'Semana normal, con curso y sin festivos.',
+    'ciudad.dia.entrada':
+      'Hora de entrada o de salida: {colegios}. La hora la publica el colegio; la gente, los coches y los autobuses escolares son ilustración. Se dibujan en las calles más cercanas al centro del edificio: no señalan la entrada ni dónde espera nadie.',
+    'ciudad.dia.entrada.corta':
+      'Entran o salen de clase. La gente, los coches y los autobuses escolares son ilustración, y su sitio también.',
+    'ciudad.dia.entrada.ver': 'Ver {colegio}',
+    'ciudad.dia.salidas': 'Próximas salidas',
+    'ciudad.dia.desde': 'Desde {parada}',
+    'ciudad.dia.sinDibujo': 'No se ven en el mapa',
+    'ciudad.dia.disputa': '{texto} (otra página oficial dice otra cosa)',
+    'ciudad.dia.desdeOtra': '{hora} (desde {parada})',
+    'ciudad.dia.noHayMas': 'hoy no hay más',
+    'ciudad.dia.noCircula': 'este día no circula',
+    'ciudad.dia.estimada':
+      'En cada parada, el vehículo del dibujo está a la hora publicada. Entre dos paradas, su sitio es una estimación. En el Metrobús, también la hora de las paradas intermedias. Los carteles del CONectametro aconsejan estar en la parada cinco minutos antes.',
+    'ciudad.dia.raro': 'Lo que hay que saber de estos horarios',
+    'ciudad.dia.metroCaducado':
+      'No enseñamos trenes: el horario de metro que tenemos regía hasta el {dia}.',
+    'ciudad.dia.falta.metro': 'No se ha podido cargar el horario del metro.',
+    'ciudad.dia.falta.horarios':
+      'No se han podido cargar los horarios de autobuses, limpieza y centros.',
+    'ciudad.dia.falta.recorridos':
+      'No se han podido cargar los recorridos: los horarios están, pero no se dibujan autobuses, calles ni centros.',
+    'ciudad.dia.toca': 'Hoy toca',
+    'ciudad.dia.noToca': 'Este día no hay ninguna zona en el calendario.',
+    'ciudad.dia.tarea.limpieza': 'Limpieza de calles',
+    'ciudad.dia.tarea.poda': 'Recogida de poda',
+    'ciudad.dia.tarea.enseres': 'Recogida de muebles y enseres',
+    'ciudad.dia.sinPunto': 'Sin un sitio seguro en el mapa, y por eso sin dibujar: {nombres}.',
+    'ciudad.dia.aviso': 'Sólo con aviso previo al {telefono}.',
+    'ciudad.dia.vispera':
+      'La poda y los muebles se sacan a la calle la tarde anterior, no ese día. El calendario dice «sobre las 21:00h»; otro cartel municipal, la poda a partir de las 18:00 y los muebles de 18:00 a 20:00.',
+    'ciudad.dia.limpieza.nota':
+      'De la limpieza de calles, el Ayuntamiento publica el día y el nombre de la zona, no la hora ni el recorrido. Las calles se colorean todo el día y hasta dónde llega cada zona es aproximado. El camión de limpieza del dibujo es ilustración.',
+    'ciudad.dia.centros': 'Centros y servicios',
+    'ciudad.dia.abiertoHasta': 'abierto hasta las {hora}',
+    'ciudad.dia.abre': 'abre a las {hora}',
+    'ciudad.dia.cerrado': 'ya ha cerrado',
+    'ciudad.dia.noAbre': 'este día no abre',
+    'ciudad.dia.operativa': 'operativa 24 horas',
+    'ciudad.dia.urgencias': 'urgencias 24 h; cita previa en persona: {texto}',
+    'ciudad.dia.todos': 'todos los días',
+    'ciudad.dia.deA': 'de {de} a {a}',
+    'ciudad.dia.fuera': 'Está en {municipio}, no en Riba-roja.',
+    'ciudad.dia.sinSitio': 'No está señalado en el mapa.',
+    'ciudad.dia.escuela':
+      'La hora es la del colegio. La gente, los coches y los autobuses escolares que se dibujan son ilustración: no cuentan alumnado ni dicen por dónde pasa ningún autobús. Se dibujan en las calles más cercanas al centro del edificio: no señalan la entrada ni dónde espera nadie.',
+    'ciudad.dia.rige': 'Este horario rige hasta el {dia}.',
+    'ciudad.dia.otra': 'Otra página oficial da un horario distinto:',
+    'ciudad.dia.comprobado': 'Copiado a mano el {dia}.',
+    'ciudad.dia.comprobado.sinFecha': 'Copiado a mano el {dia}. El documento no dice de cuándo es.',
+    'ciudad.dia.copiado':
+      'Horarios de autobuses, limpieza y centros copiados a mano el {dia}. Pueden haber cambiado.',
+    'ciudad.dia.caducados': 'Horarios caducados',
+    'ciudad.dia.caducado':
+      '{nombre}: el horario que tenemos regía hasta el {dia}, así que no se enseña.',
+    'ciudad.dia.nota.pou-1715':
+      'CONectametro, de lunes a viernes: la salida de las 17:15 es desde Pou d’Escoto, y en la de las 17:01 desde el metro el cartel deja en blanco la llegada a Mas d’Escoto.',
+    'ciudad.dia.nota.sabado-1755':
+      'CONectametro, los sábados: en el viaje de las 17:41 el cartel imprime las 17:55 en Casa Cultura, después de la hora de la parada siguiente. Parece una errata y no enseñamos esa hora.',
+    'ciudad.dia.nota.cadencia':
+      'Metrobús 134A: el horario publica salidas y frecuencias. Las horas de las paradas intermedias las hemos calculado y pueden variar uno o dos minutos. En festivo circula el horario del domingo, y en víspera de festivo hay otras salidas de madrugada, que no enseñamos.',
+    'ciudad.dia.nota.nocturno':
+      'Metrobús 134N, nocturno: circula «viernes, sábados y vísperas de festivos». Lo leemos como la madrugada del viernes al sábado y la del sábado al domingo.',
+    'ciudad.dia.nota.cortos':
+      'arRIBAbús: el viaje que sale de PLV a las 7:05 acaba en el Auditori a las 7:42, sin llegar al metro, y el que sale del metro a las 11:00 acaba en la Residencial Reva a las 11:27.',
+    'ciudad.dia.nota.105a':
+      'La web del Ayuntamiento todavía enseña el horario anterior, el de la línea 105A. Usamos el de la autoridad del transporte (ATMV).',
+    'ciudad.dia.nota.secretaria':
+      'Es el horario de atención de la secretaría, no el de las clases.',
+    'ciudad.dia.nota.estudio':
+      'Está en La Botaia, en la calle Santander, 1. Cierra el 24, 25 y 31 de diciembre y el 1 y 6 de enero. El 5 de enero abre de 8:30 a 14:30.',
+    'ciudad.dia.nota.parque':
+      'Cierra el 24, 25 y 31 de diciembre y el 1 y 6 de enero, y puede cerrar algún otro día.',
+    'ciudad.dia.nota.cita':
+      'Las horas son las de pedir cita previa en persona. El centro publica las urgencias aparte: 24 horas.',
+    'ciudad.dia.nota.registro':
+      'Está en la calle Rellotge Vell, 8. Los viernes se deja de dar número a las 13:30. Para darse de alta o cambiar datos en el padrón hace falta cita previa, en el 96 277 00 62.',
+    'ciudad.dia.nota.omic': 'Con cita previa, en la calle Garelli i Pastor, 9.',
+    'ciudad.dia.nota.cementerio':
+      'El 24, 25 y 31 de diciembre y el 1, 5 y 6 de enero abre de 8:00 a 13:00. El cartel llama a este horario «de otoño-invierno»; que acabe con el invierno lo suponemos nosotros.',
+    'ciudad.dia.enlace.farmacias': 'Farmacias de guardia, en la web del Ayuntamiento',
+    'ciudad.dia.enlace.quemas': 'Plan local de quemas, en la web del Ayuntamiento',
+    'ciudad.dia.sin': 'Lo que no hemos encontrado',
+    'ciudad.dia.sin.retrasos': 'Retrasos, averías y cambios del día: esta página no los sigue.',
+    'ciudad.dia.sin.colegios':
+      'Los demás colegios: no hemos encontrado un horario de clases de este curso.',
+    'ciudad.dia.sin.institutos':
+      'Los institutos: no hemos encontrado su horario de clases completo.',
+    'ciudad.dia.sin.conservatorio': 'Conservatorio: no hemos encontrado su horario.',
+    'ciudad.dia.sin.rehabilitacion':
+      'Centro de rehabilitación: no hemos encontrado un horario actual.',
+    'ciudad.dia.sin.guardia':
+      'Guardia Civil y Protección Civil: no hemos encontrado su horario de atención.',
+    'ciudad.dia.sin.bomberos':
+      'Bomberos: no hemos encontrado un documento que diga qué parque atiende el municipio.',
+    'ciudad.dia.sin.basura': 'Camión de la basura: no hemos encontrado días, horas ni recorrido.',
+    'ciudad.dia.sin.casco':
+      'Limpieza del casco urbano: el cartel nombra las urbanizaciones y Mas d’Escoto, no el resto del casco.',
+    'ciudad.dia.sin.jardineria':
+      'Jardinería y riego de parques: no hemos encontrado días ni turnos.',
+    'ciudad.dia.sin.riego': 'Riego de los campos: no hemos encontrado turnos.',
+    'ciudad.dia.sin.deporte': 'Piscina y polideportivos: no hemos encontrado su horario.',
+    'ciudad.dia.sin.mercadillo': 'Mercadillo: no hemos encontrado un horario actual.',
+    'ciudad.dia.tabla.titulo': 'Los horarios de un {dia}',
+    'ciudad.dia.tabla.intro':
+      'Todo lo que se ve en el dibujo y lo que no se dibuja. El día se cambia en el reloj de arriba. Abre una línea para ver la hora en cada parada.',
+    'ciudad.dia.tabla.metro': 'Metro: a qué hora sale de cada estación, por línea y destino',
+    'ciudad.dia.tabla.estacion': 'Estación',
+    'ciudad.dia.tabla.linea': 'Línea',
+    'ciudad.dia.tabla.horas': 'Salidas',
+    'ciudad.dia.tabla.paradas': 'La hora en cada parada; un guion, si ese viaje no pasa',
+    'ciudad.dia.tabla.centros': 'Cuándo abre cada sitio y de dónde sale el horario',
+    'ciudad.dia.tabla.sitio': 'Sitio',
+    'ciudad.dia.tabla.hoy': 'El {dia}',
+    'ciudad.dia.tabla.semana': 'Toda la semana',
+    'ciudad.dia.tabla.fuente': 'Fuente',
+    'ciudad.dia.fuentes': 'De dónde salen los horarios',
+    'ciudad.dia.fuentes.metro': 'El metro sale de los datos abiertos de',
+    'ciudad.dia.fuentes.osm': 'Los recorridos, las paradas y las calles, de',
+    'ciudad.dia.fuentes.osm.fecha': 'Datos del {dia}.',
+    'ciudad.dia.limites.normal':
+      'El día es de una semana normal: no están los festivos, las huelgas, las obras ni agosto. En festivo cambian el metro y el Metrobús, el arRIBAbús sólo circula los días laborables y el CONectametro del casco no circula ni en domingo ni en festivo.',
+    'ciudad.dia.limites.estimado':
+      'Entre dos paradas, el sitio de cada tren y cada autobús es una estimación. Los trenes de la línea 2 y los autobuses a las urbanizaciones, a los polígonos y el nocturno están en la tabla y no se dibujan.',
+    'ciudad.dia.limites.zonas':
+      'Las zonas de limpieza son los nombres de los carteles puestos sobre calles de OpenStreetMap; ningún documento que hayamos visto dice dónde acaba cada una.',
+    'ciudad.dia.limites.copiado':
+      'Los horarios de autobuses, limpieza y centros se copian a mano el día que se indica y pueden haber cambiado después.',
+    'ciudad.dia.limites.escuela':
+      'La gente, los coches y los autobuses blancos de la hora de los colegios son ilustración. En todos los colegios se dibujan las mismas figuras, en las calles más cercanas al centro del edificio: no señalan la entrada ni dónde espera nadie.',
     'ciudad.ia.modos': 'Qué ciudad ves',
     'ciudad.ia.modo.real': 'Ciudad real',
     'ciudad.ia.modo.ia': 'Ciudad con IA',
@@ -1931,6 +2090,12 @@ export const CATALOGUE = {
     'datos.fila.streets': 'Una calle del callejero',
     'datos.fila.metro-schedule': 'Una estación de metro del municipio, con sus salidas',
     'datos.fila.metro-dia': 'Un viaje de metro, con su paso por las estaciones del municipio',
+    'datos.fila.ciudad-dia-horarios':
+      'Un cuadro de autobús, una zona de limpieza o recogida, o un sitio con su horario',
+    'datos.licencia.nota.ciudad-dia-horarios':
+      'Copiado de documentos oficiales, que siguen siendo de quien los publica. Cada fila dice de cuál.',
+    'datos.fila.ciudad-dia-recorridos':
+      'El recorrido de una línea de autobús, o el punto de una parada, una zona o un sitio',
     'presup.eyebrow': 'Hacienda pública',
     'presup.title': 'Presupuesto municipal',
     'quejas.eyebrow': 'Voz ciudadana',
@@ -5017,6 +5182,161 @@ export const CATALOGUE = {
     'ciudad.fuentes.hitos': 'Monuments i edificis singulars.',
     'ciudad.fuentes.hitos.fotos': 'Fotografies que es van mirar, sense reproduir-ne cap',
     'ciudad.fuentes.consultado': 'Consultat el {dia}.',
+    'ciudad.ia.modo.dia': 'Un dia a Riba-roja',
+    'ciudad.vista.urbanizaciones': 'Urbanitzacions',
+    'ciudad.escena.fallo.dia':
+      'No s’ha pogut dibuixar la ciutat. Els horaris estan complets ací baix.',
+    'ciudad.escena.sinTarjeta.dia':
+      'Este navegador no pot usar una targeta gràfica, així que no hem dibuixat la ciutat. Si la dibuixes de tota manera, la pàgina pot quedar-se parada uns segons. Els horaris estan complets ací baix.',
+    'ciudad.dia.intro':
+      'Una setmana normal, hora a hora, amb els horaris que publiquen l’Ajuntament, FGV, l’autoritat del transport i cada centre. És un horari, no un seguiment en directe: no sap de retards, festius ni obres.',
+    'ciudad.dia.escena': 'La ciutat a una hora d’un dia normal',
+    'ciudad.dia.creditos':
+      'Horaris: Ajuntament, FGV, ATMV, Generalitat i Consorci València Interior',
+    'ciudad.dia.reloj': 'Dia i hora',
+    'ciudad.dia.andar': 'Posar el rellotge en marxa',
+    'ciudad.dia.parar': 'Parar el rellotge',
+    'ciudad.dia.hora': 'Hora',
+    'ciudad.dia.semana': 'Dia de la setmana',
+    'ciudad.dia.iniciales': 'dl dt dc dj dv ds dg',
+    'ciudad.dia.ritmo': 'Ritme',
+    'ciudad.dia.ritmo.1': 'Lent',
+    'ciudad.dia.ritmo.4': 'Normal',
+    'ciudad.dia.ritmo.15': 'Ràpid',
+    'ciudad.dia.capas': 'Què es veu en el mapa',
+    'ciudad.dia.capa.transporte': 'Transport',
+    'ciudad.dia.capa.limpieza': 'Neteja',
+    'ciudad.dia.capa.centros': 'Centres',
+    'ciudad.dia.panel': 'Què passa a esta hora',
+    'ciudad.dia.verTabla': 'Veure els horaris en taula',
+    'ciudad.dia.volver': 'Tornar als centres',
+    'ciudad.dia.normal': 'Setmana normal, amb curs i sense festius.',
+    'ciudad.dia.entrada':
+      'Hora d’entrada o d’eixida: {colegios}. L’hora la publica el col·legi; la gent, els cotxes i els autobusos escolars són il·lustració. Es dibuixen en els carrers més pròxims al centre de l’edifici: no assenyalen l’entrada ni on espera ningú.',
+    'ciudad.dia.entrada.corta':
+      'Entren o ixen de classe. La gent, els cotxes i els autobusos escolars són il·lustració, i el seu lloc també.',
+    'ciudad.dia.entrada.ver': 'Veure {colegio}',
+    'ciudad.dia.salidas': 'Pròximes eixides',
+    'ciudad.dia.desde': 'Des de {parada}',
+    'ciudad.dia.sinDibujo': 'No es veuen en el mapa',
+    'ciudad.dia.disputa': '{texto} (una altra pàgina oficial diu una altra cosa)',
+    'ciudad.dia.desdeOtra': '{hora} (des de {parada})',
+    'ciudad.dia.noHayMas': 'hui no n’hi ha més',
+    'ciudad.dia.noCircula': 'este dia no circula',
+    'ciudad.dia.estimada':
+      'En cada parada, el vehicle del dibuix està a l’hora publicada. Entre dos parades, el seu lloc és una estimació. En el Metrobús, també l’hora de les parades intermèdies. Els cartells del CONectametro aconsellen estar en la parada cinc minuts abans.',
+    'ciudad.dia.raro': 'El que cal saber d’estos horaris',
+    'ciudad.dia.metroCaducado':
+      'No mostrem trens: l’horari de metro que tenim regia fins al {dia}.',
+    'ciudad.dia.falta.metro': 'No s’ha pogut carregar l’horari del metro.',
+    'ciudad.dia.falta.horarios':
+      'No s’han pogut carregar els horaris d’autobusos, neteja i centres.',
+    'ciudad.dia.falta.recorridos':
+      'No s’han pogut carregar els recorreguts: els horaris hi són, però no es dibuixen autobusos, carrers ni centres.',
+    'ciudad.dia.toca': 'Hui toca',
+    'ciudad.dia.noToca': 'Este dia no hi ha cap zona en el calendari.',
+    'ciudad.dia.tarea.limpieza': 'Neteja de carrers',
+    'ciudad.dia.tarea.poda': 'Recollida de poda',
+    'ciudad.dia.tarea.enseres': 'Recollida de mobles i trastos',
+    'ciudad.dia.sinPunto': 'Sense un lloc segur en el mapa, i per això sense dibuixar: {nombres}.',
+    'ciudad.dia.aviso': 'Només amb avís previ al {telefono}.',
+    'ciudad.dia.vispera':
+      'La poda i els mobles es trauen al carrer la vesprada anterior, no eixe dia. El calendari diu «sobre las 21:00h»; un altre cartell municipal, la poda a partir de les 18:00 i els mobles de 18:00 a 20:00.',
+    'ciudad.dia.limpieza.nota':
+      'De la neteja de carrers, l’Ajuntament publica el dia i el nom de la zona, no l’hora ni el recorregut. Els carrers es coloregen tot el dia i fins on arriba cada zona és aproximat. El camió de neteja del dibuix és il·lustració.',
+    'ciudad.dia.centros': 'Centres i servicis',
+    'ciudad.dia.abiertoHasta': 'obert fins a les {hora}',
+    'ciudad.dia.abre': 'obri a les {hora}',
+    'ciudad.dia.cerrado': 'ja ha tancat',
+    'ciudad.dia.noAbre': 'este dia no obri',
+    'ciudad.dia.operativa': 'operativa 24 hores',
+    'ciudad.dia.urgencias': 'urgències 24 h; cita prèvia en persona: {texto}',
+    'ciudad.dia.todos': 'tots els dies',
+    'ciudad.dia.deA': 'de {de} a {a}',
+    'ciudad.dia.fuera': 'Està a {municipio}, no a Riba-roja.',
+    'ciudad.dia.sinSitio': 'No està assenyalat en el mapa.',
+    'ciudad.dia.escuela':
+      'L’hora és la del col·legi. La gent, els cotxes i els autobusos escolars que es dibuixen són il·lustració: no compten alumnat ni diuen per on passa cap autobús. Es dibuixen en els carrers més pròxims al centre de l’edifici: no assenyalen l’entrada ni on espera ningú.',
+    'ciudad.dia.rige': 'Este horari regix fins al {dia}.',
+    'ciudad.dia.otra': 'Una altra pàgina oficial dona un horari diferent:',
+    'ciudad.dia.comprobado': 'Copiat a mà el {dia}.',
+    'ciudad.dia.comprobado.sinFecha': 'Copiat a mà el {dia}. El document no diu de quan és.',
+    'ciudad.dia.copiado':
+      'Horaris d’autobusos, neteja i centres copiats a mà el {dia}. Poden haver canviat.',
+    'ciudad.dia.caducados': 'Horaris caducats',
+    'ciudad.dia.caducado':
+      '{nombre}: l’horari que tenim regia fins al {dia}, així que no es mostra.',
+    'ciudad.dia.nota.pou-1715':
+      'CONectametro, de dilluns a divendres: l’eixida de les 17:15 és des de Pou d’Escoto, i en la de les 17:01 des del metro el cartell deixa en blanc l’arribada a Mas d’Escoto.',
+    'ciudad.dia.nota.sabado-1755':
+      'CONectametro, els dissabtes: en el viatge de les 17:41 el cartell imprimix les 17:55 en Casa Cultura, després de l’hora de la parada següent. Pareix una errada i no mostrem eixa hora.',
+    'ciudad.dia.nota.cadencia':
+      'Metrobús 134A: l’horari publica eixides i freqüències. Les hores de les parades intermèdies les hem calculades i poden variar un o dos minuts. En festiu circula l’horari del diumenge, i en vespra de festiu hi ha altres eixides de matinada, que no mostrem.',
+    'ciudad.dia.nota.nocturno':
+      'Metrobús 134N, nocturn: circula «divendres, dissabtes i vespres de festius». Ho llegim com la matinada del divendres al dissabte i la del dissabte al diumenge.',
+    'ciudad.dia.nota.cortos':
+      'arRIBAbús: el viatge que ix de PLV a les 7:05 acaba en l’Auditori a les 7:42, sense arribar al metro, i el que ix del metro a les 11:00 acaba en la Residencial Reva a les 11:27.',
+    'ciudad.dia.nota.105a':
+      'La web de l’Ajuntament encara mostra l’horari anterior, el de la línia 105A. Usem el de l’autoritat del transport (ATMV).',
+    'ciudad.dia.nota.secretaria': 'És l’horari d’atenció de la secretaria, no el de les classes.',
+    'ciudad.dia.nota.estudio':
+      'Està en La Botaia, al carrer Santander, 1. Tanca el 24, 25 i 31 de desembre i l’1 i 6 de gener. El 5 de gener obri de 8:30 a 14:30.',
+    'ciudad.dia.nota.parque':
+      'Tanca el 24, 25 i 31 de desembre i l’1 i 6 de gener, i pot tancar algun altre dia.',
+    'ciudad.dia.nota.cita':
+      'Les hores són les de demanar cita prèvia en persona. El centre publica les urgències a banda: 24 hores.',
+    'ciudad.dia.nota.registro':
+      'Està al carrer Rellotge Vell, 8. Els divendres es deixa de donar número a les 13:30. Per a donar-se d’alta o canviar dades en el padró cal cita prèvia, en el 96 277 00 62.',
+    'ciudad.dia.nota.omic': 'Amb cita prèvia, al carrer Garelli i Pastor, 9.',
+    'ciudad.dia.nota.cementerio':
+      'El 24, 25 i 31 de desembre i l’1, 5 i 6 de gener obri de 8:00 a 13:00. El cartell anomena este horari «de tardor-hivern»; que acabe amb l’hivern ho suposem nosaltres.',
+    'ciudad.dia.enlace.farmacias': 'Farmàcies de guàrdia, en la web de l’Ajuntament',
+    'ciudad.dia.enlace.quemas': 'Pla local de cremes, en la web de l’Ajuntament',
+    'ciudad.dia.sin': 'El que no hem trobat',
+    'ciudad.dia.sin.retrasos': 'Retards, avaries i canvis del dia: esta pàgina no els seguix.',
+    'ciudad.dia.sin.colegios':
+      'Els altres col·legis: no hem trobat un horari de classes d’este curs.',
+    'ciudad.dia.sin.institutos': 'Els instituts: no hem trobat el seu horari de classes complet.',
+    'ciudad.dia.sin.conservatorio': 'Conservatori: no hem trobat el seu horari.',
+    'ciudad.dia.sin.rehabilitacion': 'Centre de rehabilitació: no hem trobat un horari actual.',
+    'ciudad.dia.sin.guardia':
+      'Guàrdia Civil i Protecció Civil: no hem trobat el seu horari d’atenció.',
+    'ciudad.dia.sin.bomberos':
+      'Bombers: no hem trobat un document que diga quin parc atén el municipi.',
+    'ciudad.dia.sin.basura': 'Camió del fem: no hem trobat dies, hores ni recorregut.',
+    'ciudad.dia.sin.casco':
+      'Neteja del nucli urbà: el cartell anomena les urbanitzacions i Mas d’Escoto, no la resta del nucli.',
+    'ciudad.dia.sin.jardineria': 'Jardineria i reg de parcs: no hem trobat dies ni torns.',
+    'ciudad.dia.sin.riego': 'Reg dels camps: no hem trobat torns.',
+    'ciudad.dia.sin.deporte': 'Piscina i poliesportius: no hem trobat el seu horari.',
+    'ciudad.dia.sin.mercadillo': 'Mercat ambulant: no hem trobat un horari actual.',
+    'ciudad.dia.tabla.titulo': 'Els horaris d’un {dia}',
+    'ciudad.dia.tabla.intro':
+      'Tot el que es veu en el dibuix i el que no es dibuixa. El dia es canvia en el rellotge de dalt. Obri una línia per a veure l’hora en cada parada.',
+    'ciudad.dia.tabla.metro': 'Metro: a quina hora ix de cada estació, per línia i destinació',
+    'ciudad.dia.tabla.estacion': 'Estació',
+    'ciudad.dia.tabla.linea': 'Línia',
+    'ciudad.dia.tabla.horas': 'Eixides',
+    'ciudad.dia.tabla.paradas': 'L’hora en cada parada; un guió, si eixe viatge no hi passa',
+    'ciudad.dia.tabla.centros': 'Quan obri cada lloc i d’on ix l’horari',
+    'ciudad.dia.tabla.sitio': 'Lloc',
+    'ciudad.dia.tabla.hoy': 'El {dia}',
+    'ciudad.dia.tabla.semana': 'Tota la setmana',
+    'ciudad.dia.tabla.fuente': 'Font',
+    'ciudad.dia.fuentes': 'D’on ixen els horaris',
+    'ciudad.dia.fuentes.metro': 'El metro ix de les dades obertes de',
+    'ciudad.dia.fuentes.osm': 'Els recorreguts, les parades i els carrers, de',
+    'ciudad.dia.fuentes.osm.fecha': 'Dades del {dia}.',
+    'ciudad.dia.limites.normal':
+      'El dia és d’una setmana normal: no hi ha els festius, les vagues, les obres ni agost. En festiu canvien el metro i el Metrobús, l’arRIBAbús només circula els dies laborables i el CONectametro del nucli no circula ni en diumenge ni en festiu.',
+    'ciudad.dia.limites.estimado':
+      'Entre dos parades, el lloc de cada tren i cada autobús és una estimació. Els trens de la línia 2 i els autobusos a les urbanitzacions, als polígons i el nocturn estan en la taula i no es dibuixen.',
+    'ciudad.dia.limites.zonas':
+      'Les zones de neteja són els noms dels cartells posats sobre carrers d’OpenStreetMap; cap document que hàgem vist diu on acaba cadascuna.',
+    'ciudad.dia.limites.copiado':
+      'Els horaris d’autobusos, neteja i centres es copien a mà el dia que s’indica i poden haver canviat després.',
+    'ciudad.dia.limites.escuela':
+      'La gent, els cotxes i els autobusos blancs de l’hora dels col·legis són il·lustració. En tots els col·legis es dibuixen les mateixes figures, en els carrers més pròxims al centre de l’edifici: no assenyalen l’entrada ni on espera ningú.',
     'ciudad.ia.modos': 'Quina ciutat veus',
     'ciudad.ia.modo.real': 'Ciutat real',
     'ciudad.ia.modo.ia': 'Ciutat amb IA',
@@ -6225,6 +6545,12 @@ export const CATALOGUE = {
     'datos.fila.streets': 'Un carrer del carrerer',
     'datos.fila.metro-schedule': 'Una estació de metro del municipi, amb les seues eixides',
     'datos.fila.metro-dia': 'Un viatge de metro, amb el seu pas per les estacions del municipi',
+    'datos.fila.ciudad-dia-horarios':
+      'Un quadre d’autobús, una zona de neteja o recollida, o un lloc amb el seu horari',
+    'datos.licencia.nota.ciudad-dia-horarios':
+      'Copiat de documents oficials, que continuen sent de qui els publica. Cada fila diu de quin.',
+    'datos.fila.ciudad-dia-recorridos':
+      'El recorregut d’una línia d’autobús, o el punt d’una parada, una zona o un lloc',
     'presup.eyebrow': 'Hisenda pública',
     'presup.title': 'Pressupost municipal',
     'quejas.eyebrow': 'Veu ciutadana',

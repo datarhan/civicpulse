@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { ANCHO } from './calles'
 import { dado } from './azar'
 import { esParque } from './mundo'
+import { llegada } from './entrada'
 import { bola, caj, cil, cono, hoja, tinta } from './piezas'
 import { dentro, dentroDelTermino } from './trazado'
 
@@ -631,7 +632,8 @@ export function creaVida(m) {
         n,
       ),
       K = cols.map((c) => new THREE.Color(c)),
-      A = []
+      A = [],
+      suColor = []
     m.frustumCulled = false
     for (let i = 0; i < n; i++) {
       const r = rnd() * tot,
@@ -644,9 +646,11 @@ export function creaVida(m) {
         vel: vmin + rnd() * (vmax - vmin),
         of: lado(v.c),
       })
-      m.setColorAt(i, K[(rnd() * K.length) | 0])
+      suColor.push(K[(rnd() * K.length) | 0])
+      m.setColorAt(i, suColor[i])
     }
     esc.add(m)
+    const puesto = []
     let f = null
     if (luz) {
       const cv = document.createElement('canvas')
@@ -683,8 +687,29 @@ export function creaVida(m) {
     return {
       m,
       f,
-      paso(dt) {
-        A.forEach((c, n) => {
+      n,
+      /** Los primeros van donde se les dice, en vez de por su calle. */
+      puesto,
+      tam: 1,
+      tamPuesto: 1,
+      habia: false,
+      colores() {
+        suColor.forEach((c, i) => m.setColorAt(i, c))
+        m.instanceColor.needsUpdate = true
+      },
+      paso(dt, cuantos = n) {
+        for (let n = 0; n < cuantos; n++) {
+          const c = A[n]
+          if (puesto[n]) {
+            const [x, z, giro] = puesto[n]
+            O.position.set(x, altV(x, z) + (geo === persona ? 1 : 1.3), z)
+            O.rotation.set(0, giro, 0)
+            O.scale.setScalar(this.tamPuesto)
+            O.updateMatrix()
+            m.setMatrixAt(n, O.matrix)
+            if (f) f.setMatrixAt(n, O.matrix)
+            continue
+          }
           const p = c.v.p,
             M2 = p.length / 2
           let a = c.i,
@@ -725,11 +750,11 @@ export function creaVida(m) {
           const e = Math.atan2(Math.sin(q - c.q), Math.cos(q - c.q))
           c.q += e * Math.min(1, dt * 7)
           O.rotation.set(0, c.q, 0)
-          O.scale.set(1, 1, 1)
+          O.scale.setScalar(this.tam)
           O.updateMatrix()
           m.setMatrixAt(n, O.matrix)
           if (f) f.setMatrixAt(n, O.matrix)
-        })
+        }
         m.instanceMatrix.needsUpdate = true
         if (f) f.instanceMatrix.needsUpdate = true
       },
@@ -966,7 +991,13 @@ export function creaVida(m) {
     }
     far.visible = D0 < 1500
     luces.visible = est.noche && D0 < 4000
-    flotas.forEach((f, i) => (f.m.visible = est.vida && D0 < (i === 2 ? 1300 : 3800)))
+    flotas.forEach((f, i) => {
+      const cerca = D0 < (i !== 2 ? 3800 : est.escolar ? 2600 : 1300)
+      // En un día con horarios, el autobús de adorno sólo sale a la hora de los colegios.
+      if (est.dia && i < 3)
+        f.m.visible = (est.escolar || (est.vida && i !== 1)) && (cerca || i === 1)
+      else f.m.visible = est.vida && cerca
+    })
   }
   function pasto(d, mira) {
     hierba.visible = d < 620
@@ -1029,8 +1060,60 @@ export function creaVida(m) {
     hierba.instanceMatrix.needsUpdate = true
     if (hierba.instanceColor) hierba.instanceColor.needsUpdate = true
   }
+  /**
+   * La entrada de los colegios, con los coches y la gente que ya hay, llevados allí. Sin el
+   * tráfico puesto se dibujan sólo ellos: en un teléfono no se añade nada.
+   */
+  const BLANCO = new THREE.Color('#f7f5ee')
+  function escuela(dt, talla) {
+    const [coches, buses, gente] = flotas
+    for (const [f, cual] of [
+      [coches, 'coches'],
+      [gente, 'gente'],
+    ]) {
+      f.puesto.length = 0
+      est.puertas.forEach((q, k) =>
+        q[cual].forEach((s, i) => {
+          const donde = llegada(s, i, q[cual].length, q.g)
+          if (!donde) return
+          // Con el tráfico puesto cada figura guarda su sitio; sin él no puede quedar ningún
+          // hueco, que se dibujaría como uno más en su calle.
+          if (est.vida) f.puesto[k * q[cual].length + i] = donde
+          else f.puesto.push(donde)
+        }),
+      )
+    }
+    const aparte = (f) => Math.min(f.n, f.puesto.length)
+    // A su tamaño, desde donde se ve el colegio entero la gente no se vería.
+    gente.tamPuesto = Math.min(4, Math.max(1.3, talla * 1.25))
+    coches.tamPuesto = Math.min(1.6, Math.max(1, talla * 0.6))
+    for (const f of [coches, gente]) {
+      f.m.count = est.vida ? f.n : aparte(f)
+      // También con el reloj parado, y una vez más al irse, para que cada uno vuelva a su calle.
+      // Con todo en marcha lo hace `mueve` en la misma imagen.
+      if ((f.puesto.length || f.habia) && !(dt && est.vida)) f.paso(0, f.m.count)
+      f.habia = f.puesto.length > 0
+    }
+    buses.m.count = Math.min(4, buses.n)
+    buses.tam = Math.max(1, talla * 0.6)
+    if (!est.escolar) return
+    for (let i = 0; i < buses.m.count; i++) buses.m.setColorAt(i, BLANCO)
+    buses.m.instanceColor.needsUpdate = true
+    buses.paso(dt, buses.m.count)
+  }
+  /** Todo como estaba: el tráfico de adorno, con sus autobuses y sus colores. */
+  function sinEscuela() {
+    for (const f of flotas.slice(0, 3)) {
+      f.puesto.length = 0
+      f.m.count = f.n
+      f.tam = 1
+    }
+    flotas[1].colores()
+  }
   function mueve(dt) {
-    flotas.forEach((f) => f.paso(dt))
+    flotas.forEach((f, i) => {
+      if (!est.dia || i !== 1) f.paso(dt)
+    })
     pasoTren(dt)
     aves.visible = est.vida && !est.noche
     if (aves.visible) vuelan(dt)
@@ -1204,5 +1287,18 @@ export function creaVida(m) {
   }
 
   mueve(0)
-  return { detalle, pasto, mueve, nuevos, rayos, parques, halo, luces, flotas, tren }
+  return {
+    detalle,
+    pasto,
+    mueve,
+    escuela,
+    sinEscuela,
+    nuevos,
+    rayos,
+    parques,
+    halo,
+    luces,
+    flotas,
+    tren,
+  }
 }

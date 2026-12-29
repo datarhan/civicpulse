@@ -101,7 +101,9 @@ describe('app-graph-io · «todo lo que está bajo public/ se publica» incluye 
   it('conoce todos los directorios publicados, sea cual sea su extensión', () => {
     const entradas = leerEntradas(ROOT)
     expect(enDisco.length).toBeGreaterThan(3) // suelo: si el disco se vacía, esto cae
-    expect(entradas.colecciones.map((c) => c.nombre).sort()).toEqual(enDisco.map((e) => `${e}/`))
+    expect(entradas.colecciones.map((c) => c.nombre).sort()).toEqual(
+      enDisco.map((e) => `${e}/`).sort(),
+    )
   })
 
   it('cuenta sus ficheros y sus bytes de verdad', () => {

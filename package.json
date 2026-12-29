@@ -27,6 +27,8 @@
     "compute:reparto-pares": "npx tsx scripts/compute-reparto-pares.ts",
     "build:ciudad": "npx tsx scripts/build-ciudad.ts",
     "ciudad:pasadas": "npx tsx scripts/ciudad-gemela-pasadas.ts",
+    "build:ciudad-horarios": "npx tsx scripts/build-ciudad-horarios.ts",
+    "check:ciudad-horarios": "npx tsx scripts/check-ciudad-horarios.ts",
     "check:ciudad-gemela": "npx tsx scripts/check-ciudad-gemela.ts",
     "build:ciudad-hitos": "npx tsx scripts/build-ciudad-hitos.ts",
     "build:ciudad-ia": "npx tsx scripts/build-ciudad-ia.ts",

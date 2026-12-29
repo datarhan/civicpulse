@@ -8,20 +8,27 @@ import { BLOQUE, movido, pares, repartido, sentido, techos } from '../ciudad/dif
 import { decidiblesDe } from '../ciudad/ia'
 import { TRAZO } from '../ciudad/iconos'
 import Escena from '../components/ciudad/Escena'
+import FichaCentro from '../components/ciudad/FichaCentro'
 import FichaPar from '../components/ciudad/FichaPar'
 import { Creditos, Fuentes } from '../components/ciudad/Fuentes'
 import Icono from '../components/ciudad/Icono'
 import Linea from '../components/ciudad/Linea'
 import Panel from '../components/ciudad/Panel'
 import PanelDiferencia, { Leyenda } from '../components/ciudad/PanelDiferencia'
+import PanelDia from '../components/ciudad/PanelDia'
+import Reloj from '../components/ciudad/Reloj'
 import RepartoIa from '../components/ciudad/RepartoIa'
 import Tabla from '../components/ciudad/Tabla'
+import TablaDia from '../components/ciudad/TablaDia'
 import Tarjeta from '../components/ciudad/Tarjeta'
 import { CIUDAD_IA_ENABLED } from '../flags'
 import { useCiudad } from '../hooks/useCiudad'
 import { useCiudadIa } from '../hooks/useCiudadIa'
+import { useDiaCiudad, useReloj } from '../hooks/useDiaCiudad'
 import { useEjecucionProgramas } from '../hooks/useEjecucionProgramas'
 import { useT } from '../i18n'
+import { hhmm } from '../ciudad/dia'
+import { gentio } from '../ciudad/escena/entrada'
 import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
 
 /**
@@ -35,6 +42,9 @@ import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
  * Con `?ciudad=ia` el panel y una sección aparte enseñan cómo repartió un modelo una parte
  * de ese dinero, y sobre el plano se levantan dos torres por servicio: la del Ayuntamiento y
  * la del modelo. El plano, los totales y la tabla siguen siendo los reales.
+ *
+ * Con `?ciudad=dia` la escena va por horas, con los horarios publicados: sin dinero, sin años y
+ * sin modelo. Es el mismo día en las dos ciudades y no se retira con `frozenUntil`, que hoy no se usa.
  *
  * No nombra a nadie ni enlaza a quién llevaba cada servicio.
  */
@@ -51,11 +61,18 @@ const corto = (nombre) =>
     .replace(/^./, (c) => c.toUpperCase())
 const casa = (consulta) => typeof window !== 'undefined' && !!window.matchMedia?.(consulta).matches
 
+/** A qué horas entran o salen los colegios ese día, para señalarlas en el reloj. */
+function horasDeEntrada(horarios, dia) {
+  const de = (c) => (c.entradas ?? []).filter(([dias]) => dias.includes(dia))
+  return [...new Set((horarios?.centros ?? []).flatMap(de).flatMap(([, a, b]) => [a, b]))]
+}
+
 export default function Ciudad() {
   const t = useT()
   const { loading, data: cuentas } = useEjecucionProgramas()
   const ciudad = useCiudad().data
   const hay = cuentas?.ejercicios?.length > 0
+  const enDia = useSearchParams()[0].get('ciudad') === 'dia'
 
   return (
     <div className="cp-page cp-ciudad-pagina">
@@ -73,6 +90,10 @@ export default function Ciudad() {
           {['gasto', 'edificios', 'propiedad', 'ilustracion', 'monumentos'].map((k) => (
             <li key={k}>{t(`ciudad.limites.${k}`)}</li>
           ))}
+          {enDia &&
+            ['normal', 'estimado', 'zonas', 'copiado', 'escuela'].map((k) => (
+              <li key={k}>{t(`ciudad.dia.limites.${k}`)}</li>
+            ))}
         </ul>
       </section>
       <section aria-labelledby="ciudad-fuentes">
@@ -103,6 +124,7 @@ function Cuentas({ cuentas, ciudad }) {
   const anio = anios.includes(pedido) ? pedido : anios[anios.length - 1]
   const vista = vistas.find((v) => v.anio === anio)
   const pideIa = CIUDAD_IA_ENABLED && params.get('ciudad') === 'ia'
+  const pideDia = params.get('ciudad') === 'dia'
   const { estado, ia } = useCiudadIa(pideIa)
   const m = ia?.modelos[0] // sólo se ha lanzado uno
   const hoy = useMemo(() => (m ? decidiblesDe(cuentas) : null), [m, cuentas])
@@ -127,10 +149,13 @@ function Cuentas({ cuentas, ciudad }) {
   const ponCiudad = (cual) => {
     setServicio(null)
     setTocado(null)
+    setCentro(null)
+    setAnda(false)
     setParams(
       (p) => {
-        if (cual === 'ia') p.set('ciudad', 'ia')
-        else p.delete('ciudad')
+        if (cual === 'real') p.delete('ciudad')
+        else p.set('ciudad', cual)
+        if (cual !== 'dia') for (const k of ['dia', 'hora']) p.delete(k)
         return p
       },
       { replace: true, preventScrollReset: true },
@@ -193,8 +218,53 @@ function Cuentas({ cuentas, ciudad }) {
   const montada = useCallback((x) => {
     escena.current = x
   }, [])
-  const inundada = capas.inundacion && anio === RIADA
+  const inundada = capas.inundacion && anio === RIADA && !pideDia
+
+  // ── un día con los horarios ──
+  const deUnDia = useDiaCiudad(pideDia)
+  const [centro, setCentro] = useState(null)
+  const [pestana, setPestana] = useState('transporte')
+  const [verDia, setVerDia] = useState({ transporte: true, limpieza: true, centros: true })
+  const alParar = useCallback(
+    (dia, min) =>
+      setParams(
+        (p) => {
+          p.set('dia', String(dia))
+          p.set('hora', hhmm(min))
+          return p
+        },
+        { replace: true, preventScrollReset: true },
+      ),
+    [setParams],
+  )
+  const reloj = useReloj({
+    puesto: pideDia,
+    params,
+    conEscena: fase === 'lista',
+    quieto: useMemo(() => casa('(prefers-reduced-motion: reduce)'), []),
+    alParar,
+    exacto: () => escena.current?.reloj(),
+  })
+  const elCentro = (centro && deUnDia?.horarios?.centros.find((c) => c.id === centro)) || null
+  const entrando = pideDia
+    ? (deUnDia.horarios?.centros ?? []).filter((c) => gentio(c.entradas, reloj.dia, reloj.min) > 0)
+    : []
+  const avisa =
+    entrando.length > 0 && verDia.centros && fase === 'lista' && (!abierto || !!elCentro)
+  const entradas = useMemo(() => horasDeEntrada(deUnDia?.horarios, reloj.dia), [deUnDia, reloj.dia])
+  const diaEnEscena = pideDia
+    ? { ...reloj, datos: deUnDia.escena, capas: verDia, centro: elCentro?.id }
+    : null
+  const alPanelDelDia = () => {
+    flushSync(() => {
+      setPestana('centros')
+      setCentro(null)
+      setAbierto(true)
+    })
+    document.getElementById(`ciudad-centro-${centro}`)?.focus()
+  }
   // Con el agua puesta no se dibujan coches ni gente, y no se abre ninguna ficha.
+  const modo = m ? 'ia' : pideDia ? 'dia' : 'real'
   const enEscena = useMemo(
     () => ({ relieve: capas.relieve, inundacion: inundada, vida: capas.vida && !inundada }),
     [capas, inundada],
@@ -208,39 +278,45 @@ function Cuentas({ cuentas, ciudad }) {
 
   return (
     <>
-      {CIUDAD_IA_ENABLED && (
-        <div className="cp-ciudad-modos" role="group" aria-label={t('ciudad.ia.modos')}>
-          {['real', 'ia'].map((k) => (
-            <button
-              key={k}
-              type="button"
-              data-ciudad={k}
-              aria-pressed={pideIa === (k === 'ia')}
-              onClick={() => ponCiudad(k)}
-            >
-              {t(`ciudad.ia.modo.${k}`)}
-            </button>
-          ))}
-        </div>
-      )}
+      <div className="cp-ciudad-modos" role="group" aria-label={t('ciudad.ia.modos')}>
+        {['real', 'dia', ...(CIUDAD_IA_ENABLED ? ['ia'] : [])].map((k) => (
+          <button
+            key={k}
+            type="button"
+            data-ciudad={k}
+            aria-pressed={k === (pideIa ? 'ia' : pideDia ? 'dia' : 'real')}
+            onClick={() => ponCiudad(k)}
+          >
+            {t(`ciudad.ia.modo.${k}`)}
+          </button>
+        ))}
+      </div>
+      {pideDia && <p className="cp-ciudad-entrada">{t('ciudad.dia.intro')}</p>}
       {pideIa && (
         <p role="status" className="cp-ciudad-entrada" data-ciudad-ia={estado}>
           {t(`ciudad.ia.${estado === 'lista' ? 'entrada' : estado}`)}
         </p>
       )}
-      <section className="cp-ciudad" aria-label={t('ciudad.escena')} data-luz={luz}>
-        <div className="cp-ciudad__marco">
+      <section
+        className="cp-ciudad"
+        aria-label={t(pideDia ? 'ciudad.dia.escena' : 'ciudad.escena')}
+        data-luz={luz}
+      >
+        <div className="cp-ciudad__marco" data-modo={pideDia ? 'dia' : undefined}>
           <Escena
             anio={anio}
-            servicio={m ? null : servicio}
+            servicio={m || pideDia ? null : servicio}
             pares={torres}
             bloque={BLOQUE[todos ? 'todos' : 'anio']}
             par={par?.id ?? null}
             luz={luz}
             capas={enEscena}
-            tapada={abierto || !!par}
+            tapada={abierto || !!par || !!elCentro}
+            aviso={avisa}
+            dia={diaEnEscena}
             alTocar={(que) => {
               if (que?.tipo === 'par') eligePar(que.id)
+              else if (que?.tipo === 'sitio') setCentro(que.id)
               else setTocado(inundada ? null : que)
             }}
             alCambiarFase={cambiaFase}
@@ -248,47 +324,47 @@ function Cuentas({ cuentas, ciudad }) {
           />
 
           <div className="cp-ciudad__arriba">
-            <dl className="cp-ciudad__totales cp-ciudad__cristal">
-              <div>
-                <dt>
-                  {t('ciudad.anio')}
-                  {vista.provisional && ` · ${t('ciudad.provisional.corto')}`}
-                </dt>
-                <dd className="mono">{anio}</dd>
-              </div>
-              <div>
-                <dt>{t('ciudad.habitantes')}</dt>
-                <dd className="mono">{entero(vista.poblacion)}</dd>
-              </div>
-              <div>
-                <dt>{t('ciudad.entro')}</dt>
-                <dd className="mono">{eurosBreves(vista.entro)}</dd>
-              </div>
-              <div>
-                <dt>{t('ciudad.salio')}</dt>
-                <dd className="mono">{eurosBreves(vista.salio)}</dd>
-              </div>
-            </dl>
+            {!pideDia && (
+              <dl className="cp-ciudad__totales cp-ciudad__cristal">
+                <div>
+                  <dt>
+                    {t('ciudad.anio')}
+                    {vista.provisional && ` · ${t('ciudad.provisional.corto')}`}
+                  </dt>
+                  <dd className="mono">{anio}</dd>
+                </div>
+                <div>
+                  <dt>{t('ciudad.habitantes')}</dt>
+                  <dd className="mono">{entero(vista.poblacion)}</dd>
+                </div>
+                <div>
+                  <dt>{t('ciudad.entro')}</dt>
+                  <dd className="mono">{eurosBreves(vista.entro)}</dd>
+                </div>
+                <div>
+                  <dt>{t('ciudad.salio')}</dt>
+                  <dd className="mono">{eurosBreves(vista.salio)}</dd>
+                </div>
+              </dl>
+            )}
             <div className="cp-ciudad__accesos">
               <button
                 type="button"
                 className="cp-ciudad__boton cp-ciudad__cristal"
-                aria-expanded={abierto || !!par}
+                aria-expanded={abierto || !!par || !!elCentro}
                 aria-controls="ciudad-panel"
                 onClick={() => {
-                  setAbierto(!(abierto || par))
+                  setAbierto(!(abierto || par || elCentro))
+                  setCentro(null)
                   if (m) setServicio(null)
                 }}
               >
-                <Icono trazo={TRAZO.presupuesto} />
-                <span>{t(m ? 'ciudad.ia.panel.boton' : 'ciudad.panel.boton')}</span>
+                <Icono trazo={pideDia ? TRAZO.dia : TRAZO.presupuesto} />
+                <span>{t(BOTON[modo].panel)}</span>
               </button>
-              <a
-                className="cp-ciudad__boton cp-ciudad__cristal"
-                href={m ? '#reparto-ia' : '#cuentas'}
-              >
+              <a className="cp-ciudad__boton cp-ciudad__cristal" href={BOTON[modo].ancla}>
                 <Icono trazo={TRAZO.tabla} />
-                <span>{t(m ? 'ciudad.ia.verTabla' : 'ciudad.verTabla')}</span>
+                <span>{t(BOTON[modo].tabla)}</span>
               </a>
             </div>
           </div>
@@ -346,7 +422,43 @@ function Cuentas({ cuentas, ciudad }) {
               />
             </div>
           )}
-          {abierto && !m && (
+          {pideDia && elCentro && (
+            <FichaCentro
+              centro={elCentro}
+              fuentes={deUnDia.horarios.fuentes}
+              dia={reloj.dia}
+              min={reloj.min}
+              alVolver={alPanelDelDia}
+              alCerrar={() => {
+                setCentro(null)
+                setAbierto(false)
+              }}
+            />
+          )}
+          {pideDia && abierto && !elCentro && (
+            <PanelDia
+              datos={deUnDia}
+              dia={reloj.dia}
+              min={reloj.min}
+              pestana={pestana}
+              entrando={entrando}
+              alCambiar={setPestana}
+              alElegir={setCentro}
+              alCerrar={() => setAbierto(false)}
+            />
+          )}
+          {/* Sobre el dibujo no puede faltar: con el panel cerrado también hay figuras. */}
+          {avisa && (
+            <div className="cp-ciudad__cristal cp-ciudad__entrada" data-ilustracion="">
+              <p>{t('ciudad.dia.entrada.corta')}</p>
+              {entrando.map((c) => (
+                <button key={c.id} type="button" onClick={() => escena.current?.vuelaASitio(c.id)}>
+                  {rellena(t('ciudad.dia.entrada.ver'), { colegio: c.nombre })}
+                </button>
+              ))}
+            </div>
+          )}
+          {abierto && !m && !pideDia && (
             <Panel
               vista={vista}
               tope={tope}
@@ -372,27 +484,32 @@ function Cuentas({ cuentas, ciudad }) {
               >
                 <Icono trazo={mandos ? TRAZO.cerrar : TRAZO.mandos} />
               </button>
-              <div role="group" aria-label={t('ciudad.luz')}>
-                {LUCES.map((l) => (
-                  <Mando
-                    key={l}
-                    trazo={TRAZO[l]}
-                    nombre={t(`ciudad.luz.${l}`)}
-                    puesto={luz === l}
-                    alPulsar={() => setLuz(l)}
-                  />
-                ))}
-              </div>
+              {/* En un día, la luz es la de la hora. */}
+              {!pideDia && (
+                <div role="group" aria-label={t('ciudad.luz')}>
+                  {LUCES.map((l) => (
+                    <Mando
+                      key={l}
+                      trazo={TRAZO[l]}
+                      nombre={t(`ciudad.luz.${l}`)}
+                      puesto={luz === l}
+                      alPulsar={() => setLuz(l)}
+                    />
+                  ))}
+                </div>
+              )}
               <div role="group" aria-label={t('ciudad.capas')}>
-                {Object.keys(capas).map((c) => (
-                  <Mando
-                    key={c}
-                    trazo={TRAZO[c]}
-                    nombre={t(`ciudad.capas.${c}`)}
-                    puesto={enEscena[c]}
-                    alPulsar={() => pulsaCapa(c)}
-                  />
-                ))}
+                {Object.keys(capas)
+                  .filter((c) => !pideDia || c !== 'inundacion')
+                  .map((c) => (
+                    <Mando
+                      key={c}
+                      trazo={TRAZO[c]}
+                      nombre={t(`ciudad.capas.${c}`)}
+                      puesto={enEscena[c]}
+                      alPulsar={() => pulsaCapa(c)}
+                    />
+                  ))}
               </div>
               <div role="group" aria-label={t('ciudad.vista')}>
                 {['acerca', 'aleja'].map((v) => (
@@ -403,6 +520,15 @@ function Cuentas({ cuentas, ciudad }) {
                     alPulsar={() => escena.current?.enfoca(v)}
                   />
                 ))}
+                {pideDia && (
+                  <button
+                    type="button"
+                    className="cp-ciudad__mando cp-ciudad__mando--texto"
+                    onClick={() => escena.current?.vuelaAUrbanizaciones()}
+                  >
+                    {t('ciudad.vista.urbanizaciones')}
+                  </button>
+                )}
                 {['casco', 'todo'].map((v) => (
                   <button
                     key={v}
@@ -432,18 +558,22 @@ function Cuentas({ cuentas, ciudad }) {
             />
           )}
 
-          <Linea
-            anios={anios}
-            anio={anio}
-            provisional={vista.provisional}
-            desde={m ? m.ejercicios[0].anio : anios[0]}
-            tramos={tramos}
-            anda={anda}
-            alAndar={setAnda}
-            alCambiar={ponAnio}
-          />
+          {pideDia ? (
+            <Reloj reloj={reloj} capas={verDia} entradas={entradas} alVer={setVerDia} />
+          ) : (
+            <Linea
+              anios={anios}
+              anio={anio}
+              provisional={vista.provisional}
+              desde={m ? m.ejercicios[0].anio : anios[0]}
+              tramos={tramos}
+              anda={anda}
+              alAndar={setAnda}
+              alCambiar={ponAnio}
+            />
+          )}
         </div>
-        <Creditos ciudad={ciudad} />
+        <Creditos ciudad={ciudad} dia={pideDia} />
       </section>
 
       {m && (
@@ -457,25 +587,41 @@ function Cuentas({ cuentas, ciudad }) {
         />
       )}
 
-      {vista.prestamos > 0 && (
+      {pideDia &&
+        (deUnDia.cargando ? (
+          <p role="status">{t('common.loading')}</p>
+        ) : (
+          <TablaDia datos={deUnDia} dia={reloj.dia} />
+        ))}
+
+      {!pideDia && vista.prestamos > 0 && (
         <p data-prestamos="" className="cp-ciudad-nota">
           {rellena(t('ciudad.prestamos'), { anio, importe: euros(vista.prestamos) })}
         </p>
       )}
 
-      <section id="cuentas" aria-labelledby="ciudad-cuentas" tabIndex={-1}>
-        <h2 id="ciudad-cuentas">{t('ciudad.tabla.titulo')}</h2>
-        <p>{t('ciudad.tabla.magnitudes')}</p>
-        <p>{t('ciudad.dinero')}</p>
-        <p>{t('ciudad.tabla.remanente.nota')}</p>
-        {tramos.slice(1).map((x) => (
-          <p key={x.desde}>{vistas.find((v) => v.anio === x.desde).avisoTramo}</p>
-        ))}
-        <Tabla vistas={vistas} tramos={tramos} />
-        <p className="cp-ciudad-nota">{t('ciudad.tabla.agrupacion')}</p>
-      </section>
+      {!pideDia && (
+        <section id="cuentas" aria-labelledby="ciudad-cuentas" tabIndex={-1}>
+          <h2 id="ciudad-cuentas">{t('ciudad.tabla.titulo')}</h2>
+          <p>{t('ciudad.tabla.magnitudes')}</p>
+          <p>{t('ciudad.dinero')}</p>
+          <p>{t('ciudad.tabla.remanente.nota')}</p>
+          {tramos.slice(1).map((x) => (
+            <p key={x.desde}>{vistas.find((v) => v.anio === x.desde).avisoTramo}</p>
+          ))}
+          <Tabla vistas={vistas} tramos={tramos} />
+          <p className="cp-ciudad-nota">{t('ciudad.tabla.agrupacion')}</p>
+        </section>
+      )}
     </>
   )
+}
+
+/** Los dos botones de arriba, en cada ciudad. */
+const BOTON = {
+  real: { panel: 'ciudad.panel.boton', tabla: 'ciudad.verTabla', ancla: '#cuentas' },
+  dia: { panel: 'ciudad.dia.panel', tabla: 'ciudad.dia.verTabla', ancla: '#horarios' },
+  ia: { panel: 'ciudad.ia.panel.boton', tabla: 'ciudad.ia.verTabla', ancla: '#reparto-ia' },
 }
 
 /** Qué se ha encendido en el mapa al elegir un servicio. */

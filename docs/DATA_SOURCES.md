@@ -991,6 +991,26 @@ overwrites it. Change the bot's SQLite instead.
   `VITE_ENABLE_CIUDAD_IA`. Not in `/datos`: the build drops both files when the flag is off
   and during the electoral freeze (`retirarCiudadIaEnDist`).
 
+### Ciudad gemela, un día (timetables of buses, cleaning and centres)
+
+- **Pipeline** — `scripts/lib/ciudad/horarios.ts`, copied by hand from posters and official
+  pages → `build:ciudad-horarios` → `ciudad-dia/horarios.json`; `-- --osm` fetches the routes,
+  stops and area names again → `ciudad-dia/recorridos.json` (ODbL, metres). The metro is
+  `metro-dia.json`, from the same GTFS run as the landing's timetable.
+- **Sources** — the council, ATMV, the schools' own pages, the Generalitat, the Consorcio
+  Valencia Interior and OpenStreetMap. Every row points to its source, with the day it was
+  copied and either the literal that must still be there or the hash of the document.
+- **Check** — `check:ciudad-horarios` opens every source again: `coincide`, `cambiado`,
+  `caducado`, `sin comprobar`. In `monitor:health`, from the maintainer's computer, because the
+  council's site refuses GitHub.
+- **Expiry** — a row past its `hasta` is neither drawn nor listed as an hour; the page says until
+  when it applied. The metro does the same.
+- **Left out on purpose** — police shifts and patrols, health staffing, school bus stops and
+  their times, names of employees. The crowd at the schools is illustration, at the hours each
+  school publishes; no file has a stop, line or time for a school bus.
+- **Surfaces** — `/laboratorio/ciudad?ciudad=dia`, `/metodologia#ciudad-dia`, `/datos`. It would
+  stay if `frozenUntil` were set (unused today): it has no money and names nobody.
+
 ### Quejas ciudadanas (Telegram-captured, SQLite-backed)
 
 - **Pipeline** — **bot-owned** · `bot/src/services/snapshot.ts`

@@ -3,6 +3,7 @@ import { DONDE } from '../donde'
 import { creaCalles } from './calles'
 import { creaCamara } from './camara'
 import { creaColumnas } from './columnas'
+import { creaDia } from './dia'
 import { encaja } from './encaja'
 import { creaEdificios } from './edificios'
 import { creaEfectos } from './efectos'
@@ -35,6 +36,7 @@ import { creaVida } from './vida'
  * @param {number} o.anio @param {string | null} o.servicio @param {string} o.luz
  * @param {{ inundacion: boolean, vida: boolean }} o.capas
  * @param {(que: object | null) => void} o.alTocar @param {() => void} o.alPerderse
+ * @param {(min: number, dia: number) => void} [o.alReloj] la hora, cuatro veces por segundo
  */
 export async function montaCiudad(caja, ficheros, o) {
   const { movil, software, quieto, contexto } = o
@@ -95,7 +97,15 @@ export async function montaCiudad(caja, ficheros, o) {
       // Lo que se quita en un teléfono también se quita sin tarjeta gráfica, y más.
       ligero: movil || software,
       quieto,
-      est: { y: o.anio - ANIO_0, vida: false, noche: false, servicio: null, elegido: -1 },
+      est: {
+        y: o.anio - ANIO_0,
+        vida: false,
+        noche: false,
+        servicio: null,
+        elegido: -1,
+        dia: false,
+        puertas: [],
+      },
     }
     const { est, U, edif } = m
     let sucio = true
@@ -140,7 +150,8 @@ export async function montaCiudad(caja, ficheros, o) {
     alFinal.push(efectos.destruye)
     const camara = (m.camara = creaCamara(m))
     alFinal.push(camara.destruye)
-    const rotulos = creaRotulos(m)
+    const rotulos = (m.rotulos = creaRotulos(m))
+    m.alRotulo = (id) => o.alTocar({ tipo: 'sitio', id })
     alFinal.push(rotulos.destruye)
     const columnas = creaColumnas(m)
     const rotulosPar = creaRotulosPar(m, columnas, (id) => {
@@ -155,15 +166,23 @@ export async function montaCiudad(caja, ficheros, o) {
      * guarda con la vista: al volver a montar la ciudad, la cámara se queda donde estaba.
      */
     let venia = o.vista?.venia ?? null
+    /** Lo mismo, para el día con horarios. */
+    let veniaDia = o.vista?.veniaDia ?? null
+    let luzPedida = o.luz
+    const dia = creaDia(m, o.alReloj)
     let pendiente = false
     let conPares = false
 
     // ── tamaño y encuadre ──
     let margen = 0 // lo que tapa el panel, para que el centro quede a la vista
     let margenAhora = 0
+    let bajo = 0
+    let bajoAhora = 0
     function encuadra() {
       const [w, h] = [caja.clientWidth, caja.clientHeight]
-      if (Math.abs(margenAhora) > 1) cam.setViewOffset(w, h, -margenAhora, 0, w, h)
+      // El reloj del día ocupa abajo más que los años: el centro sube la mitad.
+      const reloj = est.dia ? 62 + bajoAhora : 0
+      if (Math.abs(margenAhora) > 1 || reloj) cam.setViewOffset(w, h, -margenAhora, reloj, w, h)
       else cam.clearViewOffset()
       cam.updateProjectionMatrix()
       m.pinta()
@@ -194,6 +213,7 @@ export async function montaCiudad(caja, ficheros, o) {
 
     // ── lo que se enciende ──
     function repasaRotulos() {
+      if (dia.puesto()) return
       if (conPares) return rotulos.pon([])
       const s = est.servicio
       if (s && DONDE[s] === 'lugares')
@@ -307,7 +327,53 @@ export async function montaCiudad(caja, ficheros, o) {
         repasaServicio()
         if (servicio) camara.vuelaA(servicio, DONDE[servicio])
       },
-      ponLuz: (cual) => m.luz.pon(cual),
+      ponLuz(cual) {
+        luzPedida = cual
+        if (!dia.puesto()) m.luz.pon(cual)
+      },
+      /**
+       * Un día de la semana con los horarios publicados. Lo que no se haya podido leer, o haya
+       * caducado, viene a `null` o sin sus filas y no se dibuja.
+       * @param {{ metro: object | null, horarios: object | null, recorridos: object | null } | null} datos
+       * @param {number} cual 1, lunes … 7, domingo
+       */
+      ponDia(datos, cual) {
+        const estaba = dia.pon(datos, cual)
+        // Si la ciudad se rehízo al salir, queda por devolver la vista de antes del día.
+        if (estaba === !!datos && (datos || !veniaDia)) return
+        vida.tren.visible = est.vida && !est.dia
+        encuadra()
+        if (!datos) {
+          vida.sinEscuela()
+          rotulos.pon([])
+          m.luz.pon(luzPedida)
+        }
+        repasaServicio()
+        if (datos && !veniaDia) {
+          veniaDia = camara.volando() ? 'casco' : camara.guarda()
+          api.vuelaADia()
+        } else if (!datos && veniaDia) {
+          if (veniaDia === 'casco') camara.enfoca('casco')
+          else camara.vuelve(veniaDia)
+          veniaDia = null
+        }
+      },
+      ponReloj: dia.ponReloj,
+      reloj: dia.ahora,
+      ponCapasDia: dia.ponCapas,
+      vuelaADia() {
+        if (caja.clientWidth < caja.clientHeight) camara.vuela(-420, -3350, 4000, -1.15, 0.85)
+        else camara.vuela(60, -3200, 3800, -1.15, 0.88)
+      },
+      /** Las urbanizaciones, que es donde hay limpieza casi todos los días. */
+      vuelaAUrbanizaciones: () =>
+        camara.vuela(1000, -4000, caja.clientWidth < caja.clientHeight ? 8500 : 6200, -0.9, 0.7),
+      vuelaASitio(id) {
+        const p = dia.sitio(id)
+        if (!p) return
+        if (p.desde === undefined) camara.vuela(p.x, p.z, 640, undefined, 0.95)
+        else camara.vuela(p.x, p.z, 360, p.desde, 0.62)
+      },
       /**
        * Los dos repartos, como torres, con los textos ya escritos. `null` las quita y devuelve
        * el color y la cámara. Una lista vacía es un año sin torres, 2014: se quitan, pero la
@@ -346,13 +412,17 @@ export async function montaCiudad(caja, ficheros, o) {
         api.sueltaEdificio()
         est.vida = conVida && !inundacion
         m.terreno.inunda(inundacion)
-        vida.tren.visible = est.vida
+        vida.tren.visible = est.vida && !est.dia
         vida.mueve(0)
         m.luz.repasa()
+        dia.repasa()
         m.pinta()
       },
-      ponMargen(px) {
+      /** @param {number} px lo que tapa el panel a un lado @param {number} alto y por abajo */
+      ponMargen(px, alto = 0) {
         margen = px
+        bajo = alto
+        rotulos.mide()
         m.pinta()
       },
       sueltaEdificio() {
@@ -360,9 +430,14 @@ export async function montaCiudad(caja, ficheros, o) {
         est.elegido = -1
         repasaServicio()
       },
-      enfoca: (sitio) => (sitio === 'casco' && conPares ? encuadraTorres() : camara.enfoca(sitio)),
+      enfoca(sitio) {
+        if (sitio === 'casco' && conPares) encuadraTorres()
+        else if (sitio === 'casco' && est.dia) api.vuelaADia()
+        else if (sitio === 'todo' && est.dia) camara.vuela(0, -2300, 10500, -0.35, 0.72)
+        else camara.enfoca(sitio)
+      },
       vista: camara.vista,
-      guardaVista: () => ({ ...camara.guarda(), venia }),
+      guardaVista: () => ({ ...camara.guarda(), venia, veniaDia }),
       quieta: () => columnas.quieta() && !camara.volando() && !m.luz.cambiando() && !sube,
       estado: () => ({
         edificios: edif.length,
@@ -375,7 +450,7 @@ export async function montaCiudad(caja, ficheros, o) {
     }
     function repasaServicio() {
       const donde = est.servicio ? DONDE[est.servicio] : null
-      U.gris.value = conPares ? 0.92 : est.servicio ? 0.82 : 0
+      U.gris.value = conPares ? 0.92 : est.servicio ? 0.82 : est.dia ? 0.35 : 0
       m.calles.enciende(donde === 'calles')
       vida.parques.visible = donde === 'parques'
       for (const { material, userData } of m.hitos.HL)
@@ -514,6 +589,8 @@ export async function montaCiudad(caja, ficheros, o) {
       rotulos.paso()
       rotulosPar.paso()
       apuntaLoQueHay()
+      if (!dia.anda()) dia.reajusta()
+      m.luz.alcanza()
     }
     let leidas = -1
     /** Lo que hay dibujado, en el propio hueco: es lo que se compara con el fichero. */
@@ -549,16 +626,22 @@ export async function montaCiudad(caja, ficheros, o) {
           talla()
         }
       }
-      const anda = est.vida && seVe && !document.hidden
-      seguidas = seVe && (sucio || anda)
+      const aLaVista = seVe && !document.hidden
+      // Parado el reloj del día, se para todo.
+      const reloj = aLaVista && dia.anda()
+      const anda = aLaVista && est.vida && (!est.dia || (reloj && !quieto))
+      seguidas = seVe && (sucio || anda || reloj)
       camara.paso(dt)
-      if (Math.abs(margen - margenAhora) > 0.5) {
-        margenAhora += (margen - margenAhora) * (quieto ? 1 : Math.min(1, dt * 9))
+      if (Math.abs(margen - margenAhora) + Math.abs(bajo - bajoAhora) > 0.5) {
+        const k = quieto ? 1 : Math.min(1, dt * 9)
+        margenAhora += (margen - margenAhora) * k
+        bajoAhora += (bajo - bajoAhora) * k
         encuadra()
       }
       pasoCrece(performance.now())
       columnas.paso(ms)
       m.luz.paso(performance.now())
+      if (reloj) dia.paso(ms)
       if (anda) {
         vida.mueve(dt)
         U.tiempo.value += dt
