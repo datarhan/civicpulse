@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { DONDE } from '../donde'
 import { creaCalles } from './calles'
 import { creaCamara } from './camara'
+import { creaColumnas } from './columnas'
+import { encaja } from './encaja'
 import { creaEdificios } from './edificios'
 import { creaEfectos } from './efectos'
 import { creaHitos } from './hitos'
@@ -10,6 +12,7 @@ import { creaMateriales } from './materiales'
 import { ANIO_0, creaMundo } from './mundo'
 import { regula } from './nitidez'
 import { creaRotulos } from './rotulos'
+import { creaRotulosPar } from './rotulos-par'
 import { creaTerreno } from './terreno'
 import { caja as limites, dentro, rejilla } from './trazado'
 import { hasta, parte } from './trozos'
@@ -137,6 +140,21 @@ export async function montaCiudad(caja, ficheros, o) {
     alFinal.push(camara.destruye)
     const rotulos = creaRotulos(m)
     alFinal.push(rotulos.destruye)
+    const columnas = creaColumnas(m)
+    const rotulosPar = creaRotulosPar(m, columnas, (id) => {
+      if (!est.inundada) o.alTocar({ tipo: 'par', id })
+    })
+    alFinal.push(rotulosPar.destruye)
+    alFinal.push(() => {
+      for (const k of ['torres', 'rotulos', 'fuera', 'vista']) delete caja.dataset[k]
+    })
+    /**
+     * De dónde venía la cámara cuando voló a las torres. Vacío mientras no haya volado, y se
+     * guarda con la vista: al volver a montar la ciudad, la cámara se queda donde estaba.
+     */
+    let venia = o.vista?.venia ?? null
+    let pendiente = false
+    let conPares = false
 
     // ── tamaño y encuadre ──
     let margen = 0 // lo que tapa el panel, para que el centro quede a la vista
@@ -174,6 +192,7 @@ export async function montaCiudad(caja, ficheros, o) {
 
     // ── lo que se enciende ──
     function repasaRotulos() {
+      if (conPares) return rotulos.pon([])
       const s = est.servicio
       if (s && DONDE[s] === 'lugares')
         return rotulos.pon(
@@ -207,7 +226,7 @@ export async function montaCiudad(caja, ficheros, o) {
       sube = 0
       U.nue.value = 1e9
       vida.rayos.visible = false
-      if (quieto || est.y !== antes + 1 || !vida.nuevos(est.y)) return
+      if (quieto || conPares || est.y !== antes + 1 || !vida.nuevos(est.y)) return
       U.nue.value = fin[antes]
       U.alza.value = 0
       vida.rayos.visible = true
@@ -234,6 +253,41 @@ export async function montaCiudad(caja, ficheros, o) {
       return edif.filter((e) => e.a < e.b && e.b <= vertices).length
     }
 
+    /** Las torres, o una, enteras y en lo que la página deja libre, con sitio para el letrero. */
+    function encuadraTorres(id) {
+      const puntos = columnas.esquinas(id)
+      // En un año sin torres se deja para cuando las haya.
+      pendiente = !puntos.length
+      if (pendiente) return
+      const [w, h] = [caja.clientWidth, caja.clientHeight]
+      const o = caja.getBoundingClientRect()
+      const marco = caja.closest('.cp-ciudad__marco')
+      const borde = (que, lado, si) => {
+        const r = marco?.querySelector(que)?.getBoundingClientRect()
+        return r?.width ? r[lado] - o[lado === 'top' || lado === 'bottom' ? 'top' : 'left'] : si
+      }
+      const ancha = w >= 820
+      const panel = '#ciudad-panel, .cp-ciudad__resumen'
+      const hueco = [
+        (ancha ? borde(panel, 'right', 0) : 0) + 14,
+        // Los mandos salen después que la ciudad: su sitio se guarda aunque aún no estén.
+        w - (ancha ? 166 : 58),
+        borde('.cp-ciudad__arriba', 'bottom', 0) + (ancha ? 40 : 44),
+        Math.min(borde('.cp-ciudad__linea', 'top', h), ancha ? h : borde(panel, 'top', h)) - 12,
+      ]
+      // En el móvil la lista tapa casi todo: se encuadra para cuando se cierre.
+      if (hueco[3] - hueco[2] < 120) hueco[3] = borde('.cp-ciudad__linea', 'top', h) - 135
+      hueco[3] = Math.max(hueco[3], hueco[2] + 60)
+      // El encuadre ya corre la imagen hacia lo que el panel deja libre.
+      const corrido = [hueco[0] - margen, hueco[1] - margen, hueco[2], hueco[3]]
+      const vista = { a: 2.3, p: 1.1 }
+      camara.vuelaDesde(
+        encaja(puntos, { ...vista, fov: cam.fov, w, h, hueco: corrido }),
+        vista.a,
+        vista.p,
+      )
+    }
+
     const api = {
       ponAnio(anio) {
         const antes = est.y
@@ -252,6 +306,39 @@ export async function montaCiudad(caja, ficheros, o) {
         if (servicio) camara.vuelaA(servicio, DONDE[servicio])
       },
       ponLuz: (cual) => m.luz.pon(cual),
+      /**
+       * Los dos repartos, como torres, con los textos ya escritos. `null` las quita y devuelve
+       * el color y la cámara. Una lista vacía es un año sin torres, 2014: se quitan, pero la
+       * cámara no se mueve. Tampoco al cambiar de año o de periodo.
+       * @param {{ id: string, nombre: string, dif: string, real: number, central: number,
+       *   partida: number | null }[] | null} filas
+       * @param {number} bloque
+       */
+      ponPares(filas, bloque) {
+        const habia = conPares
+        conPares = !!filas?.length
+        if (habia || conPares) {
+          columnas.pon(conPares ? filas : null, bloque)
+          rotulosPar.pon(filas ?? [])
+        }
+        if (habia !== conPares) repasaServicio()
+        if (conPares && !venia) {
+          venia = camara.volando() ? 'casco' : camara.guarda()
+          api.vuelaAPares()
+        } else if (conPares && pendiente) {
+          api.vuelaAPares()
+        } else if (!filas && venia) {
+          pendiente = false
+          if (venia === 'casco') camara.enfoca('casco')
+          else camara.vuelve(venia)
+          venia = null
+        }
+      },
+      vuelaAPares: () => encuadraTorres(),
+      eligePar: columnas.elige,
+      vuelaAPar(id) {
+        encuadraTorres(id)
+      },
       ponCapas({ inundacion, vida: conVida }) {
         est.inundada = inundacion
         api.sueltaEdificio()
@@ -271,10 +358,10 @@ export async function montaCiudad(caja, ficheros, o) {
         est.elegido = -1
         repasaServicio()
       },
-      enfoca: camara.enfoca,
+      enfoca: (sitio) => (sitio === 'casco' && conPares ? encuadraTorres() : camara.enfoca(sitio)),
       vista: camara.vista,
-      guardaVista: camara.guarda,
-      quieta: () => !camara.volando() && !m.luz.cambiando() && !sube,
+      guardaVista: () => ({ ...camara.guarda(), venia }),
+      quieta: () => columnas.quieta() && !camara.volando() && !m.luz.cambiando() && !sube,
       estado: () => ({
         edificios: edif.length,
         edificiosDibujados: dibujados(),
@@ -286,12 +373,13 @@ export async function montaCiudad(caja, ficheros, o) {
     }
     function repasaServicio() {
       const donde = est.servicio ? DONDE[est.servicio] : null
-      U.gris.value = est.servicio ? 0.82 : 0
+      U.gris.value = conPares ? 0.92 : est.servicio ? 0.82 : 0
       m.calles.enciende(donde === 'calles')
       vida.parques.visible = donde === 'parques'
       for (const { material, userData } of m.hitos.HL)
         material.userData.luce.value = est.servicio && userData.servicio === est.servicio ? 1 : 0
-      pintaEdificios({ servicio: est.servicio, elegido: est.elegido })
+      // Con las torres en pie ningún edificio se enciende.
+      pintaEdificios({ servicio: conPares ? 'ninguno' : est.servicio, elegido: est.elegido })
       repasaRotulos()
       m.pinta()
     }
@@ -352,6 +440,11 @@ export async function montaCiudad(caja, ficheros, o) {
     }
     function toca(e) {
       if (est.inundada) return
+      if (conPares) {
+        apunta(e)
+        const id = columnas.toca(ray)
+        if (id) return o.alTocar({ tipo: 'par', id })
+      }
       const casa = busca(e)
       const hito = ray.intersectObjects(m.hitos.HL.filter((h) => h.visible))[0]
       if (hito && (!casa || hito.distance < casa.a + 2)) {
@@ -365,7 +458,7 @@ export async function montaCiudad(caja, ficheros, o) {
         est.elegido = -1
         o.alTocar(null)
       }
-      pintaEdificios({ servicio: est.servicio, elegido: est.elegido })
+      pintaEdificios({ servicio: conPares ? 'ninguno' : est.servicio, elegido: est.elegido })
       m.pinta()
     }
     const corta = new AbortController()
@@ -380,9 +473,16 @@ export async function montaCiudad(caja, ficheros, o) {
     })
     if (!movil)
       oye('pointermove', (e) => {
-        if (e.buttons || est.inundada || camara.volando() || camara.dist() > 2200) return
+        if (e.buttons || est.inundada || camara.volando()) return
         if (e.timeStamp - ultimo < 40) return
         ultimo = e.timeStamp
+        if (conPares) {
+          apunta(e)
+          const torre = columnas.toca(ray)
+          lienzo.style.cursor = torre ? 'pointer' : ''
+          if (torre) return marca(null)
+        }
+        if (camara.dist() > 2200) return
         marca(busca(e)?.e ?? null)
       })
     oye('pointerleave', () => marca(null))
@@ -410,6 +510,25 @@ export async function montaCiudad(caja, ficheros, o) {
       efectos.comp.render()
       ultimos = renderer.info.render.triangles
       rotulos.paso()
+      rotulosPar.paso()
+      apuntaLoQueHay()
+    }
+    let leidas = -1
+    /** Lo que hay dibujado, en el propio hueco: es lo que se compara con el fichero. */
+    function apuntaLoQueHay() {
+      const pon = (k, v) => {
+        if (v === null) delete caja.dataset[k]
+        else if (caja.dataset[k] !== v) caja.dataset[k] = v
+      }
+      if (!camara.volando())
+        pon('vista', [...camara.ctl.target.toArray(), camara.dist()].map(Math.round).join(' '))
+      if (conPares && !columnas.quieta()) return
+      if (leidas !== columnas.vez()) {
+        leidas = columnas.vez()
+        pon('torres', conPares ? JSON.stringify(columnas.lee()) : null)
+      }
+      pon('rotulos', conPares ? rotulosPar.aLaVista().join(' ') : null)
+      pon('fuera', conPares ? rotulosPar.fuera().join(' ') : null)
     }
     const ajusta = regula(nitidez, { minimo: 1 })
     let seguidas = false
@@ -436,6 +555,7 @@ export async function montaCiudad(caja, ficheros, o) {
         encuadra()
       }
       pasoCrece(performance.now())
+      columnas.paso(dt)
       m.luz.paso(performance.now())
       if (anda) {
         vida.mueve(dt)
@@ -445,6 +565,9 @@ export async function montaCiudad(caja, ficheros, o) {
       if (sucio && seVe) {
         sucio = false
         dibuja()
+      } else if (seVe && rotulosPar.haCambiado()) {
+        rotulosPar.paso()
+        apuntaLoQueHay()
       }
     }
 

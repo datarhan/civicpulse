@@ -14,6 +14,8 @@ import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { euros } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 
+// En pantalla ancha: en una estrecha el panel nace cerrado.
+window.happyDOM.setViewport({ width: 1280 })
 let escena // lo último que recibió la escena
 vi.mock('../../src/components/ciudad/Escena', async () => {
   const { useEffect } = await import('react')

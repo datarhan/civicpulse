@@ -120,6 +120,11 @@ export interface ModeloIA extends FichaPublica {
     valida: boolean
     servicios: Partial<Record<ServicioId, Celda>>
   }[]
+  /**
+   * Sumando los once años de cada pasada, la que menos da a cada servicio y la que más. No es la
+   * suma de los extremos de cada año, que son de pasadas distintas.
+   */
+  totales: Record<ServicioId, { bajo: number; alto: number }>
   veredictos: Record<ServicioId, VeredictoPublico>
   pruebas: Prueba[]
   frases: {
@@ -363,6 +368,9 @@ export function resume(
           }
           return { anio: paso.anio, valida: x.valida, servicios }
         }),
+        totales: porServicio((s) =>
+          extremos(principal.map((q) => q.pasos.reduce((n, x) => n + (x.reparto[s] ?? 0), 0))),
+        ),
         veredictos: porServicio((s) => ({
           ...sinMotivo(todo[s]),
           ...extremos(corridas.map((x) => x.corrida.desvio[s])),

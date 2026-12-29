@@ -1,6 +1,15 @@
 import * as THREE from 'three'
 import { dentro } from './trazado'
 
+/** Lo que la página pone encima de la ciudad: [izquierda, derecha, arriba, abajo]. */
+export function tapasDe(marco, caja) {
+  const o = caja.getBoundingClientRect()
+  return [...marco.querySelectorAll('.cp-ciudad__cristal, .cp-ciudad__mando')].map((e) => {
+    const r = e.getBoundingClientRect()
+    return [r.left - o.left, r.right - o.left, r.top - o.top, r.bottom - o.top]
+  })
+}
+
 /** Los nombres sobre la ciudad. Uno que caería detrás de un panel no se pinta. */
 export function creaRotulos(m) {
   const { cam, alt, celda, est, caja } = m
@@ -48,11 +57,7 @@ export function creaRotulos(m) {
     const h = caja.clientHeight
     if (performance.now() - medidas > 300) {
       medidas = performance.now()
-      const o = caja.getBoundingClientRect()
-      tapas = [...marco.querySelectorAll('.cp-ciudad__cristal, .cp-ciudad__mando')].map((e) => {
-        const r = e.getBoundingClientRect()
-        return [r.left - o.left, r.right - o.left, r.top - o.top, r.bottom - o.top]
-      })
+      tapas = tapasDe(marco, caja)
     }
     const usados = []
     for (const { e, x, y, z, ancho } of marcas) {

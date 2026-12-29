@@ -3,6 +3,8 @@ import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import CiudadIa, { LO_QUE_SE_LE_DICE } from '../../src/components/metodologia/CiudadIa'
+import { BLOQUE } from '../../src/ciudad/diferencia'
+import { DONDE } from '../../src/ciudad/donde'
 import { PASADAS } from '../../src/scraper/reparto-comparado'
 import { LIMITES } from '../../src/scraper/reparto'
 
@@ -30,6 +32,12 @@ describe('/metodologia#ciudad-ia', () => {
     const pct = (x) => `${(x * 100).toLocaleString('es-ES')} %`
     for (const x of [LIMITES.paso, LIMITES.pasoMinimo, LIMITES.suelo]) expect(t).toContain(pct(x))
     expect(t).toContain(`${PASADAS} pasadas`)
+  })
+  it('las torres son las de la página', () => {
+    const t = pinta()
+    for (const v of Object.values(BLOQUE)) expect(t).toContain(v.toLocaleString('es-ES'))
+    expect(Object.values(DONDE).filter((x) => x === null)).toHaveLength(6)
+    expect(t).toMatch(/seis servicios sin un sitio en el mapa/)
   })
   it('no lleva ningún resultado: se queda publicado en veda', () => {
     expect(pinta()).not.toMatch(/€|puntos/)
