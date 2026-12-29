@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { arcos, caj } from './piezas'
-import { dentro } from './trazado'
+import { dentro, viaDeMetro } from './trazado'
 
 const TEXTURAS = ['lisa', 'piedra', 'teja']
 
@@ -178,44 +178,7 @@ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.,.42,.06)*(.45+dot(diffuseColor.rgb
   }
 
   /* metro: la línea 9 llega en 2015 */
-  const via9 = (() => {
-    let L = vias
-      .filter((v) => v.c === 6)
-      .map((v) => {
-        const a = []
-        for (let i = 0; i < v.p.length; i += 2) a.push([v.p[i], v.p[i + 1]])
-        return a
-      })
-    const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
-    let C = L.reduce(
-      (m, l) => {
-        const k = Math.min(...l.map((p) => d(p, [120, -3215])))
-        return k < m[0] ? [k, l] : m
-      },
-      [1e9],
-    )[1]
-    L = L.filter((l) => l !== C)
-    for (let ok = true; ok;) {
-      ok = false
-      for (const l of L) {
-        const e = C.at(-1),
-          i = C[0]
-        if (d(e, l[0]) < 2) C = [...C, ...l.slice(1)]
-        else if (d(e, l.at(-1)) < 2) C = [...C, ...l.slice(0, -1).reverse()]
-        else if (d(i, l.at(-1)) < 2) C = [...l.slice(0, -1), ...C]
-        else if (d(i, l[0]) < 2) C = [...l.slice(1).reverse(), ...C]
-        else continue
-        L = L.filter((x) => x !== l)
-        ok = true
-        break
-      }
-    }
-    let s = 0
-    return C.map((p, i) => {
-      if (i) s += d(p, C[i - 1])
-      return [...p, s]
-    })
-  })()
+  const via9 = viaDeMetro(vias)
   const en9 = (s) => {
     const n = via9.length
     s = Math.max(0, Math.min(via9[n - 1][2] - 0.01, s))

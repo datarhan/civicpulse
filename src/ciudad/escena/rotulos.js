@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { SERVICIO } from '../iconos'
 import { dentro } from './trazado'
 
 /** Lo que la página pone encima de la ciudad: [izquierda, derecha, arriba, abajo]. */
@@ -22,15 +23,52 @@ export function creaRotulos(m) {
   let tapas = []
   let medidas = -Infinity
 
+  /**
+   * @param {object} l nombre y, si lo tiene, `clase` (bus, tren, abierto, cerrado, zona), el
+   *   `tono` de su línea, el `icono` de su servicio, los `colores` de lo que hoy le toca y el
+   *   `id` que se dice al pulsarlo
+   */
+  function crea({ nombre, servicio, clase, tono, icono, colores, id }) {
+    const e = document.createElement('span')
+    const texto = document.createElement('b')
+    texto.textContent = nombre
+    if (servicio) e.dataset.encendido = ''
+    if (clase) e.dataset.clase = clase
+    if (tono) e.style.setProperty('--tono', tono)
+    if (icono) {
+      const { trazo, tono: suyo } = SERVICIO[icono]
+      e.style.setProperty('--tono', suyo)
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+      svg.setAttribute('viewBox', '0 0 24 24')
+      const p = svg.appendChild(document.createElementNS('http://www.w3.org/2000/svg', 'path'))
+      p.setAttribute('d', trazo)
+      e.append(svg)
+    }
+    for (const c of colores ?? []) {
+      const i = e.appendChild(document.createElement('i'))
+      i.style.background = c
+    }
+    e.append(texto)
+    if (id) {
+      e.dataset.sitio = id
+      e.addEventListener('click', () => m.alRotulo(id))
+    }
+    return e
+  }
   function pon(lista) {
-    capa.replaceChildren()
-    marcas = lista.map(({ nombre, x, z, y, servicio }) => {
-      const e = document.createElement('span')
-      e.textContent = nombre
-      if (servicio) e.dataset.encendido = ''
-      capa.append(e)
-      return { e, x, z, y: y ?? alt(x, z) + 26, ancho: e.offsetWidth }
+    const habia = new Map(marcas.map((q) => [q.k, q]))
+    marcas = lista.map((l) => {
+      // El que ya estaba se queda: con el reloj en marcha, la lista cambia a cada rato.
+      const suyo = l.clave ?? [l.x, l.z]
+      const k = [l.clase, l.id, l.nombre, suyo, l.servicio, l.colores].join()
+      const antes = habia.get(k)
+      habia.delete(k)
+      const e = antes?.e ?? crea(l)
+      if (!antes) capa.append(e)
+      const y = l.y ?? alt(l.x, l.z) + 26
+      return { k, e, donde: l.sigue ?? { x: l.x, z: l.z, y }, ancho: antes?.ancho ?? e.offsetWidth }
     })
+    for (const { e } of habia.values()) e.remove()
     medidas = -Infinity
     m.pinta()
   }
@@ -60,7 +98,8 @@ export function creaRotulos(m) {
       tapas = tapasDe(marco, caja)
     }
     const usados = []
-    for (const { e, x, y, z, ancho } of marcas) {
+    for (const { e, donde, ancho } of marcas) {
+      const { x, y, z } = donde
       v.set(x, y, z).project(cam)
       const a = ((v.x + 1) / 2) * w
       const b = ((1 - v.y) / 2) * h

@@ -14,7 +14,10 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { lee, type Recorridos, type Sitio } from '../src/ciudad/horarios'
 import { HORARIOS, OSM } from './lib/ciudad/horarios'
-import { enCiudad, simplifica, type LatLon } from './lib/ciudad/transforma'
+import { enCiudad } from '../src/ciudad/proyeccion'
+import { simplifica } from './lib/ciudad/transforma'
+
+type LatLon = { lat: number; lon: number }
 
 const SALIDA = join(dirname(fileURLToPath(import.meta.url)), '..', 'public/data/ciudad-dia')
 /** Lo que puede separar el final de un tramo del comienzo del siguiente. */

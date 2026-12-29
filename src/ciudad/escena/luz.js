@@ -104,6 +104,7 @@ void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.
 
   const dirSol = new THREE.Vector3(...CL[0].sd),
     pv0 = new THREE.Vector3()
+  let sombraEn = 0
   let ahora = 0,
     desde = 0,
     hacia = 0,
@@ -174,6 +175,17 @@ void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.
     pon,
     paso,
     repasa: () => ilumina(ahora),
+    /** La luz de una hora del día, sin transición: el sol va con el reloj. */
+    ponValor(v) {
+      if (Math.abs(v - ahora) < 0.012 && !t0) return
+      t0 = 0
+      hacia = v
+      m.est.noche = v > 1.4
+      ilumina(v)
+      if (performance.now() - sombraEn < 260) return
+      sombraEn = performance.now()
+      m.camara.sombra()
+    },
     valor: () => ahora,
     cambiando: () => t0 > 0,
   }
