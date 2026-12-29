@@ -23,6 +23,7 @@ const RELOJ = new Intl.DateTimeFormat('en-US', {
 })
 
 const MINUTO = 60_000
+const MARGEN = 120
 
 /** @param {number} t @returns {{ fecha: string, hora: string }} la fecha y la hora en Madrid */
 export function enMadrid(t) {
@@ -61,9 +62,9 @@ export function cuadroDe(horario, fecha) {
  * @typedef {{ linea: string, sentido: string, heading: string, label: string,
  *   minutos: number, manana: boolean }} Salida
  *
- * La próxima salida por línea y destino. Un destino que hoy ya no tiene trenes sólo se
- * anuncia para mañana si su sentido entero ha terminado: si no, a mediodía saldría el tren
- * de dentro de dieciocho horas al lado del de dentro de diez minutos.
+ * La próxima salida por línea y destino. Un destino al que le faltan más de `MARGEN` minutos
+ * que al primero de su sentido no se anuncia: en El Clot, València Sud tiene uno o dos trenes al
+ * día, y saldría «704 min» al lado de «25 min».
  *
  * @param {any} horario
  * @param {string} slug
@@ -78,38 +79,35 @@ export function proximas(horario, slug, ahora) {
   const hoy = enMadrid(t).fecha
   const dias = [-1, 0, 1].map((d) => {
     const fecha = masDias(hoy, d)
-    return { d, cuadro: cuadroDe(horario, fecha), desde: comienzo(fecha) }
+    return { cuadro: cuadroDe(horario, fecha), desde: comienzo(fecha) }
   })
 
-  /** @type {(Salida & { dia: number })[]} */
+  /** @type {Salida[]} */
   const halladas = []
   for (const [linea, info] of Object.entries(lineas))
     for (const dir of info.directions ?? []) {
-      /** @type {{ sale: number, dia: number } | null} */
-      let mejor = null
-      for (const { d, cuadro, desde } of dias)
+      let mejor = Infinity
+      for (const { cuadro, desde } of dias)
         for (const m of (cuadro && dir.departures?.[cuadro]) || []) {
           const sale = desde + m * MINUTO
-          if (sale >= t && (!mejor || sale < mejor.sale)) mejor = { sale, dia: d }
+          if (sale >= t && sale < mejor) mejor = sale
         }
-      if (!mejor) continue
-      const reloj = enMadrid(mejor.sale)
+      if (mejor === Infinity) continue
+      const reloj = enMadrid(mejor)
       halladas.push({
         linea,
         sentido: dir.sentido,
         heading: dir.heading,
         label: reloj.hora,
-        minutos: Math.round((mejor.sale - t) / MINUTO),
+        minutos: Math.round((mejor - t) / MINUTO),
         manana: reloj.fecha !== hoy,
-        dia: mejor.dia,
       })
     }
 
-  return halladas
-    .filter(
-      (s) =>
-        s.dia < 1 ||
-        !halladas.some((o) => o.linea === s.linea && o.sentido === s.sentido && o.dia < 1),
-    )
-    .map(({ dia: _, ...s }) => s)
+  return halladas.filter(
+    (s) =>
+      !halladas.some(
+        (o) => o.linea === s.linea && o.sentido === s.sentido && o.minutos + MARGEN < s.minutos,
+      ),
+  )
 }

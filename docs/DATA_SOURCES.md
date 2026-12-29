@@ -837,8 +837,8 @@ overwrites it. Change the bot's SQLite instead.
 ### Metrovalencia GTFS static schedule (L9 + L2 at 4 local stations)
 
 - **Pipeline** — `scrape-fgv-gtfs.ts` → `src/scraper/fgv-gtfs.ts` (parser, fixture `tests/fixtures/fgv-gtfs_2026-12-13/`) + `src/scraper/fgv-gtfs-eleccion.ts` (which feed) → `metro-schedule.json` (departures per station and timetable, and which timetable rules each date) + `metro-dia.json` (the trips of a normal week through those stations)
-- **Source** — FGV's own feed, `metrovalencia.es/google_transit_feed/google_transit.zip`; the **MobilityDatabase mdb-1054** copy only if FGV's cannot be used (it sat on a feed that ended 2025-12-31 all through 2026). Read **date by date** from `calendar.txt` + `calendar_dates.txt`: sorting services into weekday/Saturday/Sunday dropped the Sunday one, which also runs on public holidays. A feed out of force is never written; with none usable the published file stays, and `check:cadence` warns 14 days before it expires
-- **Surfaces** — Direction D topbar L9 chip (real next departure) + StylizedMap `GtfsSchedulePopup` (both directions per line on click)
+- **Source** — FGV's own feed, `metrovalencia.es/google_transit_feed/google_transit.zip`; the **MobilityDatabase mdb-1054** copy (`files.mobilitydatabase.org`) only if FGV's cannot be used. Until 2026-12-29 the adapter read an older address of that copy, last updated in November 2025, whose feed ended 2025-12-31. Read **date by date** from `calendar.txt` + `calendar_dates.txt`: sorting services into weekday/Saturday/Sunday dropped the Sunday one, which also runs on public holidays. A feed out of force is never written; with none usable the published file stays, and `check:cadence` warns 14 days before it expires
+- **Surfaces** — Direction D topbar L9 chip (next scheduled departure) + StylizedMap `GtfsSchedulePopup` (both directions per line on click); `/datos`. No page draws `metro-dia.json` yet
 
 ### Municipal facts (area 57.5 km², 125 m alt., coords, INE/OSM/GeoNames/Commons cross-refs + images)
 

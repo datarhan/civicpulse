@@ -65,6 +65,15 @@ describe('leeFeed: qué trenes circulan cada fecha', () => {
     expect(conDias.semana[7]).toBeUndefined()
   })
 
+  it('el orden de las paradas lo da stop_sequence, no el del fichero', () => {
+    const alReves = leeFeed((n) => {
+      if (n !== 'stop_times.txt') return fichero(n)
+      const [cabecera, ...filas] = fichero(n).trim().split('\n')
+      return [cabecera, ...filas.reverse()].join('\n')
+    })
+    expect(alReves.cuadros).toEqual(feed.cuadros)
+  })
+
   it('un feed que no dice lo que hace falta para, no publica un horario vacío', () => {
     expect(() =>
       leeFeed((n) => (n === 'stop_times.txt' ? fichero(n).split('\n')[0] + '\n' : fichero(n))),

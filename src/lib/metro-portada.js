@@ -6,8 +6,8 @@
  * Hay dos fuentes y no son intercambiables: el GTFS estático de FGV
  * —`public/data/metro-schedule.json`, que `useMetroSchedule` sirve por
  * `findNext(slug, now)`— y la tabla transcrita a mano de fgv.es —`useNextMetro`—.
- * Cada una dice hasta cuándo vale. Durante 2026 el GTFS que leíamos, una copia
- * ajena que nadie renovaba, declaraba `validThrough: 2025-12-31`, y la cabecera
+ * Cada una dice hasta cuándo vale. Durante 2026 el GTFS que leíamos, de una
+ * dirección abandonada, declaraba `validThrough: 2025-12-31`, y la cabecera
  * hacía `gtfs ? gtfs : transcripcion`: publicaba el caducado por el mero hecho de
  * responder, con el descargo del otro debajo. Desde el 29-12-2026 se lee el de la
  * web de FGV; la regla se queda, porque el siguiente también caducará.
@@ -147,6 +147,22 @@ export function vigenciaDe(validez, ahora = new Date()) {
 }
 
 /**
+ * ¿Manda el GTFS sobre la tabla transcrita? En vigor, sí. Con los dos caducados, el menos viejo,
+ * y a igual fecha el GTFS, que es el dato de la fuente. Lo preguntan la portada y el globo de
+ * estación: mientras el globo sólo miraba «en vigor», el día que caducasen los dos la portada
+ * habría dado las horas de uno y el mapa las del otro.
+ *
+ * @param {string | null | undefined} gtfs  hasta cuándo vale el GTFS
+ * @param {string | null | undefined} transcrita  hasta cuándo vale la tabla
+ * @param {Date} [ahora]
+ */
+export function gtfsManda(gtfs, transcrita, ahora = new Date()) {
+  if (estaEnVigor(gtfs, ahora)) return true
+  if (estaEnVigor(transcrita, ahora)) return false
+  return (finDeVigencia(gtfs) ?? -Infinity) >= (finDeVigencia(transcrita) ?? -Infinity)
+}
+
+/**
  * El pie de un horario, el mismo en la portada y en el globo de estación del mapa.
  *
  * `fuente` llega ya escrita en el idioma de quien lee: «FGV GTFS» no se traduce
@@ -183,7 +199,6 @@ function candidatoGtfs(gtfs) {
     afterMidnight: !!salida.afterMidnight,
     heading: salida.heading,
     validoHasta: typeof gtfs?.validThrough === 'string' ? gtfs.validThrough : null,
-    hasta: finDeVigencia(gtfs?.validThrough),
   }
 }
 
@@ -198,7 +213,6 @@ function candidatoTranscripcion(t) {
     afterMidnight: !!t.afterMidnight,
     heading: t.heading || 'València',
     validoHasta: typeof t.scheduleValidUntil === 'string' ? t.scheduleValidUntil : null,
-    hasta: finDeVigencia(t.scheduleValidUntil),
   }
 }
 
@@ -209,24 +223,23 @@ function candidatoTranscripcion(t) {
  *   heading: string, validoHasta: string|null}}
  */
 export function metroDeLaPortada({ gtfs, transcripcion, ahora = new Date() }) {
-  // El GTFS primero en los dos desempates: en vigor manda por ser la fuente, y
-  // caducado empata por fecha, no por preferencia.
-  const candidatos = [candidatoGtfs(gtfs), candidatoTranscripcion(transcripcion)].filter(Boolean)
-  if (!candidatos.length) return null
+  // Un horario en vigor que no trae ningún tren es un dato —un corte por obras—, no una fuente
+  // que falte: la tabla transcrita anunciaría el tren de siempre.
+  if (gtfs?.departures?.length === 0 && estaEnVigor(gtfs.validThrough, ahora)) return null
+  const deGtfs = candidatoGtfs(gtfs)
+  const deTabla = candidatoTranscripcion(transcripcion)
+  // Quién manda se PREGUNTA a `gtfsManda`; no se recalcula aquí. Tenerlo dos veces es cómo la
+  // portada y el globo acabaron una vez publicando dos horarios.
+  const elegido =
+    deGtfs && deTabla
+      ? gtfsManda(deGtfs.validoHasta, deTabla.validoHasta, ahora)
+        ? deGtfs
+        : deTabla
+      : (deGtfs ?? deTabla)
+  if (!elegido) return null
 
-  // La vigencia se PREGUNTA a `estaEnVigor`; no se recalcula aquí. Tenerla dos
-  // veces en el mismo fichero es la misma trampa que tenerla en dos ficheros, y se
-  // vio: una mutación que hacía al predicado devolver siempre `true` sobrevivía a
-  // todas las pruebas de este módulo, porque ninguna pasaba por él — y el globo de
-  // estación del mapa sí pasa.
-  const enVigor = candidatos.filter((c) => estaEnVigor(c.validoHasta, ahora))
-  const elegido = enVigor.length
-    ? enVigor[0]
-    : [...candidatos].sort((a, b) => (b.hasta ?? -Infinity) - (a.hasta ?? -Infinity))[0]
-
-  const { hasta, ...publicable } = elegido
   return {
-    ...publicable,
+    ...elegido,
     vigencia: vigenciaDe(elegido.validoHasta, ahora),
   }
 }

@@ -19,7 +19,7 @@ export function GtfsSchedulePopup({ gtfs, match, name, ahora = new Date() }) {
   const lines = [...new Set(departures.map((d) => d.line))]
   // La vigencia la decide `vigenciaDe`, la regla de la portada. Aquí había otra:
   // `new Date('AAAA-MM-DD')` es la medianoche UTC, así que el último día válido
-  // este globo decía «(referencia)» mientras su padre —que sólo lo pinta en
+  // este globo decía «(referencia)» mientras su padre —que sólo lo pintaba en
   // vigor— y la portada decían que valía.
   const pie = pieDelHorario(
     {
@@ -73,6 +73,13 @@ export function GtfsSchedulePopup({ gtfs, match, name, ahora = new Date() }) {
         )}
       </div>
       <div style={{ borderTop: '1px solid #DCD7C8', paddingTop: 4 }}>
+        {departures.length === 0 && (
+          <div
+            style={{ fontSize: 'var(--fs-micro)', color: 'rgba(11,15,25,.65)', padding: '4px 0' }}
+          >
+            {t('map.estacion.sinTrenes')}
+          </div>
+        )}
         {departures.map((d) => (
           <div
             key={`${d.line}-${d.heading}`}

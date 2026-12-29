@@ -11,12 +11,13 @@
  *
  * Fuente: el feed que FGV publica en su propia web y, si no responde, la copia de
  * MobilityDatabase (mdb-1054). Esta cabecera decía que la dirección de FGV sólo se alcanzaba
- * «desde dentro de su CDN»: responde a cualquiera, y la copia llevaba un año sin moverse.
+ * «desde dentro de su CDN»: responde a cualquiera, y la dirección de la copia que leíamos
+ * llevaba sin moverse desde noviembre de 2025.
  *
  * El análisis es de `src/scraper/fgv-gtfs.ts`; qué feed se usa lo decide
- * `src/scraper/fgv-gtfs-eleccion.ts`. Cuando ninguno sirve y lo publicado sigue en vigor, no
- * escribe: el `generatedAt` se queda en la última lectura buena y su edad la vigila
- * `check:cadence`, igual que la validez que le queda.
+ * `src/scraper/fgv-gtfs-eleccion.ts`. Cuando ninguno sirve no escribe, y si además no se pudo
+ * leer ninguno sale con error. El `generatedAt` se queda en la última lectura buena: su edad y
+ * la validez que le queda las vigila `check:cadence`.
  */
 import { execFileSync } from 'node:child_process'
 import {
@@ -48,7 +49,7 @@ const FUENTES: Pick<Candidato, 'origen' | 'url'>[] = [
   },
   {
     origen: 'espejo',
-    url: 'https://storage.googleapis.com/storage/v1/b/mdb-latest/o/es-valenciana-metrovalencia-gtfs-1054.zip?alt=media',
+    url: 'https://files.mobilitydatabase.org/mdb-1054/latest.zip',
   },
 ]
 
@@ -74,16 +75,39 @@ function publicado(): { hasta: string } | null {
   return d.validThrough ? { hasta: d.validThrough } : null
 }
 
+type Leido = Candidato & { contenido?: ReturnType<typeof prepara> }
+
+/** Los dos ficheros de un feed. Va dentro de cada intento: si no salen, se prueba el siguiente. */
+function prepara(feed: Feed, url: string) {
+  const { semana, fechas, stops } = horarioDeEstaciones(feed)
+  const generatedAt = new Date().toISOString()
+  const source = { feed: 'Metrovalencia (FGV) GTFS static', url }
+  const horario = {
+    generatedAt,
+    source,
+    validFrom: feed.desde,
+    validThrough: feed.hasta,
+    semana,
+    fechas,
+    stops,
+  }
+  const dia = JSON.stringify({ generatedAt, source, ...diaDeMetro(feed) }) + '\n'
+  if (dia.length > TOPE_SEMANA)
+    throw new Error(`metro-dia.json ocuparía ${dia.length} bytes; el tope son ${TOPE_SEMANA}`)
+  return { horario, dia, cuadros: Object.keys(feed.cuadros).length }
+}
+
 async function main() {
   const carpeta = mkdtempSync(join(tmpdir(), 'fgv-gtfs-'))
   const hoy = enMadrid(Date.now()).fecha
-  const candidatos: (Candidato & { feed: Feed | null })[] = []
+  const candidatos: Leido[] = []
   let eleccion = elige([], publicado(), hoy)
   try {
     // De uno en uno: a la copia sólo se le pregunta si el de FGV no sirve.
     for (const fuente of FUENTES) {
       try {
-        candidatos.push({ ...fuente, feed: descarga(fuente.url, carpeta) })
+        const feed = descarga(fuente.url, carpeta)
+        candidatos.push({ ...fuente, feed, contenido: prepara(feed, fuente.url) })
       } catch (err) {
         const e = err as Error & { stderr?: Buffer }
         const error = (e.stderr?.toString().trim() || e.message).split('\n')[0]
@@ -103,38 +127,22 @@ async function main() {
     return
   }
 
-  const { feed, url } = candidatos[eleccion.usa]
-  const { semana, fechas, stops } = horarioDeEstaciones(feed!)
-  const generatedAt = new Date().toISOString()
-  const source = { feed: 'Metrovalencia (FGV) GTFS static', url }
-  const horario = {
-    generatedAt,
-    source,
-    validFrom: feed!.desde,
-    validThrough: feed!.hasta,
-    semana,
-    fechas,
-    stops,
-  }
-  const dia = JSON.stringify({ generatedAt, source, ...diaDeMetro(feed!) }) + '\n'
-  if (dia.length > TOPE_SEMANA)
-    throw new Error(`metro-dia.json ocuparía ${dia.length} bytes; el tope son ${TOPE_SEMANA}`)
-
+  const { horario, dia, cuadros } = candidatos[eleccion.usa].contenido!
   await writeFile(HORARIO, JSON.stringify(horario) + '\n')
   await writeFile(SEMANA, dia)
 
-  for (const [slug, e] of Object.entries(stops)) {
+  for (const [slug, e] of Object.entries(horario.stops)) {
     const partes = Object.values(e.lines)
       .flatMap((l) => l.directions)
       .map((d) => {
-        const n = ([1, 5, 6, 7] as const).map((x) => d.departures[semana[x]]?.length ?? 0)
+        const n = ([1, 5, 6, 7] as const).map((x) => d.departures[horario.semana[x]]?.length ?? 0)
         return `→${d.heading} L${n[0]} V${n[1]} S${n[2]} D${n[3]}`
       })
     console.log(`[fgv-gtfs]   ${slug}: ${partes.join(' · ')}`)
   }
   console.log(
-    `[fgv-gtfs] ${Object.keys(feed!.cuadros).length} cuadros · ${Object.keys(fechas).length} ` +
-      `fechas con el suyo · del ${feed!.desde} al ${feed!.hasta}`,
+    `[fgv-gtfs] ${cuadros} cuadros · ${Object.keys(horario.fechas).length} fechas con el suyo · ` +
+      `del ${horario.validFrom} al ${horario.validThrough}`,
   )
 }
 

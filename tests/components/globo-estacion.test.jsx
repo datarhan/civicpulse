@@ -144,6 +144,26 @@ describe('el globo dice lo que dice la portada, y en valencià', () => {
     expect(pie.textContent).not.toMatch(/referencia/i)
   })
 
+  it('si el GTFS en vigor no trae trenes, lo dice y no pinta los de la tabla', async () => {
+    alas('2026-09-14T12:00:00+02:00')
+    const servido = await (await sirveGtfs('2027-06-30')()).json()
+    servido.fechas = { '2026-09-13': 'x', '2026-09-14': 'x', '2026-09-15': 'x' }
+    globalThis.fetch = vi.fn(async () => new Response(JSON.stringify(servido), { status: 200 }))
+    const { container } = pinta()
+    expect(await screen.findByText(FIRMA_GTFS)).toBeInTheDocument()
+    expect(container.textContent).toContain('no trae trenes')
+    expect(container.textContent).not.toMatch(/\d{2}:\d{2}/)
+  })
+
+  it('con los dos caducados manda el menos viejo, como en la portada', async () => {
+    alas('2027-07-05T12:00:00+02:00')
+    globalThis.fetch = sirveGtfs('2027-06-30')
+    pinta()
+    const pie = await screen.findByText(FIRMA_GTFS)
+    expect(pie.textContent).toContain('FGV GTFS (2027)')
+    expect(pie.textContent).toContain('REFERENCIA')
+  })
+
   it('la tabla transcrita caducada es REFERENCIA, no «válido hasta»', async () => {
     alas('2027-01-15T12:00:00+01:00')
     globalThis.fetch = sirveGtfs('2025-12-31')

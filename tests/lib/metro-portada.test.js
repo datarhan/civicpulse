@@ -23,6 +23,7 @@ import { describe, expect, it } from 'vitest'
 import { CATALOGUE } from '../../src/i18n'
 import {
   estaEnVigor,
+  gtfsManda,
   metroDeLaPortada,
   pieDelHorario,
   vigenciaDe,
@@ -211,6 +212,20 @@ describe('estaEnVigor · la regla, a solas', () => {
   })
 })
 
+describe('gtfsManda: la elección, para quien no pinta la portada', () => {
+  it('en vigor manda siempre; caducado, sólo si es el menos viejo de dos caducados', () => {
+    const el1demarzo = new Date('2027-03-01T12:00:00+01:00')
+    const enJulio = new Date('2027-07-05T12:00:00+02:00')
+    expect(gtfsManda('2027-06-30', '2026-12-31', el1demarzo)).toBe(true)
+    expect(gtfsManda('2027-06-30', '2026-12-31', enJulio)).toBe(true)
+    expect(gtfsManda('2025-12-31', '2026-12-31', AHORA)).toBe(false)
+    expect(gtfsManda('2025-12-31', '2026-12-31', enJulio)).toBe(false)
+    expect(gtfsManda('2027-06-30', '2027-12-31', enJulio)).toBe(false)
+    expect(gtfsManda('2027-06-30', '2027-06-30', enJulio)).toBe(true)
+    expect(gtfsManda(null, '2026-12-31', enJulio)).toBe(false)
+  })
+})
+
 describe('metroDeLaPortada · ausencia, no cero', () => {
   it('sin ninguna fuente devuelve null, no un hueco con forma de salida', () => {
     expect(metroDeLaPortada({ gtfs: null, transcripcion: null, ahora: AHORA })).toBeNull()
@@ -225,6 +240,16 @@ describe('metroDeLaPortada · ausencia, no cero', () => {
       ahora: AHORA,
     })
     expect(r.origen).toBe('transcripcion')
+  })
+
+  it('si el GTFS en vigor dice que no hay trenes, no se inventa uno de la tabla', () => {
+    // Un corte por obras: el feed cubre la fecha y no trae ningún tren. La tabla transcrita no
+    // sabe de obras y anunciaría el de siempre.
+    const corte = { transcripcion: transcrito('2027-12-31'), ahora: AHORA }
+    expect(metroDeLaPortada({ gtfs: gtfs('2027-01-01', []), ...corte })).toBeNull()
+    expect(metroDeLaPortada({ gtfs: gtfs('2025-12-31', []), ...corte }).origen).toBe(
+      'transcripcion',
+    )
   })
 
   it('una validez ilegible no se lee como vigente', () => {

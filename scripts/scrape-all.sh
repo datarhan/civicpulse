@@ -162,10 +162,10 @@ SCRAPERS=(
 #     it keeps is why that matters: SINAC shows only the latest bulletins, so a
 #     long gap loses the ones that rotate off the page. check:cadence watches it.
 #   - scrape:fgv-gtfs — el horario del metro, de la web de FGV. Que un runner llegue
-#     a metrovalencia.es está SIN MEDIR. El adaptador no escribe si ningún feed
-#     sirve, así que un fallo blando no estropea nada: lo publicado vale hasta la
-#     fecha que él mismo dice, y check:cadence avisa catorce días antes de esa
-#     fecha y también si lleva catorce días sin leerse.
+#     a metrovalencia.es está SIN MEDIR: mismo caso que sindic-expedientes, en
+#     blando y con su refresco garantizado en scrape-ci-blocked.sh. El adaptador
+#     no escribe si ningún feed sirve, y lo publicado vale hasta la fecha que él
+#     mismo dice; check:cadence avisa catorce días antes de esa fecha.
 #   - scrape:consell-cv — two near-static yearly GVA tables. The adapter now
 #     refuses to write a partial snapshot when a year is unreachable (that
 #     would delete the missing year's resoluciones), so an upstream blip

@@ -94,10 +94,14 @@ describe('proximas', () => {
     else process.env.TZ = TZ
   })
 
-  it('en El Clot, un destino sin más trenes hoy no se anuncia para mañana si otro sigue', () => {
-    const p = alas('2027-01-11T12:00:00+01:00', 'el-clot')
-    expect(p.map((x) => x.sentido)).toEqual(expect.arrayContaining(['ida', 'vuelta']))
-    for (const x of p) expect(x.manana, x.heading).toBe(false)
+  it('en El Clot no sale un destino al que le faltan horas si otro del mismo sentido sale ya', () => {
+    // València Sud tiene uno o dos trenes al día, y los de Torrent también pasan por allí:
+    // «704 min» al lado de «25 min» no le sirve a nadie.
+    const a = (iso) => alas(iso, 'el-clot').map((x) => x.heading)
+    expect(a('2027-01-11T10:00:00+01:00')).toEqual(['Llíria', 'Torrent Avinguda'])
+    expect(a('2027-01-11T23:50:00+01:00')).toEqual(['Llíria', 'Torrent Avinguda'])
+    // Y cuando de verdad va a salir, sale con su destino.
+    expect(a('2027-01-11T22:50:00+01:00')).toContain('València Sud')
   })
 
   it('ausencia no es cero: sin estación, sin horario o con el formato viejo, nada', () => {

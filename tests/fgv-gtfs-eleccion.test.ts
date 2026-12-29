@@ -39,14 +39,16 @@ describe('elige: de qué feed sale el horario', () => {
       { hasta: '2027-06-30' },
       HOY,
     )
-    expect(r).toMatchObject({ usa: null, salida: 0 })
+    // Sale con error: no haber podido leer nada no es una pasada buena, aunque el fichero valga.
+    expect(r).toMatchObject({ usa: null, salida: 1 })
     expect(r.motivo).toMatch(/timeout/)
     expect(r.motivo).toMatch(/2025-12-31/)
   })
 
   it('el espejo en vigor sólo sustituye al publicado si acaba después', () => {
     const e = [caido('fgv'), espejo('2026-12-13', '2027-06-30')]
-    expect(elige(e, { hasta: '2027-06-30' }, HOY).usa).toBeNull()
+    // Leída y conforme con lo publicado: nada que escribir, y no es un fallo.
+    expect(elige(e, { hasta: '2027-06-30' }, HOY)).toMatchObject({ usa: null, salida: 0 })
     expect(elige(e, { hasta: '2025-12-31' }, HOY).usa).toBe(1)
   })
 

@@ -89,9 +89,9 @@ export const DEFAULT_EXPECTATIONS: DatasetExpectation[] = [
     'ctbg.json',
     'transparency-docs.json',
   ].map((file) => ({ file, cls: 'nightly' as const, maxAgeDays: 3 })),
-  // El horario del metro. Su adaptador no escribe cuando FGV no responde y lo publicado sigue
-  // en vigor, así que dos semanas de edad quieren decir que la nocturna no llega a FGV y toca
-  // pasarlo a `scrape-ci-blocked.sh`. Y la validez se mira aparte.
+  // El horario del metro. Su adaptador no escribe cuando no puede leer ningún feed, así que dos
+  // semanas de edad quieren decir que ni la nocturna ni `scrape-ci-blocked.sh` llegan a FGV. Y
+  // la validez se mira aparte: un horario caducado también puede ser de esta mañana.
   ...['metro-schedule.json', 'metro-dia.json'].map((file) => ({
     file,
     cls: 'nightly' as const,
