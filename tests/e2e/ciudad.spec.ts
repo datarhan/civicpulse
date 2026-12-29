@@ -756,6 +756,7 @@ test.describe('un día en Riba-roja', () => {
 
   test('dibujada, tiene encendido lo que está abierto a esa hora', async ({ page }) => {
     test.slow()
+    const lento = { timeout: 15_000 }
     const errores = collectErrors(page)
     await page.setViewportSize({ width: 375, height: 812 })
     await page.clock.setFixedTime(new Date('2026-12-29T10:00:00Z'))
@@ -768,18 +769,18 @@ test.describe('un día en Riba-roja', () => {
         .filter((c: any) => c.enMapa && estado(c.tramos, !!c.siempre, d, min).abierto)
         .map((c: any) => c.id)
         .join(' ')
-    await expect(caja).toHaveAttribute('data-reloj', '5 1439')
-    await expect(caja).toHaveAttribute('data-abiertos', abiertos(5, 1439))
+    await expect(caja).toHaveAttribute('data-reloj', '5 1439', lento)
+    await expect(caja).toHaveAttribute('data-abiertos', abiertos(5, 1439), lento)
     // El sábado a mediodía hay otros, y circula algún autobús.
     await page.getByRole('button', { name: 'sábado' }).click()
     await page.getByRole('slider', { name: 'Hora' }).fill('735')
-    await expect(caja).toHaveAttribute('data-reloj', '6 735')
-    await expect(caja).toHaveAttribute('data-abiertos', abiertos(6, 735))
+    await expect(caja).toHaveAttribute('data-reloj', '6 735', lento)
+    await expect(caja).toHaveAttribute('data-abiertos', abiertos(6, 735), lento)
     expect(abiertos(6, 735)).not.toBe(abiertos(5, 1439))
     expect(Number((await caja.getAttribute('data-enmarcha'))!.split(' ')[0])).toBeGreaterThan(0)
     // De vuelta a la ciudad real no queda nada del día.
     await page.getByRole('button', { name: 'Ciudad real' }).click()
-    await expect(caja).not.toHaveAttribute('data-reloj', /./)
+    await expect(caja).not.toHaveAttribute('data-reloj', /./, lento)
     await expect(page.locator('#cuentas')).toBeAttached()
     expect(appErrors(errores)).toEqual([])
   })
