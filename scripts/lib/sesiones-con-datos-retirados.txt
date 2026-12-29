@@ -1,0 +1,3 @@
+# <plenoId> <huecos>. Ver src/scraper/dato-retirado.ts.
+1r6yy0 1
+1wum8h8 9

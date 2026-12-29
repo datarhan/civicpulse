@@ -21,8 +21,7 @@
  * that leaked last time is a gate that catches nothing next time — the same
  * reason `DATA_INTEGRITY` rule 1 says export the enum instead of restating it.
  */
-import { execFileSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { ficherosDeGit, leerDeGit } from './lib/ficheros-de-git'
 
 /**
  * Credential shapes. Each needs enough trailing entropy that prose cannot trip
@@ -64,25 +63,16 @@ const ALLOW = [
 const BINARY_EXT =
   /\.(png|jpe?g|gif|webp|avif|ico|pdf|zip|gz|tgz|woff2?|ttf|otf|eot|mp[34]|m4a|ogg|opus|wav|mov|mp4|webm)$/i
 
-function trackedFiles(stagedOnly: boolean): string[] {
-  const args = stagedOnly ? ['diff', '--cached', '--name-only', '--diff-filter=ACMR'] : ['ls-files']
-  const out = execFileSync('git', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
-  return out
-    .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean)
-}
-
 function main() {
   const stagedOnly = process.argv.includes('--staged')
-  const files = trackedFiles(stagedOnly)
+  const files = ficherosDeGit(stagedOnly)
   // A run must prove it did work: scanned / skipped-with-reason, never folded
   // together. "0 secrets" over 0 files scanned is the all-clear that means
   // nothing, and this repo has printed that one before.
   let scanned = 0
   let skippedBinary = 0
   let skippedAllowed = 0
-  let skippedMissing = 0
+  const unreadable: string[] = []
   const hits: Array<{ file: string; line: number; name: string; sample: string }> = []
 
   for (const f of files) {
@@ -94,18 +84,16 @@ function main() {
       skippedBinary += 1
       continue
     }
-    let text: string
-    try {
-      // No size skip. The first draft capped at 8 MB "with room to spare" and
-      // then skipped exactly one file — `pleno-claims-verified.json`, 9 MB,
-      // the monolith every claim passes through and the likeliest place for a
-      // machine-written error string to land. A gate with a hole shaped like
-      // the biggest file in the repo is the "green by not running" defect this
-      // project keeps paying for. Reading 9 MB costs milliseconds; the cap
-      // bought nothing and cost the one file that mattered.
-      text = readFileSync(f, 'utf8')
-    } catch {
-      skippedMissing += 1
+    // No size skip. The first draft capped at 8 MB "with room to spare" and
+    // then skipped exactly one file — `pleno-claims-verified.json`, 9 MB,
+    // the monolith every claim passes through and the likeliest place for a
+    // machine-written error string to land. A gate with a hole shaped like
+    // the biggest file in the repo is the "green by not running" defect this
+    // project keeps paying for. Reading 9 MB costs milliseconds; the cap
+    // bought nothing and cost the one file that mattered.
+    const text = leerDeGit(f, stagedOnly)
+    if (text === null) {
+      unreadable.push(f)
       continue
     }
     scanned += 1
@@ -129,11 +117,18 @@ function main() {
   }
 
   const scope = stagedOnly ? 'staged' : 'tracked'
+  if (stagedOnly && unreadable.length) {
+    // About to be committed and nobody looked inside: not a pass.
+    console.error(`[check:secrets] could not read ${unreadable.length} staged file(s):`)
+    for (const f of unreadable) console.error(`  ${f}`)
+    process.exitCode = 1
+  }
   if (hits.length === 0) {
+    if (process.exitCode) return
     console.log(
       `[check:secrets] ${scanned} ${scope} file(s) scanned · 0 secret(s) · ` +
         `skipped ${skippedBinary} binary, ${skippedAllowed} allow-listed, ` +
-        `${skippedMissing} unreadable`,
+        `${unreadable.length} unreadable`,
     )
     if (scanned === 0) {
       // Nothing scanned is not nothing found.

@@ -28,6 +28,7 @@ const SCRIPTS = [
   'scripts/scrape-ci-blocked.sh',
   'scripts/lib/cron-git.sh',
   'scripts/lib/claude-probe.sh',
+  'scripts/lib/sesiones-con-datos-retirados.txt',
 ]
 
 /** The file a concurrent subagent had staged when f182c61 swept it up. */

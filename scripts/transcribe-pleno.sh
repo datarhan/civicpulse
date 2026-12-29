@@ -86,6 +86,19 @@ exige_motor_fiel "$WHISPER_ENGINE" || exit 2
 . "$REPO_ROOT/scripts/lib/ytdlp-reintentos.sh"
 VIDEOS_JSON="$REPO_ROOT/public/data/pleno-videos.json"
 TRANSCRIPT_DIR="$REPO_ROOT/public/data/pleno-transcripts"
+
+# Una transcripción con un dato personal retirado no se vuelve a oír: el motor lo
+# traería otra vez. Ver src/scraper/dato-retirado.ts. Si la lista no se puede leer
+# tampoco se transcribe: «no pude mirar» no es «no está».
+RETIRADOS="$REPO_ROOT/scripts/lib/sesiones-con-datos-retirados.txt"
+if [ ! -r "$RETIRADOS" ]; then
+  echo "[transcribe] no se puede leer la lista de datos retirados: no se transcribe." >&2
+  exit 2
+elif [ -n "$(awk -v id="$PLENO_ID" '$1 == id' "$RETIRADOS")" ]; then
+  echo "[transcribe] $PLENO_ID tiene un dato personal retirado: no se regenera." >&2
+  exit 2
+fi
+
 WORKDIR="$(mktemp -d -t civicpulse-pleno-XXXXXX)"
 CURL_AUTH_CONF="$WORKDIR/curl-auth.conf"
 (umask 077; : > "$CURL_AUTH_CONF")
