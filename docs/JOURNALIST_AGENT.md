@@ -339,7 +339,11 @@ fetch|pdf|chrome`; `trust` is never accepted from the file — it comes from
   sentence is rewritten («nació en 1966»); in an excerpt or an earlier ledger row
   the cut is marked («[…] 1966»). `promote-report` applies the same rule to what it publishes and
   refuses a draft whose text gives a birth date its identity card lacks; drafts
-  keep the full date. A spelling the rule does not know stops it: it never says
+  keep the full date. It also refuses a full date that MAY be the birth without
+  saying so — «(Valencia, 11 de julio de 1951)», or a bare day in a CV excerpt:
+  any day from 1930 to 2009 when the card has no date, only that year's when it
+  has one. A person looks at the fields it names: if it is the birth, put it in
+  `identity.dateOfBirth`; if none is, `--ack-not-birth-date`. A spelling the rule does not know stops it: it never says
   it removed what is still there. No age is shown: a year does not give one.
 - **…and a seventh, `timeline[<index>].label`** (2026-10-18), to reword one
   dated event — a 2023 row still said a councillor «percibe» a salary the

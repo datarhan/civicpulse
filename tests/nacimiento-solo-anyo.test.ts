@@ -7,7 +7,11 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { TEXTO_RETIRADO } from '../src/lib/texto-retirado.js'
-import { dejarSoloAnyo, nacimientosEnteros } from '../src/scraper/journalist/nacimiento'
+import {
+  dejarSoloAnyo,
+  nacimientosEnteros,
+  posiblesNacimientos,
+} from '../src/scraper/journalist/nacimiento'
 import { rechazoDeRecorte } from '../src/scraper/journalist/redaccion'
 import { validateReportsSnapshot, type JournalistReport } from '../src/scraper/journalist'
 import { exportSoulMarkdown } from '../src/scraper/journalist-soul-export'
@@ -148,6 +152,57 @@ describe('sólo el año de nacimiento', () => {
     expect(nacimientosEnteros(n)).toEqual(['curatorNotes'])
   })
 
+  /** Un informe publicado con la tarjeta que se diga y esa frase en un extracto. */
+  const conTarjeta = (dateOfBirth: string | null, excerpt: string) => {
+    const r = dejarSoloAnyo(conFecha('x'))!.report
+    for (const s of r.sections) if (s.kind === 'identity') s.payload.dateOfBirth = dateOfBirth
+    r.sources = [{ ...r.sources.find((s) => s.kind !== 'local-snapshot')!, excerpt }]
+    return r
+  }
+
+  it.each([
+    'Alguien Apellido (Valencia, 11 de julio de 1951) es concejal.',
+    'CURRÍCULUM 15 ENERO 1951 VALÈNCIA alguien@example.org',
+    'CV · 15ENERO1951 · taller',
+    'València, 3 d’agost de 1951. Estudis: ADE.',
+    'Datos: 11/07/1951, casado.',
+    'Datos: 1951-07-11, casado.',
+    'Datos: 1.º de julio del año 1951.',
+    'Datos: once de julio de 1951.',
+    'Datos: julio 11, 1951.',
+  ])('sin fecha en la tarjeta, para ante «%s»', (texto) => {
+    const r = conTarjeta(null, texto)
+    expect(nacimientosEnteros(r)).toEqual([])
+    expect(posiblesNacimientos(r)).toEqual(['sources.0.excerpt'])
+  })
+
+  it('con el año en la tarjeta, sólo duda de las fechas de ese año y del paréntesis de lugar', () => {
+    const acto = 'Gerente desde el 1 de marzo de 1986; BOP de 01-05-2007.'
+    expect(posiblesNacimientos(conTarjeta('1951', acto))).toEqual([])
+    expect(posiblesNacimientos(conTarjeta(null, acto))).toEqual(['sources.0.excerpt'])
+    expect(posiblesNacimientos(conTarjeta('1951', `${acto} 15 ENERO 1951`))).toHaveLength(1)
+    const otro = 'Alguien (Valencia, 11 de julio de 1985) es concejal.'
+    expect(posiblesNacimientos(conTarjeta('1951', otro))).toHaveLength(1)
+  })
+
+  it('no duda de una fecha de este mandato, de un año suelto ni de las fechas de las fuentes', () => {
+    const r = conTarjeta(null, 'Pleno del 17 de junio de 2023. Licenciada en 1998. Ley 7/1985.')
+    r.sources[0].publishedAt = '2007-05-01'
+    r.sources[0].url = 'https://x.es/2007-05-01/a'
+    expect(posiblesNacimientos(r)).toEqual([])
+  })
+
+  it.each(['Nacida en Madrid', 'Nace', 'Nacimiento', 'Naix a València', 'Nació en Madrid'])(
+    'en la cronología, «%s» con día es un nacimiento entero',
+    (label) => {
+      const r = conTarjeta(null, 'x')
+      const cron = r.sections.find((s) => s.kind === 'timeline')!
+      if (cron.kind === 'timeline')
+        cron.payload.events[0] = { ...cron.payload.events[0], date: '1951-07-11', label }
+      expect(nacimientosEnteros(r)).toHaveLength(1)
+    },
+  )
+
   it('ningún informe publicado da un nacimiento con día y mes', () => {
     const items = JSON.parse(SNAP).items as JournalistReport[]
     const conAnyo = items.filter((r) =>
@@ -156,5 +211,6 @@ describe('sólo el año de nacimiento', () => {
     // Que haya mirado algo: los quince que llevan su año.
     expect(conAnyo.length).toBeGreaterThanOrEqual(15)
     expect(items.flatMap((r) => nacimientosEnteros(r).map((c) => `${r.id} ${c}`))).toEqual([])
+    expect(items.flatMap((r) => posiblesNacimientos(r).map((c) => `${r.id} ${c}`))).toEqual([])
   })
 })

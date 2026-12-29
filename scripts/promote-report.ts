@@ -40,7 +40,11 @@ import {
   type JournalistReportDraft,
   type JournalistReportsSnapshot,
 } from '../src/scraper/journalist'
-import { dejarSoloAnyo, nacimientosEnteros } from '../src/scraper/journalist/nacimiento'
+import {
+  dejarSoloAnyo,
+  nacimientosEnteros,
+  posiblesNacimientos,
+} from '../src/scraper/journalist/nacimiento'
 import { pruneUncitedSources } from '../src/scraper/journalist-agent/builders'
 import { blocks, checkCitations, type ReportLike } from '../src/scraper/citation-check'
 import { classifyUrl, type UrlVerdict } from './lib/doc-fetch'
@@ -64,7 +68,7 @@ function usage(): never {
   process.stderr.write(
     'Usage:\n' +
       '  npm run promote-report -- <assignmentId> [--curator "<name>"] [--curator-notes "<text>"] \\\n' +
-      '      [--ack-legal-review] [--edit] [--skip-citation-check]\n',
+      '      [--ack-legal-review] [--ack-not-birth-date] [--edit] [--skip-citation-check]\n',
   )
   process.exit(2)
 }
@@ -74,6 +78,7 @@ interface Opts {
   curator: string
   curatorNotes?: string
   ackLegalReview: boolean
+  ackNotBirthDate: boolean
   edit: boolean
   skipCitationCheck: boolean
 }
@@ -83,6 +88,7 @@ function parseArgs(argv: string[]): Opts {
     assignmentId: '',
     curator: 'civicpulse-curator',
     ackLegalReview: false,
+    ackNotBirthDate: false,
     skipCitationCheck: false,
     edit: false,
   }
@@ -91,6 +97,7 @@ function parseArgs(argv: string[]): Opts {
     if (a === '--curator') o.curator = argv[++i]
     else if (a === '--curator-notes') o.curatorNotes = argv[++i]
     else if (a === '--ack-legal-review') o.ackLegalReview = true
+    else if (a === '--ack-not-birth-date') o.ackNotBirthDate = true
     else if (a === '--skip-citation-check') o.skipCitationCheck = true
     else if (a === '--edit') o.edit = true
     else if (a === '-h' || a === '--help') usage()
@@ -305,6 +312,22 @@ async function main(): Promise<void> {
     )
     process.exit(1)
   }
+
+  // Una fecha que el texto no llama nacimiento pero puede serlo: decide una persona.
+  const posibles = posiblesNacimientos(report)
+  if (posibles.length && !opts.ackNotBirthDate) {
+    process.stderr.write(
+      `[promote-report] REFUSE: hay fechas con día que podrían ser el nacimiento del cargo, ` +
+        `en: ${posibles.join(' · ')}\n` +
+        `  · si lo es, ponla en identity.dateOfBirth y se publicará sólo el año.\n` +
+        `  · si no lo es ninguna, repite con --ack-not-birth-date.\n`,
+    )
+    process.exit(1)
+  }
+  if (posibles.length)
+    process.stdout.write(
+      `[promote-report] --ack-not-birth-date: publicadas como fechas de otra cosa, en: ${posibles.join(' · ')}\n`,
+    )
 
   // Run BEFORE --edit returns: the point of --edit is to see what would be
   // published, and "would this be refused?" is part of that.

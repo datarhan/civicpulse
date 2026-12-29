@@ -172,14 +172,23 @@ function camposCon(report: JournalistReport, tiene: (t: string) => boolean): str
   return en
 }
 
+const ANYO_VIEJO = '(?:19[3-9]\\d|200\\d)'
+const UN_MES = `(?:${MESES.join('|')})(?!\\p{L})\\.?`
+const UN_DIA = `(?:\\d{1,2}(?:\\.?[ºª]|er)?|(?<!\\p{L})(?:${DIAS.join('|')})(?!\\p{L}))`
+const DEL_ANYO = '[-/.,\\s]*(?:del?\\s+)?(?:año\\s+|any\\s+)?'
+/** Un día entero de un año en que pudo nacer un cargo: 1930–2009. */
 const ALGUN_DIA =
-  `(?:\\d{1,2}(?:\\s+(?:de\\s+|d[’']\\s*)?|[-/.]\\s*)(?:(?:${MESES.join('|')})(?!\\p{L})\\.?|\\d{1,2})` +
-  `(?:[-/.,\\s]*(?:del?\\s+)?)(?:19[3-9]\\d|200\\d)|(?:19[3-9]\\d|200\\d)-\\d{2}-\\d{2})(?!\\d)`
-const NACER = '(?:nacid[oa]|nació|nace|nacimiento|naixement|nascut|nascuda|va nàixer)'
+  `(?:${UN_DIA}[-/.\\s]*(?:de\\s+|d[’']\\s*)?${UN_MES}${DEL_ANYO}${ANYO_VIEJO}|` +
+  `${UN_MES}\\s*\\d{1,2}(?:\\s*,\\s*|\\s+)(?:de\\s+)?${ANYO_VIEJO}|` +
+  `\\d{1,2}(?:\\s*[-/.]\\s*|\\s+)\\d{1,2}(?:\\s*[-/.]\\s*|\\s+)${ANYO_VIEJO}|` +
+  `${ANYO_VIEJO}\\s*[-/.]\\s*\\d{2}\\s*[-/.]\\s*\\d{2})(?!\\d)`
+const NACER = '(?:nacid[oa]|nació|nace|nacimiento|naixement|naix|nascut|nascuda|va nàixer)'
 const SIN_FICHA = new RegExp(
   `(?<!\\p{L})${NACER}(?!\\p{L})[^.;\\d]{0,60}(?<!\\d)${ALGUN_DIA}|PRESENTACIÓN\\s+${ALGUN_DIA}`,
   'iu',
 )
+
+const NACE_AL_EMPEZAR = new RegExp(`^${NACER}(?!\\p{L})`, 'iu')
 
 /**
  * Campos que dan un nacimiento con día y mes, esté o no en la tarjeta de identidad:
@@ -192,9 +201,42 @@ export function nacimientosEnteros(report: JournalistReport): string[] {
       en.push(`sections.${i}.payload.dateOfBirth`)
     if (s.kind === 'timeline')
       s.payload.events.forEach((e, k) => {
-        if (/^(?:nace|nacimiento)(?!\p{L})/iu.test(e.label) && COMPLETA.test(e.date))
+        if (NACE_AL_EMPEZAR.test(e.label) && COMPLETA.test(e.date))
           en.push(`sections.${i}.payload.events.${k}.date`)
       })
   })
   return en
+}
+
+const CUALQUIERA = new RegExp(`(?<!\\d)${ALGUN_DIA}`, 'giu')
+/** «(Valencia, 11 de julio de 1985)»: lugar y día entre paréntesis, tras un nombre. */
+const TRAS_LUGAR = new RegExp(`\\(\\p{Lu}[^()\\d]{1,60},\\s*(?:el\\s+)?${ALGUN_DIA}`, 'iu')
+/** Direcciones y campos de fecha: lo que dicen es cuándo se publicó o se leyó algo. */
+const SIN_PROSA = new Set([
+  ...INTOCABLES,
+  'date',
+  'publishedAt',
+  'retrievedAt',
+  'archivedAt',
+  'generatedAt',
+  'promotedAt',
+  'correctedAt',
+])
+
+/**
+ * Campos con una fecha que PUEDE ser el nacimiento sin que el texto lo diga: el
+ * lugar y el día tras el nombre, o un día suelto en el extracto de un CV. Sin
+ * fecha en la tarjeta vale cualquier día de 1930 a 2009; con el año, los de ese
+ * año. No sabe si lo es —un nombramiento de 1986 también sale—, así que quien
+ * promociona lo mira y lo dice (`--ack-not-birth-date`).
+ */
+export function posiblesNacimientos(report: JournalistReport): string[] {
+  const identidad = report.sections.find((s) => s.kind === 'identity')
+  const suyo = (identidad?.kind === 'identity' && identidad.payload.dateOfBirth) || null
+  const anyo = suyo?.slice(0, 4)
+  const seguros = new Set(nacimientosEnteros(report))
+  return camposCon(report, (t) => {
+    if (TRAS_LUGAR.test(t)) return true
+    return [...t.matchAll(CUALQUIERA)].some(([d]) => !anyo || d.includes(anyo))
+  }).filter((c) => !seguros.has(c) && !SIN_PROSA.has(c.split('.').at(-1)!))
 }
