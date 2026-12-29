@@ -872,6 +872,10 @@
     font-size: var(--fs-meta);
     line-height: 1.35;
   }
+  /* Sin la ciudad no hay torres que explicar, y taparía el botón de dibujarla. */
+  .cp-ciudad__marco:has([data-aviso]:not([data-aviso='lista'])) .cp-ciudad__resumen {
+    display: none;
+  }
   .cp-ciudad__resumen .cp-ciudad__clave {
     margin-top: 3px;
     font-size: var(--fs-micro);
