@@ -899,6 +899,269 @@
   }
 }
 
+/* ───────── un día, con sus horarios ───────── */
+.cp-ciudad__accesos:only-child {
+  margin-left: auto;
+}
+.cp-ciudad .cp-ciudad__periodo [role='tab'][aria-selected='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__capas {
+  display: flex;
+  gap: 6px;
+}
+.cp-ciudad :is(.cp-ciudad__capas, .cp-ciudad__dias) button,
+.cp-ciudad .cp-ciudad__ritmo {
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: var(--fs-meta);
+}
+.cp-ciudad .cp-ciudad__capas button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad .cp-ciudad__capas [aria-pressed='true'] {
+  background: #ffffff24;
+  border-color: #ffffff80;
+  color: var(--ciudad-tinta);
+}
+.cp-ciudad__capas i,
+.cp-ciudad__tarea i,
+.cp-ciudad__salida > i {
+  flex: none;
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+}
+.cp-ciudad__tarea i {
+  margin-right: 7px;
+}
+.cp-ciudad__capas [aria-pressed='false'] i {
+  opacity: 0.35;
+}
+.cp-ciudad__hora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 4px;
+}
+.cp-ciudad__hora output {
+  min-width: 5ch;
+  font-size: var(--fs-page);
+  font-weight: 500;
+}
+.cp-ciudad__dias {
+  display: flex;
+  gap: 3px;
+}
+.cp-ciudad .cp-ciudad__dias button {
+  width: 34px;
+  padding: 0;
+}
+.cp-ciudad .cp-ciudad__dias [aria-pressed='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__pulsar {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+.cp-ciudad .cp-ciudad__ritmo {
+  position: relative;
+  min-width: 68px;
+}
+.cp-ciudad__reloj .cp-ciudad__marcas i {
+  visibility: visible;
+}
+.cp-ciudad__salida {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px;
+  font-size: var(--fs-aux);
+  line-height: 1.3;
+}
+.cp-ciudad__salida small {
+  display: block;
+  color: var(--ciudad-apagada);
+  font-size: var(--fs-micro);
+}
+.cp-ciudad__salida b {
+  white-space: nowrap;
+  font-size: var(--fs-micro);
+  font-weight: 400;
+  text-align: right;
+}
+.cp-ciudad__salida b span:first-child {
+  font-size: var(--fs-aux);
+  font-weight: 500;
+}
+.cp-ciudad__tarea {
+  padding-bottom: 8px;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__tarea > p {
+  margin: 2px 6px;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__tarea > p:first-child {
+  color: var(--ciudad-tinta);
+  font-size: var(--fs-aux);
+  font-weight: 600;
+}
+.cp-ciudad__sitio[data-abierto='false'] .cp-ciudad__ficha {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+.cp-ciudad__sitio[data-abierto='true'] .cp-ciudad__falta {
+  color: var(--ciudad-oro);
+}
+.cp-ciudad__sin {
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__panel .cp-ciudad__sin li {
+  padding: 3px 6px;
+}
+.cp-ciudad__horario {
+  margin: 0 6px 8px;
+  font-size: var(--fs-aux);
+}
+.cp-ciudad__horario dt {
+  color: var(--ciudad-apagada);
+  font-size: var(--fs-meta);
+}
+.cp-ciudad__horario dd {
+  margin: 0 0 4px;
+}
+.cp-ciudad__panel-cuerpo a {
+  color: var(--ciudad-tinta);
+  text-decoration: underline;
+}
+[data-modo='dia'] .cp-ciudad__tarjeta {
+  bottom: 164px;
+}
+/* Lo que circula, los sitios y las zonas. */
+.cp-ciudad__rotulos [data-clase] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.cp-ciudad__rotulos [data-clase] :is(b, i, svg) {
+  flex: none;
+  font-weight: 600;
+}
+.cp-ciudad__rotulos [data-clase] svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cp-ciudad__rotulos [data-sitio] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cp-ciudad__rotulos [data-clase='abierto'] {
+  background: #fff6dd;
+  color: #2a2212;
+  border-bottom: 3px solid var(--tono);
+}
+.cp-ciudad__rotulos [data-clase='entrada'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+}
+.cp-ciudad__rotulos [data-clase='cerrado'] {
+  padding: 5px;
+  border-radius: 50%;
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__rotulos [data-clase='cerrado'] b {
+  display: none;
+}
+.cp-ciudad__rotulos :is([data-clase='bus'], [data-clase='tren']) {
+  background: var(--tono);
+  color: #1a1408;
+  border: 2px solid #14181f;
+}
+.cp-ciudad__rotulos [data-clase='zona'] {
+  border: 1px solid #ffffff55;
+}
+.cp-ciudad__rotulos [data-clase='zona'] i {
+  width: 10px;
+  height: 10px;
+}
+@container ciudad (max-width: 819px) {
+  .cp-ciudad__rotulos [data-clase] {
+    padding: 2px 7px;
+    font-size: var(--fs-micro);
+  }
+  .cp-ciudad__capas i {
+    display: none;
+  }
+  .cp-ciudad .cp-ciudad__reloj {
+    gap: 8px;
+  }
+  .cp-ciudad__hora {
+    gap: 4px;
+  }
+  .cp-ciudad__hora output {
+    font-size: var(--fs-head);
+  }
+  .cp-ciudad__dias {
+    gap: 1px;
+  }
+  .cp-ciudad .cp-ciudad__dias button {
+    width: 24px;
+  }
+  .cp-ciudad .cp-ciudad__ritmo {
+    min-width: 54px;
+    padding: 0 4px;
+  }
+  .cp-ciudad .cp-ciudad__capas button {
+    padding: 0 9px;
+  }
+  /* El reloj se ve siempre: el panel acaba encima de él. */
+  [data-modo='dia'] .cp-ciudad__panel {
+    inset: 60px 8px 152px;
+    height: auto;
+    max-height: none;
+    border-radius: var(--r-card);
+  }
+  [data-modo='dia'] .cp-ciudad__mandos {
+    top: 60px;
+  }
+}
+
+.cp-ciudad-linea {
+  margin-top: 8px;
+  max-width: 76ch;
+  line-height: 1.6;
+}
+.cp-ciudad-linea summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.cp-ciudad-tabla [data-texto] {
+  white-space: normal;
+  text-align: left;
+  min-width: 22ch;
+  vertical-align: top;
+}
+
 /* ───────── la tabla ───────── */
 .cp-ciudad-tabla {
   overflow-x: auto;

@@ -30,6 +30,7 @@ export default function Escena({
   luz,
   capas,
   tapada,
+  dia = null,
   alCambiarFase,
   alMontar,
   alTocar,
@@ -43,7 +44,7 @@ export default function Escena({
   const vista = useRef(null)
   // Lo último pedido, para una ciudad que tarda segundos en montarse.
   const pedido = useRef(null)
-  pedido.current = { anio, servicio, luz, capas, alTocar }
+  pedido.current = { anio, servicio, luz, capas, alTocar, dia }
   const plano = !capas.relieve
 
   useEffect(() => alCambiarFase(fase), [alCambiarFase, fase])
@@ -68,7 +69,7 @@ export default function Escena({
           baja(),
         ])
         if (fuera) return
-        const { alTocar: _, ...p } = pedido.current
+        const { alTocar: _, dia: __, ...p } = pedido.current
         api = await montaCiudad(caja, ficheros, {
           ...p,
           contexto,
@@ -77,6 +78,7 @@ export default function Escena({
           quieto: matchMedia('(prefers-reduced-motion: reduce)').matches,
           vista: vista.current,
           alTocar: (que) => pedido.current.alTocar(que),
+          alReloj: (min, d) => pedido.current.dia?.alReloj(min, d),
           alPerderse: () => {
             if (fuera) return
             setCiudad(null)
@@ -131,6 +133,22 @@ export default function Escena({
   useEffect(() => ciudad?.ponLuz(luz), [ciudad, luz])
   useEffect(() => ciudad?.ponCapas(capas), [ciudad, capas])
 
+  // El reloj lo lleva la escena: sólo se le dice la hora cuando la cambia el lector.
+  const [ficheros, orden, verDia, centro] = [dia?.datos, dia?.orden, dia?.capas, dia?.centro]
+  useEffect(() => {
+    if (!ciudad) return
+    const x = pedido.current.dia
+    if (!x?.datos) return ciudad.ponDia(null)
+    ciudad.ponDia(x.datos, x.dia)
+    ciudad.ponReloj(x.min, x.anda ? x.ritmo : 0)
+  }, [ciudad, ficheros, orden])
+  useEffect(() => {
+    if (ciudad && verDia) ciudad.ponCapasDia(verDia)
+  }, [ciudad, verDia])
+  useEffect(() => {
+    if (ciudad && centro) ciudad.vuelaASitio(centro)
+  }, [ciudad, centro])
+
   const otraVez = (forzado) => setIntento((i) => ({ n: i.n + 1, forzado }))
   return (
     <>
@@ -154,7 +172,7 @@ export default function Escena({
         )}
         {fase === 'sinTarjeta' && (
           <>
-            <p>{t('ciudad.escena.sinTarjeta')}</p>
+            <p>{t(dia ? 'ciudad.escena.sinTarjeta.dia' : 'ciudad.escena.sinTarjeta')}</p>
             <button type="button" onClick={() => otraVez(true)}>
               {t('ciudad.escena.forzar')}
             </button>
@@ -162,7 +180,7 @@ export default function Escena({
         )}
         {(fase === 'perdida' || fase === 'fallo') && (
           <>
-            <p>{t(`ciudad.escena.${fase}`)}</p>
+            <p>{t(`ciudad.escena.${fase}${dia && fase === 'fallo' ? '.dia' : ''}`)}</p>
             <button type="button" onClick={() => otraVez(intento.forzado)}>
               {t('ciudad.escena.repetir')}
             </button>
