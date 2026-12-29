@@ -237,7 +237,8 @@ describe('la ficha', () => {
     }
     expect(conFrase).toBeGreaterThan(3)
     expect(conMotivo).toBeGreaterThan(3)
-  })
+    // Abre la ficha de cada servicio en dos años: con la máquina cargada pasa de los 5 s.
+  }, 30_000)
   it('sumando los años no enseña un motivo, que es de un año', async () => {
     await pinta(2025)
     periodo(TODOS)
