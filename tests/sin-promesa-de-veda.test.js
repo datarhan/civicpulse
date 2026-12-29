@@ -69,6 +69,14 @@ describe('ningún texto público promete congelar el sitio por unas elecciones',
     expect(t.slice(0, i) + t.slice(j)).not.toMatch(PROMESA)
   })
 
+  it('el aviso de /promesas tampoco', () => {
+    const { legalNotice } = JSON.parse(
+      readFileSync(join(RAIZ, 'public/data/promises.json'), 'utf8'),
+    )
+    expect(legalNotice.length).toBeGreaterThan(80)
+    expect(legalNotice).not.toMatch(PROMESA)
+  })
+
   it('en los dos idiomas, sólo los rótulos que piden el interruptor', () => {
     for (const [idioma, textos] of Object.entries(CATALOGUE)) {
       const claves = Object.keys(textos).filter((k) => PROMESA.test(String(textos[k])))
