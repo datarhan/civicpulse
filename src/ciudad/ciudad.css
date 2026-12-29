@@ -435,18 +435,162 @@
   background: var(--tono, #8b95a5);
   transition: width 0.4s;
 }
-/* En la ciudad con IA, dónde quedó el Ayuntamiento. */
-.cp-ciudad__pista {
-  position: relative;
-}
-.cp-ciudad__pista > i {
-  position: absolute;
-  top: -3px;
-  width: 3px;
+/* En la ciudad con IA, los dos repartos. Los colores son los de las torres. */
+.cp-ciudad [data-de] {
+  display: inline-block;
+  width: 11px;
   height: 11px;
-  margin-left: -1.5px;
-  background: #fff;
-  outline: 1px solid #161b24;
+  border-radius: 3px;
+}
+.cp-ciudad [data-de='ayto'] {
+  background: var(--ciudad-ayto);
+}
+.cp-ciudad [data-de='modelo'] {
+  background: var(--ciudad-modelo);
+}
+.cp-ciudad [data-de='partida'] {
+  border: 2px solid #fff;
+}
+.cp-ciudad__periodo {
+  display: flex;
+  gap: 6px;
+  padding: 4px 6px 6px;
+}
+.cp-ciudad__periodo button {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-pill);
+  background: #ffffff10;
+  font-size: var(--fs-meta);
+}
+.cp-ciudad .cp-ciudad__periodo [aria-pressed='true'] {
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font-weight: 600;
+}
+.cp-ciudad__panel-cuerpo .cp-ciudad__lema {
+  font-size: var(--fs-body);
+  color: var(--ciudad-tinta);
+}
+.cp-ciudad__clave {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+}
+.cp-ciudad__fila > .cp-ciudad__cabeza,
+.cp-ciudad__fila > .cp-ciudad__dos,
+.cp-ciudad__fila > .cp-ciudad__paso {
+  grid-column: 2;
+}
+.cp-ciudad__cabeza {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-aux);
+  line-height: 1.25;
+}
+.cp-ciudad__cabeza b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.cp-ciudad__dos {
+  display: grid;
+  gap: 2px;
+}
+.cp-ciudad__dos [data-de] {
+  height: 5px;
+  border-radius: 2px;
+}
+.cp-ciudad__paso {
+  font-size: var(--fs-micro);
+  color: var(--ciudad-apagada);
+}
+.cp-ciudad__panel-cabeza .cp-ciudad__volver {
+  width: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: -10px;
+  padding: 0 8px 0 4px;
+  font-size: var(--fs-aux);
+}
+.cp-ciudad__panel--par h2 {
+  margin: 4px 6px 6px;
+  outline: none;
+}
+.cp-ciudad__panel--par {
+  bottom: auto;
+  max-height: calc(100% - 88px);
+}
+.cp-ciudad__panel--par summary {
+  min-height: 36px;
+  padding: 8px 6px;
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+.cp-ciudad__leyenda p {
+  margin: 0;
+}
+.cp-ciudad__leyenda .cp-ciudad__clave {
+  margin-top: 6px;
+  font-size: var(--fs-meta);
+  color: var(--ciudad-apagada);
+}
+/* Los letreros de las torres: cada uno con su tallo hasta la suya. */
+.cp-ciudad__pares [data-par] {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ciudad-tinta);
+  font-weight: 600;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cp-ciudad__pares [data-par]::after {
+  content: '';
+  position: absolute;
+  left: var(--pie, 50%);
+  top: 100%;
+  width: 2px;
+  height: var(--tallo, 0);
+  background: var(--ciudad-cristal);
+}
+.cp-ciudad__pares [data-par] > span {
+  position: static;
+  visibility: inherit;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+.cp-ciudad__pares [data-par] b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+.cp-ciudad__pares svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: color-mix(in srgb, var(--tono) 70%, #fff);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Los que no caben sobre su torre. */
+.cp-ciudad__fuera {
+  position: absolute;
+  right: 12px;
+  bottom: 220px;
+  display: grid;
+  gap: 4px;
+  justify-items: end;
+}
+.cp-ciudad__fuera [data-par] {
+  position: static;
+  visibility: visible;
+}
+.cp-ciudad__fuera [data-par]::after {
+  content: none;
 }
 .cp-ciudad__panel-cuerpo .cp-ciudad__fija {
   color: var(--ciudad-tinta);
@@ -678,6 +822,17 @@
     width: auto;
     height: 72%;
     border-radius: var(--r-card) var(--r-card) 0 0;
+  }
+  .cp-ciudad__panel--par {
+    height: auto;
+    max-height: 52%;
+  }
+  .cp-ciudad__fuera {
+    right: auto;
+    left: 8px;
+    top: 118px;
+    bottom: auto;
+    justify-items: start;
   }
   .cp-ciudad__linea {
     left: 8px;

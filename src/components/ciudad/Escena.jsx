@@ -16,7 +16,7 @@ const MARGEN = 176
 
 /**
  * El hueco de la ciudad en 3D: pide la gráfica, baja la escena y le pasa el año, el
- * servicio, la luz y las capas. Si algo falla lo dice, y el resto de la página sigue.
+ * servicio o las torres de los dos repartos, la luz y las capas. Si algo falla lo dice, y el resto de la página sigue.
  *
  * Primero se pide la gráfica sin bajar nada. Dibujar la ciudad por software bloquea
  * la página varios segundos, así que entonces sólo se dibuja si el lector lo pide.
@@ -24,6 +24,9 @@ const MARGEN = 176
 export default function Escena({
   anio,
   servicio,
+  pares,
+  bloque,
+  par,
   luz,
   capas,
   tapada,
@@ -109,6 +112,17 @@ export default function Escena({
     setDibujados(ciudad.estado().edificiosDibujados)
   }, [ciudad, anio])
   useEffect(() => ciudad?.ponServicio(servicio), [ciudad, servicio])
+  useEffect(() => ciudad?.ponPares(pares, bloque), [ciudad, pares, bloque])
+  // Al soltar una torre se vuelve a ver el conjunto; al quitarlas todas, ya vuelve la escena.
+  const antes = useRef(null)
+  const conPares = !!pares
+  useEffect(() => {
+    if (!ciudad) return
+    ciudad.eligePar(par)
+    if (par) ciudad.vuelaAPar(par)
+    else if (antes.current && conPares) ciudad.vuelaAPares()
+    antes.current = par
+  }, [ciudad, par, conPares])
   useEffect(() => ciudad?.ponLuz(luz), [ciudad, luz])
   useEffect(() => ciudad?.ponCapas(capas), [ciudad, capas])
   useEffect(

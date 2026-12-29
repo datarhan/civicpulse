@@ -636,17 +636,60 @@ export const CATALOGUE = {
       'La ciudad con IA se retira durante el periodo electoral. Esta es la ciudad real.',
     'ciudad.ia.fallo': 'No se ha podido cargar la ciudad con IA. Esta es la ciudad real.',
     'ciudad.ia.entrada':
-      'Un modelo de lenguaje ha repartido entre los servicios el mismo dinero que el Ayuntamiento gastó cada año en compras, contratos y ayudas. Es un modelo concreto, no «la IA». El dibujo, los habitantes, lo que entró y lo que salió son los de la ciudad real: sólo cambia ese reparto.',
+      'Un modelo de lenguaje ha repartido entre los servicios el mismo dinero que el Ayuntamiento gastó cada año en compras, contratos y ayudas. Es un modelo concreto, no «la IA». El dibujo, los habitantes, lo que entró y lo que salió son los de la ciudad real: sólo cambia ese reparto. Las torres enseñan los dos, servicio a servicio.',
     'ciudad.ia.fija':
       'Son dos repartos del mismo dinero, no una nota al Ayuntamiento. No sabemos si la ciudad estaría mejor o peor.',
-    'ciudad.ia.panel.boton': 'Reparto por servicios',
-    'ciudad.ia.panel.titulo': 'Dos repartos de {anio}',
-    'ciudad.ia.panel.que':
-      'Sólo compras, contratos y ayudas: {parte} de cada 100 € que gastó el Ayuntamiento en {anio}. Los sueldos y las inversiones no se reparten aquí.',
-    'ciudad.ia.panel.barra':
-      'La cifra y la barra son lo que reparte el modelo; la marca blanca, lo que gastó el Ayuntamiento. Al lado de la cifra, lo que el modelo da de más (+) o de menos (−).',
-    'ciudad.ia.panel.barra2014':
-      'La cifra es lo que gastó el Ayuntamiento, y de ahí parten los dos repartos.',
+    'ciudad.ia.panel.boton': 'Qué hizo distinto',
+    'ciudad.ia.panel.titulo': 'Qué hizo distinto el modelo',
+    'ciudad.ia.dif.periodo': 'Periodo',
+    'ciudad.ia.dif.otroAnio': 'Elige otro año, o todos, para ver en qué difieren.',
+    'ciudad.ia.dif.frase':
+      'En {anio}, los dos repartos difieren en {movido} de los {repartido} que repartió el modelo.',
+    'ciudad.ia.dif.frase.todos':
+      'Sumando año a año de {desde} a {hasta}, los dos repartos difieren en {movido} de los {repartido} que repartió el modelo.',
+    'ciudad.ia.dif.ojo':
+      'Más que el Ayuntamiento no quiere decir que el modelo lo subiera: parte del reparto de 2014.',
+    'ciudad.ia.dif.ojo.mas':
+      'En {servicio} pone {dif} más que el Ayuntamiento y, aun así, lo bajó: partía de {partida}.',
+    'ciudad.ia.dif.ojo.menos':
+      'En {servicio} pone {dif} menos que el Ayuntamiento y, aun así, lo subió: partía de {partida}.',
+    'ciudad.ia.dif.ojo.mas.todos':
+      'En {servicio} pone {dif} más que el Ayuntamiento y, aun así, lo bajó en {baja} de los {n} años.',
+    'ciudad.ia.dif.ojo.menos.todos':
+      'En {servicio} pone {dif} menos que el Ayuntamiento y, aun así, lo subió en {sube} de los {n} años.',
+    'ciudad.ia.dif.ayto': 'Ayuntamiento',
+    'ciudad.ia.dif.bloque': 'Un bloque, {importe}',
+    'ciudad.ia.dif.marco': 'De dónde partía el modelo',
+    'ciudad.ia.dif.mas': 'Más que el Ayuntamiento',
+    'ciudad.ia.dif.menos': 'Menos que el Ayuntamiento',
+    'ciudad.ia.dif.igual': 'Igual que el Ayuntamiento',
+    'ciudad.ia.dif.subio': 'Partía de {partida} y lo subió',
+    'ciudad.ia.dif.bajo': 'Partía de {partida} y lo bajó',
+    'ciudad.ia.dif.quedo': 'Partía de {partida} y lo dejó igual',
+    'ciudad.ia.dif.entra': 'Empieza este año, con el importe del Ayuntamiento',
+    'ciudad.ia.dif.anios': 'Lo subió en {sube} de los {n} años y lo bajó en {baja}',
+    'ciudad.ia.dif.falta': 'Sin importe en {anio}: {lista}.',
+    'ciudad.ia.dif.resta':
+      'Cada lista suma menos que la cifra de arriba: dentro de un servicio, los años de más y los de menos se restan.',
+    'ciudad.ia.dif.leer': 'Cómo leerlo',
+    'ciudad.ia.dif.que':
+      'Los {repartido} son sólo compras, contratos y ayudas: {parte} de cada 100 € que gastó el Ayuntamiento en {anio}. «Salió» lo incluye todo, también los sueldos y las inversiones.',
+    'ciudad.ia.dif.que.todos':
+      'Los {repartido} son sólo compras, contratos y ayudas. Los sueldos y las inversiones no se reparten aquí.',
+    'ciudad.ia.dif.dinero':
+      'Las torres son dinero, no resultados: las calles y los parques se dibujan igual en las dos ciudades. Su sitio dice de qué servicio son, no dónde se gasta.',
+    'ciudad.ia.dif.una':
+      'Se enseña una pasada entera del modelo, la más cercana al medio de las {pasadas}, no una media. Parte de una diferencia puede venir de cómo se anotaba el gasto en 2014.',
+    'ciudad.ia.dif.prueba':
+      'Con las {pasadas} pasadas probamos si el modelo va siempre hacia el mismo lado, y más lejos de lo que llegaría el azar.',
+    'ciudad.ia.dif.volver': 'Todos los servicios',
+    'ciudad.ia.dif.horquilla': 'En las {pasadas} pasadas, el modelo le da entre {bajo} y {alto}.',
+    'ciudad.ia.dif.motivos':
+      'El motivo y la frase del modelo son de cada año: elige uno para verlos.',
+    'ciudad.ia.dif.suelta':
+      'Este servicio no tiene un sitio en el mapa: sus torres van en la fila del borde del pueblo.',
+    'ciudad.ia.dif.detalle': 'Sin cambiar nada, y límites',
+    'ciudad.ia.dif.sinTope': 'Este año no tocó ningún límite de nuestras reglas.',
     'ciudad.ia.verTabla': 'Ver los dos repartos en tabla',
     'ciudad.ia.hecho.2014':
       'En 2014 no decide el modelo: las dos ciudades empiezan iguales, con lo que gastó el Ayuntamiento ese año.',
@@ -4974,17 +5017,60 @@ export const CATALOGUE = {
       'La ciutat amb IA es retira durant el període electoral. Esta és la ciutat real.',
     'ciudad.ia.fallo': 'No s’ha pogut carregar la ciutat amb IA. Esta és la ciutat real.',
     'ciudad.ia.entrada':
-      'Un model de llenguatge ha repartit entre els serveis els mateixos diners que l’Ajuntament va gastar cada any en compres, contractes i ajudes. És un model concret, no «la IA». El dibuix, els habitants, el que va entrar i el que va eixir són els de la ciutat real: només canvia eixe repartiment.',
+      'Un model de llenguatge ha repartit entre els serveis els mateixos diners que l’Ajuntament va gastar cada any en compres, contractes i ajudes. És un model concret, no «la IA». El dibuix, els habitants, el que va entrar i el que va eixir són els de la ciutat real: només canvia eixe repartiment. Les torres mostren els dos, servei a servei.',
     'ciudad.ia.fija':
       'Són dos repartiments dels mateixos diners, no una nota a l’Ajuntament. No sabem si la ciutat estaria millor o pitjor.',
-    'ciudad.ia.panel.boton': 'Repartiment per serveis',
-    'ciudad.ia.panel.titulo': 'Dos repartiments de {anio}',
-    'ciudad.ia.panel.que':
-      'Només compres, contractes i ajudes: {parte} de cada 100 € que va gastar l’Ajuntament en {anio}. Els sous i les inversions no es repartixen ací.',
-    'ciudad.ia.panel.barra':
-      'La xifra i la barra són el que repartix el model; la marca blanca, el que va gastar l’Ajuntament. Al costat de la xifra, el que el model dona de més (+) o de menys (−).',
-    'ciudad.ia.panel.barra2014':
-      'La xifra és el que va gastar l’Ajuntament, i d’ahí partixen els dos repartiments.',
+    'ciudad.ia.panel.boton': 'Què va fer distint',
+    'ciudad.ia.panel.titulo': 'Què va fer distint el model',
+    'ciudad.ia.dif.periodo': 'Període',
+    'ciudad.ia.dif.otroAnio': 'Tria un altre any, o tots, per a vore en què diferixen.',
+    'ciudad.ia.dif.frase':
+      'En {anio}, els dos repartiments diferixen en {movido} dels {repartido} que va repartir el model.',
+    'ciudad.ia.dif.frase.todos':
+      'Sumant any a any de {desde} a {hasta}, els dos repartiments diferixen en {movido} dels {repartido} que va repartir el model.',
+    'ciudad.ia.dif.ojo':
+      'Més que l’Ajuntament no vol dir que el model ho pujara: partix del repartiment de 2014.',
+    'ciudad.ia.dif.ojo.mas':
+      'En {servicio} posa {dif} més que l’Ajuntament i, així i tot, ho va baixar: partia de {partida}.',
+    'ciudad.ia.dif.ojo.menos':
+      'En {servicio} posa {dif} menys que l’Ajuntament i, així i tot, ho va pujar: partia de {partida}.',
+    'ciudad.ia.dif.ojo.mas.todos':
+      'En {servicio} posa {dif} més que l’Ajuntament i, així i tot, ho va baixar en {baja} dels {n} anys.',
+    'ciudad.ia.dif.ojo.menos.todos':
+      'En {servicio} posa {dif} menys que l’Ajuntament i, així i tot, ho va pujar en {sube} dels {n} anys.',
+    'ciudad.ia.dif.ayto': 'Ajuntament',
+    'ciudad.ia.dif.bloque': 'Un bloc, {importe}',
+    'ciudad.ia.dif.marco': 'D’on partia el model',
+    'ciudad.ia.dif.mas': 'Més que l’Ajuntament',
+    'ciudad.ia.dif.menos': 'Menys que l’Ajuntament',
+    'ciudad.ia.dif.igual': 'Igual que l’Ajuntament',
+    'ciudad.ia.dif.subio': 'Partia de {partida} i ho va pujar',
+    'ciudad.ia.dif.bajo': 'Partia de {partida} i ho va baixar',
+    'ciudad.ia.dif.quedo': 'Partia de {partida} i ho va deixar igual',
+    'ciudad.ia.dif.entra': 'Comença este any, amb l’import de l’Ajuntament',
+    'ciudad.ia.dif.anios': 'Ho va pujar en {sube} dels {n} anys i ho va baixar en {baja}',
+    'ciudad.ia.dif.falta': 'Sense import en {anio}: {lista}.',
+    'ciudad.ia.dif.resta':
+      'Cada llista suma menys que la xifra de dalt: dins d’un servei, els anys de més i els de menys es resten.',
+    'ciudad.ia.dif.leer': 'Com llegir-ho',
+    'ciudad.ia.dif.que':
+      'Els {repartido} són només compres, contractes i ajudes: {parte} de cada 100 € que va gastar l’Ajuntament en {anio}. «Va eixir» ho inclou tot, també els sous i les inversions.',
+    'ciudad.ia.dif.que.todos':
+      'Els {repartido} són només compres, contractes i ajudes. Els sous i les inversions no es repartixen ací.',
+    'ciudad.ia.dif.dinero':
+      'Les torres són diners, no resultats: els carrers i els parcs es dibuixen igual en les dos ciutats. El seu lloc diu de quin servei són, no on es gasta.',
+    'ciudad.ia.dif.una':
+      'Es mostra una passada sencera del model, la més pròxima al mig de les {pasadas}, no una mitjana. Part d’una diferència pot vindre de com s’anotava la despesa en 2014.',
+    'ciudad.ia.dif.prueba':
+      'Amb les {pasadas} passades provem si el model va sempre cap al mateix costat, i més lluny del que arribaria l’atzar.',
+    'ciudad.ia.dif.volver': 'Tots els serveis',
+    'ciudad.ia.dif.horquilla': 'En les {pasadas} passades, el model li dona entre {bajo} i {alto}.',
+    'ciudad.ia.dif.motivos':
+      'El motiu i la frase del model són de cada any: tria’n un per a vore’ls.',
+    'ciudad.ia.dif.suelta':
+      'Este servei no té un lloc en el mapa: les seues torres van en la fila de la vora del poble.',
+    'ciudad.ia.dif.detalle': 'Sense canviar res, i límits',
+    'ciudad.ia.dif.sinTope': 'Este any no va tocar cap límit de les nostres regles.',
     'ciudad.ia.verTabla': 'Veure els dos repartiments en taula',
     'ciudad.ia.hecho.2014':
       'En 2014 no decidix el model: les dos ciutats comencen iguals, amb el que va gastar l’Ajuntament eixe any.',

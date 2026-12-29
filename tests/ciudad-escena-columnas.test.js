@@ -66,6 +66,11 @@ describe('dónde se levanta cada par', () => {
 })
 
 describe('la altura de cada torre es su importe', () => {
+  it('los colores de la leyenda son los de las torres', () => {
+    const css = readFileSync('src/index.css', 'utf8')
+    expect(css).toContain(`--ciudad-ayto: ${AYTO};`)
+    expect(css).toContain(`--ciudad-modelo: ${IA};`)
+  })
   it('en todos los años y en la suma, cada una con su color', () => {
     const { col } = monta()
     for (const alcance of ALCANCES) {

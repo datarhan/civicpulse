@@ -46,6 +46,9 @@ html.dark .d-shell {
   --ciudad-filo: #ffffff24;
   --ciudad-oro: #f0b64a;
   --ciudad-oro-tinta: #221700;
+  /* Los dos repartos: los mismos tonos que AYTO e IA en escena/columnas.js. */
+  --ciudad-ayto: #ff8f2b;
+  --ciudad-modelo: #12b4e6;
   --ok: #16a34a;
   --ok-soft: #ecfdf3;
   --ok-ink: #15803d;

@@ -279,14 +279,13 @@ export async function montaCiudad(caja, ficheros, o) {
         repasaServicio()
         if (conPares) {
           venia = camara.volando() ? null : camara.guarda()
-          if (haciaDonde)
-            camara.vuela(
-              ...(movil ? [-960, -3380, 3700, -1.15, 0.98] : [-960, -3480, 3000, -1.15, 1]),
-            )
+          if (haciaDonde) api.vuelaAPares()
           haciaDonde = true
         } else if (venia) camara.vuelve(venia)
         else camara.enfoca('casco')
       },
+      vuelaAPares: () =>
+        camara.vuela(...(movil ? [-960, -3380, 3700, -1.15, 0.98] : [-960, -3480, 3000, -1.15, 1])),
       eligePar: columnas.elige,
       vuelaAPar(id) {
         const { x, z } = columnas.sitio(id)

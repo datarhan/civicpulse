@@ -1,16 +1,19 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
 import '../ciudad/ciudad.css'
 import { tramos as tramosDe, vistaDelAnio } from '../ciudad/cuentas'
 import { DONDE } from '../ciudad/donde'
-import { decidiblesDe, puntoDePartida } from '../ciudad/ia'
+import { BLOQUE, movido, pares, repartido, sentido } from '../ciudad/diferencia'
+import { decidiblesDe } from '../ciudad/ia'
 import { TRAZO } from '../ciudad/iconos'
 import Escena from '../components/ciudad/Escena'
+import FichaPar from '../components/ciudad/FichaPar'
 import { Creditos, Fuentes } from '../components/ciudad/Fuentes'
 import Icono from '../components/ciudad/Icono'
 import Linea from '../components/ciudad/Linea'
 import Panel from '../components/ciudad/Panel'
-import PanelIa from '../components/ciudad/PanelIa'
+import PanelDiferencia, { Leyenda } from '../components/ciudad/PanelDiferencia'
 import RepartoIa from '../components/ciudad/RepartoIa'
 import Tabla from '../components/ciudad/Tabla'
 import Tarjeta from '../components/ciudad/Tarjeta'
@@ -30,7 +33,8 @@ import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
  * de anotar el gasto cambió dos veces; sólo dice qué años forman un tramo.
  *
  * Con `?ciudad=ia` el panel y una sección aparte enseñan cómo repartió un modelo una parte
- * de ese dinero. La escena, los totales y la tabla siguen siendo los reales.
+ * de ese dinero, y sobre el plano se levantan dos torres por servicio: la del Ayuntamiento y
+ * la del modelo. El plano, los totales y la tabla siguen siendo los reales.
  *
  * No nombra a nadie ni enlaza a quién llevaba cada servicio.
  */
@@ -38,6 +42,8 @@ import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
 const LUCES = ['dia', 'tarde', 'noche']
 /** La inundación del 29 de octubre: la capa sólo existe en ese año. */
 const RIADA = 2024
+/** El nombre que cabe en un letrero: hasta la primera coma o la primera «y». */
+const corto = (nombre) => nombre.split(/,| y /)[0]
 const casa = (consulta) => typeof window !== 'undefined' && !!window.matchMedia?.(consulta).matches
 
 export default function Ciudad() {
@@ -94,7 +100,21 @@ function Cuentas({ cuentas, ciudad }) {
   const { estado, ia } = useCiudadIa(pideIa)
   const m = ia?.modelos[0] // sólo se ha lanzado uno
   const hoy = useMemo(() => (m ? decidiblesDe(cuentas) : null), [m, cuentas])
-  const ponCiudad = (cual) =>
+  const [todos, setTodos] = useState(false)
+  const alcance = useMemo(() => (todos ? 'todos' : { anio }), [anio, todos])
+  const comparados = useMemo(() => (m ? pares(ia, m, alcance) : []), [ia, m, alcance])
+  const torres = useMemo(() => {
+    if (!comparados.length) return null
+    const nombre = Object.fromEntries(vista.servicios.map((s) => [s.id, corto(s.nombre)]))
+    return comparados.map((p) => {
+      const d = p.central - p.real
+      const dif = `${d > 0 ? '+' : '−'}${eurosBreves(Math.abs(d) / 100)}`
+      return { ...p, nombre: nombre[p.id], dif: sentido(p) === 'igual' ? '=' : dif }
+    })
+  }, [comparados, vista])
+  const ponCiudad = (cual) => {
+    setServicio(null)
+    setTocado(null)
     setParams(
       (p) => {
         if (cual === 'ia') p.set('ciudad', 'ia')
@@ -103,10 +123,12 @@ function Cuentas({ cuentas, ciudad }) {
       },
       { replace: true, preventScrollReset: true },
     )
+  }
   const [tocado, setTocado] = useState(null)
   const ponAnio = useCallback(
     (a) => {
       setTocado(null)
+      setTodos(false)
       if (a !== RIADA) setCapas((c) => (c.inundacion ? { ...c, inundacion: false } : c))
       setParams(
         (p) => {
@@ -138,6 +160,20 @@ function Cuentas({ cuentas, ciudad }) {
     inundacion: false,
     vida: !casa('(max-width: 900px), (pointer: coarse), (prefers-reduced-motion: reduce)'),
   }))
+  const par = m && servicio ? comparados.find((p) => p.id === servicio) : null
+  const eligePar = (id) => {
+    setTocado(null)
+    setServicio(id)
+  }
+  /** De la ficha a la lista, con el foco en la fila de la que venía. */
+  const vuelve = () => {
+    const id = servicio
+    flushSync(() => {
+      setServicio(null)
+      setAbierto(true)
+    })
+    document.getElementById(`ciudad-par-${id}`)?.focus()
+  }
   const escena = useRef(null)
   const montada = useCallback((x) => {
     escena.current = x
@@ -181,11 +217,17 @@ function Cuentas({ cuentas, ciudad }) {
         <div className="cp-ciudad__marco">
           <Escena
             anio={anio}
-            servicio={servicio}
+            servicio={m ? null : servicio}
+            pares={torres}
+            bloque={BLOQUE[todos ? 'todos' : 'anio']}
+            par={par?.id ?? null}
             luz={luz}
             capas={enEscena}
-            tapada={abierto}
-            alTocar={(que) => setTocado(inundada ? null : que)}
+            tapada={abierto || !!par}
+            alTocar={(que) => {
+              if (que?.tipo === 'par') eligePar(que.id)
+              else setTocado(inundada ? null : que)
+            }}
             alCambiarFase={cambiaFase}
             alMontar={montada}
           />
@@ -216,9 +258,12 @@ function Cuentas({ cuentas, ciudad }) {
               <button
                 type="button"
                 className="cp-ciudad__boton cp-ciudad__cristal"
-                aria-expanded={abierto}
+                aria-expanded={abierto || !!par}
                 aria-controls="ciudad-panel"
-                onClick={() => setAbierto(!abierto)}
+                onClick={() => {
+                  setAbierto(!(abierto || par))
+                  if (m) setServicio(null)
+                }}
               >
                 <Icono trazo={TRAZO.presupuesto} />
                 <span>{t(m ? 'ciudad.ia.panel.boton' : 'ciudad.panel.boton')}</span>
@@ -233,23 +278,49 @@ function Cuentas({ cuentas, ciudad }) {
             </div>
           </div>
 
-          {abierto && m && (
-            <PanelIa
+          {par && (
+            <FichaPar
+              par={par}
+              m={m}
+              nombre={vista.servicios.find((s) => s.id === par.id).nombre}
               anio={anio}
-              parte={ia.parte[anio]}
+              todos={todos}
+              enMapa={fase === 'lista'}
+              provisional={vista.provisional}
+              alVolver={vuelve}
+              alCerrar={() => {
+                setServicio(null)
+                setAbierto(false)
+              }}
+            />
+          )}
+          {abierto && m && !par && (
+            <PanelDiferencia
+              ia={ia}
+              m={m}
+              anio={anio}
+              alcance={alcance}
+              alCambiarPeriodo={setTodos}
+              pares={comparados}
               provisional={vista.provisional}
               servicios={vista.servicios}
-              ejercicio={m.ejercicios.find((e) => e.anio === anio)}
-              partida={anio === 2014 ? ia.partida : null}
-              partidas={puntoDePartida(ia, m, anio)}
-              servicio={servicio}
-              alElegir={(s) => {
-                setServicio(s)
-                setTocado(null)
-              }}
-              nota={fase === 'lista' && <EnElMapa servicio={servicio} />}
+              alElegir={eligePar}
               alCerrar={() => setAbierto(false)}
             />
+          )}
+          {torres && !abierto && !par && !inundada && !tocado && (
+            <div data-resumen="" className="cp-ciudad__leyenda cp-ciudad__cristal">
+              <p>
+                {rellena(t(todos ? 'ciudad.ia.dif.frase.todos' : 'ciudad.ia.dif.frase'), {
+                  anio,
+                  desde: m.ejercicios[0].anio,
+                  hasta: m.ejercicios[m.ejercicios.length - 1].anio,
+                  movido: eurosBreves(movido(m, alcance) / 100),
+                  repartido: eurosBreves(repartido(m, alcance) / 100),
+                })}
+              </p>
+              <Leyenda bloque={BLOQUE[todos ? 'todos' : 'anio']} marco={!todos} />
+            </div>
           )}
           {abierto && !m && (
             <Panel
