@@ -8,7 +8,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1979-05-22 [^1]
+- **Año de nacimiento:** 1979 [^1]
 - **Lugar de nacimiento:** Valencia [^1]
 
 ## Formación
@@ -32,7 +32,7 @@ En el pleno de organización del mandato quedó documentado el origen de sus res
 No figura entre las dedicaciones exclusivas del acuerdo de régimen económico: como miembro sin dedicación percibe asistencias por concurrencia efectiva (221,82 € por Pleno; 162,31 € por Junta de Gobierno y comisiones), compatibles con su plaza docente. [^9][^10][^11][^12][^13][^4][^5][^14][^15]
 
 ## Formación y trayectoria previa
-Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Eva Lara Catalá nació el 22 de mayo de 1979 en Valencia, es licenciada en Historia por la Universitat de València y cursó estudios de Arte Dramático en la Sala Escalante, con nivel superior de valenciano y francés y nivel medio de inglés.
+Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Eva Lara Catalá nació en 1979 en Valencia, es licenciada en Historia por la Universitat de València y cursó estudios de Arte Dramático en la Sala Escalante, con nivel superior de valenciano y francés y nivel medio de inglés.
 
 El mismo currículum autodeclarado recoge su trayectoria docente: profesora de Educación Secundaria de la Generalitat en el IES El Quint de Riba-roja de Túria desde 2006, donde imparte Geografía e Historia e Historia del Arte y coordina los programas de Igualdad y Convivencia y el proyecto Memoria Democrática — ámbito, este último, coincidente con la delegación de Memoria Histórica que hoy ejerce. [^1][^2][^6]
 
@@ -60,7 +60,7 @@ El Ayuntamiento de Riba-roja de Túria mantiene un apartado de retribuciones den
   - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por sesión de la Junta de Gobierno Local y de las comisiones informativas (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
 
 ## Cronología
-- **1979-05-22** — Nace en Valencia (dato de su CV autodeclarado) [^1]
+- **1979** — Nace en Valencia (dato de su CV autodeclarado) [^1]
 - **2023-05-28** — Elecciones municipales: el PSPV-PSOE gana con el 49,69% de los votos [^12]
 - **2023-06-17** — Proclamada concejala electa; toma posesión en la sesión constitutiva (su primera corporación) [^9][^11]
 - **2023-07-07** — El decreto de áreas le delega Educación, Infancia y Adolescencia y Memoria Histórica; consta como cuarta integrante de la Junta de Gobierno Local [^5][^14]
@@ -117,9 +117,13 @@ El Ayuntamiento de Riba-roja de Túria mantiene un apartado de retribuciones den
   - después: «Su declaración no recoge actividad empresarial. El Registro Mercantil no se ha consultado de forma independiente y las relaciones personales no constan en fuentes públicas. Las comprobaciones nominales (804 expedientes de contratación en j…»
   - motivo (enmendado el 2026-10-30): Los 804 eran todos los expedientes de contratación del corpus municipal en julio de 2026, adjudicados o no —711 de ellos adjudicados o formalizados según el estado que les daba la fuente el 28-10-2026—, y no 804 contratos. La narrativa de esta biografía se corrigió el 28-10-2026 con las mismas palabras; esta laguna seguía con las de antes.
   - motivo enmendado: 2026-10-30 · Sergei Lutchenko. El motivo daba los 711 como el estado que la fuente les da hoy, sin decir qué día se contó, y ese estado puede cambiar sin que nadie toque la página: la revisión lectora del 29-10-2026 lo leyó como el recuento vigente de todo el corpus. Se fecha la medición —el 28-10-2026, sobre los 804 expedientes de julio— y se dice que los 711 son parte de ellos. La cifra no cambia. El motivo anterior no se reproduce; queda su huella, que cualquiera con una copia anterior puede rehacer: sha256:db57e3b10ee2.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1979»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la corrida perdió el recall semántico (cuota de embeddings de OpenAI agotada — anotado para el operador) y produjo un borrador de 8 secciones; la curaduría integró los documentos primarios pre-localizados. CV descargado directamente (PSOE-Eva-Lara-Catala.pdf; el floor volvió a fallar sobre el listado): nacida 22-05-1979 en Valencia, licenciada en Historia (UV), profesora del IES El Quint desde 2006 y coordinadora del proyecto Memoria Democrática — coherente con su delegación. Cadena de nombramiento con ventanas literales: electa y posesión (17-06-2023), número cinco del grupo socialista como INDEPENDIENTE, cuarta integrante de la JGL, punto 5 del decreto de áreas; sin dedicación (asistencias 221,82/162,31 €). Primera lista en 2023 VERIFICADA por ausencia en las candidaturas de 2015 (BOP n.º 79) y 2019 (BOP n.º 82). Declaración estatutaria integrada (activo 66.027 €, pasivo 61.085,76 €; actividad: plaza docente) + BOP n.º 180. DISCREPANCIA publicada sin resolver: docente desde 2006 (CV) frente a 09/2008 (declaración). Comprobaciones: 0/804 contratos con sus apellidos; 12 contratos educativos desde 07-2023 (muestra pequeña, sin comparación de indicadores). Retirado el press-sparkline (titulares que nunca la nombran — advertencia del verificador CORRECTA); las advertencias sobre src-036/041 eran falsas (los extractos constan).
+REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la corrida perdió el recall semántico (cuota de embeddings de OpenAI agotada — anotado para el operador) y produjo un borrador de 8 secciones; la curaduría integró los documentos primarios pre-localizados. CV descargado directamente (PSOE-Eva-Lara-Catala.pdf; el floor volvió a fallar sobre el listado): nacida en 1979 en Valencia, licenciada en Historia (UV), profesora del IES El Quint desde 2006 y coordinadora del proyecto Memoria Democrática — coherente con su delegación. Cadena de nombramiento con ventanas literales: electa y posesión (17-06-2023), número cinco del grupo socialista como INDEPENDIENTE, cuarta integrante de la JGL, punto 5 del decreto de áreas; sin dedicación (asistencias 221,82/162,31 €). Primera lista en 2023 VERIFICADA por ausencia en las candidaturas de 2015 (BOP n.º 79) y 2019 (BOP n.º 82). Declaración estatutaria integrada (activo 66.027 €, pasivo 61.085,76 €; actividad: plaza docente) + BOP n.º 180. DISCREPANCIA publicada sin resolver: docente desde 2006 (CV) frente a 09/2008 (declaración). Comprobaciones: 0/804 contratos con sus apellidos; 12 contratos educativos desde 07-2023 (muestra pequeña, sin comparación de indicadores). Retirado el press-sparkline (titulares que nunca la nombran — advertencia del verificador CORRECTA); las advertencias sobre src-036/041 eran falsas (los extractos constan).
 
 ## Advertencias del agente
 - Los datos de identidad, formación y trayectoria previa proceden del CV autodeclarado de la propia concejala publicado por el Ayuntamiento — véase el bloque «Lagunas detectadas».
@@ -127,7 +131,7 @@ REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la corrida perdió 
 
 ## Fuentes consultadas
 [^1]: CV autodeclarado (ficha oficial de transparencia) — Eva Lara Catalá · identidad · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Eva-Lara-Catala.pdf>
-    «PRESENTACIÓN 22 MAYO 1979 VALENCIA elara@ribarroja.es»
+    «PRESENTACIÓN […] 1979 VALENCIA elara@ribarroja.es»
 [^2]: CV autodeclarado (ficha oficial de transparencia) — Eva Lara Catalá · formación · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Eva-Lara-Catala.pdf>
     «FORMACIÓN LICENCIADA EN HISTÓRIA• UNIVERSIDAD VALENCIA• OTROS: Estudios de Arte Dramático en Sala Escalante de Valencia Nivel superior de Valenciano y Francés Nivel medio de Inglés»
 [^3]: public/data/officials.json · officials · recuperado 2026-07-31 · local: `public/data/officials.json`

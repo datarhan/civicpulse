@@ -7,7 +7,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1964-02-13 [^1]
+- **Año de nacimiento:** 1964 [^1]
 - **Lugar de nacimiento:** Riba-roja de Túria [^1]
 
 ## Formación
@@ -31,7 +31,7 @@
   - Sin dedicación exclusiva ni parcial: el importe de sus asistencias lo fijó el acuerdo de 07-07-2023 en 221,82 € por sesión del Pleno y 162,31 € por comisión o por Junta de Gobierno Local; la actualización de 2026 está en «Tres candidaturas y un paso por el gobierno». El total anual percibido no consta en los snapshots consultados.
 
 ## Identidad y cargo público
-Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno. [^1][^3][^6][^4]
+Rafael Folgado Navarro (Riba-roja de Túria, 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno. [^1][^3][^6][^4]
 
 ## Tres candidaturas y un paso por el gobierno
 Folgado ha sido **cabeza de la lista de Compromís en Riba-roja en tres elecciones consecutivas**: 2015 (BOP n.º 79), 2019 (BOP n.º 82) y 2023. En 2015 obtuvo acta —la sesión constitutiva de 13-06-2015 lo proclama concejal electo y lo registra como candidato a la Alcaldía— y, según su CV, durante aquel mandato asumió la **delegación de Fomento Económico, Empleo, Actividades y Agricultura**: es decir, formó parte del gobierno municipal, no de la oposición.
@@ -88,12 +88,16 @@ Límites declarados: la naturaleza del pasivo declarado (49.226,71 €, superior
   - después: «Declaración de bienes al tomar posesión (2023): 42.078,85 € en bienes inmuebles y 0,00 € en otros bienes; pasivo declarado: 49.226,71 € — superior a su activo (patrimonio neto negativo). El documento no detalla la naturaleza de la deuda. L…»
   - motivo: Se quita la conjetura sobre un préstamo, que el documento no menciona.
 - **2026-12-28** · Sergei Lutchenko · `narrative.Identidad y cargo público.bodyMarkdown`
-  - antes: «Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —…»
-  - después: «Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —…»
+  - antes: «Rafael Folgado Navarro (Riba-roja de Túria, […] 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del n…»
+  - después: «Rafael Folgado Navarro (Riba-roja de Túria, […] 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del n…»
   - motivo: Se quita una comparación con el resto de la oposición que no llevaba fuente.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1964»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no construyó identidad/formación/carrera pese al CV y sí una narrativa de intervenciones atribuida a un genérico «Rafael» no confirmado (podría ser Rafael Gómez) — retirada. Reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 13-02-1964; hombre de la bicicleta (gerente del negocio familiar Ciclos Folgado + profesor de FP del módulo de conducción en bicicleta, IFP Cheste 2000-2012). TRAYECTORIA INSTITUCIONAL AMPLIA: cabeza de Compromís en Riba-roja en 2015, 2019 Y 2023 (tres consecutivas, verificadas en BOP n.º 79/2015, n.º 82/2019 y actas 2023); en el mandato 2015-2019 fue concejal (electo corroborado por acta constitutiva 13-06-2015 + candidato a alcalde 2015) con la delegación de Fomento Económico según su CV — es decir, estuvo en el gobierno, no en la oposición. 2023: electo, candidato a alcalde con 1 voto, grupo unipersonal + portavoz de Compromís, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 42.078,85 € (inmuebles; la casilla de total imprime «0,00» — errata del formulario señalada [sic]), pasivo 49.226,71 € (SUPERIOR al activo, patrimonio neto negativo); autónomo de Ciclos Folgado desde 2021. GATE DE APELLIDO COMÚN aplicado y publicado en el cuerpo: «Ciclos Folgado» 0 adjudicaciones; empresas homónimas (apellido muy común en el municipio — el acta 2015 recoge a otro concejal, José Luis Folgado Correa) NO se atribuyen al concejal sin documento. legalSensitivity medium. Con este dossier se completan los 21 concejales de la corporación.
+REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no construyó identidad/formación/carrera pese al CV y sí una narrativa de intervenciones atribuida a un genérico «Rafael» no confirmado (podría ser Rafael Gómez) — retirada. Reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja en 1964; hombre de la bicicleta (gerente del negocio familiar Ciclos Folgado + profesor de FP del módulo de conducción en bicicleta, IFP Cheste 2000-2012). TRAYECTORIA INSTITUCIONAL AMPLIA: cabeza de Compromís en Riba-roja en 2015, 2019 Y 2023 (tres consecutivas, verificadas en BOP n.º 79/2015, n.º 82/2019 y actas 2023); en el mandato 2015-2019 fue concejal (electo corroborado por acta constitutiva 13-06-2015 + candidato a alcalde 2015) con la delegación de Fomento Económico según su CV — es decir, estuvo en el gobierno, no en la oposición. 2023: electo, candidato a alcalde con 1 voto, grupo unipersonal + portavoz de Compromís, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 42.078,85 € (inmuebles; la casilla de total imprime «0,00» — errata del formulario señalada [sic]), pasivo 49.226,71 € (SUPERIOR al activo, patrimonio neto negativo); autónomo de Ciclos Folgado desde 2021. GATE DE APELLIDO COMÚN aplicado y publicado en el cuerpo: «Ciclos Folgado» 0 adjudicaciones; empresas homónimas (apellido muy común en el municipio — el acta 2015 recoge a otro concejal, José Luis Folgado Correa) NO se atribuyen al concejal sin documento. legalSensitivity medium. Con este dossier se completan los 21 concejales de la corporación.
 
 ## Advertencias del agente
 - Los datos biográficos y de trayectoria (nacimiento, formación, Ciclos Folgado, docencia, delegación de gobierno 2015-2019) proceden del CV autodeclarado; el acta de 2015 corrobora su condición de concejal electo y candidato a la alcaldía aquel mandato, y la declaración estatutaria corrobora la actividad de autónomo (Ciclos Folgado).
@@ -102,7 +106,7 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no constr
 
 ## Fuentes consultadas
 [^1]: CV publicado en el portal municipal — presentación (nacimiento en Riba-roja) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/Compromis-Rafael-Folgado-Navarro.pdf>
-    «PRESENTACIÓN 13 FEBRERO 1964 RIBA-ROJA DE TÚRIA rfolgado@ribarroja.es»
+    «PRESENTACIÓN […] 1964 RIBA-ROJA DE TÚRIA rfolgado@ribarroja.es»
 [^2]: CV publicado en el portal municipal — formación (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/Compromis-Rafael-Folgado-Navarro.pdf>
     «FORMACIÓN COU• INSTITUTO NACIONAL DE BACHILLERATO JOSÉ RODRIGO BOTET DE MANISES• COU BUP• INSTITUTO NACIONAL DE BACHILLERATO JOSÉ RODRIGO BOTET DE MANISES• BUP OTROS: Estudios de Ciencias Empresariales en la Escuela de Empresariales Valencia. Curso de Marketing, Merchandaising y…»
 [^3]: Acta sesión constitutiva 13-06-2015 — concejales electos proclamados (Folgado, mandato 2015-2019) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate//filesGroup/Acta-pleno-constitucion-13-06-2015.pdf>

@@ -8,7 +8,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1992-03-10 [^1]
+- **Año de nacimiento:** 1992 [^1]
 - **Lugar de nacimiento:** Riba-roja de Túria [^1]
 
 ## Formación
@@ -28,7 +28,7 @@
 Raquel Pamblanco Paredes es concejala del Ayuntamiento de Riba-roja de Túria (Valencia) por el PSOE (PSPV-PSOE). Según el registro oficial de cargos municipales, ostenta las delegaciones de Seguridad y emergencias, Igualdad, Comunicación e información, y Protocolo y Bienestar Animal. [^3]
 
 ## Formación y trayectoria previa
-Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Raquel Pamblanco Paredes nació el 10 de marzo de 1992 en Riba-roja de Túria, es graduada en Comunicación Audiovisual por la Universidad CEU Cardenal Herrera (2014) y máster en Dirección de Marketing por la VIU (2021).
+Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Raquel Pamblanco Paredes nació en 1992 en Riba-roja de Túria, es graduada en Comunicación Audiovisual por la Universidad CEU Cardenal Herrera (2014) y máster en Dirección de Marketing por la VIU (2021).
 
 El mismo currículum autodeclarado recoge una trayectoria en comunicación y marketing: locutora de Radio Riba-roja (2018), consultora de marketing digital en Opt-Media (2019-2020), comunicación para el grupo socialista de la FVMP (2021-2023) y sales manager de Vorwerk (2023). [^1][^2][^8][^7][^6]
 
@@ -87,7 +87,7 @@ Para esta versión se ha barrido además el Boletín Oficial del Registro Mercan
   - Actividades declaradas: «FVMP y autónoma VORWERK KOBOLD», según su declaración estatutaria de 2023. Su CV sitúa la etapa en la FVMP en 2021-2023 y la de Vorwerk en 2023. El acuerdo de 07-07-2023 le asigna dedicación exclusiva; en los snapshots consultados no consta resolución sobre la compatibilidad ni fechas de cese de esas actividades.
 
 ## Cronología
-- **1992-03-10** — Nace en Riba-roja de Túria (dato de su CV autodeclarado) [^1]
+- **1992** — Nace en Riba-roja de Túria (dato de su CV autodeclarado) [^1]
 - **2015-05-24** — Elecciones municipales de 2015: concurre como independiente en el puesto 12 de la lista del PSOE, sin obtener acta [^12]
 - **2019-05-26** — Elecciones municipales de 2019: concurre en el puesto 16 de la lista del PSOE, sin obtener acta [^13]
 - **2023-05-02** — La Junta Electoral de Zona de Llíria proclama la candidatura del PSOE a las elecciones municipales con ella en el puesto 9 (BOP n.º 83, suplemento 1) [^15]
@@ -160,6 +160,10 @@ Para esta versión se ha barrido además el Boletín Oficial del Registro Mercan
   - después: «804 expedientes de contratación examinados, adjudicados o no: ningún adjudicatario coincide con «Pamblanco», ni con sus empleadoras declaradas (Vorwerk, FVMP, Opt-Media Marketing Solutions). Candidata en 2015 (puesto 12, como independiente…»
   - motivo (enmendado el 2026-10-30): Los 804 eran todos los expedientes de contratación del corpus municipal en julio de 2026, adjudicados o no —711 de ellos adjudicados o formalizados según el estado que les daba la fuente el 28-10-2026—, y no 804 contratos. La v2 de esta biografía ya lo dice así en su narrativa y en su laguna; el extracto de su medición seguía con la palabra anterior.
   - motivo enmendado: 2026-10-30 · Sergei Lutchenko. El motivo daba los 711 como el estado que la fuente les da hoy, sin decir qué día se contó, y ese estado puede cambiar sin que nadie toque la página: la revisión lectora del 29-10-2026 lo leyó como el recuento vigente de todo el corpus. Se fecha la medición —el 28-10-2026, sobre los 804 expedientes de julio— y se dice que los 711 son parte de ellos. La cifra no cambia. El motivo anterior no se reproduce; queda su huella, que cualquiera con una copia anterior puede rehacer: sha256:1a16c8dee6ff.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1992»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 2026-09-07 (v2, superconjunto de la v1 corregida el mismo día): 27 fuentes localizadas por la investigación previa (BOP de València, actas de pleno, Ministerio de Igualdad, FEMP, partido y once medios), 9 de ellas capturadas en navegador porque el medio bloquea el rastreador, y 8 extractos de actas releídos en su contexto. Cada cita entre comillas se ha comprobado literal en su extracto y todas las URL responden (check:citations 0 bloqueantes, 0 avisos). El reparto de votos de la ordenanza abolicionista se toma del acta de 06-05-2024; el del plan de 2023 sólo consta por prensa y así se dice. Las secciones de la v1 se conservan íntegras; la v2 fecha lo comprobado (BORME 2009–2026, actas y BOP 2023–2026) y no afirma irregularidad alguna. La revisión lectora previa a la publicación corrigió una frase heredada de la v1: los 804 del cruce de contratación eran expedientes, adjudicados o no, no contratos adjudicados. Se han descartado fuentes que no acreditan documento o que caen fuera del papel público de la concejala; no se publican ni se describen.
@@ -172,7 +176,7 @@ REVISIÓN DE CURADURÍA 2026-09-07 (v2, superconjunto de la v1 corregida el mism
 
 ## Fuentes consultadas
 [^1]: CV autodeclarado (ficha oficial de transparencia) — Raquel Pamblanco Paredes · identidad · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Raquel-Pamblanco-Paredes.pdf> · Wayback: <http://web.archive.org/web/20260907113909/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Raquel-Pamblanco-Paredes.pdf>
-    «PRESENTACIÓN 10 de marzo de 1992 Riba-roja de Túria rpamblanco@ribarroja.es»
+    «PRESENTACIÓN […] 1992 Riba-roja de Túria rpamblanco@ribarroja.es»
 [^2]: CV autodeclarado — formación (CEU UCH, VIU) · Ayuntamiento de Riba-roja de Túria — Portal de Transparencia · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Raquel-Pamblanco-Paredes.pdf> · Wayback: <http://web.archive.org/web/20260907113909/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Raquel-Pamblanco-Paredes.pdf>
     «FORMACIÓN MÁSTER EN DIRECCIÓN DE MARKETING• VIU INTERNACIONAL • 2021 GRADO EN COMUNICACIÓN AUDIOVISUAL• CEU UCH• 2010-2014 OTROS CERTIFICADOS • • Inglés Nivel B1 Universidad CEU UCH • INICIATIVA EMPRENDEDORA: Escuela de Organización Industrial • MARKETING DIGITAL: Google Actívate»
 [^3]: Officials snapshot — Raquel Pamblanco Paredes · recuperado 2026-07-31 · local: `public/data/officials.json`

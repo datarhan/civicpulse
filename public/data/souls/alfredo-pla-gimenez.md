@@ -8,7 +8,7 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1963-03-15 [^1]
+- **Año de nacimiento:** 1963 [^1]
 
 ## Formación
 1. Grado Superior de Peluquería (homologado por el Ministerio de Educación y Ciencia en 1982) — Academia de Peluquería y Estética Dani de Valencia [^1]
@@ -33,7 +33,7 @@
 Alfredo Pla Giménez ejerce como concejal del Ayuntamiento de Riba-roja de Túria por el PSOE (PSPV-PSOE). Según el registro oficial de cargos del consistorio, tiene asignadas las delegaciones de Fallas, Fiestas y Tradiciones. [^3]
 
 ## Formación y trayectoria previa
-Según el CV que publica el portal municipal — un documento autodeclarado y notablemente escueto —, Pla Giménez (nacido el 15 de marzo de 1963) se formó como peluquero: Grado Superior de Peluquería en la Academia de Peluquería y Estética Dani de Valencia, homologado por el Ministerio de Educación y Ciencia en 1982.
+Según el CV que publica el portal municipal — un documento autodeclarado y notablemente escueto —, Pla Giménez (nacido en 1963) se formó como peluquero: Grado Superior de Peluquería en la Academia de Peluquería y Estética Dani de Valencia, homologado por el Ministerio de Educación y Ciencia en 1982.
 
 Su trayectoria profesional es la más lineal de la corporación: trabajó en diferentes salones entre 1982 y 1986 y desde el 1 de marzo de 1986 es **gerente de su propia peluquería, FREDI&STILISTAS** — cuatro décadas al frente del mismo negocio. Su declaración estatutaria de actividades es coherente con ese relato: consigna una única actividad, «Autónomo Alfredo Pla Gimenez», iniciada el 01-01-1986, sin forma societaria.
 
@@ -99,7 +99,7 @@ _6 menciónes registradas (2026–2026)._
 - `ac-psoe-sysee8`
 
 ## Cronología
-- **1963-03-15** — Nacimiento de Alfredo Pla Giménez (dato de su CV autodeclarado; el documento no consigna lugar) [^1]
+- **1963** — Nacimiento de Alfredo Pla Giménez (dato de su CV autodeclarado; el documento no consigna lugar) [^1]
 - **1982-06-05** — Grado Superior de Peluquería homologado; comienza a trabajar en salones [^1]
 - **1986-03-01** — Gerente de su propia peluquería FREDI&STILISTAS; alta declarada como autónomo desde el 01-01-1986 [^1][^6]
 - **2019-04-30** — Candidato n.º 13 del PSPV-PSOE (BOP n.º 82) — sin escaño en 2019-2023 [^2]
@@ -117,8 +117,14 @@ _6 menciónes registradas (2026–2026)._
 - **Gasto festivo por contratos menores:** Su área delegada apenas deja rastro en la contratación titulada (2 adjudicaciones desde 2023): el gasto de Fallas y fiestas se articula por contratos menores u otros vehículos que los datos abiertos municipales no permiten atribuir por área. La ejecución presupuestaria del programa festivo no es trazable contrato a contrato con las fuentes publicadas.
 - **Vida anterior a 1982:** Ningún documento público consultado cubre su formación básica ni actividad anterior al título de peluquería de 1982. Familia y relaciones personales: sin fuente pública lícita; este medio no las investiga ni publica.
 
+## Bitácora de correcciones
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1963»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
+
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) sometido al pase forense estándar. Verificado contra primarios en disco: acta constitutiva 17-06-2023 (proclamación + juramento), acta organización 07-07-2023 (grupo puesto 10, decreto de delegaciones punto 10 — Fallas, Fiestas y Tradiciones —, JGL, comisión de Educación/Cultura/Deportes/Fiestas, régimen de asistencias 221,82/162,31 €), BOP n.º 82 de 30-04-2019 (candidato n.º 13 dentro del bloque de la circunscripción de Riba-roja; ausente de las candidaturas de 2015 — 0 coincidencias) y declaración de bienes 2023 (expte. 3971/2023/GEN: activo 158.924,00 € inmuebles, pasivo 0,00 €, actividad «Autónomo Alfredo Pla Gimenez 01/01/1986»; BOP n.º 180 15-09-2023). CV municipal (400 caracteres, el más escueto de la corporación) parseado: nacimiento 15-03-1963, peluquería homologada 1982, FREDI&STILISTAS desde 1986. SIN dedicación exclusiva ni parcial (no figura en el acuerdo retributivo ni en dedicaciones.json) → régimen de asistencias; no concurre la tensión exclusividad/actividad privada. Barrido nominal de adjudicatarios: 0 coincidencias («PLA GIMENEZ», «FREDI»). Advertencias del verificador retiradas tras adjudicación: conflicto RTVE 45,71% (el bloque de agregados de partido fue sustituido por la cadena persona-céntrica de nombramiento), promise-board sin citas (cita ids del snapshot curado promises.json), edge de grupo débil (grafo reconstruido con aristas documentadas al acta). Mantenidas: CV autodeclarado + cobertura de prensa no personal.
+REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) sometido al pase forense estándar. Verificado contra primarios en disco: acta constitutiva 17-06-2023 (proclamación + juramento), acta organización 07-07-2023 (grupo puesto 10, decreto de delegaciones punto 10 — Fallas, Fiestas y Tradiciones —, JGL, comisión de Educación/Cultura/Deportes/Fiestas, régimen de asistencias 221,82/162,31 €), BOP n.º 82 de 30-04-2019 (candidato n.º 13 dentro del bloque de la circunscripción de Riba-roja; ausente de las candidaturas de 2015 — 0 coincidencias) y declaración de bienes 2023 (expte. 3971/2023/GEN: activo 158.924,00 € inmuebles, pasivo 0,00 €, actividad «Autónomo Alfredo Pla Gimenez 01/01/1986»; BOP n.º 180 15-09-2023). CV municipal (400 caracteres, el más escueto de la corporación) parseado: nacimiento 1963, peluquería homologada 1982, FREDI&STILISTAS desde 1986. SIN dedicación exclusiva ni parcial (no figura en el acuerdo retributivo ni en dedicaciones.json) → régimen de asistencias; no concurre la tensión exclusividad/actividad privada. Barrido nominal de adjudicatarios: 0 coincidencias («PLA GIMENEZ», «FREDI»). Advertencias del verificador retiradas tras adjudicación: conflicto RTVE 45,71% (el bloque de agregados de partido fue sustituido por la cadena persona-céntrica de nombramiento), promise-board sin citas (cita ids del snapshot curado promises.json), edge de grupo débil (grafo reconstruido con aristas documentadas al acta). Mantenidas: CV autodeclarado + cobertura de prensa no personal.
 
 ## Advertencias del agente
 - Los datos biográficos (nacimiento, formación, trayectoria en salones) proceden del CV autodeclarado que publica el portal municipal y no han podido verificarse en registros independientes; se señala en «Lagunas detectadas».

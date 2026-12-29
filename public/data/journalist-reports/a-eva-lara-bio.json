@@ -23,7 +23,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1979-05-22",
+        "dateOfBirth": "1979",
         "birthplace": "Valencia",
         "sourceIds": [
           "src-060"
@@ -117,7 +117,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Formación y trayectoria previa",
-        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Eva Lara Catalá nació el 22 de mayo de 1979 en Valencia, es licenciada en Historia por la Universitat de València y cursó estudios de Arte Dramático en la Sala Escalante, con nivel superior de valenciano y francés y nivel medio de inglés.\n\nEl mismo currículum autodeclarado recoge su trayectoria docente: profesora de Educación Secundaria de la Generalitat en el IES El Quint de Riba-roja de Túria desde 2006, donde imparte Geografía e Historia e Historia del Arte y coordina los programas de Igualdad y Convivencia y el proyecto Memoria Democrática — ámbito, este último, coincidente con la delegación de Memoria Histórica que hoy ejerce.",
+        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Eva Lara Catalá nació en 1979 en Valencia, es licenciada en Historia por la Universitat de València y cursó estudios de Arte Dramático en la Sala Escalante, con nivel superior de valenciano y francés y nivel medio de inglés.\n\nEl mismo currículum autodeclarado recoge su trayectoria docente: profesora de Educación Secundaria de la Generalitat en el IES El Quint de Riba-roja de Túria desde 2006, donde imparte Geografía e Historia e Historia del Arte y coordina los programas de Igualdad y Convivencia y el proyecto Memoria Democrática — ámbito, este último, coincidente con la delegación de Memoria Histórica que hoy ejerce.",
         "sourceIds": [
           "src-060",
           "src-061",
@@ -197,7 +197,7 @@
       "payload": {
         "events": [
           {
-            "date": "1979-05-22",
+            "date": "1979",
             "label": "Nace en Valencia (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-060"
@@ -413,7 +413,7 @@
       "title": "CV autodeclarado (ficha oficial de transparencia) — Eva Lara Catalá · identidad",
       "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
       "retrievedAt": "2026-07-31T08:54:21.979Z",
-      "excerpt": "PRESENTACIÓN 22 MAYO 1979 VALENCIA elara@ribarroja.es",
+      "excerpt": "PRESENTACIÓN […] 1979 VALENCIA elara@ribarroja.es",
       "trust": "high",
       "selfDeclared": true
     },
@@ -560,7 +560,7 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T08:54:38.614Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la corrida perdió el recall semántico (cuota de embeddings de OpenAI agotada — anotado para el operador) y produjo un borrador de 8 secciones; la curaduría integró los documentos primarios pre-localizados. CV descargado directamente (PSOE-Eva-Lara-Catala.pdf; el floor volvió a fallar sobre el listado): nacida 22-05-1979 en Valencia, licenciada en Historia (UV), profesora del IES El Quint desde 2006 y coordinadora del proyecto Memoria Democrática — coherente con su delegación. Cadena de nombramiento con ventanas literales: electa y posesión (17-06-2023), número cinco del grupo socialista como INDEPENDIENTE, cuarta integrante de la JGL, punto 5 del decreto de áreas; sin dedicación (asistencias 221,82/162,31 €). Primera lista en 2023 VERIFICADA por ausencia en las candidaturas de 2015 (BOP n.º 79) y 2019 (BOP n.º 82). Declaración estatutaria integrada (activo 66.027 €, pasivo 61.085,76 €; actividad: plaza docente) + BOP n.º 180. DISCREPANCIA publicada sin resolver: docente desde 2006 (CV) frente a 09/2008 (declaración). Comprobaciones: 0/804 contratos con sus apellidos; 12 contratos educativos desde 07-2023 (muestra pequeña, sin comparación de indicadores). Retirado el press-sparkline (titulares que nunca la nombran — advertencia del verificador CORRECTA); las advertencias sobre src-036/041 eran falsas (los extractos constan).",
+  "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la corrida perdió el recall semántico (cuota de embeddings de OpenAI agotada — anotado para el operador) y produjo un borrador de 8 secciones; la curaduría integró los documentos primarios pre-localizados. CV descargado directamente (PSOE-Eva-Lara-Catala.pdf; el floor volvió a fallar sobre el listado): nacida en 1979 en Valencia, licenciada en Historia (UV), profesora del IES El Quint desde 2006 y coordinadora del proyecto Memoria Democrática — coherente con su delegación. Cadena de nombramiento con ventanas literales: electa y posesión (17-06-2023), número cinco del grupo socialista como INDEPENDIENTE, cuarta integrante de la JGL, punto 5 del decreto de áreas; sin dedicación (asistencias 221,82/162,31 €). Primera lista en 2023 VERIFICADA por ausencia en las candidaturas de 2015 (BOP n.º 79) y 2019 (BOP n.º 82). Declaración estatutaria integrada (activo 66.027 €, pasivo 61.085,76 €; actividad: plaza docente) + BOP n.º 180. DISCREPANCIA publicada sin resolver: docente desde 2006 (CV) frente a 09/2008 (declaración). Comprobaciones: 0/804 contratos con sus apellidos; 12 contratos educativos desde 07-2023 (muestra pequeña, sin comparación de indicadores). Retirado el press-sparkline (titulares que nunca la nombran — advertencia del verificador CORRECTA); las advertencias sobre src-036/041 eran falsas (los extractos constan).",
   "corrections": [
     {
       "field": "narrative.Conexiones documentadas y comprobaciones de este medio.bodyMarkdown",
@@ -609,6 +609,14 @@
           "amendedAt": "2026-10-30"
         }
       ]
+    },
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1979",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
     }
   ],
   "response": null

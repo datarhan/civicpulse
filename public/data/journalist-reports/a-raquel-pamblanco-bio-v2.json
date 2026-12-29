@@ -25,7 +25,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1992-03-10",
+        "dateOfBirth": "1992",
         "birthplace": "Riba-roja de Túria",
         "sourceIds": [
           "src-060"
@@ -129,7 +129,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Formación y trayectoria previa",
-        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Raquel Pamblanco Paredes nació el 10 de marzo de 1992 en Riba-roja de Túria, es graduada en Comunicación Audiovisual por la Universidad CEU Cardenal Herrera (2014) y máster en Dirección de Marketing por la VIU (2021).\n\nEl mismo currículum autodeclarado recoge una trayectoria en comunicación y marketing: locutora de Radio Riba-roja (2018), consultora de marketing digital en Opt-Media (2019-2020), comunicación para el grupo socialista de la FVMP (2021-2023) y sales manager de Vorwerk (2023).",
+        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Raquel Pamblanco Paredes nació en 1992 en Riba-roja de Túria, es graduada en Comunicación Audiovisual por la Universidad CEU Cardenal Herrera (2014) y máster en Dirección de Marketing por la VIU (2021).\n\nEl mismo currículum autodeclarado recoge una trayectoria en comunicación y marketing: locutora de Radio Riba-roja (2018), consultora de marketing digital en Opt-Media (2019-2020), comunicación para el grupo socialista de la FVMP (2021-2023) y sales manager de Vorwerk (2023).",
         "sourceIds": [
           "src-060",
           "src-061",
@@ -303,7 +303,7 @@
       "payload": {
         "events": [
           {
-            "date": "1992-03-10",
+            "date": "1992",
             "label": "Nace en Riba-roja de Túria (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-060"
@@ -648,7 +648,7 @@
       "title": "CV autodeclarado (ficha oficial de transparencia) — Raquel Pamblanco Paredes · identidad",
       "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
       "retrievedAt": "2026-07-31T12:40:03.553Z",
-      "excerpt": "PRESENTACIÓN 10 de marzo de 1992 Riba-roja de Túria rpamblanco@ribarroja.es",
+      "excerpt": "PRESENTACIÓN […] 1992 Riba-roja de Túria rpamblanco@ribarroja.es",
       "trust": "high",
       "selfDeclared": true
     },
@@ -1236,6 +1236,14 @@
           "amendedAt": "2026-10-30"
         }
       ]
+    },
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1992",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
     }
   ],
   "response": null

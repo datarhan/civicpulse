@@ -658,7 +658,8 @@ export default function AvisoLegal() {
           papel institucional. Comprenden el nombre, la fotografía pública, el correo institucional,
           la concejalía asignada, la trayectoria política y profesional que consta en esos
           documentos, los cargos societarios inscritos en el Registro Mercantil, el patrimonio y las
-          actividades que el cargo declara por ley y las retribuciones publicadas.
+          actividades que el cargo declara por ley, las retribuciones publicadas y, de su
+          nacimiento, el lugar y el año: el día y el mes no se publican.
         </p>
         <p>
           <strong>Qué no se trata nunca:</strong> datos de menores, de salud, de orientación sexual

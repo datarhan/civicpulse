@@ -22,7 +22,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1960-09-08",
+        "dateOfBirth": "1960",
         "birthplace": "Riba-roja de Túria",
         "sourceIds": [
           "src-060"
@@ -122,7 +122,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Formación y trayectoria previa",
-        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Manuel Vila Oltra nació el 8 de septiembre de 1960 en Riba-roja de Túria, cursó estudios de Ciencias Económicas y es graduado en Lengua y Literatura Españolas por la Facultad de Filología, con especialización en literatura española contemporánea a través de cursos en la UIMP y la UNED.\n\nEl mismo currículum autodeclarado recoge una trayectoria de casi cuatro décadas en la banca y el sector inmobiliario: empleado y directivo de Caja Rural Valencia/Ruralcaja entre 1976 y 2012 —de botones a director de zona—, director territorial de inmuebles en Cimenta2 (Grupo Cajamar) en 2013-2014 y director del equipo minorista de la Comunidad Valenciana y Baleares en Haya Real Estate entre 2015 y 2020.",
+        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Manuel Vila Oltra nació en 1960 en Riba-roja de Túria, cursó estudios de Ciencias Económicas y es graduado en Lengua y Literatura Españolas por la Facultad de Filología, con especialización en literatura española contemporánea a través de cursos en la UIMP y la UNED.\n\nEl mismo currículum autodeclarado recoge una trayectoria de casi cuatro décadas en la banca y el sector inmobiliario: empleado y directivo de Caja Rural Valencia/Ruralcaja entre 1976 y 2012 —de botones a director de zona—, director territorial de inmuebles en Cimenta2 (Grupo Cajamar) en 2013-2014 y director del equipo minorista de la Comunidad Valenciana y Baleares en Haya Real Estate entre 2015 y 2020.",
         "sourceIds": [
           "src-060",
           "src-061",
@@ -231,7 +231,7 @@
       "payload": {
         "events": [
           {
-            "date": "1960-09-08",
+            "date": "1960",
             "label": "Nace en Riba-roja de Túria (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-060"
@@ -482,7 +482,7 @@
       "title": "CV autodeclarado (ficha oficial de transparencia) — José Manuel Vila Oltra · identidad",
       "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
       "retrievedAt": "2026-07-31T12:25:02.891Z",
-      "excerpt": "PRESENTACIÓN 8 SEPTIEMBRE 1960 RIBA-ROJA DE TÚRIA jmvila@ribarroja.es",
+      "excerpt": "PRESENTACIÓN […] 1960 RIBA-ROJA DE TÚRIA jmvila@ribarroja.es",
       "trust": "high"
     },
     {
@@ -669,7 +669,7 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T12:25:04.095Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): borrador más delgado de la serie (6 secciones) completado con primarios pre-localizados. CV descargado directamente: nacido 08-09-1960 en Riba-roja (segundo sujeto nacido en el municipio), graduado en Lengua y Literatura Españolas tras estudios de Económicas — filólogo al frente de Arte y Cultura —, 36 años en Caja Rural Valencia/Ruralcaja (de botones a director de zona), Cimenta2 (Grupo Cajamar) 2013-14 y Haya Real Estate 2015-20. PAPEL CONSTITUCIONAL verificado literalmente: como electo de mayor edad PRESIDIÓ la Mesa de Edad de la sesión constitutiva («asumiendo la Presidencia el primero de ellos»), comprobó credenciales, declaró constituido el Ayuntamiento (cita nominal literal integrada) y entregó la vara al alcalde. Cadena: número ocho del grupo como INDEPENDIENTE, integrante de la JGL, punto 8 del decreto (Arte y Cultura); sin dedicación (asistencias). Primera lista 2023 verificada por ausencia en BOP n.º 79 y 82. Declaración: activo 151.130,75 € (aritmética verificada), pasivo 13.860,30 €; la tabla de actividades consigna «Cajamar» SIN cargo ni fechas — publicado verbatim con la cronología del CV al lado y laguna de ambigüedad, sin afirmar irregularidad. Comprobaciones: 0/804 con sus apellidos ni con Cajamar/Cimenta2/Haya; 12 contratos culturales (muestra pequeña). La narrativa de programas-líder VERIFICADA contra el acta del 15-04-2024 (1080zow): fecha y programas correctos — las advertencias del verificador sobre ella eran falsas.",
+  "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): borrador más delgado de la serie (6 secciones) completado con primarios pre-localizados. CV descargado directamente: nacido en 1960 en Riba-roja (segundo sujeto nacido en el municipio), graduado en Lengua y Literatura Españolas tras estudios de Económicas — filólogo al frente de Arte y Cultura —, 36 años en Caja Rural Valencia/Ruralcaja (de botones a director de zona), Cimenta2 (Grupo Cajamar) 2013-14 y Haya Real Estate 2015-20. PAPEL CONSTITUCIONAL verificado literalmente: como electo de mayor edad PRESIDIÓ la Mesa de Edad de la sesión constitutiva («asumiendo la Presidencia el primero de ellos»), comprobó credenciales, declaró constituido el Ayuntamiento (cita nominal literal integrada) y entregó la vara al alcalde. Cadena: número ocho del grupo como INDEPENDIENTE, integrante de la JGL, punto 8 del decreto (Arte y Cultura); sin dedicación (asistencias). Primera lista 2023 verificada por ausencia en BOP n.º 79 y 82. Declaración: activo 151.130,75 € (aritmética verificada), pasivo 13.860,30 €; la tabla de actividades consigna «Cajamar» SIN cargo ni fechas — publicado verbatim con la cronología del CV al lado y laguna de ambigüedad, sin afirmar irregularidad. Comprobaciones: 0/804 con sus apellidos ni con Cajamar/Cimenta2/Haya; 12 contratos culturales (muestra pequeña). La narrativa de programas-líder VERIFICADA contra el acta del 15-04-2024 (1080zow): fecha y programas correctos — las advertencias del verificador sobre ella eran falsas.",
   "corrections": [
     {
       "field": "narrative.Conexiones documentadas y comprobaciones de este medio.bodyMarkdown",
@@ -718,6 +718,14 @@
           "amendedAt": "2026-10-30"
         }
       ]
+    },
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1960",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
     }
   ],
   "response": null

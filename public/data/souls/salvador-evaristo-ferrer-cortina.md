@@ -7,11 +7,11 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1985-07-11 [^1]
+- **Año de nacimiento:** 1985 [^1]
 - **Lugar de nacimiento:** VALENCIA [^1]
 
 ## Identidad, formación y trayectoria profesional
-Salvador Evaristo Ferrer Cortina (Valencia, 11 de julio de 1985) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrado como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciado en Ciencias Empresariales** por la Universidad de Valencia (2006-2011), **administrador de fincas colegiado** desde 2012 (Colegio de Administradores de Fincas de Valencia y Castellón) y cursa el grado en Derecho a distancia.
+Salvador Evaristo Ferrer Cortina (Valencia, 1985) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrado como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciado en Ciencias Empresariales** por la Universidad de Valencia (2006-2011), **administrador de fincas colegiado** desde 2012 (Colegio de Administradores de Fincas de Valencia y Castellón) y cursa el grado en Derecho a distancia.
 
 Su trayectoria profesional gira en torno a las finanzas y la propiedad: responsable contable en una empresa de transporte (Conver Trade, 2006-2007), asesor hipotecario en UCI/Banco Santander (2007-2011) y, desde 2011, **gerente de su propio despacho de administración de fincas, SF Administradores** — la actividad que consigna, a su nombre, su declaración estatutaria (inicio 01-01-2012). [^1][^2][^3][^4]
 
@@ -45,7 +45,7 @@ En el mandato actual es titular por su grupo en comisiones informativas — entr
   - Sin dedicación exclusiva ni parcial: percibe asistencias por concurrencia efectiva — 221,82 € por sesión del Pleno y 162,31 € por comisiones (acuerdo de 07-07-2023). El total anual percibido no consta en los snapshots consultados.
 
 ## Cronología
-- **1985-07-11** — Nace en Valencia (dato de su CV autodeclarado) [^1]
+- **1985** — Nace en Valencia (dato de su CV autodeclarado) [^1]
 - **2011-06-30** — Licenciatura en Ciencias Empresariales (Universidad de Valencia, 2006-2011); inicia su despacho SF Administradores [^3][^2]
 - **2012-01-01** — Título de administrador de fincas (Colegio de Valencia y Castellón); alta de su actividad a nombre propio [^3][^4]
 - **2019-04-30** — Cabeza de la lista de Ciudadanos (CS) por Riba-roja (BOP n.º 82) [^5]
@@ -80,8 +80,14 @@ Límites declarados: la administración de fincas es una actividad privada entre
 - **Ingresos por asistencias:** Su retribución municipal depende de las sesiones a las que asiste; el Ayuntamiento no publica el total anual liquidado por asistencias a cada concejal.
 - **Familia y relaciones personales:** Sin fuente pública lícita; este medio no las investiga ni publica.
 
+## Bitácora de correcciones
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1985»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
+
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (11 secciones) sometido al pase forense. CV primario parseado (nacido 11-07-1985 València; Lic. Ciencias Empresariales UV 2006-2011; administrador de fincas colegiado 2012; grado Derecho a distancia en curso; SF Administradores gerente 2011-actual; asesor hipotecario UCI/Santander 2007-2011; responsable contable Conver Trade 2006-2007). ARCO POLÍTICO CENTRAL VERIFICADO en dos mandatos: en 2019 cabeza de lista de CIUDADANOS (BOP n.º 82, bloque de Riba-roja) → concejal y PORTAVOZ del Grupo Ciudadanos 2019-2023 (acta organización 25-06-2019, ventana verbatim del bloque CS + «Siendo su Portavoz: Salvador Evaristo Ferrer Cortina»); en 2023 concurre n.º 4 de la lista del PP «(Independiente)» (Cs sin grupo en la corporación 2023-2027) → electo + juramento + comisión de Gestión Municipal + asistencias. Único concejal de la oposición con experiencia previa. Declaración verificada contra PDF + render: activo 281.740,00 € (250.000 inmuebles + 31.740 otros), pasivo 71.000 €; actividad de administrador de fincas a NOMBRE PROPIO («Salvador Ferrer Cortina», 01/01/2012). Barrido: 0 «FERRER CORTINA» y 0 «SF Administradores» en adjudicatarios; laguna honesta sobre la cartera privada de comunidades (relación entre particulares, no pública). Advertencias del verificador adjudicadas: identity/career repuntadas al CV real en disco (dividido en presentación src-060 + experiencia src-073 por el tope de 500 char); quote-card «Salvador Ferrer. A favor.» (src-031, sin excerpt) SUSTITUIDA por el verbatim de la constitución del grupo Cs 2019; «en la oposición inferido» documentado. NO se menciona a Mª Inmaculada Ferrer Cortina (suplente Cs 2019, misma coincidencia de apellidos): adyacencia de apellido ≠ parentesco, sin documento no se publica.
+REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (11 secciones) sometido al pase forense. CV primario parseado (nacido en 1985 València; Lic. Ciencias Empresariales UV 2006-2011; administrador de fincas colegiado 2012; grado Derecho a distancia en curso; SF Administradores gerente 2011-actual; asesor hipotecario UCI/Santander 2007-2011; responsable contable Conver Trade 2006-2007). ARCO POLÍTICO CENTRAL VERIFICADO en dos mandatos: en 2019 cabeza de lista de CIUDADANOS (BOP n.º 82, bloque de Riba-roja) → concejal y PORTAVOZ del Grupo Ciudadanos 2019-2023 (acta organización 25-06-2019, ventana verbatim del bloque CS + «Siendo su Portavoz: Salvador Evaristo Ferrer Cortina»); en 2023 concurre n.º 4 de la lista del PP «(Independiente)» (Cs sin grupo en la corporación 2023-2027) → electo + juramento + comisión de Gestión Municipal + asistencias. Único concejal de la oposición con experiencia previa. Declaración verificada contra PDF + render: activo 281.740,00 € (250.000 inmuebles + 31.740 otros), pasivo 71.000 €; actividad de administrador de fincas a NOMBRE PROPIO («Salvador Ferrer Cortina», 01/01/2012). Barrido: 0 «FERRER CORTINA» y 0 «SF Administradores» en adjudicatarios; laguna honesta sobre la cartera privada de comunidades (relación entre particulares, no pública). Advertencias del verificador adjudicadas: identity/career repuntadas al CV real en disco (dividido en presentación src-060 + experiencia src-073 por el tope de 500 char); quote-card «Salvador Ferrer. A favor.» (src-031, sin excerpt) SUSTITUIDA por el verbatim de la constitución del grupo Cs 2019; «en la oposición inferido» documentado. NO se menciona a Mª Inmaculada Ferrer Cortina (suplente Cs 2019, misma coincidencia de apellidos): adyacencia de apellido ≠ parentesco, sin documento no se publica.
 
 ## Advertencias del agente
 - Los datos biográficos y profesionales (nacimiento, titulaciones, despacho SF Administradores) proceden del CV autodeclarado del portal municipal; la declaración estatutaria corrobora la actividad de administrador de fincas (inicio 01-01-2012).
@@ -90,7 +96,7 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (11 secciones) sometido al 
 
 ## Fuentes consultadas
 [^1]: CV publicado en el portal municipal — presentación (nacimiento y contacto) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-Salvador-Ferrer-Cortina.pdf>
-    «PRESENTACIÓN 11 julio 1985 VALENCIA salva@sfadministradores.com»
+    «PRESENTACIÓN […] 1985 VALENCIA salva@sfadministradores.com»
 [^2]: CV publicado en el portal municipal — experiencia profesional (SF Administradores, UCI/Santander, Conver Trade) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-Salvador-Ferrer-Cortina.pdf>
     «EXPERIENCIA PROFESIONAL ADMINISTRADOR DE FINCAS • 2011 - ACTUAL• SF ADMINISTRADORES Gerente en SF administradores, despacho profesional dedicado a la administración de fincas. ASESOR HIPOTECARIO• 2007-2011 • UCI S.A.- BANCO SANTANDER S.A Asesoramiento y tramitación de hipotecas…»
 [^3]: CV publicado en el portal municipal — formación (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-Salvador-Ferrer-Cortina.pdf>

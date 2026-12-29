@@ -453,6 +453,13 @@ describe('/laboratorio/agentes: el cuerpo de una sección del informe', () => {
       ? '…'
       : norm(String(texto).replace(/\*\*/g, '')).slice(0, 60)
 
+  /**
+   * `--birth-year-only` marca en la bitácora el corte que la prosa no lleva
+   * («(Valencia, […] 1950)» por «(Valencia, 1950)»). Es el texto vigente con lo
+   * quitado a la vista; cualquier otra diferencia sigue siendo otro texto.
+   */
+  const sinCorteDeNacimiento = (texto) => texto.replace(/\[…\] (?=(?:19|20)\d\d\b)/g, '')
+
   it('ninguna fila rotula «Texto vigente» un cuerpo que el informe ya no publica', () => {
     let medidas = 0
     const mal = []
@@ -463,7 +470,7 @@ describe('/laboratorio/agentes: el cuerpo de una sección del informe', () => {
         const vigente = seccion && vigenteDe(r, seccion)
         if (vigente === undefined || vigente === null) return
         const t = plano(lis[i])
-        if (c.corrected === vigente) {
+        if (sinCorteDeNacimiento(c.corrected) === vigente) {
           expect(t).toContain(`${ROTULO_TEXTO_VIGENTE}: ${comienzo(c.corrected, c)}`)
           return
         }

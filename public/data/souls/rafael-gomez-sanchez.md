@@ -8,7 +8,7 @@
 - **CV oficial:** <https://www.ribarroja.es/sites/www.ribarroja.es/files/20260723%20Rafa%20Gómez.pdf>
 
 ## Identidad
-- **Fecha de nacimiento:** 1976-01-15 [^1][^2]
+- **Año de nacimiento:** 1976 [^1][^2]
 - **Lugar de nacimiento:** València [^1][^2]
 
 ## Identidad y cargo actual
@@ -87,7 +87,7 @@ El Ayuntamiento publica además, en la ficha del concejal de su portal de transp
   - Sin actividad empresarial declarada: la única actividad que recoge su declaración oficial de actividades (toma de posesión 2023) es la concejalía del Ayuntamiento de Riba-roja de Túria, desde el 15/06/2019.
 
 ## Cronología
-- **1976-01-15** — Nace en València (dato de su CV autodeclarado) [^1]
+- **1976** — Nace en València (dato de su CV autodeclarado) [^1]
 - **2011-06-11** — Toma posesión como concejal en la sesión de constitución de la corporación 2011-2015 [^5][^8]
 - **2015-06-13** — La corporación 2015-2019 se constituye sin él: la lista socialista obtuvo seis concejales y él iba en el puesto 7 [^11][^12][^20]
 - **2015-07-22** — Toma posesión como concejal tras la renuncia de la concejala socialista que ocupaba el puesto anterior de la lista; el Pleno le asigna dedicación exclusiva de 2.418,93 €/mes [^6][^14]
@@ -177,6 +177,10 @@ El Ayuntamiento publica además, en la ficha del concejal de su portal de transp
   - antes: «Las conexiones de Rafael Gómez Sánchez que constan en documentos públicos son de naturaleza político-administrativa: fue miembro de la Junta de Gobierno Local durante siete días de junio de 2023 —nombrado por la Resolución 2556/2023, de 21…»
   - después: «Las conexiones de Rafael Gómez Sánchez que constan en documentos públicos son de naturaleza político-administrativa: fue miembro de la Junta de Gobierno Local durante siete días de junio de 2023 —nombrado por la Resolución 2556/2023, de 21…»
   - motivo: Con el criterio que declara la propia sección, los mayores contratos del ámbito eran la concesión del agua, la recogida de residuos, la limpieza viaria y los parques y jardines; el transporte urbano (295.500 € y 207.489,70 € sin IVA) no estaba entre ellos. Las cifras salen de PLACSP y de la medición sobre tenders.json, que se citan en la sección.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1976»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 2026-09-22 (v2, superconjunto de la v1 corregida). Esta versión conserva todas las secciones verificadas de la anterior y añade lo que aportó el cotejo con documentos que el concejal no controla: actas de pleno de 2011, 2015, 2017 y 2019, seis anuncios del Boletín Oficial de la Provincia de València entre 2003 y 2015, y la declaración del IRPF de 2019 que el propio Ayuntamiento publica en su portal de transparencia. QUÉ CAMBIA: la trayectoria municipal pasa de cuatro años a quince. El acta de constitución de 11 de junio de 2011 lo acredita como concejal desde entonces, y la Resolución de Alcaldía 2068/15 fecha una segunda toma de posesión el 22 de julio de 2015, cinco semanas después de una constitución en la que no había entrado. La versión anterior decía que en 2015 fue candidato «sin obtener acta»: era cierto el día de la constitución y dejó de serlo cinco semanas más tarde. CRITERIO: cada hecho lleva su documento y su nexo con el cargo; lo autodeclarado va marcado como tal y separado de lo que consta en actas y boletines; las cifras se publican con numerador, denominador y porcentaje, y el criterio con el que se clasifican los contratos de sus áreas se publica junto a ellas para que cualquiera pueda rehacer la medición; de los documentos que contienen datos de personas que no desempeñan cargo público no se toma ningún dato de esas personas. Se han descartado las fuentes que no acreditan identidad con el sujeto: el municipio tuvo dos concejales llamados Rafael Gómez a la vez, y la homonimia se resuelve por apellido materno y grupo municipal, nunca por coincidencia de nombre. COMPROBACIONES: barrido nominal de la contratación municipal repetido el 22-09-2026 sobre los 725 contratos con fecha de adjudicación, sin coincidencias; consulta del Boletín Oficial del Registro Mercantil del registro de València entre 2009 y 2026, 542.284 anuncios, sin ningún cargo societario atribuible al concejal —el barrido se hace con las dos formas del nombre, porque el boletín escribe los cargos con los apellidos delante—; y contraste de su declaración de actividades con su declaración del IRPF de 2019, que registra un solo pagador y ningún rendimiento de actividades económicas. QUÉ SE RETIRA: la versión anterior comparaba la proporción de contratos menores de sus áreas en la banda previa al umbral de los 15.000 euros con una proporción del conjunto municipal calculada sobre un denominador distinto; medida con el mismo denominador la diferencia desaparece, y la comparación se retira. Se retira también de esta nota el nombre de una empresa que la versión anterior citaba junto a una comprobación sobre el concejal: no había ningún vínculo documentado entre ambos, y una nota de curaduría describe el criterio, nunca el material descartado. El rastro completo de la investigación se conserva fuera del sitio.
@@ -189,7 +193,7 @@ REVISIÓN DE CURADURÍA 2026-09-22 (v2, superconjunto de la v1 corregida). Esta 
 [^1]: CV autodeclarado (ficha oficial de transparencia) — Rafael Gómez Sánchez · recuperado 2026-07-30 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Rafael-Gomez-Sanchez.pdf> · Wayback: <http://web.archive.org/web/20260922164838/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Rafael-Gomez-Sanchez.pdf>
     «SN PRESENTACIÓN FORMACIÓN MÓDULOS FORMATIVOS• INSTITUTO SAN VICENTE FERRER• 1995 Estudios en grado III en Industrias Alimentarias EXPERIENCIA PROFESIONAL REGIDOR • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Barrios y urbanizaciones, Parques y jardines, Servicios Públicos, Tran…»
 [^2]: Declaración del IRPF de 2019 (modelo 100) publicada en el portal de transparencia municipal · Ayuntamiento de Riba-roja de Túria · publicado 2021-02-01 · recuperado 2026-09-22 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/20210201-Renta-Rafael-Gmez-Sanchez-2019.pdf> · Wayback: <http://web.archive.org/web/20260922165916/https://www.ribarroja.es/sites/www.ribarroja.es/files/20210201-Renta-Rafael-Gmez-Sanchez-2019.pdf>
-    «Apellidos y nombre: GOMEZ SANCHEZ RAFAEL · (10) Fecha de nacimiento: 15/01/1976 · (0003) Retribuciones dinerarias 35.941,21 · (0012) Total ingresos íntegros computables 35.941,21 · (0435) Base imponible general 31.588,93 · (0460) Base imponible del ahorro 0,00»
+    «Apellidos y nombre: GOMEZ SANCHEZ RAFAEL · (10) Fecha de nacimiento: […] 1976 · (0003) Retribuciones dinerarias 35.941,21 · (0012) Total ingresos íntegros computables 35.941,21 · (0435) Base imponible general 31.588,93 · (0460) Base imponible del ahorro 0,00»
 [^3]: Officials snapshot — Rafael Gómez Sánchez · recuperado 2026-07-30 · local: `public/data/officials.json`
     «role: concejal · party: PSOE · portfolios: Servicios públicos municipales, Urbanizaciones, barrios y diseminados, Movilidad y Deportes»
 [^4]: Retribución del cargo — acuerdo de pleno (dedicaciones) · recuperado 2026-07-30 · local: `public/data/dedicaciones.json`

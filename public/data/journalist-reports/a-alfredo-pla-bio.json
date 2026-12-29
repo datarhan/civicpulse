@@ -23,7 +23,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1963-03-15",
+        "dateOfBirth": "1963",
         "sourceIds": [
           "src-060"
         ]
@@ -142,7 +142,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Formación y trayectoria previa",
-        "bodyMarkdown": "Según el CV que publica el portal municipal — un documento autodeclarado y notablemente escueto —, Pla Giménez (nacido el 15 de marzo de 1963) se formó como peluquero: Grado Superior de Peluquería en la Academia de Peluquería y Estética Dani de Valencia, homologado por el Ministerio de Educación y Ciencia en 1982.\n\nSu trayectoria profesional es la más lineal de la corporación: trabajó en diferentes salones entre 1982 y 1986 y desde el 1 de marzo de 1986 es **gerente de su propia peluquería, FREDI&STILISTAS** — cuatro décadas al frente del mismo negocio. Su declaración estatutaria de actividades es coherente con ese relato: consigna una única actividad, «Autónomo Alfredo Pla Gimenez», iniciada el 01-01-1986, sin forma societaria.\n\nNo consta en los documentos públicos consultados experiencia previa en gestión pública ni cargos institucionales anteriores a 2023; su perfil es el del pequeño empresario local de larga trayectoria que llega a la concejalía de Fallas, Fiestas y Tradiciones — un área de gestión festiva enraizada en el tejido asociativo — en su segundo intento electoral.",
+        "bodyMarkdown": "Según el CV que publica el portal municipal — un documento autodeclarado y notablemente escueto —, Pla Giménez (nacido en 1963) se formó como peluquero: Grado Superior de Peluquería en la Academia de Peluquería y Estética Dani de Valencia, homologado por el Ministerio de Educación y Ciencia en 1982.\n\nSu trayectoria profesional es la más lineal de la corporación: trabajó en diferentes salones entre 1982 y 1986 y desde el 1 de marzo de 1986 es **gerente de su propia peluquería, FREDI&STILISTAS** — cuatro décadas al frente del mismo negocio. Su declaración estatutaria de actividades es coherente con ese relato: consigna una única actividad, «Autónomo Alfredo Pla Gimenez», iniciada el 01-01-1986, sin forma societaria.\n\nNo consta en los documentos públicos consultados experiencia previa en gestión pública ni cargos institucionales anteriores a 2023; su perfil es el del pequeño empresario local de larga trayectoria que llega a la concejalía de Fallas, Fiestas y Tradiciones — un área de gestión festiva enraizada en el tejido asociativo — en su segundo intento electoral.",
         "sourceIds": [
           "src-060",
           "src-069",
@@ -372,7 +372,7 @@
       "payload": {
         "events": [
           {
-            "date": "1963-03-15",
+            "date": "1963",
             "label": "Nacimiento de Alfredo Pla Giménez (dato de su CV autodeclarado; el documento no consigna lugar)",
             "sourceIds": [
               "src-060"
@@ -480,7 +480,7 @@
       "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Alfredo-Pla-Gimenez.pdf",
       "title": "CV publicado en el portal municipal — Alfredo Pla Giménez (autodeclarado)",
       "retrievedAt": "2026-07-31T12:59:29.942Z",
-      "excerpt": "SN\nFORMACIÓN\nGRADO SUPERIOR DE PELUQUERÍA • ACADEMIA DE PELUQUERÍA Y\nESTÉTICA DANI DE VALENCIA •\nHomologada por el ministerio de educación y ciencia en 1982\nEXPERIENCIA PROFESIONAL\nTRABAJO EN DIFERENTES SALONES DE PELUQUERÍA • 05/06/82 –\n01/03/86•\nFREDI&STILISTAS • 01/03/86 - ACTUAL•\nGerente de la peluquería\nPRESENTACIÓN\n15 de Marzo 1963\napla@ribarroja.es",
+      "excerpt": "SN\nFORMACIÓN\nGRADO SUPERIOR DE PELUQUERÍA • ACADEMIA DE PELUQUERÍA Y\nESTÉTICA DANI DE VALENCIA •\nHomologada por el ministerio de educación y ciencia en 1982\nEXPERIENCIA PROFESIONAL\nTRABAJO EN DIFERENTES SALONES DE PELUQUERÍA • 05/06/82 –\n01/03/86•\nFREDI&STILISTAS • 01/03/86 - ACTUAL•\nGerente de la peluquería\nPRESENTACIÓN\n[…] 1963\napla@ribarroja.es",
       "trust": "medium",
       "selfDeclared": true
     },
@@ -492,9 +492,9 @@
       "retrievedAt": "2026-07-31T12:59:29.943Z",
       "excerpt": "Maria Teresa Pozuelo Martin\nJose Luis Ramos March\nJose Angel Hernandez Carrizosa\nEva Lara Catalá\nRafael Gomez Sanchez\nMaria Esther Gomez Laredo\nJose Manuel Vila Oltra\nRaquel Pamblanco Paredes\nAlfredo Pla Gimenez\nDavid Barbancho Martínez",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-062",
@@ -504,9 +504,9 @@
       "retrievedAt": "2026-07-31T12:59:29.943Z",
       "excerpt": "- Salvador Evaristo Ferrer Cortina\n- Maria Jose Pradas Ramo\n2\n- Soraya Trejo Delgado\n- Alberto Jose Gimeno Calvo\n- David Barbancho Martínez\n- Alfredo Pla Gimenez\n- Raquel Pamblanco Paredes\n- Jose Manuel Vila Oltra\n- Maria Esther Gomez Laredo",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-063",
@@ -516,9 +516,9 @@
       "retrievedAt": "2026-07-31T12:59:29.943Z",
       "excerpt": "Por el Grupo político municipal con la denominación de Grupo Municipal Socialista de Riba-roja, son:\n1. Don Roberto Pascual Raga Gadea\n2. Doña Maria Teresa Pozuelo Martín\n3. Don José Luis Ramos March\n4. Don José Ángel Hernández Carrizosa\n5. Doña Eva Lara Catalá (Independiente)\n6. Don Rafael Gómez Sánchez\n7. Doña Maria Esther Gómez Laredo\n8. Don José Manuel Vila Oltra (Independiente)\n9. Doña Raquel Pamblanco Paredes\n10. Don Alfredo Plá Giménez\n11. Don David Barbancho Martínez",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-064",
@@ -528,9 +528,9 @@
       "retrievedAt": "2026-07-31T12:59:29.943Z",
       "excerpt": "9. Se delegan en la Concejal Dª Raquel Pamblanco, las competencias que al Alcalde le\ncorresponden en materia de Seguridad y emergencias, Igualdad, Comunicación e información y\nBienestar Animal.\n10. Se delegan en el Concejal D. Alfredo Plá, las competencias que al Alcalde le\ncorresponden en materia de Fallas, Fiestas y Tradiciones.\n11. Se delegan en el Concejal D. David Barbancho las competencias en materia de Acción\nsocial y políticas inclusivas, Mayores, Juventud y Servicios Jurídicos.",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-065",
@@ -540,9 +540,9 @@
       "retrievedAt": "2026-07-31T12:59:29.943Z",
       "excerpt": "PRIMERO.- Nombrar miembros de la Junta de Gobierno Local a los siguientes concejales:\nEl Alcalde: D. Roberto-Pascual Raga Gadea.\n1. Dª Mª Teresa Pozuelo Martín.\n2. D. José Luis Ramos March.\n3. D. José Ángel Hernández Carrizosa.\n4. Dª Eva Lara Catalá.\n5. D. Rafael Gómez Sánchez.\n6. Dª José Manuel Vila Oltra.\n7. D. Alfredo Pla Giménez.\nSEGUNDO.- Corresponderá a la Junta de Gobierno, así integrada, y bajo la presidencia de esta Alcaldía:",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-066",
@@ -552,9 +552,9 @@
       "retrievedAt": "2026-07-31T12:59:29.943Z",
       "excerpt": "TERCERO. Fijar el siguiente régimen de indemnizaciones y asistencias:\n- Por asistencia a sesiones del Pleno: 221,82 euros por sesión (solo podrán percibir este\nimporte los miembros de la Corporación que desempeñen sus cargos sin dedicación exclusiva ni\nparcial).\n- Por asistencia a sesiones de la Junta de Gobierno Local: 162,31 €/sesión (solo podrán\npercibir este importe los miembros de la Corporación que formen parte de la misma que\ndesempeñen sus cargos sin dedicación exclusiva ni parcial).",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-067",
@@ -564,9 +564,9 @@
       "retrievedAt": "2026-07-31T12:59:29.943Z",
       "excerpt": "4. Comisión Informativa de Educación, Cultura, Deportes y Fiestas\nQue englobará las siguientes materias: Educación, Cultura, Arte, Patrimonio, Deportes, Fiestas,\nTradiciones, ECA, Fallas, Conservatorio, EEII, Juventud, Infancia, Adolescencia y Memoria histórica.\n32\nComposición:\nGrupo Municipal Socialista de Riba-roja\nTitular: Dª Eva Lara Catalá\nTitular: D. José Manuel Vila Oltra\nTitular: D. David Barbancho Martínez\nTitular: D. Rafael Gómez Sánchez\nTitular: D. Alfredo Plá Giménez",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-068",
@@ -627,7 +627,16 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T12:59:57.349Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) sometido al pase forense estándar. Verificado contra primarios en disco: acta constitutiva 17-06-2023 (proclamación + juramento), acta organización 07-07-2023 (grupo puesto 10, decreto de delegaciones punto 10 — Fallas, Fiestas y Tradiciones —, JGL, comisión de Educación/Cultura/Deportes/Fiestas, régimen de asistencias 221,82/162,31 €), BOP n.º 82 de 30-04-2019 (candidato n.º 13 dentro del bloque de la circunscripción de Riba-roja; ausente de las candidaturas de 2015 — 0 coincidencias) y declaración de bienes 2023 (expte. 3971/2023/GEN: activo 158.924,00 € inmuebles, pasivo 0,00 €, actividad «Autónomo Alfredo Pla Gimenez 01/01/1986»; BOP n.º 180 15-09-2023). CV municipal (400 caracteres, el más escueto de la corporación) parseado: nacimiento 15-03-1963, peluquería homologada 1982, FREDI&STILISTAS desde 1986. SIN dedicación exclusiva ni parcial (no figura en el acuerdo retributivo ni en dedicaciones.json) → régimen de asistencias; no concurre la tensión exclusividad/actividad privada. Barrido nominal de adjudicatarios: 0 coincidencias («PLA GIMENEZ», «FREDI»). Advertencias del verificador retiradas tras adjudicación: conflicto RTVE 45,71% (el bloque de agregados de partido fue sustituido por la cadena persona-céntrica de nombramiento), promise-board sin citas (cita ids del snapshot curado promises.json), edge de grupo débil (grafo reconstruido con aristas documentadas al acta). Mantenidas: CV autodeclarado + cobertura de prensa no personal.",
-  "corrections": [],
+  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) sometido al pase forense estándar. Verificado contra primarios en disco: acta constitutiva 17-06-2023 (proclamación + juramento), acta organización 07-07-2023 (grupo puesto 10, decreto de delegaciones punto 10 — Fallas, Fiestas y Tradiciones —, JGL, comisión de Educación/Cultura/Deportes/Fiestas, régimen de asistencias 221,82/162,31 €), BOP n.º 82 de 30-04-2019 (candidato n.º 13 dentro del bloque de la circunscripción de Riba-roja; ausente de las candidaturas de 2015 — 0 coincidencias) y declaración de bienes 2023 (expte. 3971/2023/GEN: activo 158.924,00 € inmuebles, pasivo 0,00 €, actividad «Autónomo Alfredo Pla Gimenez 01/01/1986»; BOP n.º 180 15-09-2023). CV municipal (400 caracteres, el más escueto de la corporación) parseado: nacimiento 1963, peluquería homologada 1982, FREDI&STILISTAS desde 1986. SIN dedicación exclusiva ni parcial (no figura en el acuerdo retributivo ni en dedicaciones.json) → régimen de asistencias; no concurre la tensión exclusividad/actividad privada. Barrido nominal de adjudicatarios: 0 coincidencias («PLA GIMENEZ», «FREDI»). Advertencias del verificador retiradas tras adjudicación: conflicto RTVE 45,71% (el bloque de agregados de partido fue sustituido por la cadena persona-céntrica de nombramiento), promise-board sin citas (cita ids del snapshot curado promises.json), edge de grupo débil (grafo reconstruido con aristas documentadas al acta). Mantenidas: CV autodeclarado + cobertura de prensa no personal.",
+  "corrections": [
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1963",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
+    }
+  ],
   "response": null
 }

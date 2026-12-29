@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-28T23:11:50.548Z",
+  "generatedAt": "2026-12-29T09:08:30.094Z",
   "legalNotice": "Informes periodísticos elaborados por un agente automático y revisados por curación humana antes de su publicación. Cada afirmación incluye cita verbatim, enlace de archivo cuando procede y derecho de réplica abierto vía formulario público en github.com/datarhan/civicpulse.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new/choose",
   "methodologyUrl": "/metodologia",
@@ -32,7 +32,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1976-01-15",
+            "dateOfBirth": "1976",
             "birthplace": "València",
             "sourceIds": [
               "src-002",
@@ -294,7 +294,7 @@
           "payload": {
             "events": [
               {
-                "date": "1976-01-15",
+                "date": "1976",
                 "label": "Nace en València (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-002"
@@ -576,7 +576,7 @@
           "archiveUrl": "http://web.archive.org/web/20260922164838/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Rafael-Gomez-Sanchez.pdf",
           "title": "CV autodeclarado (ficha oficial de transparencia) — Rafael Gómez Sánchez",
           "retrievedAt": "2026-07-30T17:34:24.741Z",
-          "excerpt": "SN PRESENTACIÓN FORMACIÓN MÓDULOS FORMATIVOS• INSTITUTO SAN VICENTE FERRER• 1995 Estudios en grado III en Industrias Alimentarias EXPERIENCIA PROFESIONAL REGIDOR • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Barrios y urbanizaciones, Parques y jardines, Servicios Públicos, Transporte y movilidad TRANSPORTISTA • 2001 - 2015• AUTÓNOMO Autónomo en el sector transporte 15 ENERO 1976 VALÈNCIA rgomez@ribarroja.es D. RAFAEL GÓMEZ SÁNCHEZ SERVICIOS PÚBLICOS MUNICIPALES, URBANIZACION",
+          "excerpt": "SN PRESENTACIÓN FORMACIÓN MÓDULOS FORMATIVOS• INSTITUTO SAN VICENTE FERRER• 1995 Estudios en grado III en Industrias Alimentarias EXPERIENCIA PROFESIONAL REGIDOR • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Barrios y urbanizaciones, Parques y jardines, Servicios Públicos, Transporte y movilidad TRANSPORTISTA • 2001 - 2015• AUTÓNOMO Autónomo en el sector transporte […] 1976 VALÈNCIA rgomez@ribarroja.es D. RAFAEL GÓMEZ SÁNCHEZ SERVICIOS PÚBLICOS MUNICIPALES, URBANIZACION",
           "trust": "high",
           "selfDeclared": true
         },
@@ -916,7 +916,7 @@
           "publisher": "Ayuntamiento de Riba-roja de Túria",
           "publishedAt": "2021-02-01",
           "retrievedAt": "2026-09-22T16:10:00.000Z",
-          "excerpt": "Apellidos y nombre: GOMEZ SANCHEZ RAFAEL · (10) Fecha de nacimiento: 15/01/1976 · (0003) Retribuciones dinerarias 35.941,21 · (0012) Total ingresos íntegros computables 35.941,21 · (0435) Base imponible general 31.588,93 · (0460) Base imponible del ahorro 0,00",
+          "excerpt": "Apellidos y nombre: GOMEZ SANCHEZ RAFAEL · (10) Fecha de nacimiento: […] 1976 · (0003) Retribuciones dinerarias 35.941,21 · (0012) Total ingresos íntegros computables 35.941,21 · (0435) Base imponible general 31.588,93 · (0460) Base imponible del ahorro 0,00",
           "trust": "high",
           "selfDeclared": true
         },
@@ -1116,6 +1116,14 @@
           "reason": "Con el criterio que declara la propia sección, los mayores contratos del ámbito eran la concesión del agua, la recogida de residuos, la limpieza viaria y los parques y jardines; el transporte urbano (295.500 € y 207.489,70 € sin IVA) no estaba entre ellos. Las cifras salen de PLACSP y de la medición sobre tenders.json, que se citan en la sección.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-10-28"
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1976",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -1146,7 +1154,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1966-04-09",
+            "dateOfBirth": "1966",
             "birthplace": "Riba-roja de Túria",
             "sourceIds": [
               "src-002"
@@ -1157,7 +1165,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Trayectoria profesional y formación",
-            "bodyMarkdown": "Según la versión de su currículum que cita este informe —sigue accesible en la web municipal—, Robert (Roberto Pascual) Raga Gadea nació el 9 de abril de 1966 en Riba-roja de Túria; la versión que la ficha municipal enlaza en septiembre de 2026 ya no incluye la fecha ni el lugar de nacimiento. Según los datos biográficos que él mismo publica, cursó el acceso a la universidad para mayores de 25 años —con la anotación «Matriculación en magisterio»— y la EGB en el Colegio Público Miguel Cervantes, que el currículum describe como «Educación 2ª obligatoria». En ese mismo currículum autodeclarado consta que trabajó como autónomo en el sector de las energías renovables y la seguridad entre 2007 y 2011, y posteriormente como asesor en la Diputació de València entre 2011 y 2015.\n\nLa etapa en la Diputació consta además en el Boletín Oficial de la Provincia: el Decreto de la Presidencia n.º 5622, de 25 de julio de 2011, lo nombró personal eventual «adscrito al Grupo Político Socialista», en un puesto de asesor de grupo político de nivel 2 (BOP n.º 277, de 22-11-2011, anuncio 2011/34704; publicado antes en el n.º 219, de 15-09-2011). Es el rótulo oficial de lo que su currículum llama «Asesor institucional». El cese no aparece publicado; el currículum sitúa el final en 2015.\n\nEn una entrevista de julio de 2024, Valencia Plaza resumió así su trayectoria: «comenzó en 1987 como funcionario interino en el Ayuntamiento y en 2015 llegaba a la alcaldía, tras presentarse como candidato en la oposición desde 2007». Su currículum fecha en 1989 su condición de funcionario de la Administración local y en 2007 el inicio de la excedencia. Interpretación de este medio: 2007 es el año de las primeras elecciones en las que encabezó la lista del PSOE, y la ley electoral (artículo 178.2.b de la LOREG) declara incompatible la condición de concejal con la de personal en activo del propio ayuntamiento.",
+            "bodyMarkdown": "Según la versión de su currículum que cita este informe —sigue accesible en la web municipal—, Robert (Roberto Pascual) Raga Gadea nació en 1966 en Riba-roja de Túria; la versión que la ficha municipal enlaza en septiembre de 2026 ya no incluye la fecha ni el lugar de nacimiento. Según los datos biográficos que él mismo publica, cursó el acceso a la universidad para mayores de 25 años —con la anotación «Matriculación en magisterio»— y la EGB en el Colegio Público Miguel Cervantes, que el currículum describe como «Educación 2ª obligatoria». En ese mismo currículum autodeclarado consta que trabajó como autónomo en el sector de las energías renovables y la seguridad entre 2007 y 2011, y posteriormente como asesor en la Diputació de València entre 2011 y 2015.\n\nLa etapa en la Diputació consta además en el Boletín Oficial de la Provincia: el Decreto de la Presidencia n.º 5622, de 25 de julio de 2011, lo nombró personal eventual «adscrito al Grupo Político Socialista», en un puesto de asesor de grupo político de nivel 2 (BOP n.º 277, de 22-11-2011, anuncio 2011/34704; publicado antes en el n.º 219, de 15-09-2011). Es el rótulo oficial de lo que su currículum llama «Asesor institucional». El cese no aparece publicado; el currículum sitúa el final en 2015.\n\nEn una entrevista de julio de 2024, Valencia Plaza resumió así su trayectoria: «comenzó en 1987 como funcionario interino en el Ayuntamiento y en 2015 llegaba a la alcaldía, tras presentarse como candidato en la oposición desde 2007». Su currículum fecha en 1989 su condición de funcionario de la Administración local y en 2007 el inicio de la excedencia. Interpretación de este medio: 2007 es el año de las primeras elecciones en las que encabezó la lista del PSOE, y la ley electoral (artículo 178.2.b de la LOREG) declara incompatible la condición de concejal con la de personal en activo del propio ayuntamiento.",
             "sourceIds": [
               "src-002",
               "src-009",
@@ -1520,7 +1528,7 @@
           "payload": {
             "events": [
               {
-                "date": "1966-04-09",
+                "date": "1966",
                 "label": "Nace en Riba-roja de Túria (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-002"
@@ -1901,7 +1909,7 @@
           "archiveUrl": "http://web.archive.org/web/20260920063604/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Robert-Raga-Gadea.pdf",
           "title": "CV autodeclarado (ficha oficial de transparencia) — Robert Raga Gadea",
           "retrievedAt": "2026-07-30T15:52:28.627Z",
-          "excerpt": "SN PRESENTACIÓN 9 ABRIL 1966 RIBA-ROJA DE TÚRIA rraga@ribarroja.es FORMACIÓN ACCESO A UNIVERSIDAD MAYORES DE 25 AÑOS• COLEGIO PÚBLICO MIGUEL CERVANTES• Matriculación en magisterio EGB• COLEGIO PÚBLICO MIGUEL CERVANTES• Educación 2ª obligatoria EXPERIENCIA PROFESIONAL ASESOR • 2011 - 2015• DIPUTACIÓ DE VALÈNCIA Asesor institucional AUTÓNOMO • 2007 - 2011• AUTÓNOMO Autónomo en el sector de las energías renovables y de la seguridad FUNCIONARIO DE LA ADMINISTRACIÓN LOCAL • 1989 -",
+          "excerpt": "SN PRESENTACIÓN […] 1966 RIBA-ROJA DE TÚRIA rraga@ribarroja.es FORMACIÓN ACCESO A UNIVERSIDAD MAYORES DE 25 AÑOS• COLEGIO PÚBLICO MIGUEL CERVANTES• Matriculación en magisterio EGB• COLEGIO PÚBLICO MIGUEL CERVANTES• Educación 2ª obligatoria EXPERIENCIA PROFESIONAL ASESOR • 2011 - 2015• DIPUTACIÓ DE VALÈNCIA Asesor institucional AUTÓNOMO • 2007 - 2011• AUTÓNOMO Autónomo en el sector de las energías renovables y de la seguridad FUNCIONARIO DE LA ADMINISTRACIÓN LOCAL • 1989 -",
           "trust": "high",
           "selfDeclared": true
         },
@@ -2748,6 +2756,14 @@
           "reason": "El Pleno del 16/03/2026 (exp. 1462/2026/GEN) actualizó para 2026 las retribuciones fijadas el 07/07/2023; la cifra de 2023 se presentaba como vigente.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-10-18"
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1966",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -2779,7 +2795,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1992-03-10",
+            "dateOfBirth": "1992",
             "birthplace": "Riba-roja de Túria",
             "sourceIds": [
               "src-060"
@@ -2883,7 +2899,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Formación y trayectoria previa",
-            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Raquel Pamblanco Paredes nació el 10 de marzo de 1992 en Riba-roja de Túria, es graduada en Comunicación Audiovisual por la Universidad CEU Cardenal Herrera (2014) y máster en Dirección de Marketing por la VIU (2021).\n\nEl mismo currículum autodeclarado recoge una trayectoria en comunicación y marketing: locutora de Radio Riba-roja (2018), consultora de marketing digital en Opt-Media (2019-2020), comunicación para el grupo socialista de la FVMP (2021-2023) y sales manager de Vorwerk (2023).",
+            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Raquel Pamblanco Paredes nació en 1992 en Riba-roja de Túria, es graduada en Comunicación Audiovisual por la Universidad CEU Cardenal Herrera (2014) y máster en Dirección de Marketing por la VIU (2021).\n\nEl mismo currículum autodeclarado recoge una trayectoria en comunicación y marketing: locutora de Radio Riba-roja (2018), consultora de marketing digital en Opt-Media (2019-2020), comunicación para el grupo socialista de la FVMP (2021-2023) y sales manager de Vorwerk (2023).",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -3057,7 +3073,7 @@
           "payload": {
             "events": [
               {
-                "date": "1992-03-10",
+                "date": "1992",
                 "label": "Nace en Riba-roja de Túria (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-060"
@@ -3402,7 +3418,7 @@
           "title": "CV autodeclarado (ficha oficial de transparencia) — Raquel Pamblanco Paredes · identidad",
           "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
           "retrievedAt": "2026-07-31T12:40:03.553Z",
-          "excerpt": "PRESENTACIÓN 10 de marzo de 1992 Riba-roja de Túria rpamblanco@ribarroja.es",
+          "excerpt": "PRESENTACIÓN […] 1992 Riba-roja de Túria rpamblanco@ribarroja.es",
           "trust": "high",
           "selfDeclared": true
         },
@@ -3990,6 +4006,14 @@
               "amendedAt": "2026-10-30"
             }
           ]
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1992",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -4948,7 +4972,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1964-02-13",
+            "dateOfBirth": "1964",
             "birthplace": "Riba-roja de Túria",
             "sourceIds": [
               "src-060"
@@ -5064,7 +5088,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y cargo público",
-            "bodyMarkdown": "Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
+            "bodyMarkdown": "Rafael Folgado Navarro (Riba-roja de Túria, 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
             "sourceIds": [
               "src-060",
               "src-069",
@@ -5255,7 +5279,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/Compromis-Rafael-Folgado-Navarro.pdf",
           "title": "CV publicado en el portal municipal — presentación (nacimiento en Riba-roja) (autodeclarado)",
           "retrievedAt": "2026-07-31T19:25:38.445Z",
-          "excerpt": "PRESENTACIÓN 13 FEBRERO 1964 RIBA-ROJA DE TÚRIA rfolgado@ribarroja.es",
+          "excerpt": "PRESENTACIÓN […] 1964 RIBA-ROJA DE TÚRIA rfolgado@ribarroja.es",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -5451,7 +5475,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T19:26:08.687Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no construyó identidad/formación/carrera pese al CV y sí una narrativa de intervenciones atribuida a un genérico «Rafael» no confirmado (podría ser Rafael Gómez) — retirada. Reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 13-02-1964; hombre de la bicicleta (gerente del negocio familiar Ciclos Folgado + profesor de FP del módulo de conducción en bicicleta, IFP Cheste 2000-2012). TRAYECTORIA INSTITUCIONAL AMPLIA: cabeza de Compromís en Riba-roja en 2015, 2019 Y 2023 (tres consecutivas, verificadas en BOP n.º 79/2015, n.º 82/2019 y actas 2023); en el mandato 2015-2019 fue concejal (electo corroborado por acta constitutiva 13-06-2015 + candidato a alcalde 2015) con la delegación de Fomento Económico según su CV — es decir, estuvo en el gobierno, no en la oposición. 2023: electo, candidato a alcalde con 1 voto, grupo unipersonal + portavoz de Compromís, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 42.078,85 € (inmuebles; la casilla de total imprime «0,00» — errata del formulario señalada [sic]), pasivo 49.226,71 € (SUPERIOR al activo, patrimonio neto negativo); autónomo de Ciclos Folgado desde 2021. GATE DE APELLIDO COMÚN aplicado y publicado en el cuerpo: «Ciclos Folgado» 0 adjudicaciones; empresas homónimas (apellido muy común en el municipio — el acta 2015 recoge a otro concejal, José Luis Folgado Correa) NO se atribuyen al concejal sin documento. legalSensitivity medium. Con este dossier se completan los 21 concejales de la corporación.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) que no construyó identidad/formación/carrera pese al CV y sí una narrativa de intervenciones atribuida a un genérico «Rafael» no confirmado (podría ser Rafael Gómez) — retirada. Reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja en 1964; hombre de la bicicleta (gerente del negocio familiar Ciclos Folgado + profesor de FP del módulo de conducción en bicicleta, IFP Cheste 2000-2012). TRAYECTORIA INSTITUCIONAL AMPLIA: cabeza de Compromís en Riba-roja en 2015, 2019 Y 2023 (tres consecutivas, verificadas en BOP n.º 79/2015, n.º 82/2019 y actas 2023); en el mandato 2015-2019 fue concejal (electo corroborado por acta constitutiva 13-06-2015 + candidato a alcalde 2015) con la delegación de Fomento Económico según su CV — es decir, estuvo en el gobierno, no en la oposición. 2023: electo, candidato a alcalde con 1 voto, grupo unipersonal + portavoz de Compromís, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 42.078,85 € (inmuebles; la casilla de total imprime «0,00» — errata del formulario señalada [sic]), pasivo 49.226,71 € (SUPERIOR al activo, patrimonio neto negativo); autónomo de Ciclos Folgado desde 2021. GATE DE APELLIDO COMÚN aplicado y publicado en el cuerpo: «Ciclos Folgado» 0 adjudicaciones; empresas homónimas (apellido muy común en el municipio — el acta 2015 recoge a otro concejal, José Luis Folgado Correa) NO se atribuyen al concejal sin documento. legalSensitivity medium. Con este dossier se completan los 21 concejales de la corporación.",
       "corrections": [
         {
           "field": "narrative.Tres candidaturas y un paso por el gobierno.bodyMarkdown",
@@ -5487,11 +5511,19 @@
         },
         {
           "field": "narrative.Identidad y cargo público.bodyMarkdown",
-          "original": "Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, es también el opositor con más recorrido institucional: ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
-          "corrected": "Rafael Folgado Navarro (Riba-roja de Túria, 13 de febrero de 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
+          "original": "Rafael Folgado Navarro (Riba-roja de Túria, […] 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, es también el opositor con más recorrido institucional: ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
+          "corrected": "Rafael Folgado Navarro (Riba-roja de Túria, […] 1964) es **concejal y portavoz del Grupo Municipal Compromís** — el único concejal de esa formación, que constituye por sí solo el grupo. Hombre del municipio y de la bicicleta —gerente del negocio familiar Ciclos Folgado y durante años profesor de un módulo de conducción de grupos en bicicleta—, ya fue concejal en el mandato 2015-2019, entonces con responsabilidades de gobierno.",
           "reason": "Se quita una comparación con el resto de la oposición que no llevaba fuente.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1964",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -5518,7 +5550,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1993-02-02",
+            "dateOfBirth": "1993",
             "birthplace": "Riba-roja de Túria",
             "sourceIds": [
               "src-060"
@@ -5649,7 +5681,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y cargo público",
-            "bodyMarkdown": "José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
+            "bodyMarkdown": "José Manuel Gallardo Martínez (Riba-roja de Túria, 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -5838,7 +5870,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/EU_UP-Jose-Manuel-Gallardo.pdf",
           "title": "CV publicado en el portal municipal — presentación (nacimiento en Riba-roja) (autodeclarado)",
           "retrievedAt": "2026-07-31T19:13:04.359Z",
-          "excerpt": "PRESENTACIÓN 2 FEBRERO 1993 RIBA-ROJA DE TÚRIA jmgallardo@ribarroja.es",
+          "excerpt": "PRESENTACIÓN […] 1993 RIBA-ROJA DE TÚRIA jmgallardo@ribarroja.es",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -6014,12 +6046,12 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T19:13:32.303Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que no construyó identidad/formación/carrera pese al CV disponible; reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja el 02-02-1993 — trabajador social de profesión (grado Trabajo Social UV + máster bienestar social + máster profesorado + técnico integración social), con trayectoria en el tercer sector local: coordinación del plan municipal de diversidad funcional vía Asociación Orilla-Actúa (2016), integrador social en el Patronato Fco Esteve (2017-2018), trabajador social en APRODIS (desde 2019) y FESORD CV (desde 2022). Actas: cabeza de Esquerra Unida-Podem, electo+juramento, candidato a alcalde con 0 votos, grupo unipersonal+portavoz, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 5.505,72 € (0 inmuebles + 5.505,72 otros — el segundo más modesto tras el 0 de Navarro), pasivo 0. HOMONIMIA gestionada: descartadas una a una las coincidencias web del nombre común; y el cabeza de su lista de EUPV 2019 (BOP n.º 82, puesto 2), Rafael Gómez MUÑOZ, se distingue explícitamente del concejal socialista Rafael Gómez Sánchez. Sus empleadores del tercer sector no constan como adjudicatarios municipales (nombres distintos de cualquier contratista; sin documento que los vincule). Barridos: 0 Gallardo/APRODIS/FESORD/Orilla. Eliminada la narrativa de «Menciones en boletines» (src-019 = boilerplate de navegación BOE). legalSensitivity medium (0 tokens judiciales). Nota pública genérica, sin citar contenido excluido.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente mínimo (5 secciones) que no construyó identidad/formación/carrera pese al CV disponible; reconstruido rico sobre el CV cacheado + primarios. Nacido en Riba-roja en 1993 — trabajador social de profesión (grado Trabajo Social UV + máster bienestar social + máster profesorado + técnico integración social), con trayectoria en el tercer sector local: coordinación del plan municipal de diversidad funcional vía Asociación Orilla-Actúa (2016), integrador social en el Patronato Fco Esteve (2017-2018), trabajador social en APRODIS (desde 2019) y FESORD CV (desde 2022). Actas: cabeza de Esquerra Unida-Podem, electo+juramento, candidato a alcalde con 0 votos, grupo unipersonal+portavoz, titular en las 5 comisiones, asistencias. Declaración verificada contra render p2/p3: activo 5.505,72 € (0 inmuebles + 5.505,72 otros — el segundo más modesto tras el 0 de Navarro), pasivo 0. HOMONIMIA gestionada: descartadas una a una las coincidencias web del nombre común; y el cabeza de su lista de EUPV 2019 (BOP n.º 82, puesto 2), Rafael Gómez MUÑOZ, se distingue explícitamente del concejal socialista Rafael Gómez Sánchez. Sus empleadores del tercer sector no constan como adjudicatarios municipales (nombres distintos de cualquier contratista; sin documento que los vincule). Barridos: 0 Gallardo/APRODIS/FESORD/Orilla. Eliminada la narrativa de «Menciones en boletines» (src-019 = boilerplate de navegación BOE). legalSensitivity medium (0 tokens judiciales). Nota pública genérica, sin citar contenido excluido.",
       "corrections": [
         {
           "field": "narrative.Identidad y cargo público.bodyMarkdown",
-          "original": "José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio municipio y **trabajador social de profesión**, es el concejal más joven de la oposición y el de perfil más especializado en servicios sociales: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
-          "corrected": "José Manuel Gallardo Martínez (Riba-roja de Túria, 2 de febrero de 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
+          "original": "José Manuel Gallardo Martínez (Riba-roja de Túria, […] 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nacido en el propio municipio y **trabajador social de profesión**, es el concejal más joven de la oposición y el de perfil más especializado en servicios sociales: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
+          "corrected": "José Manuel Gallardo Martínez (Riba-roja de Túria, […] 1993) es **concejal y portavoz del Grupo Municipal Esquerra Unida-Podem** — el único concejal de esa coalición, que constituye por sí solo el grupo. Nació en el propio municipio y es **trabajador social de profesión**: grado en Trabajo Social por la Universitat de València, máster en bienestar social e intervención familiar, y años de ejercicio en entidades del tercer sector.",
           "reason": "No es el más joven de la oposición: en la Mesa de Edad de 17-06-2023 estuvo, como la de menor edad, una concejala de otro grupo de la oposición. Se quita también una comparación de perfiles sin fuente.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
@@ -6063,6 +6095,14 @@
           "reason": "Se quita un párrafo que comparaba su perfil con el del resto de la corporación sin una fuente que lo sostenga.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1993",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -6089,7 +6129,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1964-09-02",
+            "dateOfBirth": "1964",
             "birthplace": "Madrid",
             "sourceIds": [
               "src-060"
@@ -6205,7 +6245,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y cargo público",
-            "bodyMarkdown": "José Luis Fernández Santamaría (Madrid, 2 de septiembre de 1964) es **concejal y portavoz del Grupo Municipal Vox** en el Ayuntamiento de Riba-roja de Túria — el único concejal de esa formación, que constituye por sí solo el grupo. Licenciado en Ciencias Económicas y Empresariales por la Universidad de Valencia (1989), con un máster en gestión y dirección bancaria y una larga lista de titulaciones financieras, es el perfil más marcadamente ligado al sector financiero de la corporación.",
+            "bodyMarkdown": "José Luis Fernández Santamaría (Madrid, 1964) es **concejal y portavoz del Grupo Municipal Vox** en el Ayuntamiento de Riba-roja de Túria — el único concejal de esa formación, que constituye por sí solo el grupo. Licenciado en Ciencias Económicas y Empresariales por la Universidad de Valencia (1989), con un máster en gestión y dirección bancaria y una larga lista de titulaciones financieras, es el perfil más marcadamente ligado al sector financiero de la corporación.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -6414,7 +6454,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/VOX-Jose-Luis-Fernandez-Santamaria.pdf",
           "title": "CV publicado en el portal municipal — presentación (nacimiento) (autodeclarado)",
           "retrievedAt": "2026-07-31T19:00:08.952Z",
-          "excerpt": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]",
+          "excerpt": "PRESENTACIÓN […] 1964 MADRID […]",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -6590,7 +6630,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T19:00:52.206Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no construyó identidad/formación/carrera pese al CV disponible y sí una narrativa de intervenciones plenarias con citas de floor no verificables (transcripción automática sin diarización) — esa narrativa y sus quote-cards se retiraron. Perfil reconstruido sobre el CV publicado + primarios: nacido en Madrid el 02-09-1964; licenciado en Ciencias Económicas y Empresariales (UV, 1989), máster en gestión y dirección bancaria (UAM, 2006) y varias titulaciones financieras; carrera en banca inmobiliaria (Bankia 2016-2021 → Caixabank hasta el 31-12-2021; la declaración la resume como «apoderado» en entidades de crédito, 1990-2021), consultor en APROA desde 2022 y vicesecretario provincial de VOX. Actas: cabeza de VOX, electo y juramento, candidato a la alcaldía con 1 voto (frente a 11 de Raga y 7 de Gimeno), grupo unipersonal y portavoz, titular en las cinco comisiones, régimen de asistencias. Declaración verificada contra el render de la página de bienes: activo 607.435 € (370.000 inmuebles + 237.435 otros) — el mayor de toda la corporación — y pasivo 19.237 €. Se publica como hecho fechado que la consultoría APROA (CV, desde 2022) no figura en la declaración de actividades de 2023, sin afirmar incumplimiento. Barridos de adjudicatarios limpios (0 para el concejal, su consultoría y su banca; la única coincidencia «Caixabank» es una filial de leasing). legalSensitivity recalculado a medium tras retirar las fuentes ASR. BOP 2015/2019: 0.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (10 secciones) que no construyó identidad/formación/carrera pese al CV disponible y sí una narrativa de intervenciones plenarias con citas de floor no verificables (transcripción automática sin diarización) — esa narrativa y sus quote-cards se retiraron. Perfil reconstruido sobre el CV publicado + primarios: nacido en Madrid en 1964; licenciado en Ciencias Económicas y Empresariales (UV, 1989), máster en gestión y dirección bancaria (UAM, 2006) y varias titulaciones financieras; carrera en banca inmobiliaria (Bankia 2016-2021 → Caixabank hasta el 31-12-2021; la declaración la resume como «apoderado» en entidades de crédito, 1990-2021), consultor en APROA desde 2022 y vicesecretario provincial de VOX. Actas: cabeza de VOX, electo y juramento, candidato a la alcaldía con 1 voto (frente a 11 de Raga y 7 de Gimeno), grupo unipersonal y portavoz, titular en las cinco comisiones, régimen de asistencias. Declaración verificada contra el render de la página de bienes: activo 607.435 € (370.000 inmuebles + 237.435 otros) — el mayor de toda la corporación — y pasivo 19.237 €. Se publica como hecho fechado que la consultoría APROA (CV, desde 2022) no figura en la declaración de actividades de 2023, sin afirmar incumplimiento. Barridos de adjudicatarios limpios (0 para el concejal, su consultoría y su banca; la única coincidencia «Caixabank» es una filial de leasing). legalSensitivity recalculado a medium tras retirar las fuentes ASR. BOP 2015/2019: 0.",
       "corrections": [
         {
           "field": "narrative.Elección y nombramiento.bodyMarkdown",
@@ -6627,10 +6667,18 @@
         {
           "field": "sources.src-060.excerpt",
           "original": "texto · no se reproduce",
-          "corrected": "PRESENTACIÓN 2 SEPTIEMBRE 1964 MADRID […]",
+          "corrected": "PRESENTACIÓN […] 1964 MADRID […]",
           "reason": "El extracto reproducía un dato de contacto personal que no hace falta para lo que la fuente sostiene.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1964",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -7961,7 +8009,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1985-07-11",
+            "dateOfBirth": "1985",
             "birthplace": "VALENCIA",
             "sourceIds": [
               "src-060"
@@ -7972,7 +8020,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad, formación y trayectoria profesional",
-            "bodyMarkdown": "Salvador Evaristo Ferrer Cortina (Valencia, 11 de julio de 1985) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrado como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciado en Ciencias Empresariales** por la Universidad de Valencia (2006-2011), **administrador de fincas colegiado** desde 2012 (Colegio de Administradores de Fincas de Valencia y Castellón) y cursa el grado en Derecho a distancia.\n\nSu trayectoria profesional gira en torno a las finanzas y la propiedad: responsable contable en una empresa de transporte (Conver Trade, 2006-2007), asesor hipotecario en UCI/Banco Santander (2007-2011) y, desde 2011, **gerente de su propio despacho de administración de fincas, SF Administradores** — la actividad que consigna, a su nombre, su declaración estatutaria (inicio 01-01-2012).",
+            "bodyMarkdown": "Salvador Evaristo Ferrer Cortina (Valencia, 1985) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrado como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciado en Ciencias Empresariales** por la Universidad de Valencia (2006-2011), **administrador de fincas colegiado** desde 2012 (Colegio de Administradores de Fincas de Valencia y Castellón) y cursa el grado en Derecho a distancia.\n\nSu trayectoria profesional gira en torno a las finanzas y la propiedad: responsable contable en una empresa de transporte (Conver Trade, 2006-2007), asesor hipotecario en UCI/Banco Santander (2007-2011) y, desde 2011, **gerente de su propio despacho de administración de fincas, SF Administradores** — la actividad que consigna, a su nombre, su declaración estatutaria (inicio 01-01-2012).",
             "sourceIds": [
               "src-060",
               "src-073",
@@ -8128,7 +8176,7 @@
           "payload": {
             "events": [
               {
-                "date": "1985-07-11",
+                "date": "1985",
                 "label": "Nace en Valencia (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-060"
@@ -8327,7 +8375,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-Salvador-Ferrer-Cortina.pdf",
           "title": "CV publicado en el portal municipal — presentación (nacimiento y contacto) (autodeclarado)",
           "retrievedAt": "2026-07-31T18:14:46.881Z",
-          "excerpt": "PRESENTACIÓN \n \n11 julio 1985 \nVALENCIA \nsalva@sfadministradores.com",
+          "excerpt": "PRESENTACIÓN \n \n[…] 1985 \nVALENCIA \nsalva@sfadministradores.com",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -8481,8 +8529,17 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T18:15:15.297Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (11 secciones) sometido al pase forense. CV primario parseado (nacido 11-07-1985 València; Lic. Ciencias Empresariales UV 2006-2011; administrador de fincas colegiado 2012; grado Derecho a distancia en curso; SF Administradores gerente 2011-actual; asesor hipotecario UCI/Santander 2007-2011; responsable contable Conver Trade 2006-2007). ARCO POLÍTICO CENTRAL VERIFICADO en dos mandatos: en 2019 cabeza de lista de CIUDADANOS (BOP n.º 82, bloque de Riba-roja) → concejal y PORTAVOZ del Grupo Ciudadanos 2019-2023 (acta organización 25-06-2019, ventana verbatim del bloque CS + «Siendo su Portavoz: Salvador Evaristo Ferrer Cortina»); en 2023 concurre n.º 4 de la lista del PP «(Independiente)» (Cs sin grupo en la corporación 2023-2027) → electo + juramento + comisión de Gestión Municipal + asistencias. Único concejal de la oposición con experiencia previa. Declaración verificada contra PDF + render: activo 281.740,00 € (250.000 inmuebles + 31.740 otros), pasivo 71.000 €; actividad de administrador de fincas a NOMBRE PROPIO («Salvador Ferrer Cortina», 01/01/2012). Barrido: 0 «FERRER CORTINA» y 0 «SF Administradores» en adjudicatarios; laguna honesta sobre la cartera privada de comunidades (relación entre particulares, no pública). Advertencias del verificador adjudicadas: identity/career repuntadas al CV real en disco (dividido en presentación src-060 + experiencia src-073 por el tope de 500 char); quote-card «Salvador Ferrer. A favor.» (src-031, sin excerpt) SUSTITUIDA por el verbatim de la constitución del grupo Cs 2019; «en la oposición inferido» documentado. NO se menciona a Mª Inmaculada Ferrer Cortina (suplente Cs 2019, misma coincidencia de apellidos): adyacencia de apellido ≠ parentesco, sin documento no se publica.",
-      "corrections": [],
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (11 secciones) sometido al pase forense. CV primario parseado (nacido en 1985 València; Lic. Ciencias Empresariales UV 2006-2011; administrador de fincas colegiado 2012; grado Derecho a distancia en curso; SF Administradores gerente 2011-actual; asesor hipotecario UCI/Santander 2007-2011; responsable contable Conver Trade 2006-2007). ARCO POLÍTICO CENTRAL VERIFICADO en dos mandatos: en 2019 cabeza de lista de CIUDADANOS (BOP n.º 82, bloque de Riba-roja) → concejal y PORTAVOZ del Grupo Ciudadanos 2019-2023 (acta organización 25-06-2019, ventana verbatim del bloque CS + «Siendo su Portavoz: Salvador Evaristo Ferrer Cortina»); en 2023 concurre n.º 4 de la lista del PP «(Independiente)» (Cs sin grupo en la corporación 2023-2027) → electo + juramento + comisión de Gestión Municipal + asistencias. Único concejal de la oposición con experiencia previa. Declaración verificada contra PDF + render: activo 281.740,00 € (250.000 inmuebles + 31.740 otros), pasivo 71.000 €; actividad de administrador de fincas a NOMBRE PROPIO («Salvador Ferrer Cortina», 01/01/2012). Barrido: 0 «FERRER CORTINA» y 0 «SF Administradores» en adjudicatarios; laguna honesta sobre la cartera privada de comunidades (relación entre particulares, no pública). Advertencias del verificador adjudicadas: identity/career repuntadas al CV real en disco (dividido en presentación src-060 + experiencia src-073 por el tope de 500 char); quote-card «Salvador Ferrer. A favor.» (src-031, sin excerpt) SUSTITUIDA por el verbatim de la constitución del grupo Cs 2019; «en la oposición inferido» documentado. NO se menciona a Mª Inmaculada Ferrer Cortina (suplente Cs 2019, misma coincidencia de apellidos): adyacencia de apellido ≠ parentesco, sin documento no se publica.",
+      "corrections": [
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1985",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
+        }
+      ],
       "response": null
     },
     {
@@ -8507,7 +8564,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1973-11-10",
+            "dateOfBirth": "1973",
             "birthplace": "Valencia",
             "sourceIds": [
               "src-060"
@@ -8518,7 +8575,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad, formación y trayectoria",
-            "bodyMarkdown": "María José Pradas Ramo (Valencia, 10 de noviembre de 1973) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrada como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciada en Psicología** por la Universidad de Valencia (1996) y **diplomada en Magisterio** con especialidad en Educación Especial (Centro Universitario Cardenal Cisneros, 2011), con más de mil horas de formación certificada y participación en una publicación sobre inteligencia emocional editada por la Conselleria (2013).\n\nSu trayectoria tiene dos etapas: una década en el sector privado (ONO, 1999-2009, supervisora de atención al cliente y técnico de procesos) y, desde 2009, la **Conselleria de Educación como orientadora educativa** — su declaración estatutaria data el ingreso el 22-10-2009 («Interina-funcionaria carrera»). Desde el curso 2021-22 ejerce en el **CEIP Cervantes del propio Riba-roja**: la orientadora de un colegio público del municipio se sienta hoy en la oposición del pleno, y es titular por su grupo precisamente de la comisión informativa que dictamina Educación.",
+            "bodyMarkdown": "María José Pradas Ramo (Valencia, 1973) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrada como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciada en Psicología** por la Universidad de Valencia (1996) y **diplomada en Magisterio** con especialidad en Educación Especial (Centro Universitario Cardenal Cisneros, 2011), con más de mil horas de formación certificada y participación en una publicación sobre inteligencia emocional editada por la Conselleria (2013).\n\nSu trayectoria tiene dos etapas: una década en el sector privado (ONO, 1999-2009, supervisora de atención al cliente y técnico de procesos) y, desde 2009, la **Conselleria de Educación como orientadora educativa** — su declaración estatutaria data el ingreso el 22-10-2009 («Interina-funcionaria carrera»). Desde el curso 2021-22 ejerce en el **CEIP Cervantes del propio Riba-roja**: la orientadora de un colegio público del municipio se sienta hoy en la oposición del pleno, y es titular por su grupo precisamente de la comisión informativa que dictamina Educación.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -8673,7 +8730,7 @@
           "payload": {
             "events": [
               {
-                "date": "1973-11-10",
+                "date": "1973",
                 "label": "Nace en Valencia (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-060"
@@ -8874,7 +8931,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-M-Jose-Pradas-Ramo.pdf",
           "title": "CV publicado en el portal municipal — presentación y experiencia (ONO · Conselleria · CEIP Cervantes) (autodeclarado)",
           "retrievedAt": "2026-07-31T17:45:15.620Z",
-          "excerpt": "PRESENTACIÓN \n \n10 NOVIEMBRE 1973 \nVALENCIA \nmjpradas@ppribarroja.com \n \nEXPERIENCIA PROFESIONAL \n \n \nONO- 1999-2009 \nSupervisor del servicio de atención al cliente y Técnico de \nProcesos.  \n \nCONSELLERIA DE EDUCACIÓN- 2009-actualidad. \nOrientadora educativa de diversos centros de Infantil-Primaria, \nEducación Secundaria y Educación Especial de la provincia de \nValencia y Castellón. \n \nDesde el curso 2021-22 en el CEIP Cervantes de Riba-roja de",
+          "excerpt": "PRESENTACIÓN \n \n[…] 1973 \nVALENCIA \nmjpradas@ppribarroja.com \n \nEXPERIENCIA PROFESIONAL \n \n \nONO- 1999-2009 \nSupervisor del servicio de atención al cliente y Técnico de \nProcesos.  \n \nCONSELLERIA DE EDUCACIÓN- 2009-actualidad. \nOrientadora educativa de diversos centros de Infantil-Primaria, \nEducación Secundaria y Educación Especial de la provincia de \nValencia y Castellón. \n \nDesde el curso 2021-22 en el CEIP Cervantes de Riba-roja de",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -9019,8 +9076,17 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T17:45:41.692Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (12 secciones, con publications) sometido al pase forense. CV primario parseado (nacida 10-11-1973 Valencia; Psicología UV 1996 + Magisterio Ed. Especial 2011; ONO 1999-2009; Conselleria de Educación desde 2009 — orientadora, en el CEIP Cervantes del propio municipio desde 2021-22; libro 2013). Declaración verificada contra PDF + render: activo 207.655,95 € (194.081,86 inmuebles + 13.574,09 otros), pasivo 25.970 €; actividad «Interina-funcionaria carrera Conselleria 22/10/2009» (condición exacta indeterminable — laguna transcrita tal cual). RIESGO DE HOMONIMIA RESUELTO: las 12 apariciones «PRADAS» en BOP 2015/2019 verificadas una a una como candidatos de OTRAS circunscripciones (ninguna en el bloque Riba-roja); Salomé Pradas (exconsellera, DANA) citada en un transcript recuperado semánticamente (src-019) — NO citada por ninguna sección, podada en el promote, y nota de desambiguación publicada. CLAIM DE VOTO RETIRADO: la afirmación «PP+Vox votaron contra la moción del docente de valenciano» (15-04-2024) se apoyaba solo en una claim machine-extracted de un bloque rival (src-030, capa requiresHumanApproval) sin registro en pleno-votes.json — eliminada del perfil; la vía correcta es la curación de votos (promote-vote), no la biografía. «Papel en la oposición» reconstruido con instrumentos documentados (comisiones + pleno extraordinario a petición del grupo) + límite explícito de no-atribución individual. Barrido adjudicatarios: 0 «PRADAS». Advertencia 18,79% (src-007 agregador, no citado) resuelta: la narrativa cita elections.json.",
-      "corrections": [],
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (12 secciones, con publications) sometido al pase forense. CV primario parseado (nacida en 1973 Valencia; Psicología UV 1996 + Magisterio Ed. Especial 2011; ONO 1999-2009; Conselleria de Educación desde 2009 — orientadora, en el CEIP Cervantes del propio municipio desde 2021-22; libro 2013). Declaración verificada contra PDF + render: activo 207.655,95 € (194.081,86 inmuebles + 13.574,09 otros), pasivo 25.970 €; actividad «Interina-funcionaria carrera Conselleria 22/10/2009» (condición exacta indeterminable — laguna transcrita tal cual). RIESGO DE HOMONIMIA RESUELTO: las 12 apariciones «PRADAS» en BOP 2015/2019 verificadas una a una como candidatos de OTRAS circunscripciones (ninguna en el bloque Riba-roja); Salomé Pradas (exconsellera, DANA) citada en un transcript recuperado semánticamente (src-019) — NO citada por ninguna sección, podada en el promote, y nota de desambiguación publicada. CLAIM DE VOTO RETIRADO: la afirmación «PP+Vox votaron contra la moción del docente de valenciano» (15-04-2024) se apoyaba solo en una claim machine-extracted de un bloque rival (src-030, capa requiresHumanApproval) sin registro en pleno-votes.json — eliminada del perfil; la vía correcta es la curación de votos (promote-vote), no la biografía. «Papel en la oposición» reconstruido con instrumentos documentados (comisiones + pleno extraordinario a petición del grupo) + límite explícito de no-atribución individual. Barrido adjudicatarios: 0 «PRADAS». Advertencia 18,79% (src-007 agregador, no citado) resuelta: la narrativa cita elections.json.",
+      "corrections": [
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1973",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
+        }
+      ],
       "response": null
     },
     {
@@ -9521,7 +9587,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1995-08-29",
+            "dateOfBirth": "1995",
             "birthplace": "València",
             "sourceIds": [
               "src-060"
@@ -9552,7 +9618,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Elección y nombramiento",
-            "bodyMarkdown": "La primera candidatura documentada de David Barbancho es de 2019: ocupó el **puesto n.º 15** de la lista del PSPV-PSOE por Riba-roja de Túria (BOP de València n.º 82, 30-04-2019) y no obtuvo escaño. Durante aquel mandato trabajó para el propio Ayuntamiento como **personal eventual** — el personal de libre designación política —, según su declaración estatutaria y su CV (2019-2023).\n\nEn las municipales de 2023, con el PSPV-PSOE como fuerza más votada (49,69%), sí obtuvo acta: la sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. Queda adscrito al **Grupo Municipal Socialista** (puesto 11, acta de organización de 07-07-2023).\n\nSu cargo ejecutivo nace por **delegación del alcalde**: el punto 11 del decreto le atribuye las competencias «en materia de Acción social y políticas inclusivas, Mayores, Juventud y Servicios Jurídicos». El mismo pleno lo hace titular de la Comisión Informativa de Inclusión Social, Igualdad, Promoción de la Salud y Bienestar Animal — la que dictamina su área — y le reconoce **dedicación exclusiva con 38.891,66 € brutos anuales**.\n\nA sus 27 años en la toma de posesión (nacido en 1995), es el concejal más joven del equipo de gobierno, y su ascenso es interno: empresa vinculada al área social (2017-2019) → personal eventual del Ayuntamiento (2019-2023) → concejal delegado del área (2023).",
+            "bodyMarkdown": "La primera candidatura documentada de David Barbancho es de 2019: ocupó el **puesto n.º 15** de la lista del PSPV-PSOE por Riba-roja de Túria (BOP de València n.º 82, 30-04-2019) y no obtuvo escaño. Durante aquel mandato trabajó para el propio Ayuntamiento como **personal eventual** — el personal de libre designación política —, según su declaración estatutaria y su CV (2019-2023).\n\nEn las municipales de 2023, con el PSPV-PSOE como fuerza más votada (49,69%), sí obtuvo acta: la sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. Queda adscrito al **Grupo Municipal Socialista** (puesto 11, acta de organización de 07-07-2023).\n\nSu cargo ejecutivo nace por **delegación del alcalde**: el punto 11 del decreto le atribuye las competencias «en materia de Acción social y políticas inclusivas, Mayores, Juventud y Servicios Jurídicos». El mismo pleno lo hace titular de la Comisión Informativa de Inclusión Social, Igualdad, Promoción de la Salud y Bienestar Animal — la que dictamina su área — y le reconoce **dedicación exclusiva con 38.891,66 € brutos anuales**.\n\nNacido en 1995, es el concejal más joven del equipo de gobierno, y su ascenso es interno: empresa vinculada al área social (2017-2019) → personal eventual del Ayuntamiento (2019-2023) → concejal delegado del área (2023).",
             "sourceIds": [
               "src-070",
               "src-004",
@@ -9738,7 +9804,7 @@
           "payload": {
             "events": [
               {
-                "date": "1995-08-29",
+                "date": "1995",
                 "label": "Nace en València (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-060"
@@ -10064,7 +10130,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/20241118-CV_DAVID_BARRANCHO_2.pdf",
           "title": "CV publicado en el portal municipal — presentación y experiencia (autodeclarado)",
           "retrievedAt": "2026-07-31T13:13:56.327Z",
-          "excerpt": "PRESENTACIÓN \n \n29 AGOSTO 1995 \nVALÈNCIA \ndbarbancho@ribarroja.es \n \n REGIDOR • 2023 - ACTUAL• AYUNTAMIENTO RIBA-ROJA DE TÚRIA \nResponsable del Área de Inclusión y Derechos Sociales  \n \nPERSONAL DE CONFIANZA • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA \nDE TÚRIA\n \n \n \nDIRECTOR • 2017 - 2019• JUNTSUMEN S.L. \nDirector de RRHH \n \n \n \n \n \nD. David Barbancho Martínez \nACCIÓN SOCIAL Y POLÍTICAS INCLUSIVAS,  \nMAYORES, JUVENTUD Y SERVICIOS JURÍDICOS.",
+          "excerpt": "PRESENTACIÓN \n \n[…] 1995 \nVALÈNCIA \ndbarbancho@ribarroja.es \n \n REGIDOR • 2023 - ACTUAL• AYUNTAMIENTO RIBA-ROJA DE TÚRIA \nResponsable del Área de Inclusión y Derechos Sociales  \n \nPERSONAL DE CONFIANZA • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA \nDE TÚRIA\n \n \n \nDIRECTOR • 2017 - 2019• JUNTSUMEN S.L. \nDirector de RRHH \n \n \n \n \n \nD. David Barbancho Martínez \nACCIÓN SOCIAL Y POLÍTICAS INCLUSIVAS,  \nMAYORES, JUVENTUD Y SERVICIOS JURÍDICOS.",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -10241,7 +10307,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T13:14:19.350Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido en 1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
       "corrections": [
         {
           "field": "narrative.Retribución.bodyMarkdown",
@@ -10285,11 +10351,27 @@
         },
         {
           "field": "curatorNotes",
-          "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València — el concejal más joven —, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 € — el mayor de la corporación; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
-          "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido 29-08-1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
+          "original": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido […] 1995 en València — el concejal más joven —, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 € — el mayor de la corporación; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
+          "corrected": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (16 secciones, el más completo hasta la fecha — bio-extract funcionó sobre el CV real) sometido al pase forense estándar. CV primario re-descargado y parseado (nacido […] 1995 en València, ADE UV 2013-17, máster RRHH UCJC 2017-18, Derecho UCJC 2019-24, máster fiscalidad UNIR en curso). Declaración de bienes verificada contra el PDF consolidado Y contra el render visual de la página 3 (pdftoppm) por el descuadre de columnas del parser: activo 108.594,20 € (95.094,20 inmuebles + 13.500 otros), pasivo 78.000 €; actividades: personal eventual del Ayuntamiento (inicio impreso «2029», errata evidente transcrita [sic]; cese 2023) y directivo de JUNTSUMEM, S.L. 2017-2019 (su CV: «Director de RRHH», grafía «Juntsumen»). HALLAZGO CENTRAL VERIFICADO en tenders.json: el Ayuntamiento adjudicó a Juntsumem, S.L. el 08-02-2018 (id 77927, abierto, 2 licitadores, 104.545,45 €, CPV 85320000, ejecución 10/2017-10/2019 — coextensiva con su etapa declarada) el plan de diversidad funcional — la misma materia que hoy dirige por delegación. Tratamiento de hechos fechados sin conclusión: adjudicación anterior a todos sus cargos públicos, única en el corpus, ediciones posteriores a otros prestadores (Fundación Muñoz Bastide 2021/2025, Riba Actua 2022, AUCA 2025 — las 2025 bajo su mandato), línea explícita de no-irregularidad. Cadena de nombramiento completa por actas (BOP n.º 82 30-04-2019 candidato n.º 15 sin escaño dentro del bloque de la circunscripción → electo 2023 → juramento → grupo puesto 11 → decreto punto 11 → comisión de Inclusión Social → exclusiva 38.891,66 €). Advertencias del verificador adjudicadas: identity/career «sin soporte en excerpt» FALSAS (el CV primario en disco contiene nacimiento y las dos etapas; excerpts repuestos con ventanas verbatim); «interviene en plenos» RETIRADA y sustituida por atribución precisa (líder de los programas 5 y 12 en la Carta de Servicios, acta 15-04-2024, llamada nominal verbatim); quote-card paráfrasis sustituida por el verbatim del decreto punto 11. Barrido nominal adjudicatarios: 0 «BARBANCHO».",
           "reason": "La tabla publicada en el BOP n.º 180, de 15-09-2023, lo desmiente: tres miembros de la corporación declararon un pasivo mayor. Tampoco es el más joven: en la Mesa de Edad de 17-06-2023 estuvo, como la de menor edad, una concejala de otro grupo.",
           "editor": "Sergei Lutchenko",
           "correctedAt": "2026-12-28"
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1995",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
+        },
+        {
+          "field": "narrative.Elección y nombramiento.bodyMarkdown",
+          "original": "texto · no se reproduce",
+          "corrected": "La primera candidatura documentada de David Barbancho es de 2019: ocupó el **puesto n.º 15** de la lista del PSPV-PSOE por Riba-roja de Túria (BOP de València n.º 82, 30-04-2019) y no obtuvo escaño. Durante aquel mandato trabajó para el propio Ayuntamiento como **personal eventual** — el personal de libre designación política —, según su declaración estatutaria y su CV (2019-2023).\n\nEn las municipales de 2023, con el PSPV-PSOE como fuerza más votada (49,69%), sí obtuvo acta: la sesión constitutiva de 17-06-2023 lo proclama concejal electo con las credenciales de la Junta Electoral de Zona y presta juramento o promesa con el resto de la corporación. Queda adscrito al **Grupo Municipal Socialista** (puesto 11, acta de organización de 07-07-2023).\n\nSu cargo ejecutivo nace por **delegación del alcalde**: el punto 11 del decreto le atribuye las competencias «en materia de Acción social y políticas inclusivas, Mayores, Juventud y Servicios Jurídicos». El mismo pleno lo hace titular de la Comisión Informativa de Inclusión Social, Igualdad, Promoción de la Salud y Bienestar Animal — la que dictamina su área — y le reconoce **dedicación exclusiva con 38.891,66 € brutos anuales**.\n\nNacido en 1995, es el concejal más joven del equipo de gobierno, y su ascenso es interno: empresa vinculada al área social (2017-2019) → personal eventual del Ayuntamiento (2019-2023) → concejal delegado del área (2023).",
+          "reason": "Se quita la edad en la toma de posesión: junto al año de nacimiento, acotaba el día.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -10319,7 +10401,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1963-03-15",
+            "dateOfBirth": "1963",
             "sourceIds": [
               "src-060"
             ]
@@ -10438,7 +10520,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Formación y trayectoria previa",
-            "bodyMarkdown": "Según el CV que publica el portal municipal — un documento autodeclarado y notablemente escueto —, Pla Giménez (nacido el 15 de marzo de 1963) se formó como peluquero: Grado Superior de Peluquería en la Academia de Peluquería y Estética Dani de Valencia, homologado por el Ministerio de Educación y Ciencia en 1982.\n\nSu trayectoria profesional es la más lineal de la corporación: trabajó en diferentes salones entre 1982 y 1986 y desde el 1 de marzo de 1986 es **gerente de su propia peluquería, FREDI&STILISTAS** — cuatro décadas al frente del mismo negocio. Su declaración estatutaria de actividades es coherente con ese relato: consigna una única actividad, «Autónomo Alfredo Pla Gimenez», iniciada el 01-01-1986, sin forma societaria.\n\nNo consta en los documentos públicos consultados experiencia previa en gestión pública ni cargos institucionales anteriores a 2023; su perfil es el del pequeño empresario local de larga trayectoria que llega a la concejalía de Fallas, Fiestas y Tradiciones — un área de gestión festiva enraizada en el tejido asociativo — en su segundo intento electoral.",
+            "bodyMarkdown": "Según el CV que publica el portal municipal — un documento autodeclarado y notablemente escueto —, Pla Giménez (nacido en 1963) se formó como peluquero: Grado Superior de Peluquería en la Academia de Peluquería y Estética Dani de Valencia, homologado por el Ministerio de Educación y Ciencia en 1982.\n\nSu trayectoria profesional es la más lineal de la corporación: trabajó en diferentes salones entre 1982 y 1986 y desde el 1 de marzo de 1986 es **gerente de su propia peluquería, FREDI&STILISTAS** — cuatro décadas al frente del mismo negocio. Su declaración estatutaria de actividades es coherente con ese relato: consigna una única actividad, «Autónomo Alfredo Pla Gimenez», iniciada el 01-01-1986, sin forma societaria.\n\nNo consta en los documentos públicos consultados experiencia previa en gestión pública ni cargos institucionales anteriores a 2023; su perfil es el del pequeño empresario local de larga trayectoria que llega a la concejalía de Fallas, Fiestas y Tradiciones — un área de gestión festiva enraizada en el tejido asociativo — en su segundo intento electoral.",
             "sourceIds": [
               "src-060",
               "src-069",
@@ -10668,7 +10750,7 @@
           "payload": {
             "events": [
               {
-                "date": "1963-03-15",
+                "date": "1963",
                 "label": "Nacimiento de Alfredo Pla Giménez (dato de su CV autodeclarado; el documento no consigna lugar)",
                 "sourceIds": [
                   "src-060"
@@ -10776,7 +10858,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Alfredo-Pla-Gimenez.pdf",
           "title": "CV publicado en el portal municipal — Alfredo Pla Giménez (autodeclarado)",
           "retrievedAt": "2026-07-31T12:59:29.942Z",
-          "excerpt": "SN\nFORMACIÓN\nGRADO SUPERIOR DE PELUQUERÍA • ACADEMIA DE PELUQUERÍA Y\nESTÉTICA DANI DE VALENCIA •\nHomologada por el ministerio de educación y ciencia en 1982\nEXPERIENCIA PROFESIONAL\nTRABAJO EN DIFERENTES SALONES DE PELUQUERÍA • 05/06/82 –\n01/03/86•\nFREDI&STILISTAS • 01/03/86 - ACTUAL•\nGerente de la peluquería\nPRESENTACIÓN\n15 de Marzo 1963\napla@ribarroja.es",
+          "excerpt": "SN\nFORMACIÓN\nGRADO SUPERIOR DE PELUQUERÍA • ACADEMIA DE PELUQUERÍA Y\nESTÉTICA DANI DE VALENCIA •\nHomologada por el ministerio de educación y ciencia en 1982\nEXPERIENCIA PROFESIONAL\nTRABAJO EN DIFERENTES SALONES DE PELUQUERÍA • 05/06/82 –\n01/03/86•\nFREDI&STILISTAS • 01/03/86 - ACTUAL•\nGerente de la peluquería\nPRESENTACIÓN\n[…] 1963\napla@ribarroja.es",
           "trust": "medium",
           "selfDeclared": true
         },
@@ -10923,8 +11005,17 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T12:59:57.349Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) sometido al pase forense estándar. Verificado contra primarios en disco: acta constitutiva 17-06-2023 (proclamación + juramento), acta organización 07-07-2023 (grupo puesto 10, decreto de delegaciones punto 10 — Fallas, Fiestas y Tradiciones —, JGL, comisión de Educación/Cultura/Deportes/Fiestas, régimen de asistencias 221,82/162,31 €), BOP n.º 82 de 30-04-2019 (candidato n.º 13 dentro del bloque de la circunscripción de Riba-roja; ausente de las candidaturas de 2015 — 0 coincidencias) y declaración de bienes 2023 (expte. 3971/2023/GEN: activo 158.924,00 € inmuebles, pasivo 0,00 €, actividad «Autónomo Alfredo Pla Gimenez 01/01/1986»; BOP n.º 180 15-09-2023). CV municipal (400 caracteres, el más escueto de la corporación) parseado: nacimiento 15-03-1963, peluquería homologada 1982, FREDI&STILISTAS desde 1986. SIN dedicación exclusiva ni parcial (no figura en el acuerdo retributivo ni en dedicaciones.json) → régimen de asistencias; no concurre la tensión exclusividad/actividad privada. Barrido nominal de adjudicatarios: 0 coincidencias («PLA GIMENEZ», «FREDI»). Advertencias del verificador retiradas tras adjudicación: conflicto RTVE 45,71% (el bloque de agregados de partido fue sustituido por la cadena persona-céntrica de nombramiento), promise-board sin citas (cita ids del snapshot curado promises.json), edge de grupo débil (grafo reconstruido con aristas documentadas al acta). Mantenidas: CV autodeclarado + cobertura de prensa no personal.",
-      "corrections": [],
+      "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (7 secciones) sometido al pase forense estándar. Verificado contra primarios en disco: acta constitutiva 17-06-2023 (proclamación + juramento), acta organización 07-07-2023 (grupo puesto 10, decreto de delegaciones punto 10 — Fallas, Fiestas y Tradiciones —, JGL, comisión de Educación/Cultura/Deportes/Fiestas, régimen de asistencias 221,82/162,31 €), BOP n.º 82 de 30-04-2019 (candidato n.º 13 dentro del bloque de la circunscripción de Riba-roja; ausente de las candidaturas de 2015 — 0 coincidencias) y declaración de bienes 2023 (expte. 3971/2023/GEN: activo 158.924,00 € inmuebles, pasivo 0,00 €, actividad «Autónomo Alfredo Pla Gimenez 01/01/1986»; BOP n.º 180 15-09-2023). CV municipal (400 caracteres, el más escueto de la corporación) parseado: nacimiento 1963, peluquería homologada 1982, FREDI&STILISTAS desde 1986. SIN dedicación exclusiva ni parcial (no figura en el acuerdo retributivo ni en dedicaciones.json) → régimen de asistencias; no concurre la tensión exclusividad/actividad privada. Barrido nominal de adjudicatarios: 0 coincidencias («PLA GIMENEZ», «FREDI»). Advertencias del verificador retiradas tras adjudicación: conflicto RTVE 45,71% (el bloque de agregados de partido fue sustituido por la cadena persona-céntrica de nombramiento), promise-board sin citas (cita ids del snapshot curado promises.json), edge de grupo débil (grafo reconstruido con aristas documentadas al acta). Mantenidas: CV autodeclarado + cobertura de prensa no personal.",
+      "corrections": [
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1963",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
+        }
+      ],
       "response": null
     },
     {
@@ -10951,7 +11042,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1960-09-08",
+            "dateOfBirth": "1960",
             "birthplace": "Riba-roja de Túria",
             "sourceIds": [
               "src-060"
@@ -11051,7 +11142,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Formación y trayectoria previa",
-            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Manuel Vila Oltra nació el 8 de septiembre de 1960 en Riba-roja de Túria, cursó estudios de Ciencias Económicas y es graduado en Lengua y Literatura Españolas por la Facultad de Filología, con especialización en literatura española contemporánea a través de cursos en la UIMP y la UNED.\n\nEl mismo currículum autodeclarado recoge una trayectoria de casi cuatro décadas en la banca y el sector inmobiliario: empleado y directivo de Caja Rural Valencia/Ruralcaja entre 1976 y 2012 —de botones a director de zona—, director territorial de inmuebles en Cimenta2 (Grupo Cajamar) en 2013-2014 y director del equipo minorista de la Comunidad Valenciana y Baleares en Haya Real Estate entre 2015 y 2020.",
+            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Manuel Vila Oltra nació en 1960 en Riba-roja de Túria, cursó estudios de Ciencias Económicas y es graduado en Lengua y Literatura Españolas por la Facultad de Filología, con especialización en literatura española contemporánea a través de cursos en la UIMP y la UNED.\n\nEl mismo currículum autodeclarado recoge una trayectoria de casi cuatro décadas en la banca y el sector inmobiliario: empleado y directivo de Caja Rural Valencia/Ruralcaja entre 1976 y 2012 —de botones a director de zona—, director territorial de inmuebles en Cimenta2 (Grupo Cajamar) en 2013-2014 y director del equipo minorista de la Comunidad Valenciana y Baleares en Haya Real Estate entre 2015 y 2020.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -11160,7 +11251,7 @@
           "payload": {
             "events": [
               {
-                "date": "1960-09-08",
+                "date": "1960",
                 "label": "Nace en Riba-roja de Túria (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-060"
@@ -11411,7 +11502,7 @@
           "title": "CV autodeclarado (ficha oficial de transparencia) — José Manuel Vila Oltra · identidad",
           "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
           "retrievedAt": "2026-07-31T12:25:02.891Z",
-          "excerpt": "PRESENTACIÓN 8 SEPTIEMBRE 1960 RIBA-ROJA DE TÚRIA jmvila@ribarroja.es",
+          "excerpt": "PRESENTACIÓN […] 1960 RIBA-ROJA DE TÚRIA jmvila@ribarroja.es",
           "trust": "high"
         },
         {
@@ -11598,7 +11689,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T12:25:04.095Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): borrador más delgado de la serie (6 secciones) completado con primarios pre-localizados. CV descargado directamente: nacido 08-09-1960 en Riba-roja (segundo sujeto nacido en el municipio), graduado en Lengua y Literatura Españolas tras estudios de Económicas — filólogo al frente de Arte y Cultura —, 36 años en Caja Rural Valencia/Ruralcaja (de botones a director de zona), Cimenta2 (Grupo Cajamar) 2013-14 y Haya Real Estate 2015-20. PAPEL CONSTITUCIONAL verificado literalmente: como electo de mayor edad PRESIDIÓ la Mesa de Edad de la sesión constitutiva («asumiendo la Presidencia el primero de ellos»), comprobó credenciales, declaró constituido el Ayuntamiento (cita nominal literal integrada) y entregó la vara al alcalde. Cadena: número ocho del grupo como INDEPENDIENTE, integrante de la JGL, punto 8 del decreto (Arte y Cultura); sin dedicación (asistencias). Primera lista 2023 verificada por ausencia en BOP n.º 79 y 82. Declaración: activo 151.130,75 € (aritmética verificada), pasivo 13.860,30 €; la tabla de actividades consigna «Cajamar» SIN cargo ni fechas — publicado verbatim con la cronología del CV al lado y laguna de ambigüedad, sin afirmar irregularidad. Comprobaciones: 0/804 con sus apellidos ni con Cajamar/Cimenta2/Haya; 12 contratos culturales (muestra pequeña). La narrativa de programas-líder VERIFICADA contra el acta del 15-04-2024 (1080zow): fecha y programas correctos — las advertencias del verificador sobre ella eran falsas.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): borrador más delgado de la serie (6 secciones) completado con primarios pre-localizados. CV descargado directamente: nacido en 1960 en Riba-roja (segundo sujeto nacido en el municipio), graduado en Lengua y Literatura Españolas tras estudios de Económicas — filólogo al frente de Arte y Cultura —, 36 años en Caja Rural Valencia/Ruralcaja (de botones a director de zona), Cimenta2 (Grupo Cajamar) 2013-14 y Haya Real Estate 2015-20. PAPEL CONSTITUCIONAL verificado literalmente: como electo de mayor edad PRESIDIÓ la Mesa de Edad de la sesión constitutiva («asumiendo la Presidencia el primero de ellos»), comprobó credenciales, declaró constituido el Ayuntamiento (cita nominal literal integrada) y entregó la vara al alcalde. Cadena: número ocho del grupo como INDEPENDIENTE, integrante de la JGL, punto 8 del decreto (Arte y Cultura); sin dedicación (asistencias). Primera lista 2023 verificada por ausencia en BOP n.º 79 y 82. Declaración: activo 151.130,75 € (aritmética verificada), pasivo 13.860,30 €; la tabla de actividades consigna «Cajamar» SIN cargo ni fechas — publicado verbatim con la cronología del CV al lado y laguna de ambigüedad, sin afirmar irregularidad. Comprobaciones: 0/804 con sus apellidos ni con Cajamar/Cimenta2/Haya; 12 contratos culturales (muestra pequeña). La narrativa de programas-líder VERIFICADA contra el acta del 15-04-2024 (1080zow): fecha y programas correctos — las advertencias del verificador sobre ella eran falsas.",
       "corrections": [
         {
           "field": "narrative.Conexiones documentadas y comprobaciones de este medio.bodyMarkdown",
@@ -11647,6 +11738,14 @@
               "amendedAt": "2026-10-30"
             }
           ]
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1960",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -11678,7 +11777,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1965-03-24",
+            "dateOfBirth": "1965",
             "birthplace": "València",
             "sourceIds": [
               "src-060"
@@ -11791,7 +11890,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Formación y trayectoria previa",
-            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, María Esther Gómez Laredo nació el 24 de marzo de 1965 en València y es licenciada en Informática de Gestión por la Universidad de Deusto (1988), con un máster European Investment Practitioner (VIU, 2018) y formación aseguradora (CECAS, 2017).\n\nEl mismo currículum autodeclarado recoge tres décadas de trayectoria en tecnología y finanzas: consultoría en SENER, ERIA e IDOM (1988-1991), jefa de equipo en Indra SSI para aplicaciones bancarias (1998-2001) y en GFT Iberia para Deutsche Bank (2001), responsable de mantenimiento de aplicaciones de seguros en ASEVAL (2001-2006), gestora de proyectos en Aviva Servicios Compartidos (2006-2015) y, desde 2017, asesora financiera («family banker») de Banco Mediolanum.",
+            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, María Esther Gómez Laredo nació en 1965 en València y es licenciada en Informática de Gestión por la Universidad de Deusto (1988), con un máster European Investment Practitioner (VIU, 2018) y formación aseguradora (CECAS, 2017).\n\nEl mismo currículum autodeclarado recoge tres décadas de trayectoria en tecnología y finanzas: consultoría en SENER, ERIA e IDOM (1988-1991), jefa de equipo en Indra SSI para aplicaciones bancarias (1998-2001) y en GFT Iberia para Deutsche Bank (2001), responsable de mantenimiento de aplicaciones de seguros en ASEVAL (2001-2006), gestora de proyectos en Aviva Servicios Compartidos (2006-2015) y, desde 2017, asesora financiera («family banker») de Banco Mediolanum.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -11925,7 +12024,7 @@
           "payload": {
             "events": [
               {
-                "date": "1965-03-24",
+                "date": "1965",
                 "label": "Nace en València (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-060"
@@ -12122,7 +12221,7 @@
           "title": "CV autodeclarado (ficha oficial de transparencia) — María Esther Gómez Laredo · identidad",
           "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
           "retrievedAt": "2026-07-31T10:34:18.162Z",
-          "excerpt": "PRESENTACIÓN 24 MARZO 1965 VALÈNCIA egomez@ribarroja.es",
+          "excerpt": "PRESENTACIÓN […] 1965 VALÈNCIA egomez@ribarroja.es",
           "trust": "high",
           "selfDeclared": true
         },
@@ -12294,7 +12393,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T10:34:38.099Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): CV descargado directamente (el floor volvió a fallar sobre el listado): nacida 24-03-1965 en València, licenciada en Informática de Gestión (Deusto 1988), tres décadas en tecnología y finanzas (SENER/ERIA/IDOM, Indra SSI, GFT, ASEVAL, Aviva) y asesora financiera de Banco Mediolanum «2017 - ACTUAL». PUNTO SENSIBLE tratado con disciplina de hechos fechados: su declaración estatutaria (2023) y su CV recogen la actividad financiera privada junto a la dedicación exclusiva del acuerdo de 07-07-2023; publicado sin conclusión alguna, con laguna y advertencia señalando la ausencia de resolución de compatibilidad en los snapshots. Cadena de nombramiento con ventanas literales: electa y posesión 17-06-2023, número siete del grupo, punto 7 del decreto de áreas; VARIACIÓN documentada (el registro vigente añade Promoción de la Salud e Infraestructuras sanitarias). Entrada en política: puesto 10 de la lista de 2019 (BOP n.º 82), ausente en 2015 (BOP n.º 79). Declaración: activo 164.461,65 € (aritmética verificada), pasivo 4.681,53 €; BOP n.º 180 citado. COMPROBACIÓN AMPLIADA: sus OCHO empleadoras declaradas (incluida Indra, gran contratista público nacional) no constan como adjudicatarias en los 804 contratos; 0 con sus apellidos; grafo con la relación Mediolanum como conexión documentada en sus propios documentos oficiales. La cita del resumen de dedicaciones sustituida por el decreto verbatim (advertencia del verificador CORRECTA); las advertencias de municipio-no-especificado eran exceso de cautela del verificador (el snapshot oficial ES de Riba-roja).",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): CV descargado directamente (el floor volvió a fallar sobre el listado): nacida en 1965 en València, licenciada en Informática de Gestión (Deusto 1988), tres décadas en tecnología y finanzas (SENER/ERIA/IDOM, Indra SSI, GFT, ASEVAL, Aviva) y asesora financiera de Banco Mediolanum «2017 - ACTUAL». PUNTO SENSIBLE tratado con disciplina de hechos fechados: su declaración estatutaria (2023) y su CV recogen la actividad financiera privada junto a la dedicación exclusiva del acuerdo de 07-07-2023; publicado sin conclusión alguna, con laguna y advertencia señalando la ausencia de resolución de compatibilidad en los snapshots. Cadena de nombramiento con ventanas literales: electa y posesión 17-06-2023, número siete del grupo, punto 7 del decreto de áreas; VARIACIÓN documentada (el registro vigente añade Promoción de la Salud e Infraestructuras sanitarias). Entrada en política: puesto 10 de la lista de 2019 (BOP n.º 82), ausente en 2015 (BOP n.º 79). Declaración: activo 164.461,65 € (aritmética verificada), pasivo 4.681,53 €; BOP n.º 180 citado. COMPROBACIÓN AMPLIADA: sus OCHO empleadoras declaradas (incluida Indra, gran contratista público nacional) no constan como adjudicatarias en los 804 contratos; 0 con sus apellidos; grafo con la relación Mediolanum como conexión documentada en sus propios documentos oficiales. La cita del resumen de dedicaciones sustituida por el decreto verbatim (advertencia del verificador CORRECTA); las advertencias de municipio-no-especificado eran exceso de cautela del verificador (el snapshot oficial ES de Riba-roja).",
       "corrections": [
         {
           "field": "warnings[1]",
@@ -12367,6 +12466,14 @@
               "amendedAt": "2026-10-30"
             }
           ]
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1965",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -12396,7 +12503,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1979-05-22",
+            "dateOfBirth": "1979",
             "birthplace": "Valencia",
             "sourceIds": [
               "src-060"
@@ -12490,7 +12597,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Formación y trayectoria previa",
-            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Eva Lara Catalá nació el 22 de mayo de 1979 en Valencia, es licenciada en Historia por la Universitat de València y cursó estudios de Arte Dramático en la Sala Escalante, con nivel superior de valenciano y francés y nivel medio de inglés.\n\nEl mismo currículum autodeclarado recoge su trayectoria docente: profesora de Educación Secundaria de la Generalitat en el IES El Quint de Riba-roja de Túria desde 2006, donde imparte Geografía e Historia e Historia del Arte y coordina los programas de Igualdad y Convivencia y el proyecto Memoria Democrática — ámbito, este último, coincidente con la delegación de Memoria Histórica que hoy ejerce.",
+            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, Eva Lara Catalá nació en 1979 en Valencia, es licenciada en Historia por la Universitat de València y cursó estudios de Arte Dramático en la Sala Escalante, con nivel superior de valenciano y francés y nivel medio de inglés.\n\nEl mismo currículum autodeclarado recoge su trayectoria docente: profesora de Educación Secundaria de la Generalitat en el IES El Quint de Riba-roja de Túria desde 2006, donde imparte Geografía e Historia e Historia del Arte y coordina los programas de Igualdad y Convivencia y el proyecto Memoria Democrática — ámbito, este último, coincidente con la delegación de Memoria Histórica que hoy ejerce.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -12570,7 +12677,7 @@
           "payload": {
             "events": [
               {
-                "date": "1979-05-22",
+                "date": "1979",
                 "label": "Nace en Valencia (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-060"
@@ -12786,7 +12893,7 @@
           "title": "CV autodeclarado (ficha oficial de transparencia) — Eva Lara Catalá · identidad",
           "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
           "retrievedAt": "2026-07-31T08:54:21.979Z",
-          "excerpt": "PRESENTACIÓN 22 MAYO 1979 VALENCIA elara@ribarroja.es",
+          "excerpt": "PRESENTACIÓN […] 1979 VALENCIA elara@ribarroja.es",
           "trust": "high",
           "selfDeclared": true
         },
@@ -12933,7 +13040,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T08:54:38.614Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la corrida perdió el recall semántico (cuota de embeddings de OpenAI agotada — anotado para el operador) y produjo un borrador de 8 secciones; la curaduría integró los documentos primarios pre-localizados. CV descargado directamente (PSOE-Eva-Lara-Catala.pdf; el floor volvió a fallar sobre el listado): nacida 22-05-1979 en Valencia, licenciada en Historia (UV), profesora del IES El Quint desde 2006 y coordinadora del proyecto Memoria Democrática — coherente con su delegación. Cadena de nombramiento con ventanas literales: electa y posesión (17-06-2023), número cinco del grupo socialista como INDEPENDIENTE, cuarta integrante de la JGL, punto 5 del decreto de áreas; sin dedicación (asistencias 221,82/162,31 €). Primera lista en 2023 VERIFICADA por ausencia en las candidaturas de 2015 (BOP n.º 79) y 2019 (BOP n.º 82). Declaración estatutaria integrada (activo 66.027 €, pasivo 61.085,76 €; actividad: plaza docente) + BOP n.º 180. DISCREPANCIA publicada sin resolver: docente desde 2006 (CV) frente a 09/2008 (declaración). Comprobaciones: 0/804 contratos con sus apellidos; 12 contratos educativos desde 07-2023 (muestra pequeña, sin comparación de indicadores). Retirado el press-sparkline (titulares que nunca la nombran — advertencia del verificador CORRECTA); las advertencias sobre src-036/041 eran falsas (los extractos constan).",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la corrida perdió el recall semántico (cuota de embeddings de OpenAI agotada — anotado para el operador) y produjo un borrador de 8 secciones; la curaduría integró los documentos primarios pre-localizados. CV descargado directamente (PSOE-Eva-Lara-Catala.pdf; el floor volvió a fallar sobre el listado): nacida en 1979 en Valencia, licenciada en Historia (UV), profesora del IES El Quint desde 2006 y coordinadora del proyecto Memoria Democrática — coherente con su delegación. Cadena de nombramiento con ventanas literales: electa y posesión (17-06-2023), número cinco del grupo socialista como INDEPENDIENTE, cuarta integrante de la JGL, punto 5 del decreto de áreas; sin dedicación (asistencias 221,82/162,31 €). Primera lista en 2023 VERIFICADA por ausencia en las candidaturas de 2015 (BOP n.º 79) y 2019 (BOP n.º 82). Declaración estatutaria integrada (activo 66.027 €, pasivo 61.085,76 €; actividad: plaza docente) + BOP n.º 180. DISCREPANCIA publicada sin resolver: docente desde 2006 (CV) frente a 09/2008 (declaración). Comprobaciones: 0/804 contratos con sus apellidos; 12 contratos educativos desde 07-2023 (muestra pequeña, sin comparación de indicadores). Retirado el press-sparkline (titulares que nunca la nombran — advertencia del verificador CORRECTA); las advertencias sobre src-036/041 eran falsas (los extractos constan).",
       "corrections": [
         {
           "field": "narrative.Conexiones documentadas y comprobaciones de este medio.bodyMarkdown",
@@ -12982,6 +13089,14 @@
               "amendedAt": "2026-10-30"
             }
           ]
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1979",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -13016,7 +13131,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1971-09-22",
+            "dateOfBirth": "1971",
             "birthplace": "València",
             "sourceIds": [
               "src-061"
@@ -13027,7 +13142,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y trayectoria pública",
-            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Ángel Hernández Carrizosa nació el 22 de septiembre de 1971 en Valencia y reside en Riba-roja de Túria. El mismo currículum autodeclarado recoge su formación en administración y finanzas (Grado Superior, FPII) y en dirección y gestión económico-financiera (Escuela de Negocios Lluís Vives de la Cámara de Comercio de Valencia), y una trayectoria profesional en el sector privado: auxiliar y administrativo en Vilarsal SL (1990-1999), administrativo en Artículos de Carpintería Moreno SL (1999-2005), controller financiero en Grupo Serratable SL (2005-2009) y administrador solidario de Nexo Nivel SL (2008-2015).\n\nSu vinculación política municipal cuenta además con constancia documental independiente: el acta del pleno ordinario del 10 de marzo de 2010 lo recoge entre los concejales asistentes de la corporación 2007-2011, presidida por Francisco Tarazona.",
+            "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Ángel Hernández Carrizosa nació en 1971 en Valencia y reside en Riba-roja de Túria. El mismo currículum autodeclarado recoge su formación en administración y finanzas (Grado Superior, FPII) y en dirección y gestión económico-financiera (Escuela de Negocios Lluís Vives de la Cámara de Comercio de Valencia), y una trayectoria profesional en el sector privado: auxiliar y administrativo en Vilarsal SL (1990-1999), administrativo en Artículos de Carpintería Moreno SL (1999-2005), controller financiero en Grupo Serratable SL (2005-2009) y administrador solidario de Nexo Nivel SL (2008-2015).\n\nSu vinculación política municipal cuenta además con constancia documental independiente: el acta del pleno ordinario del 10 de marzo de 2010 lo recoge entre los concejales asistentes de la corporación 2007-2011, presidida por Francisco Tarazona.",
             "sourceIds": [
               "src-060",
               "src-061",
@@ -13257,7 +13372,7 @@
           "payload": {
             "events": [
               {
-                "date": "1971-09-22",
+                "date": "1971",
                 "label": "Nace en Valencia (dato de su CV autodeclarado)",
                 "sourceIds": [
                   "src-061"
@@ -13541,7 +13656,7 @@
           "title": "CV autodeclarado (ficha oficial de transparencia) — José Ángel Hernández Carrizosa · identidad",
           "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
           "retrievedAt": "2026-07-31T07:45:31.798Z",
-          "excerpt": "PRESENTACIÓN 22 septiembre 1971 Valencia RIBA-ROJA DE TÚRIA jahernandez@ribarroja.es",
+          "excerpt": "PRESENTACIÓN […] 1971 Valencia RIBA-ROJA DE TÚRIA jahernandez@ribarroja.es",
           "trust": "high",
           "selfDeclared": true
         },
@@ -13753,7 +13868,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T07:45:50.673Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la ficha CV SÍ existe con el nombre de archivo corrupto por acentos (…HERNA769NDEZ.pdf) — descargada, verificada e integrada manualmente (nacido 22-09-1971 en Valencia; FPII Administración y Finanzas + Escuela de Negocios Lluís Vives; Vilarsal SL, Carpintería Moreno SL, Grupo Serratable SL y ADMINISTRADOR SOLIDARIO de Nexo Nivel SL 2008-2015). La afirmación «concejal en 2010» del borrador VERIFICADA contra el acta íntegra del pleno de 10-03-2010: figura en la lista de CONCEJALES ASISTENTES de la corporación 2007-2011 (alcalde Francisco Tarazona) — constancia INDEPENDIENTE, no autodeclarada; laguna honesta para el tramo 2011-2019. Cadena de nombramiento con ventanas literales: electo+posesión, número cuatro y portavoz suplente, Tercera Tenencia, tercer miembro de la JGL, punto 4 del decreto de áreas; la incorporación posterior de Comercio (que el decreto asignaba al Segundo Teniente) cruza con la variación documentada en el informe de Ramos March. Declaración estatutaria: activo 40.333,43 € (de los más bajos) con pasivo 53.201,23 € superior al activo; sin actividad empresarial vigente. COMPROBACIÓN CLAVE (su delegación incluye Compra Pública): ninguna de las cuatro sociedades de su CV consta como adjudicataria ni licitadora en los 804 contratos; 0 adjudicatarios con sus apellidos. 9 de las 11 advertencias del verificador eliminadas por comprobablemente falsas (los extractos SÍ constan; «1985» es el año de la Ley 7/1985); citas literales sustituidas por el decreto verbatim (una era transcripción con errores de Whisper: «Edifican Heredado» por «Pla Edificant»). CORROBORACIÓN 2026-07-31 (revisión del operador sobre lagunas recurrentes): localizado y verificado el anuncio del BOP de València n.º 180 (15-09-2023, 2023/12011) que publica las declaraciones de actividades y bienes de la legislatura — los cinco sujetos constan en su texto; añadido como fuente y citado en la narrativa de patrimonio (la naturaleza autodeclarada del contenido no cambia; la publicación oficial en boletín queda ahora acreditada con identificadores de gaceta). CORROBORACIÓN INDEPENDIENTE 2026-07-31: electo también en 2015 (BOP n.º 79, puesto 5 + acta constitutiva del 13-06-2015) y Segundo Teniente de Alcalde en 2019-2023 (acta de organización del 25-06-2019, BOP n.º 82 puesto 5) — la laguna de trayectoria se estrecha al tramo 2011-2015.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la ficha CV SÍ existe con el nombre de archivo corrupto por acentos (…HERNA769NDEZ.pdf) — descargada, verificada e integrada manualmente (nacido en 1971 en Valencia; FPII Administración y Finanzas + Escuela de Negocios Lluís Vives; Vilarsal SL, Carpintería Moreno SL, Grupo Serratable SL y ADMINISTRADOR SOLIDARIO de Nexo Nivel SL 2008-2015). La afirmación «concejal en 2010» del borrador VERIFICADA contra el acta íntegra del pleno de 10-03-2010: figura en la lista de CONCEJALES ASISTENTES de la corporación 2007-2011 (alcalde Francisco Tarazona) — constancia INDEPENDIENTE, no autodeclarada; laguna honesta para el tramo 2011-2019. Cadena de nombramiento con ventanas literales: electo+posesión, número cuatro y portavoz suplente, Tercera Tenencia, tercer miembro de la JGL, punto 4 del decreto de áreas; la incorporación posterior de Comercio (que el decreto asignaba al Segundo Teniente) cruza con la variación documentada en el informe de Ramos March. Declaración estatutaria: activo 40.333,43 € (de los más bajos) con pasivo 53.201,23 € superior al activo; sin actividad empresarial vigente. COMPROBACIÓN CLAVE (su delegación incluye Compra Pública): ninguna de las cuatro sociedades de su CV consta como adjudicataria ni licitadora en los 804 contratos; 0 adjudicatarios con sus apellidos. 9 de las 11 advertencias del verificador eliminadas por comprobablemente falsas (los extractos SÍ constan; «1985» es el año de la Ley 7/1985); citas literales sustituidas por el decreto verbatim (una era transcripción con errores de Whisper: «Edifican Heredado» por «Pla Edificant»). CORROBORACIÓN 2026-07-31 (revisión del operador sobre lagunas recurrentes): localizado y verificado el anuncio del BOP de València n.º 180 (15-09-2023, 2023/12011) que publica las declaraciones de actividades y bienes de la legislatura — los cinco sujetos constan en su texto; añadido como fuente y citado en la narrativa de patrimonio (la naturaleza autodeclarada del contenido no cambia; la publicación oficial en boletín queda ahora acreditada con identificadores de gaceta). CORROBORACIÓN INDEPENDIENTE 2026-07-31: electo también en 2015 (BOP n.º 79, puesto 5 + acta constitutiva del 13-06-2015) y Segundo Teniente de Alcalde en 2019-2023 (acta de organización del 25-06-2019, BOP n.º 82 puesto 5) — la laguna de trayectoria se estrecha al tramo 2011-2015.",
       "corrections": [
         {
           "field": "narrative.Actividad plenaria.bodyMarkdown",
@@ -13834,6 +13949,14 @@
               "amendedAt": "2026-10-30"
             }
           ]
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1971",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null
@@ -13867,7 +13990,7 @@
         {
           "kind": "identity",
           "payload": {
-            "dateOfBirth": "1960-12-19",
+            "dateOfBirth": "1960",
             "birthplace": "Riba-roja de Túria",
             "sourceIds": [
               "src-060"
@@ -13878,7 +14001,7 @@
           "kind": "narrative",
           "payload": {
             "heading": "Identidad y formación",
-            "bodyMarkdown": "Según su currículum oficial publicado en el portal de transparencia del Ayuntamiento de Riba-roja de Túria, José Luis Ramos March nació el 19 de diciembre de 1960 en Riba-roja de Túria. De acuerdo con los datos biográficos que él mismo declara, cursó el graduado escolar en la Universidad Laboral de Cheste (1975) y el BUP en el IES Rodrigo Botet de Manises (1979), además de un curso de «Política de Riesgos en el sector financiero» impartido por la Fundación de Estudios Bursátiles y Financieros.",
+            "bodyMarkdown": "Según su currículum oficial publicado en el portal de transparencia del Ayuntamiento de Riba-roja de Túria, José Luis Ramos March nació en 1960 en Riba-roja de Túria. De acuerdo con los datos biográficos que él mismo declara, cursó el graduado escolar en la Universidad Laboral de Cheste (1975) y el BUP en el IES Rodrigo Botet de Manises (1979), además de un curso de «Política de Riesgos en el sector financiero» impartido por la Fundación de Estudios Bursátiles y Financieros.",
             "sourceIds": [
               "src-002"
             ]
@@ -14118,7 +14241,7 @@
           "payload": {
             "events": [
               {
-                "date": "1960-12-19",
+                "date": "1960",
                 "label": "Nacimiento de José Luis Ramos March en Riba-roja de Túria, según su currículum autodeclarado",
                 "sourceIds": [
                   "src-002"
@@ -14306,7 +14429,7 @@
           "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Jose-Luis-Ramos.pdf",
           "title": "CV autodeclarado (ficha oficial de transparencia) — José Luis Ramos March",
           "retrievedAt": "2026-07-31T07:14:29.915Z",
-          "excerpt": "PRESENTACIÓN 19 DICIEMBRE 1960 RIBA- ROJA DE TÚRIA jlramos@ribarroja.es SN FORMACIÓN GRADUADO ESCOLAR• UNIVERSIDAD LABORAL DE CHESTE• 1975 Graduado escolar BUP• IES RODRIGO BOTET DE MANISES• 1979 BUP OTROS: Curso “Política de Riesgos en el sector financiero” en Fundación de Estudios Bursátiles y Financieros. “Grado elemental de ahorro en el sector de la banca” en ESIC EXPERIENCIA PROFESIONAL REGIDOR • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Comercio, sostenibilidad, tran",
+          "excerpt": "PRESENTACIÓN […] 1960 RIBA- ROJA DE TÚRIA jlramos@ribarroja.es SN FORMACIÓN GRADUADO ESCOLAR• UNIVERSIDAD LABORAL DE CHESTE• 1975 Graduado escolar BUP• IES RODRIGO BOTET DE MANISES• 1979 BUP OTROS: Curso “Política de Riesgos en el sector financiero” en Fundación de Estudios Bursátiles y Financieros. “Grado elemental de ahorro en el sector de la banca” en ESIC EXPERIENCIA PROFESIONAL REGIDOR • 2019 - 2023• AYUNTAMIENTO RIBA-ROJA DE TÚRIA Comercio, sostenibilidad, tran",
           "trust": "high",
           "selfDeclared": true
         },
@@ -14404,7 +14527,7 @@
           "title": "CV autodeclarado (ficha oficial de transparencia) — José Luis Ramos March · identidad y formación",
           "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
           "retrievedAt": "2026-07-31T07:25:34.362Z",
-          "excerpt": "19 DICIEMBRE 1960 RIBA- ROJA DE TÚRIA jlramos@ribarroja.es SN FORMACIÓN GRADUADO ESCOLAR• UNIVERSIDAD LABORAL DE CHESTE• 1975 Graduado escolar BUP",
+          "excerpt": "[…] 1960 RIBA- ROJA DE TÚRIA jlramos@ribarroja.es SN FORMACIÓN GRADUADO ESCOLAR• UNIVERSIDAD LABORAL DE CHESTE• 1975 Graduado escolar BUP",
           "trust": "high",
           "selfDeclared": true
         },
@@ -14581,7 +14704,7 @@
       "legalSensitivity": "medium",
       "promotedBy": "Sergei Lutchenko",
       "promotedAt": "2026-07-31T07:25:52.967Z",
-      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): cita de identidad corregida al CV (PSOE-Jose-Luis-Ramos.pdf, «19 DICIEMBRE 1960 RIBA-ROJA DE TÚRIA»); fila de mandato única y ambigua dividida en 2019-2023 (literal del CV) y 2023-actual. Cadena de nombramiento verificada contra las actas íntegras con ventanas literales: proclamado electo y posesión (9jatoj, con la dación de las declaraciones de intereses ex art. 75.7), número tres y portavoz suplente del grupo, Segunda Tenencia, segundo miembro de la JGL y punto 3 del decreto de áreas; documentada la VARIACIÓN de delegaciones durante el mandato (Comercio en 07-2023 → Actividades y Edificios públicos en el registro vigente). Declaración estatutaria integrada: activo 523.135,68 € (el segundo más alto de la corporación), pasivo 0, condición de pensionista sin actividad empresarial; NO figura entre las 7 dedicaciones exclusivas — sección financial nueva y laguna sobre la retribución efectiva. Comprobaciones: 0/804 contratos con sus apellidos; sus antiguas entidades bancarias empleadoras (Banco de València, Caja Campo, Cajamar) no constan como adjudicatarias; competencia de sus áreas mejor que la media (38% licitador único frente a 55%). 5 de las 7 advertencias del verificador eliminadas por comprobablemente falsas (los extractos de src-024/026-029 SÍ constan y respaldan las afirmaciones; las ventanas de tenencia y delegación añadidas completan la de la Segunda Tenencia). CORROBORACIÓN 2026-07-31 (revisión del operador sobre lagunas recurrentes): localizado y verificado el anuncio del BOP de València n.º 180 (15-09-2023, 2023/12011) que publica las declaraciones de actividades y bienes de la legislatura — los cinco sujetos constan en su texto; añadido como fuente y citado en la narrativa de patrimonio (la naturaleza autodeclarada del contenido no cambia; la publicación oficial en boletín queda ahora acreditada con identificadores de gaceta). La laguna «Retribución efectiva» se estrecha: tarifas de asistencias localizadas literalmente en la misma acta de organización (221,82 €/Pleno, 162,31 €/JGL) e integradas como fila financiera y fuente; queda pendiente solo el total efectivamente percibido. CORROBORACIÓN INDEPENDIENTE 2026-07-31: BOP n.º 82/2019 — número tres de la candidatura del PSOE — integrado como fuente de su entrada en la corporación.",
+      "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): cita de identidad corregida al CV (PSOE-Jose-Luis-Ramos.pdf, «[…] 1960 RIBA-ROJA DE TÚRIA»); fila de mandato única y ambigua dividida en 2019-2023 (literal del CV) y 2023-actual. Cadena de nombramiento verificada contra las actas íntegras con ventanas literales: proclamado electo y posesión (9jatoj, con la dación de las declaraciones de intereses ex art. 75.7), número tres y portavoz suplente del grupo, Segunda Tenencia, segundo miembro de la JGL y punto 3 del decreto de áreas; documentada la VARIACIÓN de delegaciones durante el mandato (Comercio en 07-2023 → Actividades y Edificios públicos en el registro vigente). Declaración estatutaria integrada: activo 523.135,68 € (el segundo más alto de la corporación), pasivo 0, condición de pensionista sin actividad empresarial; NO figura entre las 7 dedicaciones exclusivas — sección financial nueva y laguna sobre la retribución efectiva. Comprobaciones: 0/804 contratos con sus apellidos; sus antiguas entidades bancarias empleadoras (Banco de València, Caja Campo, Cajamar) no constan como adjudicatarias; competencia de sus áreas mejor que la media (38% licitador único frente a 55%). 5 de las 7 advertencias del verificador eliminadas por comprobablemente falsas (los extractos de src-024/026-029 SÍ constan y respaldan las afirmaciones; las ventanas de tenencia y delegación añadidas completan la de la Segunda Tenencia). CORROBORACIÓN 2026-07-31 (revisión del operador sobre lagunas recurrentes): localizado y verificado el anuncio del BOP de València n.º 180 (15-09-2023, 2023/12011) que publica las declaraciones de actividades y bienes de la legislatura — los cinco sujetos constan en su texto; añadido como fuente y citado en la narrativa de patrimonio (la naturaleza autodeclarada del contenido no cambia; la publicación oficial en boletín queda ahora acreditada con identificadores de gaceta). La laguna «Retribución efectiva» se estrecha: tarifas de asistencias localizadas literalmente en la misma acta de organización (221,82 €/Pleno, 162,31 €/JGL) e integradas como fila financiera y fuente; queda pendiente solo el total efectivamente percibido. CORROBORACIÓN INDEPENDIENTE 2026-07-31: BOP n.º 82/2019 — número tres de la candidatura del PSOE — integrado como fuente de su entrada en la corporación.",
       "corrections": [
         {
           "field": "warnings[1]",
@@ -14646,6 +14769,14 @@
               "amendedAt": "2026-10-30"
             }
           ]
+        },
+        {
+          "field": "identity.dateOfBirth",
+          "original": "texto · no se reproduce",
+          "corrected": "1960",
+          "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+          "editor": "Sergei Lutchenko",
+          "correctedAt": "2026-12-29"
         }
       ],
       "response": null

@@ -28,7 +28,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1971-09-22",
+        "dateOfBirth": "1971",
         "birthplace": "València",
         "sourceIds": [
           "src-061"
@@ -39,7 +39,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Identidad y trayectoria pública",
-        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Ángel Hernández Carrizosa nació el 22 de septiembre de 1971 en Valencia y reside en Riba-roja de Túria. El mismo currículum autodeclarado recoge su formación en administración y finanzas (Grado Superior, FPII) y en dirección y gestión económico-financiera (Escuela de Negocios Lluís Vives de la Cámara de Comercio de Valencia), y una trayectoria profesional en el sector privado: auxiliar y administrativo en Vilarsal SL (1990-1999), administrativo en Artículos de Carpintería Moreno SL (1999-2005), controller financiero en Grupo Serratable SL (2005-2009) y administrador solidario de Nexo Nivel SL (2008-2015).\n\nSu vinculación política municipal cuenta además con constancia documental independiente: el acta del pleno ordinario del 10 de marzo de 2010 lo recoge entre los concejales asistentes de la corporación 2007-2011, presidida por Francisco Tarazona.",
+        "bodyMarkdown": "Según su currículum oficial publicado en la ficha de transparencia del Ayuntamiento, José Ángel Hernández Carrizosa nació en 1971 en Valencia y reside en Riba-roja de Túria. El mismo currículum autodeclarado recoge su formación en administración y finanzas (Grado Superior, FPII) y en dirección y gestión económico-financiera (Escuela de Negocios Lluís Vives de la Cámara de Comercio de Valencia), y una trayectoria profesional en el sector privado: auxiliar y administrativo en Vilarsal SL (1990-1999), administrativo en Artículos de Carpintería Moreno SL (1999-2005), controller financiero en Grupo Serratable SL (2005-2009) y administrador solidario de Nexo Nivel SL (2008-2015).\n\nSu vinculación política municipal cuenta además con constancia documental independiente: el acta del pleno ordinario del 10 de marzo de 2010 lo recoge entre los concejales asistentes de la corporación 2007-2011, presidida por Francisco Tarazona.",
         "sourceIds": [
           "src-060",
           "src-061",
@@ -269,7 +269,7 @@
       "payload": {
         "events": [
           {
-            "date": "1971-09-22",
+            "date": "1971",
             "label": "Nace en Valencia (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-061"
@@ -553,7 +553,7 @@
       "title": "CV autodeclarado (ficha oficial de transparencia) — José Ángel Hernández Carrizosa · identidad",
       "publisher": "Ayuntamiento de Riba-roja de Túria — Portal de Transparencia",
       "retrievedAt": "2026-07-31T07:45:31.798Z",
-      "excerpt": "PRESENTACIÓN 22 septiembre 1971 Valencia RIBA-ROJA DE TÚRIA jahernandez@ribarroja.es",
+      "excerpt": "PRESENTACIÓN […] 1971 Valencia RIBA-ROJA DE TÚRIA jahernandez@ribarroja.es",
       "trust": "high",
       "selfDeclared": true
     },
@@ -765,7 +765,7 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T07:45:50.673Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la ficha CV SÍ existe con el nombre de archivo corrupto por acentos (…HERNA769NDEZ.pdf) — descargada, verificada e integrada manualmente (nacido 22-09-1971 en Valencia; FPII Administración y Finanzas + Escuela de Negocios Lluís Vives; Vilarsal SL, Carpintería Moreno SL, Grupo Serratable SL y ADMINISTRADOR SOLIDARIO de Nexo Nivel SL 2008-2015). La afirmación «concejal en 2010» del borrador VERIFICADA contra el acta íntegra del pleno de 10-03-2010: figura en la lista de CONCEJALES ASISTENTES de la corporación 2007-2011 (alcalde Francisco Tarazona) — constancia INDEPENDIENTE, no autodeclarada; laguna honesta para el tramo 2011-2019. Cadena de nombramiento con ventanas literales: electo+posesión, número cuatro y portavoz suplente, Tercera Tenencia, tercer miembro de la JGL, punto 4 del decreto de áreas; la incorporación posterior de Comercio (que el decreto asignaba al Segundo Teniente) cruza con la variación documentada en el informe de Ramos March. Declaración estatutaria: activo 40.333,43 € (de los más bajos) con pasivo 53.201,23 € superior al activo; sin actividad empresarial vigente. COMPROBACIÓN CLAVE (su delegación incluye Compra Pública): ninguna de las cuatro sociedades de su CV consta como adjudicataria ni licitadora en los 804 contratos; 0 adjudicatarios con sus apellidos. 9 de las 11 advertencias del verificador eliminadas por comprobablemente falsas (los extractos SÍ constan; «1985» es el año de la Ley 7/1985); citas literales sustituidas por el decreto verbatim (una era transcripción con errores de Whisper: «Edifican Heredado» por «Pla Edificant»). CORROBORACIÓN 2026-07-31 (revisión del operador sobre lagunas recurrentes): localizado y verificado el anuncio del BOP de València n.º 180 (15-09-2023, 2023/12011) que publica las declaraciones de actividades y bienes de la legislatura — los cinco sujetos constan en su texto; añadido como fuente y citado en la narrativa de patrimonio (la naturaleza autodeclarada del contenido no cambia; la publicación oficial en boletín queda ahora acreditada con identificadores de gaceta). CORROBORACIÓN INDEPENDIENTE 2026-07-31: electo también en 2015 (BOP n.º 79, puesto 5 + acta constitutiva del 13-06-2015) y Segundo Teniente de Alcalde en 2019-2023 (acta de organización del 25-06-2019, BOP n.º 82 puesto 5) — la laguna de trayectoria se estrecha al tramo 2011-2015.",
+  "curatorNotes": "REVISIÓN DE CURADURÍA 2026-07-31 (previa a la promoción): la ficha CV SÍ existe con el nombre de archivo corrupto por acentos (…HERNA769NDEZ.pdf) — descargada, verificada e integrada manualmente (nacido en 1971 en Valencia; FPII Administración y Finanzas + Escuela de Negocios Lluís Vives; Vilarsal SL, Carpintería Moreno SL, Grupo Serratable SL y ADMINISTRADOR SOLIDARIO de Nexo Nivel SL 2008-2015). La afirmación «concejal en 2010» del borrador VERIFICADA contra el acta íntegra del pleno de 10-03-2010: figura en la lista de CONCEJALES ASISTENTES de la corporación 2007-2011 (alcalde Francisco Tarazona) — constancia INDEPENDIENTE, no autodeclarada; laguna honesta para el tramo 2011-2019. Cadena de nombramiento con ventanas literales: electo+posesión, número cuatro y portavoz suplente, Tercera Tenencia, tercer miembro de la JGL, punto 4 del decreto de áreas; la incorporación posterior de Comercio (que el decreto asignaba al Segundo Teniente) cruza con la variación documentada en el informe de Ramos March. Declaración estatutaria: activo 40.333,43 € (de los más bajos) con pasivo 53.201,23 € superior al activo; sin actividad empresarial vigente. COMPROBACIÓN CLAVE (su delegación incluye Compra Pública): ninguna de las cuatro sociedades de su CV consta como adjudicataria ni licitadora en los 804 contratos; 0 adjudicatarios con sus apellidos. 9 de las 11 advertencias del verificador eliminadas por comprobablemente falsas (los extractos SÍ constan; «1985» es el año de la Ley 7/1985); citas literales sustituidas por el decreto verbatim (una era transcripción con errores de Whisper: «Edifican Heredado» por «Pla Edificant»). CORROBORACIÓN 2026-07-31 (revisión del operador sobre lagunas recurrentes): localizado y verificado el anuncio del BOP de València n.º 180 (15-09-2023, 2023/12011) que publica las declaraciones de actividades y bienes de la legislatura — los cinco sujetos constan en su texto; añadido como fuente y citado en la narrativa de patrimonio (la naturaleza autodeclarada del contenido no cambia; la publicación oficial en boletín queda ahora acreditada con identificadores de gaceta). CORROBORACIÓN INDEPENDIENTE 2026-07-31: electo también en 2015 (BOP n.º 79, puesto 5 + acta constitutiva del 13-06-2015) y Segundo Teniente de Alcalde en 2019-2023 (acta de organización del 25-06-2019, BOP n.º 82 puesto 5) — la laguna de trayectoria se estrecha al tramo 2011-2015.",
   "corrections": [
     {
       "field": "narrative.Actividad plenaria.bodyMarkdown",
@@ -846,6 +846,14 @@
           "amendedAt": "2026-10-30"
         }
       ]
+    },
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1971",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
     }
   ],
   "response": null

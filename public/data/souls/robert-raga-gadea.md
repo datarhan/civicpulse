@@ -11,11 +11,11 @@
 - **CV oficial:** <https://www.ribarroja.es/sites/www.ribarroja.es/files/20260723%20Robert%20Raga_0.pdf>
 
 ## Identidad
-- **Fecha de nacimiento:** 1966-04-09 [^1]
+- **Año de nacimiento:** 1966 [^1]
 - **Lugar de nacimiento:** Riba-roja de Túria [^1]
 
 ## Trayectoria profesional y formación
-Según la versión de su currículum que cita este informe —sigue accesible en la web municipal—, Robert (Roberto Pascual) Raga Gadea nació el 9 de abril de 1966 en Riba-roja de Túria; la versión que la ficha municipal enlaza en septiembre de 2026 ya no incluye la fecha ni el lugar de nacimiento. Según los datos biográficos que él mismo publica, cursó el acceso a la universidad para mayores de 25 años —con la anotación «Matriculación en magisterio»— y la EGB en el Colegio Público Miguel Cervantes, que el currículum describe como «Educación 2ª obligatoria». En ese mismo currículum autodeclarado consta que trabajó como autónomo en el sector de las energías renovables y la seguridad entre 2007 y 2011, y posteriormente como asesor en la Diputació de València entre 2011 y 2015.
+Según la versión de su currículum que cita este informe —sigue accesible en la web municipal—, Robert (Roberto Pascual) Raga Gadea nació en 1966 en Riba-roja de Túria; la versión que la ficha municipal enlaza en septiembre de 2026 ya no incluye la fecha ni el lugar de nacimiento. Según los datos biográficos que él mismo publica, cursó el acceso a la universidad para mayores de 25 años —con la anotación «Matriculación en magisterio»— y la EGB en el Colegio Público Miguel Cervantes, que el currículum describe como «Educación 2ª obligatoria». En ese mismo currículum autodeclarado consta que trabajó como autónomo en el sector de las energías renovables y la seguridad entre 2007 y 2011, y posteriormente como asesor en la Diputació de València entre 2011 y 2015.
 
 La etapa en la Diputació consta además en el Boletín Oficial de la Provincia: el Decreto de la Presidencia n.º 5622, de 25 de julio de 2011, lo nombró personal eventual «adscrito al Grupo Político Socialista», en un puesto de asesor de grupo político de nivel 2 (BOP n.º 277, de 22-11-2011, anuncio 2011/34704; publicado antes en el n.º 219, de 15-09-2011). Es el rótulo oficial de lo que su currículum llama «Asesor institucional». El cese no aparece publicado; el currículum sitúa el final en 2015.
 
@@ -126,7 +126,7 @@ Las relaciones estrictamente personales (estudios, amistades) no constan en fuen
   - Sin actividad empresarial privada declarada: su declaración de actividades recoge únicamente cargos públicos — la alcaldía (inicio declarado 13/06/2015) y la presidencia del Consorcio Valencia Interior (23/10/2019).
 
 ## Cronología
-- **1966-04-09** — Nace en Riba-roja de Túria (dato de su CV autodeclarado) [^1]
+- **1966** — Nace en Riba-roja de Túria (dato de su CV autodeclarado) [^1]
 - **2007-05-01** — La Junta Electoral de Zona de Llíria proclama la candidatura del PSOE con él en el n.º 1: primera de cinco convocatorias seguidas como cabeza de lista [^6]
 - **2010-03-10** — Consta como concejal en el acta del pleno ordinario (corporación 2007-2011, en la oposición) [^26]
 - **2011-04-26** — Vuelve a encabezar la candidatura del PSOE a las municipales [^29]
@@ -197,6 +197,10 @@ Las relaciones estrictamente personales (estudios, amistades) no constan en fuen
   - antes: «El régimen retributivo de la alcaldía fue fijado por acuerdo del Pleno del 7 de julio de 2023 (expediente 4533/2023/GEN), que estableció una dedicación exclusiva de 48.234,08 euros anuales. Según los datos de retribuciones anuales de altos…»
   - después: «El régimen retributivo de la alcaldía fue fijado por acuerdo del Pleno del 7 de julio de 2023 (expediente 4533/2023/GEN), que estableció una dedicación exclusiva de 48.234,08 euros anuales; el importe vigente consta en su ficha de la secci…»
   - motivo: El Pleno del 16/03/2026 (exp. 1462/2026/GEN) actualizó para 2026 las retribuciones fijadas el 07/07/2023; la cifra de 2023 se presentaba como vigente.
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1966»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
 
 ## Notas de curaduría
 REVISIÓN DE CURADURÍA 2026-09-19 (v5, superconjunto de la v4 corregida). Esta versión conserva las secciones verificadas de la v4 y añade lo que aportó el cotejo con documentos que el alcalde no controla: las candidaturas proclamadas en el BOP desde 2007, el nombramiento de 2011 en la Diputació de València, los cargos en entidades supramunicipales y en su partido, y tres apartados de sensibilidad alta construidos sobre un acta de pleno, un anuncio del BOP y la transcripción de una sesión. CRITERIO: cada hecho lleva su documento y su nexo con el cargo; lo que sólo publica un medio va atribuido y fechado; de un procedimiento judicial sólo se cuenta lo que consta en un documento oficial, con su desenlace por delante; de las personas de su entorno, sólo lo que un documento público ata a una decisión municipal, y sin nombrarlas. Se han descartado las fuentes que no acreditan identidad con el sujeto y las alegaciones sin documento firme o sin relación con el cargo. COMPROBACIONES: barrido nominal de la contratación repetido el 19-09-2026 y consulta del Boletín Oficial del Registro Mercantil de València 2009–2026, sin coincidencias. FUENTES: las del borrador automático no se reutilizan; las 28 de la v4 conservan su identificador y tres ganan un extracto literal del documento. El rastro completo de la investigación se conserva fuera del sitio.
@@ -208,7 +212,7 @@ REVISIÓN DE CURADURÍA 2026-09-19 (v5, superconjunto de la v4 corregida). Esta 
 
 ## Fuentes consultadas
 [^1]: CV autodeclarado (ficha oficial de transparencia) — Robert Raga Gadea · recuperado 2026-07-30 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Robert-Raga-Gadea.pdf> · Wayback: <http://web.archive.org/web/20260920063604/https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PSOE-Robert-Raga-Gadea.pdf>
-    «SN PRESENTACIÓN 9 ABRIL 1966 RIBA-ROJA DE TÚRIA rraga@ribarroja.es FORMACIÓN ACCESO A UNIVERSIDAD MAYORES DE 25 AÑOS• COLEGIO PÚBLICO MIGUEL CERVANTES• Matriculación en magisterio EGB• COLEGIO PÚBLICO MIGUEL CERVANTES• Educación 2ª obligatoria EXPERIENCIA PROFESIONAL ASESOR • 20…»
+    «SN PRESENTACIÓN […] 1966 RIBA-ROJA DE TÚRIA rraga@ribarroja.es FORMACIÓN ACCESO A UNIVERSIDAD MAYORES DE 25 AÑOS• COLEGIO PÚBLICO MIGUEL CERVANTES• Matriculación en magisterio EGB• COLEGIO PÚBLICO MIGUEL CERVANTES• Educación 2ª obligatoria EXPERIENCIA PROFESIONAL ASESOR • 2011 -…»
 [^2]: PDF SN D. ROBERT RAGA GADEA - ribarroja.es · recuperado 2026-07-30 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/PSOE%20Robert%20Raga%20Gadea_0.pdf> · Wayback: <https://web.archive.org/web/20260920063547/https://www.ribarroja.es/sites/www.ribarroja.es/files/PSOE%20Robert%20Raga%20Gadea_0.pdf>
     «AUTÓNOMO • 2007 - 2011• AUTÓNOMO Autónomo en el sector de las energías renovables y de la seguridad»
 [^3]: CV vigente en la ficha municipal (PDF de mayo de 2026) — Robert Raga Gadea · Ajuntament de Riba-roja de Túria · recuperado 2026-09-19 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/20260723%20Robert%20Raga_0.pdf> · Wayback: <http://web.archive.org/web/20260920154419/https://www.ribarroja.es/sites/www.ribarroja.es/files/20260723%20Robert%20Raga_0.pdf>

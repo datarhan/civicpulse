@@ -1387,10 +1387,11 @@ function ContratoEditorial() {
           sólo entonces se comprueba si alguien de ahí es el propio cargo o un familiar cuyo
           parentesco conste en un documento; los parientes que no aparecen en ningún expediente no
           se buscan. No entran nunca menores, salud, ideología más allá del partido, orientación
-          sexual, religión, domicilio ni documento de identidad. Una acusación publicada por un
-          medio se recoge como lo que es —«según tal medio, en tal fecha»—, con su copia, y eleva la
-          sensibilidad legal del informe, que entonces sólo se publica tras la revisión de una
-          persona.
+          sexual, religión, domicilio ni documento de identidad. De la fecha de nacimiento se
+          publica sólo el año, también en los extractos y en las correcciones. Una acusación
+          publicada por un medio se recoge como lo que es —«según tal medio, en tal fecha»—, con su
+          copia, y eleva la sensibilidad legal del informe, que entonces sólo se publica tras la
+          revisión de una persona.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>Cada afirmación ya publicada se coteja y recibe uno de seis desenlaces</strong>{' '}

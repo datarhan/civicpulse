@@ -20,7 +20,7 @@
     {
       "kind": "identity",
       "payload": {
-        "dateOfBirth": "1985-07-11",
+        "dateOfBirth": "1985",
         "birthplace": "VALENCIA",
         "sourceIds": [
           "src-060"
@@ -31,7 +31,7 @@
       "kind": "narrative",
       "payload": {
         "heading": "Identidad, formación y trayectoria profesional",
-        "bodyMarkdown": "Salvador Evaristo Ferrer Cortina (Valencia, 11 de julio de 1985) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrado como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciado en Ciencias Empresariales** por la Universidad de Valencia (2006-2011), **administrador de fincas colegiado** desde 2012 (Colegio de Administradores de Fincas de Valencia y Castellón) y cursa el grado en Derecho a distancia.\n\nSu trayectoria profesional gira en torno a las finanzas y la propiedad: responsable contable en una empresa de transporte (Conver Trade, 2006-2007), asesor hipotecario en UCI/Banco Santander (2007-2011) y, desde 2011, **gerente de su propio despacho de administración de fincas, SF Administradores** — la actividad que consigna, a su nombre, su declaración estatutaria (inicio 01-01-2012).",
+        "bodyMarkdown": "Salvador Evaristo Ferrer Cortina (Valencia, 1985) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrado como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciado en Ciencias Empresariales** por la Universidad de Valencia (2006-2011), **administrador de fincas colegiado** desde 2012 (Colegio de Administradores de Fincas de Valencia y Castellón) y cursa el grado en Derecho a distancia.\n\nSu trayectoria profesional gira en torno a las finanzas y la propiedad: responsable contable en una empresa de transporte (Conver Trade, 2006-2007), asesor hipotecario en UCI/Banco Santander (2007-2011) y, desde 2011, **gerente de su propio despacho de administración de fincas, SF Administradores** — la actividad que consigna, a su nombre, su declaración estatutaria (inicio 01-01-2012).",
         "sourceIds": [
           "src-060",
           "src-073",
@@ -187,7 +187,7 @@
       "payload": {
         "events": [
           {
-            "date": "1985-07-11",
+            "date": "1985",
             "label": "Nace en Valencia (dato de su CV autodeclarado)",
             "sourceIds": [
               "src-060"
@@ -386,7 +386,7 @@
       "url": "https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-Salvador-Ferrer-Cortina.pdf",
       "title": "CV publicado en el portal municipal — presentación (nacimiento y contacto) (autodeclarado)",
       "retrievedAt": "2026-07-31T18:14:46.881Z",
-      "excerpt": "PRESENTACIÓN \n \n11 julio 1985 \nVALENCIA \nsalva@sfadministradores.com",
+      "excerpt": "PRESENTACIÓN \n \n[…] 1985 \nVALENCIA \nsalva@sfadministradores.com",
       "trust": "medium",
       "selfDeclared": true
     },
@@ -418,9 +418,9 @@
       "retrievedAt": "2026-07-31T18:14:46.881Z",
       "excerpt": "Maria Esther Gomez Laredo\nJose Manuel Vila Oltra\nRaquel Pamblanco Paredes\nAlfredo Pla Gimenez\nDavid Barbancho Martínez\nAlberto Jose Gimeno Calvo\nSoraya Trejo Delgado\nMaria Jose Pradas Ramo\nSalvador Evaristo Ferrer Cortina",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-063",
@@ -430,9 +430,9 @@
       "retrievedAt": "2026-07-31T18:14:46.881Z",
       "excerpt": "- Salvador Evaristo Ferrer Cortina\n- Maria Jose Pradas Ramo\n2\n- Soraya Trejo Delgado\n- Alberto Jose Gimeno Calvo\n- David Barbancho Martínez\n- Alfredo Pla Gimenez\n- Raquel Pamblanco Paredes\n- Jose Manuel Vila Oltra\n- Maria Esther Gomez Laredo",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2017-06-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:11.361Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:11.361Z"
     },
     {
       "id": "src-064",
@@ -442,9 +442,9 @@
       "retrievedAt": "2026-07-31T18:14:46.881Z",
       "excerpt": "Túria, son:\n1. Don Alberto José Gimeno Calvo (Independiente)\n2. Doña Soraya Trejo Delgado (Independiente)\n3. Doña Maria José Pradas Ramo (Independiente)\n4. Don Salvador Evaristo Ferrer Cortina (Independiente)\n5. Don Juan Boix Martínez (Independiente)\n6. Doña Laura Guzmán Bruno\n7. Paula Navarro Sanfeliu\nSiendo su Portavoz: Don Alberto José Gimeno Calvo\nPortavoz suplente: Doña Soraya Trejo Delgado\nPor el Grupo político municipal con la denominación de Grupo Municipal Vox Riba roja de Túria, es:",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-065",
@@ -454,9 +454,9 @@
       "retrievedAt": "2026-07-31T18:14:46.881Z",
       "excerpt": "Grupo Municipal Partido Popular Riba-roja de Túria\nTitular: D. Alberto José Gimeno Calvo\nTitular: Dª Soraya Trejo Delgado\nTitular: Dª Mª José Pradas Ramo\n30\nTitular: D. Salvador Evaristo Ferrer Cortina\nSuplente: Cualquier otro Concejal de su grupo político",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-066",
@@ -466,9 +466,9 @@
       "retrievedAt": "2026-07-31T18:14:46.881Z",
       "excerpt": "TERCERO. Fijar el siguiente régimen de indemnizaciones y asistencias:\n- Por asistencia a sesiones del Pleno: 221,82 euros por sesión (solo podrán percibir este\nimporte los miembros de la Corporación que desempeñen sus cargos sin dedicación exclusiva ni\nparcial).\n- Por asistencia a sesiones de la Junta de Gobierno Local: 162,31 €/sesión (solo podrán\npercibir este importe los miembros de la Corporación que formen parte de la misma que\ndesempeñen sus cargos sin dedicación exclusiva ni parcial).",
       "trust": "high",
+      "selfDeclared": false,
       "previousUrl": "https://www.ribarroja.es/sites/www.ribarroja.es/files/2023-09/ACTA%20PLENO%2007-07-2023.pdf",
-      "relocatedAt": "2026-08-03T13:48:12.556Z",
-      "selfDeclared": false
+      "relocatedAt": "2026-08-03T13:48:12.556Z"
     },
     {
       "id": "src-067",
@@ -540,7 +540,16 @@
   "legalSensitivity": "medium",
   "promotedBy": "Sergei Lutchenko",
   "promotedAt": "2026-07-31T18:15:15.297Z",
-  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (11 secciones) sometido al pase forense. CV primario parseado (nacido 11-07-1985 València; Lic. Ciencias Empresariales UV 2006-2011; administrador de fincas colegiado 2012; grado Derecho a distancia en curso; SF Administradores gerente 2011-actual; asesor hipotecario UCI/Santander 2007-2011; responsable contable Conver Trade 2006-2007). ARCO POLÍTICO CENTRAL VERIFICADO en dos mandatos: en 2019 cabeza de lista de CIUDADANOS (BOP n.º 82, bloque de Riba-roja) → concejal y PORTAVOZ del Grupo Ciudadanos 2019-2023 (acta organización 25-06-2019, ventana verbatim del bloque CS + «Siendo su Portavoz: Salvador Evaristo Ferrer Cortina»); en 2023 concurre n.º 4 de la lista del PP «(Independiente)» (Cs sin grupo en la corporación 2023-2027) → electo + juramento + comisión de Gestión Municipal + asistencias. Único concejal de la oposición con experiencia previa. Declaración verificada contra PDF + render: activo 281.740,00 € (250.000 inmuebles + 31.740 otros), pasivo 71.000 €; actividad de administrador de fincas a NOMBRE PROPIO («Salvador Ferrer Cortina», 01/01/2012). Barrido: 0 «FERRER CORTINA» y 0 «SF Administradores» en adjudicatarios; laguna honesta sobre la cartera privada de comunidades (relación entre particulares, no pública). Advertencias del verificador adjudicadas: identity/career repuntadas al CV real en disco (dividido en presentación src-060 + experiencia src-073 por el tope de 500 char); quote-card «Salvador Ferrer. A favor.» (src-031, sin excerpt) SUSTITUIDA por el verbatim de la constitución del grupo Cs 2019; «en la oposición inferido» documentado. NO se menciona a Mª Inmaculada Ferrer Cortina (suplente Cs 2019, misma coincidencia de apellidos): adyacencia de apellido ≠ parentesco, sin documento no se publica.",
-  "corrections": [],
+  "curatorNotes": "REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (11 secciones) sometido al pase forense. CV primario parseado (nacido en 1985 València; Lic. Ciencias Empresariales UV 2006-2011; administrador de fincas colegiado 2012; grado Derecho a distancia en curso; SF Administradores gerente 2011-actual; asesor hipotecario UCI/Santander 2007-2011; responsable contable Conver Trade 2006-2007). ARCO POLÍTICO CENTRAL VERIFICADO en dos mandatos: en 2019 cabeza de lista de CIUDADANOS (BOP n.º 82, bloque de Riba-roja) → concejal y PORTAVOZ del Grupo Ciudadanos 2019-2023 (acta organización 25-06-2019, ventana verbatim del bloque CS + «Siendo su Portavoz: Salvador Evaristo Ferrer Cortina»); en 2023 concurre n.º 4 de la lista del PP «(Independiente)» (Cs sin grupo en la corporación 2023-2027) → electo + juramento + comisión de Gestión Municipal + asistencias. Único concejal de la oposición con experiencia previa. Declaración verificada contra PDF + render: activo 281.740,00 € (250.000 inmuebles + 31.740 otros), pasivo 71.000 €; actividad de administrador de fincas a NOMBRE PROPIO («Salvador Ferrer Cortina», 01/01/2012). Barrido: 0 «FERRER CORTINA» y 0 «SF Administradores» en adjudicatarios; laguna honesta sobre la cartera privada de comunidades (relación entre particulares, no pública). Advertencias del verificador adjudicadas: identity/career repuntadas al CV real en disco (dividido en presentación src-060 + experiencia src-073 por el tope de 500 char); quote-card «Salvador Ferrer. A favor.» (src-031, sin excerpt) SUSTITUIDA por el verbatim de la constitución del grupo Cs 2019; «en la oposición inferido» documentado. NO se menciona a Mª Inmaculada Ferrer Cortina (suplente Cs 2019, misma coincidencia de apellidos): adyacencia de apellido ≠ parentesco, sin documento no se publica.",
+  "corrections": [
+    {
+      "field": "identity.dateOfBirth",
+      "original": "texto · no se reproduce",
+      "corrected": "1985",
+      "reason": "De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.",
+      "editor": "Sergei Lutchenko",
+      "correctedAt": "2026-12-29"
+    }
+  ],
   "response": null
 }

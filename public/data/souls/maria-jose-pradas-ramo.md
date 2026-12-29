@@ -7,11 +7,11 @@
 - **CV oficial:** <https://www.ribarroja.es/es/portal_de_transparencia/informacion_sobre_la_corporacion_municipal/datos_biograficos_del_alcalde_sa_y_concejales/contenidos/864708/0835919>
 
 ## Identidad
-- **Fecha de nacimiento:** 1973-11-10 [^1]
+- **Año de nacimiento:** 1973 [^1]
 - **Lugar de nacimiento:** Valencia [^1]
 
 ## Identidad, formación y trayectoria
-María José Pradas Ramo (Valencia, 10 de noviembre de 1973) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrada como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciada en Psicología** por la Universidad de Valencia (1996) y **diplomada en Magisterio** con especialidad en Educación Especial (Centro Universitario Cardenal Cisneros, 2011), con más de mil horas de formación certificada y participación en una publicación sobre inteligencia emocional editada por la Conselleria (2013).
+María José Pradas Ramo (Valencia, 1973) es concejal del Ayuntamiento de Riba-roja de Túria por la lista del Partido Popular, en la que figura registrada como **«(Independiente)»**. Según el CV que publica el portal municipal, es **licenciada en Psicología** por la Universidad de Valencia (1996) y **diplomada en Magisterio** con especialidad en Educación Especial (Centro Universitario Cardenal Cisneros, 2011), con más de mil horas de formación certificada y participación en una publicación sobre inteligencia emocional editada por la Conselleria (2013).
 
 Su trayectoria tiene dos etapas: una década en el sector privado (ONO, 1999-2009, supervisora de atención al cliente y técnico de procesos) y, desde 2009, la **Conselleria de Educación como orientadora educativa** — su declaración estatutaria data el ingreso el 22-10-2009 («Interina-funcionaria carrera»). Desde el curso 2021-22 ejerce en el **CEIP Cervantes del propio Riba-roja**: la orientadora de un colegio público del municipio se sienta hoy en la oposición del pleno, y es titular por su grupo precisamente de la comisión informativa que dictamina Educación. [^1][^2][^3][^4][^5]
 
@@ -48,7 +48,7 @@ Las transcripciones automáticas de los plenos no llevan identificación de habl
 - **2013** — «Inteligencia Emocional aplicada a las dificultades de aprendizaje. Experiencias positivas de intervención educativa y superación» — Conselleria de Educación, Cultura y Deporte de la Generalitat Valenciana [^3]
 
 ## Cronología
-- **1973-11-10** — Nace en Valencia (dato de su CV autodeclarado) [^1]
+- **1973** — Nace en Valencia (dato de su CV autodeclarado) [^1]
 - **1996-06-30** — Licenciatura en Psicología, Universidad de Valencia (CV) [^2]
 - **1999-01-01** — Etapa en ONO (1999-2009): supervisora de atención al cliente y técnico de procesos (CV) [^1]
 - **2009-10-22** — Ingreso en la Conselleria de Educación como orientadora educativa (fecha de su declaración de actividades) [^4][^1]
@@ -83,8 +83,14 @@ Límites declarados: la condición exacta de su puesto autonómico («Interina-f
 - **Datos biográficos autodeclarados:** Nacimiento, formación y etapas laborales proceden del CV que publica el portal municipal; los títulos universitarios no son verificables gratuitamente y el Registro Civil no es de acceso público.
 - **Familia y relaciones personales:** Sin fuente pública lícita; este medio no las investiga ni publica.
 
+## Bitácora de correcciones
+- **2026-12-29** · Sergei Lutchenko · `identity.dateOfBirth`
+  - antes: no se reproduce
+  - después: «1973»
+  - motivo: De la fecha de nacimiento se publica sólo el año. El día y el mes se quitan de toda la biografía, también de los extractos y de las correcciones anteriores.
+
 ## Notas de curaduría
-REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (12 secciones, con publications) sometido al pase forense. CV primario parseado (nacida 10-11-1973 Valencia; Psicología UV 1996 + Magisterio Ed. Especial 2011; ONO 1999-2009; Conselleria de Educación desde 2009 — orientadora, en el CEIP Cervantes del propio municipio desde 2021-22; libro 2013). Declaración verificada contra PDF + render: activo 207.655,95 € (194.081,86 inmuebles + 13.574,09 otros), pasivo 25.970 €; actividad «Interina-funcionaria carrera Conselleria 22/10/2009» (condición exacta indeterminable — laguna transcrita tal cual). RIESGO DE HOMONIMIA RESUELTO: las 12 apariciones «PRADAS» en BOP 2015/2019 verificadas una a una como candidatos de OTRAS circunscripciones (ninguna en el bloque Riba-roja); Salomé Pradas (exconsellera, DANA) citada en un transcript recuperado semánticamente (src-019) — NO citada por ninguna sección, podada en el promote, y nota de desambiguación publicada. CLAIM DE VOTO RETIRADO: la afirmación «PP+Vox votaron contra la moción del docente de valenciano» (15-04-2024) se apoyaba solo en una claim machine-extracted de un bloque rival (src-030, capa requiresHumanApproval) sin registro en pleno-votes.json — eliminada del perfil; la vía correcta es la curación de votos (promote-vote), no la biografía. «Papel en la oposición» reconstruido con instrumentos documentados (comisiones + pleno extraordinario a petición del grupo) + límite explícito de no-atribución individual. Barrido adjudicatarios: 0 «PRADAS». Advertencia 18,79% (src-007 agregador, no citado) resuelta: la narrativa cita elections.json.
+REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (12 secciones, con publications) sometido al pase forense. CV primario parseado (nacida en 1973 Valencia; Psicología UV 1996 + Magisterio Ed. Especial 2011; ONO 1999-2009; Conselleria de Educación desde 2009 — orientadora, en el CEIP Cervantes del propio municipio desde 2021-22; libro 2013). Declaración verificada contra PDF + render: activo 207.655,95 € (194.081,86 inmuebles + 13.574,09 otros), pasivo 25.970 €; actividad «Interina-funcionaria carrera Conselleria 22/10/2009» (condición exacta indeterminable — laguna transcrita tal cual). RIESGO DE HOMONIMIA RESUELTO: las 12 apariciones «PRADAS» en BOP 2015/2019 verificadas una a una como candidatos de OTRAS circunscripciones (ninguna en el bloque Riba-roja); Salomé Pradas (exconsellera, DANA) citada en un transcript recuperado semánticamente (src-019) — NO citada por ninguna sección, podada en el promote, y nota de desambiguación publicada. CLAIM DE VOTO RETIRADO: la afirmación «PP+Vox votaron contra la moción del docente de valenciano» (15-04-2024) se apoyaba solo en una claim machine-extracted de un bloque rival (src-030, capa requiresHumanApproval) sin registro en pleno-votes.json — eliminada del perfil; la vía correcta es la curación de votos (promote-vote), no la biografía. «Papel en la oposición» reconstruido con instrumentos documentados (comisiones + pleno extraordinario a petición del grupo) + límite explícito de no-atribución individual. Barrido adjudicatarios: 0 «PRADAS». Advertencia 18,79% (src-007 agregador, no citado) resuelta: la narrativa cita elections.json.
 
 ## Advertencias del agente
 - Los datos biográficos (nacimiento, formación, ONO, Conselleria) proceden del CV autodeclarado del portal municipal; la declaración estatutaria corrobora el ingreso en la Conselleria (22-10-2009).
@@ -93,7 +99,7 @@ REVISIÓN DE CURADURÍA 31-07-2026: draft del agente (12 secciones, con publicat
 
 ## Fuentes consultadas
 [^1]: CV publicado en el portal municipal — presentación y experiencia (ONO · Conselleria · CEIP Cervantes) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-M-Jose-Pradas-Ramo.pdf>
-    «PRESENTACIÓN 10 NOVIEMBRE 1973 VALENCIA mjpradas@ppribarroja.com EXPERIENCIA PROFESIONAL ONO- 1999-2009 Supervisor del servicio de atención al cliente y Técnico de Procesos. CONSELLERIA DE EDUCACIÓN- 2009-actualidad. Orientadora educativa de diversos centros de Infantil-Primaria…»
+    «PRESENTACIÓN […] 1973 VALENCIA mjpradas@ppribarroja.com EXPERIENCIA PROFESIONAL ONO- 1999-2009 Supervisor del servicio de atención al cliente y Técnico de Procesos. CONSELLERIA DE EDUCACIÓN- 2009-actualidad. Orientadora educativa de diversos centros de Infantil-Primaria, Educaci…»
 [^2]: CV publicado en el portal municipal — formación (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-M-Jose-Pradas-Ramo.pdf>
     «FORMACIÓN LICENCIATURA EN PSICOLOGÍA- UNIVERSIDAD DE VALENCIA- 1996 DIPLOMATURA EN MAGISTERIO-CENTRO UNIVERSITARIO CARDENAL CISNEROS- 2011 Especialidad Educación especial»
 [^3]: CV publicado en el portal municipal — participación en publicación (2013) (autodeclarado) · recuperado 2026-07-31 · <https://www.ribarroja.es/sites/www.ribarroja.es/files/migrate/864708/filesGroup/PP-M-Jose-Pradas-Ramo.pdf>
