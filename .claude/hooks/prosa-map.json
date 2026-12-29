@@ -207,7 +207,8 @@
     ],
     "metro-dia.json": [
       "/datos",
-      "/lab-health"
+      "/lab-health",
+      "/laboratorio/ciudad"
     ],
     "metro-network.json": [
       "/",

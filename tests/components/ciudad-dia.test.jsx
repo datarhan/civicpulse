@@ -83,10 +83,10 @@ const elegido = () =>
   })
 
 describe('el reloj', () => {
-  it('abre en el día de hoy en Madrid, a las 9:20 y andando', async () => {
+  it('abre en el día de hoy en Madrid, a las 9:05 y andando', async () => {
     await pinta()
     expect(elegido().getAttribute('aria-label')).toBe('martes')
-    expect(hora()).toBe('09:20')
+    expect(hora()).toBe('09:05')
     expect(screen.getByRole('button', { name: ES['ciudad.dia.parar'] })).toBeTruthy()
     expect(direccion).toBe('?ciudad=dia')
   })
@@ -101,7 +101,7 @@ describe('el reloj', () => {
     async (mal) => {
       await pinta(`?ciudad=dia${mal}`)
       expect(elegido().getAttribute('aria-label')).toBe('martes')
-      expect(hora()).toBe('09:20')
+      expect(hora()).toBe('09:05')
     },
   )
   it('la dirección cambia al parar, al elegir día y al soltar la hora; nunca andando', async () => {
@@ -168,6 +168,33 @@ describe('el panel', () => {
     expect(panel().querySelector('[data-entrada]').textContent).toMatch(/Eres Altes.*ilustración/)
     fireEvent.click(screen.getByRole('button', { name: 'sábado' }))
     expect(panel().querySelector('[data-entrada]')).toBeNull()
+  })
+  it('y lo dice igual con el panel cerrado, mientras haya figuras', async () => {
+    await pinta('?ciudad=dia&dia=1&hora=09:15')
+    const aviso = () => document.querySelector('[data-ilustracion]')
+    act(() => escena.alCambiarFase('lista'))
+    expect(aviso()).toBeNull()
+    fireEvent.click(within(panel()).getByRole('button', { name: ES['ciudad.panel.cerrar'] }))
+    expect(aviso().textContent).toMatch(/ilustración/)
+    fireEvent.click(document.querySelector('[data-capa=centros]'))
+    expect(aviso()).toBeNull()
+    fireEvent.click(document.querySelector('[data-capa=centros]'))
+    fireEvent.click(screen.getByRole('button', { name: 'sábado' }))
+    expect(aviso()).toBeNull()
+  })
+  it('donde otra página oficial dice otra cosa a esa hora, la lista avisa', async () => {
+    await pinta('?ciudad=dia&dia=7&hora=11:00')
+    pestana('Centros')
+    const eco = () => document.querySelector('#ciudad-centro-ecoparque').textContent
+    expect(eco()).toMatch(/este día no abre \(otra página oficial/)
+    fireEvent.click(screen.getByRole('button', { name: 'lunes' }))
+    expect(eco()).not.toMatch(/otra página/)
+  })
+  it('la poda y los muebles se sacan la tarde anterior, en el panel y en la tabla', async () => {
+    await pinta('?ciudad=dia&dia=1&hora=10:00')
+    pestana('Limpieza')
+    expect(panel().textContent).toContain(ES['ciudad.dia.vispera'])
+    expect(tabla().textContent).toContain(ES['ciudad.dia.vispera'])
   })
   it('las pestañas van con las flechas', async () => {
     await pinta()
@@ -256,6 +283,32 @@ describe('la tabla', () => {
       const pasos = s.viajes(1).flat()
       expect(casillas.map((x) => x.textContent).sort()).toEqual(pasos.map((p) => hhmm(p[1])).sort())
     }
+  })
+  it('la fila de cada parada lleva su nombre y las horas de esa parada, en orden', async () => {
+    await pinta('?ciudad=dia&dia=1&hora=10:00')
+    const s = autobusesDe(horarios).find((x) => x.clave === 'arRIBAbús|Metro, línea 9')
+    const linea = tabla().querySelector(`details[data-fila="${s.clave}"]`)
+    linea.open = true
+    fireEvent(linea, new Event('toggle'))
+    const filas = [...linea.querySelectorAll('tr')]
+    expect(filas[0].querySelector('th').textContent).toBe('PLV')
+    expect(filas.at(-1).querySelector('th').textContent).toBe('Estació Metro')
+    const poli = filas.find((x) => x.querySelector('th').textContent === 'Poliesportiu')
+    const horas = [...poli.querySelectorAll('td')].map((x) => x.textContent)
+    expect(horas.filter((x) => x !== '—')).toEqual(['18:45'])
+    expect(horas.indexOf('18:45')).toBe(6)
+  })
+  it('un viaje que no sale de donde los demás dice de dónde sale', async () => {
+    await pinta('?ciudad=dia&dia=1&hora=10:00')
+    const linea = tabla().querySelector('details[data-fila="arRIBAbús|Metro, línea 9"]')
+    expect(linea.querySelector('summary').textContent).toContain('11:30 (desde Residencial Reva)')
+  })
+  it('la limpieza va con el nombre de la zona, no con su clave', async () => {
+    await pinta('?ciudad=dia&dia=1&hora=10:00')
+    const { areas } = lee('ciudad-dia/recorridos')
+    const zona = horarios.zonas.find((z) => z.tarea === 'limpieza' && z.dia === 1)
+    const fila = tabla().querySelector('[data-fila=limpieza] td').textContent
+    expect(fila).toContain(zona.areas.map((a) => areas[a].nombre).join(', '))
   })
   it('enlaza todas las fuentes', async () => {
     await pinta()

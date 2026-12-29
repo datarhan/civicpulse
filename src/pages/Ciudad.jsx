@@ -28,6 +28,7 @@ import { useDiaCiudad, useReloj } from '../hooks/useDiaCiudad'
 import { useEjecucionProgramas } from '../hooks/useEjecucionProgramas'
 import { useT } from '../i18n'
 import { hhmm } from '../ciudad/dia'
+import { gentio } from '../ciudad/escena/entrada'
 import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
 
 /**
@@ -59,6 +60,12 @@ const corto = (nombre) =>
     .replace(/^Sociedad de la /, '')
     .replace(/^./, (c) => c.toUpperCase())
 const casa = (consulta) => typeof window !== 'undefined' && !!window.matchMedia?.(consulta).matches
+
+/** A qué horas entran o salen los colegios ese día, para señalarlas en el reloj. */
+function horasDeEntrada(horarios, dia) {
+  const de = (c) => (c.entradas ?? []).filter(([dias]) => dias.includes(dia))
+  return [...new Set((horarios?.centros ?? []).flatMap(de).flatMap(([, a, b]) => [a, b]))]
+}
 
 export default function Ciudad() {
   const t = useT()
@@ -239,6 +246,12 @@ function Cuentas({ cuentas, ciudad }) {
     exacto: () => escena.current?.reloj(),
   })
   const elCentro = (centro && deUnDia?.horarios?.centros.find((c) => c.id === centro)) || null
+  const entrando = pideDia
+    ? (deUnDia.horarios?.centros ?? []).filter((c) => gentio(c.entradas, reloj.dia, reloj.min) > 0)
+    : []
+  const avisa =
+    entrando.length > 0 && verDia.centros && fase === 'lista' && (!abierto || !!elCentro)
+  const entradas = useMemo(() => horasDeEntrada(deUnDia?.horarios, reloj.dia), [deUnDia, reloj.dia])
   const diaEnEscena = pideDia
     ? { ...reloj, datos: deUnDia.escena, capas: verDia, centro: elCentro?.id }
     : null
@@ -299,6 +312,7 @@ function Cuentas({ cuentas, ciudad }) {
             luz={luz}
             capas={enEscena}
             tapada={abierto || !!par || !!elCentro}
+            aviso={avisa}
             dia={diaEnEscena}
             alTocar={(que) => {
               if (que?.tipo === 'par') eligePar(que.id)
@@ -427,10 +441,22 @@ function Cuentas({ cuentas, ciudad }) {
               dia={reloj.dia}
               min={reloj.min}
               pestana={pestana}
+              entrando={entrando}
               alCambiar={setPestana}
               alElegir={setCentro}
               alCerrar={() => setAbierto(false)}
             />
+          )}
+          {/* Sobre el dibujo no puede faltar: con el panel cerrado también hay figuras. */}
+          {avisa && (
+            <div className="cp-ciudad__cristal cp-ciudad__entrada" data-ilustracion="">
+              <p>{t('ciudad.dia.entrada.corta')}</p>
+              {entrando.map((c) => (
+                <button key={c.id} type="button" onClick={() => escena.current?.vuelaASitio(c.id)}>
+                  {rellena(t('ciudad.dia.entrada.ver'), { colegio: c.nombre })}
+                </button>
+              ))}
+            </div>
           )}
           {abierto && !m && !pideDia && (
             <Panel
@@ -533,7 +559,7 @@ function Cuentas({ cuentas, ciudad }) {
           )}
 
           {pideDia ? (
-            <Reloj reloj={reloj} capas={verDia} alVer={setVerDia} />
+            <Reloj reloj={reloj} capas={verDia} entradas={entradas} alVer={setVerDia} />
           ) : (
             <Linea
               anios={anios}

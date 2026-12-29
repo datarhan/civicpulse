@@ -1,7 +1,6 @@
 /** La aritmética del reloj: medianoches, domingos, trenes parados y sitios que cierran de madrugada. */
 import { describe, expect, it } from 'vitest'
 import {
-  enMarcha,
   estado,
   hhmm,
   posicion,
@@ -75,19 +74,6 @@ describe('por dónde va un viaje', () => {
     expect(posicion(v, h('9:59'))).toBeNull()
     expect(posicion(v, h('10:21'))).toBeNull()
     expect(posicion(v, h('10:20'))).toEqual({ parada: 2, avance: 0 })
-  })
-})
-
-describe('la madrugada', () => {
-  const viernes = [[paso('m', '25:43'), paso('v', '26:03')]]
-  it('lo que sale el viernes a las 25:43 anda el sábado a la 1:50', () => {
-    expect(enMarcha([], viernes, h('1:50'))).toEqual([{ i: 0, de: 'ayer' }])
-    expect(enMarcha(viernes, [], h('1:50'))).toEqual([])
-  })
-  it('cruzar las doce no lo hace desaparecer', () => {
-    const cruza = [[paso('m', '23:55'), paso('v', '24:15')]]
-    expect(enMarcha(cruza, [], 1439)).toEqual([{ i: 0, de: 'hoy' }])
-    expect(enMarcha([], cruza, 0)).toEqual([{ i: 0, de: 'ayer' }])
   })
 })
 

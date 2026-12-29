@@ -2,7 +2,8 @@ import { dentro } from './trazado'
 
 /**
  * La entrada y la salida de los colegios. La hora la publica cada colegio; la gente, los coches
- * y los autobuses son ilustración: no cuentan alumnado ni dicen por dónde pasa nadie. Por eso
+ * y los autobuses son ilustración: no cuentan alumnado ni dicen por dónde pasa nadie, y el sitio
+ * donde se juntan es inventado: la calle más cercana al centro del edificio. Por eso
  * hay las mismas figuras en todos, y el autobús escolar no tiene parada, línea ni hora en
  * ningún fichero.
  */
@@ -11,7 +12,7 @@ export const COCHES = 10
 /** Minutos antes de abrir en que empieza a llegar gente, y después en que ya no queda. */
 const RATO = 15
 
-/** De 0 a 1: cuánta de la gente está en la puerta a esa hora. */
+/** De 0 a 1: cuántas de las figuras se dibujan a esa hora. */
 export function gentio(entradas, d, min) {
   let g = 0
   for (const [dias, abre, cierra] of entradas ?? [])
@@ -21,7 +22,8 @@ export function gentio(entradas, d, min) {
 }
 
 /**
- * Los sitios más cercanos al colegio, en sus aceras y en su calzada.
+ * Los sitios más cercanos al centro del colegio, en sus aceras y en su calzada. No es la
+ * entrada: ningún dato nuestro dice dónde está.
  *
  * @param {[number, number]} punto x, z
  * @param {{ c: number, p: ArrayLike<number> }[]} vias

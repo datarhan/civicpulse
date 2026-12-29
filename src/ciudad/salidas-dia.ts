@@ -33,6 +33,7 @@ const ESPERA: Record<string, string> = {
   'arRIBAbús|Metro, línea 9': 'plv',
   'Metrobús 134A|Vilamarxant': 'mrr',
   'Metrobús 134A|Riba-roja de Túria': 'v117',
+  'Metrobús 134N|València': 'v117',
 }
 
 const delCuadro = (m: MetroDia, d: DiaSemana) => m.cuadros[m.semana[d]] ?? []

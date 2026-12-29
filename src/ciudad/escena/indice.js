@@ -174,10 +174,12 @@ export async function montaCiudad(caja, ficheros, o) {
     // ── tamaño y encuadre ──
     let margen = 0 // lo que tapa el panel, para que el centro quede a la vista
     let margenAhora = 0
+    let bajo = 0
+    let bajoAhora = 0
     function encuadra() {
       const [w, h] = [caja.clientWidth, caja.clientHeight]
       // El reloj del día ocupa abajo más que los años: el centro sube la mitad.
-      const reloj = est.dia ? 62 : 0
+      const reloj = est.dia ? 62 + bajoAhora : 0
       if (Math.abs(margenAhora) > 1 || reloj) cam.setViewOffset(w, h, -margenAhora, reloj, w, h)
       else cam.clearViewOffset()
       cam.updateProjectionMatrix()
@@ -335,7 +337,8 @@ export async function montaCiudad(caja, ficheros, o) {
        */
       ponDia(datos, cual) {
         const estaba = dia.pon(datos, cual)
-        if (estaba === !!datos) return
+        // Si la ciudad se rehízo al salir, queda por devolver la vista de antes del día.
+        if (estaba === !!datos && (datos || !veniaDia)) return
         vida.tren.visible = est.vida && !est.dia
         encuadra()
         if (!datos) {
@@ -357,8 +360,8 @@ export async function montaCiudad(caja, ficheros, o) {
       reloj: dia.ahora,
       ponCapasDia: dia.ponCapas,
       vuelaADia() {
-        if (caja.clientWidth < caja.clientHeight) camara.vuela(-650, -3500, 3600, -1.15, 0.85)
-        else camara.vuela(-150, -3650, 3300, -1.15, 0.88)
+        if (caja.clientWidth < caja.clientHeight) camara.vuela(-420, -3350, 4000, -1.15, 0.85)
+        else camara.vuela(60, -3200, 3800, -1.15, 0.88)
       },
       /** Las urbanizaciones, que es donde hay limpieza casi todos los días. */
       vuelaAUrbanizaciones: () =>
@@ -410,10 +413,14 @@ export async function montaCiudad(caja, ficheros, o) {
         vida.tren.visible = est.vida && !est.dia
         vida.mueve(0)
         m.luz.repasa()
+        dia.repasa()
         m.pinta()
       },
-      ponMargen(px) {
+      /** @param {number} px lo que tapa el panel a un lado @param {number} alto y por abajo */
+      ponMargen(px, alto = 0) {
         margen = px
+        bajo = alto
+        rotulos.mide()
         m.pinta()
       },
       sueltaEdificio() {
@@ -424,6 +431,7 @@ export async function montaCiudad(caja, ficheros, o) {
       enfoca(sitio) {
         if (sitio === 'casco' && conPares) encuadraTorres()
         else if (sitio === 'casco' && est.dia) api.vuelaADia()
+        else if (sitio === 'todo' && est.dia) camara.vuela(0, -2300, 10500, -0.35, 0.72)
         else camara.enfoca(sitio)
       },
       vista: camara.vista,
@@ -580,6 +588,7 @@ export async function montaCiudad(caja, ficheros, o) {
       rotulosPar.paso()
       apuntaLoQueHay()
       if (!dia.anda()) dia.reajusta()
+      m.luz.alcanza()
     }
     let leidas = -1
     /** Lo que hay dibujado, en el propio hueco: es lo que se compara con el fichero. */
@@ -621,8 +630,10 @@ export async function montaCiudad(caja, ficheros, o) {
       const anda = aLaVista && est.vida && (!est.dia || (reloj && !quieto))
       seguidas = seVe && (sucio || anda || reloj)
       camara.paso(dt)
-      if (Math.abs(margen - margenAhora) > 0.5) {
-        margenAhora += (margen - margenAhora) * (quieto ? 1 : Math.min(1, dt * 9))
+      if (Math.abs(margen - margenAhora) + Math.abs(bajo - bajoAhora) > 0.5) {
+        const k = quieto ? 1 : Math.min(1, dt * 9)
+        margenAhora += (margen - margenAhora) * k
+        bajoAhora += (bajo - bajoAhora) * k
         encuadra()
       }
       pasoCrece(performance.now())

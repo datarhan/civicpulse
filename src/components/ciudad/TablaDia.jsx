@@ -95,6 +95,7 @@ export default memo(function TablaDia({ datos, dia }) {
               </tbody>
             </table>
           </div>
+          <p>{t('ciudad.dia.vispera')}</p>
           <p>{t('ciudad.dia.limpieza.nota')}</p>
 
           <h3>{t('ciudad.dia.capa.centros')}</h3>
@@ -148,6 +149,10 @@ export default memo(function TablaDia({ datos, dia }) {
           OpenStreetMap
         </a>
         , ODbL.
+        {recorridos &&
+          ` ${rellena(t('ciudad.dia.fuentes.osm.fecha'), {
+            dia: fmtDateLong(recorridos.fecha, locale),
+          })}`}
       </p>
       {horarios && (
         <ul data-fuentes="">
@@ -172,8 +177,14 @@ export default memo(function TablaDia({ datos, dia }) {
 function Cuadro({ s, dia, nombres }) {
   const t = useT()
   const [abierto, setAbierto] = useState(false)
-  const viajes = s.viajes(dia).toSorted((a, b) => a[0][1] - b[0][1])
+  const viajes = [...s.viajes(dia)].sort((a, b) => a[0][1] - b[0][1])
   const paradas = useMemo(() => ordenDe(viajes), [viajes])
+  // El que no sale de donde los demás, lo dice.
+  const cabecera = laMasRepetida(viajes.map((v) => v[0][0]))
+  const sale = ([[id, , a]]) =>
+    id === cabecera
+      ? hhmm(a)
+      : rellena(t('ciudad.dia.desdeOtra'), { hora: hhmm(a), parada: nombres[id] })
   return (
     <details
       data-fila={s.clave}
@@ -185,7 +196,7 @@ function Cuadro({ s, dia, nombres }) {
           {s.linea} → {s.a}
         </strong>{' '}
         {viajes.length ? (
-          <span className="mono">{viajes.map((v) => hhmm(v[0][2])).join(' ')}</span>
+          <span className="mono">{viajes.map(sale).join(' ')}</span>
         ) : (
           t('ciudad.dia.noCircula')
         )}
@@ -216,6 +227,11 @@ function Cuadro({ s, dia, nombres }) {
       )}
     </details>
   )
+}
+
+const laMasRepetida = (L) => {
+  const n = (x) => L.filter((y) => y === x).length
+  return L.reduce((a, b) => (n(b) > n(a) ? b : a), L[0])
 }
 
 /** Las paradas en su orden, contando dos veces la que un viaje pisa dos veces: [parada, vez]. */

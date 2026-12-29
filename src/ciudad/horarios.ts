@@ -63,6 +63,8 @@ export interface Horarios {
   paradas: Record<string, string>
   autobuses: Autobus[]
   zonas: Zona[]
+  /** Los dos documentos que dicen a qué hora de la víspera se sacan la poda y los muebles. */
+  vispera: number[]
   centros: Centro[]
   noEncontrado: { familia: string; clave: string }[]
   enlaces: { familia: string; clave: string; fuente: number }[]
@@ -126,5 +128,6 @@ export function lee(json: unknown): Horarios {
     exige(tramosBien(c.tramos) && tramosBien(c.entradas ?? []), `${c.id}: horas imposibles`)
   }
   h.enlaces.forEach((e) => conFuente(e.fuente))
+  h.vispera.forEach(conFuente)
   return h
 }

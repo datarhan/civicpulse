@@ -1075,7 +1075,11 @@ export function creaVida(m) {
       est.puertas.forEach((q, k) =>
         q[cual].forEach((s, i) => {
           const donde = llegada(s, i, q[cual].length, q.g)
-          if (donde) f.puesto[k * q[cual].length + i] = donde
+          if (!donde) return
+          // Con el tráfico puesto cada figura guarda su sitio; sin él no puede quedar ningún
+          // hueco, que se dibujaría como uno más en su calle.
+          if (est.vida) f.puesto[k * q[cual].length + i] = donde
+          else f.puesto.push(donde)
         }),
       )
     }
@@ -1086,7 +1090,8 @@ export function creaVida(m) {
     for (const f of [coches, gente]) {
       f.m.count = est.vida ? f.n : aparte(f)
       // También con el reloj parado, y una vez más al irse, para que cada uno vuelva a su calle.
-      if (f.puesto.length || f.habia) f.paso(0, f.m.count)
+      // Con todo en marcha lo hace `mueve` en la misma imagen.
+      if ((f.puesto.length || f.habia) && !(dt && est.vida)) f.paso(0, f.m.count)
       f.habia = f.puesto.length > 0
     }
     buses.m.count = Math.min(4, buses.n)

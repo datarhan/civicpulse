@@ -735,7 +735,7 @@ test.describe('un día en Riba-roja', () => {
   test('a 375 px el reloj cabe, y el panel acaba encima de él', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 })
     await abre(page, '&dia=3&hora=18:00')
-    await page.getByRole('button', { name: 'Qué pasa ahora' }).click()
+    await page.getByRole('button', { name: 'Qué pasa a esta hora' }).click()
     const m = await page.evaluate(() => {
       const caja = (q: string) => document.querySelector(q)!.getBoundingClientRect()
       const reloj = caja('.cp-ciudad__reloj')

@@ -787,6 +787,9 @@
 }
 
 @container ciudad (min-width: 820px) {
+  .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__entrada {
+    left: 376px;
+  }
   .cp-ciudad__marco:has(.cp-ciudad__panel) .cp-ciudad__aviso {
     padding-left: 376px;
   }
@@ -953,7 +956,7 @@
   gap: 10px;
   padding-top: 4px;
 }
-.cp-ciudad__hora output {
+.cp-ciudad__hora [data-hora] {
   min-width: 5ch;
   font-size: var(--fs-page);
   font-weight: 500;
@@ -982,6 +985,35 @@
 }
 .cp-ciudad__reloj .cp-ciudad__marcas i {
   visibility: visible;
+}
+/* Cuándo entran y salen los colegios. */
+.cp-ciudad__marcas b {
+  position: absolute;
+  top: -7px;
+  width: 3px;
+  height: 6px;
+  background: var(--ciudad-oro);
+}
+.cp-ciudad__entrada {
+  position: absolute;
+  z-index: 1;
+  left: 12px;
+  top: 12px;
+  width: min(330px, calc(100% - 24px));
+  padding: 10px 14px;
+  font-size: var(--fs-meta);
+  line-height: 1.45;
+}
+.cp-ciudad__entrada p {
+  margin: 0;
+}
+.cp-ciudad .cp-ciudad__entrada button {
+  min-height: 32px;
+  margin: 6px 6px 0 0;
+  padding: 0 11px;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-pill);
+  background: none;
 }
 .cp-ciudad__salida {
   display: grid;
@@ -1053,6 +1085,14 @@
 }
 /* Lo que circula, los sitios y las zonas. */
 .cp-ciudad__rotulos [data-clase] {
+  transition:
+    opacity 0.15s,
+    visibility 0.15s;
+}
+.cp-ciudad__rotulos [data-clase][style*='hidden'] {
+  opacity: 0;
+}
+.cp-ciudad__rotulos [data-clase] {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -1078,7 +1118,6 @@
 .cp-ciudad__rotulos [data-clase='abierto'] {
   background: #fff6dd;
   color: #2a2212;
-  border-bottom: 3px solid var(--tono, #8b95a5);
 }
 .cp-ciudad__rotulos [data-clase='entrada'] {
   background: var(--ciudad-oro);
@@ -1092,7 +1131,7 @@
 .cp-ciudad__rotulos [data-clase='cerrado'] b {
   display: none;
 }
-.cp-ciudad__rotulos :is([data-clase='bus'], [data-clase='tren']) {
+.cp-ciudad__rotulos :is([data-clase='bus'], [data-clase='tren'], [data-clase='estacion']) {
   background: var(--tono, #8b95a5);
   color: #1a1408;
   border: 2px solid #14181f;
@@ -1110,7 +1149,8 @@
     font-size: var(--fs-micro);
   }
   .cp-ciudad__capas i {
-    display: none;
+    width: 6px;
+    height: 6px;
   }
   .cp-ciudad .cp-ciudad__reloj {
     gap: 8px;
@@ -1118,28 +1158,62 @@
   .cp-ciudad__hora {
     gap: 4px;
   }
-  .cp-ciudad__hora output {
+  .cp-ciudad__hora [data-hora] {
     font-size: var(--fs-head);
   }
   .cp-ciudad__dias {
     gap: 1px;
   }
   .cp-ciudad .cp-ciudad__dias button {
-    width: 24px;
+    flex: 1;
+    width: auto;
+    min-height: 36px;
   }
   .cp-ciudad .cp-ciudad__ritmo {
     min-width: 54px;
     padding: 0 4px;
   }
+  .cp-ciudad__capas {
+    gap: 4px;
+  }
   .cp-ciudad .cp-ciudad__capas button {
-    padding: 0 9px;
+    gap: 3px;
+    padding: 0 7px;
+    font-size: var(--fs-micro);
   }
   /* El reloj se ve siempre: el panel acaba encima de él. */
   [data-modo='dia'] .cp-ciudad__panel {
-    inset: 60px 8px 152px;
+    inset: auto 8px 160px;
     height: auto;
-    max-height: none;
+    max-height: 45%;
     border-radius: var(--r-card);
+  }
+  /* Con el panel abierto manda el panel: sin las capas el reloj deja sitio a la ciudad. */
+  [data-modo='dia']:has(.cp-ciudad__panel) .cp-ciudad__capas {
+    display: none;
+  }
+  [data-modo='dia']:has(.cp-ciudad__panel) .cp-ciudad__panel {
+    bottom: 138px;
+  }
+  .cp-ciudad__hora {
+    flex-wrap: wrap;
+  }
+  .cp-ciudad .cp-ciudad__dias {
+    flex: 1 1 100%;
+  }
+  .cp-ciudad__entrada {
+    top: 60px;
+    width: auto;
+    right: 60px;
+    left: 8px;
+    padding: 6px 10px 8px;
+    font-size: var(--fs-micro);
+    line-height: 1.35;
+  }
+  .cp-ciudad .cp-ciudad__entrada button {
+    margin: 5px 4px 0 0;
+    padding: 0 7px;
+    font-size: var(--fs-micro);
   }
   [data-modo='dia'] .cp-ciudad__mandos {
     top: 60px;
@@ -1159,7 +1233,16 @@
   white-space: normal;
   text-align: left;
   min-width: 22ch;
+}
+/* Las tablas del día son de texto: todo a la izquierda y arriba. */
+#horarios .cp-ciudad-tabla :is(td, th) {
   vertical-align: top;
+}
+#horarios .cp-ciudad-tabla[data-tabla] :is(td, th) {
+  text-align: left;
+}
+#horarios .cp-ciudad-tabla + p {
+  margin-top: 12px;
 }
 
 /* ───────── la tabla ───────── */

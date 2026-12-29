@@ -128,6 +128,8 @@ export function creaViajes({ metro, horarios, recorridos }, via9) {
   return {
     del,
     donde: metrosDe,
+    /** @returns {[number, number] | null} x, z */
+    estacion: (id) => (estacion[id] === undefined ? null : riel.en(estacion[id]).slice(0, 2)),
     /** @returns {{ v: object, d: number, clave: string }[]} también los de anoche */
     enMarcha(d, min) {
       const de = (dia, m) =>

@@ -4,8 +4,8 @@
  *
  * Lo que no entra, a propósito: patrullas, turnos y medios de la Policía; la plantilla del
  * centro de salud; las paradas, horas y rutas del autobús de los colegios; los nombres de las
- * farmacias y de cualquier persona; y a qué hora se sacan la poda y los enseres, porque dos
- * documentos municipales dicen horas distintas.
+ * farmacias y de cualquier persona. La poda y los enseres se sacan la tarde de antes, y dos
+ * documentos municipales dicen horas distintas: van las dos en un aviso, no en `zonas`.
  *
  * Un sitio que OpenStreetMap no señala con ese nombre no se dibuja: se lista.
  */
@@ -65,6 +65,12 @@ const F = {
     conFecha: true,
     sha256: '9b2e445ffd27b7f11a9ea2639951b9388ec5665585db3ecaa707f366763e383f',
   },
+  m134n: {
+    nombre: 'ATMV, Metrobús nocturno 134N València – Vilamarxant, actualizado el 1-6-2026',
+    url: 'https://metgovalencia.com/wp-content/uploads/2026/06/Linea_134N.pdf',
+    conFecha: true,
+    sha256: 'f0c79caebe09062f3f0a063dfb2e92447d50ec05dfe7f9d9f726e957d84f5ac2',
+  },
   limpieza: {
     nombre: 'Ayuntamiento, cartel de limpieza viaria',
     url: FICHERO + 'Ayto_NetejaViaria_Web_000.pdf',
@@ -74,6 +80,11 @@ const F = {
     nombre: 'Ayuntamiento, calendario de recogida de enseres y poda',
     url: FICHERO + '20260615%20CALENDARIO%20RECOGIDA%20ENSERES%20Y%20PODA._page-0001.pdf',
     sha256: '98f4443774e83d9dc2161257db30ad7cfbcfb92e22be8270fe0cb16d4b08e98b',
+  },
+  neta: {
+    nombre: 'Ayuntamiento, cartel «Per una Riba-roja neta!», recogida de poda y muebles',
+    url: FICHERO + '20260615%20PER%20UNA%20RIBA-ROJA%20NETA%20MODIFICAT.pdf',
+    sha256: 'ffd728b02b0b8ab833f7f2a3d3f7015690f4facd6c0ca922fdac29c7fd80245a',
   },
   eres: {
     nombre: 'CEIP Eres Altes, horario del curso 2026-2027',
@@ -265,6 +276,13 @@ const PARADAS = {
   s13: 'Pol. Ind. Reva S-13',
   oli: "Pol. Ind. L'Oliveral",
   plv: 'PLV',
+  n61: 'Vilamarxant, Ctra. CV-50 61',
+  n118: 'Ctra. Vilamarxant 118',
+  eli61: "L'Eliana, Ctra. Riba-roja 61",
+  eli86: "L'Eliana, Ctra. Riba-roja 86",
+  lev: 'San Antonio de Benagéber, Hospital Levante',
+  fac: 'Burjassot, Facultades',
+  ryc: 'València, Gran Vía Ramón y Cajal 2',
 } as const
 type P = keyof typeof PARADAS
 const paso = (id: P, m: number): Paso => [id, m, m]
@@ -325,6 +343,22 @@ const m134 = (via: string, dias: DiaSemana[], viajes: Paso[][], hasta: string | 
   viajes,
   hasta,
   fuente: de('m134'),
+})
+/** El nocturno del viernes y del sábado: las 2:15 de esa noche son las 26:15 de ese día. */
+const nocturno = (salida: string, a: string, paradas: P[], ultimo: string): Autobus => ({
+  linea: 'Metrobús 134N',
+  via: null,
+  de: salida,
+  a,
+  dias: [5, 6],
+  notas: ['nocturno'],
+  viajes: iguales(
+    paradas,
+    a === 'València' ? [0, 11, 25, 33, 47, 59] : [0, 11, 25, 33, 46, 59],
+    cada('26:15', ultimo, 60),
+  ),
+  hasta: null,
+  fuente: de('m134n'),
 })
 const HACIA_METRO: P[] = ['v26', 'v117', 'mrr']
 const LABORABLE_METRO = [
@@ -448,7 +482,7 @@ const autobuses: Autobus[] = [
     de: 'Metro, línea 9',
     a: 'Polígonos',
     dias: LV,
-    notas: [],
+    notas: ['cortos'],
     viajes: cuadro([
       ['met', '5:07 6:07 7:07 9:07 11:00 13:07 15:07 17:07 19:07 21:07'],
       ['trin', '5:10 6:10 7:10 9:10 11:03 13:10 15:10 17:10 19:10 21:10'],
@@ -475,7 +509,7 @@ const autobuses: Autobus[] = [
     de: 'Polígonos',
     a: 'Metro, línea 9',
     dias: LV,
-    notas: [],
+    notas: ['cortos'],
     viajes: cuadro([
       ['plv', '6:10 7:05 10:10 -     14:10 16:10 18:10 20:10 22:10'],
       ['oli', '6:13 7:08 10:13 -     14:13 16:13 18:13 20:13 22:13'],
@@ -530,6 +564,8 @@ const autobuses: Autobus[] = [
     null,
   ),
   m134('134a-vuelta', [7], iguales(['mrr', 'v26'], [0, 16], cada('9:05', '21:05', 40)), null),
+  nocturno('Vilamarxant', 'València', ['n61', 'v117', 'eli61', 'lev', 'fac', 'ryc'], '29:15'),
+  nocturno('València', 'Vilamarxant', ['ryc', 'fac', 'lev', 'eli86', 'n118', 'n61'], '30:15'),
 ]
 
 // ── limpieza, poda y enseres ───────────────────────────────────────────────
@@ -747,7 +783,7 @@ const centros: Centro[] = [
     'Centro de visitantes del Parque Natural del Turia',
     'parque',
     t(LV, '9:00-14:00'),
-    { fuera: 'Vilamarxant', hasta: '2027-02-28', enMapa: false },
+    { fuera: 'Vilamarxant', nota: 'parque', hasta: '2027-02-28', enMapa: false },
   ),
 ]
 
@@ -756,6 +792,7 @@ export const HORARIOS: Horarios = {
   paradas: PARADAS,
   autobuses,
   zonas,
+  vispera: [de('calendario'), de('neta')],
   centros,
   noEncontrado: [
     { familia: 'educacion', clave: 'colegios' },

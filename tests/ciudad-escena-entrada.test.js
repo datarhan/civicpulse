@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { descodifica } from '../src/ciudad/formato'
 import { COCHES, GENTE, gentio, llegada, puerta } from '../src/ciudad/escena/entrada'
+import { ANCHO } from '../src/ciudad/escena/calles'
 import { caja, dentro, rejilla } from '../src/ciudad/escena/trazado'
 
 const D = 'public/data/'
@@ -47,7 +48,7 @@ describe('las figuras', () => {
   }
   const puertas = colegios.map((c) => {
     const [x, y] = recorridos.centros[c.id]
-    return puerta([x, -y], vias, casas.en, [19, 11, 9, 7, 5.5, 2.6, 5, 6])
+    return puerta([x, -y], vias, casas.en, ANCHO)
   })
   it('son las mismas en todos: el tamaño no puede leerse como matrícula', () => {
     expect(puertas.length).toBeGreaterThan(1)

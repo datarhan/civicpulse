@@ -47,7 +47,8 @@ export function useDiaCiudad(pedido) {
 
 /** Minutos del reloj por cada segundo. */
 export const RITMOS = [1, 4, 15]
-const NORMAL = 9 * 60 + 20
+/** Diez minutos antes de que abran los colegios: a esa hora hay de todo. */
+const NORMAL = 9 * 60 + 5
 
 /** @param {URLSearchParams} params lo que pide la dirección, o null donde no se entiende */
 export function pideDireccion(params) {
@@ -79,7 +80,11 @@ export function useReloj({ puesto, params, conEscena, quieto, alParar, exacto })
   useEffect(() => {
     if (puesto === estaba.current) return
     estaba.current = puesto
-    setR((x) => (puesto ? { ...de(params, quieto), ritmo: x.ritmo } : { ...x, anda: false }))
+    setR((x) =>
+      puesto
+        ? { ...de(params, quieto), ritmo: x.ritmo, orden: x.orden + 1 }
+        : { ...x, anda: false },
+    )
   }, [puesto, params, quieto])
 
   const pon = useCallback((x) => setR((v) => ({ ...v, ...x, orden: v.orden + 1 })), [])

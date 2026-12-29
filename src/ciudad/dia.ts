@@ -44,17 +44,6 @@ export function posicion(viaje: Paso[], min: number): { parada: number; avance: 
   return { parada: i, avance: (min - sale) / (viaje[i + 1][1] - sale) }
 }
 
-/** Los que circulan a esa hora: los de hoy y los de anoche que pasan de las doce. */
-export function enMarcha(
-  viajes: Paso[][],
-  ayer: Paso[][],
-  min: number,
-): { i: number; de: 'hoy' | 'ayer' }[] {
-  const de = (V: Paso[][], m: number, cual: 'hoy' | 'ayer') =>
-    V.flatMap((v, i) => (posicion(v, m) ? [{ i, de: cual }] : []))
-  return [...de(viajes, min, 'hoy'), ...de(ayer, min + DIA, 'ayer')]
-}
-
 /** Las salidas de una parada desde esa hora. Donde el viaje acaba, no sale nada. */
 export function salidas(viajes: Paso[][], ayer: Paso[][], parada: string, min: number): number[] {
   const de = (V: Paso[][], quita: number) =>

@@ -7,7 +7,7 @@ export const TONO_TAREA: Record<Tarea, string> = {
   enseres: '#e08bff',
 }
 export const TONO_LINEA: Record<string, string> = {
-  CONectametro: '#ffb52e',
+  CONectametro: '#5aa9ff',
   'Metrobús 134A': '#ff5a4d',
   L9: '#d9a94f',
   L2: '#d98ab9',

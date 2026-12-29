@@ -13,6 +13,8 @@ const FICHEROS = {
 const HITOS = '/data/ciudad/hitos.bin'
 /** Lo que ocupa el panel, a medias: la ciudad se centra en lo que queda libre. */
 const MARGEN = 176
+/** En un teléfono el panel del día está abajo, encima del reloj. */
+const BAJO = 100
 
 /**
  * El hueco de la ciudad en 3D: pide la gráfica, baja la escena y le pasa el año, el
@@ -30,6 +32,7 @@ export default function Escena({
   luz,
   capas,
   tapada,
+  aviso = false,
   dia = null,
   alCambiarFase,
   alMontar,
@@ -115,11 +118,27 @@ export default function Escena({
   }, [ciudad, anio])
   useEffect(() => ciudad?.ponServicio(servicio), [ciudad, servicio])
   // Antes que las torres: se encuadran en lo que queda libre.
-  useEffect(
-    () => ciudad?.ponMargen(tapada && hueco.current.clientWidth >= 820 ? MARGEN : 0),
-    [ciudad, tapada],
-  )
-  useEffect(() => ciudad?.ponPares(pares, bloque), [ciudad, pares, bloque])
+  const enDia = !!dia
+  useEffect(() => {
+    if (!ciudad) return
+    const ancha = hueco.current.clientWidth >= 820
+    ciudad.ponMargen(tapada && ancha ? MARGEN : 0, tapada && enDia && !ancha ? BAJO : 0)
+  }, [ciudad, tapada, enDia, aviso])
+  // Un modo se deja antes de entrar en el otro: cada uno guarda la vista de la que venía.
+  const [ficheros, orden, verDia, centro] = [dia?.datos, dia?.orden, dia?.capas, dia?.centro]
+  useEffect(() => {
+    if (ciudad && !ficheros) ciudad.ponDia(null)
+  }, [ciudad, ficheros])
+  useEffect(() => {
+    ciudad?.ponPares(pares, bloque)
+  }, [ciudad, pares, bloque])
+  // El reloj lo lleva la escena: sólo se le dice la hora cuando la cambia el lector.
+  useEffect(() => {
+    const x = pedido.current.dia
+    if (!ciudad || !x?.datos) return
+    ciudad.ponDia(x.datos, x.dia)
+    ciudad.ponReloj(x.min, x.anda ? x.ritmo : 0)
+  }, [ciudad, ficheros, orden])
   // `pares` vacío es un año sin torres. Al soltar una torre se vuelve a ver el conjunto; al quitarlas todas, ya vuelve la escena.
   const antes = useRef(null)
   const conPares = !!pares
@@ -133,15 +152,6 @@ export default function Escena({
   useEffect(() => ciudad?.ponLuz(luz), [ciudad, luz])
   useEffect(() => ciudad?.ponCapas(capas), [ciudad, capas])
 
-  // El reloj lo lleva la escena: sólo se le dice la hora cuando la cambia el lector.
-  const [ficheros, orden, verDia, centro] = [dia?.datos, dia?.orden, dia?.capas, dia?.centro]
-  useEffect(() => {
-    if (!ciudad) return
-    const x = pedido.current.dia
-    if (!x?.datos) return ciudad.ponDia(null)
-    ciudad.ponDia(x.datos, x.dia)
-    ciudad.ponReloj(x.min, x.anda ? x.ritmo : 0)
-  }, [ciudad, ficheros, orden])
   useEffect(() => {
     if (ciudad && verDia) ciudad.ponCapasDia(verDia)
   }, [ciudad, verDia])

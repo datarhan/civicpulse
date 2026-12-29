@@ -32,8 +32,15 @@ export function horario(tramos, t, locale) {
   ])
 }
 
-/** Qué pasa ahí a esa hora. */
+/** Qué pasa ahí a esa hora. Si otra página oficial dice otra cosa a esa hora, se avisa. */
 export function dice(centro, d, min, t) {
+  const uno = segun(centro, d, min, t)
+  if (!centro.otra) return uno
+  const otro = segun({ ...centro, tramos: centro.otra.tramos }, d, min, t)
+  if (otro.texto === uno.texto) return uno
+  return { ...uno, texto: rellena(t('ciudad.dia.disputa'), { texto: uno.texto }) }
+}
+function segun(centro, d, min, t) {
   const e = estado(centro.tramos, false, d, Math.floor(min))
   const texto = e.abierto
     ? rellena(t('ciudad.dia.abiertoHasta'), { hora: hhmm(e.hasta) })

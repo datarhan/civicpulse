@@ -13,7 +13,7 @@ const TONOS = {
 }
 
 /** El día, la hora y lo que se ve, donde la otra vista tiene los años. */
-export default function Reloj({ reloj, capas, alVer }) {
+export default function Reloj({ reloj, capas, entradas, alVer }) {
   const t = useT()
   const { locale } = useLocale()
   const { dia, min, anda, ritmo } = reloj
@@ -61,9 +61,10 @@ export default function Reloj({ reloj, capas, alVer }) {
           ))}
         </div>
         <div className="cp-ciudad__hora">
-          <output className="mono" data-hora="">
+          {/* No es un `output`: un lector de pantalla lo leería cuatro veces por segundo. */}
+          <span className="mono" data-hora="">
             {hora}
-          </output>
+          </span>
           <div role="group" aria-label={t('ciudad.dia.semana')} className="cp-ciudad__dias">
             {DIAS.map((d) => (
               <button
@@ -96,6 +97,9 @@ export default function Reloj({ reloj, capas, alVer }) {
             <span key={h} style={{ left: `${(h / 24) * 100}%` }}>
               <i>{h}:00</i>
             </span>
+          ))}
+          {entradas.map((m) => (
+            <b key={m} data-entrada-a={m} style={{ left: `${(m / 1440) * 100}%` }} />
           ))}
         </div>
       </div>

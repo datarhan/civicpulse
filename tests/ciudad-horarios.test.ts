@@ -18,12 +18,12 @@ describe('el fichero servido', () => {
   it('es la transcripción, byte por byte', () => {
     expect(texto).toBe(serie(HORARIOS))
   })
-  it('los tres del día caben en 150.000 bytes y 20.000 comprimidos', () => {
+  it('los tres del día caben en 150.000 bytes y 21.000 comprimidos', () => {
     const f = ['metro-dia.json', 'ciudad-dia/horarios.json', 'ciudad-dia/recorridos.json'].map(
       crudo,
     )
     expect(f.reduce((s, x) => s + Buffer.byteLength(x), 0)).toBeLessThanOrEqual(150_000)
-    expect(f.reduce((s, x) => s + gzipSync(x).length, 0)).toBeLessThanOrEqual(20_000)
+    expect(f.reduce((s, x) => s + gzipSync(x).length, 0)).toBeLessThanOrEqual(21_000)
   })
   it('no lleva coordenadas: las de OpenStreetMap van en el suyo', () => {
     expect(JSON.stringify({ ...h, fuentes: [] })).not.toMatch(/\d\.\d/)
@@ -57,6 +57,7 @@ describe('cada fila tiene de dónde sale', () => {
     const usa = new Set([
       ...[...h.autobuses, ...h.zonas, ...h.centros, ...h.enlaces].map((x) => x.fuente),
       ...h.centros.flatMap((c) => (c.otra ? [c.otra.fuente] : [])),
+      ...h.vispera,
     ])
     expect(usa.size).toBe(h.fuentes.length)
   })

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
-import { DIA, estado, siguiente } from '../dia'
+import { DIA, estado, hhmm, salidas, siguiente, vispera } from '../dia'
 import { TONO_LINEA, TONO_TAREA } from '../tonos-dia'
 import { ANCHO } from './calles'
 import { gentio, puerta } from './entrada'
@@ -12,6 +12,10 @@ import { callesDeZona, creaCamino, creaViajes, enElMapa, hayCamiones, luzDe } fr
 const FRANJA = { limpieza: 1.9, poda: 1, enseres: 0.42 }
 const TAREAS = Object.keys(FRANJA)
 const CAMIONES = 8
+/** Desde aquí las franjas se mezclan en un color que no está en la leyenda. */
+const LEJOS = 2000
+/** La estación del casco. */
+const ESTACION = '186'
 
 /**
  * Un día con los horarios publicados: trenes y autobuses en su parada a su hora, las calles a
@@ -127,6 +131,7 @@ export function creaDia(m, alReloj) {
       q.removeFromParent()
       q.geometry.dispose()
       q.material.dispose()
+      q.dispose?.()
     }
     cintas.clear()
     lineas = []
@@ -183,36 +188,41 @@ export function creaDia(m, alReloj) {
   let porSegundo = 0
   let ve = { transporte: true, limpieza: true, centros: true }
   let camiones = []
+  let deHoy = [] // las cintas del día, de cerca y de lejos
   let dicho = 0
   let salto = 0
 
   function reparte() {
     for (const q of deEsteDia) q.visible = false
     camiones = []
+    deHoy = []
     if (!datos) return
     for (const q of [...lineas, postes]) if (q) q.visible = ve.transporte
     if (!ve.limpieza || !datos.horarios) return
+    const cinta = (k, ids, tarea, ancho) => {
+      if (!cintas.has(k)) {
+        const n = TAREAS.indexOf(tarea)
+        const calles = ids.flatMap((id) => zonas.get(id))
+        const medio = (c) => (ANCHO[c] / 2) * ancho
+        cintas.set(k, plana(calles, medio, 2 + n * 0.3, TONO_TAREA[tarea], 1, n))
+      }
+      return cintas.get(k)
+    }
+    const dichas = new Set()
     for (const tarea of TAREAS) {
       const suyas = datos.horarios.zonas.filter((z) => z.tarea === tarea && z.dia === dia)
       const ids = suyas.flatMap((z) => z.areas).filter((id) => zonas.get(id)?.length)
       if (!ids.length) continue
-      const k = `${tarea}/${dia}`
-      if (!cintas.has(k)) {
-        const n = TAREAS.indexOf(tarea)
-        const calles = ids.flatMap((id) => zonas.get(id))
-        cintas.set(
-          k,
-          plana(
-            calles,
-            (c) => (ANCHO[c] / 2) * FRANJA[tarea],
-            2 + n * 0.3,
-            TONO_TAREA[tarea],
-            1,
-            n,
-          ),
-        )
-      }
-      cintas.get(k).visible = true
+      const cerca = cinta(`${tarea}/${dia}`, ids, tarea, FRANJA[tarea])
+      // De lejos, un color por zona: el primero. Los demás los lleva su rótulo.
+      const solas = ids.filter((id) => !dichas.has(id))
+      const lejos = solas.length
+        ? tarea === 'limpieza'
+          ? cerca
+          : cinta(`lejos/${tarea}/${dia}`, solas, tarea, FRANJA.limpieza)
+        : null
+      ids.forEach((id) => dichas.add(id))
+      deHoy.push({ cerca, lejos })
       // Sólo para la limpieza de calles: un camión dibujado invitaría a sacar un sofá.
       if (tarea === 'limpieza')
         camiones = ids.slice(0, CAMIONES).map((id) => {
@@ -221,6 +231,14 @@ export function creaDia(m, alReloj) {
           for (let i = 0; i < larga.p.length; i += 2) p.push([larga.p[i], larga.p[i + 1]])
           return { camino: creaCamino(p), d: 0, v: 7 }
         })
+    }
+    distancia()
+  }
+  function distancia() {
+    const lejos = m.camara.dist() > LEJOS
+    for (const q of deHoy) {
+      if (q.lejos !== q.cerca) q.cerca.visible = !lejos
+      if (q.lejos) q.lejos.visible = q.lejos === q.cerca || lejos
     }
   }
 
@@ -241,13 +259,15 @@ export function creaDia(m, alReloj) {
   let puesta = 0
   function coloca(dt) {
     const T = (puesta = talla())
+    distancia()
     const vivos = []
     const n = { bus: 0, tren: 0 }
     for (const { v, d, clave } of ve.transporte ? viajes.enMarcha(dia, min) : []) {
       if (n[v.clase] >= FLOTA[v.clase]) continue
       const [x, z, r] = v.camino.en(d)
       if (!enElMapa(x, z)) continue
-      const q = vehiculos.get(clave) ?? { giro: r, nombre: `${v.linea} → ${v.a}`, clase: v.clase }
+      const nombre = v.clase === 'bus' ? v.linea.replace('Metrobús ', '') : `${v.linea} → ${v.a}`
+      const q = vehiculos.get(clave) ?? { giro: r, nombre, clase: v.clase }
       vehiculos.set(clave, q)
       if (v.clase === 'bus') {
         const falta = Math.atan2(Math.sin(r - q.giro), Math.cos(r - q.giro))
@@ -293,7 +313,7 @@ export function creaDia(m, alReloj) {
     })
 
     // ── colegios: la misma gente en todos, a la hora que publica cada uno ──
-    est.puertas = centros
+    est.puertas = (ve.centros ? centros : [])
       .filter((c) => c.puerta)
       .map((c) => ({ ...c.puerta, g: gentio(c.entradas, dia, min) }))
     est.escolar = est.puertas.some((p) => p.g > 0)
@@ -320,11 +340,28 @@ export function creaDia(m, alReloj) {
     rotula(vivos)
   }
 
+  /** La próxima salida de la línea 9 desde el casco. Se rehace al cambiar de minuto. */
+  let proxima = { k: '', a: null }
+  function sale() {
+    const k = `${dia} ${Math.floor(min)}`
+    if (proxima.k === k) return proxima.a
+    const { metro } = datos
+    const del = (d) =>
+      (metro?.cuadros[metro.semana[d]] ?? []).filter((v) => v.linea === 'L9').map((v) => v.paradas)
+    const [a] = salidas(del(dia), del(vispera(dia)), ESTACION, Math.floor(min))
+    proxima = { k, a: a ?? null }
+    return proxima.a
+  }
+
   const enPuerta = (s) => gentio(s.entradas, dia, min) > 0
   let firma = ''
-  function rotula(vivos) {
+  function rotula(todos) {
+    // Más deprisa, un nombre que se mueve no da tiempo a leerse: queda el color de su línea.
+    const vivos = porSegundo < 15 ? todos : []
     const sitios = ve.centros ? centros : []
+    const tren = ve.transporte ? sale() : null
     const nueva = [
+      tren,
       dia,
       ve.limpieza,
       vivos.map((v) => v.clave),
@@ -333,9 +370,17 @@ export function creaDia(m, alReloj) {
     if (nueva === firma) return
     firma = nueva
     const marcas = vivos.map((v) => ({ ...v, sigue: v }))
-    // A la hora de entrar o salir, el colegio va delante de los demás sitios.
-    const orden = sitios.map((s, i) => [s, i]).sort(([a], [b]) => enPuerta(b) - enPuerta(a))
-    for (const [s, i] of orden)
+    const donde = viajes.estacion(ESTACION)
+    if (tren !== null && donde)
+      marcas.push({
+        nombre: `L9 · ${hhmm(tren)}`,
+        x: donde[0],
+        z: donde[1],
+        y: alt(...donde) + 30,
+        clase: 'estacion',
+        tono: TONO_LINEA.L9,
+      })
+    sitios.forEach((s, i) =>
       marcas.push({
         nombre: s.nombre,
         x: s.x,
@@ -344,7 +389,8 @@ export function creaDia(m, alReloj) {
         clase: enPuerta(s) ? 'entrada' : abiertos[i] ? 'abierto' : 'cerrado',
         icono: s.servicio,
         id: s.id,
-      })
+      }),
+    )
     if (ve.limpieza && datos.horarios) {
       const T = new Map()
       for (const { tarea, dia: d, areas } of datos.horarios.zonas)
@@ -411,13 +457,23 @@ export function creaDia(m, alReloj) {
       coloca(0)
       m.pinta()
     },
-    ahora: () => ({ dia, min }),
+    ahora: () => (datos ? { dia, min } : undefined),
+    /** Al poner o quitar el tráfico hay que volver a contar las figuras. */
+    repasa() {
+      if (!datos) return
+      coloca(0)
+      m.pinta()
+    },
     /** @param {number | null} a la hora, o null para seguir donde está @param {number} v minutos por segundo */
     ponReloj(a, v) {
       porSegundo = v
       if (a !== null) min = a
       if (!datos) return
-      if (a !== null) vehiculos.clear()
+      if (a !== null) {
+        vehiculos.clear()
+        // Los rótulos seguían a los vehículos de antes.
+        firma = ''
+      }
       repinta()
       cuenta(true)
     },
@@ -451,7 +507,7 @@ export function creaDia(m, alReloj) {
       if (!s) return null
       const G = s.puerta?.gente ?? []
       if (!G.length) return { x: s.x, z: s.z }
-      // Un colegio se mira desde la calle donde se junta la gente, que si no la tapa él mismo.
+      // Un colegio se mira desde el lado donde caen las figuras, que si no las tapa él mismo.
       const x = G.reduce((t, q) => t + q[0], 0) / G.length
       const z = G.reduce((t, q) => t + q[1], 0) / G.length
       return { x, z, desde: Math.atan2(x - s.x, z - s.z) }
