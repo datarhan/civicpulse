@@ -5,7 +5,8 @@ import { collectErrors, appErrors } from './_console'
 /**
  * La ventana LOREG, comprobada donde importa: en la página.
  *
- * `/aviso-legal` promete que quien aparece nombrado como titular de una
+ * Desde el 29-12-2026 el interruptor no se usa y `/aviso-legal` ya no promete esto;
+ * la prueba guarda el código por si vuelve. Hasta entonces prometía que quien aparece nombrado como titular de una
  * competencia delegada desaparece «de las dos páginas» durante el periodo
  * electoral (LOREG art. 50). Eso es una promesa del contrato editorial
  * publicado, y hasta el 24-08-2026 **era falsa en `/gestion`**: allí no había

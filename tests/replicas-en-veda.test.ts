@@ -1,5 +1,6 @@
 /**
- * En periodo electoral no se publica ninguna réplica: /aviso-legal lo dice
+ * Con `frozenUntil` puesto no se publica ninguna réplica. Desde el 29-12-2026 el
+ * interruptor no se usa y /aviso-legal ya no lo promete; hasta entonces lo decía
  * («Todo el proceso se detiene durante el periodo electoral»), y hasta el
  * 22-12-2026 ninguna orden de réplica miraba `frozenUntil`.
  *

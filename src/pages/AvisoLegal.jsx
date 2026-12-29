@@ -212,10 +212,10 @@ export default function AvisoLegal() {
         </p>
         {CIUDAD_IA_ENABLED && (
           <p>
-            Esa página enseña también, fuera del periodo electoral, cómo reparte un modelo de
-            lenguaje una parte del dinero del Ayuntamiento. Ese reparto y las frases que lo
-            acompañan son del modelo, y las frases sólo se publican con la firma de una persona. No
-            es una valoración del Ayuntamiento. El método está en{' '}
+            Esa página enseña también cómo reparte un modelo de lenguaje una parte del dinero del
+            Ayuntamiento. Ese reparto y las frases que lo acompañan son del modelo, y las frases
+            sólo se publican con la firma de una persona. No es una valoración del Ayuntamiento. El
+            método está en{' '}
             <a href="/metodologia#ciudad-ia" style={{ color: 'var(--civic)' }}>
               la metodología
             </a>
@@ -399,10 +399,7 @@ export default function AvisoLegal() {
           aparezca nombrado como titular de una competencia delegada tiene además{' '}
           <strong>su propia vía de réplica, a título personal</strong>, por si la atribución es
           incorrecta, el reparto de áreas ha cambiado o quiere explicar la cifra. Su respuesta se
-          publica íntegra igual. Las vías y los plazos son los mismos descritos más arriba. Todo el
-          proceso se detiene durante el periodo electoral (LOREG art. 50). Durante esa ventana, los
-          nombres desaparecen de todas las superficies que los publican: las fichas de servicio y el
-          panel de gestión.
+          publica íntegra igual. Las vías y los plazos son los mismos descritos más arriba.
         </p>
       </Card>
 
@@ -456,58 +453,27 @@ export default function AvisoLegal() {
           responde de ella.
         </p>
         <p>
-          Durante el periodo electoral (LOREG art. 50) no se sube ningún veredicto ni se reescribe
-          ninguna explicación. Una subida se puede retirar en cualquier momento, también con firma y
-          motivo, y retirarla devuelve el veredicto que había antes. Cualquier grupo o cargo aludido
-          puede pedir la rectificación por las vías descritas más arriba, con los mismos plazos.
+          Una subida se puede retirar en cualquier momento, también con firma y motivo, y retirarla
+          devuelve el veredicto que había antes. Cualquier grupo o cargo aludido puede pedir la
+          rectificación por las vías descritas más arriba, con los mismos plazos.
         </p>
       </Card>
 
       <Card style={{ marginTop: 14 }}>
-        <SectionHead eyebrow="Periodo electoral" title="Modo congelado LOREG" />
+        <SectionHead eyebrow="Elecciones" title="Esta web no se congela en periodo electoral" />
         <p>
-          Durante el periodo electoral oficial convocado mediante real decreto y hasta la
-          proclamación definitiva de la Junta Electoral de Zona (Ley Orgánica del Régimen Electoral
-          General 5/1985, art. 50), la página de promesas queda congelada:
+          Unas elecciones no cambian cómo funciona este sitio. Los datos, las promesas, los
+          hallazgos y los nombres de los cargos se siguen publicando y actualizando con las mismas
+          reglas que el resto del año, y las correcciones y las réplicas se atienden por las mismas
+          vías y en los mismos plazos.
         </p>
-        <ul>
-          <li>
-            El proceso semanal de auto-curación se detiene por completo: no propone ni auto-publica
-            ninguna promesa. El publicador automático con umbral de confianza queda igualmente
-            suspendido.
-          </li>
-          <li>Los estados publicados quedan congelados a la fecha de inicio del periodo.</li>
-          <li>
-            No se fija ni se quita el plazo de ninguna promesa, y el aviso de plazo vencido deja de
-            mostrarse.
-          </li>
-          <li>
-            No se sube ningún veredicto de una declaración de pleno ni se reescribe su explicación;
-            retirar una subida ya firmada sigue siendo posible.
-          </li>
-          <li>
-            No se atribuye a ningún grupo municipal una declaración de pleno: las nuevas se publican
-            sin grupo y las ya atribuidas no cambian. Retirar una atribución sigue siendo posible,
-            siempre por una persona.
-          </li>
-          <li>
-            El pleno principal del sitio, incluidas las páginas <code>/presupuesto</code>,{' '}
-            <code>/contratos</code>, <code>/cargos</code> y <code>/datos</code>, sigue operativo con
-            datos objetivos de fuente pública.
-          </li>
-          <li>
-            No se publica ninguna opinión del editor que nombre a una persona. Las ya publicadas que
-            nombran a alguien, y los motivos de las retiradas, dejan de mostrarse hasta que termina
-            el periodo.
-          </li>
-          <li>
-            Las solicitudes de rectificación siguen atendiéndose en el mismo plazo de 24/72 h.
-          </li>
-          <li>
-            Ninguna réplica se publica hasta que termina el periodo. Se puede enviar igual, por las
-            mismas vías, y queda guardada hasta entonces.
-          </li>
-        </ul>
+        <p>
+          <strong>Corrección.</strong> Hasta el 29 de diciembre de 2026, este aviso decía que,
+          durante el periodo electoral, la página de promesas quedaría congelada, las réplicas
+          esperarían a que terminara y algunos nombres dejarían de mostrarse. Nunca se aplicó,
+          tampoco en las elecciones generales del 29 de noviembre de 2026. Lo retiramos porque no
+          vamos a hacerlo.
+        </p>
       </Card>
 
       <Card style={{ marginTop: 14 }}>
@@ -522,13 +488,12 @@ export default function AvisoLegal() {
           promesa ya publicada, sólo uno se publica solo: el avance a «en progreso», con el mismo
           umbral y anclado a una fila real de contratos, subvenciones o presupuesto. «Parcial» y
           «cumplida» los confirma siempre una persona. Los veredictos de incumplimiento y el estado
-          «inviable» siguen requiriendo intervención humana. Todo el proceso se detiene durante el
-          periodo electoral (LOREG art. 50). Una cita corregida conserva en su ficha la versión
-          anterior. Una promesa retirada queda listada en /promesas con su fecha y su motivo, sin su
-          cita. Ningún proceso automático pone fecha límite a una promesa: el plazo lo fija una
-          persona que firma con su nombre, da su motivo y copia las palabras literales de la cita
-          que lo sostienen. El cambio queda registrado con su firma en el fichero publicado de
-          promesas, <code>/data/promises.json</code> (ver{' '}
+          «inviable» siguen requiriendo intervención humana. Una cita corregida conserva en su ficha
+          la versión anterior. Una promesa retirada queda listada en /promesas con su fecha y su
+          motivo, sin su cita. Ningún proceso automático pone fecha límite a una promesa: el plazo
+          lo fija una persona que firma con su nombre, da su motivo y copia las palabras literales
+          de la cita que lo sostienen. El cambio queda registrado con su firma en el fichero
+          publicado de promesas, <code>/data/promises.json</code> (ver{' '}
           <a href="/metodologia" style={{ color: 'var(--civic)' }}>
             /metodologia
           </a>
@@ -562,8 +527,7 @@ export default function AvisoLegal() {
           , y no lo superaba. El proceso no redactaba hallazgos notables ni críticos, y no atribuía
           nada a una persona con nombre. Tampoco publicaba solo uno cuya cita se atribuyera a un
           grupo municipal de un solo concejal —que es nombrar a ese concejal—, ni uno cuyo texto o
-          cuyas citas lo nombraran o nombraran a otro cargo. El proceso se detenía durante el
-          periodo electoral.
+          cuyas citas lo nombraran o nombraran a otro cargo.
         </p>
         {/* /metodologia#politica-automatizacion lista estos procesos; hasta el 01-11-2026
             decía «Dos» y este documento no decía ninguno. Las dos últimas frases son de ese
@@ -604,8 +568,7 @@ export default function AvisoLegal() {
           ello—, y enlaza al apartado de huecos de su propia biografía. Cada fila la propone una
           máquina citando exclusivamente elementos de esa misma lista, y{' '}
           <strong>la revisa y la firma una persona</strong> antes de publicarse, con su nombre
-          visible junto a la fecha. Ninguna fila se publica de forma automática. El bloque
-          desaparece por completo durante el periodo electoral (LOREG art. 50).
+          visible junto a la fecha. Ninguna fila se publica de forma automática.
         </p>
         <p>
           Las referencias que sostienen cada fila proceden hoy, todas, del CV que la propia persona
@@ -802,11 +765,11 @@ export default function AvisoLegal() {
           personas, que se quitan del texto de la queja y quedan como «[dato personal retirado]» —el
           bot te dice cuántos quitó—, y decir si la queja tiene que verla una persona. Una queja que
           no retiene sólo se publica sin una persona cuando la precisión de esa revisión está
-          medida, como explica la metodología, y nunca en periodo electoral. Sin esa medición, las
-          decide todas quien modera. La decisión tiene vuelta atrás: una descartada puede publicarse
-          después, y una publicada, retirarse de la publicación. Hasta que se publica no es pública
-          en ninguna parte. Su foto sólo se anonimiza y se publica cuando la queja ya lo es. El bot
-          te avisa del resultado de la revisión. Puedes impugnarlo escribiendo a{' '}
+          medida, como explica la metodología. Sin esa medición, las decide todas quien modera. La
+          decisión tiene vuelta atrás: una descartada puede publicarse después, y una publicada,
+          retirarse de la publicación. Hasta que se publica no es pública en ninguna parte. Su foto
+          sólo se anonimiza y se publica cuando la queja ya lo es. El bot te avisa del resultado de
+          la revisión. Puedes impugnarlo escribiendo a{' '}
           <a href="mailto:civicpulse_es@proton.me" style={{ color: 'var(--civic)' }}>
             civicpulse_es@proton.me
           </a>

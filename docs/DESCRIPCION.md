@@ -353,9 +353,8 @@ la frase sale de los textos **antes** de que la copia se envíe a nadie.
   municipios, que es otra cifra y sirve para otra frase: la de escala.
 - **Cifras en copia de campaña:** verificar contra la web en el momento de
   enviar; no congelar totales en documentos (regla del repo).
-- **Elecciones:** mayo de 2027 es el horizonte («decidir con hechos»); en
-  ventana LOREG la copia de campaña se congela con todo lo demás
-  (`freeze:set`).
+- **Elecciones:** mayo de 2027 es el horizonte («decidir con hechos»). El sitio no se
+  congela en periodo electoral (decisión del 29-12-2026): no prometerlo.
 
 ## Superficies derivadas
 
