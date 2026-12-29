@@ -3493,7 +3493,7 @@ export const CATALOGUE = {
     'metodologia.frase.estados':
       'Cada estado exige algo distinto para publicarse, y ni documentada ni en verificación afirman un incumplimiento.',
     'metodologia.frase.limites-motor':
-      'El motor no auto-publica veredictos fuertes ni lo que nombra a un cargo, no asigna incumplimientos, no inventa citas, no puntúa partidos y se detiene en periodo electoral.',
+      'El motor no auto-publica veredictos fuertes ni lo que nombra a un cargo, no asigna incumplimientos, no inventa citas y no puntúa partidos.',
     'metodologia.frase.auto-curacion-promesas':
       'Sin revisión sólo se publica lo que supera un umbral de confianza, queda anclado a su fuente y no nombra a ningún cargo, rotulado como automático; «parcial», «cumplida» y los incumplimientos nunca se publican solos.',
     'metodologia.frase.camino-de-una-queja':
@@ -7804,7 +7804,7 @@ export const CATALOGUE = {
     'metodologia.frase.estados':
       'Cada estat exigix una cosa diferent per a publicar-se, i ni documentada ni en verificació afirmen un incompliment.',
     'metodologia.frase.limites-motor':
-      'El motor no autopublica veredictes forts ni el que nomena un càrrec, no assigna incompliments, no inventa cites, no puntua partits i es deté en període electoral.',
+      'El motor no autopublica veredictes forts ni el que nomena un càrrec, no assigna incompliments, no inventa cites i no puntua partits.',
     'metodologia.frase.auto-curacion-promesas':
       'Sense revisió només es publica el que supera un llindar de confiança, queda ancorat a la font i no nomena cap càrrec, retolat com a automàtic; «parcial», «complida» i els incompliments mai es publiquen sols.',
     'metodologia.frase.camino-de-una-queja':

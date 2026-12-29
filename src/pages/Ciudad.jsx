@@ -44,7 +44,7 @@ import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
  * la del modelo. El plano, los totales y la tabla siguen siendo los reales.
  *
  * Con `?ciudad=dia` la escena va por horas, con los horarios publicados: sin dinero, sin años y
- * sin modelo. Es el mismo día en las dos ciudades y no se retira en el periodo electoral.
+ * sin modelo. Es el mismo día en las dos ciudades y no se retira con `frozenUntil`, que hoy no se usa.
  *
  * No nombra a nadie ni enlaza a quién llevaba cada servicio.
  */

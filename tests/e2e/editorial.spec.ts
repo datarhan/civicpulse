@@ -16,7 +16,7 @@ test.describe('Editorial chrome (/metodologia, /aviso-legal, catch-all)', () => 
     expect(appErrors(errors)).toEqual([])
   })
 
-  test('/aviso-legal renders identity + privacy + LOREG sections', async ({ page }) => {
+  test('/aviso-legal renders identity + privacy + elections sections', async ({ page }) => {
     const errors = collectPageErrors(page)
 
     await page.goto('/aviso-legal', { waitUntil: 'domcontentloaded' })
@@ -25,7 +25,9 @@ test.describe('Editorial chrome (/metodologia, /aviso-legal, catch-all)', () => 
       page.getByRole('heading', { name: 'Aviso legal y política editorial' }),
     ).toBeVisible({ timeout: 8000 })
     await expect(page.getByText('Identidad y responsabilidad').first()).toBeVisible()
-    await expect(page.getByText('Modo congelado LOREG').first()).toBeVisible()
+    await expect(
+      page.getByText('Esta web no se congela en periodo electoral').first(),
+    ).toBeVisible()
     await expect(page.getByText(/Datos personales de cargos electos/i).first()).toBeVisible()
 
     expect(appErrors(errors)).toEqual([])

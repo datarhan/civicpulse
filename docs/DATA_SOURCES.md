@@ -1008,8 +1008,8 @@ overwrites it. Change the bot's SQLite instead.
 - **Left out on purpose** — police shifts and patrols, health staffing, school bus stops and
   their times, names of employees. The crowd at the schools is illustration, at the hours each
   school publishes; no file has a stop, line or time for a school bus.
-- **Surfaces** — `/laboratorio/ciudad?ciudad=dia`, `/metodologia#ciudad-dia`, `/datos`. It stays
-  during the electoral freeze: it has no money and names nobody.
+- **Surfaces** — `/laboratorio/ciudad?ciudad=dia`, `/metodologia#ciudad-dia`, `/datos`. It would
+  stay if `frozenUntil` were set (unused today): it has no money and names nobody.
 
 ### Quejas ciudadanas (Telegram-captured, SQLite-backed)
 

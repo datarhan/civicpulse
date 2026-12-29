@@ -348,17 +348,16 @@ describe('ingestas · nada se publica sin aprobación de un mantenedor', () => {
     }
   })
 
-  it('cada formulario de réplica dice cómo se publica y qué pasa en periodo electoral', () => {
+  it('cada formulario de réplica dice cómo se publica, y ninguno promete esperar por unas elecciones', () => {
     const deReplica = plantillas().filter((p) => p.etiquetas.includes('derecho-replica'))
     expect(deReplica.length).toBeGreaterThanOrEqual(7)
     for (const { fichero } of deReplica) {
       const [intro] = load(readFileSync(join(PLANTILLAS, fichero), 'utf8')).body
       expect(intro.type, fichero).toBe('markdown')
       expect(intro.attributes.value, fichero).toContain('en texto corriente')
-      expect(intro.attributes.value, fichero).toContain('se publica cuando termine')
-      // Ningún plazo se promete sin la excepción.
-      for (const [frase] of intro.attributes.value.matchAll(/(72 h|7 días naturales)[^.]*\./g))
-        expect(frase, fichero).toContain('salvo en periodo electoral')
+      // Desde el 29-12-2026 el sitio no se congela por unas elecciones (/aviso-legal).
+      expect(intro.attributes.value, fichero).toMatch(/72 h|7 días naturales/)
+      expect(intro.attributes.value, fichero).not.toMatch(/electoral|LOREG/)
     }
   })
 

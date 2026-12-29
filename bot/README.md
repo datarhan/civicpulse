@@ -96,8 +96,8 @@ published without a person only when `decideAutomation` allows the class
 `../.automation-measurements.json`: its own precision and
 `queja.invarianza-contrafactual` (the same queja, with and without a sentence in
 which the writer says who they are, gets the same decision —
-`scripts/medir-contrafactual.ts`); until both clear, and always during a LOREG
-freeze, a person decides every one. Every review is logged in
+`scripts/medir-contrafactual.ts`); until both clear, a person decides every one (and
+always while `frozenUntil` is set, which since 2026-12-29 is not used). Every review is logged in
 `revisiones_automaticas` (migration 3), never the removed text.
 
 In webhook mode Telegram resends an update that took over ten seconds, while the first
@@ -181,7 +181,7 @@ Inherits the editorial guardrails from `../docs/QUEJAS_DESIGN.md`:
   on public output. Technical staff are never named.
 - Right-of-reply via `.github/ISSUE_TEMPLATE/queja-response.yml` +
   `npm run queja-reply` CLI.
-- LOREG electoral freeze pauses the silencio-cron — `freeze.ts` reads
+- LOREG electoral freeze (not used since 2026-12-29) pauses the silencio-cron — `freeze.ts` reads
   the same `frozenUntil` field as the front-end's `/promesas` page. Since
   2026-09-29 the bot publishes to no channel: each queja's milestones (10
   apoyos, registered, silence, escalated) go to the admins by DM, without

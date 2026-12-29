@@ -628,7 +628,11 @@ describe('la revisión automática', () => {
 
   it('la metodología publica, uno a uno y literales, los criterios que recibe el modelo', () => {
     expect(MOTIVOS_RETENCION.length).toBeGreaterThan(5) // el control
-    for (const m of MOTIVOS_RETENCION) {
+    // «periodo-electoral» sólo retiene con `frozenUntil`, que no se usa desde el
+    // 29-12-2026: publicarlo prometería una suspensión que /aviso-legal niega.
+    expect(MOTIVOS_RETENCION).toContain('periodo-electoral')
+    expect(METODOLOGIA).not.toContain(DESCRIPCION_MOTIVO['periodo-electoral'])
+    for (const m of MOTIVOS_RETENCION.filter((x) => x !== 'periodo-electoral')) {
       expect(METODOLOGIA, `/metodologia no publica el motivo «${m}»`).toContain(
         DESCRIPCION_MOTIVO[m],
       )
