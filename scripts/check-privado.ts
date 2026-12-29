@@ -9,15 +9,14 @@
  * parece a nada. La lógica y el porqué de cada patrón están en
  * `src/scraper/privado.ts`; aquí sólo se enumeran ficheros y se cuenta.
  *
- * Se mira sólo lo ESTAMPADO en el gancho, para que siga costando milisegundos,
- * igual que `check:secrets`.
+ * Se mira sólo lo ESTAMPADO en el gancho, para que cueste poco, igual que
+ * `check:secrets`: unos 20 ms por fichero.
  *
  * Y como aquella: **borrar la línea no lo saca de git**. Si algo ya se empujó,
  * esta puerta impide que crezca y que llegue a `main`, no lo despublica.
  */
-import { execFileSync } from 'node:child_process'
-import { readFileSync, statSync } from 'node:fs'
 import { buscarPrivado, resumirPrivado, type HallazgoPrivado } from '../src/scraper/privado.ts'
+import { ficherosDeGit, leerDeGit } from './lib/ficheros-de-git'
 
 /**
  * Ficheros que legítimamente contienen cadenas con esta pinta.
@@ -40,14 +39,9 @@ const ALLOW = [
 const BINARY_EXT =
   /\.(png|jpe?g|gif|webp|avif|ico|pdf|zip|gz|tgz|woff2?|ttf|otf|eot|mp[34]|m4a|ogg|opus|wav|mov|mp4|webm)$/i
 
-function trackedFiles(stagedOnly: boolean): string[] {
-  const args = stagedOnly ? ['diff', '--cached', '--name-only', '--diff-filter=ACMR'] : ['ls-files']
-  return execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean)
-}
-
 function main(): void {
   const stagedOnly = process.argv.includes('--staged')
-  const files = trackedFiles(stagedOnly)
+  const files = ficherosDeGit(stagedOnly)
 
   // Una pasada tiene que PROBAR que hizo el trabajo: escaneados / saltados con
   // su motivo, nunca plegados juntos. «0 hallazgos» sobre 0 ficheros es el
@@ -55,7 +49,7 @@ function main(): void {
   let scanned = 0
   let skippedBinary = 0
   let skippedAllowed = 0
-  let skippedMissing = 0
+  const ilegibles: string[] = []
   const hallazgos: HallazgoPrivado[] = []
 
   for (const f of files) {
@@ -67,12 +61,9 @@ function main(): void {
       skippedBinary += 1
       continue
     }
-    let texto: string
-    try {
-      statSync(f)
-      texto = readFileSync(f, 'utf8')
-    } catch {
-      skippedMissing += 1
+    const texto = leerDeGit(f, stagedOnly)
+    if (texto === null) {
+      ilegibles.push(f)
       continue
     }
     scanned += 1
@@ -82,10 +73,18 @@ function main(): void {
   const r = resumirPrivado(hallazgos, scanned)
   const scope = stagedOnly ? 'estampado(s)' : 'rastreado(s)'
 
+  if (stagedOnly && ilegibles.length) {
+    // Se va a comitear y nadie lo ha mirado: no es un visto bueno.
+    console.error(`[check:privado] no se pudo leer ${ilegibles.length} fichero(s) estampado(s):`)
+    for (const f of ilegibles) console.error(`  ${f}`)
+    process.exitCode = 1
+  }
+
   if (!r.bloquea) {
+    if (process.exitCode) return
     console.log(
       `[check:privado] ${scanned} fichero(s) ${scope} · 0 dato(s) privado(s) · ` +
-        `saltados ${skippedBinary} binarios, ${skippedAllowed} en la lista, ${skippedMissing} ilegibles`,
+        `saltados ${skippedBinary} binarios, ${skippedAllowed} en la lista, ${ilegibles.length} ilegibles`,
     )
     if (!r.concluyente) {
       // Nada escaneado no es nada encontrado. La marca es la que lee el parte
