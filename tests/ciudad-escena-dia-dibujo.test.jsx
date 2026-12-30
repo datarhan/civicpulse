@@ -181,6 +181,47 @@ describe('un día, dibujado', () => {
   })
 })
 
+describe('de cerca', () => {
+  const lunes = (lejos) => {
+    const x = monta(lejos)
+    const calles = []
+    x.m.calles.cinta = (_q, _a, _s, color) => {
+      const q = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial())
+      calles.push({ q, color: new THREE.Color(color) })
+      return q
+    }
+    x.dia.pon(datos, 3)
+    x.dia.ponReloj(555, 0)
+    return { ...x, deHoy: () => calles.filter(({ q }) => q.visible && q.material.opacity === 1) }
+  }
+  const viveza = (c) => c.getHSL({}).s * c.getHSL({}).l
+  it('el color de la limpieza se apaga y no tapa las ruedas; de lejos es el de la leyenda', () => {
+    const lejos = lunes(3800).deHoy()
+    expect(lejos.length).toBeGreaterThan(0)
+    for (const { q, color } of lejos) expect(q.material.color.equals(color)).toBe(true)
+    const cerca = lunes(360).deHoy()
+    expect(cerca.length).toBeGreaterThan(0)
+    for (const { q, color } of cerca) {
+      expect(viveza(q.material.color)).toBeLessThan(viveza(color) * 0.6)
+      expect(q.position.y).toBeLessThan(-0.4)
+    }
+  })
+  it('cambia al acercarse con el reloj parado', () => {
+    const { m, dia, deHoy } = lunes(3800)
+    m.camara.dist = () => 360
+    dia.reajusta()
+    for (const { q, color } of deHoy()) expect(q.material.color.equals(color)).toBe(false)
+  })
+  it('de un colegio se encuadran su rótulo, su gente y sus autobuses', () => {
+    const { m, dia } = lunes(3800)
+    const { puntos } = dia.sitio('eres-altes')
+    const rotulo = rotulos(m, 'entrada').find((e) => e.dataset.sitio === 'eres-altes')
+    expect(rotulo).toBeTruthy()
+    const [{ gente, buses }] = m.est.puertas
+    expect(puntos).toHaveLength(1 + gente.length + buses.length)
+  })
+})
+
 describe('los rótulos', () => {
   const arriba = (x, nombre, clase) => ({ nombre, x, z: -3650, y: 0, clase, id: undefined })
   it('entre dos que se pisan se queda el que más importa, aunque llegue después', () => {

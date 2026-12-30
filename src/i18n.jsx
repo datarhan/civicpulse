@@ -786,7 +786,7 @@ export const CATALOGUE = {
     'ciudad.dia.limites.copiado':
       'Los horarios de autobuses, limpieza y centros se copian a mano el día que se indica y pueden haber cambiado después.',
     'ciudad.dia.limites.escuela':
-      'La gente, los coches y los autobuses blancos de la hora de los colegios son ilustración. En todos los colegios se dibujan las mismas figuras, en las calles más cercanas al centro del edificio: no señalan la entrada ni dónde espera nadie.',
+      'La gente, los coches y los autobuses amarillos de la hora de los colegios son ilustración. En todos los colegios se dibujan las mismas figuras, en las calles más cercanas al centro del edificio: no señalan la entrada ni dónde espera nadie.',
     'ciudad.ia.modos': 'Qué ciudad ves',
     'ciudad.ia.modo.real': 'Ciudad real',
     'ciudad.ia.modo.ia': 'Ciudad con IA',
@@ -5336,7 +5336,7 @@ export const CATALOGUE = {
     'ciudad.dia.limites.copiado':
       'Els horaris d’autobusos, neteja i centres es copien a mà el dia que s’indica i poden haver canviat després.',
     'ciudad.dia.limites.escuela':
-      'La gent, els cotxes i els autobusos blancs de l’hora dels col·legis són il·lustració. En tots els col·legis es dibuixen les mateixes figures, en els carrers més pròxims al centre de l’edifici: no assenyalen l’entrada ni on espera ningú.',
+      'La gent, els cotxes i els autobusos grocs de l’hora dels col·legis són il·lustració. En tots els col·legis es dibuixen les mateixes figures, en els carrers més pròxims al centre de l’edifici: no assenyalen l’entrada ni on espera ningú.',
     'ciudad.ia.modos': 'Quina ciutat veus',
     'ciudad.ia.modo.real': 'Ciutat real',
     'ciudad.ia.modo.ia': 'Ciutat amb IA',

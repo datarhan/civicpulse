@@ -275,6 +275,38 @@ export async function montaCiudad(caja, ficheros, o) {
       return edif.filter((e) => e.a < e.b && e.b <= vertices).length
     }
 
+    /** Dónde empieza o acaba, dentro de la ciudad, algo que la página pone encima. */
+    function orilla(que, lado, si) {
+      const o = caja.getBoundingClientRect()
+      const marco = caja.closest('.cp-ciudad__marco')
+      const r = marco?.querySelector(que)?.getBoundingClientRect()
+      return r?.width ? r[lado] - o[lado === 'top' || lado === 'bottom' ? 'top' : 'left'] : si
+    }
+
+    /** Un colegio con su nombre, su gente y sus autobuses, en lo que la página deja libre. */
+    function encuadraColegio({ puntos, desde }) {
+      const [w, h] = [caja.clientWidth, caja.clientHeight]
+      const ancha = w >= 820
+      const izq = ancha ? Math.max(orilla('.cp-ciudad__panel', 'right', 0), 0) : 0
+      const sup = orilla('.cp-ciudad__entrada', 'bottom', orilla('.cp-ciudad__arriba', 'bottom', 0))
+      const inf = Math.min(
+        orilla('.cp-ciudad__linea', 'top', h),
+        orilla('.cp-ciudad__reloj', 'top', h),
+      )
+      const abajo = ancha ? inf : Math.min(inf, orilla('.cp-ciudad__panel', 'top', h))
+      // Alrededor, el sitio del rótulo: se escribe por encima de su punto.
+      const hueco = [izq + 24, w - (ancha ? 170 : 24), sup + 46, Math.max(abajo - 14, sup + 130)]
+      // La imagen ya está corrida por el panel y por el reloj: ver `encuadra`.
+      const reloj = 62 + bajo
+      const corrido = [hueco[0] - margen, hueco[1] - margen, hueco[2] + reloj, hueco[3] + reloj]
+      const vista = { a: desde, p: 0.62 }
+      camara.vuelaDesde(
+        encaja(puntos, { ...vista, fov: cam.fov, w, h, hueco: corrido }),
+        vista.a,
+        vista.p,
+      )
+    }
+
     /** Las torres, o una, enteras y en lo que la página deja libre, con sitio para el letrero. */
     function encuadraTorres(id) {
       const puntos = columnas.esquinas(id)
@@ -282,23 +314,17 @@ export async function montaCiudad(caja, ficheros, o) {
       pendiente = !puntos.length
       if (pendiente) return
       const [w, h] = [caja.clientWidth, caja.clientHeight]
-      const o = caja.getBoundingClientRect()
-      const marco = caja.closest('.cp-ciudad__marco')
-      const borde = (que, lado, si) => {
-        const r = marco?.querySelector(que)?.getBoundingClientRect()
-        return r?.width ? r[lado] - o[lado === 'top' || lado === 'bottom' ? 'top' : 'left'] : si
-      }
       const ancha = w >= 820
       const panel = '#ciudad-panel, .cp-ciudad__resumen'
       const hueco = [
-        (ancha ? borde(panel, 'right', 0) : 0) + 14,
+        (ancha ? orilla(panel, 'right', 0) : 0) + 14,
         // Los mandos salen después que la ciudad: su sitio se guarda aunque aún no estén.
         w - (ancha ? 166 : 58),
-        borde('.cp-ciudad__arriba', 'bottom', 0) + (ancha ? 40 : 44),
-        Math.min(borde('.cp-ciudad__linea', 'top', h), ancha ? h : borde(panel, 'top', h)) - 12,
+        orilla('.cp-ciudad__arriba', 'bottom', 0) + (ancha ? 40 : 44),
+        Math.min(orilla('.cp-ciudad__linea', 'top', h), ancha ? h : orilla(panel, 'top', h)) - 12,
       ]
       // En el móvil la lista tapa casi todo: se encuadra para cuando se cierre.
-      if (hueco[3] - hueco[2] < 120) hueco[3] = borde('.cp-ciudad__linea', 'top', h) - 135
+      if (hueco[3] - hueco[2] < 120) hueco[3] = orilla('.cp-ciudad__linea', 'top', h) - 135
       hueco[3] = Math.max(hueco[3], hueco[2] + 60)
       // El encuadre ya corre la imagen hacia lo que el panel deja libre.
       const corrido = [hueco[0] - margen, hueco[1] - margen, hueco[2], hueco[3]]
@@ -371,8 +397,8 @@ export async function montaCiudad(caja, ficheros, o) {
       vuelaASitio(id) {
         const p = dia.sitio(id)
         if (!p) return
-        if (p.desde === undefined) camara.vuela(p.x, p.z, 640, undefined, 0.95)
-        else camara.vuela(p.x, p.z, 360, p.desde, 0.62)
+        if (!p.puntos) camara.vuela(p.x, p.z, 640, undefined, 0.95)
+        else encuadraColegio(p)
       },
       /**
        * Los dos repartos, como torres, con los textos ya escritos. `null` las quita y devuelve
@@ -601,6 +627,7 @@ export async function montaCiudad(caja, ficheros, o) {
       }
       if (!camara.volando())
         pon('vista', [...camara.ctl.target.toArray(), camara.dist()].map(Math.round).join(' '))
+      pon('escolares', est.dia ? String(vida.escolares()) : null)
       if (conPares && !columnas.quieta()) return
       if (leidas !== columnas.vez()) {
         leidas = columnas.vez()
