@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:37:55.430Z",
+  "generatedAt": "2026-12-30T12:11:34.168Z",
   "source": {
     "url": "https://api.ted.europa.eu/v3/notices/search",
     "query": "buyer-name~\"Riba-roja\"",

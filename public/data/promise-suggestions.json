@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:48:51.371Z",
+  "generatedAt": "2026-12-30T12:22:05.736Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -54,18 +54,6 @@
           ]
         },
         {
-          "url": "https://www.ribarroja.es/es/noticia/el-ayuntamiento-de-riba-roja-de-t%C3%BAria-asigna-140.000-euros-en-subvenciones-econ%C3%B3micas-a-los-clubes-y-entidades-deportivas-para-financiar-sus-actividades-y-programas-de-la-temporada-25/26",
-          "date": "2026-11-02",
-          "quote": "El Ayuntamiento de Riba-roja de Túria asigna 140.000 euros en subvenciones económicas a los clubes y entidades deportivas para financiar sus actividades y programas de la temporada 25/26",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "subvencion",
-            "euro",
-            "economica"
-          ]
-        },
-        {
           "url": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
           "date": "2026-12-21",
           "quote": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
@@ -75,10 +63,21 @@
             "subvencion",
             "euro"
           ]
+        },
+        {
+          "url": "https://www.ribarroja.es/es/noticia/bases-para-la-concesi%C3%B3n-de-subvenciones-por-concurrencia-competitiva-para-el-fomento-del-asociacionismo-vecinal-2026",
+          "date": "2026-12-01",
+          "quote": "Bases para la concesión de subvenciones por concurrencia competitiva para el fomento del asociacionismo vecinal 2026",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "subvencion",
+            "vecinal"
+          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -108,7 +107,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -151,7 +150,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -159,7 +158,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -167,7 +166,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -196,7 +195,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -261,7 +260,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
@@ -313,7 +312,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -410,7 +409,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -465,6 +464,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcnJNWjcwTm1UQWw1aGVHZkpWR0plXzBfYTNjOVhMaXRuSzB4aEZyWnZmQnBfcXFSeWxnd0ZlQThtVDBncjFqcEdjTHF5RWhFSFBqeU03aTgzRUQ1aUNid0hvT3dCUHE2TVoyQTN4U29FZXFxaE9maHJyZFFJUXU4SV94c3BySGZkeTZZRFJPT19reGtZbndJT2dUdmlCSmM2ZE9QMkdmQ0hkcG96Vkh4Ti1mUDBQRWVhcWVQV0VqcFMwcTNPNHAzcjM2Vi13MWQ2aXA3VzI2MnpXcjdQX2pvOUw1cU9GUnJlTkHSAe8BQVVfeXFMUGZwRGt4X3hWd1NqVlp1T0JZb3RvUlZ0d0d6YTNpdC1KUnRFNnRoQ3JoV2ZNQ1ZjWG1FTXc5Z0xvR1YtTWpXY2lXNmJkN1NEblN5cmt2alQxYjB3MkZsQVpIcmlCWnloOXFSWXAxbmZxUkd1dk9wMzFtREpEb0pjNlFRZ2FCNGlRUnVMYXp6Tl9ra1Fqc01mRkxCM3JKQkFuZzMwWGs1dVdVTXZuNUk1STVNQ3E3aFFUTTRjRnduaVFXa3RVSUlRSF9wcmtocVZLMFVPU1ZIZTBvdksyRE1VRTZaSzNnOHlLMmxoclhvYUE?oc=5",
+          "date": "2026-10-03",
+          "quote": "Riba-roja mejora su gestión turística y supera la mitad de los requisitos para convertirse en un destino inteligente",
+          "kind": "press",
+          "publisher": "Levante-EMV",
+          "matchedKeywords": [
+            "turistica",
+            "destino"
+          ]
+        },
+        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
@@ -487,7 +497,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -548,20 +558,19 @@
           ]
         },
         {
-          "url": "https://www.ribarroja.es/es/noticia/el-ayuntamiento-de-riba-roja-de-t%C3%BAria-asigna-140.000-euros-en-subvenciones-econ%C3%B3micas-a-los-clubes-y-entidades-deportivas-para-financiar-sus-actividades-y-programas-de-la-temporada-25/26",
-          "date": "2026-11-02",
-          "quote": "El Ayuntamiento de Riba-roja de Túria asigna 140.000 euros en subvenciones económicas a los clubes y entidades deportivas para financiar sus actividades y programas de la temporada 25/26",
+          "url": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
+          "date": "2026-12-21",
+          "quote": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
           "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "publisher": "Periòdic del Camp de Túria",
           "matchedKeywords": [
             "subvencion",
-            "euro",
-            "economica"
+            "euro"
           ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -616,13 +625,27 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
       "proposedStatus": "en-progreso",
       "confidence": 0.7,
       "reasoning": [
+        {
+          "url": "https://www.ribarroja.es/es/noticia/anuncio-adjudicaci%C3%B3n-definitiva-subvenciones-a-clubes-y-entidades-deportivas-de-riba-roja-de-t%C3%BAria-a%C3%B1o-2026",
+          "date": "2026-12-29",
+          "quote": "Anuncio adjudicación definitiva subvenciones a clubes y entidades deportivas de Riba-roja de Túria año 2026",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "subvencion",
+            "club",
+            "entidad",
+            "deportiva",
+            "2026"
+          ]
+        },
         {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
           "date": "2026-12-21",
@@ -652,24 +675,6 @@
             "entidad",
             "deportiva",
             "2026"
-          ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/el-ayuntamiento-de-riba-roja-de-t%C3%BAria-asigna-140.000-euros-en-subvenciones-econ%C3%B3micas-a-los-clubes-y-entidades-deportivas-para-financiar-sus-actividades-y-programas-de-la-temporada-25/26",
-          "date": "2026-11-02",
-          "quote": "El Ayuntamiento de Riba-roja de Túria asigna 140.000 euros en subvenciones económicas a los clubes y entidades deportivas para financiar sus actividades y programas de la temporada 25/26",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "euro",
-            "subvencion",
-            "club",
-            "entidad",
-            "deportiva",
-            "temporada",
-            "financiar",
-            "actividad",
-            "programa"
           ]
         },
         {
@@ -708,7 +713,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -735,6 +740,22 @@
             "perdieron",
             "casa",
             "2024"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPX1kzTngwTlZ4Q2FZVmV0NE9uWVNwR0kzVFNWYU1aaERVNEZVbnRyemFvX0ZSTk45N2k2LVRmWm5yV2lTTTNnaGZXWmFpdml3NjN4NUl4amZtWTA3RFA1OEJpNXlOQVRUR3pMVFdfOUxQRkk2V2lGbkxwY2NGSnpWZnJZRHFIU2JfQV80ak9MWVJzQmlmdUNrTjFxOXBBelZyTVp2SGhCTEVsVURHVFpGQUd1MEM1dHBaLUVoT19aQVdzd1RRMDdRYmVNQVlZZU1IdVlLUU1WQzJ4bUlmcnJfOXIyTGRiR2s?oc=5",
+          "date": "2026-11-09",
+          "quote": "Riba-roja construirá 40 VPP y dará prioridad a los vecinos que perdieron sus casas por la Dana",
+          "kind": "press",
+          "publisher": "Valencia Plaza",
+          "matchedKeywords": [
+            "prioridad",
+            "dana",
+            "construira",
+            "dara",
+            "vecino",
+            "perdieron",
+            "casa"
           ]
         },
         {
@@ -774,21 +795,10 @@
             "afectado",
             "dana"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdXAxX0ZSeVRMZDZBV0UyUUxHS0pTWE1lRWVyTzdLZzl4SGZjSW5UX3RhMDh2Z2NNR0E1cGJGMXNwTDNSSEFyUEMtX2l3NVVlZUJhZDlKRWNGd005Y0pydm1McmtvZDJSdjUwYXNCZENhLVl5blhVNUNHUkRRV1hpdWgyT1g5OW95NXR2Q2w0SHhPX21OSWJmb1hlNXN3V3hNdlJyYmxpTFJMVm1TQjZ1SmRRZkI0NWvSAbwBQVVfeXFMTWU1dG5aTHAxRWhiVU1wZmpCM1NSckJKQ1ZGT3ZmU1hNTVd0ZXJDaVphN1dxQ3ZOcWs1ajZCSkpXRFNPckptaWlfRjZfTGhNeUJNMjZCcUFYS2x1Z2FWRHhWX3F4Mi1CUWlfZE9hUVYyVTUyYWgtdlhuNUktblg4UTlGeUoyZ1JRZFdueTExRFZZZVk0V256dE93UDdnZUhwWTZiNGVadUpSTFJIUXM5cTVkWHN3NVZqbzllVGk?oc=5",
-          "date": "2026-12-09",
-          "quote": "Impulsan 40 viviendas públicas industrializadas en Riba-roja",
-          "kind": "press",
-          "publisher": "Las Provincias",
-          "matchedKeywords": [
-            "vivienda",
-            "publica"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -834,7 +844,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -877,6 +887,18 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNai1uVEliWXczOU9MeFYwNXBRbW4yRS0xXy1FSElvZmpwUjA2VmM5LTlKMDdXR1o1eWh5MUdkMkQ5bVJxWkxzejh5V2UzbGRLbFp3cVVUZDluWlNfbXZ0SGwyZTA1N083dmZ0ZGVtR2RiN2Y0WGpNVW5wcnRkYXN5R01nNm5USENP?oc=5",
+          "date": "2026-12-30",
+          "quote": "Riba-roja ajusta sus cuentas con 3,3 millones de euros",
+          "kind": "press",
+          "publisher": "boletinbien.com",
+          "matchedKeywords": [
+            "millon",
+            "euro",
+            "cuenta"
+          ]
+        },
+        {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-6.400-euros-en-subvenciones-y-ayudas-econ%C3%B3micas-a-12-deportistas-locales-por-sus-resultados-y-%C3%A9xitos-conseguidos-a-lo-largo-del-pasado-a%C3%B1o",
           "date": "2026-12-22",
           "quote": "Riba-roja de Túria adjudica 6.400 euros en subvenciones y ayudas económicas a 12 deportistas locales por sus resultados y éxitos conseguidos a lo largo del pasado año",
@@ -910,7 +932,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -932,7 +954,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -955,7 +977,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -997,7 +1019,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -1054,14 +1076,14 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXFzM3BIekJyYnFkQkNYeWQ3UHdMeE5ra0JOMzB3SEJXellZQktxYUFFSWpuUFpTTGkzT1N1NTI1UmxBOWpRLTRsVmJkQm9IVFdPVzdPY19lYzd2dGpKTkZvc05IazgwcG5zUHE3OTNrRVMwTFN6RnppQWdDSjRKaE1ISWNyR2xFR2ZPSE0tZDB1a2dfTEhsQWFXZVNvTklUWlJzNA?oc=5",
-          "date": "2026-12-23",
-          "quote": "El Plan Edificant financiará un nuevo colegio en Torrevieja y reformas en Riba-roja, el Pinós y San Fulgencio",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNai1uVEliWXczOU9MeFYwNXBRbW4yRS0xXy1FSElvZmpwUjA2VmM5LTlKMDdXR1o1eWh5MUdkMkQ5bVJxWkxzejh5V2UzbGRLbFp3cVVUZDluWlNfbXZ0SGwyZTA1N083dmZ0ZGVtR2RiN2Y0WGpNVW5wcnRkYXN5R01nNm5USENP?oc=5",
+          "date": "2026-12-30",
+          "quote": "Riba-roja ajusta sus cuentas con 3,3 millones de euros",
           "kind": "press",
-          "publisher": "Noticias de la Comunidad Valenciana",
+          "publisher": "boletinbien.com",
           "matchedKeywords": [
-            "plan",
-            "nuevo"
+            "millon",
+            "euro"
           ]
         },
         {
@@ -1076,7 +1098,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     },
     {
       "promiseId": "ac-psoe-g9e6hl",
@@ -1126,6 +1148,17 @@
           ]
         },
         {
+          "url": "https://www.ribarroja.es/es/noticia/anuncio-adjudicaci%C3%B3n-definitiva-subvenciones-a-clubes-y-entidades-deportivas-de-riba-roja-de-t%C3%BAria-a%C3%B1o-2026",
+          "date": "2026-12-29",
+          "quote": "Anuncio adjudicación definitiva subvenciones a clubes y entidades deportivas de Riba-roja de Túria año 2026",
+          "kind": "press",
+          "publisher": "Ayuntamiento de Riba-roja de Túria",
+          "matchedKeywords": [
+            "subvencion",
+            "entidad"
+          ]
+        },
+        {
           "url": "https://www.infoturia.com/riba-roja-de-turia/88163-riba-roja-adjudica-140-000-euros-en-subvencions-a-21-entitats-esportives.html",
           "date": "2026-12-21",
           "quote": "Riba-roja adjudica 140.000 euros en subvencions a 21 entitats esportives",
@@ -1138,7 +1171,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2026-12-28T13:48:51.233Z"
+      "generatedAt": "2026-12-30T12:22:05.579Z"
     }
   ],
   "llmEvidence": [],

@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-28T13:42:53.341Z",
+  "generatedAt": "2026-12-30T12:16:22.602Z",
   "source": {
     "origin": "https://ribaocupacio.portalemp.com",
     "platform": "portalemp — ribaocupacio · Agència de Col·locació (ADL), Ajuntament de Riba-roja de Túria",
     "listEndpoint": "https://ribaocupacio.portalemp.com/ofertas.html?acc=tableData"
   },
   "stats": {
-    "total": 41,
-    "openTotal": 41,
-    "inRibaRoja": 30,
-    "closingSoon": 7,
-    "withDetail": 41,
+    "total": 39,
+    "openTotal": 39,
+    "inRibaRoja": 29,
+    "closingSoon": 5,
+    "withDetail": 39,
     "byMonth": {
       "2026-12": 20,
       "2026-11": 16,
-      "2026-10": 5
+      "2026-10": 3
     }
   },
   "items": [
@@ -3044,101 +3044,6 @@
       }
     },
     {
-      "id": "2559",
-      "fo": 2559,
-      "codigo": "2026/00255",
-      "titulo": "Montador mobiliario y mampara oficina",
-      "publishedAt": "2026-10-30",
-      "deadline": "2026-12-30",
-      "location": "Paterna Paterna (Valencia)",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2559",
-      "inRibaRoja": false,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2026/00255"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Montador mobiliario y mampara oficina"
-          },
-          {
-            "label": "Observaciones",
-            "value": "Ayudante de oficial de montaje de muebles y mamparas de oficina. Se requiere 1-2 años de experiencia. Contrato temporal con posibilidad de indefinido. Vehículo necesario para acceder al puesto de trabajo."
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO DE OBRA O SERVICIO DETERMINADO"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "Ayudantes no titulados"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "Paterna, Municipio: Paterna, Provincia: Valencia, CP: 46980"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno partido"
-          },
-          {
-            "label": "Observaciones jornada",
-            "value": "Contrato temporal con posibilidad de indefinido"
-          },
-          {
-            "label": "Horario",
-            "value": "De lunes a viernes de 8:00 a 13:30 y de 14:00 a 17:30. Viernes de 7:30 a 15:00."
-          },
-          {
-            "label": "Salario",
-            "value": "Según convenio"
-          },
-          {
-            "label": "Funciones",
-            "value": "Montaje de mobiliario y mamparas de oficina"
-          },
-          {
-            "label": "Requiere vehículo propio",
-            "value": "Sí"
-          },
-          {
-            "label": "Habilidades",
-            "value": "Manejo de herramienta manual (amoladora, taladro, sierra circular, atornilladora)"
-          }
-        ],
-        "tipoContrato": "CONTRATO DE OBRA O SERVICIO DETERMINADO",
-        "numPuestos": "1",
-        "categoria": "Ayudantes no titulados",
-        "observaciones": "Ayudante de oficial de montaje de muebles y mamparas de oficina. Se requiere 1-2 años de experiencia. Contrato temporal con posibilidad de indefinido. Vehículo necesario para acceder al puesto de trabajo.",
-        "municipio": "Paterna",
-        "provincia": "Valencia",
-        "cp": "46980",
-        "jornada": "Completa Turnos: Turno partido",
-        "horario": "De lunes a viernes de 8:00 a 13:30 y de 14:00 a 17:30. Viernes de 7:30 a 15:00.",
-        "salario": "Según convenio",
-        "funciones": "Montaje de mobiliario y mamparas de oficina",
-        "vehiculo": "Sí",
-        "ocupaciones": [
-          {
-            "nombre": "MONTADORES DE CARPINTERÍA METÁLICA, ALUMINIO Y P.V.C",
-            "experiencia": "1 Años"
-          },
-          {
-            "nombre": "MONTADORES DE MUEBLES DE MADERA O SIMILARES",
-            "experiencia": "1 Años"
-          }
-        ]
-      }
-    },
-    {
       "id": "2351",
       "fo": 2351,
       "codigo": "2026/00053",
@@ -3215,87 +3120,6 @@
         "funciones": "Manejo de freidora y plancha, entre otras.",
         "vehiculo": "Sí",
         "ocupaciones": []
-      }
-    },
-    {
-      "id": "2269",
-      "fo": 2269,
-      "codigo": "2025/00300",
-      "titulo": "Ayudante de sondista",
-      "publishedAt": "2026-10-28",
-      "deadline": "2026-12-28",
-      "location": "C/ Sequia de LLorca, nº 53 - Pol. Ind. Entrevies Riba-roja de Túria",
-      "status": "Abierta",
-      "statusTone": "ok",
-      "url": "https://ribaocupacio.portalemp.com/ofertas.html?fo=2269",
-      "inRibaRoja": true,
-      "detail": {
-        "fields": [
-          {
-            "label": "Código",
-            "value": "2025/00300"
-          },
-          {
-            "label": "Nombre de la oferta",
-            "value": "Ayudante de sondista"
-          },
-          {
-            "label": "Sector CNAE",
-            "value": "ACTIVIDADES PROFESIONALES, CIENTÍFICAS Y TÉCNICAS"
-          },
-          {
-            "label": "Tipo de contrato",
-            "value": "CONTRATO INDEFINIDO"
-          },
-          {
-            "label": "Duración del contrato",
-            "value": "Más de 6 meses"
-          },
-          {
-            "label": "Número de puestos",
-            "value": "1"
-          },
-          {
-            "label": "Categoría profesional",
-            "value": "OFICIAL DE 2ª"
-          },
-          {
-            "label": "Lugar puesto de trabajo",
-            "value": "C/ Sequia de LLorca, nº 53 - Pol. Ind. Entrevies, Municipio: Riba-roja de Túria, Provincia: Valencia, CP: 46190"
-          },
-          {
-            "label": "Tipo de jornada laboral",
-            "value": "Completa Turnos: Turno partido"
-          },
-          {
-            "label": "Horario",
-            "value": "7:30 a 13:30 y 15:00 a 17:00"
-          },
-          {
-            "label": "Salario",
-            "value": "18000-25000 a convenir"
-          },
-          {
-            "label": "Funciones",
-            "value": "El puesto que se oferta es para ayudante de sondista para perforación de sondeos para estudios geotécnicos en el centro de Riba-roja, a continuación les indicamos las principales funciones del puesto: Ayuda al sondista a la realización de perforaciones. Carga y descarga de material de perforación, cajas de sondeos, etc. Ayuda con el suministro de agua. Traslado con camión del equipo de sondeo. Imprescindible Permiso tipo C y CAP Se valorará experiencia en el sector y formación PRL"
-          }
-        ],
-        "tipoContrato": "CONTRATO INDEFINIDO",
-        "duracion": "Más de 6 meses",
-        "numPuestos": "1",
-        "categoria": "OFICIAL DE 2ª",
-        "municipio": "Riba-roja de Túria",
-        "provincia": "Valencia",
-        "cp": "46190",
-        "jornada": "Completa Turnos: Turno partido",
-        "horario": "7:30 a 13:30 y 15:00 a 17:00",
-        "salario": "18000-25000 a convenir",
-        "funciones": "El puesto que se oferta es para ayudante de sondista para perforación de sondeos para estudios geotécnicos en el centro de Riba-roja, a continuación les indicamos las principales funciones del puesto: Ayuda al sondista a la realización de perforaciones. Carga y descarga de material de perforación, cajas de sondeos, etc. Ayuda con el suministro de agua. Traslado con camión del equipo de sondeo. Imprescindible Permiso tipo C y CAP Se valorará experiencia en el sector y formación PRL",
-        "ocupaciones": [
-          {
-            "nombre": "OPERADORES DE PLANTA DE PROSPECCIONES Y SONDEOS"
-          }
-        ]
       }
     }
   ]

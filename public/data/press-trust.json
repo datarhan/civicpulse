@@ -1,7 +1,109 @@
 {
-  "generatedAt": "2026-12-30T11:29:31.641Z",
+  "generatedAt": "2026-12-30T12:22:23.798Z",
   "windowDays": 30,
   "articles": [
+    {
+      "articleId": "19e9r0f",
+      "articleFingerprint": "1tk2ink",
+      "outlet": "boletinbien.com",
+      "outletHost": "boletinbien.com",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNai1uVEliWXczOU9MeFYwNXBRbW4yRS0xXy1FSElvZmpwUjA2VmM5LTlKMDdXR1o1eWh5MUdkMkQ5bVJxWkxzejh5V2UzbGRLbFp3cVVUZDluWlNfbXZ0SGwyZTA1N083dmZ0ZGVtR2RiN2Y0WGpNVW5wcnRkYXN5R01nNm5USENP?oc=5",
+      "date": "2026-12-30T10:15:15.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 1
+    },
+    {
+      "articleId": "fvhbxs",
+      "articleFingerprint": "apve0h",
+      "outlet": "boletinbien.com",
+      "outletHost": "boletinbien.com",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYl9pc1lkOS1ma29seDZPZmpRNGFJRFhscXJMcGRWM1dRRzFsNjdzcHZkb1hzS3E4SjdQLUZ1QldMQk1SeXJ0LTgxaml0UW9sYXFNalZPNS1XTmVHLTlZb19yeENiWENhdjllempqRWpsRUpaaUNFVG9wUWNPaWpTekpvNHV0LWpaMHNYcjFsR0RWa3VzaVgxOE5scmstTVQ4WVJV?oc=5",
+      "date": "2026-12-29T18:15:16.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 1
+    },
+    {
+      "articleId": "lis2mw",
+      "articleFingerprint": "f3zz4g",
+      "outlet": "boletinbien.com",
+      "outletHost": "boletinbien.com",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOVBqY2JFekg3SkRmQlNOZ1c3MFdCbllCZ1ItSkhCOEo0VTVvMHd3MUdmXzVWTDNJajhZZXlIMEtLaUlacjlmLWhCOWU5bTJnSUhJa05vUGlBekpNSkI1dzZSckxqUFFLejBwYlM0a3IwZnlWLXFQWWV4czVUcEFJWkwtaUNVdjVROFlPQ1FCVF83dkZreE9N?oc=5",
+      "date": "2026-12-29T18:15:10.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 1
+    },
+    {
+      "articleId": "10ncuv4",
+      "articleFingerprint": "dzh0kk",
+      "outlet": "Ayuntamiento de Riba-roja de Túria",
+      "outletHost": "ribarroja.es",
+      "url": "https://www.ribarroja.es/es/noticia/anuncio-adjudicaci%C3%B3n-definitiva-subvenciones-a-clubes-y-entidades-deportivas-de-riba-roja-de-t%C3%BAria-a%C3%B1o-2026",
+      "date": "2026-12-29T14:13:54.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 1
+    },
+    {
+      "articleId": "qtd4js",
+      "articleFingerprint": "1r8cxa6",
+      "outlet": "Periòdic del Camp de Túria",
+      "outletHost": "infoturia.com",
+      "url": "https://www.infoturia.com/riba-roja-de-turia/88282-riba-roja-es-vist-de-curt-per-a-acomiadar-donar-la-benvinguda-al-2027.html",
+      "date": "2026-12-29T11:19:45.000Z",
+      "indicators": {
+        "localCoverage": true,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 2
+    },
+    {
+      "articleId": "1tqedbk",
+      "articleFingerprint": "1aeprxf",
+      "outlet": "Ayuntamiento de Riba-roja de Túria",
+      "outletHost": "ribarroja.es",
+      "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-se-viste-de-corto-para-despedir-dar-la-bienvenida-al-2027",
+      "date": "2026-12-29T10:01:54.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": null,
+        "opinionFraction": 0
+      },
+      "score": 1
+    },
     {
       "articleId": "5r0ebk",
       "articleFingerprint": "1kna37i",
@@ -32,23 +134,6 @@
         "municipalSourceMatch": null,
         "corroboratedAcrossOutlets": null,
         "factualClaimsPresent": null,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
-      "articleId": "1k0xf7c",
-      "articleFingerprint": "16yzqzo",
-      "outlet": "Levante-EMV",
-      "outletHost": "levante-emv.com",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQNmNGQ0ZYZ19FZXhHeVNvWF95a0NYY2M5b0NKT2VvRXlOMV9EbjlObTVBb3R1R1YtWVVldEtBUy1DN3ZSdG1mVjkwUVVhaDdBWjJGWkFmUWg1aU94aU9iRk1YVHJDQUFXZXJJdDRMUVR1LVBjVDJtbEdYbm9LNkJGcF96VlZIYzNEVjZWaFA0R2NmZTFzYXlNYlZPQVAyQ1HSAaQBQVVfeXFMUGV4Y25wWjRCZjBzZkJpWFVPd1hyMGRMM0MybzNwWHhlLTB4Ymp3eTEwb1RrY0kxc1NqMUdta0ZDM0N0aHZkRVN1dlB1Y3pINGhsZmM2Z0F0YmIzcHM5SFJxeXMtenAyZlVfMDlmRF9XOTdlZWlDRDFxRHFLM3pKU0szdDd5V1hNbFpfX2Vza3RQZEJsMTZTQmJLTWJKTVNfRTdpTkE?oc=5",
-      "date": "2026-12-26T05:01:13.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
         "opinionFraction": 0
       },
       "score": 1
@@ -122,23 +207,6 @@
       "score": 2
     },
     {
-      "articleId": "1sq05g7",
-      "articleFingerprint": "xa4ib0",
-      "outlet": "Noticias de la Comunidad Valenciana",
-      "outletHost": "noticiascv.com",
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRXFzM3BIekJyYnFkQkNYeWQ3UHdMeE5ra0JOMzB3SEJXellZQktxYUFFSWpuUFpTTGkzT1N1NTI1UmxBOWpRLTRsVmJkQm9IVFdPVzdPY19lYzd2dGpKTkZvc05IazgwcG5zUHE3OTNrRVMwTFN6RnppQWdDSjRKaE1ISWNyR2xFR2ZPSE0tZDB1a2dfTEhsQWFXZVNvTklUWlJzNA?oc=5",
-      "date": "2026-12-23T06:42:37.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
-    },
-    {
       "articleId": "9bwle8",
       "articleFingerprint": "13vlk1c",
       "outlet": "Ayuntamiento de Riba-roja de Túria",
@@ -188,23 +256,6 @@
         "opinionFraction": 0
       },
       "score": 1
-    },
-    {
-      "articleId": "1h50qxk",
-      "articleFingerprint": "3vujl0",
-      "outlet": "València Extra",
-      "outletHost": "valenciaextra.com",
-      "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOY0VzZUZweElHcmFnczlZY250RkpUT3QxaS1IT1lrSGxoTUV0QUdiaUFuekdQVFNXRGMyVDJnLUctVEtMNFFYUnNTYUcxbThPSlUzdlI4LUNwWFF3X3FlcXdNdmNxYmZfOFhEZHJRbGpUQ2x5VEE1R1NyZVlFVFdYQ1pQekpRZTk1VEVXbXZIRFRfcEZMUnVsTy15dEQ4MzVZZFBCcHZfRVBaY2xWcnoxOU5rNDVDaUNZNFhCZ01lVnRFTUVSOHh5aUN2ak4xdTh1aG5aWkRIeHh5dG95RjZfM0pHWnRNTkwtUDUwaUgwdWFUenhpWWpxdzU4dk9JeEI4UlhNUQ?oc=5",
-      "date": "2026-12-22T09:46:45.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": false,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
     },
     {
       "articleId": "f9wzxg",
@@ -258,12 +309,12 @@
       "score": 3
     },
     {
-      "articleId": "v8yf5q",
-      "articleFingerprint": "3w1jyk",
-      "outlet": "boletinbien.com",
-      "outletHost": "boletinbien.com",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQXRzZDRDS21OYTdiREp6Skk1UGppQ3BmX2h1d0RQWVQxWUotcjd4Y05vWlJnd3AyX0NXX2h1V1VUS0JRcDJCUk5ZX0Vuei1ZZVJWd1k2b05MajRFdDlpNzJvU21mX24taXVmTDg1VkQxdVB4OV80ZjRQN1N3ZjY2TVQ5ODk?oc=5",
-      "date": "2026-12-21T10:35:08.000Z",
+      "articleId": "1h7t38c",
+      "articleFingerprint": "z0cwe8",
+      "outlet": "Radiobanda",
+      "outletHost": "radiobanda.com",
+      "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxObkpJZVFvNTRiT1VIWTlIVEJ6eUF4X1BDUi1fM2o2U2FFd29XNWxuSTdzRXlMYXpGanRxOEVST21ySkJPN3FZRUdJRWZseENLc1JRZkdTY2V6RDEyY3NZMGNUMVpqNERIeTIwU0tncWVGLVhYcm9zTEJlYXJ6VWlzLVRjVVZzRkpYaUhKNVI4ZmdkdHNaQVUtOENBUHh3UUczb1dXRjMzaTZWbXNJTXFQR2dHU2RodjBfcUc3RkRkZUhaUG5uek5EMQ?oc=5",
+      "date": "2026-12-19T08:00:00.000Z",
       "indicators": {
         "localCoverage": false,
         "datedArticle": true,
@@ -324,23 +375,6 @@
         "opinionFraction": 0
       },
       "score": 4
-    },
-    {
-      "articleId": "trlphk",
-      "articleFingerprint": "10orqvk",
-      "outlet": "Valencia Plaza",
-      "outletHost": "valenciaplaza.com",
-      "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOUkdiRlBiSlZxQ1hUTFhaVk51WEZGeEwxaDB4ZmJwb0ZBOFRaWUJfRG5WWkh6NjBORXdvRFlJTVlfNnR0MkF1TnpUaDJrN0toQzhxNlJpRFJUQ3UxZkcyV0Y2dmVhaGNKUkhKVG8xQVJvQlZ5aVpmcS1fZVNRY1hjTW9TNE4wQ3JkbDRQQW9IaHRGNDZXZWN0bC1KVE5rMWo1VUI4RjNycU41VXZfSWppZW1ycUpFNmZ3REluQ3pPUTVHdW44MEhNSURGZnRobTN3T1VjaERmNFBKQWl1T3pOcm84NWZXa3M?oc=5",
-      "date": "2026-12-17T14:54:44.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
     },
     {
       "articleId": "10ldkt4",
@@ -496,23 +530,6 @@
       "score": 3
     },
     {
-      "articleId": "138dg0o",
-      "articleFingerprint": "lrmc47",
-      "outlet": "boletinbien.com",
-      "outletHost": "boletinbien.com",
-      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYjRmRVBxaEZtTVBESU0wcmpfZW9Sb3M4djhPbXVfZG1GYzlZNzg5cFlYWTJMU0JnVWtFNDJObnRBeTZnbURBQnhKS1RHckpESWQwVXJwaGpmSF9ONGJJOXM2VTV1N3d3OGdwZWNwc1ZsbTNkYXg2UEozTFE0Rmlya0tYWVllQm0wM25OclBBOGkyNktNMEJjaWJqTzJoMHZjbkJR?oc=5",
-      "date": "2026-12-11T10:23:08.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
       "articleId": "146tls4",
       "articleFingerprint": "1m82vs",
       "outlet": "Levante-EMV",
@@ -547,11 +564,11 @@
       "score": 1
     },
     {
-      "articleId": "u01ww7",
-      "articleFingerprint": "or5ud1",
+      "articleId": "138dg0o",
+      "articleFingerprint": "lrmc47",
       "outlet": "boletinbien.com",
       "outletHost": "boletinbien.com",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaHoxSUxFVWlFSEp3NVVZZV9kU2NGUHRoZVQyZVhxQTJ6VDFJdUtNRHdyY2RscEhTYmZYT1BIYmFYLVVXcXpnWDB3ZWk5dzkwb2YtcmNZVWFmd25tdnNSa0dUZnhUVFdOcDMzcVBzX2RQXzlueVlNQXVvWGNFQzdIcjNpcTh4MS1TUkFmeGp0ekplUmJTdnA3bW1UbjN2NGtKZTRORFF3?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYjRmRVBxaEZtTVBESU0wcmpfZW9Sb3M4djhPbXVfZG1GYzlZNzg5cFlYWTJMU0JnVWtFNDJObnRBeTZnbURBQnhKS1RHckpESWQwVXJwaGpmSF9ONGJJOXM2VTV1N3d3OGdwZWNwc1ZsbTNkYXg2UEozTFE0Rmlya0tYWVllQm0wM25OclBBOGkyNktNMEJjaWJqTzJoMHZjbkJR?oc=5",
       "date": "2026-12-11T08:00:00.000Z",
       "indicators": {
         "localCoverage": false,
@@ -561,7 +578,7 @@
         "factualClaimsPresent": false,
         "opinionFraction": 0
       },
-      "score": 2
+      "score": 1
     },
     {
       "articleId": "ft98n4",
@@ -579,6 +596,23 @@
         "opinionFraction": 0
       },
       "score": 1
+    },
+    {
+      "articleId": "u01ww7",
+      "articleFingerprint": "or5ud1",
+      "outlet": "boletinbien.com",
+      "outletHost": "boletinbien.com",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPaHoxSUxFVWlFSEp3NVVZZV9kU2NGUHRoZVQyZVhxQTJ6VDFJdUtNRHdyY2RscEhTYmZYT1BIYmFYLVVXcXpnWDB3ZWk5dzkwb2YtcmNZVWFmd25tdnNSa0dUZnhUVFdOcDMzcVBzX2RQXzlueVlNQXVvWGNFQzdIcjNpcTh4MS1TUkFmeGp0ekplUmJTdnA3bW1UbjN2NGtKZTRORFF3?oc=5",
+      "date": "2026-12-11T08:00:00.000Z",
+      "indicators": {
+        "localCoverage": false,
+        "datedArticle": true,
+        "municipalSourceMatch": null,
+        "corroboratedAcrossOutlets": null,
+        "factualClaimsPresent": false,
+        "opinionFraction": 0
+      },
+      "score": 2
     },
     {
       "articleId": "xb6blc",
@@ -654,7 +688,7 @@
       "outlet": "Valencia Plaza",
       "outletHost": "valenciaplaza.com",
       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPNnlKQ0cxcWtCMlRBQ1d5ZjlsVW5LM3dEcGFIMW80VmQtMFlPOGE2bmdMSkpKR3hjZ3A3N3FlcDltOGNfTVVsME03c2ZXdnp5bVhKeGlqQUlBU1JOR1VzZ3hWY24wal9iaHRBRy1tTEFrWGFFbEpRR2RVdmVETEd2bnhNRGFvZWEybnNvUWZ5ZU1Md2NBNmc3RE1YWkMwWFhhTTVlemlaanNpS0x3WTFvQkxhaUN0Tng5MWY2MG1famNTVHRYdjI0S1R4QWRBM2RKTlJDOTlOQ1FKQVJDa2x3TnlCX25WeFZPY3plNUNVbw?oc=5",
-      "date": "2026-12-10T05:10:37.000Z",
+      "date": "2026-12-10T08:00:00.000Z",
       "indicators": {
         "localCoverage": false,
         "datedArticle": true,
@@ -853,23 +887,6 @@
       "score": 1
     },
     {
-      "articleId": "veiqox",
-      "articleFingerprint": "1k6kd4e",
-      "outlet": "Periòdic del Camp de Túria",
-      "outletHost": "infoturia.com",
-      "url": "https://www.infoturia.com/riba-roja-de-turia/87851-rescaten-als-ocupants-duna-furgoneta-en-un-accident-en-riba-roja.html",
-      "date": "2026-12-04T18:41:39.000Z",
-      "indicators": {
-        "localCoverage": true,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 2
-    },
-    {
       "articleId": "1bhv8r9",
       "articleFingerprint": "1nhbz3v",
       "outlet": "Ayuntamiento de Riba-roja de Túria",
@@ -927,23 +944,6 @@
       "outletHost": "elperiodic.com",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQR2t0ek1CU0Z5Tnpzc2xsZ1Zyd1hHVUVnR1JYZ3I3T3YyTXlSR1QwaXdzZnVKZkJUbC1jd3hvRnFrMGJNekpLcW5UWEhnMFZtd1lzS182SDZzYm5QWDJiem9ORHJTMnF3Y3J6TEFLSkJXbjQ2ek5ES2J5WV8xQm5kRXZaXy1hMndKVEY3Tk1td2Rha01KSGVCTlFOMWt0TVlSdXVrN3pNRkZNT3hVZ3dwaHhPRQ?oc=5",
       "date": "2026-12-04T08:00:00.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": null,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": false,
-        "opinionFraction": 0
-      },
-      "score": 1
-    },
-    {
-      "articleId": "9m3zqf",
-      "articleFingerprint": "1xc9s4w",
-      "outlet": "Cuestiones Laborales",
-      "outletHost": "cuestioneslaborales.es",
-      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTnlxYlBjdDdybTdlelNJLXRubzNWWktRUFhfd0NEQXJmcGVaNVhSTDVRcHhPdG5taURGcm9odks0YWltWm91aWVVNDY2MXl2Sm92dG9Iek9Yd1NpXzlIYW1SdHdETnhSS3pUX0p4RlNYZXNHQklOWGxSZ3NJSkI4VlduTEVBc1ZlcXhudjR0VGhYNnFNZF9uRWlJTElOT281?oc=5",
-      "date": "2026-12-04T04:52:19.000Z",
       "indicators": {
         "localCoverage": false,
         "datedArticle": true,
@@ -1095,7 +1095,7 @@
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 25,
+      "articleCount": 27,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 3,
@@ -1104,7 +1104,7 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 17,
-      "meanTrustScore": 2.32,
+      "meanTrustScore": 2.22,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1125,41 +1125,9 @@
       "contradictedRatio": null
     },
     {
-      "outlet": "Levante-EMV",
-      "outletHost": "levante-emv.com",
-      "articleCount": 7,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 4,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 1,
-      "meanTrustScore": 1.71,
-      "verifiedRatio": 0,
-      "contradictedRatio": null
-    },
-    {
-      "outlet": "Valencia Plaza",
-      "outletHost": "valenciaplaza.com",
-      "articleCount": 5,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 4,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 2,
-      "meanTrustScore": 2.6,
-      "verifiedRatio": 0,
-      "contradictedRatio": null
-    },
-    {
       "outlet": "boletinbien.com",
       "outletHost": "boletinbien.com",
-      "articleCount": 4,
+      "articleCount": 6,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 0,
@@ -1168,19 +1136,35 @@
         "promesa-repetida": 0
       },
       "checkedClaims": 0,
-      "meanTrustScore": 1.25,
+      "meanTrustScore": 1.17,
       "verifiedRatio": null,
       "contradictedRatio": null
     },
     {
-      "outlet": "València Extra",
-      "outletHost": "valenciaextra.com",
-      "articleCount": 2,
+      "outlet": "Levante-EMV",
+      "outletHost": "levante-emv.com",
+      "articleCount": 6,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 0,
         "contradicho": 0,
-        "sin-datos": 3,
+        "sin-datos": 4,
+        "promesa-repetida": 0
+      },
+      "checkedClaims": 1,
+      "meanTrustScore": 1.83,
+      "verifiedRatio": 0,
+      "contradictedRatio": null
+    },
+    {
+      "outlet": "Valencia Plaza",
+      "outletHost": "valenciaplaza.com",
+      "articleCount": 4,
+      "verdictCounts": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 4,
         "promesa-repetida": 0
       },
       "checkedClaims": 2,
@@ -1221,22 +1205,6 @@
       "contradictedRatio": null
     },
     {
-      "outlet": "Noticias de la Comunidad Valenciana",
-      "outletHost": "noticiascv.com",
-      "articleCount": 1,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 1,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 0,
-      "meanTrustScore": 3,
-      "verifiedRatio": null,
-      "contradictedRatio": null
-    },
-    {
       "outlet": "Diario Sur",
       "outletHost": "diariosur.es",
       "articleCount": 1,
@@ -1249,6 +1217,22 @@
       },
       "checkedClaims": 0,
       "meanTrustScore": 2,
+      "verifiedRatio": null,
+      "contradictedRatio": null
+    },
+    {
+      "outlet": "Radiobanda",
+      "outletHost": "radiobanda.com",
+      "articleCount": 1,
+      "verdictCounts": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 0,
+        "promesa-repetida": 0
+      },
+      "checkedClaims": 0,
+      "meanTrustScore": 1,
       "verifiedRatio": null,
       "contradictedRatio": null
     },
@@ -1266,6 +1250,22 @@
       "checkedClaims": 0,
       "meanTrustScore": 2,
       "verifiedRatio": null,
+      "contradictedRatio": null
+    },
+    {
+      "outlet": "València Extra",
+      "outletHost": "valenciaextra.com",
+      "articleCount": 1,
+      "verdictCounts": {
+        "verificado": 0,
+        "parcial": 0,
+        "contradicho": 0,
+        "sin-datos": 2,
+        "promesa-repetida": 0
+      },
+      "checkedClaims": 1,
+      "meanTrustScore": 3,
+      "verifiedRatio": 0,
       "contradictedRatio": null
     },
     {
@@ -1287,22 +1287,6 @@
     {
       "outlet": "elperiodic.com",
       "outletHost": "elperiodic.com",
-      "articleCount": 1,
-      "verdictCounts": {
-        "verificado": 0,
-        "parcial": 0,
-        "contradicho": 0,
-        "sin-datos": 0,
-        "promesa-repetida": 0
-      },
-      "checkedClaims": 0,
-      "meanTrustScore": 1,
-      "verifiedRatio": null,
-      "contradictedRatio": null
-    },
-    {
-      "outlet": "Cuestiones Laborales",
-      "outletHost": "cuestioneslaborales.es",
       "articleCount": 1,
       "verdictCounts": {
         "verificado": 0,
@@ -1350,9 +1334,9 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "ee1a96e907a2",
+    "plenos-agendas.json": "3d4f3c806241",
     "press-claims-verified.json": "0627c8cfd716",
-    "press.json": "5093554900cb",
+    "press.json": "270be5db4fe9",
     "promises.json": "2a51125112c2"
   }
 }

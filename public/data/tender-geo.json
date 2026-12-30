@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-28T13:49:07.844Z",
+  "generatedAt": "2026-12-30T12:22:22.052Z",
   "source": {
-    "tenders": "2026-12-28T13:37:53.524Z",
-    "geo": "2026-12-28T13:39:02.555Z"
+    "tenders": "2026-12-30T12:11:32.194Z",
+    "geo": "2026-12-30T12:12:44.300Z"
   },
   "universe": {
-    "totalContracts": 715,
-    "totalAmount": 127666007.16999993,
+    "totalContracts": 718,
+    "totalAmount": 127722317.54999995,
     "locatedContracts": 40,
     "locatedAmount": 3469216.14,
     "situatedContracts": 116,
-    "situatedAmount": 8809579.440000001,
+    "situatedAmount": 8809579.44,
     "danaContracts": 9,
     "danaAmount": 259915.39,
     "danaAwardedContracts": 82,
@@ -18,7 +18,7 @@
     "dateMin": "2018-01-18",
     "dateMax": "2026-05-27",
     "totalDateMin": "2017-07-03",
-    "totalDateMax": "2026-12-15"
+    "totalDateMax": "2026-12-29"
   },
   "zones": [
     {
@@ -1413,6 +1413,27 @@
       }
     },
     {
+      "id": "1033344",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 130028.25,
+      "amountKind": "final",
+      "date": "2021-01-11",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5473561,
+        -0.5639968
+      ],
+      "place": {
+        "kind": "poi",
+        "name": "Col·legi d'Educació Infantil i Primària Eres Altes",
+        "matchedText": "Col·legi d'Educació Infantil i Primària Eres Altes",
+        "sourceId": "way-1178031442"
+      }
+    },
+    {
       "id": "4486293",
       "zones": [],
       "matchedAlias": {},
@@ -1480,6 +1501,27 @@
       }
     },
     {
+      "id": "1564500",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 18181.82,
+      "amountKind": "final",
+      "date": "2019-01-09",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.5441796,
+        -0.5689306
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carrer Major",
+        "matchedText": "Carrer Major",
+        "sourceId": "carrer-major"
+      }
+    },
+    {
       "id": "4510789",
       "zones": [],
       "matchedAlias": {},
@@ -1540,27 +1582,6 @@
         "name": "Campo de Fútbol Municipal Roberto Gil",
         "matchedText": "Campo de Fútbol Municipal Roberto Gil",
         "sourceId": "way-39586077"
-      }
-    },
-    {
-      "id": "1033344",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 130028.25,
-      "amountKind": "final",
-      "date": "2021-01-11",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5473561,
-        -0.5639968
-      ],
-      "place": {
-        "kind": "poi",
-        "name": "Col·legi d'Educació Infantil i Primària Eres Altes",
-        "matchedText": "Col·legi d'Educació Infantil i Primària Eres Altes",
-        "sourceId": "way-1178031442"
       }
     },
     {
@@ -1631,52 +1652,6 @@
       }
     },
     {
-      "id": "1564500",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 18181.82,
-      "amountKind": "final",
-      "date": "2019-01-09",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5441796,
-        -0.5689306
-      ],
-      "place": {
-        "kind": "street",
-        "name": "Carrer Major",
-        "matchedText": "Carrer Major",
-        "sourceId": "carrer-major"
-      }
-    },
-    {
-      "id": "7482558",
-      "zones": [
-        "urbanitzacio-els-pous"
-      ],
-      "matchedAlias": {
-        "urbanitzacio-els-pous": "els pous"
-      },
-      "dana": false,
-      "amount": 7062.52,
-      "amountKind": "final",
-      "date": "2025-02-20",
-      "contractType": "services",
-      "categoryTitle": "agriculture",
-      "point": [
-        39.5233167,
-        -0.5191743
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Urbanització Els Pous",
-        "matchedText": "Urbanització Els Pous",
-        "sourceId": "urbanitzacio-els-pous"
-      }
-    },
-    {
       "id": "266371",
       "zones": [],
       "matchedAlias": {},
@@ -1716,6 +1691,31 @@
         "name": "Col·legi d'Educació Infantil i Primària Mas d’Escoto",
         "matchedText": "Col·legi d'Educació Infantil i Primària Mas d’Escoto",
         "sourceId": "way-903588096"
+      }
+    },
+    {
+      "id": "506691",
+      "zones": [
+        "l-oliveral"
+      ],
+      "matchedAlias": {
+        "l-oliveral": "oliveral"
+      },
+      "dana": false,
+      "amount": 39450.5,
+      "amountKind": "final",
+      "date": "2019-01-17",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.4710524,
+        -0.5366921
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "l'Oliveral",
+        "matchedText": "l'Oliveral",
+        "sourceId": "l-oliveral"
       }
     },
     {
@@ -1786,31 +1786,6 @@
       }
     },
     {
-      "id": "1891608#4538711",
-      "zones": [
-        "el-pou-d-escoto"
-      ],
-      "matchedAlias": {
-        "el-pou-d-escoto": "pou d escoto"
-      },
-      "dana": false,
-      "amount": 10471.95,
-      "amountKind": "final",
-      "date": "2023-04-26",
-      "contractType": "supplies",
-      "categoryTitle": "electrical",
-      "point": [
-        39.5484628,
-        -0.5909944
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "el Pou d'Escoto",
-        "matchedText": "el Pou d'Escoto",
-        "sourceId": "el-pou-d-escoto"
-      }
-    },
-    {
       "id": "462533",
       "zones": [],
       "matchedAlias": {},
@@ -1829,31 +1804,6 @@
         "name": "Polideportivo Municipal",
         "matchedText": "Polideportivo Municipal",
         "sourceId": "way-39586076"
-      }
-    },
-    {
-      "id": "506691",
-      "zones": [
-        "l-oliveral"
-      ],
-      "matchedAlias": {
-        "l-oliveral": "oliveral"
-      },
-      "dana": false,
-      "amount": 39450.5,
-      "amountKind": "final",
-      "date": "2019-01-17",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.4710524,
-        -0.5366921
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "l'Oliveral",
-        "matchedText": "l'Oliveral",
-        "sourceId": "l-oliveral"
       }
     },
     {
@@ -1987,6 +1937,31 @@
       }
     },
     {
+      "id": "7482558",
+      "zones": [
+        "urbanitzacio-els-pous"
+      ],
+      "matchedAlias": {
+        "urbanitzacio-els-pous": "els pous"
+      },
+      "dana": false,
+      "amount": 7062.52,
+      "amountKind": "final",
+      "date": "2025-02-20",
+      "contractType": "services",
+      "categoryTitle": "agriculture",
+      "point": [
+        39.5233167,
+        -0.5191743
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Urbanització Els Pous",
+        "matchedText": "Urbanització Els Pous",
+        "sourceId": "urbanitzacio-els-pous"
+      }
+    },
+    {
       "id": "1562430",
       "zones": [],
       "matchedAlias": {},
@@ -2008,27 +1983,6 @@
       }
     },
     {
-      "id": "1619842",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 25920,
-      "amountKind": "final",
-      "date": "2022-01-07",
-      "contractType": "supplies",
-      "categoryTitle": "culture",
-      "point": [
-        39.5239906,
-        -0.5171613
-      ],
-      "place": {
-        "kind": "street",
-        "name": "Carrer del Lliri Groc",
-        "matchedText": "Carrer del Lliri Groc",
-        "sourceId": "carrer-del-lliri-groc"
-      }
-    },
-    {
       "id": "2460010",
       "zones": [],
       "matchedAlias": {},
@@ -2047,6 +2001,27 @@
         "name": "Cementerio de San Jaime",
         "matchedText": "Cementerio de San Jaime",
         "sourceId": "way-740051593"
+      }
+    },
+    {
+      "id": "1619842",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 25920,
+      "amountKind": "final",
+      "date": "2022-01-07",
+      "contractType": "supplies",
+      "categoryTitle": "culture",
+      "point": [
+        39.5239906,
+        -0.5171613
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carrer del Lliri Groc",
+        "matchedText": "Carrer del Lliri Groc",
+        "sourceId": "carrer-del-lliri-groc"
       }
     },
     {
@@ -2156,27 +2131,6 @@
         "name": "Castillo de Riba-roja de Túria",
         "matchedText": "Castillo de Riba-roja de Túria",
         "sourceId": "castell-de-riba-roja"
-      }
-    },
-    {
-      "id": "5247428",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 11851.21,
-      "amountKind": "final",
-      "date": "2023-11-06",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.50646,
-        -0.56416
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "La Canyada de l'Anguila",
-        "matchedText": "La Canyada de l'Anguila",
-        "sourceId": "canyada-de-l-anguila"
       }
     },
     {
@@ -2290,27 +2244,6 @@
         "name": "l'Oliveral",
         "matchedText": "l'Oliveral",
         "sourceId": "l-oliveral"
-      }
-    },
-    {
-      "id": "554861",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 6500,
-      "amountKind": "final",
-      "date": "2018-04-11",
-      "contractType": "services",
-      "categoryTitle": "other",
-      "point": [
-        39.47822,
-        -0.58302
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Polígono Industrial Masía Baló",
-        "matchedText": "Polígono Industrial Masía Baló",
-        "sourceId": "poligon-industrial-masia-balo"
       }
     },
     {
@@ -2439,6 +2372,27 @@
         "name": "Col·legi d'Educació Infantil i Primària Cervantes",
         "matchedText": "Col·legi d'Educació Infantil i Primària Cervantes",
         "sourceId": "way-1097452806"
+      }
+    },
+    {
+      "id": "554861",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 6500,
+      "amountKind": "final",
+      "date": "2018-04-11",
+      "contractType": "services",
+      "categoryTitle": "other",
+      "point": [
+        39.47822,
+        -0.58302
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Polígono Industrial Masía Baló",
+        "matchedText": "Polígono Industrial Masía Baló",
+        "sourceId": "poligon-industrial-masia-balo"
       }
     },
     {
@@ -2769,31 +2723,6 @@
       }
     },
     {
-      "id": "1705904",
-      "zones": [
-        "urbanitzacio-entretarongers"
-      ],
-      "matchedAlias": {
-        "urbanitzacio-entretarongers": "entrenaranjos"
-      },
-      "dana": false,
-      "amount": 103920,
-      "amountKind": "final",
-      "date": "2022-06-07",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5533441,
-        -0.5383653
-      ],
-      "place": {
-        "kind": "urbanizacion",
-        "name": "Urbanització Entretarongers",
-        "matchedText": "Urbanització Entretarongers",
-        "sourceId": "urbanitzacio-entretarongers"
-      }
-    },
-    {
       "id": "310978",
       "zones": [],
       "matchedAlias": {},
@@ -2833,6 +2762,31 @@
         "name": "Cementerio de San Jaime",
         "matchedText": "Cementerio de San Jaime",
         "sourceId": "way-740051593"
+      }
+    },
+    {
+      "id": "1705904",
+      "zones": [
+        "urbanitzacio-entretarongers"
+      ],
+      "matchedAlias": {
+        "urbanitzacio-entretarongers": "entrenaranjos"
+      },
+      "dana": false,
+      "amount": 103920,
+      "amountKind": "final",
+      "date": "2022-06-07",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5533441,
+        -0.5383653
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "Urbanització Entretarongers",
+        "matchedText": "Urbanització Entretarongers",
+        "sourceId": "urbanitzacio-entretarongers"
       }
     },
     {
@@ -2907,6 +2861,73 @@
       }
     },
     {
+      "id": "5247428",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 11851.21,
+      "amountKind": "final",
+      "date": "2023-11-06",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.50646,
+        -0.56416
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "La Canyada de l'Anguila",
+        "matchedText": "La Canyada de l'Anguila",
+        "sourceId": "canyada-de-l-anguila"
+      }
+    },
+    {
+      "id": "1999#544741",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 12108.13,
+      "amountKind": "final",
+      "date": "2019-06-05",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5465928,
+        -0.572529
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carrer del Cronista Cerveró",
+        "matchedText": "Carrer del Cronista Cerveró",
+        "sourceId": "carrer-del-cronista-cervero"
+      }
+    },
+    {
+      "id": "1891608#4538711",
+      "zones": [
+        "el-pou-d-escoto"
+      ],
+      "matchedAlias": {
+        "el-pou-d-escoto": "pou d escoto"
+      },
+      "dana": false,
+      "amount": 10471.95,
+      "amountKind": "final",
+      "date": "2023-04-26",
+      "contractType": "supplies",
+      "categoryTitle": "electrical",
+      "point": [
+        39.5484628,
+        -0.5909944
+      ],
+      "place": {
+        "kind": "urbanizacion",
+        "name": "el Pou d'Escoto",
+        "matchedText": "el Pou d'Escoto",
+        "sourceId": "el-pou-d-escoto"
+      }
+    },
+    {
       "id": "77637",
       "zones": [
         "urbanitzacio-entretarongers"
@@ -2929,6 +2950,46 @@
         "name": "Urbanització Entretarongers",
         "matchedText": "Urbanització Entretarongers",
         "sourceId": "urbanitzacio-entretarongers"
+      }
+    },
+    {
+      "id": "1554203",
+      "zones": [
+        "urbanitzacio-valencia-la-vella",
+        "poligono-industrial-entrevias"
+      ],
+      "matchedAlias": {
+        "urbanitzacio-valencia-la-vella": "valencia la vella",
+        "poligono-industrial-entrevias": "entrevias"
+      },
+      "dana": false,
+      "amount": 54552.7,
+      "amountKind": "final",
+      "date": "2022-01-11",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": null,
+      "place": null
+    },
+    {
+      "id": "9975923",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 24020.82,
+      "amountKind": "final",
+      "date": "2026-04-20",
+      "contractType": "construction",
+      "categoryTitle": "construction",
+      "point": [
+        39.5433045,
+        -0.5757486
+      ],
+      "place": {
+        "kind": "poi",
+        "name": "Complex Esportiu La Mallà",
+        "matchedText": "Complex Esportiu La Mallà",
+        "sourceId": "way-1095351062"
       }
     },
     {
@@ -3208,27 +3269,6 @@
       }
     },
     {
-      "id": "1999#544741",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 12108.13,
-      "amountKind": "final",
-      "date": "2019-06-05",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5465928,
-        -0.572529
-      ],
-      "place": {
-        "kind": "street",
-        "name": "Carrer del Cronista Cerveró",
-        "matchedText": "Carrer del Cronista Cerveró",
-        "sourceId": "carrer-del-cronista-cervero"
-      }
-    },
-    {
       "id": "8619260",
       "zones": [
         "urbanitzacio-la-reva"
@@ -3487,27 +3527,6 @@
       }
     },
     {
-      "id": "649191",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 7997,
-      "amountKind": "final",
-      "date": "2019-03-30",
-      "contractType": "construction",
-      "categoryTitle": "other",
-      "point": [
-        39.5465928,
-        -0.572529
-      ],
-      "place": {
-        "kind": "street",
-        "name": "Carrer del Cronista Cerveró",
-        "matchedText": "Carrer del Cronista Cerveró",
-        "sourceId": "carrer-del-cronista-cervero"
-      }
-    },
-    {
       "id": "4811930",
       "zones": [
         "el-molinet"
@@ -3533,6 +3552,27 @@
       }
     },
     {
+      "id": "649191",
+      "zones": [],
+      "matchedAlias": {},
+      "dana": false,
+      "amount": 7997,
+      "amountKind": "final",
+      "date": "2019-03-30",
+      "contractType": "construction",
+      "categoryTitle": "other",
+      "point": [
+        39.5465928,
+        -0.572529
+      ],
+      "place": {
+        "kind": "street",
+        "name": "Carrer del Cronista Cerveró",
+        "matchedText": "Carrer del Cronista Cerveró",
+        "sourceId": "carrer-del-cronista-cervero"
+      }
+    },
+    {
       "id": "4598693",
       "zones": [
         "urbanitzacio-els-pous",
@@ -3550,54 +3590,14 @@
       "categoryTitle": "environment",
       "point": null,
       "place": null
-    },
-    {
-      "id": "1554203",
-      "zones": [
-        "urbanitzacio-valencia-la-vella",
-        "poligono-industrial-entrevias"
-      ],
-      "matchedAlias": {
-        "urbanitzacio-valencia-la-vella": "valencia la vella",
-        "poligono-industrial-entrevias": "entrevias"
-      },
-      "dana": false,
-      "amount": 54552.7,
-      "amountKind": "final",
-      "date": "2022-01-11",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": null,
-      "place": null
-    },
-    {
-      "id": "9975923",
-      "zones": [],
-      "matchedAlias": {},
-      "dana": false,
-      "amount": 24020.82,
-      "amountKind": "final",
-      "date": "2026-04-20",
-      "contractType": "construction",
-      "categoryTitle": "construction",
-      "point": [
-        39.5433045,
-        -0.5757486
-      ],
-      "place": {
-        "kind": "poi",
-        "name": "Complex Esportiu La Mallà",
-        "matchedText": "Complex Esportiu La Mallà",
-        "sourceId": "way-1095351062"
-      }
     }
   ],
   "builtFrom": {
-    "civic-poi.json": "5d99047ea6e2",
+    "civic-poi.json": "870aaf5409a9",
     "gazetteer-supplement.json": "b3013a1e0efe",
-    "geo.json": "6639233a4159",
+    "geo.json": "da84e7c92ea6",
     "place-overrides.json": "5878849f1684",
-    "streets.json": "ccdce6a84831",
-    "tenders.json": "3e1e938b6442"
+    "streets.json": "d7eea9b295f8",
+    "tenders.json": "174e3cd6d6f6"
   }
 }
