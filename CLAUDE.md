@@ -459,10 +459,11 @@ Beyond those:
   comment on an issue with text taken from it. Keep new claim types wired the
   same way.
 - **The pleno-vote form only adds, and a published vote is corrected in place
-  and signed by a person** (`corregir-voto`, `corregir-resultado`,
-  `retract-vote`). Nothing checks the vote against its source, so approving a
-  form means opening the document. When correcting, cite the acta. No command
-  adds a new deadline to a published vote.
+  and signed by a person** (`corregir-voto`, `corregir-resultado`).
+  `retract-vote` withdraws one; lifting a withdrawal takes a person. The form
+  does not check the vote against its source, so approving one means opening the
+  document. When correcting, cite the acta. No command adds a new deadline to a
+  published vote.
 - **Read `.claude/rules/replicas-y-votos.md` before running or changing any
   reply or vote command.** It has the full mechanics and loads by itself only
   with their files.
