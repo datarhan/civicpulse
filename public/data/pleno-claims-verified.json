@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-17T10:28:26.399Z",
-  "baseHuella": "35ae30e29c9e",
-  "composedAt": "2026-12-27T11:36:48.201Z",
+  "generatedAt": "2026-12-31T08:50:33.596Z",
+  "baseHuella": "ec3cb750303b",
+  "composedAt": "2026-12-31T08:50:35.023Z",
   "source": {
     "description": "Fact-check verdicts for every pleno-claims-suggestions.json entry. Cross-references against tenders / BDNS / budget / promises. Pure deterministic — no LLM judgement.",
     "contract": "Machine-written verdicts; a curator reviews before surfacing contradicho or promesa-repetida editorially."
@@ -18369,8 +18369,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=56xTbbVhVpxxseVhcqrkhw%3D%3D",
-            "snippet": "Contratación servicio dirección de obra y dirección de ejecución material, coordinación en seguridad \ny salud para proyecto de obras “Reconstrucción de vallados de parcelas en los polígonos industriales tras los daños sufridos tras la DANA en el T.M. de Riba-roja de Túria (Valencia)” - Ctto92/2026. · Ayuntamiento de Riba-roja de Túria · José Luis Moreno Delgado · architecture · 4588 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=noZHIbkex4zgL1BHd3qjQA%3D%3D",
+            "snippet": "Contrato, de carácter menor, para la ejecución de las obras del proyecto de “Reconstrucción de muros y reparación de nichos en el cementerio municipal de Riba-roja de Túria” (Ctto.23M/2024) · Ayuntamiento de Riba-roja de Túria · Construcciones Arnau&amp;March, S.L. · construction · 20.367 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -18448,8 +18448,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=56xTbbVhVpxxseVhcqrkhw%3D%3D",
-            "snippet": "Contratación servicio dirección de obra y dirección de ejecución material, coordinación en seguridad \ny salud para proyecto de obras “Reconstrucción de vallados de parcelas en los polígonos industriales tras los daños sufridos tras la DANA en el T.M. de Riba-roja de Túria (Valencia)” - Ctto92/2026. · Ayuntamiento de Riba-roja de Túria · José Luis Moreno Delgado · architecture · 4588 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=noZHIbkex4zgL1BHd3qjQA%3D%3D",
+            "snippet": "Contrato, de carácter menor, para la ejecución de las obras del proyecto de “Reconstrucción de muros y reparación de nichos en el cementerio municipal de Riba-roja de Túria” (Ctto.23M/2024) · Ayuntamiento de Riba-roja de Túria · Construcciones Arnau&amp;March, S.L. · construction · 20.367 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -21355,8 +21355,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nsi1cQdvUjpxseVhcqrkhw%3D%3D",
-            "snippet": "Formalización del contrato verbal de emergencia, de las actuaciones de emergencia del Servicio Municipal de Agua Potable, por efectos de la DANA en el Polígono Industrial Sector 13 de Riba-roja de Túria, a favor de HIDRAQUA GESTION INTEGRAL DE AGUAS DE LEVANTE con CIF nº A53223764. (Ctto. 50V-2024 -SIGA 6417/2024/GEN). · Ayuntamiento de Riba-roja de Túria · HIDRAQUA, GESTIÓN INTEGRAL DE AGUAS DE LEVANTE,S.A. · environment · 20.666 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pK1YW0Z3femXQV0WE7lYPw%3D%3D",
+            "snippet": "contrato de concesión del servicio público de abastecimiento de agua potable, servicio de gestión de alcantarillado , control de vertidos y depuración del municipio Riba-roja de Túria, por procedimiento abierto, mejor relación calidad-precio, varios criterios de adjudicación y con cláusulas medioambientales y con condición especial de ejecución de carácter medioambiental y social. · Ayuntamiento de Riba-roja de Túria · HIDRAQUA, GESTIÓN INTEGRAL DE AGUAS DE LEVANTE,S.A. · public_services · 55.685.179 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -21394,8 +21394,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=nsi1cQdvUjpxseVhcqrkhw%3D%3D",
-            "snippet": "Formalización del contrato verbal de emergencia, de las actuaciones de emergencia del Servicio Municipal de Agua Potable, por efectos de la DANA en el Polígono Industrial Sector 13 de Riba-roja de Túria, a favor de HIDRAQUA GESTION INTEGRAL DE AGUAS DE LEVANTE con CIF nº A53223764. (Ctto. 50V-2024 -SIGA 6417/2024/GEN). · Ayuntamiento de Riba-roja de Túria · HIDRAQUA, GESTIÓN INTEGRAL DE AGUAS DE LEVANTE,S.A. · environment · 20.666 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=pK1YW0Z3femXQV0WE7lYPw%3D%3D",
+            "snippet": "contrato de concesión del servicio público de abastecimiento de agua potable, servicio de gestión de alcantarillado , control de vertidos y depuración del municipio Riba-roja de Túria, por procedimiento abierto, mejor relación calidad-precio, varios criterios de adjudicación y con cláusulas medioambientales y con condición especial de ejecución de carácter medioambiental y social. · Ayuntamiento de Riba-roja de Túria · HIDRAQUA, GESTIÓN INTEGRAL DE AGUAS DE LEVANTE,S.A. · public_services · 55.685.179 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -22423,8 +22423,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=KUffDmiZ4Odq1DdmE7eaXg%3D%3D",
-            "snippet": "Obras de Cubierta Pistas de Pádel de Riba-roja de Túria, por procedimiento abierto simplificado, varios criterios de adjudicación, con condición de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 11 de “Ciudades y comunidades sostenibles” · Ayuntamiento de Riba-roja de Túria · INVESTIGACION Y GESTION DE RESIDUOS, S.A. · construction · 141.000 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=G%2BmnRyGH352ExvMJXBMHHQ%3D%3D",
+            "snippet": "Contrato adquisición de 320 contendores de carga lateral para el servicio de recogida de residuos en Riba-roja de Túria, así como la retirada y gestión del actual parque existente. · Ayuntamiento de Riba-roja de Túria · construction · 464.000 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -67913,7 +67913,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zObCw4gxc5XgL1BHd3qjQA%3D%3D",
-            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENDLY SL · architecture · 8500 €",
+            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENDLY, S.L. · architecture · 8500 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -68251,7 +68251,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=zObCw4gxc5XgL1BHd3qjQA%3D%3D",
-            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENDLY SL · architecture · 8500 €",
+            "snippet": "Contrato para la prestación del servicio de consultoría para solicitud ayudas FEDER para actuaciones de las entidades locales especialmente afectadas por la DANA través de contrato derivado del Sistema Dinámico de Adquisición de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales. (Ctto. 146/2025 – ESDA1/2025). · Ayuntamiento de Riba-roja de Túria · TECHFRIENDLY, S.L. · architecture · 8500 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -100234,8 +100234,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=czdZT44wsgAtm4eBPtV6eQ%3D%3D",
-            "snippet": "Contratación servicio dirección obra y dirección ejecución material, coordinación en seguridad y salud para el proyecto obras Instalación de pérgolas con vegetación autóctona como refugio climático en Riba-roja de Túria (Valencia), derivado del SDA de servicios de arquitectura e ingeniería, consultoría y asistencia técnica a las diferentes áreas municipales (Ctto94/2026). · Ayuntamiento de Riba-roja de Túria · José Luis Moreno Delgado · architecture · 1742 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=%2FkhmkNb0THlJ8Trn0ZPzLw%3D%3D",
+            "snippet": "Contratación de las Obras de reurbanización y mejora de la calle Joan Martorell a la calle Sagunto por procedimiento abierto simplificado, varios criterios de adjudicación, con condición de ejecución de carácter social y medioambiental, contribuyendo al cumplimiento del ODS 11 de Ciudades y comunidades sostenibles de la Agenda 2030, por tramitación ordinaria (Ctto. 37/2026) · Ayuntamiento de Riba-roja de Túria · construction · 964.851 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -125945,8 +125945,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5dHMlg8mKGsQyBAnWzHfCg%3D%3D",
-            "snippet": "Contrato menor de obras de reposición de alumbrado público en zona industrial de Riba-roja de Túria, como actuaciones de emergencia tras daños por la DANA (Ctto. 168M/2025). · Ayuntamiento de Riba-roja de Túria · INSDAGAR SOCIEDAD LIMITADA · construction · 39.605 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XxhtCkJuMDVVkTabT%2FRM8A%3D%3D",
+            "snippet": "Servicio de limpieza de caminos y viales como consecuencia del temporal de lluvias (DANA) producido el pasado 29 de octubre de 2024 mediante tramitación de emergencia, a favor de Obras y Servicios Sercyoval, S.L. con CIF B96852876 · Ayuntamiento de Riba-roja de Túria · OBRAS Y SERVICIOS SERCYOVAL SOCIEDAD LIMITADA · environment · 240.969 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -129136,8 +129136,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=BXRNnYuo8hkBPRBxZ4nJ%2Fg%3D%3D",
-            "snippet": "Contrato privado de arrendamiento bien inmueble para dotar de aulas adicionales para el Conservatorio de Música y Danza · Ayuntamiento de Riba-roja de Túria · Construcciones Bodí, S.L. · real_estate · 12.304 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=2Z0b%2FOCITAEBPRBxZ4nJ%2Fg%3D%3D",
+            "snippet": "Contrato privado de arrendamiento bien inmueble para dotar de aulas adicionales para el Conservatorio de \nMúsica y Danza, por procedimiento abierto, mejor relación calidad-precio, varios criterios de adjudicación. · Ayuntamiento de Riba-roja de Túria · real_estate · 61.336 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -129898,8 +129898,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5ELLOtridrPzAq95uGTrDQ%3D%3D",
-            "snippet": "Contrato de obras, de carácter menor, de habilitación de tres espacios para el conservatorio profesional municipal en el edificio Casa de la Cultura. · Ayuntamiento de Riba-roja de Túria · Licitaciones y Obras Hambit, S.L. · construction · 39.900 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=CxPUq8yjFygQK2TEfXGy%2BA%3D%3D",
+            "snippet": "Obras de restauración y conservación del edificio Escuela Municipal de Música y Conservatorio Profesional Municipal de Música · Ayuntamiento de Riba-roja de Túria · construction · 53.652 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -139135,7 +139135,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=7t0981qTMJ0uf4aBO%2BvQlQ%3D%3D",
-            "snippet": "Contrato de suministro de paneles individuales de acceso para el yacimiento arqueológico de Valencia la vella destinado al departamento de Turismo, por procedimiento abierto súper simplificado, mejor relación calidad-precio, un único criterio de adjudicación, con condición especial de ejecución de carácter medioambiental, contribuyendo al cumplimiento del ODS 11 relativo a lograr que las ciudades sean sostenibles. (Ctto 58-2021) · Ayuntamiento de Riba-roja de Túria · CM PLASTIK RECYCLING, S.L. · construction · 21.820 €",
+            "snippet": "Contrato de suministro de paneles individuales de acceso para el yacimiento arqueológico de Valencia la vella destinado al departamento de Turismo, por procedimiento abierto súper simplificado, mejor relación calidad-precio, un único criterio de adjudicación, con condición especial de ejecución de carácter medioambiental, contribuyendo al cumplimiento del ODS 11 relativo a lograr que las ciudades sean sostenibles. (Ctto 58-2021) · Ayuntamiento de Riba-roja de Túria · construction · 25.623 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -192647,7 +192647,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=05AJhpHeBL57h85%2Fpmmsfw%3D%3D",
-            "snippet": "Contrato de servicio “Programa del mayor: actividades formativas, culturales, lúdicas y de promoción de la salud física y mental para el colectivo de mayores” por procedimiento abierto, simplificado mejor relación calidad-precio, varios criterios de adjudicación con cláusulas sociales como criterio de adjudicación y con condición especial de ejecución de carácter social. · Ayuntamiento de Riba-roja de Túria · SERGEVAMA, S.L. · culture · 30.700 €",
+            "snippet": "Contrato de servicio “Programa del mayor: actividades formativas, culturales, lúdicas y de promoción de la salud física y mental para el colectivo de mayores” por procedimiento abierto, simplificado mejor relación calidad-precio, varios criterios de adjudicación con cláusulas sociales como criterio de adjudicación y con condición especial de ejecución de carácter social. · Ayuntamiento de Riba-roja de Túria · culture · 33.141 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -207140,7 +207140,7 @@
           {
             "kind": "tender",
             "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=dukyIWQ3V8T%2Fa9DgO%2BoYKQ%3D%3D",
-            "snippet": "Contrato verbal de servicio de oficiales con maquinaria para limpiar y recoger escombro en la vía pública (Els Pous, c/ Ànimes y Pedanía del Oliveral) como consecuencia del temporal de lluvias (DANA) producido el pasado 29 de octubre de 2024 mediante tramitación de emergencia, a favor de Becsa, S.A. con CIF A46041711 · Ayuntamiento de Riba-roja de Túria · BECSA SA · environment · estado: awarded",
+            "snippet": "Contrato verbal de servicio de oficiales con maquinaria para limpiar y recoger escombro en la vía pública (Els Pous, c/ Ànimes y Pedanía del Oliveral) como consecuencia del temporal de lluvias (DANA) producido el pasado 29 de octubre de 2024 mediante tramitación de emergencia, a favor de Becsa, S.A. con CIF A46041711 · Ayuntamiento de Riba-roja de Túria · SIMON SANCHEZ JOVE · environment · estado: awarded",
             "similarity": 1,
             "stance": "checked"
           }
@@ -217025,7 +217025,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 17,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "que equivale a ciento cincuenta y dos mil seiscientos diecisiete Euros",
         "context": "compensación del CO2, de acuerdo con la ordenanza municipal, que equivale a ciento cincuenta y dos mil seiscientos diecisiete Euros.",
         "topic": "medio-ambiente",
@@ -217061,7 +217061,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 20,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "con un ahorro neto logrado de quinientos nueve mil euros",
         "context": "con un ahorro neto logrado de quinientos nueve mil euros. Eso es todo, gracias.",
         "topic": "fiscal",
@@ -217163,7 +217163,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 18,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "el presupuesto base de licitación de los contratos fue de seis millones sesenta y seis mil euros.",
         "context": "Y este pasado año el presupuesto base de licitación de los contratos fue de seis millones sesenta y seis mil euros. La adjudicación se quedó en cinco millones quinientos cincuenta y seis mil,",
         "topic": "fiscal",
@@ -217199,7 +217199,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 18,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "La adjudicación se quedó en cinco millones quinientos cincuenta y seis mil,",
         "context": "el presupuesto base de licitación de los contratos fue de seis millones sesenta y seis mil euros. La adjudicación se quedó en cinco millones quinientos cincuenta y seis mil, con un ahorro neto logrado de quinientos nueve mil euros.",
         "topic": "fiscal",
@@ -217271,7 +217271,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 19,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "el presupuesto base de licitación de los contratos fue de seis millones sesenta y seis mil euros.",
         "context": "Al presentar la comparativa de actividad contractual 2019-2024, se afirma que el presupuesto base de licitación del año pasado (2024) ascendió a 6.066.000 euros.",
         "topic": "transparencia",
@@ -217307,7 +217307,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 19,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "La adjudicación se quedó en cinco millones quinientos cincuenta y seis mil,",
         "context": "Continuando con la comparativa de actividad contractual, se indica que frente al presupuesto base de licitación, el importe final de adjudicación de los contratos de 2024 fue de 5.556.000 euros.",
         "topic": "transparencia",
@@ -217343,7 +217343,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 19,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PSOE",
         "verbatim": "con un ahorro neto logrado de quinientos nueve mil euros.",
         "context": "Tras citar presupuesto base de licitación y adjudicación de los contratos de 2024, se concluye que el ahorro neto logrado fue de 509.000 euros.",
         "topic": "transparencia",
@@ -218275,7 +218275,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 44,
         "type": "acusacion_publica",
-        "speakerGroup": null,
+        "speakerGroup": "PP",
         "verbatim": "som un referent, en boca de vostès, som un referent en contratació en tot el àmbit nacional",
         "context": "vostès diuen que la mitja percentual de l'Ajuntament és igual o similar a ajuntaments del nostre nivell. Sí, però nosaltres som un referent, en boca de vostès, som un referent en contratació en tot el àmbit nacional.",
         "topic": "transparencia",
@@ -218307,7 +218307,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 44,
         "type": "acusacion_publica",
-        "speakerGroup": null,
+        "speakerGroup": "PP",
         "verbatim": "La realitat és que fem la mateixa mitja de contractes que qualsevol ajuntament del nostre nivell, del nostre nivell com a pressupost i com a municipi.",
         "context": "I a lo millor internacional, si vostès volen. La realitat és que fem la mateixa mitja de contractes que qualsevol ajuntament del nostre nivell, del nostre nivell com a pressupost i com a municipi.",
         "topic": "transparencia",
@@ -218342,7 +218342,7 @@
         "plenoDate": "2025-06-02",
         "segmentIndex": 45,
         "type": "afirmacion_numerica",
-        "speakerGroup": null,
+        "speakerGroup": "PP",
         "verbatim": "La realitat és que fem la mateixa mitja de contractes que qualsevol ajuntament del nostre nivell, del nostre nivell com a pressupost i com a municipi.",
         "context": "I a lo millor internacional, si vostès volen. La realitat és que fem la mateixa mitja de contractes que qualsevol ajuntament del nostre nivell, del nostre nivell com a pressupost i com a municipi.",
         "topic": "transparencia",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:36:54.325Z",
+  "generatedAt": "2026-12-31T08:50:53.996Z",
   "version": "1",
   "plenoId": "1qi8axv",
   "plenoDate": "2025-12-23",
@@ -2951,8 +2951,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=5dHMlg8mKGsQyBAnWzHfCg%3D%3D",
-            "snippet": "Contrato menor de obras de reposición de alumbrado público en zona industrial de Riba-roja de Túria, como actuaciones de emergencia tras daños por la DANA (Ctto. 168M/2025). · Ayuntamiento de Riba-roja de Túria · INSDAGAR SOCIEDAD LIMITADA · construction · 39.605 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=XxhtCkJuMDVVkTabT%2FRM8A%3D%3D",
+            "snippet": "Servicio de limpieza de caminos y viales como consecuencia del temporal de lluvias (DANA) producido el pasado 29 de octubre de 2024 mediante tramitación de emergencia, a favor de Obras y Servicios Sercyoval, S.L. con CIF B96852876 · Ayuntamiento de Riba-roja de Túria · OBRAS Y SERVICIOS SERCYOVAL SOCIEDAD LIMITADA · environment · 240.969 €",
             "similarity": 1,
             "stance": "checked"
           }

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:36:54.325Z",
+  "generatedAt": "2026-12-31T08:50:53.996Z",
   "version": "1",
   "plenos": [
     {
@@ -90,7 +90,7 @@
         "medio-ambiente": 7,
         "seguridad": 1
       },
-      "bytes": 153324
+      "bytes": 153120
     },
     {
       "plenoId": "15uvjew",
@@ -123,7 +123,7 @@
         "movilidad": 4,
         "salud": 1
       },
-      "bytes": 416080
+      "bytes": 416092
     },
     {
       "plenoId": "brxx5g",
@@ -264,7 +264,7 @@
         "empleo": 3,
         "movilidad": 1
       },
-      "bytes": 324301
+      "bytes": 324307
     },
     {
       "plenoId": "ma87e0",
@@ -389,7 +389,7 @@
         "cultura": 6,
         "educacion": 2
       },
-      "bytes": 347437
+      "bytes": 347407
     },
     {
       "plenoId": "1pe3qs8",
@@ -458,7 +458,7 @@
         "salud": 1,
         "cultura": 2
       },
-      "bytes": 204022
+      "bytes": 204097
     },
     {
       "plenoId": "qz6weg",
@@ -492,7 +492,7 @@
         "movilidad": 2,
         "seguridad": 1
       },
-      "bytes": 476370
+      "bytes": 476352
     },
     {
       "plenoId": "1du4rf5",
@@ -617,7 +617,7 @@
         "vivienda": 3,
         "salud": 1
       },
-      "bytes": 287646
+      "bytes": 287627
     },
     {
       "plenoId": "anrfd5",
@@ -703,7 +703,7 @@
         "empleo": 7,
         "seguridad": 2
       },
-      "bytes": 258948
+      "bytes": 258962
     },
     {
       "plenoId": "1uqimx0",

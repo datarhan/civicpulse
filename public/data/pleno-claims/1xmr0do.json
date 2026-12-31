@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:36:54.325Z",
+  "generatedAt": "2026-12-31T08:50:53.996Z",
   "version": "1",
   "plenoId": "1xmr0do",
   "plenoDate": "2026-09-07",
@@ -1782,8 +1782,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=56xTbbVhVpxxseVhcqrkhw%3D%3D",
-            "snippet": "Contratación servicio dirección de obra y dirección de ejecución material, coordinación en seguridad \ny salud para proyecto de obras “Reconstrucción de vallados de parcelas en los polígonos industriales tras los daños sufridos tras la DANA en el T.M. de Riba-roja de Túria (Valencia)” - Ctto92/2026. · Ayuntamiento de Riba-roja de Túria · José Luis Moreno Delgado · architecture · 4588 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=noZHIbkex4zgL1BHd3qjQA%3D%3D",
+            "snippet": "Contrato, de carácter menor, para la ejecución de las obras del proyecto de “Reconstrucción de muros y reparación de nichos en el cementerio municipal de Riba-roja de Túria” (Ctto.23M/2024) · Ayuntamiento de Riba-roja de Túria · Construcciones Arnau&amp;March, S.L. · construction · 20.367 €",
             "similarity": 1,
             "stance": "checked"
           }
@@ -1828,8 +1828,8 @@
         "evidence": [
           {
             "kind": "tender",
-            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=56xTbbVhVpxxseVhcqrkhw%3D%3D",
-            "snippet": "Contratación servicio dirección de obra y dirección de ejecución material, coordinación en seguridad \ny salud para proyecto de obras “Reconstrucción de vallados de parcelas en los polígonos industriales tras los daños sufridos tras la DANA en el T.M. de Riba-roja de Túria (Valencia)” - Ctto92/2026. · Ayuntamiento de Riba-roja de Túria · José Luis Moreno Delgado · architecture · 4588 €",
+            "ref": "https://contrataciondelestado.es/wps/poc?uri=deeplink:detalle_licitacion&idEvl=noZHIbkex4zgL1BHd3qjQA%3D%3D",
+            "snippet": "Contrato, de carácter menor, para la ejecución de las obras del proyecto de “Reconstrucción de muros y reparación de nichos en el cementerio municipal de Riba-roja de Túria” (Ctto.23M/2024) · Ayuntamiento de Riba-roja de Túria · Construcciones Arnau&amp;March, S.L. · construction · 20.367 €",
             "similarity": 1,
             "stance": "checked"
           }
