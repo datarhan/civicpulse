@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T12:22:23.798Z",
+  "generatedAt": "2026-12-31T08:34:04.509Z",
   "windowDays": 30,
   "articles": [
     {
@@ -1055,56 +1055,22 @@
         "opinionFraction": 0
       },
       "score": 3
-    },
-    {
-      "articleId": "f75wfc",
-      "articleFingerprint": "c5gw40",
-      "outlet": "Valencia Plaza",
-      "outletHost": "valenciaplaza.com",
-      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPQmNvdTR6N2Vjd3lYRnZPVEJSN19MWXpwTnJtd3o1N0pIeEhMNk9hbzBldkgzVkVDdkpUOW1wVDZwNGhhVnI4VUNVaHk2ZGdLMlVmU1l6WXBQN2VxRXZaV2VaR0ljanJzbTYxMW11ZDd2Q3A0TnRjVGJQeTAyR2RaaTdTbmp6UXp5RFM3ZUl2UTlYNEUxNWswMFNBbUZlVEpCbElBNVVnU3E5OFR5X1FySGtPaFdNNkVJc05yNWZnTmtDOG5mYkxGRmR3a1dpZw?oc=5",
-      "date": "2026-12-01T08:00:00.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": false,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
-    },
-    {
-      "articleId": "1davc74",
-      "articleFingerprint": "1y6z8gc",
-      "outlet": "Ayuntamiento de Riba-roja de Túria",
-      "outletHost": "ribarroja.es",
-      "url": "https://www.ribarroja.es/es/noticia/bases-para-la-concesi%C3%B3n-de-subvenciones-por-concurrencia-competitiva-para-el-fomento-del-asociacionismo-vecinal-2026",
-      "date": "2026-12-01T07:22:04.000Z",
-      "indicators": {
-        "localCoverage": false,
-        "datedArticle": true,
-        "municipalSourceMatch": false,
-        "corroboratedAcrossOutlets": null,
-        "factualClaimsPresent": true,
-        "opinionFraction": 0
-      },
-      "score": 3
     }
   ],
   "outlets": [
     {
       "outlet": "Ayuntamiento de Riba-roja de Túria",
       "outletHost": "ribarroja.es",
-      "articleCount": 27,
+      "articleCount": 26,
       "verdictCounts": {
         "verificado": 0,
-        "parcial": 3,
+        "parcial": 2,
         "contradicho": 0,
-        "sin-datos": 68,
+        "sin-datos": 66,
         "promesa-repetida": 0
       },
-      "checkedClaims": 17,
-      "meanTrustScore": 2.22,
+      "checkedClaims": 16,
+      "meanTrustScore": 2.19,
       "verifiedRatio": 0,
       "contradictedRatio": null
     },
@@ -1159,15 +1125,15 @@
     {
       "outlet": "Valencia Plaza",
       "outletHost": "valenciaplaza.com",
-      "articleCount": 4,
+      "articleCount": 3,
       "verdictCounts": {
         "verificado": 0,
         "parcial": 0,
         "contradicho": 0,
-        "sin-datos": 4,
+        "sin-datos": 3,
         "promesa-repetida": 0
       },
-      "checkedClaims": 2,
+      "checkedClaims": 1,
       "meanTrustScore": 3,
       "verifiedRatio": 0,
       "contradictedRatio": null
@@ -1334,7 +1300,7 @@
     }
   ],
   "builtFrom": {
-    "plenos-agendas.json": "3d4f3c806241",
+    "plenos-agendas.json": "825907befc7c",
     "press-claims-verified.json": "0627c8cfd716",
     "press.json": "270be5db4fe9",
     "promises.json": "2a51125112c2"
