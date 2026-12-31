@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-30T12:11:34.168Z",
+  "generatedAt": "2026-12-31T12:40:51.597Z",
   "source": {
     "url": "https://api.ted.europa.eu/v3/notices/search",
     "query": "buyer-name~\"Riba-roja\"",
     "description": "EU Tenders Electronic Daily (TED) — contracts above the EU threshold, free API, no auth."
   },
   "stats": {
-    "total": 58,
+    "total": 59,
     "byContractNature": {
-      "supplies": 20,
+      "supplies": 22,
       "services": 82,
       "works": 2
     }
@@ -166,6 +166,22 @@
       "currency": "EUR",
       "pdfUrl": "https://ted.europa.eu/es/notice/781245-2026/pdf",
       "htmlUrl": "https://ted.europa.eu/es/notice/781245-2026/notice"
+    },
+    {
+      "id": "b376e2692448",
+      "publicationNumber": "913428-2026",
+      "title": "Anuncio TED 913428-2026",
+      "buyerName": "Alcaldía del Ayuntamiento de Riba-roja de Túria",
+      "contractNature": [
+        "supplies",
+        "supplies"
+      ],
+      "publicationDate": "2026-01-01T00:00:00.000Z",
+      "dateApproximate": true,
+      "totalValueEur": 254283.35,
+      "currency": "EUR",
+      "pdfUrl": "https://ted.europa.eu/es/notice/913428-2026/pdf",
+      "htmlUrl": "https://ted.europa.eu/es/notice/913428-2026/notice"
     },
     {
       "id": "47f84b18850a",

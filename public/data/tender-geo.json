@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30T12:22:22.052Z",
+  "generatedAt": "2026-12-31T12:50:16.208Z",
   "source": {
-    "tenders": "2026-12-30T12:11:32.194Z",
-    "geo": "2026-12-30T12:12:44.300Z"
+    "tenders": "2026-12-31T12:40:50.429Z",
+    "geo": "2026-12-31T12:41:48.788Z"
   },
   "universe": {
     "totalContracts": 718,
@@ -3593,11 +3593,11 @@
     }
   ],
   "builtFrom": {
-    "civic-poi.json": "870aaf5409a9",
+    "civic-poi.json": "78606be71895",
     "gazetteer-supplement.json": "b3013a1e0efe",
-    "geo.json": "da84e7c92ea6",
+    "geo.json": "b1e4b2ffa2ed",
     "place-overrides.json": "5878849f1684",
-    "streets.json": "d7eea9b295f8",
-    "tenders.json": "174e3cd6d6f6"
+    "streets.json": "342314dd8eaa",
+    "tenders.json": "552509dde0ad"
   }
 }
