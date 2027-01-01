@@ -14,8 +14,8 @@ import { useCompetencias, indexarCompetencias, useNombresVisibles } from '../hoo
  * Vivía dentro de /eficiencia, y era el 28 % de una página que ya iba por las
  * trece pantallas. Se separa por FUENTE, que es lo único que hace del corte algo
  * comprobable y no una cuestión de gusto: /eficiencia sale entera del coste
- * efectivo de los servicios, y esto de las series PMP, de CONPREL, del perfil de
- * contratante y del estado de ejecución. Cada indicador declara su panel al
+ * efectivo de los servicios, y esto de las series PMP, del saldo de la cuenta 413,
+ * de CONPREL, del perfil de contratante y del estado de ejecución. Cada indicador declara su panel al
  * construirse (`indicadores-friccion.ts`), así que el reparto no puede
  * desincronizarse con una tabla escrita aparte.
  *
@@ -72,10 +72,11 @@ export default function Gestion() {
             DEFINITIVO—. Quien emparejaba la frase con «30,4 %» leía «un 30 % de lo
             aprobado», y contra lo aprobado sería la mitad. Señalado por la
             revisión lectora el 20-09-2026; ver tests/gestion-entradilla.test.js. */}
-        Cuánto tarda en pagar, cuánto dedica por vecino, cuánta competencia hubo en sus contratos y
-        qué fue del presupuesto después de aprobarlo: cuánto crédito se le añadió por el camino y
-        qué parte del total llegó a ejecutarse. Son medidas de plazo y de fricción, no de coste: lo
-        que cuesta cada servicio está en{' '}
+        Cuánto tarda en pagar, qué le quedó sin llevar al presupuesto al cerrar el año, cuánto
+        dedica por vecino, cuánta competencia hubo en sus contratos y qué fue del presupuesto
+        después de aprobarlo: cuánto crédito se le añadió por el camino y qué parte del total llegó
+        a ejecutarse. Son medidas de plazo y de fricción, no de coste: lo que cuesta cada servicio
+        está en{' '}
         <a href="/eficiencia" style={{ color: 'var(--civic)' }}>
           eficiencia
         </a>
@@ -103,7 +104,7 @@ export default function Gestion() {
         </Card>
       )}
 
-      {/* El mismo libro que /eficiencia, otra fuente: los siete indicadores en
+      {/* El mismo libro que /eficiencia, otra fuente: los indicadores en
           una tabla, cada uno frente a la referencia que su fuente permite. Va
           ANTES que las fichas y no en su lugar — el libro deja comparar, la
           ficha lleva la descripción, las salvedades, la fuente y la réplica, y

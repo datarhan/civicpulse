@@ -518,6 +518,8 @@ export function leerIndicador(i: Indicador): Lectura {
 const COMO_MUNICIPAL: Record<string, string> = {
   'periodo-medio-pago':
     'El plazo lo fija la ley, no esta página: superarlo obliga al ayuntamiento a detallar en su plan de tesorería cómo volverá a cumplirlo.',
+  'pendiente-de-aplicar':
+    'Cuanto más alto, más quedaba por llevar al presupuesto al cerrar el año. No dice si esas obligaciones se pagaron tarde: el plazo de pago es otra ficha.',
   'gasto-por-habitante':
     'Es cuánto se dedica por vecino, no lo que se consigue: gastar más puede ser más servicio o menos eficiencia, y la cifra sola no distingue las dos cosas.',
   'licitador-unico':

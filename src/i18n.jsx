@@ -2055,6 +2055,8 @@ export const CATALOGUE = {
     'datos.fila.coste-efectivo':
       'El coste efectivo de un servicio en un año, del municipio y de sus pares',
     'datos.fila.pmp': 'Un trimestre del periodo medio de pago a proveedores',
+    'datos.fila.cuenta-413':
+      'El saldo de obligaciones pendientes de aplicar al presupuesto en un cierre (los trimestres van aparte)',
     'datos.fila.ejecucion-programas':
       'Un ejercicio, con ingresos por artículo y gastos por grupo de programas y capítulo',
     'datos.fila.ciudad-edificios':
@@ -6525,6 +6527,8 @@ export const CATALOGUE = {
     'datos.fila.coste-efectivo':
       'El cost efectiu d’un servei en un any, del municipi i dels seus parells',
     'datos.fila.pmp': 'Un trimestre del període mitjà de pagament a proveïdors',
+    'datos.fila.cuenta-413':
+      'El saldo d’obligacions pendents d’aplicar al pressupost en un tancament (els trimestres van a banda)',
     'datos.fila.ejecucion-programas':
       'Un exercici, amb ingressos per article i despeses per grup de programes i capítol',
     'datos.fila.ciudad-edificios':

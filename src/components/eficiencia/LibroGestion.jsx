@@ -204,7 +204,8 @@ export function LibroGestion({ municipales = [], competencias, conNombres }) {
                       </>
                     ) : (
                       <span className="cp-veredicto cp-veredicto-discontinuo">
-                        {m.dimension === 'friccion' ? 'mide un proceso' : 'mide una entrada'}
+                        {m.queMide ??
+                          (m.dimension === 'friccion' ? 'mide un proceso' : 'mide una entrada')}
                       </span>
                     )}
                   </td>
