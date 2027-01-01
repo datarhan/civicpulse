@@ -183,7 +183,7 @@ overwrites it. Change the bot's SQLite instead.
 
 - **Pipeline** — `scripts/lib/conprel-fetch.ts` → `ejecucion-programas.ts` →
   `scrape:ejecucion-programas` → `ejecucion-programas.json`. The groups are
-  mapped to services in `servicios-municipales.ts`. Manual, each November; not
+  mapped to services in `servicios-municipales.ts`. Manual, after each release; not
   nightly, because each database is about 50 MB zipped and over 400 MB open.
 - **Comparison with similar councils** — `npm run compute:reparto-pares` reads the same
   cached databases and writes the median share of each service among the Valencian councils

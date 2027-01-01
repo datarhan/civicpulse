@@ -8,7 +8,8 @@
  *   npm run scrape:ejecucion-programas -- --refetch  vuelve a bajar los ficheros
  *
  * No va en la nocturna: cada base de datos son unos 50 MB comprimidos y más de
- * 400 abiertos. Se corre a mano cuando el Ministerio publica: el avance en noviembre y la definitiva después.
+ * 400 abiertos. Se corre a mano cuando el Ministerio publica: el avance en
+ * noviembre y la definitiva después.
  *
  * Todo o nada. Cada ejercicio se coteja con la hoja resumen del Ministerio, que
  * es otro fichero, al céntimo; y cada grupo de programa tiene que estar en el
