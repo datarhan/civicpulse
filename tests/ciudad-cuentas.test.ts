@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { tramos, vistaDelAnio } from '../src/ciudad/cuentas'
 import type { EjecucionProgramasPublicada } from '../src/scraper/ejecucion-programas'
+import { conAvance } from './fixtures/cuentas-en-avance'
 
 const D = JSON.parse(
   readFileSync('public/data/ejecucion-programas.json', 'utf8'),
@@ -76,13 +77,11 @@ describe('las cifras de un año', () => {
   })
 
   it('el ejercicio en avance lo dice, y sale del fichero', () => {
-    expect(vistaDelAnio(D, 2025).provisional).toBe(true)
-    expect(vistaDelAnio(D, 2024).provisional).toBe(false)
-    const cerrado = {
-      ...D,
-      ejercicios: D.ejercicios.map((e) => ({ ...e, estado: 'definitiva' as const })),
-    }
-    expect(vistaDelAnio(cerrado, 2025).provisional).toBe(false)
+    const abierto = conAvance(D, 2025) as EjecucionProgramasPublicada
+    expect(vistaDelAnio(abierto, 2025).provisional).toBe(true)
+    expect(vistaDelAnio(abierto, 2024).provisional).toBe(false)
+    for (const e of D.ejercicios)
+      expect(vistaDelAnio(D, e.anio).provisional, `${e.anio}`).toBe(e.estado === 'avance')
   })
 
   it('un año que no está falla', () => {

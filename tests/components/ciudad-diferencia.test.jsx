@@ -12,6 +12,7 @@ import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { euros, eurosBreves } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 import Ciudad from '../../src/pages/Ciudad'
+import { conAvance } from '../fixtures/cuentas-en-avance'
 
 // En pantalla ancha: en una estrecha el panel nace cerrado.
 window.happyDOM.setViewport({ width: 1280 })
@@ -27,13 +28,20 @@ const ia = JSON.parse(readFileSync('public/data/ciudad-ia.json', 'utf8'))
 const m = ia.modelos[0]
 const ES = CATALOGUE.es
 const TODOS = '2015–2025'
+const CUENTAS = JSON.parse(readFileSync('public/data/ejecucion-programas.json', 'utf8'))
+let cuentas
 
 beforeEach(() => {
+  cuentas = CUENTAS
   globalThis.fetch = vi.fn(async (input) => {
     const path = String(input)
       .replace(/^https?:\/\/[^/]+/, '')
       .split('?')[0]
     if (path === '/data/promises.json') return new Response('{"frozenUntil":null}')
+    if (path === '/data/ejecucion-programas.json')
+      return new Response(JSON.stringify(cuentas), {
+        headers: { 'content-type': 'application/json' },
+      })
     return new Response(readFileSync(resolve('public', `.${path}`)), {
       headers: { 'content-type': 'application/json' },
     })
@@ -136,10 +144,20 @@ describe('el panel', () => {
       /De 11 años, por encima de su punto de partida en 10 y por debajo en 0/,
     )
     expect(fila('transporte')).toMatch(/De 9 años/) // en 2016 entra con el importe del Ayuntamiento
-    // 2025 es un avance, y está en la suma.
-    expect(panel().querySelector('[data-provisional]').textContent).toMatch(/2025/)
     expect(panel().textContent).toContain(ES['ciudad.ia.dif.partida.todos'])
     expect(panel().textContent).toContain(ES['ciudad.ia.dif.resta'])
+  })
+  it('si un año de la suma es un avance, lo dice; si ninguno lo es, no', async () => {
+    cuentas = conAvance(CUENTAS, 2025)
+    await pinta(2025)
+    periodo(TODOS)
+    expect(panel().querySelector('[data-provisional]').textContent).toMatch(/2025/)
+    cleanup()
+    invalidateSnapshots()
+    cuentas = conAvance(CUENTAS, null)
+    await pinta(2025)
+    periodo(TODOS)
+    expect(panel().querySelector('[data-provisional]')).toBeNull()
   })
   it('en 2014 no hay torres ni listas, y dice por qué', async () => {
     await pinta(2014)
@@ -216,6 +234,7 @@ describe('lo que recibe la escena', () => {
 
 describe('la ficha', () => {
   it('de cada servicio y año, los tres pasos en orden, y las salvedades a la vista', async () => {
+    cuentas = conAvance(CUENTAS, 2025)
     const visto = { frase: 0, motivo: 0, igual: 0, aunMas: 0, entra: 0 }
     for (const anio of [2016, 2025]) {
       await pinta(anio)

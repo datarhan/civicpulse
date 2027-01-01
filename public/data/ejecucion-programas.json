@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T11:03:35.097Z",
+  "generatedAt": "2027-01-01T18:25:31.705Z",
   "fuente": {
     "nombre": "CONPREL · Liquidaciones de los presupuestos de las entidades locales",
     "url": "https://serviciostelematicosext.hacienda.gob.es/SGFAL/CONPREL",
@@ -6972,7 +6972,7 @@
     },
     {
       "anio": 2025,
-      "estado": "avance",
+      "estado": "definitiva",
       "poblacion": 24616,
       "ingresos": {
         "total": 58166697.85,
@@ -7655,8 +7655,8 @@
         "devolucionesSinAplicar": 197578.86,
         "gastosGeneralesAjustado": 2533258.6
       },
-      "huella": "c5f522132af07c8e1f1d0c9cf02ef236c8569b3e6178dd2f81b85f68cb674a59",
-      "descargado": "2026-12-26"
+      "huella": "42f682895367f833290b14b22afec9125d029edb250036013791c4c3b6814fbb",
+      "descargado": "2027-01-01"
     }
   ],
   "servicios": {
@@ -7892,6 +7892,6 @@
   ],
   "stats": {
     "ejercicios": 12,
-    "enAvance": 1
+    "enAvance": 0
   }
 }

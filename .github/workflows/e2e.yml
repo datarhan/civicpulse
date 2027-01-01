@@ -174,7 +174,9 @@ jobs:
 
   playwright:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    # Con un runner rápido tarda 15-17 min; con uno lento pasaba de 20, y el
+    # trabajo se cancelaba con el código bien (ejecución 53164220700).
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
 

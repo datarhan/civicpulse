@@ -283,10 +283,11 @@ Two properties worth keeping:
 Year-round cover comes from the same check running in `scrape:all`, which
 notices an off-season publication but does not fetch it.
 
-### By hand each November — `scrape:ejecucion-programas`
+### By hand twice a year — `scrape:ejecucion-programas`
 
 The Ministry publishes the settled accounts of the closed year as a provisional
-release (_avance_) at the end of November. Nothing runs this automatically: the
+release (_avance_) at the end of November, and the final one (_definitiva_) weeks
+later (2025's came out on 2026-12-30). Nothing runs this automatically: the
 databases are too heavy for the nightly. `check:cadence` reminds at 400 days.
 
 1. Add the year to `EJERCICIOS` (`src/scraper/ejecucion-programas.ts`).
@@ -295,6 +296,11 @@ databases are too heavy for the nightly. `check:cadence` reminds at 400 days.
    release of a year already downloaded, add `-- --refetch` (every year again).
 3. If a programme group is new, the run stops: place it in
    `src/scraper/servicios-municipales.ts`, or in `FUERA` with its reason.
+4. Rebuild the comparison with similar councils, which reads the national
+   database and can move when this town's figures do not:
+   `compute:reparto-pares`, `build:ciudad-ia`, `check:ciudad-ia`. They need the
+   private `editorial/ciudad-gemela/`; without it `check:ciudad-ia` still passes
+   and does not look at that comparison.
 
 ### By hand once a year — `build:ciudad`
 

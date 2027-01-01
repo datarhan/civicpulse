@@ -190,7 +190,7 @@ test.describe('la ciudad en 3D', () => {
       history.pushState({}, '', '/laboratorio')
       dispatchEvent(new PopStateEvent('popstate'))
     })
-    await expect(page.locator(hueco)).toHaveCount(0)
+    await expect(page.locator(hueco)).toHaveCount(0, { timeout: 30_000 })
     await page.goBack()
     await pide()
     await expect(page.locator(lienzos)).toHaveCount(1)
@@ -198,7 +198,8 @@ test.describe('la ciudad en 3D', () => {
   })
 
   test('en el teléfono se puede pulsar cada mando, y cada sugerencia', async ({ page }) => {
-    test.setTimeout(120_000)
+    // En un runner lento de la CI se acababa el tiempo ya en los últimos mandos.
+    test.setTimeout(240_000)
     await page.goto(RUTA, { waitUntil: 'domcontentloaded' })
     await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
     const caja = page.locator('[data-escena]')
