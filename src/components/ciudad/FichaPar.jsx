@@ -1,20 +1,21 @@
 import { useEffect, useRef } from 'react'
-import { depende } from '../../ciudad/diferencia'
+import { anterior, depende, enEuros } from '../../ciudad/diferencia'
 import { DONDE } from '../../ciudad/donde'
 import { TRAZO } from '../../ciudad/iconos'
 import { useT } from '../../i18n'
 import { euros, rellena } from '../../lib/formatters'
 import Icono from './Icono'
 import { Paso, Provisional } from './PanelDiferencia'
-import { Diferencia, Hecho } from './PiezasIa'
+import { Hecho } from './PiezasIa'
 
 /**
- * La ficha de un par de torres, en el sitio del panel. A la vista va lo que hace falta para no
- * leer mal la diferencia: los dos importes, entre qué dos cifras caen las pasadas, de dónde
- * partía el modelo y con qué compara su frase. La inercia y los límites, plegados.
+ * La ficha de un par de torres, en el sitio del panel: de dónde partía el modelo, qué hizo y qué
+ * gastó el Ayuntamiento, en ese orden, porque son dos comparaciones y juntas se confunden. Lo que
+ * hace falta para no leerla mal va a la vista; la inercia y los límites, plegados.
  */
 export default function FichaPar({
   par: p,
+  ia,
   m,
   nombre,
   anio,
@@ -60,71 +61,55 @@ export default function FichaPar({
         <h2 id="ciudad-par-titulo" ref={titulo} tabIndex={-1}>
           {nombre}&nbsp;· <span className="mono">{todos ? `${primero}–${ultimo}` : anio}</span>
         </h2>
-        <dl className="cp-ciudad__partidas">
-          <div>
-            <dt>
-              <i data-de="ayto" /> {t('ciudad.ia.dif.ayto')}
-            </dt>
-            <dd className="mono">{euros(p.real / 100)}</dd>
-          </div>
-          <div>
-            <dt>
-              <i data-de="modelo" /> {t('ciudad.ia.col.modelo')}
-            </dt>
-            <dd className="mono">{euros(p.central / 100)}</dd>
-          </div>
-          <div>
-            <dt>{t('ciudad.ia.col.diferencia')}</dt>
-            <dd className="mono">
-              <Diferencia celda={p} />
-            </dd>
-          </div>
-        </dl>
         <p>{t('ciudad.ia.dif.soloEsto')}</p>
-        {(todos || c.frase || c.motivo) && <h3>{t('ciudad.ia.dif.porque')}</h3>}
-        {todos && (
+        {decide ? (
+          <ol role="list" className="cp-ciudad__pasos">
+            {todos ? (
+              <PasosTodos {...{ p, m, primero, ultimo }}>
+                <p>{t('ciudad.ia.dif.motivos')}</p>
+                <div className="cp-ciudad__periodo" role="group" aria-label={t('ciudad.anio')}>
+                  {m.ejercicios
+                    .filter((e) => e.servicios[p.id] && !e.servicios[p.id].entra)
+                    .map((e) => (
+                      <button
+                        key={e.anio}
+                        type="button"
+                        onClick={() => {
+                          alTitulo.current = true
+                          alElegirAnio(e.anio)
+                        }}
+                      >
+                        {e.anio}
+                      </button>
+                    ))}
+                </div>
+              </PasosTodos>
+            ) : (
+              <PasosAnio {...{ p, c, ia, m, anio }} />
+            )}
+          </ol>
+        ) : (
           <>
-            <p>{t('ciudad.ia.dif.motivos')}</p>
-            <div className="cp-ciudad__periodo" role="group" aria-label={t('ciudad.anio')}>
-              {m.ejercicios
-                .filter((e) => e.servicios[p.id] && !e.servicios[p.id].entra)
-                .map((e) => (
-                  <button
-                    key={e.anio}
-                    type="button"
-                    onClick={() => {
-                      alTitulo.current = true
-                      alElegirAnio(e.anio)
-                    }}
-                  >
-                    {e.anio}
-                  </button>
-                ))}
-            </div>
+            <dl className="cp-ciudad__partidas">
+              <div>
+                <dt>
+                  <i data-de="ayto" /> {t('ciudad.ia.dif.ayto')}
+                </dt>
+                <dd className="mono">{euros(p.real / 100)}</dd>
+              </div>
+              <div>
+                <dt>
+                  <i data-de="modelo" /> {t('ciudad.ia.col.modelo')}
+                </dt>
+                <dd className="mono">{euros(p.central / 100)}</dd>
+              </div>
+            </dl>
+            <p className="cp-ciudad__fija">
+              <Paso par={p} todos={false} />
+            </p>
           </>
         )}
-        {c?.frase ? (
-          <p>
-            {t('ciudad.ia.frase')} «{c.frase}»
-          </p>
-        ) : (
-          c?.motivo && (
-            <p>{rellena(t('ciudad.ia.motivo'), { motivo: t(`ciudad.ia.motivo.${c.motivo}`) })}</p>
-          )
-        )}
-        {c?.motivo === 'hecho-del-ejercicio' && <Hecho anio={anio} />}
-        <p className="cp-ciudad__fija">
-          <Paso par={p} todos={todos} />.
-        </p>
-        {p.partida !== null && (
-          <p>
-            {rellena(t(anio === 2015 ? 'ciudad.ia.partida2015' : 'ciudad.ia.partida'), {
-              anio,
-              antes: anio - 1,
-            })}
-          </p>
-        )}
-        {todos && <p>{t('ciudad.ia.dif.partida.todos')}</p>}
+        <Provisional {...{ provisional, avances, todos }} />
         {decide && (
           <p>
             {rellena(t('ciudad.ia.dif.horquilla'), {
@@ -132,11 +117,11 @@ export default function FichaPar({
               bajo: euros(p.bajo / 100),
               alto: euros(p.alto / 100),
             })}{' '}
-            {depende(p) && `${t('ciudad.ia.dif.depende')}.`}
+            {depende(p) && t('ciudad.ia.dif.depende')}
           </p>
         )}
-        <Provisional {...{ provisional, avances, todos }} />
-        <p>{t('ciudad.ia.fija')}</p>
+        {decide && <p>{t('ciudad.ia.dif.anotado')}</p>}
+        <p className="cp-ciudad__fija">{t('ciudad.ia.fija')}</p>
         {enMapa && !DONDE[p.id] && <p>{t('ciudad.ia.dif.suelta')}</p>}
         {c && decide && (
           <details>
@@ -152,5 +137,164 @@ export default function FichaPar({
         )}
       </div>
     </aside>
+  )
+}
+
+/** La clave según el signo. Enteras: una prueba mira que cada una se rellene donde se nombra. */
+const elige = (d, mas, menos, igual) => (d > 0 ? mas : d < 0 ? menos : igual)
+
+/** Un paso: su número y su importe en el título, con el color de su torre. */
+function Titulo({ n, color, children }) {
+  return (
+    <h3>
+      {color && <i data-de={color} />} {n}. {children}
+    </h3>
+  )
+}
+
+function PasosAnio({ p, c, ia, m, anio }) {
+  const t = useT()
+  const antes = anterior(ia, m, p.id, anio)
+  const paso = enEuros(p.central) - enEuros(p.partida)
+  const resta = enEuros(p.central) - enEuros(p.real)
+  // Subir, bajar o dejar igual es frente al punto de partida. Los euros pueden ir de otra manera
+  // porque cambió el total, y hay que decirlo: si no, «lo dejó igual» parece un error.
+  const d = enEuros(p.central) - enEuros(antes.centimos)
+  const igual = !p.sube && !p.baja
+  const aun =
+    (p.baja && d > 0) || (p.sube && d < 0) || (igual && d !== 0)
+      ? rellena(
+          t(
+            igual
+              ? elige(d, 'ciudad.ia.paso.igual.mas', 'ciudad.ia.paso.igual.menos')
+              : elige(d, 'ciudad.ia.paso.aun.mas', 'ciudad.ia.paso.aun.menos'),
+          ),
+          { anio, antes: anio - 1, previo: euros(antes.centimos / 100) },
+        )
+      : null
+  return (
+    <>
+      <li>
+        <Titulo n={1} color="partida">
+          {rellena(t('ciudad.ia.paso.partida'), { importe: euros(p.partida / 100) })}
+        </Titulo>
+        <p>
+          {rellena(
+            t(
+              antes.de === 'modelo'
+                ? 'ciudad.ia.paso.antes.modelo'
+                : antes.de === '2014'
+                  ? 'ciudad.ia.paso.antes.2014'
+                  : 'ciudad.ia.paso.antes.entra',
+            ),
+            { anio, antes: anio - 1, previo: euros(antes.centimos / 100) },
+          )}
+        </p>
+      </li>
+      <li>
+        <Titulo n={2} color="modelo">
+          {rellena(
+            t(
+              elige(
+                p.sube - p.baja,
+                'ciudad.ia.paso.subio',
+                'ciudad.ia.paso.bajo',
+                'ciudad.ia.paso.quedo',
+              ),
+            ),
+            {
+              paso: euros(Math.abs(paso)),
+              importe: euros(p.central / 100),
+            },
+          )}
+        </Titulo>
+        {aun && <p>{aun}</p>}
+        {c.frase ? (
+          <p>
+            {t('ciudad.ia.frase')} «{c.frase}» {t('ciudad.ia.paso.frente')}
+          </p>
+        ) : (
+          c.motivo &&
+          c.motivo !== 'sin-cambios' && (
+            <p>{rellena(t('ciudad.ia.motivo'), { motivo: t(`ciudad.ia.motivo.${c.motivo}`) })}</p>
+          )
+        )}
+        {c.motivo === 'hecho-del-ejercicio' && <p>{t(`ciudad.ia.paso.hecho.${anio}`)}</p>}
+      </li>
+      <li>
+        <Titulo n={3} color="ayto">
+          {rellena(t('ciudad.ia.paso.ayto'), { importe: euros(p.real / 100) })}
+        </Titulo>
+        <p>
+          <b>
+            {rellena(
+              t(
+                elige(
+                  resta,
+                  'ciudad.ia.paso.da.mas',
+                  'ciudad.ia.paso.da.menos',
+                  'ciudad.ia.paso.da.igual',
+                ),
+              ),
+              { dif: euros(Math.abs(resta)) },
+            )}
+          </b>{' '}
+          {t('ciudad.ia.paso.noDicho')}
+        </p>
+        {/* Esos dos años su gasto ya incluye la respuesta, y al modelo no se le había contado. */}
+        {(anio === 2020 || anio === 2024) && <Hecho anio={anio} />}
+      </li>
+    </>
+  )
+}
+
+/** Sumando los años no hay un punto de partida ni un motivo: hay uno por año. */
+function PasosTodos({ p, m, primero, ultimo, children }) {
+  const t = useT()
+  const resta = enEuros(p.central) - enEuros(p.real)
+  const entra = m.ejercicios.find((e) => e.servicios[p.id]?.entra)
+  return (
+    <>
+      <li>
+        <Titulo n={1}>{t('ciudad.ia.paso.partida.todos')}</Titulo>
+        <p>
+          {entra
+            ? rellena(t('ciudad.ia.paso.entro'), { anio: entra.anio })
+            : t('ciudad.ia.dif.partida.todos')}
+        </p>
+      </li>
+      <li>
+        <Titulo n={2}>{t('ciudad.ia.paso.hizo.todos')}</Titulo>
+        <p>
+          <Paso par={p} todos />
+        </p>
+        {children}
+      </li>
+      <li>
+        <Titulo n={3} color="ayto">
+          {rellena(t('ciudad.ia.paso.ayto.todos'), {
+            desde: primero,
+            hasta: ultimo,
+            importe: euros(p.real / 100),
+          })}
+        </Titulo>
+        <p>
+          <i data-de="modelo" />{' '}
+          <b>
+            {rellena(
+              t(
+                elige(
+                  resta,
+                  'ciudad.ia.paso.suma.mas',
+                  'ciudad.ia.paso.suma.menos',
+                  'ciudad.ia.paso.suma.igual',
+                ),
+              ),
+              { central: euros(p.central / 100), dif: euros(Math.abs(resta)) },
+            )}
+          </b>
+        </p>
+      </li>
+    </>
   )
 }

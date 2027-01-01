@@ -1,6 +1,17 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { contraste, movido, pares, repartido, sentido, type Par } from '../src/ciudad/diferencia'
+import {
+  anterior,
+  contraste,
+  enEuros,
+  movido,
+  movioElModelo,
+  pares,
+  repartido,
+  sentido,
+  siRepitiera,
+  type Par,
+} from '../src/ciudad/diferencia'
 import type { CiudadIA, PasadasPublicas } from '../src/scraper/reparto-publica'
 import { SERVICIOS } from '../src/scraper/servicios-municipales'
 
@@ -83,6 +94,57 @@ describe('más que el Ayuntamiento no es que el modelo lo subiera', () => {
     expect(contraste([])).toBeNull()
     const p = { id: 'salud', real: 1000, central: 2000, sube: 1, baja: 0 } as Par
     expect(contraste([p])).toBeNull()
+  })
+})
+
+describe('los tres pasos de un año', () => {
+  it('2025: lo que movió el modelo, y en cuánto diferirían si hubiera repetido su reparto', () => {
+    const p = pares(ia, m, { anio: 2025 })
+    expect(enEuros(movioElModelo(p))).toBe(325_000)
+    expect(enEuros(siRepitiera(p))).toBe(3_688_431)
+  })
+  it('repetir el reparto reparte el mismo dinero: lo de más y lo de menos se igualan', () => {
+    for (const anio of ANIOS) {
+      const p = pares(ia, m, { anio })
+      const base = p.map((x) => (x.partida ?? x.central) - x.real)
+      expect(Math.abs(suma(base)), String(anio)).toBeLessThan(100)
+      expect(siRepitiera(p)).toBe(suma(base.filter((x) => x > 0)))
+    }
+  })
+  it('de dónde sale el año anterior: del modelo, del Ayuntamiento en 2014, o de entrar', () => {
+    expect(anterior(ia, m, 'parques', 2025)).toEqual({ centimos: 17_500_000, de: 'modelo' })
+    expect(anterior(ia, m, 'parques', 2015)).toEqual({ centimos: ia.partida.parques, de: '2014' })
+    expect(anterior(ia, m, 'transporte', 2016)).toBeNull()
+    expect(anterior(ia, m, 'transporte', 2017)?.de).toBe('entra')
+    expect(anterior(ia, m, 'transporte', 2018)?.de).toBe('modelo')
+  })
+  it('bajar y recibir más, subir y recibir menos, o quedar igual con otros euros, es siempre porque cambió el total', () => {
+    const total2014 = suma(Object.values(ia.partida) as number[])
+    let masBajando = 0
+    let menosSubiendo = 0
+    let iguales = 0
+    for (const anio of ANIOS)
+      for (const p of pares(ia, m, { anio })) {
+        const a = anterior(ia, m, p.id, anio)
+        if (!a) continue
+        const antes = anio === 2015 ? total2014 : repartido(m, { anio: anio - 1 })
+        if (p.baja && p.central > a.centimos) {
+          masBajando++
+          expect(repartido(m, { anio }), `${anio} ${p.id}`).toBeGreaterThan(antes)
+        }
+        if (p.sube && p.central < a.centimos) {
+          menosSubiendo++
+          expect(repartido(m, { anio }), `${anio} ${p.id}`).toBeLessThan(antes)
+        }
+        const d = enEuros(p.central) - enEuros(a.centimos)
+        if (!p.sube && !p.baja && d) {
+          iguales++
+          expect(Math.sign(repartido(m, { anio }) - antes), `${anio} ${p.id}`).toBe(Math.sign(d))
+        }
+      }
+    expect(masBajando).toBe(23)
+    expect(menosSubiendo).toBe(1)
+    expect(iguales).toBe(48)
   })
 })
 
