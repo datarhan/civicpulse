@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2027-01-01T21:18:22.880Z",
+  "generatedAt": "2027-01-01T21:33:18.842Z",
   "legalNotice": "Este registro recoge hallazgos editoriales sobre las intervenciones de los plenos. Los redacta un proceso automático a partir de declaraciones extraídas de la transcripción, salvo los que llevan la firma de una persona, y cada ficha indica quién la editó: un nombre como «auto-curation-v1» significa que el título y el resumen los escribió una máquina, no una persona. Cada hallazgo cita una o más afirmaciones literales (verbatim) del pleno y los documentos municipales que confirman o contradicen cada afirmación. Las réplicas de los grupos políticos se publican íntegras y sin editar.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new/choose",
   "methodologyUrl": "/metodologia",
@@ -149,7 +149,7 @@
           "sourceClaimId": "1237hbp-004-cit-df8455"
         },
         {
-          "text": "ha servido para que el Ayuntamiento de Rivarrocha tenga herramientas para poder rescindir el contracto en la empresa licitadora que no estaba cumpliendo",
+          "text": "ha servido para que el Ayuntamiento de Ribarrocha tuviera herramientas para poder rescindir el contracte en la empresa licitadora que no estaba cumpliendo.",
           "speakerGroup": null,
           "sourceClaimId": "1237hbp-030-cit-eea251"
         },
@@ -288,6 +288,14 @@
           "reason": "El sumario decía en presente que el Ayuntamiento «dispone» de herramientas para rescindir el contrato. En la sesión se habla de una rescisión ya hecha, y lo que dio esas herramientas fue, según la intervención, un contrato para auditar el servicio hecho a la vez (transcripción vigente, 2.453–2.488 s y 2.652–2.670 s). La compra de contenedores se atribuye a lo que miembros del equipo de gobierno dijeron a quien interviene.",
           "editor": "civicpulse-curator",
           "correctedAt": "2027-01-01T21:18:22.879Z"
+        },
+        {
+          "field": "quote.1.text",
+          "original": "ha servido para que el Ayuntamiento de Rivarrocha tenga herramientas para poder rescindir el contracto en la empresa licitadora que no estaba cumpliendo",
+          "corrected": "ha servido para que el Ayuntamiento de Ribarrocha tuviera herramientas para poder rescindir el contracte en la empresa licitadora que no estaba cumpliendo.",
+          "reason": "Reanclaje a la transcripción vigente de la sesión. El literal publicado era, palabra por palabra, el del motor que se sustituyó al re-transcribir, y ponía en presente («tenga») lo que la vigente da en pasado («tuviera»). El cotejo lo daba por presente porque compara por tramos de palabras, no letra a letra. Se restituye el pasaje de la vigente, la misma intervención, comprobado como subcadena literal del fichero (2.471,3–2.488,1 s).",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2027-01-01T21:33:18.841Z"
         }
       ]
     },

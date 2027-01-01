@@ -506,7 +506,11 @@ const expectWithdrawn = (id: string): void => {
  * sumario deja de decir en presente que el Ayuntamiento «dispone» de herramientas para rescindir
  * un contrato ya resuelto. Van detrás de las filas que ya tenía la ficha, así que ningún lote cambia.
  */
-const TOTAL_CORRECTIONS = 329
+/*
+ * 329 → 330 (el mismo bloque). La cita [1] de la misma ficha, reanclada a la vigente tras escucharla
+ * el operador: «tenga» pasa a «tuviera», el pasado que ya dice el sumario.
+ */
+const TOTAL_CORRECTIONS = 330
 
 /** El motivo de las cincuenta filas del 21-11-2026 (bloque «las conjeturas del extractor, retiradas»). */
 const MOTIVO_CONJETURAS =
@@ -5056,6 +5060,14 @@ describe('published pleno findings — df8455, la compra de contenedores y la re
     expect(cita.sourceClaimId).toBe('1237hbp-034-cit-2c142d')
     expect(vigente).toContain(cita.text)
     expect(cita.text).toMatch(/^m'han dit que /)
+    expect(cita.speakerGroup).toBeNull()
+  })
+
+  it('la cita 2 es el pasaje de la vigente, letra por letra, y habla en pasado como el sumario', () => {
+    const cita = ficha.quotes[1]
+    expect(cita.sourceClaimId).toBe('1237hbp-030-cit-eea251')
+    expect(vigente).toContain(cita.text)
+    expect(cita.text).toContain('tuviera herramientas')
     expect(cita.speakerGroup).toBeNull()
   })
 
