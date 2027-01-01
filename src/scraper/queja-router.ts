@@ -867,13 +867,35 @@ const DOGV_FIESTAS_LOCALES_2026: FuenteDelFestivo = {
   url: 'https://dogv.gva.es/datos/2025/11/14/pdf/2025_46326_es.pdf',
 }
 
+const BOE_FIESTAS_2027: FuenteDelFestivo = {
+  disposicion:
+    'Resolución de 8 de octubre de 2026, de la Dirección General de Trabajo, por la que se publica relación de fiestas laborales para el año 2027',
+  diario: 'BOE núm. 254, de 13 de octubre de 2026',
+  url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-21254',
+}
+
+const DOGV_CALENDARIO_LABORAL_2027: FuenteDelFestivo = {
+  disposicion:
+    'Decreto 42/2026, de 20 de marzo, del Consell, por el que se determina el calendario laboral de aplicación en el ámbito territorial de la Comunitat Valenciana para el año 2027',
+  diario: 'DOGV núm. 10329, de 25 de marzo de 2026',
+  url: 'https://dogv.gva.es/datos/2026/03/25/pdf/2026_8641_es.pdf',
+}
+
+// Sin modificaciones en el DOGV hasta el 1-01-2027.
+const DOGV_FIESTAS_LOCALES_2027: FuenteDelFestivo = {
+  disposicion:
+    'Resolución de 25 de noviembre de 2026, de la Dirección General de Trabajo, Cooperativismo y Seguridad Laboral, por la que se da publicidad a las fiestas laborales de carácter local para el año 2027 correspondientes a los municipios de las tres provincias de la Comunitat Valenciana',
+  diario: 'DOGV núm. 10508, de 4 de diciembre de 2026',
+  url: 'https://dogv.gva.es/datos/2026/12/04/pdf/2026_38161_es.pdf',
+}
+
 /**
  * Los festivos de la sede electrónica de Riba-roja de Túria, año a año.
  *
  * La sede fija sus días inhábiles con el calendario de la Comunitat Valenciana,
  * que «comprenderá los días inhábiles de las Entidades Locales» (arts. 31.3 y
- * 30.7 LPACAP); el del Estado para 2026 remite los locales a ese mismo
- * calendario (BOE-A-2025-23702). Son, pues, las fiestas nacionales que rigen en
+ * 30.7 LPACAP); el del Estado remite los locales a ese mismo calendario
+ * (BOE-A-2025-23702 y BOE-A-2026-23826). Son, pues, las fiestas nacionales que rigen en
  * la Comunitat (BOE), las autonómicas que fija el Consell y las dos locales de
  * Riba-roja (DOGV). Ninguna de las tres llega en un formato que se pueda leer
  * sin una persona: el portal de datos abiertos de la Generalitat no tiene el
@@ -886,7 +908,8 @@ const DOGV_FIESTAS_LOCALES_2026: FuenteDelFestivo = {
  * Un año se añade ENTERO —nacionales, autonómicos y las dos fiestas locales— o
  * no se añade: el que falta no es un año sin festivos, y un plazo que acaba en
  * él no se calcula (`relojDelPlazo` devuelve `sin-calendario`). El siguiente se
- * puede añadir cuando el DOGV publique sus fiestas locales, hacia noviembre.
+ * puede añadir cuando el DOGV publique sus fiestas locales, entre mediados de
+ * noviembre y primeros de diciembre.
  * Cambiar esta tabla redespliega el bot, que la usa para decidir el silencio.
  */
 export const FESTIVOS_DE_LA_SEDE: FestivosPorAnio = {
@@ -959,6 +982,77 @@ export const FESTIVOS_DE_LA_SEDE: FestivosPorAnio = {
       nombre: 'Natividad del Señor',
       ambito: 'nacional',
       fuente: BOE_FIESTAS_2026,
+    },
+  ],
+  2027: [
+    { fecha: '2027-01-01', nombre: 'Año Nuevo', ambito: 'nacional', fuente: BOE_FIESTAS_2027 },
+    {
+      fecha: '2027-01-06',
+      nombre: 'Epifanía del Señor',
+      ambito: 'nacional',
+      fuente: BOE_FIESTAS_2027,
+    },
+    { fecha: '2027-03-19', nombre: 'San José', ambito: 'nacional', fuente: BOE_FIESTAS_2027 },
+    { fecha: '2027-03-26', nombre: 'Viernes Santo', ambito: 'nacional', fuente: BOE_FIESTAS_2027 },
+    {
+      fecha: '2027-03-29',
+      nombre: 'Lunes de Pascua',
+      ambito: 'autonomico',
+      fuente: DOGV_CALENDARIO_LABORAL_2027,
+    },
+    {
+      fecha: '2027-04-05',
+      nombre: 'San Vicente Ferrer',
+      ambito: 'local',
+      fuente: DOGV_FIESTAS_LOCALES_2027,
+    },
+    {
+      fecha: '2027-05-01',
+      nombre: 'Fiesta del Trabajo',
+      ambito: 'nacional',
+      fuente: BOE_FIESTAS_2027,
+    },
+    {
+      fecha: '2027-09-14',
+      nombre: 'Santísimo Cristo de los Afligidos',
+      ambito: 'local',
+      fuente: DOGV_FIESTAS_LOCALES_2027,
+    },
+    {
+      fecha: '2027-10-09',
+      nombre: 'Día de la Comunitat Valenciana',
+      ambito: 'autonomico',
+      fuente: DOGV_CALENDARIO_LABORAL_2027,
+    },
+    {
+      fecha: '2027-10-12',
+      nombre: 'Fiesta Nacional de España',
+      ambito: 'nacional',
+      fuente: BOE_FIESTAS_2027,
+    },
+    {
+      fecha: '2027-11-01',
+      nombre: 'Todos los Santos',
+      ambito: 'nacional',
+      fuente: BOE_FIESTAS_2027,
+    },
+    {
+      fecha: '2027-12-06',
+      nombre: 'Día de la Constitución Española',
+      ambito: 'nacional',
+      fuente: BOE_FIESTAS_2027,
+    },
+    {
+      fecha: '2027-12-08',
+      nombre: 'Inmaculada Concepción',
+      ambito: 'nacional',
+      fuente: BOE_FIESTAS_2027,
+    },
+    {
+      fecha: '2027-12-25',
+      nombre: 'Natividad del Señor',
+      ambito: 'nacional',
+      fuente: BOE_FIESTAS_2027,
     },
   ],
 }

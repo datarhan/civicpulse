@@ -41,8 +41,8 @@ function seed(db: Db, overrides: Partial<NewQuejaInput> = {}) {
  *
  * Era la hora a la que corría la prueba (`marcaDeAhora`). Desde que un año sin
  * calendario de días inhábiles no se cuenta, eso caducaba solo: registrada a
- * partir del 1-10-2026, el plazo acaba en 2027, que todavía no está en la tabla,
- * y el silencio ya no se decide.
+ * partir del 1 de octubre, el plazo acaba en el año siguiente, que puede no estar
+ * todavía en la tabla, y el silencio ya no se decide.
  */
 const REGISTRO = '2026-01-15 10:00:00'
 

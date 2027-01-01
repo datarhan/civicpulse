@@ -80,6 +80,13 @@ const LOCALES_DE_VALENCIA: Readonly<
     { fecha: '2026-01-22', nombre: 'San Vicente Mártir' },
     { fecha: '2026-04-13', nombre: 'San Vicente Ferrer' },
   ],
+  // DOGV núm. 10508, «VALÈNCIA: 22 de enero, San Vicente Mártir, patrón de la
+  // ciudad de València; 5 de abril, San Vicente Ferrer, patrón de la Comunitat
+  // Valenciana».
+  2027: [
+    { fecha: '2027-01-22', nombre: 'San Vicente Mártir' },
+    { fecha: '2027-04-05', nombre: 'San Vicente Ferrer' },
+  ],
 }
 
 /**
@@ -121,13 +128,31 @@ const BOCM_FIESTAS_LOCALES_2026: FuenteDelFestivo = {
   url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2025/12/12/BOCM-20251212-34.PDF',
 }
 
+const BOE_INHABILES_AGE_2027: FuenteDelFestivo = {
+  disposicion:
+    'Resolución de 5 de noviembre de 2026, de la Secretaría de Estado de Función Pública, por la que se establece a efectos de cómputo de plazos, el calendario de días inhábiles en el ámbito de la Administración General del Estado para el año 2027',
+  diario: 'BOE núm. 284, de 14 de noviembre de 2026',
+  url: 'https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-23826',
+}
+
+// «Madrid: 15 de mayo y 9 de noviembre». No la modifica la resolución de 22 de
+// diciembre de 2026 (BOCM núm. 312), que cambia otros municipios.
+const BOCM_FIESTAS_LOCALES_2027: FuenteDelFestivo = {
+  disposicion:
+    'Resolución de 2 de diciembre de 2026, de la Dirección General de Trabajo, por la que se declaran las Fiestas Laborales de Ámbito Local en la Comunidad de Madrid para el año 2027',
+  diario: 'BOCM núm. 299, de 14 de diciembre de 2026',
+  url: 'https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/14/BOCM-20261214-29.PDF',
+}
+
 /**
- * Los inhábiles de la AGE en Madrid: los que BOE-A-2025-23702 declara «en todo
- * el territorio nacional» y en la Comunidad de Madrid, y las dos fiestas locales
- * de la capital. Los nombres son los de la relación de fiestas laborales
- * (BOE-A-2025-21667), a la que se sujeta; el BOCM no nombra las locales. Los que
- * caen en sábado o domingo no se escriben, como en la sede: la resolución de la
- * AGE tampoco los lista.
+ * Los inhábiles de la AGE en Madrid: los que su resolución de cada año
+ * (BOE-A-2025-23702 y BOE-A-2026-23826) declara «en todo el territorio nacional»
+ * y en la Comunidad de Madrid, y las dos fiestas locales de la capital. Los
+ * nombres son los de la relación de fiestas laborales (BOE-A-2025-21667 y
+ * BOE-A-2026-21254), a la que se sujeta; el BOCM no nombra las locales. Los
+ * nacionales y autonómicos que caen en sábado o domingo no se escriben: la
+ * resolución de la AGE tampoco los lista. Una fiesta local en sábado, como el 15
+ * de mayo de 2027, sí: el año lleva las dos o no pasa el validador.
  */
 const FESTIVOS_DEL_ESTADO_EN_MADRID: FestivosPorAnio = {
   2026: [
@@ -202,6 +227,80 @@ const FESTIVOS_DEL_ESTADO_EN_MADRID: FestivosPorAnio = {
       nombre: 'Natividad del Señor',
       ambito: 'nacional',
       fuente: BOE_INHABILES_AGE_2026,
+    },
+  ],
+  2027: [
+    {
+      fecha: '2027-01-01',
+      nombre: 'Año Nuevo',
+      ambito: 'nacional',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-01-06',
+      nombre: 'Epifanía del Señor',
+      ambito: 'nacional',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-03-19',
+      nombre: 'San José',
+      ambito: 'autonomico',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-03-25',
+      nombre: 'Jueves Santo',
+      ambito: 'autonomico',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-03-26',
+      nombre: 'Viernes Santo',
+      ambito: 'nacional',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-05-15',
+      nombre: 'fiesta local de Madrid',
+      ambito: 'local',
+      fuente: BOCM_FIESTAS_LOCALES_2027,
+    },
+    {
+      fecha: '2027-08-16',
+      nombre: 'Lunes siguiente a la Asunción de la Virgen',
+      ambito: 'autonomico',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-10-12',
+      nombre: 'Fiesta Nacional de España',
+      ambito: 'nacional',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-11-01',
+      nombre: 'Todos los Santos',
+      ambito: 'nacional',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-11-09',
+      nombre: 'fiesta local de Madrid',
+      ambito: 'local',
+      fuente: BOCM_FIESTAS_LOCALES_2027,
+    },
+    {
+      fecha: '2027-12-06',
+      nombre: 'Día de la Constitución Española',
+      ambito: 'nacional',
+      fuente: BOE_INHABILES_AGE_2027,
+    },
+    {
+      fecha: '2027-12-08',
+      nombre: 'Inmaculada Concepción',
+      ambito: 'nacional',
+      fuente: BOE_INHABILES_AGE_2027,
     },
   ],
 }

@@ -170,8 +170,8 @@ describe('buildHealth · la cola de revisión', () => {
  * nadie (#182): la ficha da el día nominal «o el primer día hábil siguiente», el
  * panel dice «Sin calendario» y el cron no pasa la queja a silencio. Pasado ese
  * día lo decía sólo el log de Fly, que no mira nadie, y las quejas de tres meses
- * registradas desde el 1-10-2026 acaban en 2027, cuyas fiestas locales publica el
- * DOGV hacia noviembre. /health lo dice a AVISO_SIN_CALENDARIO_DIAS del día
+ * registradas desde el 1 de octubre acaban en el año siguiente, cuyas fiestas
+ * locales no publica el DOGV hasta noviembre o diciembre. /health lo dice a AVISO_SIN_CALENDARIO_DIAS del día
  * nominal, y ops-alarm lo pone en rojo.
  */
 describe('buildHealth · un plazo en un año sin calendario', () => {

@@ -144,12 +144,12 @@ export const ESPERA_MAXIMA_VACIADO_H = 24
  * Lo arregla añadir el año a `FESTIVOS_DE_LA_SEDE`, y un año va entero, así que
  * sólo se puede cuando el DOGV publica sus fiestas locales, lo último en salir:
  * las de 2025 el 18-11-2024 (DOGV núm. 9986), las de 2026 el 14-11-2025 (núm.
- * 10238). Y el primer plazo que acaba en un año nuevo es el del 1 de enero: tres
+ * 10238), las de 2027 el 4-12-2026 (núm. 10508). Y el primer plazo que acaba en un año nuevo es el del 1 de enero: tres
  * meses desde el 1 de octubre, uno desde el 1 de diciembre.
  *
- * Con 30 días, el primer aviso de un año sale como pronto el 2 de diciembre, dos
- * semanas después de esas publicaciones: el día que se pone en rojo ya hay qué
- * copiar. Con 45 o 60 saldría en noviembre, antes que la fuente, y ops-alarm
+ * Con 30 días, el primer aviso de un año sale como pronto el 2 de diciembre: dos
+ * semanas después de las publicaciones de 2024 y 2025, y dos días antes de la de
+ * 2026. El día que se pone en rojo ya hay qué copiar, o está al caer. Con 45 o 60 saldría en noviembre, antes que la fuente, y ops-alarm
  * estaría en rojo cada día sin nada que hacer: el rojo que se aprende a no mirar,
  * y que esconde lo que caiga en el mismo aviso. Con una o dos semanas, el arreglo
  * —catorce días con su disposición, la CI, la fusión y el redespliegue del bot—
