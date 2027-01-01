@@ -261,6 +261,15 @@ export function creaRotulosPar(m, columnas, alElegir) {
 
   return {
     pon,
+    /** Lo que dice el letrero de un par mientras se cuenta. `null`: todos, lo suyo. */
+    dice(id, texto) {
+      for (const q of marcas) {
+        const suyo = q.id === id ? texto : null
+        q.e.lastChild.textContent = suyo ?? q.fila.dif
+        q.e.toggleAttribute('data-cuenta', !!suyo)
+      }
+      medidas = -Infinity
+    },
     paso,
     haCambiado,
     aLaVista: () => [...puestos.keys()],
