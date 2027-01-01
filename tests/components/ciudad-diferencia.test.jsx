@@ -8,7 +8,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { enEuros, movido, pares, repartido, sentido } from '../../src/ciudad/diferencia'
-import { CATALOGUE, LocaleProvider } from '../../src/i18n'
+import { CATALOGUE, LocaleProvider, useLocale } from '../../src/i18n'
 import { euros, eurosBreves } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
 import Ciudad from '../../src/pages/Ciudad'
@@ -501,5 +501,191 @@ describe('las palabras', () => {
     elige('gobierno')
     expect(ficha().textContent).not.toMatch(/\{\w+\}|ciudad\.ia\./)
     expect(ficha().textContent).toMatch(/va baixar/)
+  })
+})
+
+describe('todos los servicios, contados a la vez', () => {
+  const DURAN = [5000, 7500, 7500, 60_000]
+  const boton = () => panel().querySelector('.cp-ciudad__contar')
+  const va = () => panel()?.dataset.cuenta
+  const voz = () => panel().querySelector('[role="status"]').textContent
+  const pasa = (ms) => act(() => vi.advanceTimersByTime(ms))
+  const lista3d = () => {
+    const api = { cuentaPar: vi.fn(), cuentaTodas: vi.fn(), sueltaEdificio() {} }
+    act(() => {
+      escena.alMontar(api)
+      escena.alCambiarFase('lista')
+    })
+    return api.cuentaTodas
+  }
+  const numero = (x) => Number(x.match(/([\d.]+)\s€/)[1].replaceAll('.', ''))
+  afterEach(() => vi.useRealTimers())
+
+  it.each([
+    ['es', 'el modelo quitó', 'el modelo dio', 'en el modelo'],
+    ['ca', 'el model va llevar', 'el model va donar', 'en el model'],
+  ])(
+    'en %s van los cuatro momentos, con lo suyo, y se queda en el último',
+    async (l, quito, dio, ayto) => {
+      await pinta(2025, l)
+      const cuenta = lista3d()
+      vi.useFakeTimers()
+      fireEvent.click(boton())
+      for (const [i, paso] of ['1', '2', '2', '3'].entries()) {
+        expect(va()).toBe(paso)
+        expect(voz()).not.toBe('')
+        pasa(DURAN[i])
+      }
+      // No se va solo: la salvedad tiene que dar tiempo a leerse, y se dice también en voz alta.
+      expect(va()).toBe('3')
+      expect(voz()).toContain(CATALOGUE[l]['ciudad.ia.fija'])
+      fireEvent.click(boton())
+      expect(va()).toBeUndefined()
+      expect(cuenta.mock.calls.map((c) => c[0])).toEqual([1, 2, 3, 4, 0])
+      const [a, b, c, d, z] = cuenta.mock.calls.map((x) => x[1])
+      expect(a.textos).toEqual([])
+      expect(z).toBeNull()
+      for (const [que, dice] of [
+        [b, quito],
+        [c, dio],
+        [d, ayto],
+      ]) {
+        expect(que.textos.length).toBeGreaterThan(4)
+        for (const [, x] of que.textos) expect(x).toContain(dice)
+      }
+    },
+  )
+  it('en todos los años, lo que quitó y lo que dio son los de los datos y cuadran', async () => {
+    let anios = 0
+    for (const { anio } of m.ejercicios) {
+      await pinta(anio)
+      const cuenta = lista3d()
+      const v = pares(ia, m, { anio })
+      vi.useFakeTimers()
+      fireEvent.click(boton())
+      for (const k of [0, 1]) {
+        pasa(DURAN[k])
+        // El mayor y el resto, tal como se escriben, suman lo del título.
+        const [titulo, mayor, resto] = [
+          ...panel()
+            .querySelector('.cp-ciudad__pasos li:nth-child(2)')
+            .textContent.matchAll(/[\d.]+\s€/g),
+        ].map(([x]) => numero(x))
+        expect(mayor + resto, `${anio} ${k}`).toBe(titulo)
+      }
+      const [, quita, da] = cuenta.mock.calls.map((x) => x[1])
+      for (const [que, k] of [
+        [quita, 'baja'],
+        [da, 'sube'],
+      ]) {
+        const suyos = v.filter((p) => p[k])
+        expect(que.textos.map(([id]) => id).sort(), `${anio} ${k}`).toEqual(
+          suyos.map((p) => p.id).sort(),
+        )
+        for (const [id, x] of que.textos) {
+          const p = suyos.find((q) => q.id === id)
+          expect(numero(x)).toBe(Math.abs(enEuros(p.central) - enEuros(p.partida)))
+        }
+        // Uno por servicio, como mucho, de redondear cada importe.
+        const suma = que.textos.reduce((s, [, x]) => s + numero(x), 0)
+        expect(Math.abs(suma - numero(que.monton)), `${anio} ${k}`).toBeLessThanOrEqual(
+          suyos.length,
+        )
+      }
+      vi.useRealTimers()
+      cleanup()
+      anios++
+    }
+    expect(anios).toBeGreaterThan(10)
+  }, 30_000)
+  it('la comparación con el Ayuntamiento lleva al lado que no es una nota', async () => {
+    await pinta(2025)
+    lista3d()
+    vi.useFakeTimers()
+    fireEvent.click(boton())
+    for (const ms of DURAN.slice(0, 3)) pasa(ms)
+    expect(va()).toBe('3')
+    expect(panel().textContent).toContain(ES['ciudad.ia.fija'])
+    expect(panel().textContent).toContain(eurosBreves(movido(m, { anio: 2025 }) / 100))
+  })
+  it('2015 parte del Ayuntamiento, y el que entra en 2016 se dice', async () => {
+    for (const [anio, dice] of [
+      [2015, ES['ciudad.ia.todas.de2014']],
+      [2016, 'empieza ese año'],
+    ]) {
+      await pinta(anio)
+      lista3d()
+      fireEvent.click(boton())
+      expect(voz()).toContain(dice)
+      cleanup()
+    }
+  })
+  it('se para cuando se pide, con el foco en el botón, y no sigue', async () => {
+    await pinta(2025)
+    const cuenta = lista3d()
+    vi.useFakeTimers()
+    boton().focus()
+    fireEvent.click(boton())
+    expect(document.activeElement).toBe(boton())
+    fireEvent.click(boton())
+    expect(document.activeElement).toBe(boton())
+    pasa(40_000)
+    expect(cuenta.mock.calls.map((c) => c[0])).toEqual([1, 0])
+  })
+  it('un doble clic no lo para, y otro idioma lo deja', async () => {
+    const Cambia = () => {
+      const { setLocale } = useLocale()
+      return <button onClick={() => setLocale('ca')}>otro idioma</button>
+    }
+    render(
+      <MemoryRouter initialEntries={['/laboratorio/ciudad?anio=2025&ciudad=ia']}>
+        <LocaleProvider>
+          <Cambia />
+          <Ciudad />
+        </LocaleProvider>
+      </MemoryRouter>,
+    )
+    await screen.findByRole('region', { name: ES['ciudad.ia.titulo'] })
+    const cuenta = lista3d()
+    fireEvent.click(boton())
+    fireEvent.click(boton(), { detail: 2 })
+    expect(va()).toBe('1')
+    fireEvent.click(screen.getByText('otro idioma'))
+    expect(va()).toBeUndefined()
+    expect(cuenta.mock.calls.map((c) => c[0])).toEqual([1, 0])
+  })
+  it('donde la ficha tapa las torres se queda en el tercero', async () => {
+    await pinta(2025)
+    lista3d()
+    const marco = document.querySelector('.cp-ciudad__marco')
+    Object.defineProperty(marco, 'clientWidth', { value: 351 })
+    vi.useFakeTimers()
+    fireEvent.click(boton())
+    for (let n = 0; n < 8; n++) pasa(9000)
+    expect(va()).toBe('3')
+    expect(boton().textContent).toBe(ES['ciudad.ia.todas.lista'])
+  })
+  it('otro año, cerrar o tocar una torre lo dejan, y se avisa a la escena', async () => {
+    for (const deja of [
+      () => fireEvent.change(screen.getByRole('slider'), { target: { value: '2024' } }),
+      () => fireEvent.click(screen.getByRole('button', { name: ES['ciudad.panel.cerrar'] })),
+      () => act(() => escena.alTocar({ tipo: 'par', id: 'salud' })),
+    ]) {
+      await pinta(2025)
+      const cuenta = lista3d()
+      fireEvent.click(boton())
+      deja()
+      expect(va()).toBeUndefined()
+      expect(cuenta.mock.calls.map((c) => c[0])).toEqual([1, 0])
+      cleanup()
+    }
+  })
+  it('sumando los años o sin ciudad dibujada no hay botón', async () => {
+    await pinta(2025)
+    expect(boton()).toBeNull()
+    lista3d()
+    expect(boton()).not.toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: TODOS }))
+    expect(boton()).toBeNull()
   })
 })

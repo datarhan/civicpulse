@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { anterior, depende, enEuros } from '../../ciudad/diferencia'
 import { DONDE } from '../../ciudad/donde'
 import { TRAZO } from '../../ciudad/iconos'
 import { useT } from '../../i18n'
 import { euros, rellena } from '../../lib/formatters'
 import Icono from './Icono'
+import { useCuento } from './useCuento'
 import { Paso, Provisional } from './PanelDiferencia'
 import { Hecho } from './PiezasIa'
 
@@ -29,7 +30,7 @@ export default function FichaPar({
   alContar,
 }) {
   const t = useT()
-  const { paso, cuenta, estrecho, dicho } = useCuento({ p, anio, todos, enMapa, alContar })
+  const { paso, cuenta, estrecho, dicho } = usePasos({ p, anio, todos, enMapa, alContar })
   const titulo = useRef(null)
   useEffect(() => titulo.current?.focus({ preventScroll: true }), [p.id])
   // El botón de un año desaparece al pulsarlo: el foco pasa al título, y sólo entonces.
@@ -168,10 +169,8 @@ const DURA = [0, 4500, 6500, 6500]
  * Los tres pasos, uno detrás de otro, en las torres y en la ficha a la vez. Devuelve por cuál va
  * (0 si no se cuenta), lo que hace el botón y si la ficha está sobre la ciudad.
  */
-function useCuento({ p, anio, todos, enMapa, alContar }) {
+function usePasos({ p, anio, todos, enMapa, alContar }) {
   const t = useT()
-  const [paso, setPaso] = useState(0)
-  const [estrecho, setEstrecho] = useState(false)
   // Lo que se dice en la torre. Con sujeto: «bajó 220.000 €» a secas parecería del Ayuntamiento.
   const d = enEuros(p.central) - enEuros(p.partida ?? p.central)
   const letrero = [
@@ -190,30 +189,12 @@ function useCuento({ p, anio, todos, enMapa, alContar }) {
     ),
     rellena(t('ciudad.ia.cuenta.ayto'), { importe: euros(p.real / 100) }),
   ]
-  const pide = useRef(null)
-  pide.current = () => alContar(p.id, paso, letrero[paso])
   // Otra torre, otro año, otro idioma u otra escena: se deja, y la escena ya ha vuelto a poner las suyas.
-  const clave = `${p.id} ${anio} ${todos} ${enMapa} ${letrero[1]}`
-  const de = useRef(clave)
-  useEffect(() => {
-    if (de.current !== clave) setPaso(0)
-    de.current = clave
-  }, [clave])
-  const contaba = useRef(false)
-  useEffect(() => {
-    if (!paso && !contaba.current) return undefined
-    contaba.current = paso > 0
-    pide.current()
-    // Donde la ficha tapa las torres, entera la abre quien lee.
-    if (!paso || (paso === 3 && estrecho)) return undefined
-    const id = setTimeout(() => setPaso((paso + 1) % 4), DURA[paso])
-    return () => clearTimeout(id)
-  }, [paso, estrecho])
-  const cuenta = (e) => {
-    const ancho = e.currentTarget.closest('.cp-ciudad__marco')?.clientWidth
-    setEstrecho(ancho > 0 && ancho < 820)
-    setPaso(paso ? 0 : 1)
-  }
+  const { paso, cuenta, estrecho } = useCuento({
+    clave: `${p.id} ${anio} ${todos} ${enMapa} ${letrero[1]}`,
+    dura: DURA,
+    alContar: (n) => alContar(p.id, n, letrero[n]),
+  })
   return { paso, cuenta, estrecho, dicho: letrero[paso] }
 }
 

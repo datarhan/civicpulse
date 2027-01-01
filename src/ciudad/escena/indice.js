@@ -322,7 +322,7 @@ export async function montaCiudad(caja, ficheros, o) {
 
     const DE_LADO = 1.27
     /** Las torres, o una, enteras y en lo que la página deja libre, con sitio para el letrero. */
-    function encuadraTorres(id, p = 1.1) {
+    function encuadraTorres(id, p = 1.1, a = 2.3) {
       const puntos = columnas.esquinas(id)
       // En un año sin torres se deja para cuando las haya.
       pendiente = !puntos.length
@@ -342,13 +342,21 @@ export async function montaCiudad(caja, ficheros, o) {
       hueco[3] = Math.max(hueco[3], hueco[2] + 60)
       // El encuadre ya corre la imagen hacia lo que el panel deja libre.
       const corrido = [hueco[0] - margen, hueco[1] - margen, hueco[2], hueco[3]]
-      const vista = { a: 2.3, p }
+      const vista = { a, p }
       camara.vuelaDesde(
         encaja(puntos, { ...vista, fov: cam.fov, w, h, hueco: corrido }),
         vista.a,
         vista.p,
       )
     }
+
+    /**
+     * Todas a la vez. En un teléfono, a lo largo de la fila y no de frente: así caben en lo ancho
+     * casi al doble de grandes. El montón va donde no hay torres.
+     */
+    const deTodas = () =>
+      caja.clientWidth < 820 ? { a: 1.75, p: 1.1, aUnLado: 0 } : { a: 2.3, p: 1.16, aUnLado: 430 }
+    const encuadraTodas = () => encuadraTorres(undefined, deTodas().p, deTodas().a)
 
     const api = {
       ponAnio(anio) {
@@ -432,6 +440,7 @@ export async function montaCiudad(caja, ficheros, o) {
       ponPares(filas, bloque) {
         const habia = conPares
         const contado = columnas.contado()
+        const habiaTodas = columnas.todos()
         conPares = !!filas?.length
         if (habia || conPares) {
           columnas.pon(conPares ? filas : null, bloque)
@@ -439,6 +448,7 @@ export async function montaCiudad(caja, ficheros, o) {
         }
         // Se veía de cerca, a la medida de ese año: la del nuevo puede no caber.
         if (contado && conPares) encuadraTorres(contado)
+        else if (habiaTodas && conPares) encuadraTorres()
         if (habia !== conPares) repasaServicio()
         if (conPares && !venia) {
           venia = camara.volando() ? 'casco' : camara.guarda()
@@ -464,6 +474,14 @@ export async function montaCiudad(caja, ficheros, o) {
         // Más de lado que de costumbre: desde arriba un cambio pequeño no parece una altura.
         // Al acabar, sólo donde la ficha vuelve a tapar: si no, se respeta hacia dónde mira el lector.
         if (paso === 1 || (!paso && caja.clientWidth < 820)) encuadraTorres(id, DE_LADO)
+      },
+      /** Uno de los cuatro momentos de todas a la vez, con lo que dicen los letreros. Con 0 acaba. */
+      cuentaTodas(momento, que) {
+        const ancha = caja.clientWidth >= 820
+        if (!columnas.cuentaTodas(momento, deTodas().a, deTodas().aUnLado)) return
+        rotulosPar.diceTodas(que, ancha || momento === 4 ? 2 : 1)
+        if (momento === 1) encuadraTodas()
+        else if (!momento && !ancha) encuadraTorres()
       },
       vuelaAPar(id) {
         encuadraTorres(id)
@@ -498,6 +516,7 @@ export async function montaCiudad(caja, ficheros, o) {
       enfoca(sitio) {
         llegaA = null
         if (sitio === 'casco' && columnas.contado()) encuadraTorres(columnas.contado(), DE_LADO)
+        else if (sitio === 'casco' && columnas.todos()) encuadraTodas()
         else if (sitio === 'casco' && conPares) encuadraTorres()
         else if (sitio === 'casco' && est.dia) api.vuelaADia()
         else if (sitio === 'todo' && est.dia) camara.vuela(0, -2300, 10500, -0.35, 0.72)

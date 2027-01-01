@@ -529,13 +529,18 @@ test.describe('la ciudad con IA', () => {
         page.setDefaultTimeout(lento.timeout)
         await page.emulateMedia({ reducedMotion: 'reduce' })
         await page.goto(url, { waitUntil: 'domcontentloaded' })
-        const boton = page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' })
+        const boton = page.getByRole('button', {
+          name: /^(Dibujar la ciudad de todos modos|Dibuixar la ciutat de tota manera)$/,
+        })
         await expect(boton).toBeVisible()
         await page.emulateMedia({ reducedMotion: 'no-preference' })
         await boton.click()
         await expect(page.locator(hueco)).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
         await expect(
-          page.getByRole('button', { name: /^Tráfico y gente/, includeHidden: true }),
+          page.getByRole('button', {
+            name: /^(Tráfico y gente|Trànsit i gent)/,
+            includeHidden: true,
+          }),
         ).toHaveAttribute('aria-pressed', 'false')
       }
       const dibuja = async (page: Page, anio: number) => {
@@ -713,6 +718,87 @@ test.describe('la ciudad con IA', () => {
         await expect.poll(async () => mal(await torres(page), IA, 2025), lento).toEqual([])
         expect(appErrors(errores)).toEqual([])
       })
+
+      for (const [donde, ancho, l, abre, ver, nota, fin] of [
+        [
+          'un teléfono',
+          375,
+          'es',
+          'Qué hizo distinto',
+          'Ver 2025 en las torres',
+          'No sabemos si la ciudad estaría mejor o peor',
+          'Ver la lista entera',
+        ],
+        [
+          'un teléfono, en valencià',
+          375,
+          'ca',
+          'Què va fer distint',
+          'Veure 2021 en les torres',
+          'No sabem si la ciutat estaria millor o pitjor',
+          'Veure la llista sencera',
+        ],
+        [
+          'un escritorio',
+          1280,
+          'es',
+          '',
+          'Ver 2016 en las torres',
+          'No sabemos si la ciudad estaría mejor o peor',
+          'Ver la lista entera',
+        ],
+      ] as const)
+        test(`todas a la vez en ${donde}: acaban en el Ayuntamiento, y al volver están igual`, async ({
+          page,
+        }) => {
+          const errores = collectErrors(page)
+          const anio = Number(ver.match(/\d+/)![0])
+          await page.addInitScript((x) => localStorage.setItem('cp:lang', x), l)
+          await pon(page, {})
+          await page.setViewportSize({ width: ancho, height: 812 })
+          await dibuja(page, anio)
+          if (abre) await page.getByRole('button', { name: abre }).click()
+          const letreros = page.locator('.cp-ciudad__pares [data-par] b')
+          const dicen = async () => (await letreros.allTextContents()).sort()
+          const antes = await dicen()
+          await page.getByRole('button', { name: ver }).click()
+          const panel = page.locator('#ciudad-panel')
+          /** Lo que se corta de la ficha y lo que mide la página. */
+          const cabe = () =>
+            page.evaluate(() => {
+              const c = document.querySelector('.cp-ciudad__panel-cuerpo')!
+              return [c.scrollHeight - c.clientHeight, document.documentElement.scrollWidth]
+            })
+          for (const paso of ['1', '2', '3']) {
+            await expect(panel).toHaveAttribute('data-cuenta', paso, lento)
+            expect(await cabe(), paso).toEqual([0, ancho])
+            // Ni un letrero cortado por el borde.
+            const cortados = await page
+              .locator('.cp-ciudad__pares [data-par]:visible')
+              .evaluateAll((v) => {
+                const m = document.querySelector('.cp-ciudad__marco')!.getBoundingClientRect()
+                return v
+                  .map((e) => e.getBoundingClientRect())
+                  .filter((r) => r.left < m.left || r.right > m.right).length
+              })
+            expect(cortados, paso).toBe(0)
+          }
+          const marco = await page.locator('.cp-ciudad__marco').boundingBox()
+          const caja = await panel.boundingBox()
+          if (ancho < 820) expect(caja!.height).toBeLessThan(marco!.height * 0.47)
+          // La que se ve: la otra es la que se lee en voz alta.
+          await expect(panel.locator('.cp-ciudad__fija')).toContainText(nota)
+          await expect(panel.locator('.cp-ciudad__fija')).toBeVisible()
+          await expect.poll(async () => mal(await torres(page), IA, anio), lento).toEqual([])
+          await page.getByRole('button', { name: fin }).click()
+          await expect(panel).not.toHaveAttribute('data-cuenta')
+          await expect.poll(async () => mal(await torres(page), IA, anio), lento).toEqual([])
+          // Cada letrero vuelve a decir lo suyo, y el del montón no se queda.
+          const suyos = new Set(antes)
+          await expect.poll(async () => (await dicen()).filter((x) => !suyos.has(x))).toEqual([])
+          await expect(page.getByText(/para repartir|per a repartir/)).toBeHidden()
+          expect(appErrors(errores)).toEqual([])
+        })
 
       for (const [que, o] of [
         ['en veda', { veda: '2999-01-01' }],

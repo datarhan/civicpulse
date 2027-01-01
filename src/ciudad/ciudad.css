@@ -1516,3 +1516,41 @@
     border: 0;
   }
 }
+
+/*
+ * Todas a la vez. Sin movimiento no hay cintas, así que tampoco se dice su escala. En un teléfono
+ * la ficha se queda en lo justo y el resto es para las torres.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .cp-ciudad__pasos [data-cintas] {
+    display: none;
+  }
+}
+@container ciudad (max-width: 819px) {
+  .cp-ciudad__panel[data-todas] {
+    height: 224px;
+  }
+  .cp-ciudad__panel[data-todas] .cp-ciudad__panel-cuerpo {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-content: start;
+    align-items: center;
+  }
+  .cp-ciudad__panel[data-todas] .cp-ciudad__panel-cuerpo > :is(ol, p) {
+    grid-column: 1 / -1;
+  }
+  .cp-ciudad__panel[data-todas] .cp-ciudad__contar {
+    width: auto;
+    margin: 0 6px 0 0;
+    padding: 0 14px;
+  }
+  .cp-ciudad__panel[data-todas][data-cuenta='2'] .cp-ciudad__pasos p {
+    display: block;
+  }
+  .cp-ciudad__marco:has(.cp-ciudad__panel[data-todas]) .cp-ciudad__accesos {
+    display: none;
+  }
+  .cp-ciudad__marco:has(.cp-ciudad__panel[data-todas]) .cp-ciudad__fuera {
+    top: 62px;
+  }
+}
