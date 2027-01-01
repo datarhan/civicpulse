@@ -112,7 +112,7 @@ function Referencia({ m }) {
  * banda plausible del percentil, así que aquí no hay ninguna posición de la que
  * se pueda decir que no se distingue. Decirlo sin banda sería afirmarlo a ojo.
  */
-export function LibroGestion({ municipales = [], competencias, conNombres }) {
+export function LibroGestion({ municipales = [], competencias, sinAsignar, conNombres }) {
   if (municipales.length === 0) return null
 
   // Los tres hechos que se repetían fila a fila, contados una vez. Salen de
@@ -230,6 +230,10 @@ export function LibroGestion({ municipales = [], competencias, conNombres }) {
                           )}
                           <span className="cp-fila-meta mono">{competencia.cargo}</span>
                         </>
+                      ) : sinAsignar?.get(m.id) ? (
+                        <a href={`#m-${m.id}`} className="cp-fila-meta mono">
+                          sin asignar: por qué
+                        </a>
                       ) : (
                         <span className="cp-fila-meta mono">sin asignar</span>
                       )}

@@ -6,7 +6,12 @@ import { PreguntasRegistradas } from '../components/eficiencia/PreguntasRegistra
 import { useIndicadores } from '../hooks/useIndicadores'
 import { useEficienciaFindings } from '../hooks/useEficienciaFindings'
 import { useEficienciaPreguntas } from '../hooks/useEficienciaPreguntas'
-import { useCompetencias, indexarCompetencias, useNombresVisibles } from '../hooks/useCompetencias'
+import {
+  useCompetencias,
+  indexarCompetencias,
+  indexarSinAsignar,
+  useNombresVisibles,
+} from '../hooks/useCompetencias'
 
 /**
  * /gestion — plazos, concurrencia y ejecución. Cómo funciona la casa por dentro.
@@ -37,6 +42,7 @@ export default function Gestion() {
   // hace que cada tarjeta pinte sin ella, sin ninguna rama extra en el render.
   const nombresOn = useNombresVisibles()
   const porClave = nombresOn ? indexarCompetencias(competencias) : new Map()
+  const sinAsignar = nombresOn ? indexarSinAsignar(competencias) : new Map()
 
   const municipales = (data?.municipales ?? []).filter((m) => m.panel === 'gestion')
   const ids = municipales.map((m) => m.id)
@@ -110,7 +116,12 @@ export default function Gestion() {
           ficha lleva la descripción, las salvedades, la fuente y la réplica, y
           quitar la segunda dejaría una tabla sin nada detrás. Cada fila lleva a
           su ficha por `#m-<id>`. */}
-      <LibroGestion municipales={municipales} competencias={porClave} conNombres={nombresOn} />
+      <LibroGestion
+        municipales={municipales}
+        competencias={porClave}
+        sinAsignar={sinAsignar}
+        conNombres={nombresOn}
+      />
 
       <div style={{ maxWidth: 900 }}>
         <PanelMunicipal
@@ -118,6 +129,7 @@ export default function Gestion() {
           titulo="Cada indicador, con su fuente y sus salvedades"
           intro="Cada cifra lleva su periodo, porque los contratos abarcan casi una década y la ejecución es de un ejercicio."
           competencias={porClave}
+          sinAsignar={sinAsignar}
         />
       </div>
 
