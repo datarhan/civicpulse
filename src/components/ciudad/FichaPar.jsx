@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { anterior, depende, enEuros } from '../../ciudad/diferencia'
 import { DONDE } from '../../ciudad/donde'
 import { TRAZO } from '../../ciudad/iconos'
@@ -26,8 +26,10 @@ export default function FichaPar({
   alElegirAnio,
   alVolver,
   alCerrar,
+  alContar,
 }) {
   const t = useT()
+  const { paso, cuenta, estrecho, dicho } = useCuento({ p, anio, todos, enMapa, alContar })
   const titulo = useRef(null)
   useEffect(() => titulo.current?.focus({ preventScroll: true }), [p.id])
   // El botón de un año desaparece al pulsarlo: el foco pasa al título, y sólo entonces.
@@ -45,9 +47,14 @@ export default function FichaPar({
     <aside
       id="ciudad-panel"
       data-detalle={p.id}
+      data-cuenta={paso || undefined}
       aria-labelledby="ciudad-par-titulo"
       className="cp-ciudad__panel cp-ciudad__panel--par cp-ciudad__cristal"
     >
+      {/* El letrero de la torre no se lee en voz alta: lo que dice, aquí. */}
+      <p role="status" className="cp-ciudad__oculto">
+        {dicho}
+      </p>
       <div className="cp-ciudad__panel-cabeza">
         <button type="button" className="cp-ciudad__volver" onClick={alVolver}>
           <Icono trazo={TRAZO.volver} />
@@ -61,6 +68,20 @@ export default function FichaPar({
         <h2 id="ciudad-par-titulo" ref={titulo} tabIndex={-1}>
           {nombre}&nbsp;· <span className="mono">{todos ? `${primero}–${ultimo}` : anio}</span>
         </h2>
+        {enMapa && !todos && decide && (
+          <button type="button" className="cp-ciudad__contar" onClick={cuenta}>
+            {(!paso || paso < 3 || !estrecho) && (
+              <Icono trazo={paso ? TRAZO.parar : TRAZO.reproducir} lleno />
+            )}
+            {t(
+              !paso
+                ? 'ciudad.ia.cuenta.ver'
+                : paso === 3 && estrecho
+                  ? 'ciudad.ia.cuenta.entera'
+                  : 'ciudad.ia.cuenta.parar',
+            )}
+          </button>
+        )}
         <p>{t('ciudad.ia.dif.soloEsto')}</p>
         {decide ? (
           <ol role="list" className="cp-ciudad__pasos">
@@ -138,6 +159,62 @@ export default function FichaPar({
       </div>
     </aside>
   )
+}
+
+/** Lo que dura cada paso: el segundo es el que más texto lleva. */
+const DURA = [0, 4500, 6500, 6500]
+
+/**
+ * Los tres pasos, uno detrás de otro, en las torres y en la ficha a la vez. Devuelve por cuál va
+ * (0 si no se cuenta), lo que hace el botón y si la ficha está sobre la ciudad.
+ */
+function useCuento({ p, anio, todos, enMapa, alContar }) {
+  const t = useT()
+  const [paso, setPaso] = useState(0)
+  const [estrecho, setEstrecho] = useState(false)
+  // Lo que se dice en la torre. Con sujeto: «bajó 220.000 €» a secas parecería del Ayuntamiento.
+  const d = enEuros(p.central) - enEuros(p.partida ?? p.central)
+  const letrero = [
+    null,
+    rellena(t('ciudad.ia.cuenta.partida'), { importe: euros((p.partida ?? 0) / 100) }),
+    rellena(
+      t(
+        elige(
+          p.sube - p.baja,
+          'ciudad.ia.cuenta.subio',
+          'ciudad.ia.cuenta.bajo',
+          'ciudad.ia.cuenta.quedo',
+        ),
+      ),
+      { importe: euros(Math.abs(d)) },
+    ),
+    rellena(t('ciudad.ia.cuenta.ayto'), { importe: euros(p.real / 100) }),
+  ]
+  const pide = useRef(null)
+  pide.current = () => alContar(p.id, paso, letrero[paso])
+  // Otra torre, otro año, otro idioma u otra escena: se deja, y la escena ya ha vuelto a poner las suyas.
+  const clave = `${p.id} ${anio} ${todos} ${enMapa} ${letrero[1]}`
+  const de = useRef(clave)
+  useEffect(() => {
+    if (de.current !== clave) setPaso(0)
+    de.current = clave
+  }, [clave])
+  const contaba = useRef(false)
+  useEffect(() => {
+    if (!paso && !contaba.current) return undefined
+    contaba.current = paso > 0
+    pide.current()
+    // Donde la ficha tapa las torres, entera la abre quien lee.
+    if (!paso || (paso === 3 && estrecho)) return undefined
+    const id = setTimeout(() => setPaso((paso + 1) % 4), DURA[paso])
+    return () => clearTimeout(id)
+  }, [paso, estrecho])
+  const cuenta = (e) => {
+    const ancho = e.currentTarget.closest('.cp-ciudad__marco')?.clientWidth
+    setEstrecho(ancho > 0 && ancho < 820)
+    setPaso(paso ? 0 : 1)
+  }
+  return { paso, cuenta, estrecho, dicho: letrero[paso] }
 }
 
 /** La clave según el signo. Enteras: una prueba mira que cada una se rellene donde se nombra. */
@@ -239,7 +316,7 @@ function PasosAnio({ p, c, ia, m, anio }) {
               { dif: euros(Math.abs(resta)) },
             )}
           </b>{' '}
-          {t('ciudad.ia.paso.noDicho')}
+          <span>{t('ciudad.ia.paso.noDicho')}</span>
         </p>
         {/* Esos dos años su gasto ya incluye la respuesta, y al modelo no se le había contado. */}
         {(anio === 2020 || anio === 2024) && <Hecho anio={anio} />}

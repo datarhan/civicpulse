@@ -2,6 +2,7 @@ import {
   BLOQUE,
   contraste,
   depende,
+  enEuros,
   movido,
   movioElModelo,
   repartido,
@@ -188,7 +189,7 @@ function Caso({ par: p, nombre, todos }) {
   if (!p) return null
   const mas = sentido(p) === 'mas'
   const servicio = nombre[p.id]
-  const dif = eurosBreves(Math.abs(p.central - p.real) / 100)
+  const dif = eurosBreves(Math.abs(enEuros(p.central) - enEuros(p.real)))
   if (todos)
     return rellena(t(mas ? 'ciudad.ia.dif.ojo.mas.todos' : 'ciudad.ia.dif.ojo.menos.todos'), {
       servicio,

@@ -184,10 +184,11 @@ describe('lo que recibe la escena', () => {
     const v = pares(ia, m, { anio: 2025 })
     expect(escena.pares.map((p) => p.id)).toEqual(v.map((p) => p.id))
     for (const [i, p] of v.entries()) {
-      const d = p.central - p.real
+      // La resta que hace quien lee los dos importes escritos, que es la de la ficha.
+      const d = enEuros(p.central) - enEuros(p.real)
       expect(escena.pares[i]).toMatchObject({ real: p.real, central: p.central })
       if (sentido(p) !== 'igual')
-        expect(escena.pares[i].dif).toBe(`${d > 0 ? '+' : '−'}${eurosBreves(Math.abs(d) / 100)}`)
+        expect(escena.pares[i].dif).toBe(`${d > 0 ? '+' : '−'}${eurosBreves(Math.abs(d))}`)
     }
     expect(escena.pares.find((p) => p.id === 'calles-agua-urbanismo').nombre).toBe('Calles')
     periodo(TODOS)
@@ -338,6 +339,128 @@ describe('la ficha', () => {
     expect(ficha().querySelector('h2').textContent).toMatch(/2019/)
     expect(ficha().querySelectorAll('ol > li')[1].textContent).toMatch(/Motivo que eligió|«/)
     expect(document.activeElement).toBe(ficha().querySelector('h2'))
+  })
+})
+
+describe('los tres pasos, contados en las torres', () => {
+  const boton = () => ficha().querySelector('.cp-ciudad__contar')
+  const va = () => ficha()?.dataset.cuenta
+  const pasa = (ms) => act(() => vi.advanceTimersByTime(ms))
+  const lista3d = () => {
+    const api = { cuentaPar: vi.fn(), sueltaEdificio() {} }
+    act(() => {
+      escena.alMontar(api)
+      escena.alCambiarFase('lista')
+    })
+    return api.cuentaPar
+  }
+  afterEach(() => vi.useRealTimers())
+
+  it.each([
+    ['es', 'gobierno', 'El modelo partía de', 'El modelo lo bajó', 'El Ayuntamiento gastó'],
+    ['ca', 'seguridad', 'El model partia de', 'El model ho va pujar', 'L’Ajuntament va gastar'],
+  ])('en %s van uno detrás de otro, con sus importes, y acaba', async (l, id, ...dicho) => {
+    await pinta(2025, l)
+    elige(id)
+    const cuenta = lista3d()
+    const p = pares(ia, m, { anio: 2025 }).find((x) => x.id === id)
+    vi.useFakeTimers()
+    fireEvent.click(boton())
+    for (let n = 1; n < 4; n++) {
+      expect(va()).toBe(String(n))
+      // Y se dice en voz alta: el letrero de la torre no lo lee nadie.
+      expect(ficha().querySelector('[role="status"]').textContent).toContain(dicho[n - 1])
+      pasa(7000)
+    }
+    expect(va()).toBeUndefined()
+    const importes = [p.partida, 100 * Math.abs(enEuros(p.central) - enEuros(p.partida)), p.real]
+    expect(cuenta.mock.calls).toEqual([
+      ...dicho.map((x, i) => [id, i + 1, `${x} ${euros(importes[i] / 100)}`]),
+      [id, 0, null],
+    ])
+  })
+  it('el letrero dice lo mismo que la ficha en todos los servicios y años', async () => {
+    const n = { subió: 0, bajó: 0, 'dejó igual': 0 }
+    for (const { anio } of m.ejercicios) {
+      await pinta(anio)
+      const cuenta = lista3d()
+      for (const p of pares(ia, m, { anio }).filter((x) => x.partida !== null)) {
+        act(() => escena.alTocar({ tipo: 'par', id: p.id }))
+        vi.useFakeTimers()
+        fireEvent.click(boton())
+        pasa(4600)
+        const [, , dicho] = cuenta.mock.calls.at(-1)
+        const verbo = Object.keys(n).find((x) => dicho.includes(x))
+        const titulo = ficha().querySelectorAll('.cp-ciudad__pasos h3')[1].textContent
+        expect(titulo, `${anio} ${p.id}`).toContain(dicho.replace('El modelo ', ''))
+        n[verbo]++
+        fireEvent.click(boton())
+        vi.useRealTimers()
+      }
+      cleanup()
+    }
+    expect(Math.min(...Object.values(n))).toBeGreaterThan(20)
+  }, 30_000)
+  it('se para cuando se pide, y no sigue', async () => {
+    await pinta(2025)
+    elige('gobierno')
+    const cuenta = lista3d()
+    vi.useFakeTimers()
+    fireEvent.click(boton())
+    fireEvent.click(boton())
+    pasa(30_000)
+    expect(va()).toBeUndefined()
+    expect(cuenta.mock.calls.map((c) => c[1])).toEqual([1, 0])
+  })
+  it('donde la ficha tapa las torres se queda en el tercero, hasta que la abre quien lee', async () => {
+    await pinta(2025)
+    elige('gobierno')
+    lista3d()
+    const marco = document.querySelector('.cp-ciudad__marco')
+    Object.defineProperty(marco, 'clientWidth', { value: 351 })
+    vi.useFakeTimers()
+    fireEvent.click(boton())
+    for (let n = 0; n < 6; n++) pasa(7000)
+    expect(va()).toBe('3')
+    expect(boton().textContent).toBe(ES['ciudad.ia.cuenta.entera'])
+    fireEvent.click(boton())
+    expect(va()).toBeUndefined()
+  })
+  it('los años en marcha se paran: al cambiar lo cortarían', async () => {
+    await pinta(2016)
+    elige('gobierno')
+    lista3d()
+    vi.useFakeTimers()
+    fireEvent.click(document.querySelector('.cp-ciudad__linea button'))
+    fireEvent.click(boton())
+    pasa(4000)
+    expect(escena.anio).toBe(2016)
+    expect(va()).toBe('1')
+  })
+  it('otro año u otra torre lo dejan', async () => {
+    await pinta(2025)
+    elige('gobierno')
+    lista3d()
+    fireEvent.click(boton())
+    act(() => escena.alTocar({ tipo: 'par', id: 'salud' }))
+    expect(ficha().dataset.detalle).toBe('salud')
+    expect(va()).toBeUndefined()
+    fireEvent.click(boton())
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '2024' } })
+    expect(va()).toBeUndefined()
+  })
+  it('sin ciudad dibujada, sumando los años o el año en que entra, no hay nada que contar', async () => {
+    await pinta(2016)
+    elige('gobierno')
+    expect(boton()).toBeNull()
+    lista3d()
+    expect(boton()).not.toBeNull()
+    act(() => escena.alTocar({ tipo: 'par', id: 'transporte' }))
+    expect(boton()).toBeNull()
+    fireEvent.click(ficha().querySelector('.cp-ciudad__volver'))
+    periodo(TODOS)
+    elige('gobierno')
+    expect(boton()).toBeNull()
   })
 })
 
