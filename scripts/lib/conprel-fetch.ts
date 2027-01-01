@@ -45,10 +45,32 @@ export const CACHE = {
     join(DIR, e === 'avance' ? `liquidaciones-${a}-avance.xlsx` : `Liquidaciones_${a}.xls`),
 }
 
-/** Los ejercicios cuya liquidación es todavía un avance, según la página de CONPREL. */
+/**
+ * La página cuando no queda ningún avance: la consulta de definitivos, con sus
+ * ejercicios, y ni un enlace de avance en ninguna parte.
+ */
+function sinNingunAvance(html: string): boolean {
+  const desde = html.indexOf('Consulta datos definitivos')
+  return (
+    desde >= 0 &&
+    /<option[^>]*value="\d{4}"/.test(html.slice(desde)) &&
+    !/DescargarFicheroAvance\(\s*['"]/.test(html)
+  )
+}
+
+/**
+ * Los ejercicios cuya liquidación es todavía un avance, según la página de CONPREL.
+ *
+ * Cuando todo es definitivo el Ministerio no deja el bloque vacío: lo quita
+ * (visto el 01-01-2027). Que falte sólo vale por «ninguno» si el resto de la
+ * página está; si no, es una página que no sabemos leer, y se lanza.
+ */
 export function ejerciciosEnAvance(html: string): number[] {
   const desde = html.indexOf('Consulta datos avance')
-  if (desde < 0) throw new Error('la página de CONPREL no trae el bloque «Consulta datos avance»')
+  if (desde < 0) {
+    if (sinNingunAvance(html)) return []
+    throw new Error('la página de CONPREL no trae el bloque «Consulta datos avance»')
+  }
   const hasta = html.indexOf('<h2', desde)
   const bloque = html.slice(desde, hasta < 0 ? undefined : hasta)
   const anios = [

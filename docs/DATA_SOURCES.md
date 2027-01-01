@@ -201,7 +201,9 @@ overwrites it. Change the bot's SQLite instead.
   before caching, and the first bytes again when it reads the cache.
 - **Provisional years** — the database does not say so: a provisional year carries
   the same `estado` as the rest. Only the CONPREL page does, in «Consulta datos
-  avance». Its workbook also names the sheet differently.
+  avance». Its workbook also names the sheet differently. When no year is provisional
+  the page drops that block altogether (seen 2027-01-01); the fetch reads that as «none»
+  only if the block of final years is there and no provisional link remains.
 - **Four code lengths** — `tb_funcional` holds the same money at several levels
   (`1`, `15`, `153`, `1531`). Only the three-digit groups are read; adding every row
   counts the money three times or more. In `tb_economica` the column order changes
