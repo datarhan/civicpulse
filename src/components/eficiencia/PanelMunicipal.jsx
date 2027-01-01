@@ -213,7 +213,12 @@ export function PanelMunicipal({
 
               {m.serie?.length >= 2 && (
                 <div style={{ marginTop: 10 }}>
-                  <Sparkline data={m.serie.map((p) => p.valor)} color="var(--warn-ink)" h={40} />
+                  <Sparkline
+                    data={m.serie.map((p) => p.valor)}
+                    color="var(--warn-ink)"
+                    h={40}
+                    desdeCero={m.serieDesdeCero}
+                  />
                   <div
                     className="mono"
                     style={{

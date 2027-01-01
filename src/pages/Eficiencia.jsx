@@ -252,7 +252,7 @@ export default function Eficiencia() {
       {/* Las dos figuras del hallazgo, en paralelo. La izquierda sale del
           MISMO cuaderno que la tabla de arriba —el recuento de denominadores
           mide las declaraciones del coste efectivo—; los plazos, la
-          concurrencia y la ejecución salen de otras cuatro fuentes y viven en
+          concurrencia y la ejecución salen de otras cinco fuentes y viven en
           /gestion. El reparto lo declara cada indicador al construirse, no
           esta página. */}
       {(municipalesDeAqui.length > 0 || data?.cobertura) && (

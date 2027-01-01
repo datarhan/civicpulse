@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T18:44:32.287Z",
+  "generatedAt": "2027-01-01T18:50:30.522Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2025,
   "source": {
@@ -8506,7 +8506,7 @@
       "panel": "gestion",
       "dimension": "fiscal",
       "etiqueta": "Obligaciones pendientes de aplicar al presupuesto",
-      "descripcion": "Euros por habitante que, al cerrar el año, correspondían a gastos ya hechos o a bienes y servicios ya recibidos y que todavía no se habían llevado al presupuesto, cuando ya procedía hacerlo. Es el saldo de la cuenta 413, que publica el Ministerio de Hacienda.",
+      "descripcion": "Euros por habitante que, al cerrar el año, correspondían a gastos ya hechos o a bienes y servicios ya recibidos y que todavía no se habían llevado al presupuesto, cuando ya procedía hacerlo. Es el saldo de la subcuenta 4131, que el Ministerio de Hacienda publica como «cuenta 413». Se compara con los municipios valencianos de 15.000 a 40.000 habitantes.",
       "numerador": {
         "valor": 607769.41,
         "estado": "declarado",
@@ -8520,7 +8520,8 @@
       "valor": 24.69001503087423,
       "formato": "euros",
       "denominadorUnidad": "habitantes",
-      "queMide": "mide un saldo a fin de año",
+      "queMide": "mide un saldo",
+      "serieDesdeCero": true,
       "periodo": "2025",
       "serie": [
         {
@@ -8553,7 +8554,8 @@
       "caveats": [
         "Es un saldo a una fecha, no lo que se gastó en el año: los saldos de varios años no se suman. Por sí solo no prueba una irregularidad, y la fuente no dice a qué gastos corresponde ni por qué no se habían aplicado.",
         "En euros, al cierre de cada año: 2022, 1.082.248 €; 2023, 2.169.775 €; 2024, 2.004.392 €; 2025, 607.769 €.",
-        "Los trimestres se publican aparte y no se comparan con los cierres: el cuarto trimestre de 2025 da 209.743 €, que no es la cifra con la que se cerró ese año. El último publicado, el tercer trimestre de 2026: 13.783 €.",
+        "Para el 31 de diciembre de 2025 la fuente da dos cifras: 209.743 € en el cuarto trimestre y 607.769 € en la liquidación. Aquí se usa la de la liquidación; el fichero no explica la diferencia.",
+        "Los trimestres no se comparan con los cierres. El último publicado, el tercer trimestre de 2026: 13.783 €.",
         "El fichero trae una sola población por municipio, y con ella se dividen todos los años. Las cifras las comunica y firma la intervención de cada ayuntamiento; son las que constaban a 18/12/2026."
       ],
       "citas": [

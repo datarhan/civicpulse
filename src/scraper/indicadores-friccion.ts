@@ -102,6 +102,8 @@ export interface IndicadorMunicipal {
   referencia?: { valor: number; etiqueta: string; fuente: string }
   /** Serie propia, cuando la fuente la publica. Sin puntos inventados. */
   serie?: { periodo: string; valor: number }[]
+  /** La línea de la serie se dibuja desde el cero y no desde su mínimo. */
+  serieDesdeCero?: boolean
   /** Reparto de pares, cuando existe una fuente que lo respalde. */
   pares?: {
     conjunto: string
@@ -365,13 +367,14 @@ export function construirIndicadoresMunicipales(input: FriccionInput): Indicador
       dimension: 'fiscal',
       etiqueta: 'Obligaciones pendientes de aplicar al presupuesto',
       descripcion:
-        'Euros por habitante que, al cerrar el año, correspondían a gastos ya hechos o a bienes y servicios ya recibidos y que todavía no se habían llevado al presupuesto, cuando ya procedía hacerlo. Es el saldo de la cuenta 413, que publica el Ministerio de Hacienda.',
+        'Euros por habitante que, al cerrar el año, correspondían a gastos ya hechos o a bienes y servicios ya recibidos y que todavía no se habían llevado al presupuesto, cuando ya procedía hacerlo. Es el saldo de la subcuenta 4131, que el Ministerio de Hacienda publica como «cuenta 413». Se compara con los municipios valencianos de 15.000 a 40.000 habitantes.',
       numerador: cierre.euros === null ? ausente(fuente) : declarado(cierre.euros, fuente),
       denominador: declarado(habitantes, 'cuenta-413:municipio.poblacion'),
       valor: cierre.euros === null ? null : cierre.euros / habitantes,
       formato: 'euros',
       denominadorUnidad: 'habitantes',
-      queMide: 'mide un saldo a fin de año',
+      queMide: 'mide un saldo',
+      serieDesdeCero: true,
       periodo: String(cierre.anio),
       serie: c413.cierres.flatMap((c) =>
         c.euros === null ? [] : [{ periodo: String(c.anio), valor: c.euros / habitantes }],
@@ -392,11 +395,10 @@ export function construirIndicadoresMunicipales(input: FriccionInput): Indicador
       caveats: [
         'Es un saldo a una fecha, no lo que se gastó en el año: los saldos de varios años no se suman. Por sí solo no prueba una irregularidad, y la fuente no dice a qué gastos corresponde ni por qué no se habían aplicado.',
         `En euros, al cierre de cada año: ${c413.cierres.map((c) => `${c.anio}, ${saldoDicho(c)}`).join('; ')}.`,
-        `Los trimestres se publican aparte y no se comparan con los cierres: ${
-          ultimoDelAnio
-            ? `el ${trimestreDicho(ultimoDelAnio.periodo)} da ${saldoDicho(ultimoDelAnio)}, que no es la cifra con la que se cerró ese año. `
-            : ''
-        }El último publicado, el ${trimestreDicho(trimestre.periodo)}: ${saldoDicho(trimestre)}.`,
+        ultimoDelAnio && ultimoDelAnio.euros !== cierre.euros
+          ? `Para el 31 de diciembre de ${cierre.anio} la fuente da dos cifras: ${saldoDicho(ultimoDelAnio)} en el cuarto trimestre y ${saldoDicho(cierre)} en la liquidación. Aquí se usa la de la liquidación; el fichero no explica la diferencia.`
+          : `Aquí se usa la cifra de la liquidación de ${cierre.anio}.`,
+        `Los trimestres no se comparan con los cierres. El último publicado, el ${trimestreDicho(trimestre.periodo)}: ${saldoDicho(trimestre)}.`,
         `El fichero trae una sola población por municipio, y con ella se dividen todos los años. Las cifras las comunica y firma la intervención de cada ayuntamiento; son las que constaban a ${dia}.`,
         ...(r && r.sinDato + r.saldoNegativo > 0
           ? [

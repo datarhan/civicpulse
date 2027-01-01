@@ -179,7 +179,12 @@ export function LibroGestion({ municipales = [], competencias, conNombres }) {
                   <td className="cp-c-decada">
                     {m.serie?.length >= 2 ? (
                       <>
-                        <Sparkline data={m.serie.map((p) => p.valor)} h={24} fill={false} />
+                        <Sparkline
+                          data={m.serie.map((p) => p.valor)}
+                          h={24}
+                          fill={false}
+                          desdeCero={m.serieDesdeCero}
+                        />
                         <span className="cp-fila-meta mono">
                           {m.serie[0].periodo} → {m.serie[m.serie.length - 1].periodo}
                         </span>

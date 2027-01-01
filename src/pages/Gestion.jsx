@@ -72,11 +72,11 @@ export default function Gestion() {
             DEFINITIVO—. Quien emparejaba la frase con «30,4 %» leía «un 30 % de lo
             aprobado», y contra lo aprobado sería la mitad. Señalado por la
             revisión lectora el 20-09-2026; ver tests/gestion-entradilla.test.js. */}
-        Cuánto tarda en pagar, qué le quedó sin llevar al presupuesto al cerrar el año, cuánto
+        Cuánto tarda en pagar, cuánto le quedó sin llevar al presupuesto al cerrar el año, cuánto
         dedica por vecino, cuánta competencia hubo en sus contratos y qué fue del presupuesto
         después de aprobarlo: cuánto crédito se le añadió por el camino y qué parte del total llegó
-        a ejecutarse. Son medidas de plazo y de fricción, no de coste: lo que cuesta cada servicio
-        está en{' '}
+        a ejecutarse. Son medidas de plazo, de fricción y de cuentas, no de coste: lo que cuesta
+        cada servicio está en{' '}
         <a href="/eficiencia" style={{ color: 'var(--civic)' }}>
           eficiencia
         </a>

@@ -11,8 +11,8 @@
  *  1. Un saldo negativo no trae su importe: la casilla dice «Saldo negativo». No
  *     es un cero. Y una casilla en blanco es que no se facilitó, tampoco un cero.
  *  2. El 4T y la «Liquidación» del mismo año son dos cifras distintas.
- *  3. Un trimestre no se compara con un cierre: el saldo se vacía al aplicar los
- *     gastos durante el año y vuelve a subir al cerrar.
+ *  3. Un trimestre no se compara con un cierre: son dos comunicaciones distintas,
+ *     y los municipios de menos de 5.000 habitantes sólo están obligados a una.
  *  4. Es un saldo a una fecha, no un gasto del año: los años no se suman.
  *
  * Parser puro — la descarga vive en scripts/scrape-cuenta-413.ts.
@@ -74,7 +74,9 @@ export function normalizarColumna(raw: unknown): Columna | null {
 }
 
 export function leerSaldo(raw: unknown): { estado: EstadoSaldo; euros: number | null } {
-  if (typeof raw === 'number' && Number.isFinite(raw)) return { estado: 'declarado', euros: raw }
+  if (typeof raw === 'number' && Number.isFinite(raw))
+    // La fuente escribe los negativos con palabras; si un día trae el número, es lo mismo.
+    return raw < 0 ? { estado: 'saldo-negativo', euros: null } : { estado: 'declarado', euros: raw }
   const s = texto(raw)
   if (s === '') return { estado: 'sin-dato', euros: null }
   if (s === 'Saldo negativo') return { estado: 'saldo-negativo', euros: null }
@@ -109,7 +111,11 @@ export function parseCuenta413(libro: Buffer): {
 
   const municipios = filas.slice(iCab + 1).flatMap((f): Municipio413[] => {
     const [prov, mun] = [texto(f[0]), texto(f[1])]
-    if (!/^\d{2}$/.test(prov) || !/^\d{3}$/.test(mun)) return []
+    // Sin código es la fila de totales. Con uno que no se entiende, se para: saltarla
+    // dejaría fuera a municipios y movería la mediana sin decir nada.
+    if (prov === '' && mun === '') return []
+    if (!/^\d{2}$/.test(prov) || !/^\d{3}$/.test(mun))
+      throw new Error(`[cuenta-413] código de entidad que no se entiende: «${prov}» «${mun}»`)
     const poblacion = f[6]
     if (typeof poblacion !== 'number' || !(poblacion > 0))
       throw new Error(`[cuenta-413] ${prov}${mun} viene sin población`)

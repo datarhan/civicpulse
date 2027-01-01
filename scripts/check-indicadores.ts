@@ -327,6 +327,16 @@ async function main() {
         fail(`${publicado.id}: el valor publicado no es numerador/denominador`)
       }
     }
+    // Lo que rodea a la cifra también se recalcula: un trimestre nuevo o un cierre
+    // revisado mueve la serie, la banda o una salvedad sin mover el cociente.
+    for (const campo of ['periodo', 'serie', 'pares', 'caveats'] as const) {
+      comprobaciones++
+      if (JSON.stringify(publicado[campo]) !== JSON.stringify(esperado[campo])) {
+        fail(
+          `${publicado.id}: «${campo}» no es lo que dan las fuentes de hoy — npm run compute:indicadores`,
+        )
+      }
+    }
     // Un porcentaje sin periodo se lee como «este año». Los contratos abarcan
     // casi una década.
     comprobaciones++

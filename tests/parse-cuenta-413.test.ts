@@ -57,6 +57,7 @@ describe('scraper/cuenta-413', () => {
     expect(leerSaldo(0)).toEqual({ estado: 'declarado', euros: 0 })
     expect(leerSaldo('')).toEqual({ estado: 'sin-dato', euros: null })
     expect(leerSaldo(null)).toEqual({ estado: 'sin-dato', euros: null })
+    expect(leerSaldo(-1234.5)).toEqual({ estado: 'saldo-negativo', euros: null })
     expect(() => leerSaldo('Pendiente')).toThrow(/Pendiente/)
   })
 
@@ -87,6 +88,7 @@ describe('scraper/cuenta-413', () => {
       return escribir(wb)
     }
     expect(() => parseCuenta413(cambiar(/^Situaci|Situación a/, 'Saldo'))).toThrow(/fecha/)
+    expect(() => parseCuenta413(cambiar(/^03$/, '3'))).toThrow(/código de entidad/)
     expect(() => parseCuenta413(cambiar(/^Codigo de la entidad/, 'x'))).toThrow(/cabecera/)
     expect(() => parseCuenta413(cambiar(/^Liquidación 2025$/, 'Cierre 2025'))).toThrow(
       /Cierre 2025/,

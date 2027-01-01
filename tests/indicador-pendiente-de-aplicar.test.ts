@@ -80,6 +80,32 @@ describe('indicador «pendiente-de-aplicar»', () => {
     expect(i.caveats.join(' ')).not.toMatch(/null|undefined|NaN/)
   })
 
+  it('si el cuarto trimestre coincide con el cierre, no dice que sean dos cifras', () => {
+    const i = con(
+      variante((x) => {
+        const euros = x.cierres.at(-1).euros
+        const t4 = `${x.cierres.at(-1).anio}-T4`
+        Object.assign(
+          x.trimestres.find((t: { periodo: string }) => t.periodo === t4),
+          { euros },
+        )
+      }),
+    )!
+    expect(i.caveats.join(' ')).not.toMatch(/dos cifras|diferencia/)
+  })
+
+  it('no resume como bajada seguida una serie que se dobló por el camino', () => {
+    expect(leerIndicadorMunicipal(con(publicado)!).avisos).toContain(
+      'El máximo de la serie es 2023: 2025 queda un 72 % por debajo de ese año y un 44 % por debajo de 2022.',
+    )
+  })
+
+  it('las dos cifras del 31 de diciembre van juntas y dicen cuál se usa', () => {
+    const c = con(publicado)!.caveats.join(' ')
+    expect(c).toMatch(/dos cifras: 209\.743\s€ .* y 607\.769\s€ en la liquidación/)
+    expect(c).toMatch(/no explica la diferencia/)
+  })
+
   it('sin el fichero no se emite: un hueco no es un cero', () => {
     expect(con(undefined)).toBeUndefined()
   })
