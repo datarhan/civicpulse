@@ -269,3 +269,108 @@ describe('en el mapa', () => {
     expect(ficha()).toBeNull()
   })
 })
+
+describe('el primer minuto', () => {
+  const arranque = () => document.querySelector('[data-arranque]')
+  const resumen = () => document.querySelector('[data-servicio-resumen]')
+  const ancho = (width) => window.happyDOM.setViewport({ width })
+  afterEach(() => {
+    ancho(1280)
+    vi.useRealTimers()
+  })
+
+  it('la entrada es una frase, y lo que es dibujo se abre aparte', async () => {
+    pinta()
+    await deslizador()
+    const e = document.querySelector('.cp-ciudad-entrada')
+    expect(e.textContent.length).toBeLessThan(170)
+    const d = document.querySelector('.cp-ciudad-detalle')
+    expect(d.open).toBe(false)
+    expect(d.textContent).toMatch(/tráfico y gente son dibujo/)
+  })
+
+  it('en el móvil, Educación se enciende y dice cuánto, sin tapar la ciudad', async () => {
+    ancho(375)
+    pinta({ ruta: '/laboratorio/ciudad?anio=2024' })
+    await deslizador()
+    fireEvent.click(boton('Cuánto se gastó en Educación'))
+    expect(escena.servicio).toBe('educacion')
+    expect(document.querySelector('#ciudad-panel')).toBeNull()
+    const e = CUENTAS.ejercicios.find((x) => x.anio === 2024)
+    const grupos = CUENTAS.servicios.lista.find((s) => s.id === 'educacion').grupos
+    const suma = e.gastos.programas
+      .filter((p) => grupos.includes(p.codigo))
+      .flatMap((p) => Object.values(p.porCapitulo))
+      .reduce((a, b) => a + (b ?? 0), 0)
+    expect(llano(resumen().textContent)).toContain(llano(`${euros(suma)} gastados en 2024`))
+    expect(resumen().textContent).not.toMatch(/provisional/)
+    expect(resumen().textContent).toMatch(/son de la Generalitat/)
+    expect(resumen().contains(document.activeElement)).toBe(true)
+    expect(arranque()).toBeNull()
+    fireEvent.click(boton('Ver el detalle'))
+    expect(document.querySelector('[data-detalle="educacion"]')).not.toBeNull()
+    expect(resumen()).toBeNull()
+  })
+
+  it('en pantalla ancha se abre en el panel, y el foco va a su fila', async () => {
+    pinta()
+    await deslizador()
+    fireEvent.click(boton('Cuánto se gastó en Educación'))
+    expect(servicio('educacion').getAttribute('aria-expanded')).toBe('true')
+    expect(document.activeElement).toBe(servicio('educacion'))
+    expect(resumen()).toBeNull()
+  })
+
+  it.each([
+    ['2027-01-04T10:00:00Z', 'lunes'],
+    ['2027-01-06T10:00:00Z', 'miércoles'],
+    ['2027-01-09T10:00:00Z', 'lunes'],
+  ])('la entrada al cole, el %s, es la de un %s con clase y en marcha', async (hoy, dia) => {
+    vi.useFakeTimers({ now: new Date(hoy), toFake: ['Date'] })
+    pinta()
+    await deslizador()
+    fireEvent.click(boton('Ver la entrada al cole'))
+    await waitFor(() => expect(document.querySelector('#horarios')).not.toBeNull())
+    expect(document.querySelector('.cp-ciudad__dias [aria-pressed="true"]')).toBe(boton(dia))
+    expect(boton('Parar el reloj')).not.toBeNull()
+    expect(escena.dia.min).toBeGreaterThan(540)
+    expect(document.activeElement.dataset.ciudad).toBe('dia')
+  })
+
+  it('se quitan al cerrarlas y al tocar la ciudad', async () => {
+    pinta()
+    await deslizador()
+    act(() => escena.alTocar({ tipo: 'edificio', uso: 'vivienda', plantas: 2 }))
+    expect(arranque()).toBeNull()
+    cleanup()
+    pinta()
+    await deslizador()
+    fireEvent.click(boton('Quitar las sugerencias'))
+    expect(arranque()).toBeNull()
+    expect(document.activeElement).not.toBe(document.body)
+  })
+
+  it('un servicio sin importe ese año lo dice, sin un cero', async () => {
+    ancho(375)
+    pinta({ ruta: '/laboratorio/ciudad?anio=2014' })
+    await deslizador()
+    fireEvent.click(boton('Gasto por servicios'))
+    fireEvent.click(servicio('transporte'))
+    fireEvent.click(boton('Cerrar el panel'))
+    expect(resumen().textContent).toMatch(/2014, sin importe en ese ejercicio/)
+    expect(resumen().textContent).not.toMatch(/€/)
+  })
+
+  it('los mandos y la tarjeta no están abiertos a la vez', async () => {
+    pinta()
+    await deslizador()
+    const tarjeta = () => document.querySelector('[data-tarjeta]')
+    const mandos = () => boton('Luz, capas y vista')
+    act(() => escena.alTocar({ tipo: 'edificio', uso: 'vivienda', plantas: 2 }))
+    expect(tarjeta()).not.toBeNull()
+    fireEvent.click(mandos())
+    expect(tarjeta()).toBeNull()
+    act(() => escena.alTocar({ tipo: 'edificio', uso: 'vivienda', plantas: 2 }))
+    expect(mandos().getAttribute('aria-expanded')).toBe('false')
+  })
+})

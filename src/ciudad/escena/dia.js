@@ -525,6 +525,9 @@ export function creaDia(m, alReloj) {
       repinta(s)
       cuenta()
     },
+    /** Un colegio donde entran o salen a esa hora, si se ven los centros, o null. */
+    colegio: (d, a) =>
+      (ve.centros && centros.find((c) => c.puerta && gentio(c.entradas, d, a) > 0)?.id) || null,
     sitio(id) {
       const s = centros.find((q) => q.id === id)
       if (!s) return null

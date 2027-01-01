@@ -245,3 +245,22 @@ describe('los rótulos', () => {
     expect(rotulos(m, 'abierto')[0].style.visibility).toBe('visible')
   })
 })
+
+describe('por dónde se empieza el día', () => {
+  it('por un colegio, si entran o salen a esa hora; si no, por ninguno', () => {
+    const { dia } = monta()
+    dia.pon(datos, 3)
+    const ids = datos.horarios.centros.filter((c) => c.entradas).map((c) => c.id)
+    const [abre] = datos.horarios.centros.find((c) => c.entradas).entradas[0].slice(1)
+    expect(ids).toContain(dia.colegio(3, abre))
+    expect(dia.colegio(3, abre - 60)).toBeNull()
+    expect(dia.colegio(7, abre)).toBeNull()
+  })
+  it('sin los centros a la vista no hay a dónde ir', () => {
+    const { dia } = monta()
+    dia.pon(datos, 3)
+    dia.ponCapas({ transporte: true, limpieza: true, centros: false })
+    const [abre] = datos.horarios.centros.find((c) => c.entradas).entradas[0].slice(1)
+    expect(dia.colegio(3, abre)).toBeNull()
+  })
+})

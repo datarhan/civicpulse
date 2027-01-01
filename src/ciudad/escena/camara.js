@@ -42,6 +42,41 @@ export function creaCamara(m) {
   )
 
   const ctl = new MapControls(cam, lienzo)
+
+  /* Con el dedo, lo mismo: pasar de largo desplaza la página hasta que se toca la ciudad, y al
+     tocar fuera o perderla de vista vuelve a ser así. MapControls pone `none` al crearse. */
+  let suya = false
+  const ponSuya = (v) => {
+    suya = v
+    lienzo.style.touchAction = v ? 'none' : 'pan-y'
+  }
+  ponSuya(false)
+  let dedo = null
+  const esDedo = (e) => e.pointerType === 'touch' || e.pointerType === 'pen'
+  oye('pointerdown', lienzo, (e) => {
+    if (esDedo(e)) dedo = e.isPrimary === false ? null : [e.clientX, e.clientY]
+  })
+  oye('pointerup', lienzo, (e) => {
+    if (!esDedo(e)) return
+    if (dedo && Math.hypot(e.clientX - dedo[0], e.clientY - dedo[1]) <= 5) ponSuya(true)
+    dedo = null
+  })
+  oye('pointercancel', lienzo, (e) => {
+    if (esDedo(e) && dedo && !suya) m.alRozar?.()
+    dedo = null
+  })
+  const marco = caja.closest('.cp-ciudad__marco') ?? caja
+  oye('pointerdown', document, (e) => {
+    if (suya && !marco.contains(e.target)) ponSuya(false)
+  })
+  const alSalir =
+    typeof IntersectionObserver === 'undefined'
+      ? null
+      : new IntersectionObserver((L) => L.at(-1).intersectionRatio < 0.4 && ponSuya(false), {
+          threshold: [0, 0.4],
+        })
+  alSalir?.observe(lienzo)
+
   ctl.enableDamping = !quieto
   ctl.dampingFactor = 0.1
   ctl.minPolarAngle = 0.35
@@ -53,7 +88,11 @@ export function creaCamara(m) {
   const dist = () => cam.position.distanceTo(ctl.target)
   let vuelo = null
   let espera = 0
-  oye('pointerdown', lienzo, () => (vuelo = null), { capture: true })
+  // Un dedo que sólo pasa no corta el vuelo; si arrastra de lado, mueve la ciudad y sí.
+  oye('pointerdown', lienzo, (e) => (!esDedo(e) || suya || !dedo) && (vuelo = null))
+  oye('pointermove', lienzo, (e) => {
+    if (esDedo(e) && dedo && Math.abs(e.clientX - dedo[0]) > 8) vuelo = null
+  })
   oye('wheel', lienzo, () => (vuelo = null), { passive: true })
 
   function pone(t, d, a, p) {
@@ -288,6 +327,7 @@ export function creaCamara(m) {
     guarda: () => ({ mira: ctl.target.toArray(), desde: cam.position.toArray() }),
     destruye() {
       clearTimeout(espera)
+      alSalir?.disconnect()
       corta.abort()
       ctl.dispose()
     },

@@ -97,6 +97,7 @@ export async function montaCiudad(caja, ficheros, o) {
       // Lo que se quita en un teléfono también se quita sin tarjeta gráfica, y más.
       ligero: movil || software,
       quieto,
+      alRozar: o.alRozar,
       est: {
         y: o.anio - ANIO_0,
         vida: false,
@@ -168,6 +169,18 @@ export async function montaCiudad(caja, ficheros, o) {
     let venia = o.vista?.venia ?? null
     /** Lo mismo, para el día con horarios. */
     let veniaDia = o.vista?.veniaDia ?? null
+    /** El colegio al que se está llegando al entrar en el día: hasta que el lector mueve algo. */
+    let llegaA = null
+    let dejada = null
+    /** Sigue donde se dejó, metro arriba o abajo: los controles redondean. */
+    const quieta = () => {
+      const [a, b] = [dejada, camara.guarda()]
+      return ['mira', 'desde'].every((k) => a[k].every((n, i) => Math.abs(n - b[k][i]) < 1))
+    }
+    function llega() {
+      encuadraColegio(dia.sitio(llegaA))
+      dejada = camara.guarda()
+    }
     let luzPedida = o.luz
     const dia = creaDia(m, o.alReloj)
     let pendiente = false
@@ -181,7 +194,7 @@ export async function montaCiudad(caja, ficheros, o) {
     function encuadra() {
       const [w, h] = [caja.clientWidth, caja.clientHeight]
       // El reloj del día ocupa abajo más que los años: el centro sube la mitad.
-      const reloj = est.dia ? 62 + bajoAhora : 0
+      const reloj = (est.dia ? 62 : 0) + bajoAhora
       if (Math.abs(margenAhora) > 1 || reloj) cam.setViewOffset(w, h, -margenAhora, reloj, w, h)
       else cam.clearViewOffset()
       cam.updateProjectionMatrix()
@@ -362,8 +375,9 @@ export async function montaCiudad(caja, ficheros, o) {
        * caducado, viene a `null` o sin sus filas y no se dibuja.
        * @param {{ metro: object | null, horarios: object | null, recorridos: object | null } | null} datos
        * @param {number} cual 1, lunes … 7, domingo
+       * @param {number} min la hora con la que se entra: si hay un colegio entrando, se va a él
        */
-      ponDia(datos, cual) {
+      ponDia(datos, cual, min) {
         const estaba = dia.pon(datos, cual)
         // Si la ciudad se rehízo al salir, queda por devolver la vista de antes del día.
         if (estaba === !!datos && (datos || !veniaDia)) return
@@ -377,8 +391,11 @@ export async function montaCiudad(caja, ficheros, o) {
         repasaServicio()
         if (datos && !veniaDia) {
           veniaDia = camara.volando() ? 'casco' : camara.guarda()
-          api.vuelaADia()
+          llegaA = dia.colegio(cual, min)
+          if (llegaA) llega()
+          else api.vuelaADia()
         } else if (!datos && veniaDia) {
+          llegaA = null
           if (veniaDia === 'casco') camara.enfoca('casco')
           else camara.vuelve(veniaDia)
           veniaDia = null
@@ -388,13 +405,16 @@ export async function montaCiudad(caja, ficheros, o) {
       reloj: dia.ahora,
       ponCapasDia: dia.ponCapas,
       vuelaADia() {
-        if (caja.clientWidth < caja.clientHeight) camara.vuela(-420, -3350, 4000, -1.15, 0.85)
-        else camara.vuela(60, -3200, 3800, -1.15, 0.88)
+        if (caja.clientWidth < caja.clientHeight) camara.vuela(-420, -3450, 2900, -1.15, 0.85)
+        else camara.vuela(0, -3350, 2900, -1.15, 0.88)
       },
       /** Las urbanizaciones, que es donde hay limpieza casi todos los días. */
-      vuelaAUrbanizaciones: () =>
-        camara.vuela(1000, -4000, caja.clientWidth < caja.clientHeight ? 8500 : 6200, -0.9, 0.7),
+      vuelaAUrbanizaciones() {
+        llegaA = null
+        camara.vuela(1000, -4000, caja.clientWidth < caja.clientHeight ? 8500 : 6200, -0.9, 0.7)
+      },
       vuelaASitio(id) {
+        llegaA = null
         const p = dia.sitio(id)
         if (!p) return
         if (!p.puntos) camara.vuela(p.x, p.z, 640, undefined, 0.95)
@@ -449,6 +469,10 @@ export async function montaCiudad(caja, ficheros, o) {
         margen = px
         bajo = alto
         rotulos.mide()
+        // La nota de la hora del colegio sale cuando ya se vuela hacia él, y tapaba el rótulo.
+        // Sin vuelos, que el lector no la ha movido se sabe porque sigue donde se dejó.
+        if (llegaA && (quieto ? quieta() : camara.volando())) llega()
+        else llegaA = null
         m.pinta()
       },
       sueltaEdificio() {
@@ -457,6 +481,7 @@ export async function montaCiudad(caja, ficheros, o) {
         repasaServicio()
       },
       enfoca(sitio) {
+        llegaA = null
         if (sitio === 'casco' && conPares) encuadraTorres()
         else if (sitio === 'casco' && est.dia) api.vuelaADia()
         else if (sitio === 'todo' && est.dia) camara.vuela(0, -2300, 10500, -0.35, 0.72)
