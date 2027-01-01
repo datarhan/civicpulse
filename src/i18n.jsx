@@ -822,7 +822,7 @@ export const CATALOGUE = {
     'ciudad.ia.dif.frase.todos':
       'Sumando año a año de {desde} a {hasta}, los dos repartos difieren en {movido} de los {repartido} que repartió el modelo.',
     'ciudad.ia.dif.ojo':
-      'Tener más o menos que con el Ayuntamiento no dice si el modelo lo subió o lo bajó: cada año parte de su propio reparto del anterior, y el primero, del de 2014.',
+      'Tener más o menos que con el Ayuntamiento no dice si el modelo lo subió o lo bajó.',
     'ciudad.ia.dif.ojo.mas':
       'En {servicio} pone {dif} más que el Ayuntamiento y, aun así, lo bajó: partía de {partida}.',
     'ciudad.ia.dif.ojo.menos':
@@ -837,15 +837,18 @@ export const CATALOGUE = {
     'ciudad.ia.dif.mas': 'Más que el Ayuntamiento',
     'ciudad.ia.dif.menos': 'Menos que el Ayuntamiento',
     'ciudad.ia.dif.igual': 'Igual que el Ayuntamiento',
-    'ciudad.ia.dif.subio': 'Partía de {partida} y lo subió',
-    'ciudad.ia.dif.bajo': 'Partía de {partida} y lo bajó',
-    'ciudad.ia.dif.quedo': 'Partía de {partida} y lo dejó igual',
-    'ciudad.ia.dif.entra': 'Empieza este año, con el importe del Ayuntamiento',
+    'ciudad.ia.dif.subio':
+      'Partía de {partida} y lo subió a {central}. El Ayuntamiento gastó {real}.',
+    'ciudad.ia.dif.bajo':
+      'Partía de {partida} y lo bajó a {central}. El Ayuntamiento gastó {real}.',
+    'ciudad.ia.dif.quedo': 'Partía de {partida} y lo dejó igual. El Ayuntamiento gastó {real}.',
+    'ciudad.ia.dif.entra': 'Empieza este año, con el importe del Ayuntamiento.',
     'ciudad.ia.dif.anios':
-      'De {n} años, por encima de su punto de partida en {sube} y por debajo en {baja}',
+      'De {n} años, por encima de su punto de partida en {sube} y por debajo en {baja}.',
     'ciudad.ia.dif.partida.todos':
       'El punto de partida de cada año es el reparto del modelo el año anterior, aplicado al dinero de ese año; el primero sale del reparto de 2014. Si el total crece, un servicio puede quedar por debajo y tener más euros que antes.',
-    'ciudad.ia.dif.depende': 'En alguna de las otras pasadas sale al revés',
+    'ciudad.ia.dif.depende':
+      'En alguna de las otras pasadas, la diferencia con el Ayuntamiento sale al revés.',
     'ciudad.ia.dif.falta': 'Sin importe en {anio}: {lista}.',
     'ciudad.ia.dif.resta':
       'Cada lista suma menos que la cifra de arriba: dentro de un servicio, los años de más y los de menos se restan.',
@@ -863,12 +866,61 @@ export const CATALOGUE = {
     'ciudad.ia.dif.volver': 'Todos los servicios',
     'ciudad.ia.dif.horquilla': 'En las {pasadas} pasadas, el modelo le da entre {bajo} y {alto}.',
     'ciudad.ia.dif.motivos': 'El motivo y la frase del modelo son de cada año. Elige uno:',
-    'ciudad.ia.dif.porque': 'Por qué, según el modelo',
     'ciudad.ia.dif.soloEsto': 'Sólo compras, contratos y ayudas: sin sueldos ni inversiones.',
     'ciudad.ia.dif.suelta':
       'Este servicio no tiene un sitio en el mapa: sus torres van en la fila del borde del pueblo.',
     'ciudad.ia.dif.detalle': 'Sin cambiar nada, y límites',
     'ciudad.ia.dif.sinTope': 'Este año no tocó ningún límite de nuestras reglas.',
+    'ciudad.ia.dif.movio': 'Ese año el modelo movió {importe} de unos servicios a otros.',
+    'ciudad.ia.dif.repite':
+      'Si hubiera repetido {reparto}, los dos repartos diferirían en {importe}.',
+    'ciudad.ia.dif.repite.tambien':
+      'Si hubiera repetido {reparto}, los dos repartos diferirían casi lo mismo, {importe}.',
+    'ciudad.ia.dif.repartoSuyo': 'su reparto de {antes}',
+    'ciudad.ia.dif.reparto2014': 'el del Ayuntamiento en 2014',
+    'ciudad.ia.dif.propio':
+      'El modelo no parte de lo que gastó el Ayuntamiento, sino de su propio reparto del año anterior. El primero, el de 2015, parte del reparto del Ayuntamiento en 2014. Transporte empieza en 2016, con el importe del Ayuntamiento.',
+    'ciudad.ia.dif.anotado':
+      'Parte de la diferencia puede venir de cómo se anotaba el gasto en 2014.',
+    'ciudad.ia.paso.partida': 'De dónde partía el modelo: {importe}',
+    'ciudad.ia.paso.antes.modelo':
+      'Es lo que le tocaría si el modelo repitiera su reparto de {antes} con el dinero de {anio}. En {antes} le dio {previo}.',
+    'ciudad.ia.paso.antes.2014':
+      'Es lo que le tocaría si se repitiera el reparto del Ayuntamiento en 2014 con el dinero de 2015. En 2014 el Ayuntamiento gastó {previo}.',
+    'ciudad.ia.paso.antes.entra':
+      'Es lo que le tocaría si se repitiera el reparto de {antes} con el dinero de {anio}. En {antes}, cuando empieza, tuvo el importe del Ayuntamiento: {previo}.',
+    'ciudad.ia.paso.subio': 'Qué hizo ese año: lo subió {paso}, hasta {importe}',
+    'ciudad.ia.paso.bajo': 'Qué hizo ese año: lo bajó {paso}, hasta {importe}',
+    'ciudad.ia.paso.quedo': 'Qué hizo ese año: lo dejó igual, en {importe}',
+    'ciudad.ia.paso.aun.mas':
+      'Aun así recibe más que en {antes} ({previo}), porque en {anio} hubo más dinero que repartir.',
+    'ciudad.ia.paso.aun.menos':
+      'Aun así recibe menos que en {antes} ({previo}), porque en {anio} hubo menos dinero que repartir.',
+    'ciudad.ia.paso.igual.mas':
+      'Igual que su punto de partida. Recibe más que en {antes} porque en {anio} hubo más dinero que repartir.',
+    'ciudad.ia.paso.igual.menos':
+      'Igual que su punto de partida. Recibe menos que en {antes} porque en {anio} hubo menos dinero que repartir.',
+    'ciudad.ia.paso.frente':
+      'Si habla de subir, bajar o mantener, es frente a su punto de partida, no frente al Ayuntamiento.',
+    'ciudad.ia.paso.hecho.2021':
+      'Le dijimos que desde el año anterior había una pandemia. El Ayuntamiento ya llevaba meses respondiendo a ella.',
+    'ciudad.ia.paso.hecho.2025':
+      'Le dijimos que en octubre del año anterior una inundación afectó al municipio.',
+    'ciudad.ia.paso.ayto': 'Qué gastó el Ayuntamiento: {importe}',
+    'ciudad.ia.paso.da.mas': 'El modelo le da {dif} más que el Ayuntamiento.',
+    'ciudad.ia.paso.da.menos': 'El modelo le da {dif} menos que el Ayuntamiento.',
+    'ciudad.ia.paso.da.igual': 'El modelo le da lo mismo que el Ayuntamiento.',
+    'ciudad.ia.paso.noDicho':
+      'No le dijimos cuánto gastó el Ayuntamiento en este servicio ese año.',
+    'ciudad.ia.paso.partida.todos': 'De dónde partía el modelo cada año',
+    'ciudad.ia.paso.entro':
+      'Este servicio empieza en {anio}, con el importe del Ayuntamiento. Después, cada año parte de lo que tuvo el anterior, aplicado al dinero de ese año.',
+    'ciudad.ia.paso.hizo.todos': 'Qué hizo cada año',
+    'ciudad.ia.paso.ayto.todos': 'Qué gastó el Ayuntamiento de {desde} a {hasta}: {importe}',
+    'ciudad.ia.paso.suma.mas': 'El modelo le da {central} en total: {dif} más que el Ayuntamiento.',
+    'ciudad.ia.paso.suma.menos':
+      'El modelo le da {central} en total: {dif} menos que el Ayuntamiento.',
+    'ciudad.ia.paso.suma.igual': 'El modelo le da lo mismo en total.',
     'ciudad.ia.verTabla': 'Ver los dos repartos en tabla',
     'ciudad.ia.hecho.2014':
       'En 2014 no decide el modelo: las dos ciudades empiezan iguales, con lo que gastó el Ayuntamiento ese año.',
@@ -908,11 +960,7 @@ export const CATALOGUE = {
     'ciudad.ia.col.mediana2020': 'Pasada del medio, 2015–2020',
     'ciudad.ia.col.azar2020': 'Donde caen 95 de cada 100 repartos al azar, 2015–2020',
     'ciudad.ia.col.alcance2020': 'Hasta dónde se puede llegar, 2015–2020',
-    'ciudad.ia.partida':
-      'Su punto de partida es lo que le tocaría a este servicio al aplicar su propio reparto de {antes} al dinero de {anio}. Si el modelo habla de subir, bajar o mantener, es frente a eso, no frente al Ayuntamiento.',
-    'ciudad.ia.partida2015':
-      'Su punto de partida es lo que le tocaría a este servicio al aplicar el reparto del Ayuntamiento en 2014 al dinero de 2015. Si el modelo habla de subir, bajar o mantener, es frente a eso, no frente al Ayuntamiento.',
-    'ciudad.ia.motivo': 'Motivo que eligió el modelo: {motivo}.',
+    'ciudad.ia.motivo': 'Motivo que eligió de nuestra lista: {motivo}.',
     'ciudad.ia.motivo.sin-cambios': 'se queda en su punto de partida',
     'ciudad.ia.motivo.obligacion': 'tiene servicios mínimos',
     'ciudad.ia.motivo.poblacion': 'ha cambiado el número de habitantes',
@@ -5387,7 +5435,7 @@ export const CATALOGUE = {
     'ciudad.ia.dif.frase.todos':
       'Sumant any a any de {desde} a {hasta}, els dos repartiments diferixen en {movido} dels {repartido} que va repartir el model.',
     'ciudad.ia.dif.ojo':
-      'Tindre més o menys que amb l’Ajuntament no diu si el model ho va pujar o ho va baixar: cada any partix del seu propi repartiment de l’anterior, i el primer, del de 2014.',
+      'Tindre més o menys que amb l’Ajuntament no diu si el model ho va pujar o ho va baixar.',
     'ciudad.ia.dif.ojo.mas':
       'En {servicio} posa {dif} més que l’Ajuntament i, així i tot, ho va baixar: partia de {partida}.',
     'ciudad.ia.dif.ojo.menos':
@@ -5402,15 +5450,19 @@ export const CATALOGUE = {
     'ciudad.ia.dif.mas': 'Més que l’Ajuntament',
     'ciudad.ia.dif.menos': 'Menys que l’Ajuntament',
     'ciudad.ia.dif.igual': 'Igual que l’Ajuntament',
-    'ciudad.ia.dif.subio': 'Partia de {partida} i ho va pujar',
-    'ciudad.ia.dif.bajo': 'Partia de {partida} i ho va baixar',
-    'ciudad.ia.dif.quedo': 'Partia de {partida} i ho va deixar igual',
-    'ciudad.ia.dif.entra': 'Comença este any, amb l’import de l’Ajuntament',
+    'ciudad.ia.dif.subio':
+      'Partia de {partida} i ho va pujar a {central}. L’Ajuntament va gastar {real}.',
+    'ciudad.ia.dif.bajo':
+      'Partia de {partida} i ho va baixar a {central}. L’Ajuntament va gastar {real}.',
+    'ciudad.ia.dif.quedo':
+      'Partia de {partida} i ho va deixar igual. L’Ajuntament va gastar {real}.',
+    'ciudad.ia.dif.entra': 'Comença este any, amb l’import de l’Ajuntament.',
     'ciudad.ia.dif.anios':
-      'De {n} anys, per damunt del seu punt de partida en {sube} i per davall en {baja}',
+      'De {n} anys, per damunt del seu punt de partida en {sube} i per davall en {baja}.',
     'ciudad.ia.dif.partida.todos':
       'El punt de partida de cada any és el repartiment del model l’any anterior, aplicat als diners d’eixe any; el primer ix del repartiment de 2014. Si el total creix, un servei pot quedar per davall i tindre més euros que abans.',
-    'ciudad.ia.dif.depende': 'En alguna de les altres passades ix al revés',
+    'ciudad.ia.dif.depende':
+      'En alguna de les altres passades, la diferència amb l’Ajuntament ix al revés.',
     'ciudad.ia.dif.falta': 'Sense import en {anio}: {lista}.',
     'ciudad.ia.dif.resta':
       'Cada llista suma menys que la xifra de dalt: dins d’un servei, els anys de més i els de menys es resten.',
@@ -5428,12 +5480,60 @@ export const CATALOGUE = {
     'ciudad.ia.dif.volver': 'Tots els serveis',
     'ciudad.ia.dif.horquilla': 'En les {pasadas} passades, el model li dona entre {bajo} i {alto}.',
     'ciudad.ia.dif.motivos': 'El motiu i la frase del model són de cada any. Tria’n un:',
-    'ciudad.ia.dif.porque': 'Per què, segons el model',
     'ciudad.ia.dif.soloEsto': 'Només compres, contractes i ajudes: sense sous ni inversions.',
     'ciudad.ia.dif.suelta':
       'Este servei no té un lloc en el mapa: les seues torres van en la fila de la vora del poble.',
     'ciudad.ia.dif.detalle': 'Sense canviar res, i límits',
     'ciudad.ia.dif.sinTope': 'Este any no va tocar cap límit de les nostres regles.',
+    'ciudad.ia.dif.movio': 'Eixe any el model va moure {importe} d’uns serveis a uns altres.',
+    'ciudad.ia.dif.repite':
+      'Si haguera repetit {reparto}, els dos repartiments diferirien en {importe}.',
+    'ciudad.ia.dif.repite.tambien':
+      'Si haguera repetit {reparto}, els dos repartiments diferirien quasi el mateix, {importe}.',
+    'ciudad.ia.dif.repartoSuyo': 'el seu repartiment de {antes}',
+    'ciudad.ia.dif.reparto2014': 'el de l’Ajuntament en 2014',
+    'ciudad.ia.dif.propio':
+      'El model no partix del que va gastar l’Ajuntament, sinó del seu propi repartiment de l’any anterior. El primer, el de 2015, partix del repartiment de l’Ajuntament en 2014. Transporte comença en 2016, amb l’import de l’Ajuntament.',
+    'ciudad.ia.dif.anotado':
+      'Part de la diferència pot vindre de com s’anotava la despesa en 2014.',
+    'ciudad.ia.paso.partida': 'D’on partia el model: {importe}',
+    'ciudad.ia.paso.antes.modelo':
+      'És el que li tocaria si el model repetira el seu repartiment de {antes} amb els diners de {anio}. En {antes} li va donar {previo}.',
+    'ciudad.ia.paso.antes.2014':
+      'És el que li tocaria si es repetira el repartiment de l’Ajuntament en 2014 amb els diners de 2015. En 2014 l’Ajuntament va gastar {previo}.',
+    'ciudad.ia.paso.antes.entra':
+      'És el que li tocaria si es repetira el repartiment de {antes} amb els diners de {anio}. En {antes}, quan comença, va tindre l’import de l’Ajuntament: {previo}.',
+    'ciudad.ia.paso.subio': 'Què va fer eixe any: ho va pujar {paso}, fins a {importe}',
+    'ciudad.ia.paso.bajo': 'Què va fer eixe any: ho va baixar {paso}, fins a {importe}',
+    'ciudad.ia.paso.quedo': 'Què va fer eixe any: ho va deixar igual, en {importe}',
+    'ciudad.ia.paso.aun.mas':
+      'Així i tot rep més que en {antes} ({previo}), perquè en {anio} hi va haver més diners per a repartir.',
+    'ciudad.ia.paso.aun.menos':
+      'Així i tot rep menys que en {antes} ({previo}), perquè en {anio} hi va haver menys diners per a repartir.',
+    'ciudad.ia.paso.igual.mas':
+      'Igual que el seu punt de partida. Rep més que en {antes} perquè en {anio} hi va haver més diners per a repartir.',
+    'ciudad.ia.paso.igual.menos':
+      'Igual que el seu punt de partida. Rep menys que en {antes} perquè en {anio} hi va haver menys diners per a repartir.',
+    'ciudad.ia.paso.frente':
+      'Si parla de pujar, baixar o mantindre, és respecte al seu punt de partida, no respecte a l’Ajuntament.',
+    'ciudad.ia.paso.hecho.2021':
+      'Li vam dir que des de l’any anterior hi havia una pandèmia. L’Ajuntament ja feia mesos que hi responia.',
+    'ciudad.ia.paso.hecho.2025':
+      'Li vam dir que a l’octubre de l’any anterior una inundació va afectar el municipi.',
+    'ciudad.ia.paso.ayto': 'Què va gastar l’Ajuntament: {importe}',
+    'ciudad.ia.paso.da.mas': 'El model li dona {dif} més que l’Ajuntament.',
+    'ciudad.ia.paso.da.menos': 'El model li dona {dif} menys que l’Ajuntament.',
+    'ciudad.ia.paso.da.igual': 'El model li dona el mateix que l’Ajuntament.',
+    'ciudad.ia.paso.noDicho': 'No li vam dir quant va gastar l’Ajuntament en este servei eixe any.',
+    'ciudad.ia.paso.partida.todos': 'D’on partia el model cada any',
+    'ciudad.ia.paso.entro':
+      'Este servei comença en {anio}, amb l’import de l’Ajuntament. Després, cada any partix del que va tindre l’anterior, aplicat als diners d’eixe any.',
+    'ciudad.ia.paso.hizo.todos': 'Què va fer cada any',
+    'ciudad.ia.paso.ayto.todos': 'Què va gastar l’Ajuntament de {desde} a {hasta}: {importe}',
+    'ciudad.ia.paso.suma.mas': 'El model li dona {central} en total: {dif} més que l’Ajuntament.',
+    'ciudad.ia.paso.suma.menos':
+      'El model li dona {central} en total: {dif} menys que l’Ajuntament.',
+    'ciudad.ia.paso.suma.igual': 'El model li dona el mateix en total.',
     'ciudad.ia.verTabla': 'Veure els dos repartiments en taula',
     'ciudad.ia.hecho.2014':
       'En 2014 no decidix el model: les dos ciutats comencen iguals, amb el que va gastar l’Ajuntament eixe any.',
@@ -5473,11 +5573,7 @@ export const CATALOGUE = {
     'ciudad.ia.col.mediana2020': 'Passada del mig, 2015–2020',
     'ciudad.ia.col.azar2020': 'On cauen 95 de cada 100 repartiments a l’atzar, 2015–2020',
     'ciudad.ia.col.alcance2020': 'Fins on es pot arribar, 2015–2020',
-    'ciudad.ia.partida':
-      'El seu punt de partida és el que li tocaria a este servei en aplicar el seu propi repartiment de {antes} als diners de {anio}. Si el model parla de pujar, baixar o mantindre, és respecte a això, no respecte a l’Ajuntament.',
-    'ciudad.ia.partida2015':
-      'El seu punt de partida és el que li tocaria a este servei en aplicar el repartiment de l’Ajuntament en 2014 als diners de 2015. Si el model parla de pujar, baixar o mantindre, és respecte a això, no respecte a l’Ajuntament.',
-    'ciudad.ia.motivo': 'Motiu que va triar el model: {motivo}.',
+    'ciudad.ia.motivo': 'Motiu que va triar de la nostra llista: {motivo}.',
     'ciudad.ia.motivo.sin-cambios': 'es queda en el seu punt de partida',
     'ciudad.ia.motivo.obligacion': 'té serveis mínims',
     'ciudad.ia.motivo.poblacion': 'ha canviat el nombre d’habitants',

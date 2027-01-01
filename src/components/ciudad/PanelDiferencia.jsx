@@ -1,4 +1,13 @@
-import { BLOQUE, contraste, depende, movido, repartido, sentido } from '../../ciudad/diferencia'
+import {
+  BLOQUE,
+  contraste,
+  depende,
+  movido,
+  movioElModelo,
+  repartido,
+  sentido,
+  siRepitiera,
+} from '../../ciudad/diferencia'
 import { SERVICIO } from '../../ciudad/iconos'
 import { useLocale, useT } from '../../i18n'
 import { euros, eurosBreves, porcentajeLegible, rellena } from '../../lib/formatters'
@@ -10,7 +19,8 @@ import { Titular } from './RepartoIa'
 /**
  * Qué hizo distinto el modelo. Primero cuánto difieren los dos repartos; debajo, dónde pone más
  * y dónde menos que el Ayuntamiento, con lo que el modelo hizo de verdad en cada fila: subirlo o
- * bajarlo desde su punto de partida, que es otra comparación.
+ * bajarlo desde su punto de partida, que es otra comparación. «Si hubiera repetido su reparto»
+ * se mide contra lo que el Ayuntamiento gastó ESE año: no es lo que diferían al empezarlo.
  */
 export default function PanelDiferencia({
   ia,
@@ -46,6 +56,7 @@ export default function PanelDiferencia({
     movido: eurosBreves(movido(m, alcance) / 100),
     repartido: eurosBreves(repartido(m, alcance) / 100),
   }
+  const repetido = eurosBreves(siRepitiera(pares) / 100)
 
   return (
     <MarcoPanel titulo={t('ciudad.ia.panel.titulo')} alCerrar={alCerrar}>
@@ -74,12 +85,34 @@ export default function PanelDiferencia({
           <p data-frase="" className="cp-ciudad__lema">
             {rellena(t(todos ? 'ciudad.ia.dif.frase.todos' : 'ciudad.ia.dif.frase'), cifras)}
           </p>
+          {!todos && (
+            <p data-movio="">
+              {rellena(t('ciudad.ia.dif.movio'), {
+                importe: eurosBreves(movioElModelo(pares) / 100),
+              })}{' '}
+              {rellena(
+                t(
+                  repetido === cifras.movido
+                    ? 'ciudad.ia.dif.repite.tambien'
+                    : 'ciudad.ia.dif.repite',
+                ),
+                {
+                  reparto: rellena(
+                    t(anio === 2015 ? 'ciudad.ia.dif.reparto2014' : 'ciudad.ia.dif.repartoSuyo'),
+                    { antes: anio - 1 },
+                  ),
+                  importe: repetido,
+                },
+              )}
+            </p>
+          )}
           <Leyenda bloque={BLOQUE[todos ? 'todos' : 'anio']} marco={!todos} torres={enMapa} />
           <p className="cp-ciudad__fija">{t('ciudad.ia.fija')}</p>
           {!todos && !ejercicio.valida && <p>{rellena(t('ciudad.ia.sinValida'), { anio })}</p>}
           {['mas', 'menos', 'igual'].map((k) => (
             <Lista key={k} cual={k} filas={de(k)} {...{ nombre, tope, todos, alElegir }} />
           ))}
+          <p>{t('ciudad.ia.dif.propio')}</p>
           <p data-ojo="">
             {t('ciudad.ia.dif.ojo')} <Caso par={contraste(pares)} {...{ nombre, todos }} />
           </p>
@@ -176,10 +209,14 @@ export function Paso({ par: p, todos }) {
   const t = useT()
   if (todos) return rellena(t('ciudad.ia.dif.anios'), { sube: p.sube, baja: p.baja, n: p.anios })
   if (p.partida === null) return t('ciudad.ia.dif.entra')
-  const partida = euros(p.partida / 100)
-  if (p.sube) return rellena(t('ciudad.ia.dif.subio'), { partida })
-  if (p.baja) return rellena(t('ciudad.ia.dif.bajo'), { partida })
-  return rellena(t('ciudad.ia.dif.quedo'), { partida })
+  return rellena(
+    t(p.sube ? 'ciudad.ia.dif.subio' : p.baja ? 'ciudad.ia.dif.bajo' : 'ciudad.ia.dif.quedo'),
+    {
+      partida: euros(p.partida / 100),
+      central: euros(p.central / 100),
+      real: euros(p.real / 100),
+    },
+  )
 }
 
 function Lista({ cual, filas, nombre, tope, todos, alElegir }) {
@@ -217,7 +254,7 @@ function Lista({ cual, filas, nombre, tope, todos, alElegir }) {
               </span>
               <span className="cp-ciudad__paso">
                 <Paso par={p} todos={todos} />
-                {depende(p) && `. ${t('ciudad.ia.dif.depende')}`}
+                {depende(p) && ` ${t('ciudad.ia.dif.depende')}`}
               </span>
             </button>
           </li>
