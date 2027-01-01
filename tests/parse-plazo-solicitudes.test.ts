@@ -250,16 +250,15 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
   })
 
   it('sin el calendario del año no hay último día, sólo una cota que no adelanta', () => {
-    // 2027 no está en FESTIVOS_DE_LA_SEDE: el DOGV no ha publicado las fiestas
-    // locales. Diez hábiles desde el 21-12-2026 entran en 2027.
-    expect(FESTIVOS_DE_LA_SEDE[2027]).toBeUndefined()
+    // Diez hábiles desde el 21-12-2026 entran en 2027. Se pasa sólo 2026 para
+    // que la prueba no dependa de qué años tenga la tabla.
+    const solo2026 = { 2026: FESTIVOS_DE_LA_SEDE[2026] }
     expect(
-      cuentaDelPlazo('2026-12-20', {
-        dias: 10,
-        unidad: 'habiles',
-        boletin: 'bop-valencia',
-        literal: '',
-      }),
+      cuentaDelPlazo(
+        '2026-12-20',
+        { dias: 10, unidad: 'habiles', boletin: 'bop-valencia', literal: '' },
+        solo2026,
+      ),
     ).toEqual({
       cuenta: 'sin-calendario',
       desde: '2026-12-21',
@@ -270,7 +269,11 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
     })
     // Naturales que acaban en un día laborable de 2027: tampoco se sabe.
     expect(
-      cuentaDelPlazo('2026-12-20', { dias: 20, unidad: 'naturales', boletin: 'boe', literal: '' }),
+      cuentaDelPlazo(
+        '2026-12-20',
+        { dias: 20, unidad: 'naturales', boletin: 'boe', literal: '' },
+        solo2026,
+      ),
     ).toEqual({
       cuenta: 'sin-calendario',
       desde: '2026-12-21',
@@ -278,6 +281,22 @@ describe('la cuenta del plazo (arts. 30.2 y 30.5 LPACAP, calendario de la sede)'
       hastaNoAntesDe: '2027-01-11',
       hastaNoDespuesDe: '2027-02-01',
     })
+  })
+
+  it('un plazo que entra en 2027 se cuenta con su calendario', () => {
+    // Ocho hábiles de diciembre (el 25 no lo es), el 4 y el 5 de enero.
+    expect(
+      cuentaDelPlazo('2026-12-20', {
+        dias: 10,
+        unidad: 'habiles',
+        boletin: 'bop-valencia',
+        literal: '',
+      }),
+    ).toEqual({ cuenta: 'calculada', desde: '2026-12-21', hasta: '2027-01-05' })
+    // Veinte naturales: el sábado 9-01-2027, que pasa al lunes 11.
+    expect(
+      cuentaDelPlazo('2026-12-20', { dias: 20, unidad: 'naturales', boletin: 'boe', literal: '' }),
+    ).toEqual({ cuenta: 'calculada', desde: '2026-12-21', hasta: '2027-01-11' })
   })
 
   it('el BOP núm. 141 de 2025 cae en un año sin calendario: no se supone', () => {

@@ -425,9 +425,11 @@ describe('queja-router — art. 30.5: el último día inhábil pasa al primer d�
   /** El reloj de una queja registrada a las 12:00 de Madrid de ese día, mirado un día después. */
   const reloj = (limite: TimeLimit, dia: string) =>
     relojDelPlazo(limite, `${dia} 10:00:00`, Date.parse(`${dia}T12:00:00Z`) + 86_400_000)
-  /** El festivo de 2026 de la tabla, de ese ámbito, o la prueba no tiene de qué hablar. */
+  /** El festivo está en la tabla de su año, con ese ámbito, o la prueba no tiene de qué hablar. */
   const festivo = (fecha: string, ambito: string) =>
-    expect(FESTIVOS_DE_LA_SEDE[2026]).toContainEqual(expect.objectContaining({ fecha, ambito }))
+    expect(FESTIVOS_DE_LA_SEDE[Number(fecha.slice(0, 4))]).toContainEqual(
+      expect.objectContaining({ fecha, ambito }),
+    )
 
   it('acaba en sábado: el lunes', () => {
     // Del viernes 14-08-2026, tres meses: el sábado 14-11-2026.
@@ -477,6 +479,56 @@ describe('queja-router — art. 30.5: el último día inhábil pasa al primer d�
     })
   })
 
+  it('acaba en fiesta local de Riba-roja de 2027: el día siguiente', () => {
+    festivo('2027-04-05', 'local') // San Vicente Ferrer, lunes
+    // Del martes 5-01-2027, tres meses.
+    expect(reloj(tresMeses, '2027-01-05')).toMatchObject({
+      cuenta: 'calculada',
+      nominal: '2027-04-05',
+      ultimoDia: '2027-04-06',
+    })
+    festivo('2027-09-14', 'local') // Santísimo Cristo de los Afligidos, martes
+    // Del sábado 14-08-2027, un mes de transparencia.
+    expect(reloj(unMes, '2027-08-14')).toMatchObject({
+      cuenta: 'calculada',
+      nominal: '2027-09-14',
+      ultimoDia: '2027-09-15',
+    })
+  })
+
+  it('registrada en 2026 y acabada en 2027: se calcula con el calendario de 2027', () => {
+    // Del 1-10-2026, tres meses: el viernes 1-01-2027, Año Nuevo; el fin de
+    // semana tampoco es hábil, y el plazo acaba el lunes 4.
+    festivo('2027-01-01', 'nacional')
+    expect(reloj(tresMeses, '2026-10-01')).toMatchObject({
+      cuenta: 'calculada',
+      nominal: '2027-01-01',
+      ultimoDia: '2027-01-04',
+    })
+  })
+
+  // Los doce días del Decreto 42/2026 (DOGV núm. 10329), que son los que
+  // BOE-A-2026-21254 marca para la Comunitat Valenciana, y los dos de Riba-roja
+  // (DOGV núm. 10508). San Juan y la Asunción, que en 2026 sí están, en 2027 no.
+  it('2027: los catorce días que declaran el BOE y el DOGV, y ninguno más', () => {
+    const dias = (ambito: string) =>
+      (FESTIVOS_DE_LA_SEDE[2027] ?? []).filter((f) => f.ambito === ambito).map((f) => f.fecha)
+    expect(dias('nacional')).toEqual([
+      '2027-01-01',
+      '2027-01-06',
+      '2027-03-19',
+      '2027-03-26',
+      '2027-05-01',
+      '2027-10-12',
+      '2027-11-01',
+      '2027-12-06',
+      '2027-12-08',
+      '2027-12-25',
+    ])
+    expect(dias('autonomico')).toEqual(['2027-03-29', '2027-10-09'])
+    expect(dias('local')).toEqual(['2027-04-05', '2027-09-14'])
+  })
+
   it('una racha de inhábiles se salta entera: autonómico, fin de semana y nacional', () => {
     // El 9-10-2026 (viernes, Día de la Comunitat Valenciana), sábado 10, domingo
     // 11 y lunes 12 (Fiesta Nacional de España): el plazo acaba el martes 13.
@@ -502,7 +554,7 @@ describe('queja-router — art. 30.5: el último día inhábil pasa al primer d�
 
   it('cruza el año hacia uno sin calendario: no se calcula, y dice cuál falta', () => {
     // Con sólo 2026: registrada el 1-10-2026, tres meses acaban el 1-01-2027. Se
-    // pasa sólo 2026 para que la prueba no dependa de cuándo se añada 2027.
+    // pasa sólo 2026 para que la prueba no dependa de qué años tenga la tabla.
     const solo2026 = { 2026: FESTIVOS_DE_LA_SEDE[2026] }
     expect(
       relojDelPlazo(tresMeses, '2026-10-01 10:00:00', Date.parse('2026-10-02T12:00:00Z'), solo2026),
