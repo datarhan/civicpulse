@@ -170,8 +170,8 @@ describe('buildHealth · la cola de revisión', () => {
  * nadie (#182): la ficha da el día nominal «o el primer día hábil siguiente», el
  * panel dice «Sin calendario» y el cron no pasa la queja a silencio. Pasado ese
  * día lo decía sólo el log de Fly, que no mira nadie, y las quejas de tres meses
- * registradas desde el 1-10-2026 acaban en 2027, cuyas fiestas locales publica el
- * DOGV hacia noviembre. /health lo dice a AVISO_SIN_CALENDARIO_DIAS del día
+ * registradas desde el 1 de octubre acaban en el año siguiente, cuyas fiestas
+ * locales no publica el DOGV hasta noviembre o diciembre. /health lo dice a AVISO_SIN_CALENDARIO_DIAS del día
  * nominal, y ops-alarm lo pone en rojo.
  */
 describe('buildHealth · un plazo en un año sin calendario', () => {
@@ -233,19 +233,22 @@ describe('buildHealth · un plazo en un año sin calendario', () => {
     expect(h.degraded.join(' ')).toMatch(/no pudo contar/)
   })
 
-  it('avisa después de que el DOGV publique las fiestas locales, no antes', () => {
+  it('avisa con las fiestas locales ya en el DOGV, o a falta de unos días', () => {
     // Un año se añade entero, y lo último que sale son sus fiestas locales: las de
     // 2025, en el DOGV núm. 9986 (18-11-2024); las de 2026, en el núm. 10238
-    // (14-11-2025). El primer plazo de un año acaba el 1 de enero, así que su
-    // primer aviso llega AVISO_SIN_CALENDARIO_DIAS antes. Si llegara antes que la
-    // fuente, ops-alarm saldría en rojo cada día sin nada que hacer.
+    // (14-11-2025); las de 2027, en el núm. 10508 (4-12-2026). El primer plazo de un año acaba el 1 de enero, así que su
+    // primer aviso llega AVISO_SIN_CALENDARIO_DIAS antes. Si llegara mucho antes que
+    // la fuente, ops-alarm saldría en rojo cada día sin nada que hacer; en 2026 se
+    // habría adelantado dos días, y una semana es lo más que se admite.
+    const MARGEN = 7 * 86_400_000
     for (const [anio, publicadas] of [
       [2025, '2024-11-18'],
       [2026, '2025-11-14'],
+      [2027, '2026-12-04'],
     ] as const) {
       const primerAviso = Date.UTC(anio, 0, 1) - AVISO_SIN_CALENDARIO_DIAS * 86_400_000
-      expect(primerAviso, `el aviso de ${anio}, antes que su DOGV`).toBeGreaterThan(
-        Date.parse(publicadas),
+      expect(primerAviso, `el aviso de ${anio}, mucho antes que su DOGV`).toBeGreaterThan(
+        Date.parse(publicadas) - MARGEN,
       )
     }
   })
