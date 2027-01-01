@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T08:33:23.481Z",
+  "generatedAt": "2027-01-01T08:27:38.943Z",
   "source": {
     "baseUrl": "https://regmeet.com",
     "description": "Vídeo que incrusta la página de cada sesión de pleno del Ayuntamiento de Riba-roja de Túria en regmeet.com (aytoribarroja): el `#videoId` que su reproductor de YouTube lee. Una fila por sesión leída, con el día en que se descargó su página; una sesión sin fila no se ha leído, que no es «sin vídeo». generatedAt es la descarga de la página más reciente, no la hora de la pasada. No alimenta la cola de transcripción."
@@ -25,7 +25,7 @@
       "lectura": "con-video",
       "ytId": "bwspq4CJRGA",
       "url": "https://www.youtube.com/watch?v=bwspq4CJRGA",
-      "comprobadoEl": "2026-12-31"
+      "comprobadoEl": "2027-01-01"
     },
     {
       "plenoId": "51k7yx",
@@ -33,7 +33,7 @@
       "lectura": "con-video",
       "ytId": "xjTF1WQcvmI",
       "url": "https://www.youtube.com/watch?v=xjTF1WQcvmI",
-      "comprobadoEl": "2026-12-31"
+      "comprobadoEl": "2027-01-01"
     },
     {
       "plenoId": "zrbgic",
@@ -41,7 +41,7 @@
       "lectura": "con-video",
       "ytId": "C7SSTb7q0ys",
       "url": "https://www.youtube.com/watch?v=C7SSTb7q0ys",
-      "comprobadoEl": "2026-12-31"
+      "comprobadoEl": "2027-01-01"
     },
     {
       "plenoId": "1xmr0do",

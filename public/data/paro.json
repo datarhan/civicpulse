@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T12:43:53.402Z",
+  "generatedAt": "2027-01-01T07:55:20.493Z",
   "source": {
     "platform": "SEPE Muniacteco 20-45",
     "pattern": "https://sepe.es/SiteSepe/…/municipios_20_45/<YEAR>/<MES>_<YEAR>/Muniacteco_20-45_COM.VALENCIANA.xls"
@@ -9,7 +9,7 @@
   "latestTotal": 1184,
   "stats": {
     "mesesRecorridos": 24,
-    "leidos": 22,
+    "leidos": 21,
     "arrastrados": [],
     "fueraDeLaSerie": [
       {
@@ -21,18 +21,15 @@
         "period": "2026-12",
         "estado": "ausente",
         "motivo": "HTTP 404"
+      },
+      {
+        "period": "2027-01",
+        "estado": "ausente",
+        "motivo": "HTTP 404"
       }
     ]
   },
   "series": [
-    {
-      "municipio": "Riba-roja de Túria",
-      "period": "2025-01",
-      "total": 1289,
-      "men": 474,
-      "women": 815,
-      "source": "SEPE Muniacteco 20-45"
-    },
     {
       "municipio": "Riba-roja de Túria",
       "period": "2025-02",
