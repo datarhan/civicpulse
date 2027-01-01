@@ -224,9 +224,10 @@ export const DEFAULT_EXPECTATIONS: DatasetExpectation[] = [
   {
     file: 'ejecucion-programas.json',
     cls: 'manual' as const,
-    // Una entrega al año: el avance del ejercicio cerrado sale en noviembre.
+    // Dos publicaciones al año del mismo ejercicio: el avance en noviembre y la
+    // definitiva después (la de 2025 salió el 30-12-2026).
     maxAgeDays: 400,
-    hint: 'npm run scrape:ejecucion-programas (cada noviembre, tras el avance)',
+    hint: 'npm run scrape:ejecucion-programas (tras el avance de noviembre, y otra vez tras la definitiva)',
   },
   {
     file: 'ciudad/ciudad.json',

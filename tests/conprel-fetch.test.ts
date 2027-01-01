@@ -61,6 +61,29 @@ describe('ejerciciosEnAvance', () => {
     const suelto = `${SIN_AVANCES}<a onclick="DescargarFicheroAvance('2026', 'Liquidaciones')">x</a>`
     expect(() => ejerciciosEnAvance(suelto)).toThrow(/avance/)
   })
+  it.each([
+    [
+      'con las comillas escapadas',
+      'onclick="DescargarFicheroAvance(&#39;2026&#39;, &#39;Liq&#39;)"',
+    ],
+    ['sin comillas en el año', `onclick="DescargarFicheroAvance(2026, 'Liquidaciones')"`],
+    ['con un enlace directo', 'href="/x?Ejercicio=2026&amp;TipoPublicacion=Avance"'],
+  ])('sin el bloque y con un avance suelto %s, lanza también', (_, atributo) => {
+    expect(() => ejerciciosEnAvance(`${SIN_AVANCES}<a ${atributo}>x</a>`)).toThrow(/avance/)
+  })
+  it('lee el avance aunque cambien las comillas del enlace', () => {
+    const [simple, doble] = ["'2025', 'Liquidaciones'", '"2025", "Liquidaciones"']
+    for (const otra of [doble, simple.replace(/'/g, '&#39;'), doble.replace(/"/g, '&quot;')]) {
+      const pagina = PAGINA.replace(`Avance(${simple})`, `Avance(${otra})`)
+      expect(pagina).not.toBe(PAGINA)
+      expect(ejerciciosEnAvance(pagina)).toEqual([2025])
+    }
+  })
+  it('con el bloque y un avance que no se sabe leer, lanza: no es «ninguno»', () => {
+    const rara = PAGINA.replace("Avance('2025', 'Liquidaciones')", 'Avance(ejercicio)')
+    expect(rara).not.toBe(PAGINA)
+    expect(() => ejerciciosEnAvance(rara)).toThrow(/avance/)
+  })
   it('sin el bloque y sin los ejercicios definitivos, lanza', () => {
     const vacia = SIN_AVANCES.replace(/<option.*<\/option>/g, '')
     expect(vacia).not.toBe(SIN_AVANCES)

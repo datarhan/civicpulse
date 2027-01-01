@@ -45,6 +45,16 @@ export const CACHE = {
     join(DIR, e === 'avance' ? `liquidaciones-${a}-avance.xlsx` : `Liquidaciones_${a}.xls`),
 }
 
+const sinEntidades = (html: string): string =>
+  html
+    .replace(/&#0*39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&')
+
+/** Las llamadas que descargan un avance; la definición de la función no es una. */
+const llamadasDeAvance = (html: string): string[] =>
+  [...html.matchAll(/(?<!function\s+)DescargarFicheroAvance\(([^)]*)\)/g)].map((m) => m[1])
+
 /**
  * La página cuando no queda ningún avance: la consulta de definitivos, con sus
  * ejercicios, y ni un enlace de avance en ninguna parte.
@@ -54,7 +64,8 @@ function sinNingunAvance(html: string): boolean {
   return (
     desde >= 0 &&
     /<option[^>]*value="\d{4}"/.test(html.slice(desde)) &&
-    !/DescargarFicheroAvance\(\s*['"]/.test(html)
+    llamadasDeAvance(html).length === 0 &&
+    !/Ejercicio=\d{4}&TipoPublicacion=Avance/.test(html)
   )
 }
 
@@ -65,18 +76,21 @@ function sinNingunAvance(html: string): boolean {
  * (visto el 01-01-2027). Que falte sólo vale por «ninguno» si el resto de la
  * página está; si no, es una página que no sabemos leer, y se lanza.
  */
-export function ejerciciosEnAvance(html: string): number[] {
+export function ejerciciosEnAvance(pagina: string): number[] {
+  const html = sinEntidades(pagina)
   const desde = html.indexOf('Consulta datos avance')
   if (desde < 0) {
     if (sinNingunAvance(html)) return []
     throw new Error('la página de CONPREL no trae el bloque «Consulta datos avance»')
   }
   const hasta = html.indexOf('<h2', desde)
-  const bloque = html.slice(desde, hasta < 0 ? undefined : hasta)
-  const anios = [
-    ...bloque.matchAll(/DescargarFicheroAvance\(\s*'(\d{4})'\s*,\s*'Liquidaciones'\s*\)/g),
-  ].map((m) => Number(m[1]))
-  return [...new Set(anios)].sort((a, b) => a - b)
+  const anios = new Set<number>()
+  for (const args of llamadasDeAvance(html.slice(desde, hasta < 0 ? undefined : hasta))) {
+    const m = /^\s*['"]?(\d{4})['"]?\s*,\s*['"](\w+)['"]\s*$/.exec(args)
+    if (!m) throw new Error(`la página de CONPREL enlaza un avance que no se sabe leer: ${args}`)
+    if (m[2] === 'Liquidaciones') anios.add(Number(m[1]))
+  }
+  return [...anios].sort((a, b) => a - b)
 }
 
 export function urlConprel(anio: number, que: 'access' | Estado): string {
