@@ -427,6 +427,7 @@ function Cuentas({ cuentas, ciudad }) {
           {par && (
             <FichaPar
               par={par}
+              ia={ia}
               m={m}
               nombre={vista.servicios.find((s) => s.id === par.id).nombre}
               anio={anio}

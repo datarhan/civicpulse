@@ -7,7 +7,7 @@ import { resolve } from 'node:path'
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { movido, pares, repartido, sentido } from '../../src/ciudad/diferencia'
+import { enEuros, movido, pares, repartido, sentido } from '../../src/ciudad/diferencia'
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { euros, eurosBreves } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
@@ -98,6 +98,32 @@ describe('el panel', () => {
     expect(ojo).toMatch(/no dice si el modelo lo subió o lo bajó/)
     expect(ojo).toMatch(/Gobierno.*más que el Ayuntamiento.*lo bajó/)
   })
+  it('la fila enseña los tres importes: de dónde partía, adónde llegó y el Ayuntamiento', async () => {
+    for (const anio of [2016, 2025]) {
+      await pinta(anio)
+      for (const p of pares(ia, m, { anio })) {
+        if (p.partida === null) continue
+        expect(fila(p.id), `${anio} ${p.id}`).toContain(`Partía de ${euros(p.partida / 100)}`)
+        if (p.sube || p.baja) expect(fila(p.id)).toContain(`a ${euros(p.central / 100)}.`)
+        expect(fila(p.id)).toContain(`El Ayuntamiento gastó ${euros(p.real / 100)}.`)
+      }
+      cleanup()
+    }
+  })
+  it('dice cuánto movió el modelo ese año y qué pasaría si hubiera repetido', async () => {
+    await pinta(2025)
+    const t = () => panel().querySelector('[data-movio]')?.textContent ?? null
+    expect(t()).toContain(`movió ${euros(325_000)} de unos servicios a otros`)
+    expect(t()).toContain(
+      `su reparto de 2024, los dos diferirían también en ${eurosBreves(3_688_431)}`,
+    )
+    fireEvent.change(screen.getByRole('slider'), { target: { value: '2015' } })
+    // Otra cifra que la de arriba: sin «también».
+    expect(t()).toContain(`el del Ayuntamiento en 2014, los dos diferirían en ${euros(639_395)}`)
+    periodo(TODOS)
+    expect(t()).toBeNull()
+    expect(panel().textContent).toContain(ES['ciudad.ia.dif.propio'])
+  })
   it('en todos los años dice en cuántos subió y en cuántos bajó, y por qué no suma', async () => {
     await pinta(2025)
     periodo(TODOS)
@@ -186,9 +212,8 @@ describe('lo que recibe la escena', () => {
 })
 
 describe('la ficha', () => {
-  it('de cada servicio y año, en orden: importes, frase o motivo, partida, horquilla y aviso', async () => {
-    let conFrase = 0
-    let conMotivo = 0
+  it('de cada servicio y año, los tres pasos en orden, y las salvedades a la vista', async () => {
+    const visto = { frase: 0, motivo: 0, igual: 0, aunMas: 0, entra: 0 }
     for (const anio of [2016, 2025]) {
       await pinta(anio)
       const { servicios } = m.ejercicios.find((e) => e.anio === anio)
@@ -196,61 +221,117 @@ describe('la ficha', () => {
         const c = servicios[p.id]
         elige(p.id)
         const t = ficha().textContent
-        const trozos = [euros(p.real / 100), euros(p.central / 100)]
-        // El porqué va antes que lo que hace falta para medirlo.
-        if (c.frase) trozos.push(`«${c.frase}»`)
-        else if (c.motivo) trozos.push(ES[`ciudad.ia.motivo.${c.motivo}`])
-        if (p.partida !== null)
-          trozos.push(
-            `Partía de ${euros(p.partida / 100)}`,
-            'no frente al Ayuntamiento',
-            'En las 24 pasadas',
-          )
-        trozos.push(ES['ciudad.ia.fija'])
-        if (c.frase) conFrase++
-        else if (c.motivo) conMotivo++
-        let desde = 0
-        for (const x of trozos) {
-          const i = t.indexOf(x, desde)
-          expect(i, `${anio} ${p.id}: ${x}`).toBeGreaterThanOrEqual(desde)
-          desde = i
-        }
-        // El año en que entra no decide: ni horquilla ni límites.
+        // El año en que entra no decide: ni pasos, ni horquilla, ni límites.
         if (p.partida === null) {
+          visto.entra++
+          expect(t).toContain(euros(p.real / 100))
+          expect(t).toContain(ES['ciudad.ia.dif.entra'])
           expect(t).not.toMatch(/pasadas/)
           expect(ficha().querySelector('details')).toBeNull()
+          expect(ficha().querySelector('ol')).toBeNull()
           fireEvent.click(screen.getByRole('button', { name: ES['ciudad.ia.dif.volver'] }))
           continue
         }
-        expect(t).toContain(euros(p.bajo / 100))
-        expect(t).toContain(euros(p.alto / 100))
+        const pasos = [...ficha().querySelectorAll('ol > li')].map((x) => x.textContent)
+        expect(pasos).toHaveLength(3)
+        const [uno, dos, tres] = pasos
+        const antes = m.ejercicios.find((e) => e.anio === anio - 1).servicios[p.id].central
+        expect(uno).toContain(`1. De dónde partía el modelo: ${euros(p.partida / 100)}`)
+        expect(uno).toContain(`En ${anio - 1} le dio ${euros(antes / 100)}.`)
+        const paso = euros(Math.abs(enEuros(p.central) - enEuros(p.partida)))
+        if (p.sube) expect(dos).toContain(`lo subió ${paso}, hasta ${euros(p.central / 100)}`)
+        else if (p.baja) expect(dos).toContain(`lo bajó ${paso}, hasta ${euros(p.central / 100)}`)
+        else {
+          visto.igual++
+          expect(dos).toContain(`lo dejó igual, en ${euros(p.central / 100)}`)
+          expect(dos).not.toContain(ES['ciudad.ia.motivo.sin-cambios'])
+        }
+        expect(/Aun así recibe más/.test(dos), p.id).toBe(p.baja > 0 && p.central > antes)
+        if (/Aun así/.test(dos)) visto.aunMas++
+        if (c.frase) {
+          visto.frase++
+          expect(dos).toContain(`«${c.frase}»`)
+          expect(dos).toContain('no frente al Ayuntamiento')
+        } else if (c.motivo !== 'sin-cambios') {
+          visto.motivo++
+          expect(dos).toContain(ES[`ciudad.ia.motivo.${c.motivo}`])
+        }
+        expect(tres).toContain(`3. Qué gastó el Ayuntamiento: ${euros(p.real / 100)}`)
+        const dif = enEuros(p.central) - enEuros(p.real)
+        expect(tres).toContain(
+          `El modelo le da ${euros(Math.abs(dif))} ${dif > 0 ? 'más' : 'menos'} que el Ayuntamiento.`,
+        )
+        // Las salvedades van fuera de los pliegues.
+        const plegado = ficha().querySelector('details')
+        const aLaVista = t.replace(plegado.textContent, '')
+        for (const x of [
+          ES['ciudad.ia.dif.soloEsto'],
+          'En las 24 pasadas',
+          euros(p.bajo / 100),
+          euros(p.alto / 100),
+          ES['ciudad.ia.dif.anotado'],
+          ES['ciudad.ia.fija'],
+          ...(anio === 2025 ? [ES['ciudad.provisional']] : []),
+        ])
+          expect(aLaVista, `${anio} ${p.id}`).toContain(x)
         expect(/al revés/.test(t), p.id).toBe(
           sentido(p) !== 'igual' && p.bajo < p.real && p.alto > p.real,
         )
-        // La inercia y los límites, plegados.
-        const plegado = ficha().querySelector('details')
         expect(plegado.open).toBe(false)
         expect(plegado.textContent).toContain(euros(c.inercia / 100))
         fireEvent.click(screen.getByRole('button', { name: ES['ciudad.ia.dif.volver'] }))
       }
       cleanup()
     }
-    expect(conFrase).toBeGreaterThan(3)
-    expect(conMotivo).toBeGreaterThan(3)
+    for (const [k, n] of Object.entries(visto)) expect(n, k).toBeGreaterThan(0)
     // Abre la ficha de cada servicio en dos años: con la máquina cargada pasa de los 5 s.
   }, 30_000)
+  it('sumando los años, de Transporte no dice que salga del reparto de 2014', async () => {
+    await pinta(2025)
+    periodo(TODOS)
+    elige('transporte')
+    const uno = ficha().querySelector('ol > li').textContent
+    expect(uno).toMatch(/empieza en 2016/)
+    expect(uno).not.toMatch(/2014/)
+  })
+  it('2015 parte del Ayuntamiento, y Transporte en 2017 de un importe que no eligió', async () => {
+    await pinta(2015)
+    elige('educacion')
+    let [uno, dos] = [...ficha().querySelectorAll('ol > li')].map((x) => x.textContent)
+    expect(uno).toContain(`En 2014 el Ayuntamiento gastó ${euros(ia.partida.educacion / 100)}.`)
+    expect(uno).not.toContain('le dio')
+    // Lo subió, y recibió menos: en 2015 había menos dinero.
+    expect(dos).toMatch(/lo subió.*Aun así recibe menos que en 2014/)
+    cleanup()
+    await pinta(2017)
+    elige('transporte')
+    ;[uno] = [...ficha().querySelectorAll('ol > li')].map((x) => x.textContent)
+    expect(uno).toContain('tuvo el importe del Ayuntamiento')
+    expect(uno).not.toContain('le dio')
+  })
+  it('el hecho que se le contó va con su motivo, y no le ponemos un año que no le dijimos', async () => {
+    await pinta(2025)
+    elige('parques')
+    const dos = ficha().querySelectorAll('ol > li')[1].textContent
+    expect(dos).toContain(ES['ciudad.ia.paso.hecho.2025'])
+    expect(ES['ciudad.ia.paso.hecho.2025']).not.toMatch(/2024/)
+  })
   it('sumando los años no enseña un motivo, que es de un año', async () => {
     await pinta(2025)
     periodo(TODOS)
     elige('gobierno')
     expect(ficha().textContent).toMatch(/por debajo en 11/)
     expect(ficha().textContent).toContain(ES['ciudad.ia.dif.motivos'])
+    const g = pares(ia, m, 'todos').find((p) => p.id === 'gobierno')
+    expect(ficha().querySelectorAll('ol > li')).toHaveLength(3)
+    expect(ficha().querySelectorAll('ol > li')[2].textContent).toContain(euros(g.real / 100))
+    expect(ficha().textContent).toContain(euros(g.central / 100))
     expect(ficha().querySelector('details')).toBeNull()
     // Cada año es un botón que lleva a su motivo, sin salir de la ficha.
     fireEvent.click(within(ficha()).getByRole('button', { name: '2019' }))
     expect(ficha().dataset.detalle).toBe('gobierno')
     expect(ficha().querySelector('h2').textContent).toMatch(/2019/)
-    expect(ficha().textContent).toContain(ES['ciudad.ia.dif.porque'])
+    expect(ficha().querySelectorAll('ol > li')[1].textContent).toMatch(/Motivo que eligió|«/)
     expect(document.activeElement).toBe(ficha().querySelector('h2'))
   })
 })
