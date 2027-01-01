@@ -18,6 +18,7 @@ import { resume } from '../../src/scraper/reparto-publica'
 import { ejerciciosDe, trayectoria } from '../../src/scraper/reparto'
 import { SERVICIOS } from '../../src/scraper/servicios-municipales'
 import { extra, publicas } from '../fixtures/ciudad-ia-falsa'
+import { conAvance } from '../fixtures/cuentas-en-avance'
 
 vi.mock('../../src/components/ciudad/Escena', () => ({ default: () => <div data-escena="" /> }))
 
@@ -32,7 +33,14 @@ beforeAll(() => {
 }, 60_000)
 
 let pedidos
-function pinta({ anio = 2019, modo = 'ia', idioma = 'es', ia = () => c, veda = null } = {}) {
+function pinta({
+  anio = 2019,
+  modo = 'ia',
+  idioma = 'es',
+  ia = () => c,
+  veda = null,
+  cuentas = CUENTAS,
+} = {}) {
   localStorage.setItem('cp:lang', idioma)
   invalidateSnapshots()
   pedidos = []
@@ -41,7 +49,7 @@ function pinta({ anio = 2019, modo = 'ia', idioma = 'es', ia = () => c, veda = n
       .replace(/^https?:\/\/[^/]+/, '')
       .split('?')[0]
     pedidos.push(path)
-    if (path === '/data/ejecucion-programas.json') return new Response(CUENTAS)
+    if (path === '/data/ejecucion-programas.json') return new Response(cuentas)
     if (path === '/data/promises.json')
       return veda === 'caido'
         ? new Response('no', { status: 500 })
@@ -267,7 +275,16 @@ describe('lo que se lee', () => {
     await seccion()
     const cabeza = [...document.querySelectorAll('[data-tabla="anio"] thead th')]
     expect(cabeza[4].textContent).toMatch(/reparto de 2014/)
+  })
+  it('dice qué años son un avance, y calla si no hay ninguno', async () => {
+    const con = (anio) => JSON.stringify(conAvance(JSON.parse(CUENTAS), anio))
+    pinta({ cuentas: con(2025) })
+    await seccion()
     expect(document.querySelector('#reparto-ia').textContent).toMatch(/2025 son un avance/)
+    cleanup()
+    pinta({ cuentas: con(null) })
+    await seccion()
+    expect(document.querySelector('#reparto-ia').textContent).not.toMatch(/son un avance/)
   })
   it('de qué lado van las pasadas, aunque la del medio se redondee a cero', async () => {
     const otra = structuredClone(c)

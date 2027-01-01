@@ -142,6 +142,12 @@ export function creaRotulosPar(m, columnas, alElegir) {
   let medidas = -Infinity
   let puestos = new Map()
   let fuera = []
+  // Mientras se cuentan todos: a quién se nombra, y el letrero del montón.
+  let solo = null
+  const delMonton = document.createElement('span')
+  delMonton.append(document.createElement('b'))
+
+  const losDeSiempre = (filas) => losQueSeNombran(filas, m.movil ? 3 : 4)
 
   function letrero({ id, nombre, dif }) {
     const e = document.createElement('span')
@@ -165,14 +171,15 @@ export function creaRotulosPar(m, columnas, alElegir) {
   function pon(filas) {
     capa.replaceChildren()
     lista.replaceChildren()
-    nombrados = losQueSeNombran(filas, m.movil ? 3 : 4)
+    solo = null
+    nombrados = losDeSiempre(filas)
     marcas = losQueSeNombran(filas, filas.length).map((id) => {
       const fila = filas.find((p) => p.id === id)
       const e = letrero(fila)
       capa.append(e)
       return { id, e, fila, ancho: e.offsetWidth, alto: e.offsetHeight }
     })
-    if (filas.length) capa.append(lista)
+    if (filas.length) capa.append(lista, delMonton)
     fuera = []
     medidas = -Infinity
   }
@@ -213,8 +220,15 @@ export function creaRotulosPar(m, columnas, alElegir) {
     if (performance.now() - medidas > 300) mide()
     const todas = columnas.enPantalla(w, h)
     const una = columnas.elegido()
-    const cerca = m.camara.dist() < CERCA
+    const cerca = !solo && m.camara.dist() < CERCA
     const quiere = marcas.filter(({ id }) => (una ? id === una : cerca || nombrados.includes(id)))
+    const pila = solo && columnas.monton(w, h)
+    delMonton.style.visibility = pila?.seVe ? 'visible' : 'hidden'
+    if (pila)
+      delMonton.style.transform = `translate(${pila.x}px,${pila.y - (w < 820 ? 13 : 20)}px) translate(-50%,-100%)`
+    const media = delMonton.offsetWidth / 2 + 6
+    // Los de `.cp-ciudad__fuera`: contándolos todos, los accesos de arriba se quitan.
+    const arriba = solo ? 62 : 118
     const pide = {
       w,
       h,
@@ -224,7 +238,17 @@ export function creaRotulosPar(m, columnas, alElegir) {
       }),
       torres: todas
         .filter((q) => q.x !== null)
-        .map((q) => ({ ...q, nombrada: !una && nombrados.includes(q.id) })),
+        .map((q) => ({
+          ...q,
+          // En un teléfono un letrero tapa media ciudad: contándolos todos, no va sobre ninguna torre.
+          nombrada: !una && ((solo && w < 820) || nombrados.includes(q.id)),
+        }))
+        // Ningún letrero tapa el montón ni el suyo.
+        .concat(
+          pila
+            ? [{ id: '', i: pila.x - media, d: pila.x + media, s: pila.y - 50, f: pila.y + 24 }]
+            : [],
+        ),
       tapas,
       antes: puestos,
     }
@@ -235,7 +259,7 @@ export function creaRotulosPar(m, columnas, alElegir) {
         const ancha = Math.max(...suyas.map((q) => q.ancho))
         const alta = suyas.reduce((n, q) => n + q.alto + 4, 0)
         return w < 820
-          ? [8, 8 + ancha, 118, 118 + alta]
+          ? [8, 8 + ancha, arriba, arriba + alta]
           : [w - 164 - ancha, w - 164, h - 84 - alta, h - 84]
       },
       una ? [] : nombrados,
@@ -254,7 +278,11 @@ export function creaRotulosPar(m, columnas, alElegir) {
     const ahora = una ? [] : sale.fuera.filter((id) => nombrados.includes(id))
     if (ahora.join() === fuera.join()) return
     fuera = ahora
-    lista.replaceChildren(...marcas.filter((q) => fuera.includes(q.id)).map((q) => letrero(q.fila)))
+    lista.replaceChildren(
+      ...marcas
+        .filter((q) => fuera.includes(q.id))
+        .map((q) => letrero({ ...q.fila, dif: q.e.lastChild.textContent })),
+    )
     // Se vuelve a mirar, ya con la lista puesta.
     m.pinta()
   }
@@ -263,12 +291,30 @@ export function creaRotulosPar(m, columnas, alElegir) {
     pon,
     /** Lo que dice el letrero de un par mientras se cuenta. `null`: todos, lo suyo. */
     dice(id, texto) {
+      if (solo) this.diceTodas(null)
       for (const q of marcas) {
         const suyo = q.id === id ? texto : null
         q.e.lastChild.textContent = suyo ?? q.fila.dif
         q.e.toggleAttribute('data-cuenta', !!suyo)
       }
       medidas = -Infinity
+    },
+    /**
+     * Lo que dicen mientras se cuentan todos. `null`: lo suyo.
+     * @param {{ textos: [string, string][], monton?: string } | null} que por importancia
+     * @param {number} [n] a cuántos se nombra
+     */
+    diceTodas(que, n) {
+      const dicen = new Map(que?.textos)
+      for (const q of marcas) q.e.lastChild.textContent = que ? (dicen.get(q.id) ?? '') : q.fila.dif
+      solo = que && [...dicen.keys()].slice(0, n)
+      nombrados = solo ?? losDeSiempre(marcas.map((q) => q.fila))
+      delMonton.lastChild.textContent = que?.monton ?? ''
+      puestos = new Map()
+      fuera = []
+      lista.replaceChildren()
+      medidas = -Infinity
+      m.pinta()
     },
     paso,
     haCambiado,
