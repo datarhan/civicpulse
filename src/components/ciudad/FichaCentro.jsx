@@ -35,7 +35,7 @@ export default function FichaCentro({ centro, fuentes, dia, min, alVolver, alCer
         <p className="cp-ciudad__fija" data-abierto={abierto}>
           {texto}
         </p>
-        <Horario tramos={centro.tramos} />
+        <Horario tramos={centro.normal ?? centro.tramos} />
         {centro.nota && <p>{t(`ciudad.dia.nota.${centro.nota}`)}</p>}
         {centro.fuera && <p>{rellena(t('ciudad.dia.fuera'), { municipio: centro.fuera })}</p>}
         {!centro.enMapa && !centro.fuera && <p>{t('ciudad.dia.sinSitio')}</p>}

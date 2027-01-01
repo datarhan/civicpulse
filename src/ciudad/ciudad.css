@@ -81,16 +81,26 @@
 
 /* ───────── ciudad real o ciudad con IA ───────── */
 .cp-ciudad-modos {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, auto) 1fr;
+  align-items: center;
   gap: 8px;
   margin: 0 0 12px;
 }
 /* Lo que ocupan los botones, y el párrafo de más cuando se ve la del modelo. */
 .cp-ciudad-modos ~ .cp-ciudad {
-  --antes: 356px;
+  --antes: 380px;
 }
 .cp-ciudad-modos ~ .cp-ciudad-entrada ~ .cp-ciudad {
-  --antes: 450px;
+  --antes: 474px;
+}
+.cp-ciudad-ahora {
+  margin: 0 0 0 8px;
+  font-size: var(--fs-aux);
+  font-variant-numeric: tabular-nums;
+}
+.cp-ciudad-ahora a {
+  color: inherit;
 }
 .cp-ciudad-modos button {
   min-height: 44px;
@@ -844,6 +854,10 @@
   gap: 4px;
   width: 140px;
 }
+/* Cuatro luces, de dos en dos. */
+.cp-ciudad__mandos > [data-grupo='luz'] {
+  width: 92px;
+}
 .cp-ciudad__mando {
   width: 44px;
   height: 44px;
@@ -1082,6 +1096,20 @@
   display: flex;
   gap: 3px;
 }
+.cp-ciudad .cp-ciudad__vivo {
+  min-height: 32px;
+  margin-right: auto;
+  padding: 0 11px;
+  border: 1px solid var(--ciudad-filo);
+  border-radius: var(--r-pill);
+  background: none;
+  font-size: var(--fs-meta);
+}
+.cp-ciudad .cp-ciudad__vivo[aria-pressed='true'] {
+  background: #ffffff24;
+  border-color: #ffffff80;
+  font-weight: 600;
+}
 .cp-ciudad .cp-ciudad__dias button {
   width: 34px;
   padding: 0;
@@ -1278,6 +1306,13 @@
   .cp-ciudad__hora [data-hora] {
     font-size: var(--fs-head);
   }
+  .cp-ciudad .cp-ciudad__vivo {
+    min-height: 28px;
+  }
+  /* En una fila: dos taparían los botones de vista con el reloj. */
+  .cp-ciudad__mandos > [data-grupo='luz'] {
+    width: 188px;
+  }
   .cp-ciudad__dias {
     gap: 1px;
   }
@@ -1446,6 +1481,16 @@
   text-align: left;
 }
 
+@media (max-width: 1100px) {
+  .cp-ciudad-modos {
+    grid-template-columns: repeat(3, auto);
+    justify-content: start;
+  }
+  .cp-ciudad-ahora {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+}
 @media (max-width: 720px) {
   .cp-ciudad-pagina {
     padding: 16px 12px;

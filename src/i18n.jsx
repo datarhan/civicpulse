@@ -394,6 +394,14 @@ export const CATALOGUE = {
     'vivo.wmo.82': 'Aguacero violento',
     'vivo.wmo.95': 'Tormenta',
     'vivo.wmo.96': 'Tormenta con granizo',
+    'vivo.wmo.56': 'Llovizna helada ligera',
+    'vivo.wmo.57': 'Llovizna helada intensa',
+    'vivo.wmo.66': 'Lluvia helada ligera',
+    'vivo.wmo.67': 'Lluvia helada intensa',
+    'vivo.wmo.77': 'Cinarra',
+    'vivo.wmo.85': 'Chubascos de nieve ligeros',
+    'vivo.wmo.86': 'Chubascos de nieve fuertes',
+    'vivo.wmo.99': 'Tormenta con granizo fuerte',
     'vivo.wmo.variable': 'Variable',
     'vivo.aqi.buena': 'Buena',
     'vivo.aqi.razonable': 'Razonable',
@@ -566,6 +574,7 @@ export const CATALOGUE = {
       '«Lo que quedaba al cerrar el año» no es dinero en caja: cuenta lo que faltaba por cobrar y descuenta lo que faltaba por pagar.',
     'ciudad.mandos': 'Luz, capas y vista',
     'ciudad.luz': 'Luz',
+    'ciudad.luz.ahora': 'La luz de ahora',
     'ciudad.luz.dia': 'Día',
     'ciudad.luz.tarde': 'Atardecer',
     'ciudad.luz.noche': 'Noche',
@@ -649,9 +658,56 @@ export const CATALOGUE = {
       'No se pudo dibujar la ciudad. Los horarios están completos aquí abajo.',
     'ciudad.escena.sinTarjeta.dia':
       'Este navegador no puede usar una tarjeta gráfica, así que no hemos dibujado la ciudad. Si la dibujas de todos modos, la página puede quedarse parada unos segundos. Los horarios están completos aquí abajo.',
+    'ciudad.ahora.titulo': 'Ahora en Riba-roja:',
+    'ciudad.ahora.boton': 'Ahora',
+    'ciudad.ahora.tiempo': 'tiempo estimado por Open-Meteo',
+    'ciudad.ahora.festivo': 'festivo, {nombre}',
+    'ciudad.ahora.urgencias': 'urgencias 24 h',
+    'ciudad.ahora.corriente':
+      'Lo que toca ahora mismo según los horarios publicados para un {dia}.',
+    'ciudad.ahora.limite':
+      'No es un seguimiento: no sabe de retrasos, averías, obras ni de los días sin clase que fija cada municipio.',
+    'ciudad.ahora.esFestivo':
+      'Hoy es festivo ({nombre}): sólo enseñamos lo que tiene horario publicado para hoy.',
+    'ciudad.ahora.vacaciones':
+      'Hoy no hay clase: son vacaciones escolares. No enseñamos los colegios.',
+    'ciudad.ahora.sinClase':
+      'No tenemos el horario de clase de estas fechas, así que no enseñamos los colegios.',
+    'ciudad.ahora.otraHora':
+      'Algún centro tiene hoy un horario especial, y es el que enseñamos. Su ficha lo explica.',
+    'ciudad.ahora.sinCalendario':
+      'No tenemos el calendario de festivos de este año: no sabemos si hoy lo es.',
+    'ciudad.ahora.sinLimpieza':
+      'Hoy es festivo y no hemos encontrado si el calendario de limpieza se mantiene.',
+    'ciudad.ahora.tabla':
+      'La tabla es la de un {dia} normal. Hoy hay cambios: los dice el panel del dibujo.',
+    'ciudad.ahora.festivo.anioNuevo': 'Año Nuevo',
+    'ciudad.ahora.festivo.reyes': 'Epifanía del Señor',
+    'ciudad.ahora.festivo.sanJose': 'San José',
+    'ciudad.ahora.festivo.viernesSanto': 'Viernes Santo',
+    'ciudad.ahora.festivo.lunesPascua': 'Lunes de Pascua',
+    'ciudad.ahora.festivo.sanVicente': 'San Vicente Ferrer',
+    'ciudad.ahora.festivo.trabajo': 'Fiesta del Trabajo',
+    'ciudad.ahora.festivo.cristo': 'Santísimo Cristo de los Afligidos',
+    'ciudad.ahora.festivo.comunitat': 'Día de la Comunitat Valenciana',
+    'ciudad.ahora.festivo.hispanidad': 'Fiesta Nacional de España',
+    'ciudad.ahora.festivo.todosSantos': 'Todos los Santos',
+    'ciudad.ahora.festivo.constitucion': 'Día de la Constitución',
+    'ciudad.ahora.festivo.inmaculada': 'Inmaculada Concepción',
+    'ciudad.ahora.festivo.navidad': 'Natividad del Señor',
+    'ciudad.ahora.detalle': 'Qué se enseña y qué no',
+    'ciudad.ahora.festivoMetro': 'El metro lleva el horario que FGV publica para hoy.',
+    'ciudad.ahora.festivoBus':
+      'El Metrobús 134A lleva el del domingo, y el 134N sale los viernes, los sábados y las vísperas de festivo. El arRIBAbús y el CONectametro del casco no circulan en festivo.',
+    'ciudad.ahora.festivoResto':
+      'De los demás autobuses, de la limpieza y de casi todos los centros no hemos encontrado horario de festivo, así que no los enseñamos. Sí lo que atiende las 24 horas y los centros que dicen qué hacen hoy.',
+    'ciudad.ahora.otroMetro':
+      'Hoy el metro no lleva el horario de un día normal, sino el que FGV publica para esta fecha.',
+    'ciudad.ahora.visperaFestivo':
+      'Mañana es festivo: esta madrugada circula el Metrobús 134N, el nocturno.',
     'ciudad.dia.intro':
-      'Una semana normal, hora a hora, con los horarios que publican el Ayuntamiento, FGV, la autoridad del transporte y cada centro. Es un horario, no un seguimiento en directo: no sabe de retrasos, festivos ni obras.',
-    'ciudad.dia.escena': 'La ciudad a una hora de un día normal',
+      'Con «Ahora», el reloj va con el día y la hora de Riba-roja; si lo mueves, enseña una semana normal. Son los horarios que publican el Ayuntamiento, FGV, la autoridad del transporte y cada centro. Es un horario, no un seguimiento en directo: no sabe de retrasos, averías ni obras.',
+    'ciudad.dia.escena': 'La ciudad, hora a hora',
     'ciudad.dia.creditos':
       'Horarios: Ayuntamiento, FGV, ATMV, Generalitat y Consorcio Valencia Interior',
     'ciudad.dia.reloj': 'Día y hora',
@@ -661,6 +717,7 @@ export const CATALOGUE = {
     'ciudad.dia.semana': 'Día de la semana',
     'ciudad.dia.iniciales': 'L M X J V S D',
     'ciudad.dia.ritmo': 'Ritmo',
+    'ciudad.dia.ritmo.real': 'Real',
     'ciudad.dia.ritmo.1': 'Lento',
     'ciudad.dia.ritmo.4': 'Normal',
     'ciudad.dia.ritmo.15': 'Rápido',
@@ -793,7 +850,7 @@ export const CATALOGUE = {
     'ciudad.dia.fuentes.osm': 'Los recorridos, las paradas y las calles, de',
     'ciudad.dia.fuentes.osm.fecha': 'Datos del {dia}.',
     'ciudad.dia.limites.normal':
-      'El día es de una semana normal: no están los festivos, las huelgas, las obras ni agosto. En festivo cambian el metro y el Metrobús, el arRIBAbús sólo circula los días laborables y el CONectametro del casco no circula ni en domingo ni en festivo.',
+      'Al mover el reloj, el día es de una semana normal: no están los festivos, las huelgas, las obras ni agosto. En festivo cambian el metro y el Metrobús, el arRIBAbús sólo circula los días laborables y el CONectametro del casco no circula ni en domingo ni en festivo.',
     'ciudad.dia.limites.estimado':
       'Entre dos paradas, el sitio de cada tren y cada autobús es una estimación. Los trenes de la línea 2 y los autobuses a las urbanizaciones, a los polígonos y el nocturno están en la tabla y no se dibujan.',
     'ciudad.dia.limites.zonas':
@@ -5044,6 +5101,14 @@ export const CATALOGUE = {
     'vivo.wmo.82': 'Xàfec violent',
     'vivo.wmo.95': 'Tempesta',
     'vivo.wmo.96': 'Tempesta amb calamarsa',
+    'vivo.wmo.56': 'Plugim gelat lleu',
+    'vivo.wmo.57': 'Plugim gelat intens',
+    'vivo.wmo.66': 'Pluja gelada lleu',
+    'vivo.wmo.67': 'Pluja gelada intensa',
+    'vivo.wmo.77': 'Neu granulada',
+    'vivo.wmo.85': 'Xàfecs de neu lleus',
+    'vivo.wmo.86': 'Xàfecs de neu forts',
+    'vivo.wmo.99': 'Tempesta amb calamarsa forta',
     'vivo.wmo.variable': 'Variable',
     'vivo.aqi.buena': 'Bona',
     'vivo.aqi.razonable': 'Raonable',
@@ -5194,6 +5259,7 @@ export const CATALOGUE = {
       '«El que quedava en tancar l’any» no són diners en caixa: compta el que faltava per cobrar i descompta el que faltava per pagar.',
     'ciudad.mandos': 'Llum, capes i vista',
     'ciudad.luz': 'Llum',
+    'ciudad.luz.ahora': 'La llum d’ara',
     'ciudad.luz.dia': 'Dia',
     'ciudad.luz.tarde': 'Capvespre',
     'ciudad.luz.noche': 'Nit',
@@ -5276,9 +5342,54 @@ export const CATALOGUE = {
       'No s’ha pogut dibuixar la ciutat. Els horaris estan complets ací baix.',
     'ciudad.escena.sinTarjeta.dia':
       'Este navegador no pot usar una targeta gràfica, així que no hem dibuixat la ciutat. Si la dibuixes de tota manera, la pàgina pot quedar-se parada uns segons. Els horaris estan complets ací baix.',
+    'ciudad.ahora.titulo': 'Ara a Riba-roja:',
+    'ciudad.ahora.boton': 'Ara',
+    'ciudad.ahora.tiempo': 'temps estimat per Open-Meteo',
+    'ciudad.ahora.festivo': 'festiu, {nombre}',
+    'ciudad.ahora.urgencias': 'urgències 24 h',
+    'ciudad.ahora.corriente': 'El que toca ara mateix segons els horaris publicats per a un {dia}.',
+    'ciudad.ahora.limite':
+      'No és un seguiment: no sap de retards, avaries, obres ni dels dies sense classe que fixa cada municipi.',
+    'ciudad.ahora.esFestivo':
+      'Hui és festiu ({nombre}): només mostrem el que té horari publicat per a hui.',
+    'ciudad.ahora.vacaciones':
+      'Hui no hi ha classe: són vacances escolars. No mostrem les escoles.',
+    'ciudad.ahora.sinClase':
+      'No tenim l’horari de classe d’estes dates, així que no mostrem les escoles.',
+    'ciudad.ahora.otraHora':
+      'Algun centre té hui un horari especial, i és el que mostrem. La seua fitxa ho explica.',
+    'ciudad.ahora.sinCalendario':
+      'No tenim el calendari de festius d’enguany: no sabem si hui ho és.',
+    'ciudad.ahora.sinLimpieza': 'Hui és festiu i no hem trobat si el calendari de neteja es manté.',
+    'ciudad.ahora.tabla':
+      'La taula és la d’un {dia} normal. Hui hi ha canvis: els diu el panell del dibuix.',
+    'ciudad.ahora.festivo.anioNuevo': 'Any Nou',
+    'ciudad.ahora.festivo.reyes': 'Epifania del Senyor',
+    'ciudad.ahora.festivo.sanJose': 'Sant Josep',
+    'ciudad.ahora.festivo.viernesSanto': 'Divendres Sant',
+    'ciudad.ahora.festivo.lunesPascua': 'Dilluns de Pasqua',
+    'ciudad.ahora.festivo.sanVicente': 'Sant Vicent Ferrer',
+    'ciudad.ahora.festivo.trabajo': 'Festa del Treball',
+    'ciudad.ahora.festivo.cristo': 'Santíssim Crist dels Afligits',
+    'ciudad.ahora.festivo.comunitat': 'Dia de la Comunitat Valenciana',
+    'ciudad.ahora.festivo.hispanidad': 'Festa Nacional d’Espanya',
+    'ciudad.ahora.festivo.todosSantos': 'Tots Sants',
+    'ciudad.ahora.festivo.constitucion': 'Dia de la Constitució',
+    'ciudad.ahora.festivo.inmaculada': 'Immaculada Concepció',
+    'ciudad.ahora.festivo.navidad': 'Nativitat del Senyor',
+    'ciudad.ahora.detalle': 'Què es mostra i què no',
+    'ciudad.ahora.festivoMetro': 'El metro porta l’horari que FGV publica per a hui.',
+    'ciudad.ahora.festivoBus':
+      'El Metrobús 134A porta el del diumenge, i el 134N ix els divendres, els dissabtes i les vespres de festiu. L’arRIBAbús i el CONectametro del nucli no circulen en festiu.',
+    'ciudad.ahora.festivoResto':
+      'Dels altres autobusos, de la neteja i de quasi tots els centres no hem trobat horari de festiu, així que no els mostrem. Sí el que atén les 24 hores i els centres que diuen què fan hui.',
+    'ciudad.ahora.otroMetro':
+      'Hui el metro no porta l’horari d’un dia normal, sinó el que FGV publica per a esta data.',
+    'ciudad.ahora.visperaFestivo':
+      'Demà és festiu: esta matinada circula el Metrobús 134N, el nocturn.',
     'ciudad.dia.intro':
-      'Una setmana normal, hora a hora, amb els horaris que publiquen l’Ajuntament, FGV, l’autoritat del transport i cada centre. És un horari, no un seguiment en directe: no sap de retards, festius ni obres.',
-    'ciudad.dia.escena': 'La ciutat a una hora d’un dia normal',
+      'Amb «Ara», el rellotge va amb el dia i l’hora de Riba-roja; si el mous, mostra una setmana normal. Són els horaris que publiquen l’Ajuntament, FGV, l’autoritat del transport i cada centre. És un horari, no un seguiment en directe: no sap de retards, avaries ni obres.',
+    'ciudad.dia.escena': 'La ciutat, hora a hora',
     'ciudad.dia.creditos':
       'Horaris: Ajuntament, FGV, ATMV, Generalitat i Consorci València Interior',
     'ciudad.dia.reloj': 'Dia i hora',
@@ -5288,6 +5399,7 @@ export const CATALOGUE = {
     'ciudad.dia.semana': 'Dia de la setmana',
     'ciudad.dia.iniciales': 'dl dt dc dj dv ds dg',
     'ciudad.dia.ritmo': 'Ritme',
+    'ciudad.dia.ritmo.real': 'Real',
     'ciudad.dia.ritmo.1': 'Lent',
     'ciudad.dia.ritmo.4': 'Normal',
     'ciudad.dia.ritmo.15': 'Ràpid',
@@ -5416,7 +5528,7 @@ export const CATALOGUE = {
     'ciudad.dia.fuentes.osm': 'Els recorreguts, les parades i els carrers, de',
     'ciudad.dia.fuentes.osm.fecha': 'Dades del {dia}.',
     'ciudad.dia.limites.normal':
-      'El dia és d’una setmana normal: no hi ha els festius, les vagues, les obres ni agost. En festiu canvien el metro i el Metrobús, l’arRIBAbús només circula els dies laborables i el CONectametro del nucli no circula ni en diumenge ni en festiu.',
+      'En moure el rellotge, el dia és d’una setmana normal: no hi ha els festius, les vagues, les obres ni agost. En festiu canvien el metro i el Metrobús, l’arRIBAbús només circula els dies laborables i el CONectametro del nucli no circula ni en diumenge ni en festiu.',
     'ciudad.dia.limites.estimado':
       'Entre dos parades, el lloc de cada tren i cada autobús és una estimació. Els trens de la línia 2 i els autobusos a les urbanitzacions, als polígons i el nocturn estan en la taula i no es dibuixen.',
     'ciudad.dia.limites.zonas':

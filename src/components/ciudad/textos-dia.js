@@ -52,6 +52,9 @@ function segun(centro, d, min, t) {
             : 'ciudad.dia.noAbre',
         )
   if (centro.siempre === 'operativa') return { abierto: true, texto: t('ciudad.dia.operativa') }
+  // En festivo no se sabe si dan cita: quedan las urgencias.
+  if (centro.siempre === 'urgencias' && !centro.tramos.length)
+    return { abierto: true, texto: t('ciudad.ahora.urgencias') }
   if (centro.siempre === 'urgencias')
     return { abierto: true, texto: rellena(t('ciudad.dia.urgencias'), { texto }) }
   return { abierto: e.abierto, texto }

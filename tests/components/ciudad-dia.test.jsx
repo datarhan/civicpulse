@@ -83,10 +83,10 @@ const elegido = () =>
   })
 
 describe('el reloj', () => {
-  it('abre en el día de hoy en Madrid, a las 9:05 y andando', async () => {
+  it('abre en el día y la hora de ahora en Madrid, y andando', async () => {
     await pinta()
     expect(elegido().getAttribute('aria-label')).toBe('martes')
-    expect(hora()).toBe('09:05')
+    expect(hora()).toBe('19:00')
     expect(screen.getByRole('button', { name: ES['ciudad.dia.parar'] })).toBeTruthy()
     expect(direccion).toBe('?ciudad=dia')
   })
@@ -101,14 +101,15 @@ describe('el reloj', () => {
     async (mal) => {
       await pinta(`?ciudad=dia${mal}`)
       expect(elegido().getAttribute('aria-label')).toBe('martes')
-      expect(hora()).toBe('09:05')
+      expect(hora()).toBe('19:00')
     },
   )
   it('la dirección cambia al parar, al elegir día y al soltar la hora; nunca andando', async () => {
-    await pinta()
+    await pinta('?ciudad=dia&dia=2&hora=11:00')
+    fireEvent.click(screen.getByRole('button', { name: ES['ciudad.dia.andar'] }))
     act(() => escena.dia.alReloj(700, 2))
     expect(hora()).toBe('11:40')
-    expect(direccion).toBe('?ciudad=dia')
+    expect(decodeURIComponent(direccion)).toContain('hora=11:00')
     fireEvent.click(screen.getByRole('button', { name: ES['ciudad.dia.parar'] }))
     expect(direccion).toContain('dia=2')
     expect(decodeURIComponent(direccion)).toContain('hora=11:40')
@@ -119,6 +120,102 @@ describe('el reloj', () => {
     expect(decodeURIComponent(direccion)).toContain('hora=11:40')
     fireEvent.pointerUp(regla)
     expect(decodeURIComponent(direccion)).toContain('hora=01:15')
+  })
+})
+
+describe('ahora', () => {
+  const ya = () => screen.getByRole('button', { name: ES['ciudad.ahora.boton'] })
+  const aviso = () => panel().querySelector('[data-hoy]')
+  const dia = (t) => vi.setSystemTime(Date.parse(t))
+
+  it('sigue al reloj de verdad, y tocarlo lo saca de la hora', async () => {
+    await pinta()
+    expect(ya().getAttribute('aria-pressed')).toBe('true')
+    dia('2026-12-29T18:07:00Z')
+    await vi.waitFor(() => expect(hora()).toBe('19:07'), 3000)
+    fireEvent.click(screen.getByRole('button', { name: 'sábado' }))
+    expect(ya().getAttribute('aria-pressed')).toBe('false')
+    expect(aviso()).toBeNull()
+    fireEvent.click(ya())
+    expect(elegido().getAttribute('aria-label')).toBe('martes')
+    expect(hora()).toBe('19:07')
+    expect(direccion).toBe('?ciudad=dia')
+    expect(aviso()).not.toBeNull()
+  })
+
+  it('en festivo la escena y el panel llevan lo de hoy, y la tabla dice que es la de otro día', async () => {
+    dia('2027-01-01T11:00:00Z')
+    await pinta()
+    const H = escena.dia.datos.horarios
+    expect(new Set(H.autobuses.map((b) => b.linea))).toEqual(
+      new Set(['Metrobús 134A', 'Metrobús 134N']),
+    )
+    expect(H.centros.some((c) => c.servicio === 'educacion')).toBe(false)
+    expect(escena.dia.datos.metro.semana[5]).toBe(metro.fechas['2027-01-01'])
+    expect(aviso().dataset.hoy).toBe('festivo')
+    expect(aviso().textContent).toContain('Año Nuevo')
+    expect(document.querySelector('[data-no-es-hoy]')).not.toBeNull()
+    expect(document.querySelector('[data-ahora]').textContent).toContain('Viernes, 12:00')
+    // Parar no cambia de día; seguir es volver a la hora de verdad.
+    fireEvent.click(screen.getByRole('button', { name: ES['ciudad.dia.parar'] }))
+    expect(ya().getAttribute('aria-pressed')).toBe('false')
+    expect(aviso().dataset.hoy).toBe('festivo')
+    expect(escena.dia.datos.horarios).toBe(H)
+    expect(direccion).toBe('?ciudad=dia')
+    fireEvent.click(screen.getByRole('button', { name: ES['ciudad.dia.andar'] }))
+    expect(ya().getAttribute('aria-pressed')).toBe('true')
+    // Al mover el reloj vuelve la semana normal, con todo.
+    fireEvent.click(screen.getByRole('button', { name: 'lunes' }))
+    expect(escena.dia.datos.horarios.autobuses).toHaveLength(horarios.autobuses.length)
+    expect(document.querySelector('[data-no-es-hoy]')).toBeNull()
+  })
+
+  it('un día corriente no cambia nada', async () => {
+    dia('2027-01-13T11:00:00Z')
+    await pinta()
+    expect(aviso().dataset.hoy).toBe('corriente')
+    expect(escena.dia.datos.horarios.centros).toHaveLength(horarios.centros.length)
+    expect(document.querySelector('[data-no-es-hoy]')).toBeNull()
+  })
+
+  it('el tiempo que no llega no se dice, y el que llega va con su fuente y sus nubes', async () => {
+    await pinta()
+    expect(document.querySelector('[data-ahora]').textContent).not.toContain('°C')
+    expect(escena.nubes).toBe(0)
+    cleanup()
+    const antes = globalThis.fetch
+    globalThis.fetch = vi.fn(async (u) =>
+      String(u).includes('open-meteo')
+        ? Response.json({ current: { temperature_2m: 13.3, weather_code: 3 } })
+        : antes(u),
+    )
+    await pinta()
+    await vi.waitFor(() =>
+      expect(document.querySelector('[data-ahora]').textContent).toContain('13 °C, nublado'),
+    )
+    expect(document.querySelector('[data-ahora] a').href).toContain('open-meteo.com')
+    expect(escena.nubes).toBe(1)
+    fireEvent.click(screen.getByRole('button', { name: 'lunes' }))
+    expect(escena.nubes).toBe(0)
+  })
+
+  it('la ciudad real se abre con la luz de esta hora, con el tema que sea', async () => {
+    localStorage.setItem('cp:lang', 'es')
+    for (const [t, luz] of [
+      ['2027-01-13T11:00:00Z', 'dia'],
+      ['2027-01-13T22:00:00Z', 'noche'],
+    ]) {
+      dia(t)
+      render(
+        <MemoryRouter initialEntries={['/laboratorio/ciudad']}>
+          <LocaleProvider>
+            <Ciudad />
+          </LocaleProvider>
+        </MemoryRouter>,
+      )
+      await vi.waitFor(() => expect(document.querySelector('.cp-ciudad').dataset.luz).toBe(luz))
+      cleanup()
+    }
   })
 })
 

@@ -173,10 +173,15 @@ export function callesDeZona(partidas, { areas, vecinas }) {
 /** Un camión de limpieza se dibuja sólo de día. Nadie publica su hora: es ilustración. */
 export const hayCamiones = (min) => min >= 420 && min < 1260
 
-/** 0 de día, 1 al atardecer, 2 de noche. Una luz de invierno, sin fecha: es del dibujo. */
-export function luzDe(min) {
+/**
+ * 0 de día, 1 al atardecer, 2 de noche. Sin `sol` es una luz de invierno, sin fecha: es del dibujo.
+ * @param {number} min @param {[number, number] | null} [sol] a qué minuto sale y se pone
+ */
+export function luzDe(min, sol) {
+  const [sale, sePone] = (sol ?? [498, 1080]).map((m) => m / 60)
   const h = min / 60
   const entre = (a, b) => Math.min(1, Math.max(0, (h - a) / (b - a)))
-  if (h < 12) return h < 8.3 ? 2 - entre(7.4, 8.3) : 1 - entre(8.3, 9.2)
-  return h < 18 ? entre(16.3, 18) : 1 + entre(18, 18.9)
+  if (h < (sale + sePone) / 2)
+    return h < sale ? 2 - entre(sale - 0.9, sale) : 1 - entre(sale, sale + 0.9)
+  return h < sePone ? entre(sePone - 1.7, sePone) : 1 + entre(sePone, sePone + 0.9)
 }

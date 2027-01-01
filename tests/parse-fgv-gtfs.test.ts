@@ -165,6 +165,6 @@ describe('lo que se publica', () => {
         antes = sale
       }
     }
-    expect(JSON.stringify(s).length).toBeLessThanOrEqual(65_000)
+    expect(JSON.stringify(s).length).toBeLessThanOrEqual(110_000)
   })
 })

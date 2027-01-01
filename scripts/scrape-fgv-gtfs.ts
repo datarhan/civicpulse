@@ -7,7 +7,8 @@
  * Escribe dos ficheros:
  *   · public/data/metro-schedule.json — las salidas de cada estación, por cuadro horario, y qué
  *     cuadro rige cada fecha. Lo leen la portada y el globo de estación del mapa.
- *   · public/data/metro-dia.json — los viajes de una semana normal por esas paradas.
+ *   · public/data/metro-dia.json — los viajes de una semana normal por esas paradas, y los de
+ *     las fechas que se apartan de ella.
  *
  * Fuente: el feed que FGV publica en su propia web y, si no responde, la copia de
  * MobilityDatabase (mdb-1054). Esta cabecera decía que la dirección de FGV sólo se alcanzaba
@@ -40,7 +41,7 @@ import { type Candidato, elige } from '../src/scraper/fgv-gtfs-eleccion'
 const HORARIO = resolve('public/data/metro-schedule.json')
 const SEMANA = resolve('public/data/metro-dia.json')
 /** El tope del fichero que se dibuja: lo baja un móvil. */
-const TOPE_SEMANA = 65_000
+const TOPE_SEMANA = 110_000
 
 const FUENTES: Pick<Candidato, 'origen' | 'url'>[] = [
   {

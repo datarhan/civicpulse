@@ -147,7 +147,7 @@ describe('las calles que toca', () => {
 
 describe('la luz', () => {
   it('va de noche a noche sin saltos', () => {
-    expect([0, 9.5 * 60, 12 * 60, 23 * 60].map(luzDe)).toEqual([2, 0, 0, 2])
+    expect([0, 9.5 * 60, 12 * 60, 23 * 60].map((m) => luzDe(m))).toEqual([2, 0, 0, 2])
     for (let m = 1; m < 1440; m++) expect(Math.abs(luzDe(m) - luzDe(m - 1))).toBeLessThan(0.03)
   })
 })

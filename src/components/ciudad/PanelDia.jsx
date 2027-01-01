@@ -6,6 +6,7 @@ import { quedan, serviciosDe } from '../../ciudad/salidas-dia'
 import { TONO_LINEA, TONO_TAREA } from '../../ciudad/tonos-dia'
 import { useLocale, useT } from '../../i18n'
 import { fmtDateLong, rellena } from '../../lib/formatters'
+import { AvisoHoy } from './Hoy'
 import Icono from './Icono'
 import MarcoPanel from './MarcoPanel'
 import { deLaPestana, dice, nombreDia, queToca } from './textos-dia'
@@ -15,6 +16,7 @@ const PESTANAS = ['transporte', 'limpieza', 'centros']
 /** Lo que pasa a la hora del reloj, en tres pestañas. Cada una acaba con lo que no se ha encontrado. */
 export default function PanelDia({
   datos,
+  hoy = null,
   dia,
   min,
   pestana,
@@ -42,7 +44,7 @@ export default function PanelDia({
       titulo={`${nombre[0].toUpperCase()}${nombre.slice(1)}, ${hhmm(min)}`}
       alCerrar={alCerrar}
     >
-      <p>{t('ciudad.dia.normal')}</p>
+      {hoy ? <AvisoHoy hoy={hoy} dia={dia} /> : <p>{t('ciudad.dia.normal')}</p>}
       <div
         role="tablist"
         aria-label={t('ciudad.dia.panel')}
@@ -79,7 +81,13 @@ export default function PanelDia({
       <div role="tabpanel" id="ciudad-pestana" aria-labelledby={`ciudad-pestana-${pestana}`}>
         {pestana === 'transporte' && <Transporte datos={datos} dia={dia} min={min} />}
         {!horarios && pestana !== 'transporte' && <p>{t('ciudad.dia.falta.horarios')}</p>}
-        {horarios && pestana === 'limpieza' && <Limpieza datos={datos} dia={dia} />}
+        {horarios &&
+          pestana === 'limpieza' &&
+          (hoy?.festivo ? (
+            <p>{t('ciudad.ahora.sinLimpieza')}</p>
+          ) : (
+            <Limpieza datos={datos} dia={dia} />
+          ))}
         {horarios && pestana === 'centros' && (
           <Centros centros={horarios.centros} dia={dia} min={min} alElegir={alElegir} />
         )}

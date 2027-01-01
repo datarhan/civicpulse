@@ -371,6 +371,8 @@ export async function montaCiudad(caja, ficheros, o) {
         luzPedida = cual
         if (!dia.puesto()) m.luz.pon(cual)
       },
+      /** Cuánto tapan las nubes de ahora, de 0 a 1. Sin dato, el cielo del dibujo. */
+      ponNubes: (cuanto) => m.luz.ponNubes(cuanto),
       /**
        * Un día de la semana con los horarios publicados. Lo que no se haya podido leer, o haya
        * caducado, viene a `null` o sin sus filas y no se dibuja.

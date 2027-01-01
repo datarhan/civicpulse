@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
+import { avisosDe, deHoy, jornadaDe, nubesDe, solDe } from '../ciudad/ahora'
 import '../ciudad/ciudad.css'
 import { tramos as tramosDe, vistaDelAnio } from '../ciudad/cuentas'
 import { DONDE } from '../ciudad/donde'
@@ -12,6 +13,7 @@ import Escena from '../components/ciudad/Escena'
 import FichaCentro from '../components/ciudad/FichaCentro'
 import FichaPar from '../components/ciudad/FichaPar'
 import { Creditos, Fuentes } from '../components/ciudad/Fuentes'
+import { AhoraMismo } from '../components/ciudad/Hoy'
 import Icono from '../components/ciudad/Icono'
 import Linea from '../components/ciudad/Linea'
 import Panel from '../components/ciudad/Panel'
@@ -23,13 +25,16 @@ import Tabla from '../components/ciudad/Tabla'
 import TablaDia from '../components/ciudad/TablaDia'
 import Tarjeta from '../components/ciudad/Tarjeta'
 import { CIUDAD_IA_ENABLED } from '../flags'
+import { useAhora } from '../hooks/useAhora'
 import { useCiudad } from '../hooks/useCiudad'
 import { useCiudadIa } from '../hooks/useCiudadIa'
 import { useDiaCiudad, useReloj } from '../hooks/useDiaCiudad'
 import { useEjecucionProgramas } from '../hooks/useEjecucionProgramas'
+import { useLiveWeather } from '../hooks/useLiveWeather'
 import { useT } from '../i18n'
 import { hhmm } from '../ciudad/dia'
 import { gentio } from '../ciudad/escena/entrada'
+import { luzDe } from '../ciudad/escena/viajes'
 import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
 
 /**
@@ -50,7 +55,7 @@ import { entero, euros, eurosBreves, rellena } from '../lib/formatters'
  * No nombra a nadie ni enlaza a quién llevaba cada servicio.
  */
 
-const LUCES = ['dia', 'tarde', 'noche']
+const LUCES = ['ahora', 'dia', 'tarde', 'noche']
 /** La inundación del 29 de octubre: la capa sólo existe en ese año. */
 const RIADA = 2024
 /** El nombre que cabe en un letrero: hasta la primera coma o la primera «y». */
@@ -200,9 +205,12 @@ function Cuentas({ cuentas, ciudad }) {
     if (f !== 'cargando') setMontadaYa(f === 'lista')
   }, [])
   const [mandos, setMandos] = useState(false) // sólo cuenta donde no caben a la vista
-  const [luz, setLuz] = useState(() =>
-    document.documentElement.classList.contains('dark') ? 'noche' : 'dia',
-  )
+  const ya = useAhora()
+  const jornada = useMemo(() => jornadaDe(ya.fecha), [ya.fecha])
+  const sol = useMemo(() => solDe(ya.fecha), [ya.fecha])
+  const { data: tiempo } = useLiveWeather()
+  const [luz, setLuz] = useState('ahora')
+  const luzYa = Math.round(luzDe(ya.min, sol) * 50) / 50
   const [capas, setCapas] = useState(() => ({
     relieve: true,
     inundacion: false,
@@ -224,8 +232,7 @@ function Cuentas({ cuentas, ciudad }) {
       'cole',
       () =>
         yEnfoca(() => {
-          // En fin de semana no hay clase: se enseña la de un lunes.
-          reloj.alEntrar(reloj.hoy() > 5 ? 1 : null)
+          reloj.alColegio()
           ponCiudad('dia')
         }, '[data-ciudad="dia"]'),
     ],
@@ -267,7 +274,7 @@ function Cuentas({ cuentas, ciudad }) {
   const inundada = capas.inundacion && anio === RIADA && !pideDia
 
   // ── un día con los horarios ──
-  const deUnDia = useDiaCiudad(pideDia)
+  const normal = useDiaCiudad(pideDia)
   const [centro, setCentro] = useState(null)
   const [pestana, setPestana] = useState('transporte')
   const [verDia, setVerDia] = useState({ transporte: true, limpieza: true, centros: true })
@@ -275,8 +282,13 @@ function Cuentas({ cuentas, ciudad }) {
     (dia, min) =>
       setParams(
         (p) => {
-          p.set('dia', String(dia))
-          p.set('hora', hhmm(min))
+          if (dia === null) {
+            p.delete('dia')
+            p.delete('hora')
+          } else {
+            p.set('dia', String(dia))
+            p.set('hora', hhmm(min))
+          }
           return p
         },
         { replace: true, preventScrollReset: true },
@@ -291,6 +303,23 @@ function Cuentas({ cuentas, ciudad }) {
     alParar,
     exacto: () => escena.current?.reloj(),
   })
+  // Con el reloj en hora, los horarios de hoy; si no, los de una semana normal.
+  const deUnDia = useMemo(() => {
+    if (!normal?.escena || !reloj.hoy) return normal
+    const hoy = deHoy(normal.metro, normal.horarios, reloj.hoy)
+    if (hoy.metro === normal.metro && hoy.horarios === normal.horarios) return normal
+    return { ...normal, ...hoy, escena: { ...normal.escena, ...hoy } }
+  }, [normal, reloj.hoy])
+  const avisoDeHoy = useMemo(
+    () =>
+      reloj.hoy && normal
+        ? {
+            festivo: jornadaDe(reloj.hoy).festivo,
+            avisos: avisosDe(normal.metro, normal.horarios, reloj.hoy),
+          }
+        : null,
+    [normal, reloj.hoy],
+  )
   const elCentro = (centro && deUnDia?.horarios?.centros.find((c) => c.id === centro)) || null
   const entrando = pideDia
     ? (deUnDia.horarios?.centros ?? []).filter((c) => gentio(c.entradas, reloj.dia, reloj.min) > 0)
@@ -299,7 +328,13 @@ function Cuentas({ cuentas, ciudad }) {
     entrando.length > 0 && verDia.centros && fase === 'lista' && (!abierto || !!elCentro)
   const entradas = useMemo(() => horasDeEntrada(deUnDia?.horarios, reloj.dia), [deUnDia, reloj.dia])
   const diaEnEscena = pideDia
-    ? { ...reloj, datos: deUnDia.escena, capas: verDia, centro: elCentro?.id }
+    ? {
+        ...reloj,
+        datos: deUnDia.escena,
+        capas: verDia,
+        centro: elCentro?.id,
+        sol: reloj.hoy ? sol : null,
+      }
     : null
   const alPanelDelDia = () => {
     flushSync(() => {
@@ -342,6 +377,7 @@ function Cuentas({ cuentas, ciudad }) {
             {t(`ciudad.ia.modo.${k}`)}
           </button>
         ))}
+        <AhoraMismo ahora={ya} jornada={jornada} tiempo={tiempo} />
       </div>
       {pideDia && <p className="cp-ciudad-entrada">{t('ciudad.dia.intro')}</p>}
       {pideIa && (
@@ -352,7 +388,7 @@ function Cuentas({ cuentas, ciudad }) {
       <section
         className="cp-ciudad"
         aria-label={t(pideDia ? 'ciudad.dia.escena' : 'ciudad.escena')}
-        data-luz={luz}
+        data-luz={luz === 'ahora' ? ['dia', 'tarde', 'noche'][Math.round(luzYa)] : luz}
       >
         <div className="cp-ciudad__marco" data-modo={pideDia ? 'dia' : undefined}>
           <Escena
@@ -361,7 +397,8 @@ function Cuentas({ cuentas, ciudad }) {
             pares={torres}
             bloque={BLOQUE[todos ? 'todos' : 'anio']}
             par={par?.id ?? null}
-            luz={luz}
+            luz={luz === 'ahora' ? luzYa : luz}
+            nubes={(pideDia ? reloj.hoy : luz === 'ahora') ? nubesDe(tiempo?.weatherCode) : 0}
             capas={enEscena}
             tapada={abierto || !!par || !!elCentro}
             aviso={avisa}
@@ -500,6 +537,7 @@ function Cuentas({ cuentas, ciudad }) {
           {pideDia && abierto && !elCentro && (
             <PanelDia
               datos={deUnDia}
+              hoy={avisoDeHoy}
               dia={reloj.dia}
               min={reloj.min}
               pestana={pestana}
@@ -548,7 +586,7 @@ function Cuentas({ cuentas, ciudad }) {
               </button>
               {/* En un día, la luz es la de la hora. */}
               {!pideDia && (
-                <div role="group" aria-label={t('ciudad.luz')}>
+                <div role="group" data-grupo="luz" aria-label={t('ciudad.luz')}>
                   {LUCES.map((l) => (
                     <Mando
                       key={l}
@@ -665,7 +703,7 @@ function Cuentas({ cuentas, ciudad }) {
         (deUnDia.cargando ? (
           <p role="status">{t('common.loading')}</p>
         ) : (
-          <TablaDia datos={deUnDia} dia={reloj.dia} />
+          <TablaDia datos={normal} dia={reloj.dia} noEsHoy={!!avisoDeHoy?.avisos.length} />
         ))}
 
       {!pideDia && vista.prestamos > 0 && (
