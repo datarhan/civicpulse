@@ -239,6 +239,7 @@
     "check:dea": "npx tsx scripts/check-dea.ts",
     "check:coste-esperado": "npx tsx scripts/check-coste-esperado.ts",
     "scrape:pmp": "npx tsx scripts/scrape-pmp.ts",
+    "scrape:cuenta-413": "npx tsx scripts/scrape-cuenta-413.ts",
     "scrape:ipc": "npx tsx scripts/scrape-ipc.ts",
     "scrape:criminalidad": "npx tsx scripts/scrape-criminalidad.ts",
     "scrape:reciclaje": "npx tsx scripts/scrape-reciclaje.ts",

@@ -212,6 +212,14 @@ export const DEFAULT_EXPECTATIONS: DatasetExpectation[] = [
     hint: 'npm run scrape:pmp',
   },
   {
+    file: 'cuenta-413.json',
+    cls: 'manual' as const,
+    // Trae trimestres, pero el ministerio no anuncia cada cuánto lo publica.
+    // Preguntar cuesta una página, así que el mismo plazo que el PMP.
+    maxAgeDays: 130,
+    hint: 'npm run scrape:cuenta-413, y después npm run compute:indicadores',
+  },
+  {
     file: 'deuda-viva.json',
     cls: 'manual' as const,
     // Una entrega al año, y el ministerio publica el ejercicio cerrado con

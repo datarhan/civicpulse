@@ -1,0 +1,170 @@
+{
+  "generatedAt": "2027-01-01T18:39:44.517Z",
+  "source": {
+    "pagina": "https://www.hacienda.gob.es/es-ES/CDI/Paginas/InformacionPresupuestaria/InformacionCCLLs/Saldo-cuenta-413.aspx",
+    "fichero": "https://www.hacienda.gob.es/cdi/presupuestos/informacioneell/saldo-cuenta-413-l2025-3tp2026-publicacion-20261230.xlsx",
+    "hoja": "T_AA_final_publicar",
+    "norma": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10268",
+    "situacionA": "2026-12-18"
+  },
+  "unidad": "euros",
+  "municipio": {
+    "ine": "46214",
+    "nombre": "Riba-roja de Túria",
+    "poblacion": 24616
+  },
+  "cierres": [
+    {
+      "anio": 2022,
+      "estado": "declarado",
+      "euros": 1082247.99,
+      "porHabitante": 43.96522546311342,
+      "percentil": 88,
+      "reparto": {
+        "n": 60,
+        "sinDato": 0,
+        "saldoNegativo": 0,
+        "aCero": 5,
+        "p25": 2.556569328733458,
+        "mediana": 10.314480642508727,
+        "p75": 25.21543562306196,
+        "maximo": 1191.3135538385416
+      }
+    },
+    {
+      "anio": 2023,
+      "estado": "declarado",
+      "euros": 2169774.96,
+      "porHabitante": 88.14490412739681,
+      "percentil": 95,
+      "reparto": {
+        "n": 60,
+        "sinDato": 0,
+        "saldoNegativo": 0,
+        "aCero": 4,
+        "p25": 1.7095928823143867,
+        "mediana": 10.681925777757034,
+        "p75": 31.432925937732257,
+        "maximo": 1186.761061546074
+      }
+    },
+    {
+      "anio": 2024,
+      "estado": "declarado",
+      "euros": 2004391.98,
+      "porHabitante": 81.4263885277868,
+      "percentil": 93,
+      "reparto": {
+        "n": 60,
+        "sinDato": 0,
+        "saldoNegativo": 0,
+        "aCero": 5,
+        "p25": 3.1294303321124994,
+        "mediana": 11.51077935118878,
+        "p75": 33.63713865629217,
+        "maximo": 1204.2459053020211
+      }
+    },
+    {
+      "anio": 2025,
+      "estado": "declarado",
+      "euros": 607769.41,
+      "porHabitante": 24.69001503087423,
+      "percentil": 65,
+      "reparto": {
+        "n": 60,
+        "sinDato": 0,
+        "saldoNegativo": 0,
+        "aCero": 5,
+        "p25": 4.724276426385791,
+        "mediana": 15.850912909188775,
+        "p75": 36.85871524387123,
+        "maximo": 170.17712272296808
+      }
+    }
+  ],
+  "trimestres": [
+    {
+      "periodo": "2023-T1",
+      "estado": "declarado",
+      "euros": 130399.36
+    },
+    {
+      "periodo": "2023-T2",
+      "estado": "declarado",
+      "euros": 498095
+    },
+    {
+      "periodo": "2023-T3",
+      "estado": "declarado",
+      "euros": 368810.01
+    },
+    {
+      "periodo": "2023-T4",
+      "estado": "declarado",
+      "euros": 2274117.71
+    },
+    {
+      "periodo": "2024-T1",
+      "estado": "declarado",
+      "euros": 235213.62
+    },
+    {
+      "periodo": "2024-T2",
+      "estado": "declarado",
+      "euros": 414.39
+    },
+    {
+      "periodo": "2024-T3",
+      "estado": "saldo-negativo",
+      "euros": null
+    },
+    {
+      "periodo": "2024-T4",
+      "estado": "declarado",
+      "euros": 1071280.83
+    },
+    {
+      "periodo": "2025-T1",
+      "estado": "declarado",
+      "euros": 597764.76
+    },
+    {
+      "periodo": "2025-T2",
+      "estado": "declarado",
+      "euros": 233982.35
+    },
+    {
+      "periodo": "2025-T3",
+      "estado": "declarado",
+      "euros": 107656.09
+    },
+    {
+      "periodo": "2025-T4",
+      "estado": "declarado",
+      "euros": 209742.52
+    },
+    {
+      "periodo": "2026-T1",
+      "estado": "declarado",
+      "euros": 19488.74
+    },
+    {
+      "periodo": "2026-T2",
+      "estado": "declarado",
+      "euros": 19488.74
+    },
+    {
+      "periodo": "2026-T3",
+      "estado": "declarado",
+      "euros": 13783.4
+    }
+  ],
+  "stats": {
+    "cierres": 4,
+    "trimestres": 15,
+    "desde": 2022,
+    "hasta": "2026-T3",
+    "sinImporte": 1
+  }
+}

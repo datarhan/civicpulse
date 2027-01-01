@@ -33,6 +33,7 @@ import { useCosteEsperado } from '../hooks/useCosteEsperado'
 import { useReciclaje } from '../hooks/useReciclaje'
 import { useIncendios } from '../hooks/useIncendios'
 import { usePmp } from '../hooks/usePmp'
+import { useCuenta413 } from '../hooks/useCuenta413'
 import { useDeudaViva } from '../hooks/useDeudaViva'
 import { useIpc } from '../hooks/useIpc'
 import { useCriminalidad } from '../hooks/useCriminalidad'
@@ -156,6 +157,7 @@ function DatasetsCatalog() {
   const reciclaje = useReciclaje().data
   const incendios = useIncendios().data
   const pmp = usePmp().data
+  const cuenta413 = useCuenta413().data
   const deudaViva = useDeudaViva().data
   const ipc = useIpc().data
   const crimen = useCriminalidad().data
@@ -378,6 +380,14 @@ function DatasetsCatalog() {
       updated: formatDate(pmp?.generatedAt),
       source: 'MinHac · RD 1040/2017 · refresco manual',
       path: '/data/pmp.json',
+      fmt: ['json'],
+    },
+    {
+      name: 'Obligaciones pendientes de aplicar (cuenta 413)',
+      rows: cuenta413?.stats?.cierres ? cuenta(cuenta413.stats.cierres, 'cierre', 'cierres') : '—',
+      updated: formatDate(cuenta413?.generatedAt),
+      source: 'MinHac · saldo de la cuenta 413 · refresco manual',
+      path: '/data/cuenta-413.json',
       fmt: ['json'],
     },
     {
@@ -642,6 +652,7 @@ function DatasetsCatalog() {
     '/data/pleno-votes.json': votes,
     '/data/quejas.json': quejas,
     '/data/pmp.json': pmp,
+    '/data/cuenta-413.json': cuenta413,
     '/data/ejecucion-programas.json': programas,
     '/data/deuda-viva.json': deudaViva,
     '/data/ipc.json': ipc,

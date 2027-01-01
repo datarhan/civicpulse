@@ -24,6 +24,8 @@
 import { resolverCoste, resolverUnidad, type Magnitud } from './indicadores'
 import type { CesteRow } from './coste-efectivo'
 import { NORMA_PLAZO_PAGO } from './normas-pago'
+import type { EstadoSaldo, Reparto413 } from './cuenta-413'
+import { euros as eurosLlanos } from '../lib/formatters'
 import { SERVICIOS } from './indicador-registry'
 import { medirDeclaracionCongelada, MIN_ENTREGAS_CONGELADA } from './declaracion-congelada'
 import { capituloDominante, type CapituloEjecucion } from './presupuesto-lectura'
@@ -55,8 +57,8 @@ export type FormatoValor = 'porcentaje' | 'euros' | 'numero' | 'dias'
 /**
  * En qué página vive cada indicador municipal, cortado por FUENTE.
  *
- * Los siete de gestión salen de las series PMP, de CONPREL, del perfil de
- * contratante y del estado de ejecución; `denominadores-sin-remedir` mide las
+ * Los de gestión salen de las series PMP, del saldo de la cuenta 413, de CONPREL,
+ * del perfil de contratante y del estado de ejecución; `denominadores-sin-remedir` mide las
  * declaraciones del coste efectivo, es decir exactamente el mismo cuaderno del
  * que salen los diez cocientes de /eficiencia, y habla de ellos.
  *
@@ -89,12 +91,19 @@ export interface IndicadorMunicipal {
    * frase falsa.
    */
   denominadorUnidad?: string
+  /**
+   * Qué clase de cifra es, para la columna «Qué se puede decir» del libro, cuando
+   * no basta la dimensión: un saldo a una fecha no es ni un proceso ni una entrada.
+   */
+  queMide?: string
   /** El periodo que cubre. Nunca implícito: los contratos abarcan años. */
   periodo: string
   /** Umbral legal o de referencia, cuando la norma fija uno (PMP: 30 días). */
   referencia?: { valor: number; etiqueta: string; fuente: string }
   /** Serie propia, cuando la fuente la publica. Sin puntos inventados. */
   serie?: { periodo: string; valor: number }[]
+  /** La línea de la serie se dibuja desde el cero y no desde su mínimo. */
+  serieDesdeCero?: boolean
   /** Reparto de pares, cuando existe una fuente que lo respalde. */
   pares?: {
     conjunto: string
@@ -248,7 +257,31 @@ export interface FriccionInput {
     }
     serie?: { periodo: string; dias: number }[]
   }
+  /** public/data/cuenta-413.json — opcional: sin él, el indicador no se emite. */
+  cuenta413?: {
+    source: { pagina: string; norma: string; situacionA: string }
+    municipio: { poblacion: number }
+    cierres: {
+      anio: number
+      estado: EstadoSaldo
+      euros: number | null
+      percentil: number | null
+      reparto: Reparto413 | null
+    }[]
+    trimestres: { periodo: string; estado: EstadoSaldo; euros: number | null }[]
+  }
 }
+
+const SIN_IMPORTE: Record<Exclude<EstadoSaldo, 'declarado'>, string> = {
+  'saldo-negativo': 'saldo negativo, sin importe',
+  'sin-dato': 'sin dato en la fuente',
+}
+const saldoDicho = (s: { estado: EstadoSaldo; euros: number | null }): string =>
+  s.estado === 'declarado' ? eurosLlanos(s.euros) : SIN_IMPORTE[s.estado]
+const ORDINAL = ['primer', 'segundo', 'tercer', 'cuarto']
+/** `2026-T3` → «tercer trimestre de 2026». */
+const trimestreDicho = (id: string): string =>
+  `${ORDINAL[Number(id.slice(-1)) - 1]} trimestre de ${id.slice(0, 4)}`
 
 const CITA_CONTRATOS = {
   url: 'https://ribalicita.ribarroja.es',
@@ -312,6 +345,70 @@ export function construirIndicadoresMunicipales(input: FriccionInput): Indicador
             pmp.source?.serie ?? 'https://www.hacienda.gob.es/cdi/pmp/pmp-series-rd-1040-2017.xlsx',
           etiqueta: 'Ministerio de Hacienda · series PMP',
         },
+      ],
+    })
+  }
+
+  // ── 0a. Obligaciones pendientes de aplicar al presupuesto (cuenta 413). Manda
+  //        el ÚLTIMO cierre aunque venga sin importe: caer al del año anterior
+  //        publicaría una cifra vieja con cara de vigente.
+  const c413 = input.cuenta413
+  const cierre = c413?.cierres[c413.cierres.length - 1]
+  if (c413 && cierre) {
+    const habitantes = c413.municipio.poblacion
+    const fuente = `cuenta-413:${cierre.anio}:cierre`
+    const r = cierre.reparto
+    const trimestre = c413.trimestres[c413.trimestres.length - 1]
+    const ultimoDelAnio = c413.trimestres.find((t) => t.periodo === `${cierre.anio}-T4`)
+    const dia = c413.source.situacionA.split('-').reverse().join('/')
+    out.push({
+      id: 'pendiente-de-aplicar',
+      panel: 'gestion',
+      dimension: 'fiscal',
+      etiqueta: 'Obligaciones pendientes de aplicar al presupuesto',
+      descripcion:
+        'Euros por habitante que, al cerrar el año, correspondían a gastos ya hechos o a bienes y servicios ya recibidos y que todavía no se habían llevado al presupuesto, cuando ya procedía hacerlo. Es el saldo de la subcuenta 4131, que el Ministerio de Hacienda publica como «cuenta 413». Se compara con los municipios valencianos de 15.000 a 40.000 habitantes.',
+      numerador: cierre.euros === null ? ausente(fuente) : declarado(cierre.euros, fuente),
+      denominador: declarado(habitantes, 'cuenta-413:municipio.poblacion'),
+      valor: cierre.euros === null ? null : cierre.euros / habitantes,
+      formato: 'euros',
+      denominadorUnidad: 'habitantes',
+      queMide: 'mide un saldo',
+      serieDesdeCero: true,
+      periodo: String(cierre.anio),
+      serie: c413.cierres.flatMap((c) =>
+        c.euros === null ? [] : [{ periodo: String(c.anio), valor: c.euros / habitantes }],
+      ),
+      pares:
+        r && cierre.percentil !== null
+          ? {
+              conjunto: 'cv-15k-40k',
+              descripcion: 'valencianos de 15.000 a 40.000 habitantes',
+              n: r.n,
+              percentil: cierre.percentil,
+              p25: r.p25,
+              mediana: r.mediana,
+              p75: r.p75,
+              maximo: r.maximo,
+            }
+          : undefined,
+      caveats: [
+        'Es un saldo a una fecha, no lo que se gastó en el año: los saldos de varios años no se suman. Por sí solo no prueba una irregularidad, y la fuente no dice a qué gastos corresponde ni por qué no se habían aplicado.',
+        `En euros, al cierre de cada año: ${c413.cierres.map((c) => `${c.anio}, ${saldoDicho(c)}`).join('; ')}.`,
+        ultimoDelAnio && ultimoDelAnio.euros !== cierre.euros
+          ? `Para el 31 de diciembre de ${cierre.anio} la fuente da dos cifras: ${saldoDicho(ultimoDelAnio)} en el cuarto trimestre y ${saldoDicho(cierre)} en la liquidación. Aquí se usa la de la liquidación; el fichero no explica la diferencia.`
+          : `Aquí se usa la cifra de la liquidación de ${cierre.anio}.`,
+        `Los trimestres no se comparan con los cierres. El último publicado, el ${trimestreDicho(trimestre.periodo)}: ${saldoDicho(trimestre)}.`,
+        `El fichero trae una sola población por municipio, y con ella se dividen todos los años. Las cifras las comunica y firma la intervención de cada ayuntamiento; son las que constaban a ${dia}.`,
+        ...(r && r.sinDato + r.saldoNegativo > 0
+          ? [
+              `Quedan fuera de la comparación ${r.sinDato + r.saldoNegativo} municipios de la misma banda: ${r.sinDato} sin dato y ${r.saldoNegativo} con saldo negativo, que la fuente publica sin importe.`,
+            ]
+          : []),
+      ],
+      citas: [
+        { url: c413.source.pagina, etiqueta: 'Ministerio de Hacienda · saldo de la cuenta 413' },
+        { url: c413.source.norma, etiqueta: 'Instrucción de contabilidad local · subcuenta 4131' },
       ],
     })
   }

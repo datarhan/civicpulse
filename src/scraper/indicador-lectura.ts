@@ -518,6 +518,8 @@ export function leerIndicador(i: Indicador): Lectura {
 const COMO_MUNICIPAL: Record<string, string> = {
   'periodo-medio-pago':
     'El plazo lo fija la ley, no esta página: superarlo obliga al ayuntamiento a detallar en su plan de tesorería cómo volverá a cumplirlo.',
+  'pendiente-de-aplicar':
+    'Cuanto más alto, más quedaba por llevar al presupuesto al cerrar el año. No dice si esas obligaciones se pagaron tarde: el plazo de pago es otra ficha.',
   'gasto-por-habitante':
     'Es cuánto se dedica por vecino, no lo que se consigue: gastar más puede ser más servicio o menos eficiencia, y la cifra sola no distingue las dos cosas.',
   'licitador-unico':
@@ -581,7 +583,20 @@ export function leerIndicadorMunicipal(m: IndicadorMunicipal): Lectura {
   if (m.serie && m.serie.length >= 2) {
     const a = m.serie[0]
     const b = m.serie[m.serie.length - 1]
-    if (a.valor > 0) {
+    const pico = m.serie.reduce((x, p) => (p.valor > x.valor ? p : x))
+    if (m.serieDesdeCero && a.valor > 0 && pico !== a && pico !== b) {
+      // «Desde 2022 baja un 44 %» a secas contaría una bajada seguida donde el
+      // saldo se dobló por el camino.
+      const frente = (v: number) => {
+        const d = Math.round((b.valor / v - 1) * 100)
+        return d === 0
+          ? 'igual que en'
+          : `un ${Math.abs(d)} % por ${d < 0 ? 'debajo' : 'encima'} de`
+      }
+      avisos.push(
+        `El máximo de la serie es ${pico.periodo}: ${b.periodo} queda ${frente(pico.valor)} ese año y ${frente(a.valor)} ${a.periodo}.`,
+      )
+    } else if (a.valor > 0) {
       const cambio = (b.valor / a.valor - 1) * 100
       if (Math.abs(cambio) >= 10) {
         avisos.push(
