@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-08-23T00:00:00.000Z",
+  "generatedAt": "2027-01-01T00:00:00.000Z",
   "mandato": {
     "id": "2023-2027",
     "desde": "2023-06-17",
@@ -231,6 +231,10 @@
     {
       "clave": "denominadores-sin-remedir",
       "motivo": "Es un indicador sobre la rendición al ministerio, no sobre un servicio. El coste efectivo lo rinde la entidad local en su conjunto y ninguna área delegada lo nombra; quién cumplimenta el formulario no consta en la fuente."
+    },
+    {
+      "clave": "pendiente-de-aplicar",
+      "motivo": "El saldo lo comunica y firma la intervención municipal, y ninguna delegación publicada nombra la intervención ni la contabilidad. Por eso no lo asignamos a ningún cargo."
     }
   ],
   "replicas": []
