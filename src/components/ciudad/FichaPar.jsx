@@ -6,6 +6,7 @@ import { useT } from '../../i18n'
 import { euros, rellena } from '../../lib/formatters'
 import Icono from './Icono'
 import { Paso, Provisional } from './PanelDiferencia'
+import { Hecho } from './PiezasIa'
 
 /**
  * La ficha de un par de torres, en el sitio del panel: de dónde partía el modelo, qué hizo y qué
@@ -60,8 +61,9 @@ export default function FichaPar({
         <h2 id="ciudad-par-titulo" ref={titulo} tabIndex={-1}>
           {nombre}&nbsp;· <span className="mono">{todos ? `${primero}–${ultimo}` : anio}</span>
         </h2>
+        <p>{t('ciudad.ia.dif.soloEsto')}</p>
         {decide ? (
-          <ol className="cp-ciudad__pasos">
+          <ol role="list" className="cp-ciudad__pasos">
             {todos ? (
               <PasosTodos {...{ p, m, primero, ultimo }}>
                 <p>{t('ciudad.ia.dif.motivos')}</p>
@@ -107,7 +109,6 @@ export default function FichaPar({
             </p>
           </>
         )}
-        <p>{t('ciudad.ia.dif.soloEsto')}</p>
         <Provisional {...{ provisional, avances, todos }} />
         {decide && (
           <p>
@@ -152,13 +153,17 @@ function PasosAnio({ p, c, ia, m, anio }) {
   const t = useT()
   const antes = anterior(ia, m, p.id, anio)
   const paso = enEuros(p.central) - enEuros(p.partida)
-  // Subir y bajar es frente al punto de partida: si el total cambió, los euros pueden ir al revés.
-  const alReves =
-    p.baja && p.central > antes.centimos
-      ? 'mas'
-      : p.sube && p.central < antes.centimos
-        ? 'menos'
-        : null
+  // Subir, bajar o dejar igual es frente al punto de partida. Los euros pueden ir de otra manera
+  // porque cambió el total, y hay que decirlo: si no, «lo dejó igual» parece un error.
+  const d = enEuros(p.central) - enEuros(antes.centimos)
+  const aun =
+    p.baja && d > 0
+      ? 'aun.mas'
+      : p.sube && d < 0
+        ? 'aun.menos'
+        : !p.sube && !p.baja && d
+          ? `igual.${d > 0 ? 'mas' : 'menos'}`
+          : null
   const cifras = { anio, antes: anio - 1, previo: euros(antes.centimos / 100) }
   return (
     <>
@@ -175,7 +180,7 @@ function PasosAnio({ p, c, ia, m, anio }) {
             importe: euros(p.central / 100),
           })}
         </Titulo>
-        {alReves && <p>{rellena(t(`ciudad.ia.paso.aun.${alReves}`), cifras)}</p>}
+        {aun && <p>{rellena(t(`ciudad.ia.paso.${aun}`), cifras)}</p>}
         {c.frase ? (
           <p>
             {t('ciudad.ia.frase')} «{c.frase}» {t('ciudad.ia.paso.frente')}
@@ -195,6 +200,8 @@ function PasosAnio({ p, c, ia, m, anio }) {
         <p>
           <Resta p={p} clave="ciudad.ia.paso.da" /> {t('ciudad.ia.paso.noDicho')}
         </p>
+        {/* Esos dos años su gasto ya incluye la respuesta, y al modelo no se le había contado. */}
+        {(anio === 2020 || anio === 2024) && <Hecho anio={anio} />}
       </li>
     </>
   )

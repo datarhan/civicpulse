@@ -118,10 +118,11 @@ describe('los tres pasos de un año', () => {
     expect(anterior(ia, m, 'transporte', 2017)?.de).toBe('entra')
     expect(anterior(ia, m, 'transporte', 2018)?.de).toBe('modelo')
   })
-  it('bajar y recibir más, o subir y recibir menos, es siempre porque cambió el total', () => {
+  it('bajar y recibir más, subir y recibir menos, o quedar igual con otros euros, es siempre porque cambió el total', () => {
     const total2014 = suma(Object.values(ia.partida) as number[])
     let masBajando = 0
     let menosSubiendo = 0
+    let iguales = 0
     for (const anio of ANIOS)
       for (const p of pares(ia, m, { anio })) {
         const a = anterior(ia, m, p.id, anio)
@@ -135,9 +136,15 @@ describe('los tres pasos de un año', () => {
           menosSubiendo++
           expect(repartido(m, { anio }), `${anio} ${p.id}`).toBeLessThan(antes)
         }
+        const d = enEuros(p.central) - enEuros(a.centimos)
+        if (!p.sube && !p.baja && d) {
+          iguales++
+          expect(Math.sign(repartido(m, { anio }) - antes), `${anio} ${p.id}`).toBe(Math.sign(d))
+        }
       }
     expect(masBajando).toBe(23)
     expect(menosSubiendo).toBe(1)
+    expect(iguales).toBe(48)
   })
 })
 

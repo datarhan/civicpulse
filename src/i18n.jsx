@@ -847,7 +847,8 @@ export const CATALOGUE = {
       'De {n} años, por encima de su punto de partida en {sube} y por debajo en {baja}.',
     'ciudad.ia.dif.partida.todos':
       'El punto de partida de cada año es el reparto del modelo el año anterior, aplicado al dinero de ese año; el primero sale del reparto de 2014. Si el total crece, un servicio puede quedar por debajo y tener más euros que antes.',
-    'ciudad.ia.dif.depende': 'En alguna de las otras pasadas sale al revés.',
+    'ciudad.ia.dif.depende':
+      'En alguna de las otras pasadas, la diferencia con el Ayuntamiento sale al revés.',
     'ciudad.ia.dif.falta': 'Sin importe en {anio}: {lista}.',
     'ciudad.ia.dif.resta':
       'Cada lista suma menos que la cifra de arriba: dentro de un servicio, los años de más y los de menos se restan.',
@@ -871,13 +872,14 @@ export const CATALOGUE = {
     'ciudad.ia.dif.detalle': 'Sin cambiar nada, y límites',
     'ciudad.ia.dif.sinTope': 'Este año no tocó ningún límite de nuestras reglas.',
     'ciudad.ia.dif.movio': 'Ese año el modelo movió {importe} de unos servicios a otros.',
-    'ciudad.ia.dif.repite': 'Si hubiera repetido {reparto}, los dos diferirían en {importe}.',
+    'ciudad.ia.dif.repite':
+      'Si hubiera repetido {reparto}, los dos repartos diferirían en {importe}.',
     'ciudad.ia.dif.repite.tambien':
-      'Si hubiera repetido {reparto}, los dos diferirían también en {importe}.',
+      'Si hubiera repetido {reparto}, los dos repartos diferirían casi lo mismo, {importe}.',
     'ciudad.ia.dif.repartoSuyo': 'su reparto de {antes}',
     'ciudad.ia.dif.reparto2014': 'el del Ayuntamiento en 2014',
     'ciudad.ia.dif.propio':
-      'El modelo no parte de lo que gastó el Ayuntamiento, sino de su propio reparto del año anterior. Sólo el primero, el de 2015, parte del reparto del Ayuntamiento en 2014.',
+      'El modelo no parte de lo que gastó el Ayuntamiento, sino de su propio reparto del año anterior. El primero, el de 2015, parte del reparto del Ayuntamiento en 2014. Transporte empieza en 2016, con el importe del Ayuntamiento.',
     'ciudad.ia.dif.anotado':
       'Parte de la diferencia puede venir de cómo se anotaba el gasto en 2014.',
     'ciudad.ia.paso.partida': 'De dónde partía el modelo: {importe}',
@@ -894,6 +896,10 @@ export const CATALOGUE = {
       'Aun así recibe más que en {antes} ({previo}), porque en {anio} hubo más dinero que repartir.',
     'ciudad.ia.paso.aun.menos':
       'Aun así recibe menos que en {antes} ({previo}), porque en {anio} hubo menos dinero que repartir.',
+    'ciudad.ia.paso.igual.mas':
+      'Igual que su punto de partida. Recibe más que en {antes} porque en {anio} hubo más dinero que repartir.',
+    'ciudad.ia.paso.igual.menos':
+      'Igual que su punto de partida. Recibe menos que en {antes} porque en {anio} hubo menos dinero que repartir.',
     'ciudad.ia.paso.frente':
       'Si habla de subir, bajar o mantener, es frente a su punto de partida, no frente al Ayuntamiento.',
     'ciudad.ia.paso.hecho.2021':
@@ -908,7 +914,7 @@ export const CATALOGUE = {
       'No le dijimos cuánto gastó el Ayuntamiento en este servicio ese año.',
     'ciudad.ia.paso.partida.todos': 'De dónde partía el modelo cada año',
     'ciudad.ia.paso.entro':
-      'Este servicio empieza en {anio}, con el importe del Ayuntamiento. Después, su punto de partida de cada año es el reparto del modelo el año anterior, aplicado al dinero de ese año.',
+      'Este servicio empieza en {anio}, con el importe del Ayuntamiento. Después, cada año parte de lo que tuvo el anterior, aplicado al dinero de ese año.',
     'ciudad.ia.paso.hizo.todos': 'Qué hizo cada año',
     'ciudad.ia.paso.ayto.todos': 'Qué gastó el Ayuntamiento de {desde} a {hasta}: {importe}',
     'ciudad.ia.paso.suma.mas': 'El modelo le da {central} en total: {dif} más que el Ayuntamiento.',
@@ -5455,7 +5461,8 @@ export const CATALOGUE = {
       'De {n} anys, per damunt del seu punt de partida en {sube} i per davall en {baja}.',
     'ciudad.ia.dif.partida.todos':
       'El punt de partida de cada any és el repartiment del model l’any anterior, aplicat als diners d’eixe any; el primer ix del repartiment de 2014. Si el total creix, un servei pot quedar per davall i tindre més euros que abans.',
-    'ciudad.ia.dif.depende': 'En alguna de les altres passades ix al revés.',
+    'ciudad.ia.dif.depende':
+      'En alguna de les altres passades, la diferència amb l’Ajuntament ix al revés.',
     'ciudad.ia.dif.falta': 'Sense import en {anio}: {lista}.',
     'ciudad.ia.dif.resta':
       'Cada llista suma menys que la xifra de dalt: dins d’un servei, els anys de més i els de menys es resten.',
@@ -5479,13 +5486,14 @@ export const CATALOGUE = {
     'ciudad.ia.dif.detalle': 'Sense canviar res, i límits',
     'ciudad.ia.dif.sinTope': 'Este any no va tocar cap límit de les nostres regles.',
     'ciudad.ia.dif.movio': 'Eixe any el model va moure {importe} d’uns serveis a uns altres.',
-    'ciudad.ia.dif.repite': 'Si haguera repetit {reparto}, els dos diferirien en {importe}.',
+    'ciudad.ia.dif.repite':
+      'Si haguera repetit {reparto}, els dos repartiments diferirien en {importe}.',
     'ciudad.ia.dif.repite.tambien':
-      'Si haguera repetit {reparto}, els dos diferirien també en {importe}.',
+      'Si haguera repetit {reparto}, els dos repartiments diferirien quasi el mateix, {importe}.',
     'ciudad.ia.dif.repartoSuyo': 'el seu repartiment de {antes}',
     'ciudad.ia.dif.reparto2014': 'el de l’Ajuntament en 2014',
     'ciudad.ia.dif.propio':
-      'El model no partix del que va gastar l’Ajuntament, sinó del seu propi repartiment de l’any anterior. Només el primer, el de 2015, partix del repartiment de l’Ajuntament en 2014.',
+      'El model no partix del que va gastar l’Ajuntament, sinó del seu propi repartiment de l’any anterior. El primer, el de 2015, partix del repartiment de l’Ajuntament en 2014. Transporte comença en 2016, amb l’import de l’Ajuntament.',
     'ciudad.ia.dif.anotado':
       'Part de la diferència pot vindre de com s’anotava la despesa en 2014.',
     'ciudad.ia.paso.partida': 'D’on partia el model: {importe}',
@@ -5502,6 +5510,10 @@ export const CATALOGUE = {
       'Així i tot rep més que en {antes} ({previo}), perquè en {anio} hi va haver més diners per a repartir.',
     'ciudad.ia.paso.aun.menos':
       'Així i tot rep menys que en {antes} ({previo}), perquè en {anio} hi va haver menys diners per a repartir.',
+    'ciudad.ia.paso.igual.mas':
+      'Igual que el seu punt de partida. Rep més que en {antes} perquè en {anio} hi va haver més diners per a repartir.',
+    'ciudad.ia.paso.igual.menos':
+      'Igual que el seu punt de partida. Rep menys que en {antes} perquè en {anio} hi va haver menys diners per a repartir.',
     'ciudad.ia.paso.frente':
       'Si parla de pujar, baixar o mantindre, és respecte al seu punt de partida, no respecte a l’Ajuntament.',
     'ciudad.ia.paso.hecho.2021':
@@ -5515,7 +5527,7 @@ export const CATALOGUE = {
     'ciudad.ia.paso.noDicho': 'No li vam dir quant va gastar l’Ajuntament en este servei eixe any.',
     'ciudad.ia.paso.partida.todos': 'D’on partia el model cada any',
     'ciudad.ia.paso.entro':
-      'Este servei comença en {anio}, amb l’import de l’Ajuntament. Després, el seu punt de partida de cada any és el repartiment del model l’any anterior, aplicat als diners d’eixe any.',
+      'Este servei comença en {anio}, amb l’import de l’Ajuntament. Després, cada any partix del que va tindre l’anterior, aplicat als diners d’eixe any.',
     'ciudad.ia.paso.hizo.todos': 'Què va fer cada any',
     'ciudad.ia.paso.ayto.todos': 'Què va gastar l’Ajuntament de {desde} a {hasta}: {importe}',
     'ciudad.ia.paso.suma.mas': 'El model li dona {central} en total: {dif} més que l’Ajuntament.',

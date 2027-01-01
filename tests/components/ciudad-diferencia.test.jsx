@@ -115,11 +115,13 @@ describe('el panel', () => {
     const t = () => panel().querySelector('[data-movio]')?.textContent ?? null
     expect(t()).toContain(`movió ${euros(325_000)} de unos servicios a otros`)
     expect(t()).toContain(
-      `su reparto de 2024, los dos diferirían también en ${eurosBreves(3_688_431)}`,
+      `su reparto de 2024, los dos repartos diferirían casi lo mismo, ${eurosBreves(3_688_431)}`,
     )
     fireEvent.change(screen.getByRole('slider'), { target: { value: '2015' } })
-    // Otra cifra que la de arriba: sin «también».
-    expect(t()).toContain(`el del Ayuntamiento en 2014, los dos diferirían en ${euros(639_395)}`)
+    // Otra cifra que la de arriba: sin «casi lo mismo».
+    expect(t()).toContain(
+      `el del Ayuntamiento en 2014, los dos repartos diferirían en ${euros(639_395)}`,
+    )
     periodo(TODOS)
     expect(t()).toBeNull()
     expect(panel().textContent).toContain(ES['ciudad.ia.dif.propio'])
@@ -245,6 +247,7 @@ describe('la ficha', () => {
           visto.igual++
           expect(dos).toContain(`lo dejó igual, en ${euros(p.central / 100)}`)
           expect(dos).not.toContain(ES['ciudad.ia.motivo.sin-cambios'])
+          expect(dos).toMatch(/Igual que su punto de partida\. Recibe más que en/)
         }
         expect(/Aun así recibe más/.test(dos), p.id).toBe(p.baja > 0 && p.central > antes)
         if (/Aun así/.test(dos)) visto.aunMas++
@@ -261,11 +264,13 @@ describe('la ficha', () => {
         expect(tres).toContain(
           `El modelo le da ${euros(Math.abs(dif))} ${dif > 0 ? 'más' : 'menos'} que el Ayuntamiento.`,
         )
+        // De qué dinero se habla, antes que ninguna cifra.
+        expect(t.indexOf(ES['ciudad.ia.dif.soloEsto'])).toBeGreaterThan(0)
+        expect(t.indexOf(ES['ciudad.ia.dif.soloEsto'])).toBeLessThan(t.indexOf(uno))
         // Las salvedades van fuera de los pliegues.
         const plegado = ficha().querySelector('details')
         const aLaVista = t.replace(plegado.textContent, '')
         for (const x of [
-          ES['ciudad.ia.dif.soloEsto'],
           'En las 24 pasadas',
           euros(p.bajo / 100),
           euros(p.alto / 100),
@@ -337,6 +342,24 @@ describe('la ficha', () => {
 })
 
 describe('las palabras', () => {
+  it('en valenciano, las fichas de los años raros salen enteras', async () => {
+    const V = CATALOGUE.ca
+    for (const [anio, id, dice] of [
+      [2015, 'educacion', /En 2014 l’Ajuntament va gastar.*Així i tot rep menys que en 2014/],
+      [2017, 'transporte', /va tindre l’import de l’Ajuntament/],
+      [2020, 'sociales', /Al model se li conta en 2021/],
+      [2021, 'salud', /des de l’any anterior hi havia una pandèmia/],
+      [2025, 'educacion', /Igual que el seu punt de partida\. Rep més que en 2024/],
+    ]) {
+      await pinta(anio, 'ca')
+      elige(id)
+      const t = ficha().textContent
+      expect(t, `${anio} ${id}`).toMatch(dice)
+      expect(t).toContain(V['ciudad.ia.fija'])
+      expect(t).not.toMatch(/\{\w+\}|ciudad\.ia\./)
+      cleanup()
+    }
+  })
   it('ninguna dice que una ciudad sea mejor, salvo la que dice que no se sabe', () => {
     let miradas = 0
     for (const l of ['es', 'ca'])
