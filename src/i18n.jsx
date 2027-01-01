@@ -695,6 +695,7 @@ export const CATALOGUE = {
     'ciudad.ahora.festivo.constitucion': 'Día de la Constitución',
     'ciudad.ahora.festivo.inmaculada': 'Inmaculada Concepción',
     'ciudad.ahora.festivo.navidad': 'Natividad del Señor',
+    'ciudad.ahora.conCambios': 'Lo que toca ahora mismo. Hoy hay cambios sobre un {dia} normal.',
     'ciudad.ahora.detalle': 'Qué se enseña y qué no',
     'ciudad.ahora.festivoMetro': 'El metro lleva el horario que FGV publica para hoy.',
     'ciudad.ahora.festivoBus':
@@ -5377,6 +5378,7 @@ export const CATALOGUE = {
     'ciudad.ahora.festivo.constitucion': 'Dia de la Constitució',
     'ciudad.ahora.festivo.inmaculada': 'Immaculada Concepció',
     'ciudad.ahora.festivo.navidad': 'Nativitat del Senyor',
+    'ciudad.ahora.conCambios': 'El que toca ara mateix. Hui hi ha canvis sobre un {dia} normal.',
     'ciudad.ahora.detalle': 'Què es mostra i què no',
     'ciudad.ahora.festivoMetro': 'El metro porta l’horari que FGV publica per a hui.',
     'ciudad.ahora.festivoBus':

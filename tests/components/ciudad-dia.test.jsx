@@ -170,6 +170,14 @@ describe('ahora', () => {
     expect(document.querySelector('[data-no-es-hoy]')).toBeNull()
   })
 
+  it('con varios cambios, se pliegan y las salidas siguen a la vista', async () => {
+    dia('2027-01-05T11:00:00Z')
+    await pinta()
+    expect(aviso().querySelectorAll('details p').length).toBe(5)
+    expect(aviso().querySelectorAll(':scope > p')).toHaveLength(1)
+    expect(aviso().textContent).toContain('sobre un martes normal')
+  })
+
   it('un día corriente no cambia nada', async () => {
     dia('2027-01-13T11:00:00Z')
     await pinta()

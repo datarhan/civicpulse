@@ -41,25 +41,24 @@ export function AvisoHoy({ hoy, dia }) {
   const { locale } = useLocale()
   const { festivo, avisos } = hoy
   const lista = [...avisos, 'limite'].map((k) => <p key={k}>{t(`ciudad.ahora.${k}`)}</p>)
+  const nombre = nombreDia(dia, locale)
   return (
     <div data-hoy={festivo ? 'festivo' : avisos.join(' ') || 'corriente'}>
-      {festivo ? (
-        <>
-          <p>
-            {rellena(t('ciudad.ahora.esFestivo'), {
-              nombre: t(`ciudad.ahora.festivo.${festivo}`),
-            })}
-          </p>
-          <details>
-            <summary>{t('ciudad.ahora.detalle')}</summary>
-            {lista}
-          </details>
-        </>
-      ) : (
-        <>
-          <p>{rellena(t('ciudad.ahora.corriente'), { dia: nombreDia(dia, locale) })}</p>
+      <p>
+        {festivo
+          ? rellena(t('ciudad.ahora.esFestivo'), { nombre: t(`ciudad.ahora.festivo.${festivo}`) })
+          : avisos.length > 1
+            ? rellena(t('ciudad.ahora.conCambios'), { dia: nombre })
+            : rellena(t('ciudad.ahora.corriente'), { dia: nombre })}
+      </p>
+      {/* Con varios avisos, las salidas quedarían fuera del panel. */}
+      {avisos.length > 1 ? (
+        <details>
+          <summary>{t('ciudad.ahora.detalle')}</summary>
           {lista}
-        </>
+        </details>
+      ) : (
+        lista
       )}
     </div>
   )
