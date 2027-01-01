@@ -882,6 +882,14 @@ export const CATALOGUE = {
       'El modelo no parte de lo que gastó el Ayuntamiento, sino de su propio reparto del año anterior. El primero, el de 2015, parte del reparto del Ayuntamiento en 2014. Transporte empieza en 2016, con el importe del Ayuntamiento.',
     'ciudad.ia.dif.anotado':
       'Parte de la diferencia puede venir de cómo se anotaba el gasto en 2014.',
+    'ciudad.ia.cuenta.ver': 'Ver los tres pasos en las torres',
+    'ciudad.ia.cuenta.parar': 'Parar',
+    'ciudad.ia.cuenta.entera': 'Ver la ficha entera',
+    'ciudad.ia.cuenta.partida': 'El modelo partía de {importe}',
+    'ciudad.ia.cuenta.subio': 'El modelo lo subió {importe}',
+    'ciudad.ia.cuenta.bajo': 'El modelo lo bajó {importe}',
+    'ciudad.ia.cuenta.quedo': 'El modelo lo dejó igual',
+    'ciudad.ia.cuenta.ayto': 'El Ayuntamiento gastó {importe}',
     'ciudad.ia.paso.partida': 'De dónde partía el modelo: {importe}',
     'ciudad.ia.paso.antes.modelo':
       'Es lo que le tocaría si el modelo repitiera su reparto de {antes} con el dinero de {anio}. En {antes} le dio {previo}.',
@@ -5498,6 +5506,14 @@ export const CATALOGUE = {
       'El model no partix del que va gastar l’Ajuntament, sinó del seu propi repartiment de l’any anterior. El primer, el de 2015, partix del repartiment de l’Ajuntament en 2014. Transporte comença en 2016, amb l’import de l’Ajuntament.',
     'ciudad.ia.dif.anotado':
       'Part de la diferència pot vindre de com s’anotava la despesa en 2014.',
+    'ciudad.ia.cuenta.ver': 'Veure els tres passos en les torres',
+    'ciudad.ia.cuenta.parar': 'Parar',
+    'ciudad.ia.cuenta.entera': 'Veure la fitxa sencera',
+    'ciudad.ia.cuenta.partida': 'El model partia de {importe}',
+    'ciudad.ia.cuenta.subio': 'El model ho va pujar {importe}',
+    'ciudad.ia.cuenta.bajo': 'El model ho va baixar {importe}',
+    'ciudad.ia.cuenta.quedo': 'El model ho va deixar igual',
+    'ciudad.ia.cuenta.ayto': 'L’Ajuntament va gastar {importe}',
     'ciudad.ia.paso.partida': 'D’on partia el model: {importe}',
     'ciudad.ia.paso.antes.modelo':
       'És el que li tocaria si el model repetira el seu repartiment de {antes} amb els diners de {anio}. En {antes} li va donar {previo}.',

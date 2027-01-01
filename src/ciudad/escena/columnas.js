@@ -18,6 +18,8 @@ const JUNTA = 1
 /** Bloques, peanas y marcos. El año que más lleva usa poco más de la mitad. */
 export const CAPACIDAD = 700
 const GRIS = '#8b8f96'
+/** Dejarlo igual no sale exacto: difiere en céntimos. Lo menos que lo movió mide el doble que esto. */
+const NADA = 0.05
 
 /** Junto a un edificio suyo, si lo tiene; los que no tienen un lugar, en fila junto al pueblo. */
 const EN_SU_SITIO = {
@@ -85,6 +87,7 @@ export function creaColumnas(m) {
   esc.add(bordes)
 
   const TONO = { real: new THREE.Color(AYTO), central: new THREE.Color(IA) }
+  const NUEVO = new THREE.Color('#8ee6ff')
   const [BLANCO, PEANA, APAGADO] = ['#ffffff', '#2a313d', GRIS].map((c) => new THREE.Color(c))
   const O = new THREE.Object3D()
   const V = new THREE.Vector3()
@@ -94,6 +97,11 @@ export function creaColumnas(m) {
   let bloque = 1
   let giro = 0
   let lleva = 0
+  /**
+   * El par que se cuenta, solo, y por qué paso va: 1 de dónde partía el modelo, 2 lo que hizo, 3 el
+   * Ayuntamiento. Al acabar se queda en el tercero hasta que se suelta.
+   */
+  let cuento = null
   let veces = 0
   /** Milisegundos desde que se pusieron. */
   let desde = 0
@@ -102,6 +110,8 @@ export function creaColumnas(m) {
     Math.atan2(cam.position.x - m.camara.ctl.target.x, cam.position.z - m.camara.ctl.target.z)
   /** Metros de una torre de `v` céntimos. */
   const metros = (v) => (v / 100 / bloque) * ALTO
+  /** Lo que el modelo lleva movido desde su punto de partida, en metros. */
+  const cambio = (p) => metros(p.v.central - p.partida)
   const lado = (k) => (k === 'real' ? -1 : 1) * (LADO / 2 + 3)
 
   function escribe() {
@@ -124,7 +134,14 @@ export function creaColumnas(m) {
       malla.setColorAt(i, K)
     }
     for (const p of pares) {
+      // Los demás se quitan mientras se cuenta: alguno queda delante.
+      if (cuento && cuento.id !== p.id) {
+        p.ultimo = {}
+        p.marco = null
+        continue
+      }
       pieza(llenos, n++, p, PEANA, { y: -2.4, ancho: LADO * 2.5, alto: 2.4, fondo: LADO * 1.35 })
+      const paso = cuento?.id === p.id ? cuento.paso : 0
       for (const k of ['real', 'central']) {
         const alto = metros(p.v[k])
         // Al bajar hasta cero se queda sin bloques: el último de antes ya es de otra pieza.
@@ -133,8 +150,19 @@ export function creaColumnas(m) {
         for (let b = 0; b * ALTO < alto; b++) {
           const y = Math.min(b * ALTO + (b ? JUNTA : 0), alto - 0.05)
           const hasta = Math.min((b + 1) * ALTO, alto)
-          p.ultimo[k] = n
-          pieza(llenos, n++, p, TONO[k], { a: lado(k), y, ancho: LADO, alto: hasta - y })
+          const nuevo = paso && k === 'central' && hasta > metros(p.partida) && cambio(p) > NADA
+          // El bloque por donde pasa el punto de partida se parte: lo de encima es lo que añadió.
+          const corte = nuevo ? Math.max(y, metros(p.partida)) : hasta
+          if (corte > y)
+            pieza(llenos, n++, p, TONO[k], { a: lado(k), y, ancho: LADO, alto: corte - y })
+          if (nuevo)
+            pieza(llenos, n++, p, NUEVO, {
+              a: lado(k),
+              y: corte,
+              ancho: LADO + 1,
+              alto: hasta - corte,
+            })
+          p.ultimo[k] = n - 1
         }
       }
       p.marco = null
@@ -143,7 +171,8 @@ export function creaColumnas(m) {
         const r = LADO / 2 + 4
         p.marco = n
         for (const s of [-1, 1]) {
-          const barra = { y: y - 2, alto: 4 }
+          // Fino mientras se cuenta: un cambio pequeño quedaba tapado por el propio marco.
+          const barra = paso ? { y: y - 0.5, alto: 1 } : { y: y - 2, alto: 4 }
           const largo = 2 * r + 5
           pieza(llenos, n++, p, BLANCO, {
             ...barra,
@@ -162,13 +191,22 @@ export function creaColumnas(m) {
       }
       const [r, c] = [metros(p.v.real), metros(p.v.central)]
       p.cima = p.suelo + Math.max(r, c)
-      if (Math.abs(r - c) < ALTO / 4) continue
-      const [baja, alta] = r < c ? ['real', 'central'] : ['central', 'real']
-      pieza(huecos, h, p, TONO[alta], {
+      // Mientras se cuenta lo que hizo, lo hueco es lo que se quitó a sí mismo, no la otra torre.
+      if (paso === 1) continue
+      const quitado = paso === 2
+      const q = quitado ? metros(p.partida) : r
+      if (quitado ? -cambio(p) < NADA : Math.abs(r - c) < ALTO / 4) continue
+      const [baja, alta] = quitado
+        ? ['central', 'central']
+        : r < c
+          ? ['real', 'central']
+          : ['central', 'real']
+      // Contándolo, blanco: el azul hueco sobre la torre azul no se veía, y bajar parecía dejar igual.
+      pieza(huecos, h, p, paso ? BLANCO : TONO[alta], {
         a: lado(baja),
-        y: Math.min(r, c),
+        y: Math.min(q, c),
         ancho: LADO,
-        alto: Math.abs(r - c),
+        alto: Math.abs(q - c),
       })
       const { position, color } = bordes.geometry.attributes
       for (let i = 0; i < canto.count; i++) {
@@ -209,15 +247,18 @@ export function creaColumnas(m) {
         .flatMap((p) =>
           [-1, 1].flatMap((i) =>
             [-1, 1].flatMap((j) =>
-              [0, Math.max(id ? 25 : 0, p.techo) * ALTO].map((y) => [
-                p.x + i * LADO * 1.3,
-                p.suelo + y,
-                p.z + j * LADO * 1.3,
-              ]),
+              [
+                0,
+                cuento?.id === p.id
+                  ? Math.max(60, metros(Math.max(p.real, p.central, p.partida)) * 1.08)
+                  : Math.max(id ? 25 : 0, p.techo) * ALTO,
+              ].map((y) => [p.x + i * LADO * 1.3, p.suelo + y, p.z + j * LADO * 1.3]),
             ),
           ),
         ),
     elegido: () => elegido,
+    /** El que está solo porque se cuenta o se ha contado. */
+    contado: () => cuento?.id ?? null,
     piezas: () => lleva,
     /** Cuántas veces se han escrito: si no cambia, no hay nada nuevo que leer. */
     vez: () => veces,
@@ -231,6 +272,7 @@ export function creaColumnas(m) {
       const cambia = vale / bloque
       bloque = vale
       desde = 0
+      cuento = null
       if (filas && cuantas(filas) > CAPACIDAD)
         throw new Error(`[ciudad] las torres no caben: ${cuantas(filas)} piezas`)
       const antes = new Map(pares.map((p) => [p.id, p.v]))
@@ -248,6 +290,8 @@ export function creaColumnas(m) {
           z,
           suelo: alt(x, z) + 3.4,
           partida,
+          real,
+          central,
           techo,
           v,
           va,
@@ -262,8 +306,34 @@ export function creaColumnas(m) {
       m.renderer.shadowMap.needsUpdate = true
       m.pinta()
     },
+    /**
+     * Enseña un paso de los tres. Con 0 acaba, esté donde esté: las dos torres, con su importe.
+     * @returns {boolean} si había algo que contar
+     */
+    cuenta(id, paso) {
+      const p = pares.find((x) => x.id === id)
+      if (!p || p.partida === null || (!paso && !cuento)) return false
+      const empieza = paso === 1
+      cuento = { id, paso: paso || 3 }
+      desde = 0
+      p.va = {
+        real: paso === 1 || paso === 2 ? 0 : p.real,
+        central: paso === 1 ? p.partida : p.central,
+      }
+      if (empieza) p.v = { real: 0, central: 0 }
+      if (m.quieto) p.v = { ...p.va }
+      escribe()
+      m.renderer.shadowMap.needsUpdate = true
+      m.pinta()
+      return true
+    },
     elige(id) {
       if (id === elegido) return
+      // Si se deja a medias, vuelven todas las torres, con sus importes.
+      if (cuento) {
+        cuento = null
+        for (const p of pares) p.va = { real: p.real, central: p.central }
+      }
       elegido = id
       if (pares.length) escribe()
       m.pinta()
@@ -273,14 +343,14 @@ export function creaColumnas(m) {
       if (!pares.length) return
       // La subida dura segundo y medio aunque cada imagen tarde uno, como al dibujar por software.
       desde += ms
-      const dt = desde > 1500 ? 1 : Math.min(0.05, ms / 1000)
+      const dt = desde > (cuento ? 3000 : 1500) ? 1 : Math.min(0.05, ms / 1000)
       const mueve = !quieta()
       if (mueve)
         for (const p of pares)
           for (const k of ['real', 'central']) {
             const falta = p.va[k] - p.v[k]
             const cerca = Math.abs(metros(falta)) < 0.2
-            p.v[k] = cerca ? p.va[k] : p.v[k] + falta * Math.min(1, dt * 5)
+            p.v[k] = cerca ? p.va[k] : p.v[k] + falta * Math.min(1, dt * (cuento ? 3 : 5))
           }
       if (!mueve && Math.abs(haciaDondeMira() - giro) < 0.02) return
       escribe()
@@ -333,6 +403,7 @@ export function creaColumnas(m) {
       const caja = new THREE.Box3()
       const r = LADO * 1.2
       for (const p of pares) {
+        if (cuento && cuento.id !== p.id) continue
         caja.min.set(p.x - r, p.suelo - 5, p.z - r)
         caja.max.set(p.x + r, p.cima, p.z + r)
         if (!ray.ray.intersectBox(caja, V)) continue
