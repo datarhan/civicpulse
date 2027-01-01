@@ -27,6 +27,7 @@ function monta(quieto) {
     est: { y: 2025 },
     caja,
     pinta() {},
+    alRozar: vi.fn(),
   }
   camara = creaCamara(m)
   camara.vista(0, 0, 2000, -1, 1)
@@ -60,5 +61,70 @@ describe('el vuelo a las torres', () => {
     camara.enfoca('acerca')
     expect(camara.volando()).toBe(true)
     expect(camara.viajando()).toBe(false)
+  })
+})
+
+describe('con el dedo', () => {
+  const lienzo = () => m.renderer.domElement
+  const dedo = (que, x, y, mas = {}) =>
+    lienzo().dispatchEvent(
+      new PointerEvent(que, {
+        pointerType: 'touch',
+        pointerId: 1,
+        isPrimary: true,
+        clientX: x,
+        clientY: y,
+        bubbles: true,
+        ...mas,
+      }),
+    )
+  const toca = () => (dedo('pointerdown', 50, 50), dedo('pointerup', 51, 50))
+  beforeEach(() => {
+    monta(false)
+    lienzo().setPointerCapture = lienzo().releasePointerCapture = () => {}
+  })
+
+  it('la página se desplaza hasta que se toca la ciudad, y otra vez al tocar fuera', () => {
+    expect(lienzo().style.touchAction).toBe('pan-y')
+    toca()
+    expect(lienzo().style.touchAction).toBe('none')
+    document.body.dispatchEvent(
+      new PointerEvent('pointerdown', { pointerType: 'touch', bubbles: true }),
+    )
+    expect(lienzo().style.touchAction).toBe('pan-y')
+  })
+
+  it('pasar de largo ni la activa ni corta el vuelo, y avisa una vez', () => {
+    camara.enfoca('casco')
+    dedo('pointerdown', 50, 50)
+    dedo('pointermove', 51, 40)
+    dedo('pointercancel', 51, 30)
+    expect(lienzo().style.touchAction).toBe('pan-y')
+    expect(camara.volando()).toBe(true)
+    expect(m.alRozar).toHaveBeenCalledTimes(1)
+  })
+
+  it('arrastrar de lado sí corta el vuelo', () => {
+    camara.enfoca('casco')
+    dedo('pointerdown', 50, 50)
+    dedo('pointermove', 80, 52)
+    expect(camara.volando()).toBe(false)
+  })
+
+  it('con el ratón no cambia nada: pulsar corta el vuelo', () => {
+    camara.enfoca('casco')
+    dedo('pointerdown', 50, 50, { pointerType: 'mouse' })
+    expect(camara.volando()).toBe(false)
+    expect(m.alRozar).not.toHaveBeenCalled()
+    dedo('pointerup', 50, 50, { pointerType: 'mouse' })
+    expect(lienzo().style.touchAction).toBe('pan-y')
+  })
+
+  it('al pellizcar, el segundo dedo ni la activa ni avisa', () => {
+    dedo('pointerdown', 50, 50)
+    dedo('pointerdown', 90, 50, { pointerId: 2, isPrimary: false })
+    dedo('pointerup', 50, 50)
+    expect(lienzo().style.touchAction).toBe('pan-y')
+    expect(m.alRozar).not.toHaveBeenCalled()
   })
 })

@@ -504,7 +504,22 @@ export const CATALOGUE = {
     'ciudad.antetitulo': 'Laboratorio · experimento',
     'ciudad.titulo': 'Ciudad gemela',
     'ciudad.entrada':
-      'Riba-roja de Túria en tres dimensiones, con lo que entró y lo que salió del Ayuntamiento cada año y en qué servicios se gastó. Es un experimento: los edificios, las calles, el relieve, los usos del suelo, la zona inundada y las cuentas salen de datos públicos; tejados, árboles, tráfico y gente son dibujo, y los monumentos, los puentes y las estaciones son modelos hechos a mano.',
+      'Riba-roja de Túria en tres dimensiones, con lo que entró y lo que salió del Ayuntamiento cada año y en qué servicios se gastó.',
+    'ciudad.entrada.que': 'Qué es dato y qué es dibujo',
+    'ciudad.entrada.detalle':
+      'Es un experimento. Los edificios, las calles, el relieve, los usos del suelo, la zona inundada y las cuentas salen de datos públicos; tejados, árboles, tráfico y gente son dibujo, y los monumentos, los puentes y las estaciones son modelos hechos a mano.',
+    'ciudad.arranque': 'Por dónde empezar',
+    'ciudad.arranque.cole': 'Ver la entrada al cole',
+    'ciudad.arranque.educacion': 'Cuánto se gastó en Educación',
+    'ciudad.arranque.ia': 'Qué hizo distinto el modelo',
+    'ciudad.arranque.cerrar': 'Quitar las sugerencias',
+    'ciudad.resumen.anio': 'gastados en {anio}',
+    'ciudad.resumen.donde': 'Lo encendido dice dónde, no cuánto, y puede faltar algún sitio.',
+    'ciudad.resumen.colegios':
+      'Los colegios públicos son de la Generalitat; el Ayuntamiento mantiene sus edificios.',
+    'ciudad.resumen.detalle': 'Ver el detalle',
+    'ciudad.resumen.quitar': 'Apagar',
+    'ciudad.escena.dedo': 'Toca la ciudad para moverla con un dedo',
     'ciudad.escena': 'La ciudad y las cuentas de un año',
     'ciudad.sinCuentas':
       'No se han podido cargar las cuentas, así que no se enseña ninguna cifra. Prueba a recargar la página.',
@@ -5060,7 +5075,22 @@ export const CATALOGUE = {
     'ciudad.antetitulo': 'Laboratori · experiment',
     'ciudad.titulo': 'Ciutat bessona',
     'ciudad.entrada':
-      'Riba-roja de Túria en tres dimensions, amb el que va entrar i el que va eixir de l’Ajuntament cada any i en quins serveis es va gastar. És un experiment: els edificis, els carrers, el relleu, els usos del sòl, la zona inundada i els comptes ixen de dades públiques; teulades, arbres, trànsit i gent són dibuix, i els monuments, els ponts i les estacions són models fets a mà.',
+      'Riba-roja de Túria en tres dimensions, amb el que va entrar i el que va eixir de l’Ajuntament cada any i en quins serveis es va gastar.',
+    'ciudad.entrada.que': 'Què és dada i què és dibuix',
+    'ciudad.entrada.detalle':
+      'És un experiment. Els edificis, els carrers, el relleu, els usos del sòl, la zona inundada i els comptes ixen de dades públiques; teulades, arbres, trànsit i gent són dibuix, i els monuments, els ponts i les estacions són models fets a mà.',
+    'ciudad.arranque': 'Per on començar',
+    'ciudad.arranque.cole': 'Veure l’entrada a l’escola',
+    'ciudad.arranque.educacion': 'Quant es va gastar en Educació',
+    'ciudad.arranque.ia': 'Què va fer distint el model',
+    'ciudad.arranque.cerrar': 'Llevar els suggeriments',
+    'ciudad.resumen.anio': 'gastats en {anio}',
+    'ciudad.resumen.donde': 'El que està encés diu on, no quant, i pot faltar algun lloc.',
+    'ciudad.resumen.colegios':
+      'Els col·legis públics són de la Generalitat; l’Ajuntament manté els seus edificis.',
+    'ciudad.resumen.detalle': 'Veure el detall',
+    'ciudad.resumen.quitar': 'Apagar',
+    'ciudad.escena.dedo': 'Toca la ciutat per a moure-la amb un dit',
     'ciudad.escena': 'La ciutat i els comptes d’un any',
     'ciudad.sinCuentas':
       'No s’han pogut carregar els comptes, així que no es mostra cap xifra. Prova a recarregar la pàgina.',

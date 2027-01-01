@@ -77,12 +77,16 @@ export function useReloj({ puesto, params, conEscena, quieto, alParar, exacto })
 
   // Al entrar en el día se mira la dirección; al salir, el reloj se para.
   const estaba = useRef(puesto)
+  /** El día con el que se entra, si lo pide la página y no la dirección. */
+  const pedido = useRef(null)
   useEffect(() => {
     if (puesto === estaba.current) return
     estaba.current = puesto
+    const suyo = pedido.current
+    pedido.current = null
     setR((x) =>
       puesto
-        ? { ...de(params, quieto), ritmo: x.ritmo, orden: x.orden + 1 }
+        ? { ...de(params, quieto), ...suyo, ritmo: x.ritmo, orden: x.orden + 1 }
         : { ...x, anda: false },
     )
   }, [puesto, params, quieto])
@@ -114,6 +118,9 @@ export function useReloj({ puesto, params, conEscena, quieto, alParar, exacto })
   return {
     ...r,
     alReloj,
+    hoy,
+    /** @param {number | null} dia null, el de hoy */
+    alEntrar: (dia) => (pedido.current = dia && { dia }),
     ponAnda(anda) {
       const x = ya()
       pon({ ...x, anda })
@@ -133,11 +140,13 @@ export function useReloj({ puesto, params, conEscena, quieto, alParar, exacto })
   }
 }
 
+/** El día de la semana en Madrid: 1, lunes … 7, domingo. */
+const hoy = () => new Date(`${enMadrid(Date.now()).fecha}T00:00:00Z`).getUTCDay() || 7
+
 function de(params, quieto) {
   const { dia, min } = pideDireccion(params)
-  const hoy = new Date(`${enMadrid(Date.now()).fecha}T00:00:00Z`).getUTCDay() || 7
   return {
-    dia: dia ?? hoy,
+    dia: dia ?? hoy(),
     min: min ?? NORMAL,
     // Un momento compartido se abre parado en ese momento.
     anda: dia === null && min === null && !quieto,

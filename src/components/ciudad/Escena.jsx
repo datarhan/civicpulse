@@ -15,6 +15,8 @@ const HITOS = '/data/ciudad/hitos.bin'
 const MARGEN = 176
 /** En un teléfono el panel del día está abajo, encima del reloj. */
 const BAJO = 100
+/** Y el resumen del servicio encendido, encima de los años. */
+const RESUMEN = 70
 
 /**
  * El hueco de la ciudad en 3D: pide la gráfica, baja la escena y le pasa el año, el
@@ -33,6 +35,7 @@ export default function Escena({
   capas,
   tapada,
   aviso = false,
+  resumen = false,
   dia = null,
   alCambiarFase,
   alMontar,
@@ -49,6 +52,12 @@ export default function Escena({
   const pedido = useRef(null)
   pedido.current = { anio, servicio, luz, capas, alTocar, dia }
   const plano = !capas.relieve
+  const [roce, setRoce] = useState(0)
+  useEffect(() => {
+    if (!roce) return undefined
+    const id = setTimeout(() => setRoce(0), 2600)
+    return () => clearTimeout(id)
+  }, [roce])
 
   useEffect(() => alCambiarFase(fase), [alCambiarFase, fase])
 
@@ -83,6 +92,7 @@ export default function Escena({
           vista: vista.current,
           alTocar: (que) => pedido.current.alTocar(que),
           alReloj: (min, d) => pedido.current.dia?.alReloj(min, d),
+          alRozar: () => setRoce((n) => n + 1),
           alPerderse: () => {
             if (fuera) return
             setCiudad(null)
@@ -123,8 +133,9 @@ export default function Escena({
   useEffect(() => {
     if (!ciudad) return
     const ancha = hueco.current.clientWidth >= 820
-    ciudad.ponMargen(tapada && ancha ? MARGEN : 0, tapada && enDia && !ancha ? BAJO : 0)
-  }, [ciudad, tapada, enDia, aviso])
+    const abajo = tapada && enDia ? BAJO : resumen ? RESUMEN : 0
+    ciudad.ponMargen(tapada && ancha ? MARGEN : 0, ancha ? 0 : abajo)
+  }, [ciudad, tapada, enDia, aviso, resumen])
   // Un modo se deja antes de entrar en el otro: cada uno guarda la vista de la que venía.
   const [ficheros, orden, verDia, centro] = [dia?.datos, dia?.orden, dia?.capas, dia?.centro]
   useEffect(() => {
@@ -137,7 +148,7 @@ export default function Escena({
   useEffect(() => {
     const x = pedido.current.dia
     if (!ciudad || !x?.datos) return
-    ciudad.ponDia(x.datos, x.dia)
+    ciudad.ponDia(x.datos, x.dia, x.min)
     ciudad.ponReloj(x.min, x.anda ? x.ritmo : 0)
   }, [ciudad, ficheros, orden])
   // `pares` vacío es un año sin torres. Al soltar una torre se vuelve a ver el conjunto; al quitarlas todas, ya vuelve la escena.
@@ -176,6 +187,11 @@ export default function Escena({
           'aria-label': t('ciudad.escena.teclas'),
         })}
       />
+      {roce > 0 && (
+        <p aria-hidden="true" data-roce="" className="cp-ciudad__roce cp-ciudad__cristal">
+          {t('ciudad.escena.dedo')}
+        </p>
+      )}
       <div role="status" className="cp-ciudad__aviso" data-aviso={fase}>
         {fase === 'cargando' && <p>{t('ciudad.escena.cargando')}</p>}
         {fase === 'lista' && (

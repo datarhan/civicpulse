@@ -197,6 +197,85 @@ test.describe('la ciudad en 3D', () => {
     expect(appErrors(errores)).toEqual([])
   })
 
+  test('en el teléfono se puede pulsar cada mando, y cada sugerencia', async ({ page }) => {
+    test.setTimeout(120_000)
+    await page.goto(RUTA, { waitUntil: 'domcontentloaded' })
+    await page.getByRole('button', { name: 'Dibujar la ciudad de todos modos' }).click()
+    const caja = page.locator('[data-escena]')
+    await expect(caja).toHaveAttribute('data-fase', 'lista', { timeout: 60_000 })
+    /** Los botones cuyo centro queda debajo de otra cosa, y cuántos se han mirado. */
+    const tapados = (donde: string) =>
+      page.locator(`${donde} button`).evaluateAll((L) => {
+        L[0]?.closest('.cp-ciudad__marco')!.scrollIntoView({ block: 'end' })
+        const vistos = L.filter((b) => b.getClientRects().length)
+        return {
+          mirados: vistos.length,
+          tapados: vistos
+            .filter((b) => {
+              const r = b.getBoundingClientRect()
+              const x = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2)
+              return !b.contains(x)
+            })
+            .map((b) => b.getAttribute('aria-label') ?? b.textContent),
+        }
+      })
+    const sugiere = await tapados('[data-arranque]')
+    expect(sugiere.mirados).toBeGreaterThanOrEqual(3)
+    expect(sugiere.tapados).toEqual([])
+    // Un dedo que pasa de largo desplaza la página y dice cómo mover la ciudad; un toque la toma.
+    const cdp = await page.context().newCDPSession(page)
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true })
+    const lienzo = caja.locator('canvas')
+    const pasa = async (sube: number) => {
+      const r = (await caja.boundingBox())!
+      const [x, y] = [r.x + r.width * 0.8, r.y + r.height * 0.6]
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] })
+      for (let i = 1; sube && i <= 8; i++)
+        await cdp.send('Input.dispatchTouchEvent', {
+          type: 'touchMove',
+          touchPoints: [{ x, y: y - (sube * i) / 8 }],
+        })
+      await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] })
+    }
+    const baja = () => page.evaluate(() => window.scrollY)
+    await page.evaluate(() => window.scrollTo(0, 0))
+    // El aviso dura menos de tres segundos y por software todo va lento: se espera desde antes.
+    const aviso = page.locator('[data-roce]').waitFor({ timeout: 20_000 })
+    await pasa(120)
+    await aviso
+    await expect.poll(baja).toBeGreaterThan(40)
+    await expect(lienzo).toHaveCSS('touch-action', 'pan-y')
+    await pasa(0)
+    await expect(lienzo).toHaveCSS('touch-action', 'none')
+    const antes = await baja()
+    await pasa(80)
+    expect(await baja()).toBe(antes)
+    await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: false })
+    if (await page.locator('[data-tarjeta]').count())
+      await page.locator('[data-tarjeta] button').first().click()
+    const mandos = page.getByRole('button', { name: 'Luz, capas y vista' })
+    await mandos.click()
+    // Con el agua puesta sale su leyenda, que estaba en el mismo sitio.
+    await page.getByRole('button', { name: 'Zona inundada en octubre de 2024' }).click()
+    await expect(page.locator('[data-inundacion]')).toBeVisible()
+    const abiertos = await tapados('.cp-ciudad__mandos')
+    expect(abiertos.mirados).toBeGreaterThanOrEqual(10)
+    expect(abiertos.tapados).toEqual([])
+    await page.getByRole('button', { name: 'Zona inundada en octubre de 2024' }).click()
+    await mandos.click()
+    // Con una tarjeta abierta, abrir los mandos la cierra.
+    for (const y of [0.45, 0.5, 0.55, 0.6]) {
+      if (await page.locator('[data-tarjeta]').count()) break
+      const r = (await caja.boundingBox())!
+      await page.mouse.click(r.x + r.width * 0.5, r.y + r.height * y)
+      await page.waitForTimeout(400)
+    }
+    await expect(page.locator('[data-tarjeta]')).toBeVisible()
+    await mandos.click()
+    await expect(page.locator('[data-tarjeta]')).toHaveCount(0)
+    expect((await tapados('.cp-ciudad__mandos')).tapados).toEqual([])
+  })
+
   test('sin los monumentos hay ciudad, con los edificios del Catastro en su sitio', async ({
     page,
   }) => {
@@ -832,6 +911,13 @@ test.describe('un día en Riba-roja', () => {
     await page.getByRole('button', { name: 'Ciudad real' }).click()
     await expect(caja).not.toHaveAttribute('data-reloj', /./, lento)
     await expect(page.locator('#cuentas')).toBeAttached()
+    // Al entrar de nuevo son las nueve y cinco: se empieza en un colegio, sin pulsar nada más. El pueblo
+    // se ve desde 640 m; un colegio, desde más cerca.
+    await page.getByRole('button', { name: 'Un día en Riba-roja' }).click()
+    await expect(caja).toHaveAttribute('data-vista', / [2345]\d\d$/, { timeout: 30_000 })
+    await page.getByRole('button', { name: 'Luz, capas y vista' }).click()
+    await page.getByRole('button', { name: 'Casco urbano' }).click()
+    await expect(caja).toHaveAttribute('data-vista', / \d{4}$/, { timeout: 30_000 })
     expect(appErrors(errores)).toEqual([])
   })
 })

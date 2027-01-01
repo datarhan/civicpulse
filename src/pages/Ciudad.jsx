@@ -7,6 +7,7 @@ import { DONDE } from '../ciudad/donde'
 import { BLOQUE, movido, pares, repartido, sentido, techos } from '../ciudad/diferencia'
 import { decidiblesDe } from '../ciudad/ia'
 import { TRAZO } from '../ciudad/iconos'
+import { Arranque, ResumenServicio } from '../components/ciudad/Arranque'
 import Escena from '../components/ciudad/Escena'
 import FichaCentro from '../components/ciudad/FichaCentro'
 import FichaPar from '../components/ciudad/FichaPar'
@@ -79,6 +80,10 @@ export default function Ciudad() {
       <p className="mono cp-ciudad-antetitulo">{t('ciudad.antetitulo')}</p>
       <h1>{t('ciudad.titulo')}</h1>
       <p className="cp-ciudad-entrada">{t('ciudad.entrada')}</p>
+      <details className="cp-ciudad-detalle">
+        <summary>{t('ciudad.entrada.que')}</summary>
+        <p>{t('ciudad.entrada.detalle')}</p>
+      </details>
 
       {!hay && loading && <p role="status">{t('common.loading')}</p>}
       {!hay && !loading && <p role="alert">{t('ciudad.sinCuentas')}</p>}
@@ -147,6 +152,7 @@ function Cuentas({ cuentas, ciudad }) {
     })
   }, [m, altas, comparados, vista])
   const ponCiudad = (cual) => {
+    setEmpezado(true)
     setServicio(null)
     setTocado(null)
     setCentro(null)
@@ -164,6 +170,7 @@ function Cuentas({ cuentas, ciudad }) {
   const [tocado, setTocado] = useState(null)
   const ponAnio = useCallback(
     (a) => {
+      setEmpezado(true)
       setTocado(null)
       setTodos(false)
       // La ficha se cierra donde no hay torre: si volviera sola, le quitaría el foco al año.
@@ -181,6 +188,7 @@ function Cuentas({ cuentas, ciudad }) {
   )
 
   const [anda, setAnda] = useState(false)
+  const [empezado, setEmpezado] = useState(false)
   const [servicio, setServicio] = useState(null)
   const [abierto, setAbierto] = useState(() => !casa('(max-width: 1080px)'))
   const [fase, setFase] = useState('espera')
@@ -204,6 +212,43 @@ function Cuentas({ cuentas, ciudad }) {
     setTocado(null)
     escena.current?.sueltaEdificio()
     setServicio(id)
+  }
+  /** Lo que pulsó el lector desaparece: el foco pasa a lo que se ha abierto. */
+  const yEnfoca = (hace, donde) => {
+    flushSync(hace)
+    document.querySelector(donde)?.focus({ preventScroll: true })
+  }
+  const ideas = [
+    [
+      'cole',
+      () =>
+        yEnfoca(() => {
+          // En fin de semana no hay clase: se enseña la de un lunes.
+          reloj.alEntrar(reloj.hoy() > 5 ? 1 : null)
+          ponCiudad('dia')
+        }, '[data-ciudad="dia"]'),
+    ],
+    [
+      'educacion',
+      () => {
+        yEnfoca(
+          () => eligeServicio('educacion'),
+          abierto ? '[data-servicio="educacion"]' : '[data-servicio-resumen] button',
+        )
+        if (abierto)
+          document
+            .querySelector('[data-servicio="educacion"]')
+            ?.scrollIntoView?.({ block: 'nearest' })
+      },
+    ],
+    ...(CIUDAD_IA_ENABLED
+      ? [['ia', () => yEnfoca(() => ponCiudad('ia'), '[data-ciudad="ia"]')]]
+      : []),
+  ]
+  const eligeServicio = (s) => {
+    setEmpezado(true)
+    setServicio(s)
+    setTocado(null)
   }
   /** De la ficha a la lista, con el foco en la fila de la que venía. */
   const vuelve = () => {
@@ -269,7 +314,13 @@ function Cuentas({ cuentas, ciudad }) {
     () => ({ relieve: capas.relieve, inundacion: inundada, vida: capas.vida && !inundada }),
     [capas, inundada],
   )
+  const resumido = modo === 'real' && !!servicio && !abierto && !tocado && !inundada && !mandos
+  const sueltaTarjeta = () => {
+    setTocado(null)
+    escena.current?.sueltaEdificio()
+  }
   const pulsaCapa = (c) => {
+    setEmpezado(true)
     setTocado(null)
     if (c !== 'inundacion') return setCapas({ ...capas, [c]: !capas[c] })
     if (!inundada) ponAnio(RIADA)
@@ -313,8 +364,12 @@ function Cuentas({ cuentas, ciudad }) {
             capas={enEscena}
             tapada={abierto || !!par || !!elCentro}
             aviso={avisa}
+            resumen={resumido}
             dia={diaEnEscena}
             alTocar={(que) => {
+              // En un teléfono la tarjeta y los mandos ocupan el mismo sitio.
+              setMandos(false)
+              setEmpezado(true)
               if (que?.tipo === 'par') eligePar(que.id)
               else if (que?.tipo === 'sitio') setCentro(que.id)
               else setTocado(inundada ? null : que)
@@ -463,10 +518,7 @@ function Cuentas({ cuentas, ciudad }) {
               vista={vista}
               tope={tope}
               servicio={servicio}
-              alElegir={(s) => {
-                setServicio(s)
-                setTocado(null)
-              }}
+              alElegir={eligeServicio}
               nota={fase === 'lista' && <EnElMapa servicio={servicio} />}
               alCerrar={() => setAbierto(false)}
             />
@@ -480,7 +532,10 @@ function Cuentas({ cuentas, ciudad }) {
                 aria-label={t('ciudad.mandos')}
                 title={t('ciudad.mandos')}
                 aria-expanded={mandos}
-                onClick={() => setMandos(!mandos)}
+                onClick={() => {
+                  sueltaTarjeta()
+                  setMandos(!mandos)
+                }}
               >
                 <Icono trazo={mandos ? TRAZO.cerrar : TRAZO.mandos} />
               </button>
@@ -548,13 +603,25 @@ function Cuentas({ cuentas, ciudad }) {
               {t('ciudad.inundacion.nota')}
             </p>
           )}
-          {tocado && !inundada && (
-            <Tarjeta
-              que={tocado}
-              alCerrar={() => {
-                setTocado(null)
-                escena.current?.sueltaEdificio()
-              }}
+          {tocado && !inundada && <Tarjeta que={tocado} alCerrar={sueltaTarjeta} />}
+          {!pideIa && !pideDia && montadaYa && !empezado && !inundada && !mandos && !anda && (
+            <Arranque
+              ideas={ideas}
+              alCerrar={() => yEnfoca(() => setEmpezado(true), '[data-escena]')}
+            />
+          )}
+          {resumido && (
+            <ResumenServicio
+              servicio={vista.servicios.find((s) => s.id === servicio)}
+              vista={vista}
+              enMapa={fase === 'lista'}
+              alDetalle={() => yEnfoca(() => setAbierto(true), `[data-servicio="${servicio}"]`)}
+              alCerrar={() =>
+                yEnfoca(
+                  () => setServicio(null),
+                  fase === 'lista' ? '[data-escena]' : '[aria-controls="ciudad-panel"]',
+                )
+              }
             />
           )}
 
