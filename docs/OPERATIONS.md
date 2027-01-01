@@ -838,16 +838,17 @@ Another tick, hourly, moves a registered queja to `silencio_negativo` once its p
 has lapsed, counted in the sede's calendar of días inhábiles (`FESTIVOS_DE_LA_SEDE`
 in `src/scraper/queja-router.ts`). That table is copied by hand, a whole year at a
 time, and a year can only be completed once the DOGV publishes its local holidays,
-in mid-November (18-11-2024 for 2025, 14-11-2025 for 2026). A plazo that ends in a
+between mid-November and early December (18-11-2024 for 2025, 14-11-2025 for 2026,
+4-12-2026 for 2027). A plazo that ends in a
 year the table lacks is not decided: the queja stays `registrada`, which the cron
 said only in its log. Since 2026-09-30 `/health` goes degraded 30 days before the
 nearest such nominal day (`AVISO_SIN_CALENDARIO_DIAS`), so `ops-alarm.yml` goes red
-from 2 December at the earliest, with the source already out; the line says how
+from 2 December at the earliest, with the source already out or, as in 2026, due within days; the line says how
 many quejas, which year, and where to add it. Merging the year redeploys the bot and
 clears it. The access requests the reportajes publish count their plazos with three
 calendars (`src/scraper/calendarios-inhabiles.ts`) that nothing alarms on: add the
 year there too, as each source comes out — Madrid's local holidays come out in
-December (BOCM, 12-12-2025 for 2026).
+December (BOCM, 12-12-2025 for 2026, 14-12-2026 for 2027).
 
 ## Health checks
 

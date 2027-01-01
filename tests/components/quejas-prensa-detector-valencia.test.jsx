@@ -422,15 +422,17 @@ const ESCENARIOS = [
   },
   {
     nombre: '/quejas/dashboard · con el plazo en un año sin calendario',
-    ahora: Date.parse('2027-01-15T10:00:00Z'),
+    // 2099 no lo tendrá nunca la tabla: con el año siguiente, la prueba caducaba
+    // al añadirlo. Acaba el martes 20-01-2099.
+    ahora: Date.parse('2099-01-15T10:00:00Z'),
     pinta: () => <QuejasDashboard />,
     fetch: {
       ...COMUN_DASHBOARD,
       '/data/quejas.json': listado([
         QUEJA('Q-DDD44444', {
           status: 'en_tramite',
-          registro_entry_number: '2026-RE-0999',
-          registered_at: '2026-10-20T10:00:00.000Z',
+          registro_entry_number: '2098-RE-0999',
+          registered_at: '2098-10-20T10:00:00.000Z',
         }),
       ]),
     },
