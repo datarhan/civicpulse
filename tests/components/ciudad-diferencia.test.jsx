@@ -233,6 +233,7 @@ describe('lo que recibe la escena', () => {
 
 describe('la ficha', () => {
   it('de cada servicio y año, los tres pasos en orden, y las salvedades a la vista', async () => {
+    cuentas = conAvance(CUENTAS, 2025)
     const visto = { frase: 0, motivo: 0, igual: 0, aunMas: 0, entra: 0 }
     for (const anio of [2016, 2025]) {
       await pinta(anio)
