@@ -209,12 +209,14 @@ export function Paso({ par: p, todos }) {
   const t = useT()
   if (todos) return rellena(t('ciudad.ia.dif.anios'), { sube: p.sube, baja: p.baja, n: p.anios })
   if (p.partida === null) return t('ciudad.ia.dif.entra')
-  const k = p.sube ? 'subio' : p.baja ? 'bajo' : 'quedo'
-  return rellena(t(`ciudad.ia.dif.${k}`), {
-    partida: euros(p.partida / 100),
-    central: euros(p.central / 100),
-    real: euros(p.real / 100),
-  })
+  return rellena(
+    t(p.sube ? 'ciudad.ia.dif.subio' : p.baja ? 'ciudad.ia.dif.bajo' : 'ciudad.ia.dif.quedo'),
+    {
+      partida: euros(p.partida / 100),
+      central: euros(p.central / 100),
+      real: euros(p.real / 100),
+    },
+  )
 }
 
 function Lista({ cual, filas, nombre, tope, todos, alElegir }) {
