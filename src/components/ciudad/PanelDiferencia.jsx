@@ -16,6 +16,7 @@ import Icono from './Icono'
 import MarcoPanel from './MarcoPanel'
 import { Diferencia, Hecho } from './PiezasIa'
 import { Titular } from './RepartoIa'
+import { useTodasALaVez } from './TodasALaVez'
 
 /**
  * Qué hizo distinto el modelo. Primero cuánto difieren los dos repartos; debajo, dónde pone más
@@ -36,6 +37,7 @@ export default function PanelDiferencia({
   avances,
   alElegir,
   alCerrar,
+  alContar,
 }) {
   const t = useT()
   const { locale } = useLocale()
@@ -58,25 +60,49 @@ export default function PanelDiferencia({
     repartido: eurosBreves(repartido(m, alcance) / 100),
   }
   const repetido = eurosBreves(siRepitiera(pares) / 100)
+  const sePuede = enMapa && !todos && pares.length > 0
+  const cuento = useTodasALaVez({
+    m,
+    anio,
+    pares,
+    nombre,
+    clave: `${anio} ${sePuede}`,
+    alContar,
+  })
 
   return (
-    <MarcoPanel titulo={t('ciudad.ia.panel.titulo')} alCerrar={alCerrar}>
-      <div className="cp-ciudad__periodo" role="group" aria-label={t('ciudad.ia.dif.periodo')}>
-        {[
-          ['anio', anio],
-          ['todos', `${primero}–${ultimo}`],
-        ].map(([k, n]) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={todos === (k === 'todos')}
-            onClick={() => alCambiarPeriodo(k === 'todos')}
-          >
-            {n}
-          </button>
-        ))}
-      </div>
-      {!pares.length ? (
+    <MarcoPanel
+      titulo={t('ciudad.ia.panel.titulo')}
+      alCerrar={alCerrar}
+      paso={cuento.paso}
+      dicho={cuento.dicho}
+    >
+      {cuento.paso ? (
+        <h2>
+          {t('ciudad.ia.todas.titulo')}&nbsp;· <span className="mono">{anio}</span>
+        </h2>
+      ) : (
+        <div className="cp-ciudad__periodo" role="group" aria-label={t('ciudad.ia.dif.periodo')}>
+          {[
+            ['anio', anio],
+            ['todos', `${primero}–${ultimo}`],
+          ].map(([k, n]) => (
+            <button
+              key={k}
+              type="button"
+              aria-pressed={todos === (k === 'todos')}
+              onClick={() => alCambiarPeriodo(k === 'todos')}
+            >
+              {n}
+            </button>
+          ))}
+        </div>
+      )}
+      {/* Siempre en el mismo sitio: al pulsarlo no se pierde el foco. */}
+      {sePuede && cuento.boton}
+      {cuento.paso ? (
+        cuento.cuerpo
+      ) : !pares.length ? (
         <>
           <Hecho anio={anio} />
           <p>{t('ciudad.ia.dif.otroAnio')}</p>

@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { BLOQUE, pares } from '../src/ciudad/diferencia'
 import { DONDE } from '../src/ciudad/donde'
 import { ALTO, AYTO, CAPACIDAD, creaColumnas, IA, SITIOS } from '../src/ciudad/escena/columnas'
+import { JUNTAR, REPARTIR } from '../src/ciudad/escena/cintas'
 import { coloca, colocaConLista, losQueSeNombran } from '../src/ciudad/escena/rotulos-par'
 import { SERVICIOS } from '../src/scraper/servicios-municipales'
 
@@ -346,5 +347,141 @@ describe('los tres pasos de un par', () => {
     expect(solo(col, 'gobierno').length).toBeGreaterThan(10)
     expect(col.cuenta('gobierno', 0)).toBe(false)
     expect(col.cuenta('transporte', 1)).toBe(false)
+  })
+})
+
+describe('todas las torres a la vez', () => {
+  const alto = (centimos) => (centimos / 100 / BLOQUE.anio) * ALTO
+  const de = (p) => p.partida ?? p.central
+  /** A cuánto está cada torre: [modelo, Ayuntamiento]. */
+  const estan = (col) =>
+    Object.fromEntries(col.lee().map((x) => [x.id, [x.central.alto, x.real.alto]]))
+  const mira = (col, v, central, real, quien) => {
+    const e = estan(col)
+    for (const p of v) {
+      expect(e[p.id][0], `${quien} ${p.id}`).toBeCloseTo(alto(central(p)), 2)
+      expect(e[p.id][1], `${quien} ${p.id}`).toBeCloseTo(alto(real(p)), 2)
+    }
+  }
+  const acaba = (col) => {
+    for (let i = 0; !col.quieta() && i < 400; i++) col.paso(50)
+  }
+
+  it.each([
+    ['con movimiento', false],
+    ['sin movimiento', true],
+  ])('%s, cada momento de cada año acaba a su altura', (_, quieto) => {
+    let anios = 0
+    for (const { anio } of m.ejercicios) {
+      const { col } = monta(quieto)
+      const v = filas({ anio })
+      col.pon(v, BLOQUE.anio)
+      acaba(col)
+      const antes = col.lee()
+      const nada = () => 0
+      for (const [momento, central, real] of [
+        [1, de, nada],
+        [2, (p) => Math.min(de(p), p.central), nada],
+        [3, (p) => p.central, nada],
+        [4, (p) => p.central, (p) => p.real],
+      ]) {
+        expect(col.cuentaTodas(momento)).toBe(true)
+        acaba(col)
+        mira(col, v, central, real, `${anio} ${momento}`)
+      }
+      expect(col.cuentaTodas(0)).toBe(true)
+      acaba(col)
+      expect(col.lee(), String(anio)).toEqual(antes)
+      anios++
+    }
+    expect(anios).toBeGreaterThan(10)
+  })
+  it('lo que quita va al montón y sólo después sale: nunca las dos cosas', () => {
+    const { col } = monta(false)
+    const v = filas({ anio: 2025 })
+    col.pon(v, BLOQUE.anio)
+    col.cuentaTodas(1)
+    acaba(col)
+    expect(col.cintas()).toBe(0)
+    col.cuentaTodas(2)
+    // Una cinta por cada servicio al que quitó, y el montón.
+    const tramos = (n) => n * 36 + 1
+    for (let ms = 0; ms < 1500; ms += 100) col.paso(100)
+    expect(col.cintas()).toBe(tramos(v.filter((p) => p.baja).length))
+    for (let ms = 1500; ms < JUNTAR + 200; ms += 100) col.paso(100)
+    // Todo está en el montón, y nadie ha recibido nada.
+    expect(col.cintas()).toBe(1)
+    mira(
+      col,
+      v,
+      (p) => Math.min(de(p), p.central),
+      () => 0,
+      'montón',
+    )
+    col.cuentaTodas(3)
+    for (let ms = 0; ms < 1000; ms += 100) col.paso(100)
+    expect(col.cintas()).toBe(tramos(v.filter((p) => p.sube).length))
+    mira(
+      col,
+      v,
+      (p) => Math.min(de(p), p.central),
+      () => 0,
+      'de camino',
+    )
+    for (let ms = 1000; ms < REPARTIR + 200; ms += 100) col.paso(100)
+    mira(
+      col,
+      v,
+      (p) => p.central,
+      () => 0,
+      'repartido',
+    )
+  })
+  it('sin movimiento no hay cintas ni montón', () => {
+    const { col } = monta(true)
+    col.pon(filas({ anio: 2025 }), BLOQUE.anio)
+    for (const momento of [1, 2, 3, 4]) {
+      col.cuentaTodas(momento)
+      expect(col.cintas()).toBe(0)
+      expect(col.monton(900, 600)).toBeNull()
+    }
+  })
+  it.each([1, 2, 3, 4])('dejado en el %i, se elija una o no, vuelven todas', (momento) => {
+    const { col } = monta(false)
+    col.pon(filas({ anio: 2021 }), BLOQUE.anio)
+    acaba(col)
+    const antes = col.lee()
+    for (const id of [null, 'salud']) {
+      col.cuentaTodas(momento)
+      col.paso(50)
+      col.elige(id)
+      expect(col.todos()).toBe(false)
+      expect(col.cintas()).toBe(0)
+      acaba(col)
+      col.elige(null)
+      expect(col.lee()).toEqual(antes)
+    }
+  })
+  it('otro año a medias lo deja, y pinta el suyo', () => {
+    const { col } = monta(false)
+    col.pon(filas({ anio: 2025 }), BLOQUE.anio)
+    col.cuentaTodas(2)
+    col.paso(500)
+    const v = filas({ anio: 2024 })
+    col.pon(v, BLOQUE.anio)
+    acaba(col)
+    expect(col.todos()).toBe(false)
+    expect(col.cintas()).toBe(0)
+    mira(
+      col,
+      v,
+      (p) => p.central,
+      (p) => p.real,
+      '2024',
+    )
+  })
+  it('sin torres no hay nada que contar', () => {
+    const { col } = monta()
+    expect(col.cuentaTodas(1)).toBe(false)
   })
 })

@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { DONDE } from '../donde'
+import { creaCintas, JUNTAR, REPARTIR } from './cintas'
 
 /**
  * Dos torres de bloques por servicio: a la izquierda lo que puso el Ayuntamiento, a la derecha
@@ -100,8 +101,17 @@ export function creaColumnas(m) {
   /**
    * El par que se cuenta, solo, y por qué paso va: 1 de dónde partía el modelo, 2 lo que hizo, 3 el
    * Ayuntamiento. Al acabar se queda en el tercero hasta que se suelta.
+   * Sin `id` se cuentan todos a la vez, en cuatro momentos: el segundo paso se parte en lo que
+   * quitó y lo que dio.
    */
   let cuento = null
+  const PASO = [0, 1, 2, 2, 3]
+  const cintas = creaCintas(esc)
+  /** Dónde se junta lo que el modelo quitó, y si lo que se mueve ya ha llegado. */
+  let monton = null
+  let posado = true
+  const paso = (p) => (cuento && (!cuento.id || cuento.id === p.id) ? cuento.paso : 0)
+  const todos = () => !!cuento && !cuento.id
   let veces = 0
   /** Milisegundos desde que se pusieron. */
   let desde = 0
@@ -135,13 +145,15 @@ export function creaColumnas(m) {
     }
     for (const p of pares) {
       // Los demás se quitan mientras se cuenta: alguno queda delante.
-      if (cuento && cuento.id !== p.id) {
+      if (cuento?.id && cuento.id !== p.id) {
         p.ultimo = {}
         p.marco = null
         continue
       }
       pieza(llenos, n++, p, PEANA, { y: -2.4, ancho: LADO * 2.5, alto: 2.4, fondo: LADO * 1.35 })
-      const paso = cuento?.id === p.id ? cuento.paso : 0
+      // Al llegar al Ayuntamiento, todas como siempre y sin el marco: ya no se mira de dónde partía.
+      const ayto = todos() && cuento.paso === 3
+      const va = ayto ? 0 : paso(p)
       for (const k of ['real', 'central']) {
         const alto = metros(p.v[k])
         // Al bajar hasta cero se queda sin bloques: el último de antes ya es de otra pieza.
@@ -150,7 +162,12 @@ export function creaColumnas(m) {
         for (let b = 0; b * ALTO < alto; b++) {
           const y = Math.min(b * ALTO + (b ? JUNTA : 0), alto - 0.05)
           const hasta = Math.min((b + 1) * ALTO, alto)
-          const nuevo = paso && k === 'central' && hasta > metros(p.partida) && cambio(p) > NADA
+          const nuevo =
+            va &&
+            k === 'central' &&
+            p.partida !== null &&
+            hasta > metros(p.partida) &&
+            cambio(p) > NADA
           // El bloque por donde pasa el punto de partida se parte: lo de encima es lo que añadió.
           const corte = nuevo ? Math.max(y, metros(p.partida)) : hasta
           if (corte > y)
@@ -166,13 +183,13 @@ export function creaColumnas(m) {
         }
       }
       p.marco = null
-      if (p.partida !== null) {
+      if (p.partida !== null && !ayto) {
         const y = metros(p.partida)
         const r = LADO / 2 + 4
         p.marco = n
         for (const s of [-1, 1]) {
           // Fino mientras se cuenta: un cambio pequeño quedaba tapado por el propio marco.
-          const barra = paso ? { y: y - 0.5, alto: 1 } : { y: y - 2, alto: 4 }
+          const barra = va ? { y: y - 0.5, alto: 1 } : { y: y - 2, alto: 4 }
           const largo = 2 * r + 5
           pieza(llenos, n++, p, BLANCO, {
             ...barra,
@@ -192,8 +209,8 @@ export function creaColumnas(m) {
       const [r, c] = [metros(p.v.real), metros(p.v.central)]
       p.cima = p.suelo + Math.max(r, c)
       // Mientras se cuenta lo que hizo, lo hueco es lo que se quitó a sí mismo, no la otra torre.
-      if (paso === 1) continue
-      const quitado = paso === 2
+      if (va === 1 || (va === 2 && p.partida === null)) continue
+      const quitado = va === 2
       const q = quitado ? metros(p.partida) : r
       if (quitado ? -cambio(p) < NADA : Math.abs(r - c) < ALTO / 4) continue
       const [baja, alta] = quitado
@@ -202,7 +219,7 @@ export function creaColumnas(m) {
           ? ['real', 'central']
           : ['central', 'real']
       // Contándolo, blanco: el azul hueco sobre la torre azul no se veía, y bajar parecía dejar igual.
-      pieza(huecos, h, p, paso ? BLANCO : TONO[alta], {
+      pieza(huecos, h, p, va ? BLANCO : TONO[alta], {
         a: lado(baja),
         y: Math.min(q, c),
         ancho: LADO,
@@ -216,6 +233,7 @@ export function creaColumnas(m) {
       }
       h++
     }
+    cintas.pinta(enElAire())
     lleva = llenos.count = n
     huecos.count = h
     bordes.geometry.setDrawRange(0, h * canto.count)
@@ -223,6 +241,28 @@ export function creaColumnas(m) {
     for (const q of [llenos, huecos]) {
       q.instanceMatrix.needsUpdate = true
       if (q.instanceColor) q.instanceColor.needsUpdate = true
+    }
+  }
+
+  /** Lo que va al montón o sale de él, o `null` si no es el momento. */
+  function enElAire() {
+    if (!todos() || cuento.paso !== 2 || m.quieto) return null
+    const junta = cuento.momento === 2
+    return {
+      junta,
+      ms: desde,
+      monton,
+      tono: junta ? TONO.central : NUEVO,
+      puntas: pares
+        .filter((p) => p.partida !== null)
+        .map((p) => ({ p, d: metros(p.central - p.partida) * (junta ? -1 : 1) }))
+        .filter(({ d }) => d > NADA)
+        .map(({ p, d }) => ({
+          x: p.x + Math.cos(giro) * lado('central'),
+          y: p.suelo + metros(Math.max(p.central, p.partida)),
+          z: p.z - Math.sin(giro) * lado('central'),
+          alto: d,
+        })),
     }
   }
 
@@ -237,28 +277,36 @@ export function creaColumnas(m) {
       0,
     )
   const llegada = (p) => p.v.real === p.va.real && p.v.central === p.va.central
-  const quieta = () => pares.every(llegada)
+  const quieta = () => posado && pares.every(llegada)
 
   return {
     /** Las esquinas de cada pareja, con lo más alta que llega a ser: para encuadrarlas. */
-    esquinas: (id) =>
-      pares
+    esquinas: (id) => [
+      ...(todos() ? [[monton.x, monton.y + 90, monton.z]] : []),
+      ...pares
         .filter((p) => !id || p.id === id)
         .flatMap((p) =>
           [-1, 1].flatMap((i) =>
             [-1, 1].flatMap((j) =>
               [
                 0,
-                cuento?.id === p.id
-                  ? Math.max(60, metros(Math.max(p.real, p.central, p.partida)) * 1.08)
+                paso(p)
+                  ? Math.max(
+                      cuento.id ? 60 : 30,
+                      metros(Math.max(p.real, p.central, p.partida)) * 1.08,
+                    )
                   : Math.max(id ? 25 : 0, p.techo) * ALTO,
               ].map((y) => [p.x + i * LADO * 1.3, p.suelo + y, p.z + j * LADO * 1.3]),
             ),
           ),
         ),
+    ],
     elegido: () => elegido,
     /** El que está solo porque se cuenta o se ha contado. */
     contado: () => cuento?.id ?? null,
+    /** Si se cuentan todos a la vez. */
+    todos,
+    cintas: cintas.cuantas,
     piezas: () => lleva,
     /** Cuántas veces se han escrito: si no cambia, no hay nada nuevo que leer. */
     vez: () => veces,
@@ -273,6 +321,7 @@ export function creaColumnas(m) {
       bloque = vale
       desde = 0
       cuento = null
+      posado = true
       if (filas && cuantas(filas) > CAPACIDAD)
         throw new Error(`[ciudad] las torres no caben: ${cuantas(filas)} piezas`)
       const antes = new Map(pares.map((p) => [p.id, p.v]))
@@ -310,15 +359,16 @@ export function creaColumnas(m) {
      * Enseña un paso de los tres. Con 0 acaba, esté donde esté: las dos torres, con su importe.
      * @returns {boolean} si había algo que contar
      */
-    cuenta(id, paso) {
+    cuenta(id, n) {
       const p = pares.find((x) => x.id === id)
-      if (!p || p.partida === null || (!paso && !cuento)) return false
-      const empieza = paso === 1
-      cuento = { id, paso: paso || 3 }
+      if (!p || p.partida === null || (!n && !cuento)) return false
+      const empieza = n === 1
+      cuento = { id, paso: n || 3 }
+      posado = true
       desde = 0
       p.va = {
-        real: paso === 1 || paso === 2 ? 0 : p.real,
-        central: paso === 1 ? p.partida : p.central,
+        real: n === 1 || n === 2 ? 0 : p.real,
+        central: n === 1 ? p.partida : p.central,
       }
       if (empieza) p.v = { real: 0, central: 0 }
       if (m.quieto) p.v = { ...p.va }
@@ -327,11 +377,51 @@ export function creaColumnas(m) {
       m.pinta()
       return true
     },
+    /**
+     * Todos a la vez, en cuatro momentos: de dónde partían, lo que quitó, lo que dio y el
+     * Ayuntamiento. Con 0 acaba.
+     * @param {number} momento
+     * @param {number} [a] el acimut desde el que se va a mirar, y `aUnLado`, a cuántos metros del centro va el montón
+     * @returns {boolean} si había algo que contar
+     */
+    cuentaTodas(momento, a = 0, aUnLado = 0) {
+      if (!pares.length || (!momento && !todos())) return false
+      desde = 0
+      cuento = momento ? { id: null, paso: PASO[momento], momento } : null
+      if (momento && (momento === 1 || !monton)) {
+        const medio = (k) => pares.reduce((s, p) => s + p[k], 0) / pares.length
+        monton = {
+          x: medio('x') - Math.cos(a) * aUnLado,
+          y:
+            Math.max(...pares.map((p) => p.suelo + metros(Math.max(p.central, p.partida ?? 0)))) +
+            150,
+          z: medio('z') + Math.sin(a) * aUnLado,
+        }
+      }
+      posado = m.quieto || PASO[momento] !== 2
+      for (const p of pares) {
+        const de = p.partida ?? p.central
+        p.va = {
+          real: momento && momento < 4 ? 0 : p.real,
+          central: momento === 1 ? de : momento === 2 ? Math.min(de, p.central) : p.central,
+        }
+        if (momento === 1) p.v = { real: 0, central: 0 }
+        // Lo que quita se va de golpe, con su cinta; lo que da no está hasta que llega la suya.
+        if (momento === 2) p.v = { ...p.va }
+        if (momento === 3 && !posado) p.va.central = p.v.central = Math.min(de, p.central)
+        if (m.quieto) p.v = { ...p.va }
+      }
+      escribe()
+      m.renderer.shadowMap.needsUpdate = true
+      m.pinta()
+      return true
+    },
     elige(id) {
-      if (id === elegido) return
+      if (id === elegido && !todos()) return
       // Si se deja a medias, vuelven todas las torres, con sus importes.
       if (cuento) {
         cuento = null
+        posado = true
         for (const p of pares) p.va = { real: p.real, central: p.central }
       }
       elegido = id
@@ -345,6 +435,10 @@ export function creaColumnas(m) {
       desde += ms
       const dt = desde > (cuento ? 3000 : 1500) ? 1 : Math.min(0.05, ms / 1000)
       const mueve = !quieta()
+      if (!posado && desde >= (cuento.momento === 2 ? JUNTAR : REPARTIR)) {
+        posado = true
+        for (const p of pares) if (cuento.momento === 3) p.v.central = p.va.central = p.central
+      }
       if (mueve)
         for (const p of pares)
           for (const k of ['real', 'central']) {
@@ -396,6 +490,16 @@ export function creaColumnas(m) {
         return { id: p.id, x: delante ? x : null, y, i: x - media, d: x + media, s: y, f: pie }
       })
     },
+    /** El montón en la pantalla mientras se cuenta lo que cambió, y si ya se ve. */
+    monton(w, h) {
+      if (!enElAire()) return null
+      V.set(monton.x, monton.y, monton.z).project(cam)
+      return {
+        x: ((V.x + 1) / 2) * w,
+        y: ((1 - V.y) / 2) * h,
+        seVe: cuento.momento === 2 ? desde > 1300 : desde < 1900,
+      }
+    },
     /** El par al que apunta el rayo: el de delante, si hay varios. */
     toca(ray) {
       let mejor = null
@@ -403,7 +507,7 @@ export function creaColumnas(m) {
       const caja = new THREE.Box3()
       const r = LADO * 1.2
       for (const p of pares) {
-        if (cuento && cuento.id !== p.id) continue
+        if (cuento?.id && cuento.id !== p.id) continue
         caja.min.set(p.x - r, p.suelo - 5, p.z - r)
         caja.max.set(p.x + r, p.cima, p.z + r)
         if (!ray.ray.intersectBox(caja, V)) continue

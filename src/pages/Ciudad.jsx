@@ -463,6 +463,11 @@ function Cuentas({ cuentas, ciudad }) {
               servicios={vista.servicios}
               alElegir={eligePar}
               alCerrar={() => setAbierto(false)}
+              alContar={(momento, que) => {
+                // Los años en marcha lo cortarían al cambiar.
+                if (momento === 1) setAnda(false)
+                escena.current?.cuentaTodas(momento, que)
+              }}
             />
           )}
           {comparados.length > 0 && !abierto && !par && !inundada && !tocado && (
