@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-27T14:30:34.095Z",
+  "generatedAt": "2027-01-01T21:33:18.842Z",
   "legalNotice": "Este registro recoge hallazgos editoriales sobre las intervenciones de los plenos. Los redacta un proceso automático a partir de declaraciones extraídas de la transcripción, salvo los que llevan la firma de una persona, y cada ficha indica quién la editó: un nombre como «auto-curation-v1» significa que el título y el resumen los escribió una máquina, no una persona. Cada hallazgo cita una o más afirmaciones literales (verbatim) del pleno y los documentos municipales que confirman o contradicen cada afirmación. Las réplicas de los grupos políticos se publican íntegras y sin editar.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new/choose",
   "methodologyUrl": "/metodologia",
@@ -134,7 +134,7 @@
       "plenoId": "1237hbp",
       "plenoDate": "2026-07-03",
       "title": "Pleno 2026-07-03: debate sobre contenedores y contrato de recogida de RSU",
-      "summary": "En el debate se afirma que el Ayuntamiento dispone de herramientas para rescindir el contrato con la empresa licitadora que, según se señala, no cumplía, y que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
+      "summary": "En el debate se afirma que un contrato para auditar el servicio dio al Ayuntamiento herramientas para rescindir el contrato con la empresa adjudicataria que, según se señala, no cumplía, rescisión que la sesión da ya por hecha. Una intervención cuenta que miembros del equipo de gobierno le han dicho que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
       "severity": "informational",
       "sourceClaimIds": [
         "1237hbp-004-cit-df8455",
@@ -149,7 +149,7 @@
           "sourceClaimId": "1237hbp-004-cit-df8455"
         },
         {
-          "text": "ha servido para que el Ayuntamiento de Rivarrocha tenga herramientas para poder rescindir el contracto en la empresa licitadora que no estaba cumpliendo",
+          "text": "ha servido para que el Ayuntamiento de Ribarrocha tuviera herramientas para poder rescindir el contracte en la empresa licitadora que no estaba cumpliendo.",
           "speakerGroup": null,
           "sourceClaimId": "1237hbp-030-cit-eea251"
         },
@@ -159,7 +159,7 @@
           "sourceClaimId": "1237hbp-041-acu-3157f8"
         },
         {
-          "text": "van a hacer la compra de los contenedores en recursos propios",
+          "text": "m'han dit que van a fer la compra dels contenidors en recursos propis.",
           "speakerGroup": null,
           "sourceClaimId": "1237hbp-034-cit-2c142d"
         }
@@ -268,10 +268,34 @@
         {
           "field": "crossChecked.0",
           "original": "documento cotejado · sha256:b603f552dcc6",
+          "corrected": "retirado del hallazgo",
           "reason": "Se retira del cotejo un expediente adjudicado en 2021 para un servicio en una instalación deportiva. Su objeto no guarda relación con los contenedores ni con la recogida de residuos, que es lo que se debatía.",
           "editor": "civicpulse-curator",
-          "correctedAt": "2026-12-27T14:30:34.094Z",
-          "corrected": "retirado del hallazgo"
+          "correctedAt": "2026-12-27T14:30:34.094Z"
+        },
+        {
+          "field": "quote.3.text",
+          "original": "van a hacer la compra de los contenedores en recursos propios",
+          "corrected": "m'han dit que van a fer la compra dels contenidors en recursos propis.",
+          "reason": "Reanclaje a la transcripción vigente de la sesión. El literal publicado procedía del motor que se sustituyó al re-transcribir, que traducía al castellano una intervención pronunciada en valencià: lo que se publicaba como verbatim no era lo que se dijo. Se restituye el pasaje de la transcripción vigente, comprobado como subcadena literal del fichero (2.705,3–2.711,2 s), con «m'han dit que»: quien habla cuenta lo que le han dicho. La referencia a miembros del equipo de gobierno está justo antes (2.702,6 s).",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2027-01-01T21:18:20.286Z"
+        },
+        {
+          "field": "summary",
+          "original": "En el debate se afirma que el Ayuntamiento dispone de herramientas para rescindir el contrato con la empresa licitadora que, según se señala, no cumplía, y que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
+          "corrected": "En el debate se afirma que un contrato para auditar el servicio dio al Ayuntamiento herramientas para rescindir el contrato con la empresa adjudicataria que, según se señala, no cumplía, rescisión que la sesión da ya por hecha. Una intervención cuenta que miembros del equipo de gobierno le han dicho que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
+          "reason": "El sumario decía en presente que el Ayuntamiento «dispone» de herramientas para rescindir el contrato. En la sesión se habla de una rescisión ya hecha, y lo que dio esas herramientas fue, según la intervención, un contrato para auditar el servicio hecho a la vez (transcripción vigente, 2.453–2.488 s y 2.652–2.670 s). La compra de contenedores se atribuye a lo que miembros del equipo de gobierno dijeron a quien interviene.",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2027-01-01T21:18:22.879Z"
+        },
+        {
+          "field": "quote.1.text",
+          "original": "ha servido para que el Ayuntamiento de Rivarrocha tenga herramientas para poder rescindir el contracto en la empresa licitadora que no estaba cumpliendo",
+          "corrected": "ha servido para que el Ayuntamiento de Ribarrocha tuviera herramientas para poder rescindir el contracte en la empresa licitadora que no estaba cumpliendo.",
+          "reason": "Reanclaje a la transcripción vigente de la sesión. El literal publicado era, palabra por palabra, el del motor que se sustituyó al re-transcribir, y ponía en presente («tenga») lo que la vigente da en pasado («tuviera»). El cotejo lo daba por presente porque compara por tramos de palabras, no letra a letra. Se restituye el pasaje de la vigente, la misma intervención, comprobado como subcadena literal del fichero (2.471,3–2.488,1 s).",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2027-01-01T21:33:18.841Z"
         }
       ]
     },

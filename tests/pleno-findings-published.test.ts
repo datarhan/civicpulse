@@ -499,7 +499,18 @@ const expectWithdrawn = (id: string): void => {
  * servicio, pero no es el contrato que se debatía ni lo menciona la transcripción. Van detrás de las filas
  * que ya tenía la ficha, así que ningún lote cambia, y `TOTAL_REMOVALS` pasa de 37 a 40.
  */
-const TOTAL_CORRECTIONS = 327
+/*
+ * 327 → 329 (bloque «df8455, la compra de contenedores y la rescisión ya hecha», 01-01-2027). Dos
+ * filas de `correct-pleno-finding` (editor `civicpulse-curator`, texto aprobado por el operador)
+ * en `f-2026-07-03-cit-df8455`: la cita [3] se reancla al pasaje de la vigente, en valencià, y el
+ * sumario deja de decir en presente que el Ayuntamiento «dispone» de herramientas para rescindir
+ * un contrato ya resuelto. Van detrás de las filas que ya tenía la ficha, así que ningún lote cambia.
+ */
+/*
+ * 329 → 330 (el mismo bloque). La cita [1] de la misma ficha, reanclada a la vigente tras escucharla
+ * el operador: «tenga» pasa a «tuviera», el pasado que ya dice el sumario.
+ */
+const TOTAL_CORRECTIONS = 330
 
 /** El motivo de las cincuenta filas del 21-11-2026 (bloque «las conjeturas del extractor, retiradas»). */
 const MOTIVO_CONJETURAS =
@@ -5037,6 +5048,39 @@ describe('published pleno findings — 1adbf3 y 25e6ea, motivos que el dato ya n
     ).gastos.total
     expect(Math.round(1_700e6 / cierre.actual)).toBe(25)
     expect(Math.round(1_700e6 / cierre.inicial / 10) * 10).toBe(40)
+  })
+})
+
+describe('published pleno findings — df8455, la compra de contenedores y la rescisión ya hecha', () => {
+  const ficha = byId('f-2026-07-03-cit-df8455')
+  const vigente = readFileSync(resolve('public/data/pleno-transcripts/1237hbp.txt'), 'utf8')
+
+  it('la cita 4 es el pasaje de la transcripción vigente, letra por letra, y sigue sin atribuir', () => {
+    const cita = ficha.quotes[3]
+    expect(cita.sourceClaimId).toBe('1237hbp-034-cit-2c142d')
+    expect(vigente).toContain(cita.text)
+    expect(cita.text).toMatch(/^m'han dit que /)
+    expect(cita.speakerGroup).toBeNull()
+  })
+
+  it('la cita 2 es el pasaje de la vigente, letra por letra, y habla en pasado como el sumario', () => {
+    const cita = ficha.quotes[1]
+    expect(cita.sourceClaimId).toBe('1237hbp-030-cit-eea251')
+    expect(vigente).toContain(cita.text)
+    expect(cita.text).toContain('tuviera herramientas')
+    expect(cita.speakerGroup).toBeNull()
+  })
+
+  it('el sumario da la rescisión por hecha y la compra como algo que a quien habla le dijeron', () => {
+    expect(ficha.summary).not.toContain('dispone de herramientas')
+    expect(ficha.summary).toContain('un contrato para auditar el servicio')
+    expect(ficha.summary).toContain('rescisión que la sesión da ya por hecha')
+    expect(ficha.summary).toContain('miembros del equipo de gobierno le han dicho')
+    // Lo que sostiene la frase, en la vigente: la auditoría y la cancelación, en pasado.
+    expect(vigente).toContain('un contracte per auditar el servici de la recollida de basura')
+    expect(vigente).toContain(
+      "això va portar a la cancel·lació del contracte en l'empresa adjudicatària",
+    )
   })
 })
 
