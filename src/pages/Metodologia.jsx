@@ -4212,22 +4212,24 @@ function ContratoEditorial() {
           <strong>Un día en Riba-roja</strong> se abre en el día y la hora de ahora, en Madrid. Si
           se mueve el reloj, enseña una semana normal, con curso y sin festivos. Ahora no quiere
           decir en directo: son los horarios publicados, sin retrasos ni averías. En festivo sólo se
-          enseñan el metro, con el horario de esa fecha, el Metrobús 134A, con el del domingo, y lo
-          que atiende las 24 horas; en vacaciones escolares no se enseñan los colegios. Los festivos
-          son los del BOE y el DOGV. El tiempo lo estima Open-Meteo con un modelo, no lo mide una
-          estación: las nubes se dibujan y la lluvia sólo se dice. Los trenes salen de los datos
-          abiertos de Metrovalencia (FGV). Los autobuses, la limpieza y los centros se copian a mano
-          de carteles y webs oficiales, cada uno con su enlace y el día en que se copió; una
-          comprobación automática vuelve a abrir esas fuentes y avisa si alguna ha cambiado, y un
-          horario que ha pasado de su último día deja de enseñarse. Si dos páginas oficiales dan
-          horas distintas, se dicen las dos. En cada parada el vehículo está a la hora publicada;
-          entre dos paradas su sitio es una estimación, y en el Metrobús 134A también la hora de las
-          paradas intermedias. De la limpieza de calles se publica el día y la zona, no la hora: el
-          camión, y la gente, los coches y los autobuses escolares que se dibujan junto a los
-          colegios, son ilustración. Se dibujan en las calles más cercanas al centro del edificio:
-          no señalan la entrada ni dónde espera nadie. No publicamos turnos ni patrullas de la
-          policía, ni paradas de autobuses escolares, ni nombres de quien trabaja en un centro. Cada
-          pestaña acaba con lo que hemos buscado y no hemos encontrado.
+          enseña lo que tiene horario para ese día: el metro, con el de esa fecha; el Metrobús 134A,
+          con el del domingo; el 134N, que según su cartel sale los viernes, los sábados y las
+          vísperas de festivo; lo que atiende las 24 horas, y los centros cuyo cartel dice qué hacen
+          ese día. En vacaciones escolares no se enseñan los colegios. Los festivos son los del BOE
+          y el DOGV. El tiempo lo estima Open-Meteo con un modelo, no lo mide una estación: las
+          nubes se dibujan y la lluvia sólo se dice. Los trenes salen de los datos abiertos de
+          Metrovalencia (FGV). Los autobuses, la limpieza y los centros se copian a mano de carteles
+          y webs oficiales, cada uno con su enlace y el día en que se copió; una comprobación
+          automática vuelve a abrir esas fuentes y avisa si alguna ha cambiado, y un horario que ha
+          pasado de su último día deja de enseñarse. Si dos páginas oficiales dan horas distintas,
+          se dicen las dos. En cada parada el vehículo está a la hora publicada; entre dos paradas
+          su sitio es una estimación, y en el Metrobús 134A también la hora de las paradas
+          intermedias. De la limpieza de calles se publica el día y la zona, no la hora: el camión,
+          y la gente, los coches y los autobuses escolares que se dibujan junto a los colegios, son
+          ilustración. Se dibujan en las calles más cercanas al centro del edificio: no señalan la
+          entrada ni dónde espera nadie. No publicamos turnos ni patrullas de la policía, ni paradas
+          de autobuses escolares, ni nombres de quien trabaja en un centro. Cada pestaña acaba con
+          lo que hemos buscado y no hemos encontrado.
         </p>
         {CIUDAD_IA_ENABLED && <CiudadIa />}
       </Card>
