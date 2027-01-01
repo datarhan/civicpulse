@@ -7,6 +7,8 @@ export interface MetroDia {
   hasta: string
   paradas: Record<string, { nombre: string; lat: number; lon: number }>
   semana: Record<string, string>
+  /** Las fechas que no usan el cuadro de su día de la semana. */
+  fechas?: Record<string, string>
   cuadros: Record<string, { linea: string; destino: string; paradas: Paso[] }[]>
 }
 export interface Servicio {

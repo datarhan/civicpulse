@@ -977,7 +977,7 @@ test.describe('un día en Riba-roja', () => {
         ancho: document.documentElement.scrollWidth,
       }
     })
-    expect(m.botones).toBe(12)
+    expect(m.botones).toBe(13)
     expect(m.fuera).toBe(0)
     expect(m.hueco).toBeGreaterThanOrEqual(0)
     expect(m.ancho).toBeLessThanOrEqual(375)
@@ -1029,10 +1029,17 @@ test.describe('un día en Riba-roja', () => {
     await page.getByRole('button', { name: 'Ciudad real' }).click()
     await expect(caja).not.toHaveAttribute('data-reloj', /./, lento)
     await expect(page.locator('#cuentas')).toBeAttached()
-    // Al entrar de nuevo son las nueve y cinco: se empieza en un colegio, sin pulsar nada más. El pueblo
-    // se ve desde 640 m; un colegio, desde más cerca.
+    // Al entrar de nuevo es ahora: el martes 29 de diciembre a las 11:00, en vacaciones. La escena
+    // enciende lo de hoy, sin colegios, y se ve el pueblo entero.
     await page.getByRole('button', { name: 'Un día en Riba-roja' }).click()
-    await expect(caja).toHaveAttribute('data-vista', / [2345]\d\d$/, { timeout: 30_000 })
+    await expect(caja).toHaveAttribute('data-reloj', '2 660', lento)
+    const deClase = H.centros.filter((c: any) => c.servicio === 'educacion').map((c: any) => c.id)
+    const sinClase = abiertos(2, 660)
+      .split(' ')
+      .filter((id: string) => !deClase.includes(id))
+      .join(' ')
+    expect(sinClase).not.toBe(abiertos(2, 660))
+    await expect(caja).toHaveAttribute('data-abiertos', sinClase, lento)
     await page.getByRole('button', { name: 'Luz, capas y vista' }).click()
     await page.getByRole('button', { name: 'Casco urbano' }).click()
     await expect(caja).toHaveAttribute('data-vista', / \d{4}$/, { timeout: 30_000 })

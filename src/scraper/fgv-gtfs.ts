@@ -376,10 +376,12 @@ export interface SemanaDeMetro {
   hasta: string
   paradas: Record<string, Parada>
   semana: Record<DiaSemana, string>
+  /** Las fechas que se apartan de su día: «Ahora» necesita el tren de hoy, no el de un viernes. */
+  fechas: Record<string, string>
   cuadros: Record<string, Viaje[]>
 }
 
-/** Los viajes de una semana normal, para dibujarlos: sin los cuadros de los festivos. */
+/** Los viajes de una semana normal, para dibujarlos, y los de las fechas que se apartan. */
 export function diaDeMetro(feed: Feed): SemanaDeMetro {
   const semana = semanaEntera(feed)
   return {
@@ -387,8 +389,12 @@ export function diaDeMetro(feed: Feed): SemanaDeMetro {
     hasta: feed.hasta,
     paradas: feed.paradas,
     semana,
+    fechas: feed.fechas,
     cuadros: Object.fromEntries(
-      [...new Set(Object.values(semana))].map((id) => [id, feed.cuadros[id]]),
+      [...new Set([...Object.values(semana), ...Object.values(feed.fechas)])].map((id) => [
+        id,
+        feed.cuadros[id],
+      ]),
     ),
   }
 }

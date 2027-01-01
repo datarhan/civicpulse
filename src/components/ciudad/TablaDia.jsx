@@ -11,7 +11,7 @@ import { deLaPestana, horario, nombreDia, queToca } from './textos-dia'
  * Todos los horarios de un día en tabla. Es la versión para lectores de pantalla y para un
  * navegador sin 3D: lleva todo lo que dibuja la escena y lo que la escena no puede dibujar.
  */
-export default memo(function TablaDia({ datos, dia }) {
+export default memo(function TablaDia({ datos, dia, noEsHoy = false }) {
   const t = useT()
   const { locale } = useLocale()
   const { metro, metroHasta, horarios, recorridos, caducados } = datos
@@ -25,6 +25,7 @@ export default memo(function TablaDia({ datos, dia }) {
     <section id="horarios" aria-labelledby="ciudad-horarios" tabIndex={-1}>
       <h2 id="ciudad-horarios">{rellena(t('ciudad.dia.tabla.titulo'), { dia: nombre })}</h2>
       <p>{t('ciudad.dia.tabla.intro')}</p>
+      {noEsHoy && <p data-no-es-hoy="">{rellena(t('ciudad.ahora.tabla'), { dia: nombre })}</p>}
       {metroHasta && (
         <p>{rellena(t('ciudad.dia.metroCaducado'), { dia: fmtDateLong(metroHasta, locale) })}</p>
       )}

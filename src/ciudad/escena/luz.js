@@ -89,13 +89,14 @@ export function creaLuz(m) {
         tiempo: U.tiempo,
         solDir: U.solDir,
         nube: { value: 1 },
+        cubre: { value: 0 },
         nc: { value: new THREE.Color('#fff4e2') },
       },
       vertexShader:
         'varying vec3 d; void main(){ d=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-      fragmentShader: `varying vec3 d; uniform vec3 a,b,solDir,nc; uniform float tiempo,nube;
+      fragmentShader: `varying vec3 d; uniform vec3 a,b,solDir,nc; uniform float tiempo,nube,cubre;
 float h2(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);} float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.,y*2.4),.6)); float s=max(0.,dot(v,normalize(solDir))); c+=nc*(pow(s,350.)*3.+pow(s,8.)*.16)*nube; vec2 p=v.xz/(y+.14)*1.6+tiempo*.004; float n=n2(p)*.5+n2(p*2.1)*.27+n2(p*4.3)*.15+n2(p*9.)*.08; c=mix(c,nc*(.78+.3*n),smoothstep(.5,.74,n)*smoothstep(.01,.1,y)*.8*nube); gl_FragColor=vec4(c,1.); }`,
+void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.,y*2.4),.6)); float s=max(0.,dot(v,normalize(solDir))); c+=nc*(pow(s,350.)*3.+pow(s,8.)*.16)*nube*(1.-.9*cubre); vec2 p=v.xz/(y+.14)*1.6+tiempo*.004; float n=n2(p)*.5+n2(p*2.1)*.27+n2(p*4.3)*.15+n2(p*9.)*.08; c=mix(c,nc*(.78+.3*n),smoothstep(.5-.4*cubre,.74-.3*cubre,n)*smoothstep(.01,.1,y)*.8*nube); gl_FragColor=vec4(c,1.); }`,
     }),
   )
   cieloM.renderOrder = -10
@@ -106,6 +107,7 @@ void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.
     pv0 = new THREE.Vector3()
   let sombraEn = 0
   let debe = false
+  let nubes = 0
   let ahora = 0,
     desde = 0,
     hacia = 0,
@@ -125,10 +127,12 @@ void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.
     u.nube.value = va('nu')
     c(esc.fog.color, 'f')
     c(sol.color, 's')
-    sol.intensity = va('si')
+    // Con el cielo cubierto hay menos sol directo y la misma claridad.
+    sol.intensity = va('si') * (1 - 0.6 * nubes)
+    u.cubre.value = nubes
     c(amb.color, 'h')
     c(amb.groundColor, 'hg')
-    amb.intensity = va('hi')
+    amb.intensity = va('hi') * (1 + 0.12 * nubes)
     relleno.intensity = va('ri')
     renderer.toneMappingExposure = va('e')
     U.noche.value = va('n')
@@ -145,11 +149,12 @@ void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.
     m.efectos.foco.uniforms.calor.value = 1 - Math.max(0, v - 1)
   }
 
-  /** @param {'dia' | 'tarde' | 'noche'} cual */
+  /** @param {'dia' | 'tarde' | 'noche' | number} cual una luz, o el punto entre ellas de ahora */
   function pon(cual, deGolpe) {
-    m.est.noche = cual === 'noche'
-    hacia = LUCES[cual]
-    if (deGolpe || quieto) {
+    hacia = LUCES[cual] ?? cual
+    m.est.noche = hacia > 1.4
+    // La luz de ahora cambia un poco cada minuto: eso no necesita transición.
+    if (deGolpe || quieto || (!t0 && hacia !== ahora && Math.abs(hacia - ahora) < 0.05)) {
       t0 = 0
       ilumina(hacia)
       m.camara.sombra()
@@ -176,6 +181,12 @@ void main(){ vec3 v=normalize(d); float y=max(0.,v.y); vec3 c=mix(b,a,pow(min(1.
     pon,
     paso,
     repasa: () => ilumina(ahora),
+    ponNubes(cuanto) {
+      if (cuanto === nubes) return
+      nubes = cuanto
+      ilumina(ahora)
+      m.pinta()
+    },
     /** La luz de una hora del día, sin transición: el sol va con el reloj. */
     ponValor(v) {
       if (Math.abs(v - ahora) < 0.012 && !t0) return

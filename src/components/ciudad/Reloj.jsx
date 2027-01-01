@@ -16,7 +16,7 @@ const TONOS = {
 export default function Reloj({ reloj, capas, entradas, alVer }) {
   const t = useT()
   const { locale } = useLocale()
-  const { dia, min, anda, ritmo } = reloj
+  const { dia, min, anda, ritmo, vivo } = reloj
   const hora = hhmm(min)
   const iniciales = t('ciudad.dia.iniciales').split(' ')
   return (
@@ -40,7 +40,7 @@ export default function Reloj({ reloj, capas, entradas, alVer }) {
           onClick={() => reloj.ponRitmo(RITMOS[(RITMOS.indexOf(ritmo) + 1) % RITMOS.length])}
         >
           <span className="cp-ciudad__oculto">{t('ciudad.dia.ritmo')}: </span>
-          {t(`ciudad.dia.ritmo.${ritmo}`)}
+          {t(`ciudad.dia.ritmo.${vivo ? 'real' : ritmo}`)}
         </button>
       </div>
       <div className="cp-ciudad__regla">
@@ -65,6 +65,14 @@ export default function Reloj({ reloj, capas, entradas, alVer }) {
           <span className="mono" data-hora="">
             {hora}
           </span>
+          <button
+            type="button"
+            className="cp-ciudad__vivo"
+            aria-pressed={vivo}
+            onClick={() => !vivo && reloj.alVivo()}
+          >
+            {t('ciudad.ahora.boton')}
+          </button>
           <div role="group" aria-label={t('ciudad.dia.semana')} className="cp-ciudad__dias">
             {DIAS.map((d) => (
               <button

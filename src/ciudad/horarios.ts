@@ -47,6 +47,8 @@ export interface Centro extends Fila {
   servicio: string
   nombre: string
   tramos: Tramo[]
+  /** El horario de siempre, cuando `tramos` lleva el de un día señalado. No está en el fichero. */
+  normal?: Tramo[]
   siempre: 'urgencias' | 'operativa' | null
   /** Clave de i18n. */
   nota: string | null

@@ -106,7 +106,8 @@ it('al volver al día, si el botón dice que anda, la escena anda', async () => 
   await puesta()
   const antes = hora()
   expect(anda()).toBe(true)
-  act(() => api.pasan(5))
+  // Al ritmo de verdad: un minuto tarda sesenta segundos.
+  act(() => api.pasan(61))
   expect(hora()).not.toBe(antes)
 }, 20_000)
 

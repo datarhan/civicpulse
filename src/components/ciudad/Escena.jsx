@@ -32,6 +32,7 @@ export default function Escena({
   bloque,
   par,
   luz,
+  nubes = 0,
   capas,
   tapada,
   aviso = false,
@@ -149,7 +150,7 @@ export default function Escena({
     const x = pedido.current.dia
     if (!ciudad || !x?.datos) return
     ciudad.ponDia(x.datos, x.dia, x.min)
-    ciudad.ponReloj(x.min, x.anda ? x.ritmo : 0)
+    ciudad.ponReloj(x.min, x.anda ? x.ritmo : 0, x.sol)
   }, [ciudad, ficheros, orden])
   // `pares` vacío es un año sin torres. Al soltar una torre se vuelve a ver el conjunto; al quitarlas todas, ya vuelve la escena.
   const antes = useRef(null)
@@ -162,6 +163,7 @@ export default function Escena({
     antes.current = par
   }, [ciudad, par, conPares])
   useEffect(() => ciudad?.ponLuz(luz), [ciudad, luz])
+  useEffect(() => ciudad?.ponNubes(nubes), [ciudad, nubes])
   useEffect(() => ciudad?.ponCapas(capas), [ciudad, capas])
 
   useEffect(() => {

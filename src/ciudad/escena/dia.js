@@ -145,6 +145,7 @@ export function creaDia(m, alReloj) {
   function carga(d) {
     vacia()
     datos = d
+    proxima = { k: '', a: null }
     viajes = creaViajes(d, via9)
     const { horarios, recorridos } = d
     if (!recorridos || !horarios) return
@@ -189,6 +190,8 @@ export function creaDia(m, alReloj) {
   let dia = 1
   let min = 560
   let porSegundo = 0
+  /** A qué minuto sale y se pone el sol, si lo que se ve es hoy; null en un día cualquiera. */
+  let sol = null
   let ve = { transporte: true, limpieza: true, centros: true }
   let camiones = []
   let deHoy = [] // las cintas del día, de cerca y de lejos
@@ -437,7 +440,7 @@ export function creaDia(m, alReloj) {
     alReloj?.(Math.floor(min), dia)
   }
   function repinta(dt = 0) {
-    luz.ponValor(luzDe(min))
+    luz.ponValor(luzDe(min, sol))
     coloca(dt)
     m.pinta()
   }
@@ -487,9 +490,13 @@ export function creaDia(m, alReloj) {
       coloca(0)
       m.pinta()
     },
-    /** @param {number | null} a la hora, o null para seguir donde está @param {number} v minutos por segundo */
-    ponReloj(a, v) {
+    /**
+     * @param {number | null} a la hora, o null para seguir donde está
+     * @param {number} v minutos por segundo @param {[number, number] | null} [s] el sol de hoy
+     */
+    ponReloj(a, v, s = null) {
       porSegundo = v
+      sol = s
       if (a !== null) min = a
       if (!datos) return
       if (a !== null) {

@@ -64,6 +64,14 @@ export const WMO = {
   82: ['⛈', 'vivo.wmo.82'],
   95: ['⛈', 'vivo.wmo.95'],
   96: ['⛈', 'vivo.wmo.96'],
+  56: ['🌦', 'vivo.wmo.56'],
+  57: ['🌧', 'vivo.wmo.57'],
+  66: ['🌧', 'vivo.wmo.66'],
+  67: ['🌧', 'vivo.wmo.67'],
+  77: ['🌨', 'vivo.wmo.77'],
+  85: ['🌨', 'vivo.wmo.85'],
+  86: ['❄️', 'vivo.wmo.86'],
+  99: ['⛈', 'vivo.wmo.99'],
 }
 
 /** @returns {[string, string]} emoji y clave de catálogo, nunca una frase. */
