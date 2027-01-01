@@ -220,8 +220,8 @@ describe('lo que se lee', () => {
     expect(puntoDePartida(c, m, 2016).transporte).toBeUndefined()
   })
   it.each([
-    [2015, /reparto del Ayuntamiento en 2014 al dinero de 2015/],
-    [2019, /su propio reparto de 2018 al dinero de 2019/],
+    [2015, /reparto del Ayuntamiento en 2014 con el dinero de 2015/],
+    [2019, /su reparto de 2018 con el dinero de 2019/],
   ])('en %i el detalle enseña el punto de partida y dice qué es', async (anio, que) => {
     pinta({ anio })
     await seccion()
@@ -229,7 +229,7 @@ describe('lo que se lee', () => {
     const d = document.querySelector('[data-detalle="cultura"]').textContent
     expect(d).toContain(euros(puntoDePartida(c, c.modelos[0], anio).cultura / 100))
     expect(d).toMatch(que)
-    expect(d).toMatch(/no frente al Ayuntamiento/)
+    expect(d).toMatch(/No le dijimos cuánto gastó el Ayuntamiento/)
   })
   it('quien entra ese año no tiene punto de partida', async () => {
     pinta({ anio: 2016 })

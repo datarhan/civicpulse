@@ -432,7 +432,7 @@ test.describe('la ciudad con IA', () => {
       await fila.focus()
       await page.keyboard.press('Enter')
       const ficha = page.locator('[data-detalle="gobierno"]')
-      await expect(ficha.getByRole('heading')).toBeFocused()
+      await expect(ficha.getByRole('heading', { level: 2 })).toBeFocused()
       const c = IA.modelos[0].ejercicios.find((e: { anio: number }) => e.anio === 2019).servicios
         .gobierno
       await expect(ficha).toContainText(euros(c.real / 100))

@@ -74,6 +74,35 @@ export const repartido = (m: ModeloIA, alcance: Alcance): number =>
     .flatMap((e) => Object.values(e.servicios))
     .reduce((n, c) => n + c.central, 0)
 
+/** El importe tal como se escribe. Restar dos de éstos da la resta que hace quien los lee. */
+export const enEuros = (centimos: number): number => Math.round(centimos / EURO)
+
+/** Cuánto cambió el modelo de servicio en un año, desde su punto de partida. */
+export const movioElModelo = (v: Par[]): number =>
+  v.reduce((n, p) => n + (p.sube ? p.central - (p.partida ?? p.central) : 0), 0)
+
+/**
+ * En cuánto diferirían ese año los dos repartos si el modelo hubiera repetido el suyo. Un
+ * servicio que entra ese año lleva el importe del Ayuntamiento: no difiere.
+ */
+export const siRepitiera = (v: Par[]): number =>
+  v.reduce((n, p) => n + Math.max(0, (p.partida ?? p.real) - p.real), 0)
+
+export interface Anterior {
+  centimos: number
+  /** El modelo; las cuentas de 2014, antes de que decidiera nada; o el año en que entró. */
+  de: 'modelo' | '2014' | 'entra'
+}
+/** Lo que tuvo ese servicio el año anterior en la ciudad del modelo. */
+export function anterior(c: CiudadIA, m: ModeloIA, id: ServicioId, anio: number): Anterior | null {
+  if (anio === 2015) {
+    const centimos = c.partida[id]
+    return centimos === undefined ? null : { centimos, de: '2014' }
+  }
+  const celda = m.ejercicios.find((e) => e.anio === anio - 1)?.servicios[id]
+  return celda ? { centimos: celda.central, de: celda.entra ? 'entra' : 'modelo' } : null
+}
+
 /** Los bloques de la torre más alta de cada servicio, en cualquier año y sumándolos. */
 export function techos(m: ModeloIA): Record<string, number> {
   const alto = (E: ModeloIA['ejercicios'], id: ServicioId, k: 'real' | 'central') =>

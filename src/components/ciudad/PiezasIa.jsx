@@ -1,3 +1,4 @@
+import { enEuros } from '../../ciudad/diferencia'
 import { useT } from '../../i18n'
 import { euros } from '../../lib/formatters'
 
@@ -8,14 +9,17 @@ export function Hecho({ anio }) {
   return HECHOS.includes(anio) ? <p data-hecho="">{t(`ciudad.ia.hecho.${anio}`)}</p> : null
 }
 
-/** Con su signo y sin color: más dinero no es una nota. */
+/**
+ * Con su signo y sin color: más dinero no es una nota. Se restan los importes como se escriben,
+ * para que cuadre con los dos que van al lado.
+ */
 export function Diferencia({ celda }) {
   const t = useT()
-  const d = celda.central - celda.real
+  const d = enEuros(celda.central) - enEuros(celda.real)
   const texto = celda.entra
     ? t('ciudad.ia.entra')
-    : Math.abs(d) < 50
+    : d === 0
       ? t('ciudad.ia.igual')
-      : `${d > 0 ? '+' : '−'}${euros(Math.abs(d) / 100)}`
+      : `${d > 0 ? '+' : '−'}${euros(Math.abs(d))}`
   return <span data-dif="">{texto}</span>
 }
