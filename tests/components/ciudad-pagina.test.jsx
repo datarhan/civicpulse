@@ -13,6 +13,7 @@ import Ciudad from '../../src/pages/Ciudad'
 import { CATALOGUE, LocaleProvider } from '../../src/i18n'
 import { euros } from '../../src/lib/formatters'
 import { invalidateSnapshots } from '../../src/lib/snapshot-store'
+import { conAvance } from '../fixtures/cuentas-en-avance'
 
 // En pantalla ancha: en una estrecha el panel nace cerrado.
 window.happyDOM.setViewport({ width: 1280 })
@@ -32,13 +33,20 @@ vi.mock('../../src/components/ciudad/Escena', async () => {
 const CUENTAS = JSON.parse(readFileSync('public/data/ejecucion-programas.json', 'utf8'))
 const NOMBRES = CUENTAS.servicios.lista.map((s) => s.nombre)
 
-function pinta({ ruta = '/laboratorio/ciudad', idioma = 'es', fallan = false } = {}) {
+function pinta({
+  ruta = '/laboratorio/ciudad',
+  idioma = 'es',
+  fallan = false,
+  cuentas = null,
+} = {}) {
   localStorage.setItem('cp:lang', idioma)
   invalidateSnapshots()
   globalThis.fetch = vi.fn(async (input) => {
     const path = String(input)
       .replace(/^https?:\/\/[^/]+/, '')
       .split('?')[0]
+    if (cuentas && path === '/data/ejecucion-programas.json')
+      return new Response(JSON.stringify(cuentas), { status: 200 })
     const f = resolve('public', `.${path}`)
     if (!fallan && path.startsWith('/data/') && existsSync(f))
       return new Response(readFileSync(f), { status: 200 })
@@ -77,7 +85,7 @@ describe('el año', () => {
   })
 
   it('el ejercicio en avance se dice', async () => {
-    pinta({ ruta: '/laboratorio/ciudad?anio=2025' })
+    pinta({ ruta: '/laboratorio/ciudad?anio=2025', cuentas: conAvance(CUENTAS, 2025) })
     await deslizador()
     expect(document.querySelector('[data-provisional]').textContent).toMatch(/avance/)
     fireEvent.change(screen.getByRole('slider'), { target: { value: '2024' } })
