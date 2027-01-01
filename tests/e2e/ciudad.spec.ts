@@ -683,6 +683,37 @@ test.describe('la ciudad con IA', () => {
           expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
         })
 
+      test('los tres pasos dejan sola la torre, y al volver están todas', async ({ page }) => {
+        const errores = collectErrors(page)
+        await pon(page, {})
+        await page.setViewportSize({ width: 375, height: 812 })
+        await dibuja(page, 2025)
+        await page.getByRole('button', { name: 'Qué hizo distinto' }).click()
+        const fila = page.locator('#ciudad-panel [data-lista] [data-servicio="gobierno"]')
+        await fila.click()
+        await page.getByRole('button', { name: 'Ver los tres pasos en las torres' }).click()
+        // En un teléfono se queda en el tercero, con la salvedad a la vista.
+        const ficha = page.locator('#ciudad-panel')
+        await expect(ficha).toHaveAttribute('data-cuenta', '3', lento)
+        await expect(ficha.getByText('No sabemos si la ciudad estaría mejor o peor')).toBeVisible()
+        const c = IA.modelos[0].ejercicios.find((e: { anio: number }) => e.anio === 2025).servicios
+          .gobierno as Celda
+        const enPie = async () =>
+          (await torres(page))
+            .filter((x) => x.real.alto + x.central.alto > 0)
+            .map((x) => [x.id, x.real.alto.toFixed(1), x.central.alto.toFixed(1)])
+        await expect
+          .poll(enPie, lento)
+          .toEqual([['gobierno', metros(c.real).toFixed(1), metros(c.central).toFixed(1)]])
+        await expect(page.locator('.cp-ciudad__pares > [data-par="gobierno"]')).toContainText(
+          'El Ayuntamiento gastó 1.899.230 €',
+        )
+        await page.getByRole('button', { name: 'Ver la ficha entera' }).click()
+        await page.getByRole('button', { name: 'Todos los servicios' }).click()
+        await expect.poll(async () => mal(await torres(page), IA, 2025), lento).toEqual([])
+        expect(appErrors(errores)).toEqual([])
+      })
+
       for (const [que, o] of [
         ['en veda', { veda: '2999-01-01' }],
         ['si el sitio contesta su HTML', { cuerpo: '<!doctype html>' }],

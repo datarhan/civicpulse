@@ -1456,3 +1456,63 @@
     transition: none;
   }
 }
+
+/*
+ * Los tres pasos, contados en las torres: la ficha enseña sólo el que toca. En el tercero, que es
+ * el que compara con el Ayuntamiento, sigue a la vista que no es una nota.
+ */
+.cp-ciudad__panel .cp-ciudad__contar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 12px);
+  min-height: 44px;
+  margin: 4px 6px 8px;
+  border: 0;
+  border-radius: var(--r-input);
+  background: var(--ciudad-oro);
+  color: var(--ciudad-oro-tinta);
+  font: inherit;
+  font-size: var(--fs-aux);
+  font-weight: 600;
+  cursor: pointer;
+}
+.cp-ciudad__contar .cp-ciudad__icono {
+  width: 14px;
+  height: 14px;
+}
+.cp-ciudad__panel[data-cuenta] .cp-ciudad__contar {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--ciudad-filo);
+  color: var(--ciudad-tinta);
+}
+.cp-ciudad__panel[data-cuenta]
+  .cp-ciudad__panel-cuerpo
+  > :not(h2, ol, .cp-ciudad__contar, .cp-ciudad__fija),
+.cp-ciudad__panel:is([data-cuenta='1'], [data-cuenta='2']) .cp-ciudad__fija,
+.cp-ciudad__panel[data-cuenta='1'] .cp-ciudad__pasos > li:nth-child(n + 2),
+.cp-ciudad__panel[data-cuenta='2'] .cp-ciudad__pasos > li:nth-child(3),
+.cp-ciudad__panel[data-cuenta='2'] .cp-ciudad__pasos > li:nth-child(1) p,
+.cp-ciudad__panel[data-cuenta='3'] .cp-ciudad__pasos > li:nth-child(-n + 2) p {
+  display: none;
+}
+.cp-ciudad__pares [data-cuenta] > span {
+  display: none;
+}
+@container ciudad (max-width: 819px) {
+  /* Siempre igual de alta: la ciudad se encuadra una vez, en lo que queda libre. */
+  .cp-ciudad__panel--par[data-cuenta] {
+    height: 236px;
+  }
+  .cp-ciudad__panel[data-cuenta] .cp-ciudad__panel-cabeza,
+  .cp-ciudad__panel[data-cuenta='2'] .cp-ciudad__pasos p,
+  .cp-ciudad__panel[data-cuenta='2'] .cp-ciudad__pasos > li:nth-child(1),
+  .cp-ciudad__panel[data-cuenta='3'] .cp-ciudad__pasos > li:nth-child(-n + 2),
+  .cp-ciudad__panel[data-cuenta='3'] .cp-ciudad__pasos :is(p span, [data-hecho]) {
+    display: none;
+  }
+  .cp-ciudad__panel[data-cuenta] .cp-ciudad__pasos li {
+    border: 0;
+  }
+}

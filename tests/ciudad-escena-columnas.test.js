@@ -259,3 +259,92 @@ describe('los letreros', () => {
     expect(coloca({ w: 1000, h: 800, marcas, torres: [], tapas }).fuera).toEqual(['a', 'b', 'c'])
   })
 })
+
+describe('los tres pasos de un par', () => {
+  const alto = (centimos) => (centimos / 100 / BLOQUE.anio) * ALTO
+  const solo = (col, id) =>
+    col.lee().filter((x) => x.id !== id && (x.real.alto || x.central.alto || x.partida !== null))
+  /** Lo hueco que se ve: dónde empieza y lo que mide. */
+  const hueco = (mundo) => {
+    const malla = mundo.esc.children.filter((x) => x.isInstancedMesh)[1]
+    if (!malla.count) return null
+    const [M, V, E] = [new THREE.Matrix4(), new THREE.Vector3(), new THREE.Vector3()]
+    malla.getMatrixAt(0, M)
+    M.decompose(V, new THREE.Quaternion(), E)
+    const color = new THREE.Color()
+    malla.getColorAt(0, color)
+    return { alto: E.y, color: `#${color.getHexString()}` }
+  }
+
+  it('en cada año y servicio: de dónde partía, lo que hizo y el Ayuntamiento, a su altura', () => {
+    const n = { subio: 0, bajo: 0, igual: 0 }
+    for (const e of m.ejercicios) {
+      const { col, mundo } = monta()
+      const v = filas({ anio: e.anio })
+      col.pon(v, BLOQUE.anio)
+      for (const p of v.filter((x) => x.partida !== null)) {
+        col.elige(p.id)
+        const mira = (paso, central, real) => {
+          expect(col.cuenta(p.id, paso)).toBe(true)
+          const x = col.lee().find((q) => q.id === p.id)
+          const quien = `${e.anio} ${p.id} ${paso}`
+          expect(x.central.alto, quien).toBeCloseTo(alto(central), 2)
+          expect(x.real.alto, quien).toBeCloseTo(alto(real), 2)
+          expect(x.partida, quien).toBeCloseTo(alto(p.partida), 2)
+          expect(solo(col, p.id), quien).toEqual([])
+          return x
+        }
+        mira(1, p.partida, 0)
+        expect(hueco(mundo)).toBeNull()
+        const hizo = mira(2, p.central, 0)
+        const d = (p.sube - p.baja) * Math.abs(alto(p.central) - alto(p.partida))
+        // Lo que añadió, de otro azul; lo que quitó, hueco; y ninguno de los dos si lo dejó igual.
+        expect(hizo.central.color !== IA, `${e.anio} ${p.id}`).toBe(d > 0)
+        if (d < 0) {
+          expect(hueco(mundo).alto).toBeCloseTo(-d, 2)
+          expect(hueco(mundo).color).toBe('#ffffff')
+        } else expect(hueco(mundo)).toBeNull()
+        mira(3, p.central, p.real)
+        if (Math.abs(p.central - p.real) > 3_000_000) expect(hueco(mundo).color).toBe('#ffffff')
+        mira(0, p.central, p.real)
+        n[d > 0 ? 'subio' : d < 0 ? 'bajo' : 'igual']++
+      }
+    }
+    expect(Math.min(...Object.values(n))).toBeGreaterThan(20)
+  })
+  it('dejado a medias vuelven todas, y tocar donde había otra no la elige', () => {
+    const { col } = monta()
+    const v = filas({ anio: 2025 })
+    col.pon(v, BLOQUE.anio)
+    const antes = col.lee()
+    const p = col.enPantalla(900, 600).find((x) => x.id === 'cultura')
+    const ray = new THREE.Raycaster()
+    const apunta = () => {
+      const s = SITIOS.cultura
+      const desde = new THREE.Vector3(s.x, 900, s.z)
+      ray.set(desde, new THREE.Vector3(0, -1, 0))
+      return col.toca(ray)
+    }
+    expect(p.x).not.toBeNull()
+    expect(apunta()).toBe('cultura')
+    for (const paso of [1, 2, 3]) {
+      col.elige('gobierno')
+      col.cuenta('gobierno', paso)
+      expect(apunta()).toBeNull()
+      col.elige(paso === 2 ? 'salud' : null)
+      for (let i = 0; !col.quieta() && i < 400; i++) col.paso(50)
+      col.elige(null)
+      expect(col.lee()).toEqual(antes)
+    }
+  })
+  it('otro año lo deja, y no hay nada que acabar ni que contar de quien entra ese año', () => {
+    const { col } = monta()
+    col.pon(filas({ anio: 2025 }), BLOQUE.anio)
+    col.elige('gobierno')
+    col.cuenta('gobierno', 2)
+    col.pon(filas({ anio: 2016 }), BLOQUE.anio)
+    expect(solo(col, 'gobierno').length).toBeGreaterThan(10)
+    expect(col.cuenta('gobierno', 0)).toBe(false)
+    expect(col.cuenta('transporte', 1)).toBe(false)
+  })
+})

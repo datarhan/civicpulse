@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom'
 import '../ciudad/ciudad.css'
 import { tramos as tramosDe, vistaDelAnio } from '../ciudad/cuentas'
 import { DONDE } from '../ciudad/donde'
-import { BLOQUE, movido, pares, repartido, sentido, techos } from '../ciudad/diferencia'
+import { BLOQUE, enEuros, movido, pares, repartido, sentido, techos } from '../ciudad/diferencia'
 import { decidiblesDe } from '../ciudad/ia'
 import { TRAZO } from '../ciudad/iconos'
 import { Arranque, ResumenServicio } from '../components/ciudad/Arranque'
@@ -141,8 +141,9 @@ function Cuentas({ cuentas, ciudad }) {
     if (!m) return null
     const nombre = Object.fromEntries(vista.servicios.map((s) => [s.id, corto(s.nombre)]))
     return comparados.map((p) => {
-      const d = p.central - p.real
-      const dif = `${d > 0 ? '+' : '−'}${eurosBreves(Math.abs(d) / 100)}`
+      // La resta de los importes como se escriben: si no, el letrero y la ficha difieren en un euro.
+      const d = enEuros(p.central) - enEuros(p.real)
+      const dif = `${d > 0 ? '+' : '−'}${eurosBreves(Math.abs(d))}`
       return {
         ...p,
         techo: altas[p.id],
@@ -436,6 +437,11 @@ function Cuentas({ cuentas, ciudad }) {
               provisional={vista.provisional}
               avances={avances}
               alElegirAnio={ponAnio}
+              alContar={(id, paso, dicho) => {
+                // Los años en marcha lo cortarían al cambiar.
+                if (paso === 1) setAnda(false)
+                escena.current?.cuentaPar(id, paso, dicho)
+              }}
               alVolver={vuelve}
               alCerrar={() => {
                 setServicio(null)

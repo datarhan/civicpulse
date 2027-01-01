@@ -43,6 +43,7 @@ export const SERVICIO = {
 export const TRAZO = {
   reproducir: 'M7 4l13 8-13 8z',
   pausa: 'M7 4v16M17 4v16',
+  parar: 'M6 6h12v12H6z',
   cerrar: 'M5 5l14 14M19 5L5 19',
   volver: 'M15 5l-7 7 7 7',
   presupuesto: 'M4 20V10M10 20V4M16 20v-8M21 20H3',
