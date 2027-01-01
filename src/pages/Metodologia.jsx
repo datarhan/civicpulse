@@ -3863,6 +3863,18 @@ function ContratoEditorial() {
           volverá al plazo (Ley Orgánica 2/2012, art. 13.6).
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
+          <strong>Las obligaciones pendientes de aplicar son un saldo, no un gasto.</strong> Son
+          gastos ya hechos o bienes y servicios ya recibidos que, al cerrar el año, todavía no se
+          habían llevado al presupuesto cuando ya procedía: la cuenta 413 (subcuenta 4131 de la
+          instrucción de contabilidad local). El Ministerio de Hacienda publica el saldo que firma
+          la intervención de cada ayuntamiento, y aquí se divide entre la población del mismo
+          fichero y se compara con los municipios valencianos de 15.000 a 40.000 habitantes. Un
+          saldo negativo viene sin importe, y una casilla en blanco es un dato que no se facilitó:
+          ninguno de los dos cuenta como cero, y quedan fuera de la comparación. Los trimestres se
+          guardan aparte y no se mezclan con los cierres. La cifra no prueba una irregularidad, no
+          dice a qué gastos corresponde y no se atribuye a ninguna persona.
+        </p>
+        <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>El gasto por habitante es una entrada, no una nota.</strong> El presupuesto de
           gastos dividido entre la población se compara con los mismos municipios valencianos de
           15.000 a 40.000 habitantes, del mismo ejercicio y de la misma publicación del ministerio,
@@ -3902,11 +3914,11 @@ function ContratoEditorial() {
           <a href="/gestion" style={{ color: 'var(--civic)' }}>
             /gestion
           </a>{' '}
-          publica lo que sale de las otras cuatro fuentes —las series PMP, CONPREL, el perfil de
-          contratante y el estado de ejecución—: plazos, concurrencia y ejecución. El corte es por
-          fuente y no por tema, y lo declara cada indicador al construirse, para que no dependa de
-          una lista escrita aparte que se quedaría vieja. Cada ficha firmada va con la cifra que
-          congela, en la página donde esa cifra se publica.
+          publica lo que sale de las otras cinco fuentes —las series PMP, el saldo de la cuenta 413,
+          CONPREL, el perfil de contratante y el estado de ejecución—: plazos, concurrencia y
+          ejecución. El corte es por fuente y no por tema, y lo declara cada indicador al
+          construirse, para que no dependa de una lista escrita aparte que se quedaría vieja. Cada
+          ficha firmada va con la cifra que congela, en la página donde esa cifra se publica.
         </p>
         <p style={{ margin: '10px 0 0', color: 'var(--ink70)' }}>
           <strong>Límites conocidos.</strong> Las magnitudes las rellena cada ayuntamiento, y no

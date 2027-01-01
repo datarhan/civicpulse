@@ -79,6 +79,7 @@ async function main() {
     tenders: await leer('public/data/tenders.json'),
     budgetExecution: await leer('public/data/budget-execution.json'),
     pmp: await leer('public/data/pmp.json').catch(() => undefined),
+    cuenta413: await leer('public/data/cuenta-413.json').catch(() => undefined),
     budget: await leer('public/data/budget.json').catch(() => undefined),
     // El mismo snapshot que alimenta el panel de servicios, ahora también para
     // medir si alguien vuelve a contar lo que declara.

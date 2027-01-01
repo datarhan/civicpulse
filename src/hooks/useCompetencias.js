@@ -34,6 +34,14 @@ export function indexarCompetencias(data) {
 }
 
 /**
+ * `clave` → por qué no responde ningún cargo. Un «sin asignar» pelado se lee como
+ * «no responde nadie»; el motivo es contenido y tiene que llegar al lector.
+ */
+export function indexarSinAsignar(data) {
+  return new Map((data?.sinAsignar ?? []).map((s) => [s.clave, s.motivo]))
+}
+
+/**
  * ¿Se pueden pintar los nombres hoy?
  *
  * El interruptor es el mismo que pone `/promesas` en sólo lectura durante la

@@ -342,6 +342,22 @@ overwrites it. Change the bot's SQLite instead.
   signed finding. `coste-efectivo.json` (430d) and `ipc.json` (400d) carry the
   same class.
 
+### Obligaciones pendientes de aplicar al presupuesto (cuenta 413)
+
+- **Pipeline** — `scrape-cuenta-413.ts` → `cuenta-413.ts` → `cuenta-413.json` →
+  `compute:indicadores`
+- **Source** — Ministerio de Hacienda, CDI, «Saldo de la cuenta 413». One workbook
+  for every council, signed by each council's _intervención_. The file name carries
+  its publication date, so the CLI finds it through the page; zero or two links stop it.
+- **Surfaces** — `/gestion` (indicator `pendiente-de-aplicar`), `/datos`
+- **Traps** — «Saldo negativo» replaces the amount and a blank means not reported:
+  neither is zero. «4º Trimestre» and «Liquidación» of the same year differ. A quarter
+  is not comparable with a year-end close, so only closes enter the series and the
+  peer comparison. It is a balance, never spending. One population per council for
+  every year.
+- **Cadence** — class `manual` (130 days): the ministry announces no calendar.
+  Afterwards run `compute:indicadores`, or `check:indicadores` turns red.
+
 ### Deuda viva del ayuntamiento
 
 - **Pipeline** — `scrape-deuda-viva.ts` → `deuda-viva.ts` → `deuda-viva.json`

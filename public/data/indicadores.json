@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T13:19:08.939Z",
+  "generatedAt": "2027-01-01T18:50:30.522Z",
   "conjunto": "cv-15k-40k",
   "anioBase": 2025,
   "source": {
@@ -8502,6 +8502,74 @@
       ]
     },
     {
+      "id": "pendiente-de-aplicar",
+      "panel": "gestion",
+      "dimension": "fiscal",
+      "etiqueta": "Obligaciones pendientes de aplicar al presupuesto",
+      "descripcion": "Euros por habitante que, al cerrar el año, correspondían a gastos ya hechos o a bienes y servicios ya recibidos y que todavía no se habían llevado al presupuesto, cuando ya procedía hacerlo. Es el saldo de la subcuenta 4131, que el Ministerio de Hacienda publica como «cuenta 413». Se compara con los municipios valencianos de 15.000 a 40.000 habitantes.",
+      "numerador": {
+        "valor": 607769.41,
+        "estado": "declarado",
+        "fuente": "cuenta-413:2025:cierre"
+      },
+      "denominador": {
+        "valor": 24616,
+        "estado": "declarado",
+        "fuente": "cuenta-413:municipio.poblacion"
+      },
+      "valor": 24.69001503087423,
+      "formato": "euros",
+      "denominadorUnidad": "habitantes",
+      "queMide": "mide un saldo",
+      "serieDesdeCero": true,
+      "periodo": "2025",
+      "serie": [
+        {
+          "periodo": "2022",
+          "valor": 43.96522546311342
+        },
+        {
+          "periodo": "2023",
+          "valor": 88.14490412739681
+        },
+        {
+          "periodo": "2024",
+          "valor": 81.4263885277868
+        },
+        {
+          "periodo": "2025",
+          "valor": 24.69001503087423
+        }
+      ],
+      "pares": {
+        "conjunto": "cv-15k-40k",
+        "descripcion": "valencianos de 15.000 a 40.000 habitantes",
+        "n": 60,
+        "percentil": 65,
+        "p25": 4.724276426385791,
+        "mediana": 15.850912909188775,
+        "p75": 36.85871524387123,
+        "maximo": 170.17712272296808
+      },
+      "caveats": [
+        "Es un saldo a una fecha, no lo que se gastó en el año: los saldos de varios años no se suman. Por sí solo no prueba una irregularidad, y la fuente no dice a qué gastos corresponde ni por qué no se habían aplicado.",
+        "En euros, al cierre de cada año: 2022, 1.082.248 €; 2023, 2.169.775 €; 2024, 2.004.392 €; 2025, 607.769 €.",
+        "Para el 31 de diciembre de 2025 la fuente da dos cifras: 209.743 € en el cuarto trimestre y 607.769 € en la liquidación. Aquí se usa la de la liquidación; el fichero no explica la diferencia.",
+        "Los trimestres no se comparan con los cierres. El último publicado, el tercer trimestre de 2026: 13.783 €.",
+        "El fichero trae una sola población por municipio, y con ella se dividen todos los años. Las cifras las comunica y firma la intervención de cada ayuntamiento; son las que constaban a 18/12/2026."
+      ],
+      "citas": [
+        {
+          "url": "https://www.hacienda.gob.es/es-ES/CDI/Paginas/InformacionPresupuestaria/InformacionCCLLs/Saldo-cuenta-413.aspx",
+          "etiqueta": "Ministerio de Hacienda · saldo de la cuenta 413"
+        },
+        {
+          "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2013-10268",
+          "etiqueta": "Instrucción de contabilidad local · subcuenta 4131"
+        }
+      ]
+    },
+    {
       "id": "gasto-por-habitante",
       "panel": "gestion",
       "dimension": "fiscal",
@@ -9109,6 +9177,6 @@
     "indicadores": 15,
     "conRatio": 12,
     "comparables": 12,
-    "municipales": 8
+    "municipales": 9
   }
 }

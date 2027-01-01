@@ -54,7 +54,7 @@ import { LICENCIAS } from './licencias'
  * la celda dice «—»: un fichero que es el estado de hoy (la corporación, los
  * barrios, las asociaciones), uno cuyas filas no llevan fecha, uno que la
  * página no carga, o uno que junta dos poblaciones con periodos distintos
- * —los indicadores: los 15 de servicio llegan a 2024 y los 8 municipales a
+ * —los indicadores: los de servicio llegan a 2024 y los municipales a
  * 2026; un solo tramo describiría a una de las dos—. Lo que la fila cuenta
  * lo dice `fila`; el periodo es de cuándo, no de qué.
  */
@@ -224,6 +224,14 @@ export const FICHAS = {
     esquema: 'src/scraper/pmp.ts',
     periodo: { lista: 'serie', campo: 'periodo' },
     tabla: 'serie',
+  },
+  '/data/cuenta-413.json': {
+    fila: 'datos.fila.cuenta-413',
+    licencia: 'ley-37-2007',
+    codigo: 'scripts/scrape-cuenta-413.ts',
+    esquema: 'src/scraper/cuenta-413.ts',
+    periodo: { lista: 'cierres', campo: 'anio' },
+    tabla: 'cierres',
   },
   '/data/ejecucion-programas.json': {
     fila: 'datos.fila.ejecucion-programas',

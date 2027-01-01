@@ -56,6 +56,7 @@ export function PanelMunicipal({
   titulo,
   intro,
   competencias,
+  sinAsignar,
   nivel = 'h2',
   eyebrow,
   enTarjeta = false,
@@ -213,7 +214,12 @@ export function PanelMunicipal({
 
               {m.serie?.length >= 2 && (
                 <div style={{ marginTop: 10 }}>
-                  <Sparkline data={m.serie.map((p) => p.valor)} color="var(--warn-ink)" h={40} />
+                  <Sparkline
+                    data={m.serie.map((p) => p.valor)}
+                    color="var(--warn-ink)"
+                    h={40}
+                    desdeCero={m.serieDesdeCero}
+                  />
                   <div
                     className="mono"
                     style={{
@@ -296,6 +302,11 @@ export function PanelMunicipal({
                   que cuesta lo suyo» antes de que el lector llegue a la
                   advertencia que lo desarma. */}
               <CompetenciaDelegada asignacion={competencias?.get(m.id)} />
+              {!competencias?.get(m.id) && sinAsignar?.get(m.id) && (
+                <p style={{ fontSize: 'var(--fs-aux)', color: 'var(--ink50)', margin: '10px 0 0' }}>
+                  Sin cargo asignado. {sinAsignar.get(m.id)}
+                </p>
+              )}
             </Card>
           )
         })}
