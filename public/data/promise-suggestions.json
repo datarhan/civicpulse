@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T13:18:37.250Z",
+  "generatedAt": "2027-01-02T11:55:07.605Z",
   "frozen": false,
   "frozenUntil": null,
   "notice": "Sugerencias generadas automáticamente. Requieren aprobación humana antes de aplicarse al estado de cada promesa.",
@@ -77,7 +77,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-jfg7bc",
@@ -107,7 +107,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1ah9zqk",
@@ -150,7 +150,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-ppa53a",
@@ -158,7 +158,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1m04lfw",
@@ -166,7 +166,7 @@
       "confidence": 0,
       "reasoning": [],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-sysee8",
@@ -195,7 +195,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1ryndd8",
@@ -212,6 +212,17 @@
             "euro",
             "rehabilitacion",
             "fachada"
+          ]
+        },
+        {
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8teUdiZmZXTVFIRjBtYy02ZHdqaDMzN2dvOWlUX2s2TlNuWDdnc3pKeldnQWRjYzF0OHlfT1pOdktwN0JUZ0RBTzRLZ2tZT25fendOUVNsTGo5NG1FVEFIeDRCLVozdDBDb0NqRXZkRQ?oc=5",
+          "date": "2027-01-02",
+          "quote": "La Generalitat concede 2,8 millones de euros a 46 pymes industriales del Camp de Túria a través de las ayudas Inpyme 2026",
+          "kind": "press",
+          "publisher": "Comunica GVA",
+          "matchedKeywords": [
+            "ayuda",
+            "euro"
           ]
         },
         {
@@ -246,27 +257,27 @@
             "euro",
             "vivienda"
           ]
-        },
-        {
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNUHFCTmRMOEZ3OHZDMkVwY2tWcnpUSnlYY2pFWTV1UzVVQjNnWGI4Y01xOU5MRlpHcjhJd2QwWWdjU1g3dE9Mcmx3NG53OG96d25BS3Qycjc4ekdKMjQ4VV93N2tOY0dHSjQtc2FsUG9IQzVjaXAxcC1qVk0wNGR1TjJ5U0JTVWk5RkJ4MGpGTnQ0QVBWZ2xwUUdpa1ZfdFF1U1FPZEhObGs0Tklsejduc3U4ZGVlRlVjdHRXRkJ3a243RF93NTlEVmR0bG9vQXBUWFBNT2NSNmZYeUXSAeABQVVfeXFMUHpDcWx4N19pWFd4UkhUemU0OEQyajZtNkpwa2VRblNQUVhjUjZ3aktfaHFDcFloSXFNakVPRVZ5LWtPMmpIRUd0cmt0TnkyZEF6bHFNc0lCREdZQzNHM0tzTHctWEJfb0lBbVc4VmMxMXY2R0hWaS14VnVETjR3T2ExQjY3UFBGMk5mOFFuc09XRll3RUpFUVVaeVlVUFRhdVI2azRDVG5fWlJCM0FZSXpHMWlwVFppNWVHdkNONWotWFFlcTFraEgzNmhLdURQdWFpRmFJWlBzVFJHYmxOTl8?oc=5",
-          "date": "2026-12-09",
-          "quote": "Alquileres de 300 a 500 euros en Riba-roja: así será la nueva promoción de 40 viviendas",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "euro",
-            "vivienda"
-          ]
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-43brfs",
       "proposedStatus": "en-progreso",
       "confidence": 0.35,
       "reasoning": [
+        {
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8teUdiZmZXTVFIRjBtYy02ZHdqaDMzN2dvOWlUX2s2TlNuWDdnc3pKeldnQWRjYzF0OHlfT1pOdktwN0JUZ0RBTzRLZ2tZT25fendOUVNsTGo5NG1FVEFIeDRCLVozdDBDb0NqRXZkRQ?oc=5",
+          "date": "2027-01-02",
+          "quote": "La Generalitat concede 2,8 millones de euros a 46 pymes industriales del Camp de Túria a través de las ayudas Inpyme 2026",
+          "kind": "press",
+          "publisher": "Comunica GVA",
+          "matchedKeywords": [
+            "2026",
+            "euro"
+          ]
+        },
         {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
           "date": "2026-12-21",
@@ -312,7 +323,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-17y448o",
@@ -356,6 +367,17 @@
           ]
         },
         {
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8teUdiZmZXTVFIRjBtYy02ZHdqaDMzN2dvOWlUX2s2TlNuWDdnc3pKeldnQWRjYzF0OHlfT1pOdktwN0JUZ0RBTzRLZ2tZT25fendOUVNsTGo5NG1FVEFIeDRCLVozdDBDb0NqRXZkRQ?oc=5",
+          "date": "2027-01-02",
+          "quote": "La Generalitat concede 2,8 millones de euros a 46 pymes industriales del Camp de Túria a través de las ayudas Inpyme 2026",
+          "kind": "press",
+          "publisher": "Comunica GVA",
+          "matchedKeywords": [
+            "ayuda",
+            "euro"
+          ]
+        },
+        {
           "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-adjudica-los-140.000-euros-previstos-en-subvenciones-y-ayudas-econ%C3%B3micas-destinados-a-los-clubes-y-entidades-deportivas-por-su-labor-en-la-temporada-2025-2026",
           "date": "2026-12-21",
           "quote": "Riba-roja de Túria adjudica los 140.000 euros previstos en subvenciones y ayudas económicas destinados a los clubes y entidades deportivas por su labor en la temporada 2025-2026",
@@ -364,17 +386,6 @@
           "matchedKeywords": [
             "ayuda",
             "euro"
-          ]
-        },
-        {
-          "url": "https://www.ribarroja.es/es/noticia/riba-roja-de-t%C3%BAria-asigna-una-partida-de-10.000-euros-a-entidades-vecinales-para-la-promoci%C3%B3n-de-las-actividades-sociales-y-culturales-y-el-fomento-de-la-participaci%C3%B3n-asociativa",
-          "date": "2026-12-15",
-          "quote": "Riba-roja de Túria asigna una partida de 10.000 euros a entidades vecinales para la promoción de las actividades sociales y culturales y el fomento de la participación asociativa",
-          "kind": "press",
-          "publisher": "Ayuntamiento de Riba-roja de Túria",
-          "matchedKeywords": [
-            "euro",
-            "social"
           ]
         },
         {
@@ -409,7 +420,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1bkbwjs",
@@ -464,17 +475,6 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQcnJNWjcwTm1UQWw1aGVHZkpWR0plXzBfYTNjOVhMaXRuSzB4aEZyWnZmQnBfcXFSeWxnd0ZlQThtVDBncjFqcEdjTHF5RWhFSFBqeU03aTgzRUQ1aUNid0hvT3dCUHE2TVoyQTN4U29FZXFxaE9maHJyZFFJUXU4SV94c3BySGZkeTZZRFJPT19reGtZbndJT2dUdmlCSmM2ZE9QMkdmQ0hkcG96Vkh4Ti1mUDBQRWVhcWVQV0VqcFMwcTNPNHAzcjM2Vi13MWQ2aXA3VzI2MnpXcjdQX2pvOUw1cU9GUnJlTkHSAe8BQVVfeXFMUGZwRGt4X3hWd1NqVlp1T0JZb3RvUlZ0d0d6YTNpdC1KUnRFNnRoQ3JoV2ZNQ1ZjWG1FTXc5Z0xvR1YtTWpXY2lXNmJkN1NEblN5cmt2alQxYjB3MkZsQVpIcmlCWnloOXFSWXAxbmZxUkd1dk9wMzFtREpEb0pjNlFRZ2FCNGlRUnVMYXp6Tl9ra1Fqc01mRkxCM3JKQkFuZzMwWGs1dVdVTXZuNUk1STVNQ3E3aFFUTTRjRnduaVFXa3RVSUlRSF9wcmtocVZLMFVPU1ZIZTBvdksyRE1VRTZaSzNnOHlLMmxoclhvYUE?oc=5",
-          "date": "2026-10-03",
-          "quote": "Riba-roja mejora su gestión turística y supera la mitad de los requisitos para convertirse en un destino inteligente",
-          "kind": "press",
-          "publisher": "Levante-EMV",
-          "matchedKeywords": [
-            "turistica",
-            "destino"
-          ]
-        },
-        {
           "url": "https://regmeet.com/aytoribarroja/participaciones/43a115cbd6f4788924537365be3d6012?idioma=castellano",
           "date": "2026-12-14",
           "quote": "Medio ambiente · Moción del Grupo Municipal Popular de Riba-roja de Túria sobre la modificación de la ordenanza fiscal reguladora de la tasa por prestación del servicio de recogida de residuos solidos urbanos, poda y voluminosos para viviendas de uso turístico",
@@ -497,7 +497,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1xeq50",
@@ -570,7 +570,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1kui43c",
@@ -640,7 +640,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1t88ans",
@@ -728,7 +728,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-168xzn8",
@@ -813,7 +813,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-10lmeys",
@@ -859,7 +859,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1qvklf9",
@@ -902,15 +902,14 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNai1uVEliWXczOU9MeFYwNXBRbW4yRS0xXy1FSElvZmpwUjA2VmM5LTlKMDdXR1o1eWh5MUdkMkQ5bVJxWkxzejh5V2UzbGRLbFp3cVVUZDluWlNfbXZ0SGwyZTA1N083dmZ0ZGVtR2RiN2Y0WGpNVW5wcnRkYXN5R01nNm5USENP?oc=5",
-          "date": "2026-12-30",
-          "quote": "Riba-roja ajusta sus cuentas con 3,3 millones de euros",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8teUdiZmZXTVFIRjBtYy02ZHdqaDMzN2dvOWlUX2s2TlNuWDdnc3pKeldnQWRjYzF0OHlfT1pOdktwN0JUZ0RBTzRLZ2tZT25fendOUVNsTGo5NG1FVEFIeDRCLVozdDBDb0NqRXZkRQ?oc=5",
+          "date": "2027-01-02",
+          "quote": "La Generalitat concede 2,8 millones de euros a 46 pymes industriales del Camp de Túria a través de las ayudas Inpyme 2026",
           "kind": "press",
-          "publisher": "boletinbien.com",
+          "publisher": "Comunica GVA",
           "matchedKeywords": [
             "millon",
-            "euro",
-            "cuenta"
+            "euro"
           ]
         },
         {
@@ -947,7 +946,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-144i36w",
@@ -969,7 +968,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1vhpk34",
@@ -992,7 +991,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-hegbxs",
@@ -1034,7 +1033,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-1cj9pd7",
@@ -1091,11 +1090,11 @@
           ]
         },
         {
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNai1uVEliWXczOU9MeFYwNXBRbW4yRS0xXy1FSElvZmpwUjA2VmM5LTlKMDdXR1o1eWh5MUdkMkQ5bVJxWkxzejh5V2UzbGRLbFp3cVVUZDluWlNfbXZ0SGwyZTA1N083dmZ0ZGVtR2RiN2Y0WGpNVW5wcnRkYXN5R01nNm5USENP?oc=5",
-          "date": "2026-12-30",
-          "quote": "Riba-roja ajusta sus cuentas con 3,3 millones de euros",
+          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE8teUdiZmZXTVFIRjBtYy02ZHdqaDMzN2dvOWlUX2s2TlNuWDdnc3pKeldnQWRjYzF0OHlfT1pOdktwN0JUZ0RBTzRLZ2tZT25fendOUVNsTGo5NG1FVEFIeDRCLVozdDBDb0NqRXZkRQ?oc=5",
+          "date": "2027-01-02",
+          "quote": "La Generalitat concede 2,8 millones de euros a 46 pymes industriales del Camp de Túria a través de las ayudas Inpyme 2026",
           "kind": "press",
-          "publisher": "boletinbien.com",
+          "publisher": "Comunica GVA",
           "matchedKeywords": [
             "millon",
             "euro"
@@ -1113,7 +1112,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     },
     {
       "promiseId": "ac-psoe-g9e6hl",
@@ -1186,7 +1185,7 @@
         }
       ],
       "requiresHumanApproval": true,
-      "generatedAt": "2027-01-01T13:18:37.079Z"
+      "generatedAt": "2027-01-02T11:55:07.482Z"
     }
   ],
   "llmEvidence": [],

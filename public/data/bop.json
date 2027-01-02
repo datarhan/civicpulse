@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T13:08:19.576Z",
+  "generatedAt": "2027-01-02T11:44:47.944Z",
   "source": {
     "name": "Boletín Oficial de la Provincia de València",
     "home": "https://bop.dival.es/bop/",
     "note": "Last 30 days · anuncios del Ayuntamiento de Riba-roja de Túria"
   },
   "stats": {
-    "total": 10,
-    "daysCovered": 19,
+    "total": 9,
+    "daysCovered": 18,
     "daysRequested": 30,
     "fetchFailures": 0,
     "latestDate": "2026-12-30"
@@ -102,16 +102,6 @@
       "bulletinDate": "11/12/2026",
       "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F15038",
       "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=11%2F12%2F2026"
-    },
-    {
-      "id": "d33ef7a5751f",
-      "regNumber": "2026/15055",
-      "title": "Anuncio del Ayuntamiento de Riba-roja de Túria sobre la aprobación inicial de la modificación de crédito MC 40-2026 extraordinario y suplemento de crédito con cargo al remanente líquido de tesorería 2025, amortización de deuda",
-      "entity": "Ayuntamiento de Riba-roja de Túria",
-      "date": "2026-12-03",
-      "bulletinDate": "03/12/2026",
-      "pdfUrl": "https://bop.dival.es/bop/downloads?anuncioNumReg=2026%2F15055",
-      "bulletinUrl": "https://bop.dival.es/bop/downloads?boletinFecha=03%2F12%2F2026"
     }
   ]
 }
