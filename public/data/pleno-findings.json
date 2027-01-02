@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2027-01-01T21:33:18.842Z",
+  "generatedAt": "2027-01-02T08:47:15.633Z",
   "legalNotice": "Este registro recoge hallazgos editoriales sobre las intervenciones de los plenos. Los redacta un proceso automático a partir de declaraciones extraídas de la transcripción, salvo los que llevan la firma de una persona, y cada ficha indica quién la editó: un nombre como «auto-curation-v1» significa que el título y el resumen los escribió una máquina, no una persona. Cada hallazgo cita una o más afirmaciones literales (verbatim) del pleno y los documentos municipales que confirman o contradicen cada afirmación. Las réplicas de los grupos políticos se publican íntegras y sin editar.",
   "contactUrl": "https://github.com/datarhan/civicpulse/issues/new/choose",
   "methodologyUrl": "/metodologia",
@@ -134,7 +134,7 @@
       "plenoId": "1237hbp",
       "plenoDate": "2026-07-03",
       "title": "Pleno 2026-07-03: debate sobre contenedores y contrato de recogida de RSU",
-      "summary": "En el debate se afirma que un contrato para auditar el servicio dio al Ayuntamiento herramientas para rescindir el contrato con la empresa adjudicataria que, según se señala, no cumplía, rescisión que la sesión da ya por hecha. Una intervención cuenta que miembros del equipo de gobierno le han dicho que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
+      "summary": "El 9 de marzo de 2026 el Pleno acordó resolver el contrato de recogida de residuos por incumplimiento de la empresa adjudicataria, según el acta de esa sesión. En el debate del 3 de julio se afirma que un contrato para auditar el servicio dio al Ayuntamiento herramientas para rescindirlo. Una intervención cuenta que miembros del equipo de gobierno le han dicho que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
       "severity": "informational",
       "sourceClaimIds": [
         "1237hbp-004-cit-df8455",
@@ -296,6 +296,14 @@
           "reason": "Reanclaje a la transcripción vigente de la sesión. El literal publicado era, palabra por palabra, el del motor que se sustituyó al re-transcribir, y ponía en presente («tenga») lo que la vigente da en pasado («tuviera»). El cotejo lo daba por presente porque compara por tramos de palabras, no letra a letra. Se restituye el pasaje de la vigente, la misma intervención, comprobado como subcadena literal del fichero (2.471,3–2.488,1 s).",
           "editor": "civicpulse-curator",
           "correctedAt": "2027-01-01T21:33:18.841Z"
+        },
+        {
+          "field": "summary",
+          "original": "En el debate se afirma que un contrato para auditar el servicio dio al Ayuntamiento herramientas para rescindir el contrato con la empresa adjudicataria que, según se señala, no cumplía, rescisión que la sesión da ya por hecha. Una intervención cuenta que miembros del equipo de gobierno le han dicho que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
+          "corrected": "El 9 de marzo de 2026 el Pleno acordó resolver el contrato de recogida de residuos por incumplimiento de la empresa adjudicataria, según el acta de esa sesión. En el debate del 3 de julio se afirma que un contrato para auditar el servicio dio al Ayuntamiento herramientas para rescindirlo. Una intervención cuenta que miembros del equipo de gobierno le han dicho que la compra de contenedores se hará con recursos propios. Una intervención recuerda su satisfacción con la adjudicación. En el debate se formula además una acusación que el verificador no pudo contrastar con ningún dato municipal y que no se reproduce aquí.",
+          "reason": "El sumario decía que la sesión da por hecha la rescisión del contrato, y ninguna cita de la ficha lo muestra. Se dice de dónde sale: el acuerdo del Pleno del 9 de marzo de 2026, punto 11 (asuntos de urgencia), que resuelve el contrato por incumplimiento culpable del contratista (acta de esa sesión). Lo que se dijo el 3 de julio no cambia.",
+          "editor": "civicpulse-curator",
+          "correctedAt": "2027-01-02T08:47:15.633Z"
         }
       ]
     },
