@@ -5075,11 +5075,11 @@ describe('published pleno findings — df8455, la compra de contenedores y la re
     expect(cita.speakerGroup).toBeNull()
   })
 
-  it('el sumario da la rescisión por hecha y la compra como algo que a quien habla le dijeron', () => {
+  it('el sumario dice de qué acuerdo sale la rescisión y da la compra como algo que a quien habla le dijeron', () => {
     expect(ficha.summary).not.toContain('dispone de herramientas')
     expect(ficha.summary).toContain('un contrato para auditar el servicio')
     expect(ficha.summary).toContain(
-      'El 9 de marzo de 2026 el Pleno acordó resolver el contrato de recogida de residuos',
+      'El 9 de marzo de 2026 el Pleno acordó resolver el contrato de recogida de residuos por incumplimiento de la empresa adjudicataria, según el acta de esa sesión.',
     )
     // El acuerdo que cita el sumario consta, aprobado, en el registro de votaciones.
     const votos = JSON.parse(readFileSync(resolve('public/data/pleno-votes.json'), 'utf8'))
