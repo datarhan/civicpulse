@@ -510,7 +510,11 @@ const expectWithdrawn = (id: string): void => {
  * 329 → 330 (el mismo bloque). La cita [1] de la misma ficha, reanclada a la vigente tras escucharla
  * el operador: «tenga» pasa a «tuviera», el pasado que ya dice el sumario.
  */
-const TOTAL_CORRECTIONS = 330
+/*
+ * 330 → 331 (el mismo bloque). El sumario de la misma ficha dice de dónde sale que el contrato esté
+ * resuelto —el acuerdo del Pleno del 9 de marzo, según su acta—, porque ninguna de sus citas lo muestra.
+ */
+const TOTAL_CORRECTIONS = 331
 
 /** El motivo de las cincuenta filas del 21-11-2026 (bloque «las conjeturas del extractor, retiradas»). */
 const MOTIVO_CONJETURAS =
@@ -5074,7 +5078,17 @@ describe('published pleno findings — df8455, la compra de contenedores y la re
   it('el sumario da la rescisión por hecha y la compra como algo que a quien habla le dijeron', () => {
     expect(ficha.summary).not.toContain('dispone de herramientas')
     expect(ficha.summary).toContain('un contrato para auditar el servicio')
-    expect(ficha.summary).toContain('rescisión que la sesión da ya por hecha')
+    expect(ficha.summary).toContain(
+      'El 9 de marzo de 2026 el Pleno acordó resolver el contrato de recogida de residuos',
+    )
+    // El acuerdo que cita el sumario consta, aprobado, en el registro de votaciones.
+    const votos = JSON.parse(readFileSync(resolve('public/data/pleno-votes.json'), 'utf8'))
+    const acuerdo = Object.values(votos)
+      .filter(Array.isArray)
+      .flat()
+      .find((v: { id?: string }) => v.id === '1sqj7is-11')
+    expect(acuerdo).toMatchObject({ plenoDate: '2026-03-09', outcome: 'aprobado' })
+    expect(acuerdo.title).toContain('resolución definitiva del contrato')
     expect(ficha.summary).toContain('miembros del equipo de gobierno le han dicho')
     // Lo que sostiene la frase, en la vigente: la auditoría y la cancelación, en pasado.
     expect(vigente).toContain('un contracte per auditar el servici de la recollida de basura')
